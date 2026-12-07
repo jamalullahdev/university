@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS401 Glossary</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS401 · Concept Dictionary</div>
+      <h1>CS401 Assembly &amp; Architecture Glossary</h1>
+      <p>Click any term to expand its plain-English definition and exam takeaway.</p>
+    </div>
+    <input type="text" id="glSearch" class="search-input" placeholder="Search CS401 term (e.g., Accumulator, Little-Endian, IVT, PCB, TSR)..." />
+    <div id="glList"></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
+  <script>
+    const terms = [
+      ['Accumulator (AX)', 'Primary 16-bit arithmetic register (split into AH and AL), heavily used by MUL, DIV, and I/O instructions.'],
+      ['Assembler', 'Program (e.g., NASM/AFD) that translates human-readable Assembly mnemonics 1-to-1 into raw machine code.'],
+      ['Base Pointer (BP)', '16-bit pointer defaulting to SS; used to access parameters ([BP+4]) and local variables ([BP-2]) inside a stack frame.'],
+      ['Carry Flag (CF)', 'Flag set to 1 when an unsigned arithmetic operation produces a carry out or borrow into the most significant bit.'],
+      ['CMP Instruction', 'Subtracts source from destination internally to update FLAGS without modifying either operand.'],
+      ['Code Segment (CS)', '16-bit segment register holding the base address of executable instructions, paired with IP (CS:IP).'],
+      ['Direct Addressing', 'Accessing memory by specifying the fixed label/address inside square brackets, e.g., MOV AX, [num1].'],
+      ['FLAGS Register', '16-bit register holding 6 status flags (CF, PF, AF, ZF, SF, OF) and 3 control flags (TF, IF, DF).'],
+      ['Instruction Pointer (IP)', '16-bit register always pointing to the offset of the next instruction to execute inside CS.'],
+      ['Interrupt Vector Table (IVT)', '1,024-byte table at physical address 0000:0000 containing 256 far pointers (Segment:Offset) to ISRs.'],
+      ['IRET', 'Return from Interrupt instruction; pops IP, CS, and FLAGS (6 bytes) from the stack.'],
+      ['Little-Endian', 'Byte ordering used by x86 where the least significant byte is stored at the lowest memory address.'],
+      ['Physical Address', 'Actual 20-bit hardware memory address computed as (Segment x 16) + Offset (up to 1 MB).'],
+      ['Process Control Block (PCB)', 'Data structure storing a thread or process state (saved registers, IP, CS, FLAGS, SP) for the scheduler.'],
+      ['SAR / SHL', 'SHL shifts bits left (multiplies by 2); SAR shifts bits right while preserving the sign bit (signed division by 2).'],
+      ['Stack Pointer (SP)', '16-bit offset pointing to the top of the LIFO stack in SS (grows downward on PUSH).'],
+      ['TSR (Terminate & Stay Resident)', 'DOS program that exits via INT 21h/31h while remaining in memory to handle future interrupts.'],
+      ['VGA Text Mode (0xB800)', 'Video memory segment where each screen cell uses 2 bytes: ASCII code + 8-bit color/blink attribute.'],
+      ['VESA VBE 2.0', 'Standard BIOS extension for high-resolution linear-framebuffer graphics modes.'],
+      ['Zero Flag (ZF)', 'Flag set to 1 whenever the result of an arithmetic/logic operation is zero.']
+    ];
+    const list = document.getElementById('glList');
+    const inp = document.getElementById('glSearch');
+    function render() {
+      const q = inp.value.trim().toLowerCase();
+      list.innerHTML = '';
+      terms.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q)).forEach(([t, d]) => {
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        det.innerHTML = `<summary><span>${t}</span></summary><div class="faq-body">${d}</div>`;
+        list.appendChild(det);
+      });
+    }
+    inp.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

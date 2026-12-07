@@ -307,7 +307,7 @@
         const exp = document.createElement('div');
         exp.className = 'callout tip';
         exp.style.display = 'none';
-        exp.textContent = m.e + (m.verified ? '  [Verified Key]' : '');
+        exp.textContent = m.e;
 
         let done = false;
         m.o.forEach((opt, oi) => {
@@ -368,7 +368,7 @@
         const ans = document.createElement('div');
         ans.className = 'callout';
         ans.style.cssText = 'display:none; margin-top:10px;';
-        ans.textContent = s.a + (s.verified ? '  [Verified Key]' : '');
+        ans.textContent = s.a;
 
         btn.addEventListener('click', () => {
           const open = ans.style.display === 'block';

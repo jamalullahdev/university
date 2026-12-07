@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS401 Real-Time Cheat Sheet</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS401 · Real-Time Revision</div>
+      <h1>CS401 Real-Time Cheat Sheet</h1>
+      <p>Type any instruction, register, or formula below to filter instantly across all 5 Phases.</p>
+    </div>
+    <input type="text" id="csSearch" class="search-input" placeholder="Filter CS401 cheat sheet (e.g., Physical Address, FLAGS, SHL, Stack, IVT, 0xB800)..." />
+    <div id="csCards">
+      <details class="topic-card" open><summary><span>1. 8088 Registers &amp; Physical Address Formula</span></summary><div class="topic-body"><ul><li><strong>Physical Address (20-bit):</strong> <code>(Segment &times; 16) + Offset</code> (1 MB max, 64 KB per segment).</li><li><strong>Base/Index inside <code>[]</code>:</strong> Only <code>BX</code>, <code>BP</code>, <code>SI</code>, <code>DI</code> allowed. Default segments: <code>CS:IP</code>, <code>SS:SP/BP</code>, <code>DS:BX/SI/DI</code>.</li><li><strong>Little-Endian:</strong> Low byte stored at low memory address.</li></ul></div></details>
+      <details class="topic-card" open><summary><span>2. FLAGS &amp; Conditional Jumps</span></summary><div class="topic-body"><ul><li><strong>Status Flags:</strong> <code>CF</code> (Carry), <code>ZF</code> (Zero), <code>SF</code> (Sign), <code>OF</code> (Signed Overflow), <code>PF</code> (Parity), <code>AF</code>.</li><li><strong>Control Flags:</strong> <code>TF</code> (Trap), <code>IF</code> (Interrupt), <code>DF</code> (Direction: 0=forward, 1=backward).</li><li><strong>Unsigned vs. Signed:</strong> Unsigned uses <strong>Above/Below</strong> (<code>JA/JB</code>); Signed uses <strong>Greater/Less</strong> (<code>JG/JL</code>).</li></ul></div></details>
+      <details class="topic-card" open><summary><span>3. Bitwise, Shifts &amp; Rotates</span></summary><div class="topic-body"><ul><li><strong>Masking:</strong> <code>AND</code> clears bits, <code>OR</code> sets bits, <code>XOR</code> flips bits, <code>TEST</code> checks without altering.</li><li><strong>Shifts:</strong> <code>SHL/SAL</code> multiplies by 2; <code>SHR</code> unsigned divide by 2; <code>SAR</code> signed divide (keeps sign bit).</li><li><strong>Rotates:</strong> <code>ROL/ROR</code> (8/16-bit circle), <code>RCL/RCR</code> (includes <code>CF</code>).</li></ul></div></details>
+      <details class="topic-card" open><summary><span>4. Stack, Subroutines &amp; IVT/Video</span></summary><div class="topic-body"><ul><li><strong>Stack:</strong> <code>PUSH</code> decrements <code>SP</code> by 2 then writes; <code>POP</code> reads then increments <code>SP</code> by 2.</li><li><strong>IVT:</strong> <code>0000:0000</code>, 256 &times; 4 bytes = 1 KB. Interrupt <code>n</code> lives at <code>n &times; 4</code>.</li><li><strong>VGA Text Mode:</strong> Base <code>0xB800</code>, 80&times;25, 2 bytes/cell (ASCII + Attribute), offset = <code>(row&times;80+col)&times;2</code>.</li></ul></div></details>
+    </div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
+  <script>
+    const inp = document.getElementById('csSearch');
+    inp.addEventListener('input', () => {
+      const q = inp.value.trim().toLowerCase();
+      document.querySelectorAll('#csCards details').forEach(d => {
+        d.style.display = !q || d.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+        if (q) d.open = true;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -112,7 +112,10 @@
 
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <button type="button" class="btn btn-outline" id="backToStep2">&larr; Change Courses</button>
-        <a class="btn" href="index.html">Enter Study Dashboard &rarr;</a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="index.html">Preview Dashboard</a>
+          <a class="btn" href="checkout.html" id="proceedCheckoutBtn">Proceed to Checkout &rarr;</a>
+        </div>
       </div>
     </section>
   </main>
@@ -217,6 +220,7 @@
       document.getElementById("strikePrice").style.display = showStrike ? "inline" : "none";
       document.getElementById("bundleTotal").textContent = "PKR " + total.toLocaleString();
       document.getElementById("bundleDesc").textContent = desc;
+      localStorage.setItem("vu_checkout_order", JSON.stringify({ courses: sel, total, plan: desc }));
     }
 
     document.querySelectorAll("#coursePicker .course-chip").forEach(btn => {

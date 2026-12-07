@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS401 Phase 5: Interrupts, Video Memory &amp; Threads</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav">
+      <a href="phase1.html">Phase 1: Registers &amp; Memory</a>
+      <a href="phase2.html">Phase 2: Flags &amp; Branching</a>
+      <a href="phase3.html">Phase 3: Bitwise &amp; Shifts</a>
+      <a href="phase4.html">Phase 4: Stack &amp; Subroutines</a>
+      <a href="phase5.html" class="active">Phase 5: Interrupts &amp; Video</a>
+    </div>
+
+    <div class="page-head">
+      <div class="eyebrow">CS401 · Phase 5 · Final-Term &amp; System Mastery</div>
+      <h1>Interrupts (IVT), Video Memory, BIOS/DOS &amp; Multitasking</h1>
+      <p>Master how hardware and software interrupts work, how characters and pixels appear on screen, and how TSRs and threads share the CPU.</p>
+    </div>
+
+    <details class="topic-card" open>
+      <summary>Interrupts, Interrupt Vector Table (IVT) &amp; IRET</summary>
+      <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: The Doorbell Analogy</strong><br/>
+          Instead of checking your front door every second (polling), you install a doorbell (<strong>Interrupt</strong>). When someone presses a key or a timer ticks, the CPU pauses what it's doing, saves its place (<code>FLAGS</code>, <code>CS</code>, <code>IP</code>), runs the <strong>Interrupt Service Routine (ISR)</strong>, and resumes cleanly with <code>IRET</code>!
+        </div>
+        <ul>
+          <li><strong>IVT (Interrupt Vector Table):</strong> Lives at physical address <code>0000:0000</code> and holds <strong>256 entries &times; 4 bytes = 1,024 bytes (1 KB)</strong>. Each 4-byte entry stores <code>Offset (2B) + Segment (2B)</code> of interrupt <code>n</code> at address <code>n &times; 4</code>.</li>
+          <li><strong><code>INT n</code> Execution:</strong> Pushes <code>FLAGS</code>, <code>CS</code>, <code>IP</code> (6 bytes), clears <code>IF</code> &amp; <code>TF</code>, and jumps to <code>IVT[n]</code>. <code>IRET</code> pops <code>IP</code>, <code>CS</code>, and <code>FLAGS</code>!</li>
+          <li><strong>Hardware vs. Software Interrupts:</strong> <code>IRQ0</code> (<code>INT 8h</code> Timer tick 18.2/sec), <code>IRQ1</code> (<code>INT 9h</code> Keyboard), <code>INT 10h</code> (BIOS Video), <code>INT 21h</code> (DOS Services—more logical view than BIOS).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="topic-card">
+      <summary>Video Memory (0xB800 Text &amp; Graphics), TSRs &amp; Multitasking</summary>
+      <div class="topic-body">
+        <div class="svg-box">
+          <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">VGA Text Mode (80 &times; 25 = 2,000 cells &times; 2 bytes = 4,000 bytes at 0xB800:0000)</text>
+            <rect x="60" y="36" width="280" height="44" rx="8" fill="#163250"/><text x="200" y="56" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Even Byte: ASCII Character</text><text x="200" y="71" text-anchor="middle" font-size="9" fill="#cbd5e1">e.g. 'A' = 0x41</text>
+            <rect x="360" y="36" width="300" height="44" rx="8" fill="#275bb0"/><text x="510" y="56" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Odd Byte: Attribute (B | BG | I | FG)</text><text x="510" y="71" text-anchor="middle" font-size="9" fill="#dbeafe">Bit 7=Blink · 6-4=Back · 3=Intensity · 2-0=Fore</text>
+            <text x="360" y="102" text-anchor="middle" font-size="9.5" fill="#475569">Byte offset formula: (row &times; 80 + col) &times; 2 · Graphics Mode: 1 memory location = 1 dot (pixel) · VESA VBE 2.0 = High-Res</text>
+          </svg>
+          <div class="svg-caption">Figure 5.1 — Text Mode Video Memory (0xB800) &amp; Attribute Byte Format</div>
+        </div>
+        <aside class="callout sidebox">
+          <div class="sidebox-tag">Past-Paper Sidebox · TSRs, Threads &amp; PCB Scheduler</div><br/>
+          • <strong>TSR (Terminate &amp; Stay Resident):</strong> Uses <code>INT 21h / AH=31h</code> to exit while keeping its code/ISR resident in RAM.<br/>
+          • <strong>Multitasking &amp; Threads:</strong> Thread creation can be <strong>dynamic</strong>; registration code initializes the <strong>PCB (Process Control Block)</strong> and adds it to a linked list so the <strong>scheduler</strong> gives each thread a CPU turn on timer ticks (<code>INT 8h</code>).
+        </aside>
+      </div>
+    </details>
+
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+      <a class="btn btn-outline" href="phase4.html">&larr; Phase 4: Stack &amp; Subroutines</a>
+      <a class="btn" href="test.html">Launch CS401 Exam Simulator &rarr;</a>
+    </div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
+</body>
+</html>
