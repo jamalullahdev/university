@@ -19,20 +19,6 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html" class="active">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
     <div class="phase-nav">
       <a href="phase1.html">Phase 1: Intro, Topologies &amp; OSI</a>
@@ -42,15 +28,14 @@
       <a href="phase5.html">Phase 5: Error, MAC &amp; Devices</a>
     </div>
 
-    <section class="hero">
-      <span class="tag tag-accent">Phase 2 · Full Textbook Depth</span>
+    <div class="page-head"><div class="eyebrow">Phase 2 · Full Textbook Depth</div>
       <h1>The Physics of Signals, Impairments &amp; Speed Limits</h1>
       <p>Learn every Physical-Layer formula, wave concept, impairment, and numerical problem with clean step-by-step equations (no prior physics needed).</p>
-    </section>
+    </div>
 
     <!-- LESSON 1 -->
     <section class="card lesson">
-      <h2>Lesson 1: Analog &amp; Digital Signals + Sine Wave Anatomy <span class="tag tag-imp">Important</span></h2>
+      <h2>Lesson 1: Analog &amp; Digital Signals + Sine Wave Anatomy</h2>
       <div class="qa-block">
         <h4>Data vs. Signals — Why Must Data Become a Signal?</h4>
         <p><strong>Analog Data</strong> refers to continuous information (like human voice or an analog clock with sweeping hands). <strong>Digital Data</strong> takes discrete values (like data in computer memory or a digital clock). Before any data can travel across a wire or air, it <strong>must be transformed into electromagnetic signals</strong>.<br/>
@@ -116,7 +101,7 @@
 
     <!-- LESSON 2 -->
     <section class="card lesson">
-      <h2>Lesson 2: Time/Frequency Domains, Bandwidth &amp; Baseband vs. Broadband <span class="tag tag-imp">Important</span></h2>
+      <h2>Lesson 2: Time/Frequency Domains, Bandwidth &amp; Baseband vs. Broadband</h2>
       <ul>
         <li><strong>Time-Domain Plot:</strong> Shows instantaneous amplitude with respect to time (phase is visible, frequency is inferred).</li>
         <li><strong>Frequency-Domain Plot:</strong> Horizontal axis is <strong>Frequency</strong>; vertical axis is <strong>Peak Amplitude</strong>. A complete pure sine wave is drawn as a <strong>single vertical spike</strong> at its frequency <i>f</i>!</li>
@@ -125,7 +110,7 @@
         <li><strong>Frequency Spectrum:</strong> The collection of all component frequencies a signal contains.</li>
         <li><strong>Bandwidth (<i>B</i>):</strong> The difference between the highest and lowest frequencies in a composite signal: <span class="formula"><i>B</i> = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub></span>.</li>
         <li><strong>Digital Signal as Composite Analog Signal:</strong> A digital signal is a composite analog signal with an <strong>infinite bandwidth</strong> (built from infinite odd harmonics). Higher available bandwidth produces sharper, more accurate digital pulses.</li>
-        <li><strong>Bit Interval vs. Bit Rate <span class="tag tag-imp">Moaaz Exam</span>:</strong> <strong>Bit Interval</strong> is the time required to send one single bit (in seconds, e.g., <span class="formula">1 / BitRate</span>). <strong>Bit Rate</strong> is the number of bits sent in 1 second (bps).</li>
+        <li><strong>Bit Interval vs. Bit Rate:</strong> <strong>Bit Interval</strong> is the time required to send one single bit (in seconds, e.g., <span class="formula">1 / BitRate</span>). <strong>Bit Rate</strong> is the number of bits sent in 1 second (bps).</li>
         <li><strong>Bit Rate (<i>N</i>) &amp; Bit Length:</strong> Bit rate is bits sent per second (bps). <span class="formula">Bit Length = Propagation Speed &times; Bit Duration</span>.</li>
         <li><strong>Baseband vs. Broadband Transmission:</strong>
           <br/>• <strong>Baseband Transmission:</strong> Sends a digital signal directly over a channel <em>without</em> changing it to an analog signal. Requires a <strong>low-pass channel</strong> (bandwidth starting near 0 Hz).
@@ -135,7 +120,7 @@
 
     <!-- LESSON 3 -->
     <section class="card lesson">
-      <h2>Lesson 3: Transmission Impairments ("A-D-N") <span class="tag tag-imp">Important</span></h2>
+      <h2>Lesson 3: Transmission Impairments ("A-D-N")</h2>
       <p>Signals travel through imperfect media, causing three impairments ("<strong>A-D-N</strong>"):</p>
       <div class="step-box">
         <div class="step-item">
@@ -167,7 +152,7 @@
 
     <!-- LESSON 4 -->
     <section class="card lesson">
-      <h2>Lesson 4: Data Rate Limits (Nyquist &amp; Shannon) &amp; Performance <span class="tag tag-imp">Exam Numericals</span></h2>
+      <h2>Lesson 4: Data Rate Limits (Nyquist &amp; Shannon) &amp; Performance</h2>
       <div class="qa-block">
         <h4>What is the difference between Nyquist and Shannon?</h4>
         <p>Data rate depends on 3 things: available <strong>Bandwidth (<i>B</i>)</strong>, <strong>Signal Levels (<i>L</i>)</strong>, and <strong>Channel Quality (Noise / SNR)</strong>. <strong>Nyquist</strong> gives the theoretical max bit rate for an ideal <em>noiseless</em> channel. <strong>Shannon</strong> gives the theoretical maximum capacity (<i>C</i>) for a real <em>noisy</em> channel. In practice, engineers use <strong>Shannon</strong> to find the max capacity <i>C</i>, and then <strong>Nyquist</strong> to calculate how many signal levels <i>L</i> are needed!</p>
@@ -204,5 +189,6 @@
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
 </body>
 </html>

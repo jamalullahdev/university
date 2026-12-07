@@ -19,20 +19,6 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html" class="active">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
     <div class="phase-nav">
       <a href="phase1.html">Phase 1: Intro, Topologies &amp; OSI</a>
@@ -42,15 +28,14 @@
       <a href="phase5.html">Phase 5: Error, MAC &amp; Devices</a>
     </div>
 
-    <section class="hero">
-      <span class="tag tag-accent">Phase 4 · Full Textbook Depth</span>
+    <div class="page-head"><div class="eyebrow">Phase 4 · Full Textbook Depth</div>
       <h1>Multiplexing, Transmission Media &amp; Network Switching</h1>
       <p>Complete theory and visual intuition for sharing high-bandwidth links, wired &amp; wireless transmission media, and Circuit vs. Packet Switching.</p>
-    </section>
+    </div>
 
     <!-- LESSON 1 -->
     <section class="card lesson">
-      <h2>Lesson 1: Multiplexing &amp; Spread Spectrum <span class="tag tag-imp">Important</span></h2>
+      <h2>Lesson 1: Multiplexing &amp; Spread Spectrum</h2>
       <div class="qa-block">
         <h4>Why do we need Multiplexing?</h4>
         <p>When a link (like an optical fiber or coaxial trunk) has far more bandwidth than one user needs, leaving it to a single user wastes capacity. <strong>Multiplexing</strong> is the set of techniques that allow simultaneous transmission of multiple signals across a single data link. A <strong>Multiplexer (MUX)</strong> combines <i>n</i> input lines into 1 link (many-to-one); a <strong>Demultiplexer (DEMUX)</strong> separates them back at the receiver (one-to-many).</p>
@@ -84,7 +69,7 @@
 
     <!-- LESSON 2 -->
     <section class="card lesson">
-      <h2>Lesson 2: Transmission Media — Layer 0 <span class="tag tag-imp">Important</span></h2>
+      <h2>Lesson 2: Transmission Media — Layer 0</h2>
       <p>Transmission media sit <strong>below the Physical Layer</strong> (often called <strong>Layer 0</strong>). They are divided into <strong>Guided (Wired)</strong> and <strong>Unguided (Wireless)</strong> media.</p>
 
       <h3>Guided Media (Wired Cables)</h3>
@@ -92,7 +77,7 @@
         <tr><th>Medium</th><th>Structure &amp; Why It Works</th><th>Categories / Connectors / Exam Facts</th></tr>
         <tr><td><strong>Twisted-Pair (UTP &amp; STP)</strong></td><td>Two insulated copper wires twisted together in a spiral. <em>Why twisted?</em> Twisting guarantees both wires face equal interference from external noise/crosstalk, which cancels out!</td><td><strong>UTP</strong> (Unshielded) Categories: Cat 3, Cat 5, Cat 5e, Cat 6, Cat 7. <strong>STP</strong> adds metal foil/braided shield (bulkier, pricier). Connector: <strong>RJ-45</strong>.</td></tr>
         <tr><td><strong>Coaxial Cable</strong></td><td>Central copper core + insulator + braided outer conductor (shield) + plastic jacket. Carries higher frequencies than twisted-pair.</td><td><strong>RG-59</strong> (75 &Omega;, Cable TV), <strong>RG-58</strong> (50 &Omega;, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 &Omega;, Thick Ethernet / 10Base5). Connectors: <strong>BNC, BNC-T, Terminator</strong>.</td></tr>
-        <tr><td><strong>Fiber-Optic Cable</strong> <span class="tag tag-imp">Exam</span></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. Light reflects down the core via <strong>Total Internal Reflection (Snell's Law)</strong> when angle of incidence &gt; critical angle.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces, higher distortion), Multimode Graded-Index (smooth density), Single-Mode (narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</td></tr>
+        <tr><td><strong>Fiber-Optic Cable</strong></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. Light reflects down the core via <strong>Total Internal Reflection (Snell's Law)</strong> when angle of incidence &gt; critical angle.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces, higher distortion), Multimode Graded-Index (smooth density), Single-Mode (narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</td></tr>
       </table>
 
       <h3>Unguided Media (Wireless Propagation)</h3>
@@ -132,5 +117,6 @@
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
 </body>
 </html>

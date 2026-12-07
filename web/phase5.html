@@ -13,20 +13,6 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html" class="active">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
     <div class="phase-nav">
       <a href="phase1.html">Phase 1: Intro &amp; OSI</a>
@@ -36,14 +22,13 @@
       <a href="phase5.html" class="active">Phase 5: Error, MAC &amp; Devices</a>
     </div>
 
-    <section class="hero">
-      <div class="hero-kicker">Phase 5 · Past-Paper Crossover Mastery</div>
+    <div class="page-head"><div class="eyebrow">Phase 5 · Past-Paper Crossover Mastery</div>
       <h1>Error Control, Data-Link MAC, Ethernet, SONET &amp; Connecting Devices</h1>
       <p>Every high-frequency Data-Link, MAC, Wireless LAN, Broadband Access, and Device question that appears in VU CS601 past-paper compilations—explained clearly from zero.</p>
-    </section>
+    </div>
 
     <section class="card lesson">
-      <h2>1. Error Detection vs. Correction &amp; Framing <span class="tag tag-imp">High-Yield</span></h2>
+      <h2>1. Error Detection vs. Correction &amp; Framing</h2>
       <div class="qa-block">
         <h4>Error Detection vs. Error Correction (Exact Past-Paper Answer)</h4>
         <p>• <strong>Error Detection:</strong> We only check <em>if</em> any error occurred (Yes or No)—we don't care how many bits flipped or where. A single-bit error is treated the same as a burst error.<br/>
@@ -61,18 +46,18 @@
     </section>
 
     <section class="card lesson">
-      <h2>2. Media Access Control (MAC): Who Talks Next? <span class="tag tag-imp">High-Yield</span></h2>
+      <h2>2. Media Access Control (MAC): Who Talks Next?</h2>
       <p>When multiple computers share one wire or Wi-Fi channel, they need rules so their signals don't collide:</p>
       <table>
         <tr><th>Family</th><th>Protocols</th><th>How It Works &amp; Exam Facts</th></tr>
         <tr><td><strong>Random Access</strong></td><td><strong>ALOHA, Slotted ALOHA, CSMA/CD, CSMA/CA</strong></td><td>No station is boss; stations transmit whenever ready.<br/>• <strong>Pure ALOHA:</strong> Vulnerable time = <span class="formula">2 &times; <i>T<sub>fr</sub></i></span>.<br/>• <strong>Slotted ALOHA:</strong> Stations can only send at the start of a time slot; vulnerable time = <span class="formula"><i>T<sub>fr</sub></i></span>.<br/>• <strong>CSMA/CD:</strong> Used in wired Ethernet (detects collisions).<br/>• <strong>CSMA/CA:</strong> Invented for <strong>Wireless Networks (Wi-Fi)</strong>; avoids collisions using <strong>Interframe Space (IFS)</strong>, <strong>Contention Window</strong>, and <strong>Acknowledgements (ACK)</strong> + <strong>RTS/CTS</strong>.</td></tr>
-        <tr><td><strong>Controlled Access</strong> <span class="tag tag-imp">Exam</span></td><td><strong>Reservation, Polling, Token Passing</strong></td><td>Stations consult each other to decide who sends.<br/>• <strong>Polling:</strong> Works with a <strong>Primary station</strong> and <strong>Secondary stations</strong>; all data exchanges go through the primary device (Primary sends <em>Poll</em> or <em>Select</em>).<br/>• <strong>Token Passing:</strong> Stations pass a special frame (token); only the token holder can transmit.</td></tr>
+        <tr><td><strong>Controlled Access</strong></td><td><strong>Reservation, Polling, Token Passing</strong></td><td>Stations consult each other to decide who sends.<br/>• <strong>Polling:</strong> Works with a <strong>Primary station</strong> and <strong>Secondary stations</strong>; all data exchanges go through the primary device (Primary sends <em>Poll</em> or <em>Select</em>).<br/>• <strong>Token Passing:</strong> Stations pass a special frame (token); only the token holder can transmit.</td></tr>
         <tr><td><strong>Channelization</strong></td><td><strong>FDMA, TDMA, CDMA</strong></td><td>Channel bandwidth is shared by frequency (FDMA), time slots (TDMA), or unique codes (CDMA).</td></tr>
       </table>
     </section>
 
     <section class="card lesson">
-      <h2>3. Ethernet, Wireless LAN (802.11), SONET &amp; Cable Access <span class="tag tag-imp">High-Yield</span></h2>
+      <h2>3. Ethernet, Wireless LAN (802.11), SONET &amp; Cable Access</h2>
       <ul>
         <li><strong>Ethernet Generations &amp; Speeds:</strong>
           <br/>• <strong>Standard Ethernet (10 Mbps):</strong> <strong>10Base5</strong> (Thick Ethernet, RG-11 coaxial, Bus), <strong>10Base2</strong> (Thin Ethernet, RG-58 coaxial, Bus), <strong>10Base-T</strong> (Twisted-pair, Star with Hub), <strong>10Base-F</strong> (Fiber). Efficiency formula: <span class="formula">Efficiency = <span class="frac"><span class="num">1</span><span class="den">1 + 6.4<i>a</i></span></span></span> where <i>a</i> = Propagation delay / Transmission delay.
@@ -88,7 +73,7 @@
     </section>
 
     <section class="card lesson">
-      <h2>4. Connecting Devices, Switch Loops &amp; VLANs <span class="tag tag-imp">High-Yield</span></h2>
+      <h2>4. Connecting Devices, Switch Loops &amp; VLANs</h2>
       <table>
         <tr><th>Device</th><th>OSI Layers</th><th>What It Does</th></tr>
         <tr><td><strong>Repeater / Hub</strong></td><td><strong>Layer 1 (Physical)</strong></td><td>Regenerates weak electrical/optical signals; Hub broadcasts bits to all ports (no filtering).</td></tr>
@@ -105,5 +90,6 @@
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
 </body>
 </html>

@@ -17,20 +17,6 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html" class="active">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
     <section class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
       <div>
@@ -180,7 +166,6 @@
       const item = simPaper[simIdx];
       simMain.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span class="tag tag-accent">Question ${simIdx + 1} of ${simPaper.length}</span>
           <button class="btn btn-outline" id="flagBtn" style="padding:4px 10px; font-size:0.78rem;">${simFlags[simIdx] ? 'Unflag' : 'Flag for Review'}</button>
         </div>
         <h3 style="margin-top:0;">${item.q}</h3>
@@ -239,7 +224,7 @@
       const pct = Math.round((score / simPaper.length) * 100);
       simReport.innerHTML = `
         <div class="card">
-          <h2>Exam Result: ${score} / ${simPaper.length} (${pct}%) <span class="tag ${pct >= 60 ? 'tag-tip' : 'tag-imp'}">${pct >= 60 ? 'Strong Pass' : 'Needs Review'}</span></h2>
+          <h2>Exam Result: ${score} / ${simPaper.length} (${pct}%)</h2>
           <table>
             <tr><th>Phase</th><th>Score</th></tr>
             ${[1,2,3,4].map(p => `<tr><td>Phase ${p}</td><td>${byPhase[p][0]} / ${byPhase[p][1]}</td></tr>`).join('')}
@@ -277,7 +262,7 @@
         const card = document.createElement('div');
         card.className = 'card';
         card.style.marginBottom = '12px';
-        card.innerHTML = `<div style="margin-bottom:8px;"><span class="tag tag-accent">Phase ${m.p}</span> <span class="tag">${m.src}</span> <strong style="display:block; margin-top:6px;">Q${idx + 1}. ${m.q}</strong></div>`;
+        card.innerHTML = `<div style="margin-bottom:8px;"> <strong style="display:block; margin-top:6px;">Q${idx + 1}. ${m.q}</strong></div>`;
         const exp = document.createElement('div');
         exp.className = 'callout tip';
         exp.style.display = 'none';
@@ -326,7 +311,7 @@
         card.style.marginBottom = '12px';
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div><span class="tag tag-imp">${s.m}</span> <strong>Q${i + 1}. ${s.q}</strong></div>
+            <div> <strong>Q${i + 1}. ${s.q}</strong></div>
             <button class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;">Show Answer</button>
           </div>
           <div class="callout" style="display:none; margin-top:10px;">${s.a}</div>`;
@@ -343,5 +328,6 @@
     subjSearch.addEventListener('input', renderSubjs);
     renderSubjs();
   </script>
+  <script src="shell.js"></script>
 </body>
 </html>

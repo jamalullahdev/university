@@ -3,89 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — CS601 Data Communication Exam Mastery</title>
+  <title>VU PrepHub — CS601 Exam Dashboard</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">VU</span>
-        <span>VU <span class="sub">PrepHub</span></span>
-      </a>
-      <nav class="nav">
-        <a href="index.html" class="active">Study Plan</a>
-        <a href="phases.html">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">Virtual University · CS601 Data Communication</div>
-      <h1>Choose Your Exam Preparation Track</h1>
-      <p>Designed specifically for VU students preparing for midterms—whether you are starting from zero and need deep conceptual clarity, or revising rapidly right before your exam.</p>
-      <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
-      <small id="progressLabel" style="color:var(--muted)">0 of 5 phases completed</small>
-    </section>
-
-    <div class="grid grid-2" style="margin-bottom:22px;">
-      <div class="card">
-        <span class="tag tag-accent">Category 1 · Deep Learning</span>
-        <h2 style="margin-top:10px;">Full Detailed Study (Zero to Hero)</h2>
-        <p style="color:var(--muted);">Step-by-step beginner explanations across 5 structured phases. Covers why each concept exists, visual diagrams, worked numericals, and every detail behind past-paper questions.</p>
-        <a class="btn" href="phases.html">Start Full Detailed Track &rarr;</a>
-      </div>
-
-      <div class="card">
-        <span class="tag tag-tip">Category 2 · Rapid Revision</span>
-        <h2 style="margin-top:10px;">Comprehensive Short-Time Exam Prep</h2>
-        <p style="color:var(--muted);">Sequenced high-efficiency revision for students with limited time. Condenses all 5 phases into exact definitions, comparison tables, numerical traps, and direct past-paper triggers.</p>
-        <a class="btn" href="fast-track.html">Open Short-Time Prep &rarr;</a>
-      </div>
+    <div class="page-head">
+      <div class="eyebrow">CS601 · Data Communication · Midterm Workspace</div>
+      <h1>Study Dashboard</h1>
+      <p>Follow the sequenced 5-phase path below, switch between Full Detailed lessons and Short-Time Revision, or test yourself directly with past-paper questions.</p>
     </div>
 
-    <div class="grid grid-2" style="margin-bottom:22px;">
-      <div class="card">
-        <h3>Exam Format &amp; Weightage</h3>
-        <table>
-          <tr><th>Component</th><th>Details</th></tr>
-          <tr><td><strong>Time &amp; Total Marks</strong></td><td>50 Minutes · 30 Marks</td></tr>
-          <tr><td><strong>Objective Section</strong></td><td>18–22 MCQs (1 mark each) — heavily sourced from past papers</td></tr>
-          <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — crisp definitions &amp; quick numericals</td></tr>
-          <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, modulation, Shannon/Nyquist</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>Essential Study Tools</h3>
-        <p style="color:var(--muted); margin-top:0;">Pair either study category with these core exam tools:</p>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <a class="btn btn-outline" href="glossary.html">Complete Glossary (90+ Terms, Devices &amp; Abbreviations)</a>
-          <a class="btn btn-outline" href="cheatsheet.html">Printable Formula &amp; Memory Sheet</a>
-          <a class="btn" href="test.html">Launch Exam Simulator (206 MCQs + 90 Subjectives)</a>
+    <!-- 4 Glassmorphic Dashboard Stat Cards (CRM Style) -->
+    <section class="dashboard-summary">
+      <a class="stat-card" href="phases.html">
+        <span>Full Detailed Track</span>
+        <strong>5 Phases</strong>
+        <small>Step-by-step beginner lessons</small>
+      </a>
+      <a class="stat-card" href="fast-track.html">
+        <span>Short-Time Revision</span>
+        <strong>Rapid</strong>
+        <small>High-efficiency exam tables</small>
+      </a>
+      <a class="stat-card" href="test.html">
+        <span>Past-Paper Bank</span>
+        <strong>296 Qs</strong>
+        <small>206 MCQs · 90 Subjectives</small>
+      </a>
+      <a class="stat-card" href="glossary.html">
+        <span>Concept Dictionary</span>
+        <strong>92 Terms</strong>
+        <small>Definitions &amp; abbreviations</small>
+      </a>
+    </section>
+
+    <div class="grid grid-2">
+      <!-- Left Panel: Sequenced Learning Path -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Sequenced Learning Path</h2>
+            <small id="progressLabel" style="color:var(--muted);">0 of 5 phases completed</small>
+          </div>
+          <a class="btn btn-outline" href="phases.html" style="padding:6px 12px; font-size:0.8rem;">View All</a>
         </div>
-      </div>
-    </div>
+        <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
+        <div id="phaseList" style="margin-top:10px;"></div>
+      </section>
 
-    <section class="card">
-      <h2>5-Phase Mastery Checklist</h2>
-      <div id="phaseList" class="grid grid-2"></div>
-    </section>
+      <!-- Right Panel: Study Categories & Exam Structure -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>How to Use This Workspace</h2>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>1. Full Detailed Track</strong><br/>
+          Start here if you are learning a topic from zero. Extra numericals and deep notes stay neatly tucked inside expandable sections so you stay focused.
+          <div style="margin-top:8px;"><a class="btn" href="phase1.html" style="padding:6px 12px; font-size:0.8rem;">Start Phase 1 &rarr;</a></div>
+        </div>
+        <div class="callout tip">
+          <strong>2. Short-Time Exam Prep</strong><br/>
+          Short on time before the exam? Review all 5 phases in clean, sequenced tables containing only tested distinctions, equations, and triggers.
+          <div style="margin-top:8px;"><a class="btn btn-outline" href="fast-track.html" style="padding:6px 12px; font-size:0.8rem;">Open Short-Time Prep &rarr;</a></div>
+        </div>
+
+        <details class="deep-box">
+          <summary>VU Midterm Exam Pattern (30 Marks · 50 Minutes)</summary>
+          <div class="deep-body">
+            <table style="margin:0;">
+              <tr><td><strong>Objective MCQs</strong></td><td>18–22 MCQs (1 mark each) — heavily repeated from past papers</td></tr>
+              <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — definitions &amp; quick math</td></tr>
+              <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, Shannon/Nyquist</td></tr>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
 
+  <script src="shell.js"></script>
   <script>
     const phases = [
-      { id: 'p1', title: 'Phase 1: Foundations, Topologies & 7-Layer OSI', desc: 'Distributed processing, 5 components, S-S-T, DAT-J, Simplex/Half/Full, Mesh/Star/Bus/Ring, De facto vs De jure, 7 OSI layers & Encapsulation.', link: 'phase1.html' },
-      { id: 'p2', title: 'Phase 2: Signals, Impairments & Channel Limits', desc: 'Sine waves, T=1/f, wavelength, bit interval vs bit rate, spectrum vs bandwidth, attenuation (dB), T-I-C-I noise, Nyquist & Shannon, Latency & BDP.', link: 'phase2.html' },
-      { id: 'p3', title: 'Phase 3: Line Coding, PCM & Carrier Modulation', desc: 'Baud vs Bit rate, NRZ-L/I, RZ, Manchester, AMI, B8ZS/HDB3, 4B/5B, PCM, DTE/DCE, ASK/FSK/PSK/QAM, Constellation numericals, AM vs FM vs PM.', link: 'phase3.html' },
-      { id: 'p4', title: 'Phase 4: Multiplexing, Media & Network Switching', desc: 'FDM (G-S-M-J), WDM, Sync vs Stat TDM, FHSS/DSSS, UTP/STP/Coax/Fiber (Snell\'s Law), Radio/Microwave/IR, Circuit vs Datagram vs Virtual Circuit.', link: 'phase4.html' },
-      { id: 'p5', title: 'Phase 5: Error Control, MAC, Ethernet & Devices', desc: 'Error detection vs correction, Parity/CRC, Framing, Stop-and-Wait, HDLC, ALOHA, CSMA/CD & CA, Polling/Token, 10Base5/2/T, 802.11, SONET, Hub/Switch/Router/VLAN.', link: 'phase5.html' }
+      { id: 'p1', title: 'Phase 1 · Foundations, Topologies & 7-Layer OSI', link: 'phase1.html' },
+      { id: 'p2', title: 'Phase 2 · Signals, Impairments & Channel Limits', link: 'phase2.html' },
+      { id: 'p3', title: 'Phase 3 · Line Coding, PCM & Carrier Modulation', link: 'phase3.html' },
+      { id: 'p4', title: 'Phase 4 · Multiplexing, Media & Switching', link: 'phase4.html' },
+      { id: 'p5', title: 'Phase 5 · Error Control, MAC, Ethernet & Devices', link: 'phase5.html' }
     ];
     const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
     const container = document.getElementById('phaseList');
@@ -95,20 +101,15 @@
       let done = 0;
       phases.forEach(p => {
         if (saved[p.id]) done++;
-        const div = document.createElement('div');
-        div.className = 'card';
-        div.style.padding = '14px 16px';
-        div.style.boxShadow = 'none';
-        div.innerHTML = `
-          <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
-            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="margin-top:4px; transform:scale(1.1);" />
-            <div>
-              <strong>${p.title}</strong>
-              <p style="margin:4px 0 8px; font-size:0.86rem; color:var(--muted);">${p.desc}</p>
-              <a href="${p.link}" style="font-size:0.84rem; color:var(--accent); text-decoration:none; font-weight:600;">Open Detailed Lesson &rarr;</a>
-            </div>
-          </label>`;
-        container.appendChild(div);
+        const row = document.createElement('div');
+        row.className = 'module-row';
+        row.innerHTML = `
+          <label style="display:flex; gap:10px; align-items:center; cursor:pointer; font-size:0.9rem; font-weight:600;">
+            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="transform:scale(1.1);" />
+            <span>${p.title}</span>
+          </label>
+          <a href="${p.link}">Open &rarr;</a>`;
+        container.appendChild(row);
       });
       const pct = Math.round((done / phases.length) * 100);
       document.getElementById('planProgress').style.width = pct + '%';

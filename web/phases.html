@@ -3,72 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — Learning Phases</title>
+  <title>VU PrepHub — Full Detailed Study</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">VU</span>
-        <span>VU <span class="sub">PrepHub</span></span>
-      </a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html" class="active">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">CS601 · Complete Topic Curriculum</div>
-      <h1>5-Phase Visual Learning Path</h1>
-      <p>Every concept tested in VU CS601 exams is organized cleanly by topic—no confusing module numbers, zero skipped past-paper topics, and complete beginner explanations.</p>
-    </section>
+    <div class="page-head">
+      <div class="eyebrow">Category 1 · Full Detailed Study</div>
+      <h1>5-Phase Sequenced Curriculum</h1>
+      <p>Start with Phase 1 and move sequentially through Phase 5. Every concept is taught from scratch with visual diagrams and expandable deep-dives.</p>
+    </div>
 
     <div class="grid grid-2">
-      <div class="card">
-        <span class="tag tag-accent">Phase 1</span>
-        <h2 style="margin-top:8px;">Foundations, Topologies &amp; 7-Layer OSI</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Distributed processing, 5 components, S-S-T, DAT-J &amp; Jitter, Simplex/Half/Full-Duplex, Mesh/Star/Bus/Ring math, <em>De facto</em> vs. <em>De jure</em> standards, and a full step-by-step walkthrough of the 7-layer OSI encapsulation system.</p>
+      <div class="panel">
+        <div class="meta-label">Phase 01</div>
+        <h2 style="margin-top:4px;">Foundations, Topologies &amp; 7-Layer OSI</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Data communication components, protocol rules, Jitter, distributed processing, physical topologies, standards, and a full step-by-step walkthrough of the 7-layer encapsulation model.</p>
         <a class="btn" href="phase1.html">Open Phase 1 &rarr;</a>
       </div>
 
-      <div class="card">
-        <span class="tag tag-accent">Phase 2</span>
-        <h2 style="margin-top:8px;">Signals, Impairments &amp; Channel Limits</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Analog vs. digital signals, sine waves, bit interval vs. bit rate, frequency spectrum vs. bandwidth, Baseband vs. Broadband, Attenuation (dB), Distortion, T-I-C-I noise, and Nyquist &amp; Shannon numericals.</p>
+      <div class="panel">
+        <div class="meta-label">Phase 02</div>
+        <h2 style="margin-top:4px;">Signals, Impairments &amp; Channel Limits</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Analog vs. digital signals, sine wave anatomy, bit interval vs. bit rate, spectrum vs. bandwidth, Baseband vs. Broadband, impairments, Nyquist &amp; Shannon limits, and BDP.</p>
         <a class="btn" href="phase2.html">Open Phase 2 &rarr;</a>
       </div>
 
-      <div class="card">
-        <span class="tag tag-accent">Phase 3</span>
-        <h2 style="margin-top:8px;">Line Coding, PCM &amp; Carrier Modulation</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Baud vs. bit rate, NRZ-L/I, RZ, Manchester, AMI, 4B/5B, B8ZS &amp; HDB3 scrambling, PCM 3-step digitization, DTE vs. DCE, ASK/FSK/PSK/QAM, 4-QAM vs. 8-QAM, constellation coordinate math, and AM vs. FM vs. PM.</p>
+      <div class="panel">
+        <div class="meta-label">Phase 03</div>
+        <h2 style="margin-top:4px;">Line Coding, PCM &amp; Carrier Modulation</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Baud vs. bit rate, NRZ-L/I, RZ, Manchester, AMI, 4B/5B, B8ZS &amp; HDB3 scrambling, PCM digitization, DTE/DCE, ASK/FSK/PSK/QAM, constellation coordinates, and AM/FM/PM.</p>
         <a class="btn" href="phase3.html">Open Phase 3 &rarr;</a>
       </div>
 
-      <div class="card">
-        <span class="tag tag-accent">Phase 4</span>
-        <h2 style="margin-top:8px;">Multiplexing, Media &amp; Switching</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">FDM (G-S-M-J hierarchy), WDM, Sync vs. Statistical TDM, FHSS/DSSS spread spectrum, UTP/STP/Coax (RG-59/58/11 &amp; BNC), Fiber-Optic (Snell's Law), Radio/Microwaves/IR, and Circuit vs. Datagram vs. Virtual Circuit.</p>
+      <div class="panel">
+        <div class="meta-label">Phase 04</div>
+        <h2 style="margin-top:4px;">Multiplexing, Media &amp; Switching</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">FDM hierarchy, WDM, Sync vs. Statistical TDM, FHSS/DSSS, UTP/STP, Coaxial, Fiber-Optic (Snell's Law), wireless bands, and Circuit vs. Datagram vs. Virtual-Circuit switching.</p>
         <a class="btn" href="phase4.html">Open Phase 4 &rarr;</a>
       </div>
 
-      <div class="card">
-        <span class="tag tag-imp">Phase 5 · Past-Paper Crossover</span>
-        <h2 style="margin-top:8px;">Error Control, MAC, Ethernet &amp; Devices</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Error detection vs. correction, Parity &amp; CRC, variable-sized framing, HDLC (I/S/U frames), ALOHA, CSMA/CD &amp; CA, Polling/Reservation/Token Passing, 10Base5/2/T, IEEE 802.11, SONET, DSL/Cable (CM/CMTS), Hubs/Switches/Routers/VLANs.</p>
+      <div class="panel">
+        <div class="meta-label">Phase 05</div>
+        <h2 style="margin-top:4px;">Error Control, MAC, Ethernet &amp; Devices</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Error detection vs. correction, Parity &amp; CRC, framing, HDLC, ALOHA, CSMA/CD &amp; CA, Polling/Token Passing, Ethernet standards, 802.11 Wi-Fi, SONET, and Hubs/Switches/Routers/VLANs.</p>
         <a class="btn" href="phase5.html">Open Phase 5 &rarr;</a>
       </div>
     </div>
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
 </body>
 </html>

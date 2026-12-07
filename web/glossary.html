@@ -7,26 +7,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-            <nav class="nav">
-        <a href="index.html">Study Plan</a>
-        <a href="phases.html">Full Detailed</a>
-        <a href="fast-track.html">Short-Time Prep</a>
-        <a href="glossary.html" class="active">Glossary</a>
-        <a href="cheatsheet.html">Formula Sheet</a>
-        <a href="test.html">Exam Simulator</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">Complete Reference Dictionary</div>
+    <div class="page-head"><div class="eyebrow">Complete Reference Dictionary</div>
       <h1>CS601 Comprehensive Glossary (90+ Terms &amp; Abbreviations)</h1>
       <p>Every concept, standard, protocol, layer, device, and abbreviation tested across VU CS601 handouts and past papers.</p>
-    </section>
+    </div>
 
     <div class="card">
       <input type="text" id="glossarySearch" class="search-input" placeholder="Search any term, concept, device, or abbreviation..." />
@@ -172,7 +157,7 @@
       filtered.forEach(item => {
         const tr = document.createElement('tr');
         const catLabel = item.c === 'abbr' ? 'Abbreviation' : item.c === 'device' ? 'Device / Media' : 'Concept';
-        tr.innerHTML = `<td><strong>${item.t}</strong> ${item.imp ? '<span class="tag tag-imp">Exam</span>' : ''}</td><td>${catLabel}</td><td>${item.d}</td>`;
+        tr.innerHTML = `<td><strong>${item.t}</strong> ${item.imp ? '' : ''}</td><td>${catLabel}</td><td>${item.d}</td>`;
         body.appendChild(tr);
       });
     }
@@ -188,5 +173,6 @@
     });
     render();
   </script>
+  <script src="shell.js"></script>
 </body>
 </html>
