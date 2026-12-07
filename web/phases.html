@@ -22,9 +22,9 @@
 
   <main class="container">
     <section class="hero">
-      <span class="badge badge-blue">Complete Theory + Visuals</span>
+      <span class="badge badge-blue">Complete Theory + Granular MCQ Facts</span>
       <h1>Phased Study Notes (Modules 001–123)</h1>
-      <p>Switch between phases below. Topics marked <span class="badge badge-imp">Important</span> appear repeatedly in VU CS601 midterm past papers.</p>
+      <p>Expanded with exact handout facts, sub-details, standards, connectors, frequency bands, and numbers frequently asked in VU CS601 random MCQs. Topics marked <span class="badge badge-imp">Important</span> are high-frequency past-paper targets.</p>
     </section>
 
     <div class="tabs">
@@ -37,64 +37,68 @@
     <!-- PHASE 1 -->
     <section id="phase1" class="tab-panel active">
       <div class="card" style="margin-bottom:16px;">
-        <h2>1. Data Communication Fundamentals <span class="badge badge-imp">Important</span></h2>
+        <h2>1. Data Communication Fundamentals (Modules 001–006) <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Telecommunication:</strong> Communication at a distance (<em>tele</em> = Greek for "far"). <strong>Data:</strong> Information presented in whatever form is agreed upon by the parties creating and using it.</p>
         <div class="callout tip"><strong>Memory Hook — 5 Components ("My Sister Reads Many Pages"):</strong> Message, Sender, Receiver, Transmission Medium, Protocol.</div>
-        <div class="callout"><strong>4 Effectiveness Characteristics ("DAT-J"):</strong> <strong>D</strong>elivery (correct destination), <strong>A</strong>ccuracy (unaltered), <strong>T</strong>imeliness (real-time), <strong>J</strong>itter (variation in packet arrival time).</div>
-        <p><strong>Protocol Elements ("S-S-T"):</strong> <em>Syntax</em> (structure/format), <em>Semantics</em> (meaning of bits), <em>Timing</em> (when &amp; how fast to send).</p>
+        <div class="callout"><strong>4 Effectiveness Characteristics ("DAT-J"):</strong> <strong>D</strong>elivery (correct destination), <strong>A</strong>ccuracy (unaltered), <strong>T</strong>imeliness (real-time), <strong>J</strong>itter (variation in packet arrival time — causes choppy audio/video).</div>
+        <p><strong>Protocol Elements ("S-S-T"):</strong> <em>Syntax</em> (structure/format of bits), <em>Semantics</em> (meaning of each bit section), <em>Timing</em> (when &amp; how fast to send).</p>
+
+        <h3>5 Data Representation Forms (Common MCQ Details)</h3>
+        <ul>
+          <li><strong>Text:</strong> Represented as bit patterns; <strong>Unicode</strong> uses <strong>32 bits</strong> (covers all languages); <strong>ASCII</strong> is the first 127 characters of Unicode.</li>
+          <li><strong>Numbers:</strong> Converted <strong>directly to binary</strong> (not ASCII) to simplify math operations.</li>
+          <li><strong>Images:</strong> Matrix of <strong>pixels</strong> (picture elements); color represented by <strong>RGB</strong> (Red-Green-Blue) or <strong>YCM</strong> (Yellow-Cyan-Magenta).</li>
+          <li><strong>Audio:</strong> Continuous (analog) sound waves. <strong>Video:</strong> Continuous entity or sequence of image frames.</li>
+        </ul>
+
         <table>
-          <tr><th>Data Flow Mode</th><th>Direction</th><th>Example</th></tr>
-          <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>Unidirectional (1-way only)</td><td>Keyboard → Monitor</td></tr>
-          <tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, 1 at a time</td><td>Walkie-Talkie</td></tr>
-          <tr><td><strong>Full-Duplex</strong></td><td>Bidirectional simultaneously</td><td>Telephone network</td></tr>
+          <tr><th>Data Flow Mode</th><th>Direction</th><th>Key Detail &amp; Example</th></tr>
+          <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>Unidirectional (1-way only)</td><td>Entire capacity used by sender (Keyboard → Monitor)</td></tr>
+          <tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, 1 at a time</td><td>Entire capacity used by whichever station is transmitting (Walkie-Talkie)</td></tr>
+          <tr><td><strong>Full-Duplex</strong></td><td>Bidirectional simultaneously</td><td>Capacity shared between both directions (Telephone network)</td></tr>
         </table>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h2>2. Physical Topologies &amp; Networks <span class="badge badge-imp">Important</span></h2>
-        <p><strong>Network Criteria ("P-R-S"):</strong> Performance (transit + response time), Reliability (failure frequency &amp; recovery), Security.</p>
-        <p><strong>Connection Types:</strong> <em>Point-to-Point</em> (dedicated link between 2 devices) vs. <em>Multipoint</em> (shared spatially or temporally).</p>
+        <h2>2. Networks, Topologies &amp; Standards (Modules 007–017) <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Network Criteria ("P-R-S"):</strong> <strong>P</strong>erformance (measured by <em>transit time</em> &amp; <em>response time</em>), <strong>R</strong>eliability (failure frequency &amp; recovery time), <strong>S</strong>ecurity (unauthorized access &amp; recovery policies).</p>
+        <p><strong>Connection Types:</strong> <em>Point-to-Point</em> (dedicated link between 2 devices) vs. <em>Multipoint (Multidrop)</em> (more than 2 devices share 1 link <strong>spatially</strong> or <strong>temporally</strong>).</p>
         <table>
-          <tr><th>Topology</th><th>Full-Duplex Links</th><th>I/O Ports/Device</th><th>Key Trade-off</th></tr>
-          <tr><td><strong>Mesh</strong></td><td class="formula">n(n - 1) / 2</td><td class="formula">n - 1</td><td>Highest fault tolerance &amp; privacy; expensive cabling</td></tr>
-          <tr><td><strong>Star</strong></td><td class="formula">n</td><td class="formula">1</td><td>Easy to manage; <strong>Hub = single point of failure</strong></td></tr>
-          <tr><td><strong>Bus</strong></td><td class="formula">1 backbone + n drops</td><td class="formula">1</td><td>Less cable; backbone break stops entire network</td></tr>
-          <tr><td><strong>Ring</strong></td><td class="formula">n</td><td class="formula">2</td><td>Simple fault isolation; 1 break disables unidirectional ring</td></tr>
+          <tr><th>Topology</th><th>Full-Duplex Links</th><th>I/O Ports/Device</th><th>Granular Handout Facts</th></tr>
+          <tr><td><strong>Mesh</strong></td><td class="formula">n(n - 1) / 2</td><td class="formula">n - 1</td><td>Simplex links = <span class="formula">n(n-1)</span>. Highest fault tolerance &amp; privacy; used in WAN backbones.</td></tr>
+          <tr><td><strong>Star</strong></td><td class="formula">n</td><td class="formula">1</td><td>Devices talk only via central <strong>Hub/Controller</strong> (= single point of failure).</td></tr>
+          <tr><td><strong>Bus</strong></td><td class="formula">1 backbone + n drops</td><td class="formula">1</td><td>Uses <strong>drop lines</strong> &amp; <strong>taps</strong>; needs <strong>terminators</strong> at ends to prevent signal reflection.</td></tr>
+          <tr><td><strong>Ring</strong></td><td class="formula">n</td><td class="formula">2</td><td>Each device has a <strong>repeater</strong> to regenerate signal; 1 break disables unidirectional ring.</td></tr>
         </table>
-        <p><strong>Internet Standards:</strong> <em>De facto</em> ("by fact" — widespread use) vs. <em>De jure</em> ("by law" — officially legislated). Key bodies: ISOC, IAB, IETF (RFCs), IRTF, ICANN.</p>
+        <ul>
+          <li><strong>LAN:</strong> Privately owned, few km, hosts have unique addresses. <strong>MAN:</strong> Covers a town/city (e.g., cable TV). <strong>WAN:</strong> Spans country/world; connects <em>connecting devices</em> (switches/routers/modems) — <em>Point-to-Point WAN</em> vs <em>Switched WAN</em>.</li>
+          <li><strong>Internet History &amp; Standards:</strong> <strong>ARPANET</strong> (1969, first packet-switched network); TCP/IP adopted (1983). Standards: <em>De facto</em> ("by fact") vs. <em>De jure</em> ("by law"). Bodies: <strong>ISOC</strong>, <strong>IAB</strong>, <strong>IETF</strong> (publishes <strong>RFCs</strong> — Request for Comments), <strong>IRTF</strong>, <strong>ICANN</strong> (domains &amp; IPs), <strong>ISO</strong>, <strong>ITU-T</strong>, <strong>IEEE</strong>, <strong>ANSI</strong>, <strong>EIA</strong>.</li>
+        </ul>
       </div>
 
       <div class="card">
-        <h2>3. OSI 7-Layer Model vs. TCP/IP <span class="badge badge-imp">Important</span></h2>
+        <h2>3. Protocol Layering, Encapsulation &amp; OSI Model (Modules 018–027) <span class="badge badge-imp">Important</span></h2>
+        <p><strong>2 Principles of Protocol Layering:</strong> (1) <em>Bidirectional Communication</em> (each layer performs 2 opposite tasks); (2) <em>Identical Objects</em> at both sites under each layer.</p>
         <div class="callout tip"><strong>OSI Mnemonic (Bottom → Top):</strong> "<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way"</div>
-        <div class="svg-box">
-          <svg viewBox="0 0 760 240" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="10" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="29" text-anchor="middle" font-size="12" font-weight="600">7. Application (Message)</text>
-            <rect x="20" y="42" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="61" text-anchor="middle" font-size="12" font-weight="600">6. Presentation (Translate/Encrypt)</text>
-            <rect x="20" y="74" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="93" text-anchor="middle" font-size="12" font-weight="600">5. Session (Dialog/Sync)</text>
-            <rect x="20" y="106" width="220" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="130" y="125" text-anchor="middle" font-size="12" font-weight="600">4. Transport (Segment · Ports)</text>
-            <rect x="20" y="138" width="220" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="130" y="157" text-anchor="middle" font-size="12" font-weight="600">3. Network (Packet · IP · Routing)</text>
-            <rect x="20" y="170" width="220" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="130" y="189" text-anchor="middle" font-size="12" font-weight="600">2. Data Link (Frame · MAC · Hop)</text>
-            <rect x="20" y="202" width="220" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="130" y="221" text-anchor="middle" font-size="12" font-weight="600">1. Physical (Bits · Signals)</text>
-
-            <rect x="300" y="10" width="200" height="92" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="400" y="60" text-anchor="middle" font-size="12" font-weight="700">TCP/IP: Application</text>
-            <rect x="300" y="106" width="200" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="400" y="125" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Transport</text>
-            <rect x="300" y="138" width="200" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="400" y="157" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Network</text>
-            <rect x="300" y="170" width="200" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="400" y="189" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Data Link</text>
-            <rect x="300" y="202" width="200" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="400" y="221" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Physical</text>
-
-            <text x="630" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Process-to-Process</text>
-            <text x="630" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Host-to-Host</text>
-            <text x="630" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Node-to-Node (Hop)</text>
-            <text x="630" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Raw Bits on Medium</text>
-          </svg>
-        </div>
+        <div class="callout imp"><strong>MCQ Trap:</strong> The <strong>Data Link Layer (Layer 2)</strong> is the <strong>only layer</strong> that adds <strong>both a header AND a trailer</strong> during encapsulation!</div>
+        <table>
+          <tr><th>#</th><th>OSI Layer</th><th>TCP/IP</th><th>PDU</th><th>Addressing &amp; Key Functions</th></tr>
+          <tr><td>7</td><td><strong>Application</strong></td><td>Application</td><td>Message</td><td>User interface, HTTP, SMTP, FTP, DNS, Virtual Terminal</td></tr>
+          <tr><td>6</td><td><strong>Presentation</strong></td><td>*(in App)*</td><td>Message</td><td><strong>Translation</strong> (ASCII/Unicode), <strong>Encryption/Decryption</strong>, <strong>Compression</strong></td></tr>
+          <tr><td>5</td><td><strong>Session</strong></td><td>*(in App)*</td><td>Message</td><td><strong>Dialog control</strong> (half/full-duplex), <strong>Synchronization</strong> (checkpoints)</td></tr>
+          <tr><td>4</td><td><strong>Transport</strong></td><td>Transport</td><td>Segment</td><td><strong>Port #</strong>; <strong>Process-to-process</strong> delivery, segmentation, flow &amp; error control</td></tr>
+          <tr><td>3</td><td><strong>Network</strong></td><td>Network</td><td>Packet</td><td><strong>IP Address</strong>; <strong>Host-to-host</strong> delivery, logical addressing, <strong>routing</strong></td></tr>
+          <tr><td>2</td><td><strong>Data Link</strong></td><td>Data Link</td><td>Frame</td><td><strong>MAC Address</strong>; <strong>Node-to-node (hop)</strong> delivery, framing, access/error control</td></tr>
+          <tr><td>1</td><td><strong>Physical</strong></td><td>Physical</td><td>Bits</td><td>Raw bits, mechanical/electrical specs, bit rate, bit sync, topology</td></tr>
+        </table>
       </div>
     </section>
 
     <!-- PHASE 2 -->
     <section id="phase2" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>1. Sine Waves, Spectrum &amp; Bandwidth <span class="badge badge-imp">Important</span></h2>
+        <h2>1. Analog/Digital Signals, Sine Waves &amp; Spectrum (Modules 028–044) <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Analog Signal:</strong> Infinitely many intensity levels over time. <strong>Digital Signal:</strong> Limited number of defined values (e.g., 0 and 1). <strong>Periodic:</strong> Repeats after period $T$ (used for analog). <strong>Nonperiodic:</strong> Does not repeat (used for digital).</p>
         <div class="svg-box">
           <svg viewBox="0 0 600 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
             <line x1="30" y1="65" x2="570" y2="65" stroke="#94a3b8" stroke-width="1"/>
@@ -107,72 +111,77 @@
           </svg>
         </div>
         <ul>
-          <li><strong>Frequency Spectrum:</strong> Collection of all component frequencies contained in a signal.</li>
-          <li><strong>Bandwidth:</strong> <span class="formula">B = f_high - f_low</span> (in Hz). A pure sine wave in the frequency domain is a <strong>single vertical spike</strong>.</li>
-          <li><strong>Baseband vs. Broadband:</strong> Baseband = low-pass channel, no modulation; Broadband = band-pass channel, requires modulation.</li>
+          <li><strong>Phase Shifts:</strong> $0^\circ$ = starts at 0 going up; $90^\circ$ ($\pi/2$) = starts at $+A$; $180^\circ$ ($\pi$) = starts at 0 going down; $270^\circ$ ($3\pi/2$) = starts at $-A$; $360^\circ$ ($2\pi$) = full cycle.</li>
+          <li><strong>Extreme Frequencies:</strong> Zero frequency ($0\text{ Hz}$) = constant signal (**DC component**); infinite frequency = instantaneous change.</li>
+          <li><strong>Time vs Frequency Domain:</strong> A pure sine wave is a <strong>single vertical spike</strong> in the frequency domain. <strong>Frequency Spectrum:</strong> Collection of all component frequencies.</li>
+          <li><strong>Composite Signals (Fourier):</strong> Periodic composite signal → <em>discrete</em> frequencies; Nonperiodic composite signal → <em>continuous</em> spectrum.</li>
+          <li><strong>Digital Signal:</strong> Composite analog signal with <strong>infinite bandwidth</strong> (infinite odd harmonics). <strong>Bit Length</strong> = <span class="formula">Propagation Speed × Bit Duration</span>.</li>
+          <li><strong>Baseband vs Broadband:</strong> Baseband = <em>low-pass</em> channel (no modulation, preserves shape); Broadband = <em>band-pass</em> channel (modulation required).</li>
         </ul>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h2>2. Impairments ("A-D-N") &amp; Noise ("T-I-C-I") <span class="badge badge-imp">Important</span></h2>
+        <h2>2. Impairments ("A-D-N") &amp; Noise ("T-I-C-I") (Modules 045–048) <span class="badge badge-imp">Important</span></h2>
         <table>
-          <tr><th>Impairment</th><th>Meaning &amp; Fix</th></tr>
-          <tr><td><strong>Attenuation</strong></td><td>Loss of energy over distance (fixed by amplifiers). <span class="formula">dB = 10 log10(P2 / P1)</span></td></tr>
-          <tr><td><strong>Distortion</strong></td><td>Signal changes shape because frequencies travel at different speeds.</td></tr>
-          <tr><td><strong>Noise ("T-I-C-I")</strong></td><td><strong>T</strong>hermal (electron motion), <strong>I</strong>nduced (motors), <strong>C</strong>rosstalk (wire-to-wire), <strong>I</strong>mpulse (lightning/spikes — worst for digital).</td></tr>
+          <tr><th>Impairment</th><th>Granular Theory &amp; Formulas</th></tr>
+          <tr><td><strong>Attenuation</strong></td><td>Loss of energy over distance; fixed by <strong>amplifiers</strong>. <span class="formula">dB = 10 log10(P2 / P1)</span>. <strong>-3 dB</strong> = half power; <strong>+3 dB</strong> = double power.</td></tr>
+          <tr><td><strong>Distortion</strong></td><td>Signal changes shape because different frequency components have different propagation speeds (phase delays).</td></tr>
+          <tr><td><strong>Noise ("T-I-C-I")</strong></td><td><strong>T</strong>hermal (random electron motion, increases with temp), <strong>I</strong>nduced (motors/appliances), <strong>C</strong>rosstalk (adjacent wires), <strong>I</strong>mpulse (lightning/power spikes — corrupts bursts of digital bits).</td></tr>
         </table>
       </div>
 
       <div class="card">
-        <h2>3. Data Rate Limits &amp; Latency <span class="badge badge-imp">Exam Numericals</span></h2>
+        <h2>3. Data Rate Limits &amp; Network Performance (Modules 049–053) <span class="badge badge-imp">Exam Numericals</span></h2>
         <div class="formula-block">
 Nyquist (Noiseless):  BitRate = 2 * B * log2(L)
-Shannon (Noisy):      C = B * log2(1 + SNR)      [If SNR is in dB: SNR = 10^(SNR_dB / 10)]
-Latency:              Propagation(Dist/Speed) + Transmission(Size/BW) + Queuing + Processing
-Bandwidth-Delay Prod: BDP = Bandwidth(bps) * Delay(s)
+Shannon (Noisy):      C = B * log2(1 + SNR)      [Convert dB: SNR = 10^(SNR_dB / 10)]
+Latency (Delay):      Propagation(Dist/Speed) + Transmission(Size/BW) + Queuing + Processing
+Bandwidth-Delay Prod: BDP = Bandwidth(bps) * Delay(s)   [Max bits filling the link]
         </div>
-        <div class="callout imp"><strong>Solved Exam Trap:</strong> If <span class="formula">B = 3000 Hz</span> and <span class="formula">SNR_dB = 30 dB</span>, first convert <span class="formula">SNR = 10^(30/10) = 1000</span>. Then <span class="formula">C = 3000 * log2(1001) ≈ 29,910 bps</span>.</div>
+        <div class="callout imp"><strong>Using Both Formulas Together:</strong> Shannon tells you the <strong>maximum capacity $C$</strong>; Nyquist tells you <strong>how many signal levels $L$</strong> you need to achieve it!</div>
       </div>
     </section>
 
     <!-- PHASE 3 -->
     <section id="phase3" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>1. Line Coding Schemes <span class="badge badge-imp">Important</span></h2>
-        <p><strong>Data Rate ($N$) vs. Baud Rate ($S$):</strong> <span class="formula">S = c * N * (1 / r)</span> where <span class="formula">r = log2(L)</span>, avg <span class="formula">c = 1/2</span>.</p>
+        <h2>1. Line Coding, Block Coding &amp; Scrambling (Modules 054–066) <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Data Element (bit) vs. Signal Element:</strong> <span class="formula">S = c * N / r</span> where <span class="formula">r = log2(L)</span>, avg <span class="formula">c = 1/2</span>. <strong>Baseline Wandering:</strong> Long runs of `0`s or `1`s create a DC component that drifts the receiver's baseline.</p>
         <div class="svg-box">
           <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
             <text x="10" y="20" font-size="11" font-weight="700">Bits:</text>
             <text x="115" y="20" font-size="12" font-weight="700">0</text><text x="195" y="20" font-size="12" font-weight="700">1</text>
             <text x="275" y="20" font-size="12" font-weight="700">0</text><text x="355" y="20" font-size="12" font-weight="700">0</text>
             <text x="435" y="20" font-size="12" font-weight="700">1</text><text x="515" y="20" font-size="12" font-weight="700">1</text>
-
             <text x="10" y="52" font-size="11" font-weight="700" fill="#2563eb">NRZ-L</text>
             <polyline points="80,38 160,38 160,62 240,62 240,38 400,38 400,62 560,62" fill="none" stroke="#2563eb" stroke-width="2"/>
-
             <text x="10" y="97" font-size="11" font-weight="700" fill="#047857">Manchester</text>
             <polyline points="80,82 120,82 120,106 160,106 200,106 200,82 240,82 280,82 280,106 320,106 360,82 360,106 400,106 440,106 440,82 480,82 520,106 520,82 560,82" fill="none" stroke="#047857" stroke-width="2"/>
-
             <text x="10" y="142" font-size="11" font-weight="700" fill="#b91c1c">Bipolar AMI</text>
             <polyline points="80,140 160,140 160,124 240,124 240,140 400,140 400,156 480,156 480,124 560,124" fill="none" stroke="#b91c1c" stroke-width="2"/>
           </svg>
-          <div class="svg-caption">Visual comparison for bit stream 0 1 0 0 1 1 (NRZ-L, Manchester mid-bit transition, Bipolar AMI alternating 1s)</div>
         </div>
-        <ul>
-          <li><strong>NRZ-L vs NRZ-I:</strong> NRZ-L = level represents bit; NRZ-I = inversion on <code>1</code>, no change on <code>0</code>.</li>
-          <li><strong>RZ:</strong> 3 voltage levels (+, 0, -); returns to 0 mid-bit (doubles bandwidth).</li>
-          <li><strong>Manchester vs Diff. Manchester:</strong> Manchester looks at <em>middle</em> (0=H→L, 1=L→H); Diff. Manchester looks at <em>start</em> (0=transition, 1=no transition).</li>
-          <li><strong>Bipolar Schemes:</strong> AMI (0=0V, 1=alt ±V), B8ZS (8 zeros → <code>000VB0VB</code>), HDB3 (4 zeros → <code>000V</code> or <code>B00V</code>).</li>
-        </ul>
+        <table>
+          <tr><th>Scheme</th><th>Rule &amp; Granular Exam Facts</th></tr>
+          <tr><td><strong>Unipolar NRZ</strong></td><td><code>1</code> = +V, <code>0</code> = 0V. High DC component, no self-sync, obsolete.</td></tr>
+          <tr><td><strong>NRZ-L vs NRZ-I</strong></td><td><strong>NRZ-L:</strong> level = bit. <strong>NRZ-I:</strong> inversion on <code>1</code>, no change on <code>0</code> (better sync).</td></tr>
+          <tr><td><strong>Polar RZ</strong></td><td>3 levels (+, 0, -); returns to 0 mid-bit. Self-syncing, but <strong>doubles bandwidth ($B=N$)</strong>.</td></tr>
+          <tr><td><strong>Manchester</strong></td><td>Mid-bit transition (`0`=H→L, `1`=L→H). No DC, self-syncing; used in <strong>10Mbps Ethernet (IEEE 802.3)</strong>.</td></tr>
+          <tr><td><strong>Diff. Manchester</strong></td><td>Mid-bit transition; `0`=transition at start, `1`=no transition at start. Used in <strong>Token Ring (IEEE 802.5)</strong>.</td></tr>
+          <tr><td><strong>Bipolar AMI / Pseudoternary</strong></td><td><strong>AMI:</strong> `0`=0V, `1`=alt ±V. <strong>Pseudoternary:</strong> `1`=0V, `0`=alt ±V. Zero DC component.</td></tr>
+          <tr><td><strong>2B1Q / 8B6T / MLT-3</strong></td><td><strong>2B1Q:</strong> 2 bits per 1 quaternary level (used in DSL). <strong>MLT-3:</strong> 3 levels (+V, 0, -V), used in 100BASE-TX.</td></tr>
+          <tr><td><strong>Block Coding &amp; Scrambling</strong></td><td><strong>4B/5B:</strong> 20% overhead, max 3 consecutive `0`s. <strong>B8ZS:</strong> 8 zeros → <code>000VB0VB</code>. <strong>HDB3:</strong> 4 zeros → <code>000V</code> (odd) or <code>B00V</code> (even).</td></tr>
+        </table>
       </div>
 
       <div class="card">
-        <h2>2. PCM, Serial/Parallel &amp; Modulation <span class="badge badge-imp">Important</span></h2>
+        <h2>2. PCM, Transmission Modes &amp; Modulation (Modules 067–088) <span class="badge badge-imp">Important</span></h2>
         <ul>
-          <li><strong>PCM (3 Steps):</strong> Sampling (Nyquist <span class="formula">f_s ≥ 2 * f_max</span>) → Quantization → Encoding (<span class="formula">BitRate = f_s * n_b</span>).</li>
-          <li><strong>Delta Modulation (DM):</strong> Sends 1 bit/sample (1 if signal rises, 0 if falls).</li>
-          <li><strong>Digital-to-Analog:</strong> <strong>ASK</strong> (Amplitude), <strong>FSK</strong> (Frequency), <strong>PSK</strong> (Phase: BPSK, QPSK), <strong>QAM</strong> (Amplitude + Phase).</li>
-          <li><strong>Analog-to-Analog:</strong> <strong>AM</strong> (<span class="formula">B = 2*B_sig</span>), <strong>FM</strong> (<span class="formula">B = 2(1+β)B_sig</span>), <strong>PM</strong>.</li>
+          <li><strong>PCM (3 Steps):</strong> 1) <strong>Sampling (PAM)</strong> via Nyquist <span class="formula">f_s ≥ 2 * f_max</span> (voice $4\text{ kHz} \Rightarrow 8000\text{ samples/s} \times 8\text{ bits} = 64\text{ kbps}$); 2) <strong>Quantization</strong> (discrete levels); 3) <strong>Encoding</strong> (<span class="formula">BitRate = f_s * n_b</span>).</li>
+          <li><strong>Delta Modulation (DM):</strong> Sends 1 bit/sample (`1`=up, `0`=down); suffers from <em>slope overload</em> &amp; <em>granular noise</em>.</li>
+          <li><strong>Transmission Modes:</strong> <strong>Parallel</strong> ($n$ wires, fast, short distance); <strong>Serial Asynchronous</strong> (start `0` + stop `1` bits per byte, idle `1`); <strong>Serial Synchronous</strong> (continuous bit stream, no start/stop bits); <strong>Isochronous</strong> (fixed rate for audio/video).</li>
+          <li><strong>Digital-to-Analog:</strong> <strong>ASK</strong> (Amplitude, OOK = On-Off Keying, $B=(1+d)S$, baud = bit rate); <strong>FSK</strong> (Frequency, $B=(1+d)S + 2\Delta f$); <strong>PSK</strong> (BPSK = 2 phases/1 bit, QPSK = 4 phases/2 bits); <strong>QAM</strong> (Amplitude + Phase; 16-QAM = 4 bits/baud, 64-QAM = 6 bits/baud). <strong>Constellation Diagram:</strong> X = In-phase ($I$), Y = Quadrature ($Q$).</li>
+          <li><strong>Analog-to-Analog:</strong> <strong>AM</strong> ($530–1700\text{ kHz}$, $B_{\text{AM}} = 2 B_{\text{sig}}$); <strong>FM</strong> ($88–108\text{ MHz}$, $B_{\text{FM}} = 2(1+\beta)B_{\text{sig}}$); <strong>PM</strong>.</li>
         </ul>
       </div>
     </section>
@@ -180,38 +189,39 @@ Bandwidth-Delay Prod: BDP = Bandwidth(bps) * Delay(s)
     <!-- PHASE 4 -->
     <section id="phase4" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>1. Multiplexing &amp; Spread Spectrum <span class="badge badge-imp">Important</span></h2>
+        <h2>1. Multiplexing &amp; Spread Spectrum (Modules 089–100) <span class="badge badge-imp">Important</span></h2>
         <table>
-          <tr><th>Technique</th><th>Domain / Signal</th><th>Key Mechanism</th></tr>
-          <tr><td><strong>FDM</strong></td><td>Frequency / Analog</td><td>Channels separated by <strong>guard bands</strong>. Hierarchy ("G-S-M-J"): Group(12), Super(60), Master(600), Jumbo(3600)</td></tr>
-          <tr><td><strong>WDM</strong></td><td>Wavelength / Optical</td><td>Combines light colors in fiber-optic cables via prisms</td></tr>
-          <tr><td><strong>Synchronous TDM</strong></td><td>Time / Digital</td><td>Fixed time slots; <strong>wastes empty slots</strong> when idle</td></tr>
-          <tr><td><strong>Statistical TDM</strong></td><td>Time / Digital</td><td>Dynamic slots on demand; each slot carries an <strong>address</strong></td></tr>
+          <tr><th>Technique</th><th>Domain / Signal</th><th>Granular Exam Details</th></tr>
+          <tr><td><strong>FDM</strong></td><td>Frequency / Analog</td><td>Uses <strong>guard bands</strong>. Analog Carrier Hierarchy ("G-S-M-J"): Voice $4\text{ kHz}$ → Group(12) → Super(60) → Master(600) → Jumbo(3600).</td></tr>
+          <tr><td><strong>WDM</strong></td><td>Wavelength / Optical</td><td>Combines light wavelengths in fiber-optic cables using <strong>prisms</strong>.</td></tr>
+          <tr><td><strong>Synchronous TDM</strong></td><td>Time / Digital</td><td>Fixed time slots per source + framing bits; <strong>wastes empty slots</strong> when a source is idle.</td></tr>
+          <tr><td><strong>Statistical TDM</strong></td><td>Time / Digital</td><td>Dynamic slots on demand; each slot carries an <strong>address</strong> (no wasted slots).</td></tr>
         </table>
-        <p><strong>Spread Spectrum:</strong> <em>FHSS</em> (Frequency Hopping) &amp; <em>DSSS</em> (Direct Sequence — chipping codes).</p>
+        <p><strong>Spread Spectrum:</strong> <strong>FHSS</strong> (Frequency Hopping via pseudorandom code) &amp; <strong>DSSS</strong> (Direct Sequence — replaces each bit with a <strong>chipping code</strong> / Barker sequence).</p>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h2>2. Transmission Media (Layer 0) <span class="badge badge-imp">Important</span></h2>
+        <h2>2. Transmission Media — Layer 0 (Modules 101–113) <span class="badge badge-imp">Important</span></h2>
         <table>
-          <tr><th>Medium</th><th>Type</th><th>Key Fact for Exams</th></tr>
-          <tr><td><strong>Twisted-Pair (UTP/STP)</strong></td><td>Guided</td><td>Twisted to cancel crosstalk; RJ-45; cheap, short distance</td></tr>
-          <tr><td><strong>Coaxial</strong></td><td>Guided</td><td>Better shielding than TP; BNC connector</td></tr>
-          <tr><td><strong>Fiber-Optic</strong></td><td>Guided</td><td>Core + Cladding + Jacket; <strong>immune to EMI</strong>; Single-mode vs Multimode</td></tr>
-          <tr><td><strong>Radio Waves</strong></td><td>Unguided (3 kHz–1 GHz)</td><td><strong>Omnidirectional</strong>; penetrates walls (multicasting)</td></tr>
-          <tr><td><strong>Microwaves</strong></td><td>Unguided (1–300 GHz)</td><td><strong>Unidirectional (Line-of-Sight)</strong>; parabolic/horn antennas</td></tr>
-          <tr><td><strong>Infrared</strong></td><td>Unguided (300 GHz–400 THz)</td><td>Short-range Line-of-Sight; <strong>cannot penetrate walls</strong></td></tr>
+          <tr><th>Medium</th><th>Type</th><th>Connectors, Categories &amp; Exam Facts</th></tr>
+          <tr><td><strong>Twisted-Pair (UTP/STP)</strong></td><td>Guided</td><td>Twisted to cancel crosstalk; <strong>RJ-45</strong> connector; UTP Categories (Cat 3, 5, 5e, 6, 7); STP adds braided/foil shield.</td></tr>
+          <tr><td><strong>Coaxial</strong></td><td>Guided</td><td><strong>RG-59</strong> (75 Ω, Cable TV), <strong>RG-58</strong> (50 Ω, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 Ω, Thick Ethernet / 10Base5). <strong>BNC</strong> connectors.</td></tr>
+          <tr><td><strong>Fiber-Optic</strong></td><td>Guided</td><td><strong>Core ($n_1$) + Cladding ($n_2 &lt; n_1$) + Jacket</strong>; <strong>Snell's Law</strong> (total internal reflection). Modes: Multimode Step-Index, Graded-Index, Single-Mode. Connectors: <strong>SC, ST, MT-RJ</strong>. Immune to EMI.</td></tr>
+          <tr><td><strong>Radio Waves</strong></td><td>Unguided ($3\text{ kHz}–1\text{ GHz}$)</td><td><strong>Omnidirectional</strong>; sky/ground propagation; penetrates walls (multicasting).</td></tr>
+          <tr><td><strong>Microwaves</strong></td><td>Unguided ($1–300\text{ GHz}$)</td><td><strong>Unidirectional (Line-of-Sight)</strong>; parabolic dish &amp; horn antennas; affected by rain.</td></tr>
+          <tr><td><strong>Infrared</strong></td><td>Unguided ($300\text{ GHz}–400\text{ THz}$)</td><td>Short-range Line-of-Sight; <strong>cannot penetrate walls</strong> (remotes, IrDA).</td></tr>
         </table>
       </div>
 
       <div class="card">
-        <h2>3. Switching (Week 9 Overlap)</h2>
+        <h2>3. Switching &amp; Switch Structure (Modules 114–123)</h2>
         <table>
-          <tr><th>Switching Type</th><th>Path</th><th>Phases</th><th>Packet Order</th></tr>
-          <tr><td><strong>Circuit-Switched</strong></td><td>Dedicated physical</td><td>Setup → Transfer → Teardown</td><td>Continuous stream</td></tr>
-          <tr><td><strong>Datagram (Packet)</strong></td><td>Connectionless</td><td>Transfer only</td><td>May arrive out of order</td></tr>
-          <tr><td><strong>Virtual-Circuit (Packet)</strong></td><td>Logical (VCI)</td><td>Setup → Transfer → Teardown</td><td>Arrives in order</td></tr>
+          <tr><th>Switching Type</th><th>Layer &amp; Path</th><th>Phases &amp; Packet Order</th></tr>
+          <tr><td><strong>Circuit-Switched</strong></td><td>Physical Layer; dedicated path</td><td>Setup → Transfer → Teardown; continuous stream.</td></tr>
+          <tr><td><strong>Datagram (Packet)</strong></td><td>Network Layer; connectionless</td><td>Transfer only; packets routed independently, <strong>may arrive out of order</strong>.</td></tr>
+          <tr><td><strong>Virtual-Circuit (Packet)</strong></td><td>Data-Link Layer; logical (<strong>VCI</strong>)</td><td>Setup → Transfer → Teardown; packets follow same path <strong>in order</strong>.</td></tr>
         </table>
+        <p><strong>Circuit Switch Structure:</strong> <strong>Space-division switch</strong> (Crossbar, Multistage) vs. <strong>Time-division switch</strong> (Time-Slot Interchange / <strong>TSI</strong>).</p>
       </div>
     </section>
   </main>
