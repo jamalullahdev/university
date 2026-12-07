@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Phase 5: Error Control, MAC, Ethernet &amp; Devices</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .lesson { margin-bottom: 24px; }
+    .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin:12px 0; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.95rem; }
+    .qa-block p { margin:0; font-size:0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html" class="active">Phases</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="test.html">Exam Simulator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="phase-nav">
+      <a href="phase1.html">Phase 1: Intro &amp; OSI</a>
+      <a href="phase2.html">Phase 2: Signals &amp; Limits</a>
+      <a href="phase3.html">Phase 3: Coding &amp; Mod.</a>
+      <a href="phase4.html">Phase 4: MUX, Media &amp; Switch</a>
+      <a href="phase5.html" class="active">Phase 5: Error, MAC &amp; Devices</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-kicker">Phase 5 · Past-Paper Crossover Mastery</div>
+      <h1>Error Control, Data-Link MAC, Ethernet, SONET &amp; Connecting Devices</h1>
+      <p>Every high-frequency Data-Link, MAC, Wireless LAN, Broadband Access, and Device question that appears in VU CS601 past-paper compilations—explained clearly from zero.</p>
+    </section>
+
+    <section class="card lesson">
+      <h2>1. Error Detection vs. Correction &amp; Framing <span class="tag tag-imp">High-Yield</span></h2>
+      <div class="qa-block">
+        <h4>Error Detection vs. Error Correction (Exact Past-Paper Answer)</h4>
+        <p>• <strong>Error Detection:</strong> We only check <em>if</em> any error occurred (Yes or No)—we don't care how many bits flipped or where. A single-bit error is treated the same as a burst error.<br/>
+        • <strong>Error Correction:</strong> We must find the <em>exact number</em> of corrupted bits AND their <em>exact location</em> in the message so we can flip them back.</p>
+      </div>
+      <ul>
+        <li><strong>Single-Bit Error vs. Burst Error:</strong> Single-bit = only 1 bit changes; Burst = 2 or more bits change (most common in real noisy lines).</li>
+        <li><strong>Redundancy &amp; Coding:</strong> Adding extra bits to data for error checking. <strong>Parity-Check Code:</strong> Adds 1 parity bit (even or odd parity) to detect any <em>odd</em> number of bit errors. <strong>CRC (Cyclic Redundancy Check):</strong> Uses binary polynomial division; widely used in Ethernet frames. <strong>Checksum:</strong> Adds segments using 1's complement arithmetic.</li>
+        <li><strong>Variable-Sized Framing (Two Types):</strong>
+          <br/>1) <strong>Character-Oriented (Byte Stuffing):</strong> Inserts an extra ESC byte whenever a flag byte appears inside data.
+          <br/>2) <strong>Bit-Oriented (Bit Stuffing):</strong> Inserts a <code>0</code> bit after five consecutive <code>1</code>s so data never mimics the <code>01111110</code> flag.</li>
+        <li><strong>Data-Link Sublayers (IEEE 802 Project):</strong> Splits Data Link into 2 sublayers: <strong>LLC (Logical Link Control)</strong> (top, framing/flow/error control) and <strong>MAC (Media Access Control)</strong> (bottom, hardware MAC addressing &amp; channel access).</li>
+        <li><strong>HDLC Frame Types (3 Types):</strong> <strong>I-frames</strong> (Information—user data), <strong>S-frames</strong> (Supervisory—flow/error control ACK/NAK), and <strong>U-frames</strong> (Unnumbered—link setup/management).</li>
+      </ul>
+    </section>
+
+    <section class="card lesson">
+      <h2>2. Media Access Control (MAC): Who Talks Next? <span class="tag tag-imp">High-Yield</span></h2>
+      <p>When multiple computers share one wire or Wi-Fi channel, they need rules so their signals don't collide:</p>
+      <table>
+        <tr><th>Family</th><th>Protocols</th><th>How It Works &amp; Exam Facts</th></tr>
+        <tr><td><strong>Random Access</strong></td><td><strong>ALOHA, Slotted ALOHA, CSMA/CD, CSMA/CA</strong></td><td>No station is boss; stations transmit whenever ready.<br/>• <strong>Pure ALOHA:</strong> Vulnerable time = <span class="formula">2 &times; <i>T<sub>fr</sub></i></span>.<br/>• <strong>Slotted ALOHA:</strong> Stations can only send at the start of a time slot; vulnerable time = <span class="formula"><i>T<sub>fr</sub></i></span>.<br/>• <strong>CSMA/CD:</strong> Used in wired Ethernet (detects collisions).<br/>• <strong>CSMA/CA:</strong> Invented for <strong>Wireless Networks (Wi-Fi)</strong>; avoids collisions using <strong>Interframe Space (IFS)</strong>, <strong>Contention Window</strong>, and <strong>Acknowledgements (ACK)</strong> + <strong>RTS/CTS</strong>.</td></tr>
+        <tr><td><strong>Controlled Access</strong> <span class="tag tag-imp">Exam</span></td><td><strong>Reservation, Polling, Token Passing</strong></td><td>Stations consult each other to decide who sends.<br/>• <strong>Polling:</strong> Works with a <strong>Primary station</strong> and <strong>Secondary stations</strong>; all data exchanges go through the primary device (Primary sends <em>Poll</em> or <em>Select</em>).<br/>• <strong>Token Passing:</strong> Stations pass a special frame (token); only the token holder can transmit.</td></tr>
+        <tr><td><strong>Channelization</strong></td><td><strong>FDMA, TDMA, CDMA</strong></td><td>Channel bandwidth is shared by frequency (FDMA), time slots (TDMA), or unique codes (CDMA).</td></tr>
+      </table>
+    </section>
+
+    <section class="card lesson">
+      <h2>3. Ethernet, Wireless LAN (802.11), SONET &amp; Cable Access <span class="tag tag-imp">High-Yield</span></h2>
+      <ul>
+        <li><strong>Ethernet Generations &amp; Speeds:</strong>
+          <br/>• <strong>Standard Ethernet (10 Mbps):</strong> <strong>10Base5</strong> (Thick Ethernet, RG-11 coaxial, Bus), <strong>10Base2</strong> (Thin Ethernet, RG-58 coaxial, Bus), <strong>10Base-T</strong> (Twisted-pair, Star with Hub), <strong>10Base-F</strong> (Fiber). Efficiency formula: <span class="formula">Efficiency = <span class="frac"><span class="num">1</span><span class="den">1 + 6.4<i>a</i></span></span></span> where <i>a</i> = Propagation delay / Transmission delay.
+          <br/>• <strong>Fast Ethernet:</strong> 100 Mbps. <strong>Gigabit Ethernet:</strong> 1 Gbps (1000 Mbps). <strong>10-Gigabit Ethernet:</strong> 10 Gbps.
+          <br/>• Every PC on an Ethernet LAN requires a <strong>NIC (Network Interface Card)</strong> with a 48-bit MAC address.</li>
+        <li><strong>IEEE 802.11 Wireless LAN ("Wireless Ethernet"):</strong> Covers Physical &amp; Data-Link layers. Architectures: <strong>BSS</strong> (Basic Service Set) &amp; <strong>ESS</strong> (Extended Service Set). Access methods: <strong>DCF</strong> (Distributed Coordination Function) &amp; <strong>PCF</strong> (Point Coordination Function). <strong>3 Frame Types:</strong> Management, Control, and Data frames.</li>
+        <li><strong>Telephone &amp; Cable Broadband:</strong>
+          <br/>• Telephone Switching Offices: End office, Tandem office, Toll office. Carriers in <strong>LATA</strong>: <strong>LEC</strong> (Local Exchange Carrier) &amp; <strong>IXC</strong> (Interexchange Carrier).
+          <br/>• <strong>DSL:</strong> High-speed digital access over existing twisted-pair phone lines.
+          <br/>• <strong>Cable Network (HFC — Hybrid Fiber Coaxial):</strong> Uses <strong>CM (Cable Modem)</strong> at home and <strong>CMTS (Cable Modem Transmission System)</strong> at the cable office.</li>
+        <li><strong>SONET (Synchronous Optical Network):</strong> High-speed optical standard using <strong>STS</strong> (Synchronous Transport Signals), <strong>OC</strong> (Optical Carriers), and <strong>STM</strong> (Synchronous Transport Modules). Three layers: <strong>Path, Line, Section</strong> (plus Photonic).</li>
+      </ul>
+    </section>
+
+    <section class="card lesson">
+      <h2>4. Connecting Devices, Switch Loops &amp; VLANs <span class="tag tag-imp">High-Yield</span></h2>
+      <table>
+        <tr><th>Device</th><th>OSI Layers</th><th>What It Does</th></tr>
+        <tr><td><strong>Repeater / Hub</strong></td><td><strong>Layer 1 (Physical)</strong></td><td>Regenerates weak electrical/optical signals; Hub broadcasts bits to all ports (no filtering).</td></tr>
+        <tr><td><strong>Link-Layer Switch / Bridge</strong></td><td><strong>Layer 1 &amp; Layer 2</strong></td><td>Reads MAC addresses to forward frames only to the target port. <em>Loop Problem:</em> Redundant switches cause broadcast loops, solved by the <strong>Spanning Tree Algorithm (STA)</strong>.</td></tr>
+        <tr><td><strong>Router</strong></td><td><strong>Layer 1, 2 &amp; 3</strong></td><td>Reads IP addresses and routes packets between different networks.</td></tr>
+        <tr><td><strong>VLAN (Virtual LAN)</strong></td><td>Software-defined LAN</td><td>Groups workstations logically by software/port rather than physical location, reducing broadcast traffic.</td></tr>
+      </table>
+    </section>
+
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+      <a class="btn btn-outline" href="phase4.html">&larr; Phase 4: MUX, Media &amp; Switching</a>
+      <a class="btn" href="test.html">Launch Exam Simulator &rarr;</a>
+    </div>
+  </main>
+
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+</body>
+</html>

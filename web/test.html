@@ -3,78 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jamal VU Workspace — Massive Past-Paper Test &amp; Exam Simulator</title>
+  <title>VU PrepHub — Interactive Exam Simulator</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sim-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+    @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
+    .q-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+    .q-num { padding: 7px 0; text-align: center; border: 1px solid var(--border); border-radius: 5px; font-size: 0.82rem; font-weight: 600; cursor: pointer; background: #fff; }
+    .q-num.current { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+    .q-num.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .q-num.flagged { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+    .timer-warn { color: var(--important) !important; }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
       <nav class="nav">
         <a href="index.html">Study Plan</a>
-        <a href="phases.html">Phased Notes</a>
+        <a href="phases.html">Phases</a>
         <a href="cheatsheet.html">Cheat Sheet</a>
         <a href="glossary.html">Glossary</a>
-        <a href="test.html" class="active">Test &amp; Exam Sim</a>
+        <a href="test.html" class="active">Exam Simulator</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <section class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
       <div>
-        <span class="badge badge-imp">206 Real Past-Paper MCQs + 80+ Subjectives</span>
-        <h1>Test &amp; Exam Simulator</h1>
-        <p>Compiled from Moaaz Siddiq, Ishfaq 700, and VU Current Papers across all 4 Midterm Phases.</p>
+        <div class="hero-kicker">VU Exam Practice &amp; Timed Simulation</div>
+        <h1>CS601 Exam Simulator</h1>
+        <p>Train on 206 past-paper MCQs and 90 subjective questions with a real VULMS-style exam navigator or instant-feedback practice mode.</p>
       </div>
-      <div style="text-align:right;">
-        <div id="timerDisplay" style="font-family:monospace; font-size:1.35rem; font-weight:700; color:var(--accent);">50:00</div>
-        <button class="btn btn-outline" id="timerBtn" style="margin-top:4px;">Start 50-Min Timer</button>
+      <div style="min-width:190px; text-align:right;">
+        <div id="timerDisplay" style="font-family:monospace; font-size:1.55rem; font-weight:700; color:var(--accent);">50:00</div>
+        <div class="progress-bar" style="margin:6px 0;"><div class="progress-fill" id="timerBar" style="width:100%;"></div></div>
+        <div style="display:flex; gap:6px; justify-content:flex-end;">
+          <button class="btn" id="timerBtn" style="padding:5px 10px; font-size:0.8rem;">Start Timer</button>
+          <button class="btn btn-outline" id="timerReset" style="padding:5px 10px; font-size:0.8rem;">Reset</button>
+        </div>
       </div>
     </section>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="mcqTab" id="mcqTabBtn">Objective MCQs</button>
-      <button class="tab-btn" data-tab="subjTab" id="subjTabBtn">Subjective &amp; Numericals</button>
+      <button class="tab-btn active" data-tab="simTab">Timed Exam Sim (20 MCQs)</button>
+      <button class="tab-btn" data-tab="practiceTab" id="practiceTabBtn">Full Practice Bank (206 MCQs)</button>
+      <button class="tab-btn" data-tab="subjTab" id="subjTabBtn">Subjective &amp; Numericals (90)</button>
     </div>
 
-    <section id="mcqTab" class="tab-panel active">
+    <!-- TIMED EXAM SIMULATOR -->
+    <section id="simTab" class="tab-panel active">
+      <div class="sim-grid">
+        <div class="card" id="simMain"></div>
+        <div class="card">
+          <strong style="font-size:0.9rem;">Question Navigator</strong>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Teal = Answered · Amber = Flagged</div>
+          <div class="q-palette" id="simPalette"></div>
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+            <button class="btn" id="submitExam">Submit Exam</button>
+            <button class="btn btn-outline" id="newSim">New Random Paper</button>
+          </div>
+        </div>
+      </div>
+      <div id="simReport" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- FULL PRACTICE BANK -->
+    <section id="practiceTab" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div>
-            <strong>Score: <span id="scoreText">0 / 0</span></strong>
+            <strong>Practice Score: <span id="scoreText">0 / 0</span></strong>
             <span id="countLabel" style="color:var(--muted); margin-left:10px;"></span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <select id="modeSelect" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border);">
-              <option value="sim20">Random 20-MCQ Exam Sim</option>
-              <option value="all">Full Bank (All Filtered MCQs)</option>
-            </select>
             <select id="phaseFilter" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border);">
-              <option value="all">All Phases (1–4)</option>
+              <option value="all">All Phases</option>
               <option value="1">Phase 1: Intro &amp; OSI</option>
               <option value="2">Phase 2: Signals &amp; Limits</option>
               <option value="3">Phase 3: Coding &amp; Mod.</option>
               <option value="4">Phase 4: MUX, Media &amp; Switch</option>
             </select>
-            <button class="btn" id="resetQuiz">New / Shuffle</button>
+            <button class="btn btn-outline" id="resetQuiz">Reset</button>
           </div>
         </div>
-        <input type="text" id="mcqSearch" class="search-input" style="margin-bottom:0;" placeholder="Search inside MCQs (e.g., Manchester, Shannon, Mesh, Jitter, Fiber)..." />
+        <input type="text" id="mcqSearch" class="search-input" style="margin-bottom:0;" placeholder="Search inside 206 MCQs (e.g., Manchester, Shannon, Mesh, Jitter, Fiber)..." />
       </div>
       <div id="mcqContainer"></div>
     </section>
 
+    <!-- SUBJECTIVE -->
     <section id="subjTab" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <input type="text" id="subjSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search subjective questions (e.g., NRZ, DCE, Bipolar, Spectrum, Nyquist)..." />
+        <input type="text" id="subjSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search subjective questions (e.g., NRZ, DCE, Bipolar, SONET, ALOHA, CSMA)..." />
         <small id="subjCount" style="color:var(--muted);"></small>
       </div>
       <div id="subjContainer"></div>
     </section>
   </main>
 
-  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
 
   <script src="questions_data.js"></script>
   <script>
@@ -88,37 +118,39 @@
       });
     });
 
-    // Timer
-    let secs = 3000, timerInt = null;
+    // Enhanced Timer
+    const TOTAL_SECS = 3000;
+    let secs = TOTAL_SECS, timerInt = null;
     const tDisp = document.getElementById('timerDisplay');
+    const tBar = document.getElementById('timerBar');
     const tBtn = document.getElementById('timerBtn');
+    function updateTimerUI() {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      tDisp.textContent = m + ':' + s;
+      tBar.style.width = Math.round((secs / TOTAL_SECS) * 100) + '%';
+      tDisp.classList.toggle('timer-warn', secs <= 300);
+    }
     tBtn.addEventListener('click', () => {
       if (timerInt) {
-        clearInterval(timerInt); timerInt = null; tBtn.textContent = 'Resume Timer';
+        clearInterval(timerInt); timerInt = null; tBtn.textContent = 'Resume';
       } else {
-        tBtn.textContent = 'Pause Timer';
+        tBtn.textContent = 'Pause';
         timerInt = setInterval(() => {
-          if (secs <= 0) { clearInterval(timerInt); tDisp.textContent = '00:00'; return; }
+          if (secs <= 0) { clearInterval(timerInt); timerInt = null; tBtn.textContent = 'Time Up'; return; }
           secs--;
-          const m = String(Math.floor(secs / 60)).padStart(2, '0');
-          const s = String(secs % 60).padStart(2, '0');
-          tDisp.textContent = m + ':' + s;
+          updateTimerUI();
         }, 1000);
       }
+    });
+    document.getElementById('timerReset').addEventListener('click', () => {
+      clearInterval(timerInt); timerInt = null; secs = TOTAL_SECS; tBtn.textContent = 'Start Timer'; updateTimerUI();
     });
 
     const allMcqs = window.CS601_MCQS || [];
     const allSubjs = window.CS601_SUBJS || [];
-    document.getElementById('mcqTabBtn').textContent = `Objective MCQs (${allMcqs.length})`;
+    document.getElementById('practiceTabBtn').textContent = `Full Practice Bank (${allMcqs.length} MCQs)`;
     document.getElementById('subjTabBtn').textContent = `Subjective & Numericals (${allSubjs.length})`;
-
-    let answered = 0, correct = 0;
-    const mcqBox = document.getElementById('mcqContainer');
-    const scoreText = document.getElementById('scoreText');
-    const countLabel = document.getElementById('countLabel');
-    const filterSel = document.getElementById('phaseFilter');
-    const modeSel = document.getElementById('modeSelect');
-    const mcqSearch = document.getElementById('mcqSearch');
 
     function shuffle(arr) {
       const a = arr.slice();
@@ -129,6 +161,103 @@
       return a;
     }
 
+    // TIMED EXAM SIMULATOR (20 Qs + VULMS Navigator)
+    let simPaper = [], simAns = {}, simFlags = {}, simIdx = 0, simSubmitted = false;
+    const simMain = document.getElementById('simMain');
+    const simPalette = document.getElementById('simPalette');
+    const simReport = document.getElementById('simReport');
+
+    function startNewSim() {
+      simPaper = shuffle(allMcqs).slice(0, 20);
+      simAns = {}; simFlags = {}; simIdx = 0; simSubmitted = false;
+      simReport.innerHTML = '';
+      renderSim();
+    }
+
+    function renderSim() {
+      if (!simPaper.length) return;
+      const item = simPaper[simIdx];
+      simMain.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="tag tag-accent">Question ${simIdx + 1} of ${simPaper.length}</span>
+          <button class="btn btn-outline" id="flagBtn" style="padding:4px 10px; font-size:0.78rem;">${simFlags[simIdx] ? 'Unflag' : 'Flag for Review'}</button>
+        </div>
+        <h3 style="margin-top:0;">${item.q}</h3>
+        <div id="simOpts"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <button class="btn btn-outline" id="prevQ" ${simIdx === 0 ? 'disabled' : ''}>&larr; Previous</button>
+          <button class="btn" id="nextQ" ${simIdx === simPaper.length - 1 ? 'disabled' : ''}>Next &rarr;</button>
+        </div>
+      `;
+
+      const optsBox = document.getElementById('simOpts');
+      item.o.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.className = 'mcq-opt';
+        if (simSubmitted) {
+          if (oi === item.a) btn.classList.add('correct');
+          else if (simAns[simIdx] === oi) btn.classList.add('wrong');
+        } else if (simAns[simIdx] === oi) {
+          btn.classList.add('selected');
+        }
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (simSubmitted) return;
+          simAns[simIdx] = oi;
+          renderSim();
+        });
+        optsBox.appendChild(btn);
+      });
+
+      document.getElementById('flagBtn').addEventListener('click', () => { simFlags[simIdx] = !simFlags[simIdx]; renderSim(); });
+      document.getElementById('prevQ').addEventListener('click', () => { if (simIdx > 0) { simIdx--; renderSim(); } });
+      document.getElementById('nextQ').addEventListener('click', () => { if (simIdx < simPaper.length - 1) { simIdx++; renderSim(); } });
+
+      simPalette.innerHTML = '';
+      simPaper.forEach((_, i) => {
+        const cell = document.createElement('div');
+        cell.className = 'q-num' + (i === simIdx ? ' current' : '') + (simFlags[i] ? ' flagged' : (simAns[i] !== undefined ? ' answered' : ''));
+        cell.textContent = i + 1;
+        cell.addEventListener('click', () => { simIdx = i; renderSim(); });
+        simPalette.appendChild(cell);
+      });
+    }
+
+    document.getElementById('submitExam').addEventListener('click', () => {
+      simSubmitted = true;
+      clearInterval(timerInt); timerInt = null;
+      let score = 0;
+      const byPhase = { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] };
+      const wrong = [];
+      simPaper.forEach((m, i) => {
+        const ph = byPhase[m.p] ? m.p : 1;
+        byPhase[ph][1]++;
+        if (simAns[i] === m.a) { score++; byPhase[ph][0]++; }
+        else wrong.push({ num: i + 1, q: m.q, yours: simAns[i] !== undefined ? m.o[simAns[i]] : 'Unanswered', right: m.o[m.a] });
+      });
+      const pct = Math.round((score / simPaper.length) * 100);
+      simReport.innerHTML = `
+        <div class="card">
+          <h2>Exam Result: ${score} / ${simPaper.length} (${pct}%) <span class="tag ${pct >= 60 ? 'tag-tip' : 'tag-imp'}">${pct >= 60 ? 'Strong Pass' : 'Needs Review'}</span></h2>
+          <table>
+            <tr><th>Phase</th><th>Score</th></tr>
+            ${[1,2,3,4].map(p => `<tr><td>Phase ${p}</td><td>${byPhase[p][0]} / ${byPhase[p][1]}</td></tr>`).join('')}
+          </table>
+          ${wrong.length ? '<h3>Review Missed Questions</h3>' + wrong.map(w => `<div class="callout imp"><strong>Q${w.num}. ${w.q}</strong><br/>Your answer: <em>${w.yours}</em> &nbsp;|&nbsp; Correct: <strong>${w.right}</strong></div>`).join('') : '<div class="callout tip">Perfect score! Zero missed questions.</div>'}
+        </div>`;
+      renderSim();
+    });
+    document.getElementById('newSim').addEventListener('click', startNewSim);
+    startNewSim();
+
+    // FULL PRACTICE BANK
+    let answered = 0, correct = 0;
+    const mcqBox = document.getElementById('mcqContainer');
+    const scoreText = document.getElementById('scoreText');
+    const countLabel = document.getElementById('countLabel');
+    const filterSel = document.getElementById('phaseFilter');
+    const mcqSearch = document.getElementById('mcqSearch');
+
     function renderMCQs() {
       const f = filterSel.value;
       const q = mcqSearch.value.trim().toLowerCase();
@@ -136,22 +265,18 @@
       scoreText.textContent = '0 / 0';
       mcqBox.innerHTML = '';
 
-      let list = allMcqs.filter(m => {
+      const list = allMcqs.filter(m => {
         if (f !== 'all' && String(m.p) !== f) return false;
         if (q && !m.q.toLowerCase().includes(q) && !m.o.some(o => o.toLowerCase().includes(q))) return false;
         return true;
       });
-
-      if (modeSel.value === 'sim20' && !q) {
-        list = shuffle(list).slice(0, 20);
-      }
       countLabel.textContent = `Showing ${list.length} MCQs`;
 
       list.forEach((m, idx) => {
         const card = document.createElement('div');
         card.className = 'card';
         card.style.marginBottom = '12px';
-        card.innerHTML = `<div style="margin-bottom:8px;"><span class="badge badge-blue">Phase ${m.p}</span> <span class="badge badge-tip">${m.src}</span> <strong style="display:block; margin-top:6px;">Q${idx + 1}. ${m.q}</strong></div>`;
+        card.innerHTML = `<div style="margin-bottom:8px;"><span class="tag tag-accent">Phase ${m.p}</span> <span class="tag">${m.src}</span> <strong style="display:block; margin-top:6px;">Q${idx + 1}. ${m.q}</strong></div>`;
         const exp = document.createElement('div');
         exp.className = 'callout tip';
         exp.style.display = 'none';
@@ -179,14 +304,12 @@
         mcqBox.appendChild(card);
       });
     }
-
     filterSel.addEventListener('change', renderMCQs);
-    modeSel.addEventListener('change', renderMCQs);
     mcqSearch.addEventListener('input', renderMCQs);
     document.getElementById('resetQuiz').addEventListener('click', renderMCQs);
     renderMCQs();
 
-    // Subjective
+    // SUBJECTIVE
     const subjBox = document.getElementById('subjContainer');
     const subjSearch = document.getElementById('subjSearch');
     const subjCount = document.getElementById('subjCount');
@@ -202,7 +325,7 @@
         card.style.marginBottom = '12px';
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div><span class="badge badge-imp">${s.m}</span> <strong>Q${i + 1}. ${s.q}</strong></div>
+            <div><span class="tag tag-imp">${s.m}</span> <strong>Q${i + 1}. ${s.q}</strong></div>
             <button class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;">Show Answer</button>
           </div>
           <div class="callout" style="display:none; margin-top:10px;">${s.a}</div>`;

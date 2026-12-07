@@ -3,74 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jamal VU Workspace — CS601 Midterm Study Plan</title>
+  <title>VU PrepHub — CS601 Data Communication Mastery</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">VU</span>
+        <span>VU <span class="sub">PrepHub</span></span>
+      </a>
       <nav class="nav">
         <a href="index.html" class="active">Study Plan</a>
-        <a href="phases.html">Phased Notes</a>
+        <a href="phases.html">Phases</a>
         <a href="cheatsheet.html">Cheat Sheet</a>
         <a href="glossary.html">Glossary</a>
-        <a href="test.html">Test &amp; Exam Sim</a>
+        <a href="test.html">Exam Simulator</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="badge badge-blue">CS601 — Data Communication</span>
-      <span class="badge badge-imp">Midterm Syllabus: Modules 001–123</span>
-      <h1>Comprehensive Midterm Preparation Plan</h1>
-      <p>Minimal, visual, and exam-focused workspace built from your official VU CS601 handouts and 28 past-paper compilations (Moaaz, Junaid, Team Hadi, and current papers).</p>
+      <div class="hero-kicker">Virtual University · CS601 Data Communication</div>
+      <h1>Structured Exam &amp; Concept Mastery</h1>
+      <p>Built from zero assuming no prior background—covering every concept tested across VU midterm handouts and past papers, organized into 5 clear learning phases plus an interactive exam simulator.</p>
       <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
       <small id="progressLabel" style="color:var(--muted)">0 of 5 phases completed</small>
     </section>
 
     <section class="card" style="margin-bottom:20px;">
-      <h2>Visual 5-Phase Execution Roadmap</h2>
+      <h2>5-Phase Learning Architecture</h2>
       <div class="svg-box">
-        <svg viewBox="0 0 920 120" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 940 110" width="100%" height="105" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/>
+            <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/>
             </marker>
           </defs>
-          <rect x="10" y="20" width="160" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="90" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Phase 1 (001–027)</text>
-          <text x="90" y="64" text-anchor="middle" font-size="11" fill="#334155">Intro, Topologies</text>
-          <text x="90" y="80" text-anchor="middle" font-size="11" fill="#334155">OSI &amp; TCP/IP</text>
+          <rect x="8" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+          <text x="92" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 1</text>
+          <text x="92" y="58" text-anchor="middle" font-size="11" fill="#374151">Foundations, Topologies</text>
+          <text x="92" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; 7-Layer OSI Model</text>
 
-          <line x1="170" y1="57" x2="195" y2="57" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="176" y1="53" x2="196" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="198" y="20" width="160" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="278" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Phase 2 (028–053)</text>
-          <text x="278" y="64" text-anchor="middle" font-size="11" fill="#334155">Signals, Noise, dB</text>
-          <text x="278" y="80" text-anchor="middle" font-size="11" fill="#334155">Nyquist &amp; Shannon</text>
+          <rect x="199" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+          <text x="283" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 2</text>
+          <text x="283" y="58" text-anchor="middle" font-size="11" fill="#374151">Signals, Impairments</text>
+          <text x="283" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Channel Limits</text>
 
-          <line x1="358" y1="57" x2="383" y2="57" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="367" y1="53" x2="387" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="386" y="20" width="160" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="466" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Phase 3 (054–088)</text>
-          <text x="466" y="64" text-anchor="middle" font-size="11" fill="#334155">Line Coding, PCM</text>
-          <text x="466" y="80" text-anchor="middle" font-size="11" fill="#334155">ASK/FSK/PSK/QAM</text>
+          <rect x="390" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+          <text x="474" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 3</text>
+          <text x="474" y="58" text-anchor="middle" font-size="11" fill="#374151">Line Coding, PCM</text>
+          <text x="474" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Carrier Modulation</text>
 
-          <line x1="546" y1="57" x2="571" y2="57" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="558" y1="53" x2="578" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="574" y="20" width="160" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="654" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Phase 4 (089–123)</text>
-          <text x="654" y="64" text-anchor="middle" font-size="11" fill="#334155">FDM/WDM/TDM</text>
-          <text x="654" y="80" text-anchor="middle" font-size="11" fill="#334155">Media &amp; Switching</text>
+          <rect x="581" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+          <text x="665" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 4</text>
+          <text x="665" y="58" text-anchor="middle" font-size="11" fill="#374151">Multiplexing, Media</text>
+          <text x="665" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Network Switching</text>
 
-          <line x1="734" y1="57" x2="759" y2="57" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="749" y1="53" x2="769" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
 
-          <rect x="762" y="20" width="148" height="75" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
-          <text x="836" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Phase 5 (Exam)</text>
-          <text x="836" y="64" text-anchor="middle" font-size="11" fill="#334155">Past Paper Drills</text>
-          <text x="836" y="80" text-anchor="middle" font-size="11" fill="#334155">50-Min Sim Test</text>
+          <rect x="772" y="16" width="160" height="74" rx="5" fill="#fef2f2" stroke="#991b1b" stroke-width="1.2"/>
+          <text x="852" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Phase 5</text>
+          <text x="852" y="58" text-anchor="middle" font-size="11" fill="#374151">Error Control, MAC,</text>
+          <text x="852" y="74" text-anchor="middle" font-size="11" fill="#374151">LANs &amp; Devices</text>
         </svg>
       </div>
     </section>
@@ -79,42 +81,42 @@
       <div class="card">
         <h3>Exam Pattern &amp; Weightage</h3>
         <table>
-          <tr><th>Component</th><th>Details</th></tr>
-          <tr><td><strong>Total Marks / Time</strong></td><td>30 Marks · 50 Minutes</td></tr>
-          <tr><td><strong>Objective (MCQs)</strong></td><td>~18–22 MCQs (1 mark each) — heavy from past papers</td></tr>
-          <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — definitions &amp; short numericals</td></tr>
-          <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, Shannon/Nyquist</td></tr>
+          <tr><th>Component</th><th>Structure</th></tr>
+          <tr><td><strong>Duration &amp; Marks</strong></td><td>50 Minutes · 30 Marks</td></tr>
+          <tr><td><strong>Objective Section</strong></td><td>18–22 MCQs (1 mark each) — heavily sourced from past papers</td></tr>
+          <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — crisp definitions &amp; short numericals</td></tr>
+          <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, modulation, OSI, Shannon/Nyquist</td></tr>
         </table>
       </div>
       <div class="card">
-        <h3>Quick Workspace Navigation</h3>
-        <p style="color:var(--muted); margin-top:0;">Jump directly to what you need right now:</p>
+        <h3>Workspace Tools</h3>
+        <p style="color:var(--muted); margin-top:0;">Everything needed to go from zero knowledge to exam-ready:</p>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <a class="btn" href="phases.html">1. Open Phased Visual Notes (Modules 001–123)</a>
-          <a class="btn btn-outline" href="cheatsheet.html">2. Open Printable Master Cheat Sheet &amp; Formulas</a>
-          <a class="btn btn-outline" href="glossary.html">3. Search High-Yield Glossary &amp; Abbreviations</a>
-          <a class="btn btn-outline" href="test.html">4. Launch MCQ &amp; Subjective Exam Simulator</a>
+          <a class="btn" href="phases.html">1. Open 5-Phase Concept Lessons</a>
+          <a class="btn btn-outline" href="glossary.html">2. Search Complete 90+ Term Glossary</a>
+          <a class="btn btn-outline" href="cheatsheet.html">3. Open Printable Formula &amp; Mnemonic Sheet</a>
+          <a class="btn btn-outline" href="test.html">4. Launch VU Exam Simulator (206 MCQs + 90 Subjectives)</a>
         </div>
       </div>
     </div>
 
     <section class="card">
-      <h2>Detailed Phased Study Checklist (Auto-Saved)</h2>
+      <h2>Study Progress Tracker</h2>
       <div id="phaseList" class="grid grid-2"></div>
     </section>
   </main>
 
-  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
 
   <script>
     const phases = [
-      { id: 'p1', title: 'Phase 1: Intro, Networks & OSI/TCP-IP (001–027)', desc: '5 components, DAT-J, Simplex/Half/Full, Mesh/Star/Bus/Ring formulas, De facto vs De jure, 7 OSI layers & PDUs.', link: 'phase1.html' },
-      { id: 'p2', title: 'Phase 2: Signals, Impairments & Data Rate (028–053)', desc: 'Sine waves, T=1/f, wavelength, attenuation (dB), T-I-C-I noise, Nyquist & Shannon capacity numericals, Latency & BDP.', link: 'phase2.html' },
-      { id: 'p3', title: 'Phase 3: Line Coding, PCM & Modulation (054–088)', desc: 'Baud vs Bit rate, NRZ-L/I, RZ, Manchester, AMI, B8ZS/HDB3, PCM sampling, ASK/FSK/PSK/QAM & Constellation diagrams.', link: 'phase3.html' },
-      { id: 'p4', title: 'Phase 4: Multiplexing, Media & Switching (089–123)', desc: 'FDM (G-S-M-J), WDM, Sync vs Stat TDM, FHSS/DSSS, UTP/Coax/Fiber, Radio/Microwave/IR, Circuit vs Packet switching.', link: 'phase4.html' },
-      { id: 'p5', title: 'Phase 5: Past Papers & 50-Min Exam Simulation', desc: 'Drill repeated Moaaz/Junaid MCQs, 2/3/5-mark subjective answers, and complete the timed simulator.', link: 'test.html' }
+      { id: 'p1', title: 'Phase 1: Foundations, Topologies & 7-Layer OSI', desc: 'Distributed processing, 5 components, S-S-T, DAT-J, Simplex/Half/Full, Mesh/Star/Bus/Ring, De facto vs De jure, 7 OSI layers & Encapsulation.', link: 'phase1.html' },
+      { id: 'p2', title: 'Phase 2: Signals, Impairments & Channel Limits', desc: 'Sine waves, T=1/f, wavelength, bit interval vs bit rate, spectrum vs bandwidth, attenuation (dB), T-I-C-I noise, Nyquist & Shannon, Latency & BDP.', link: 'phase2.html' },
+      { id: 'p3', title: 'Phase 3: Line Coding, PCM & Carrier Modulation', desc: 'Baud vs Bit rate, NRZ-L/I, RZ, Manchester, AMI, B8ZS/HDB3, 4B/5B, PCM, DTE/DCE, ASK/FSK/PSK/QAM, Constellation numericals, AM vs FM vs PM.', link: 'phase3.html' },
+      { id: 'p4', title: 'Phase 4: Multiplexing, Media & Network Switching', desc: 'FDM (G-S-M-J), WDM, Sync vs Stat TDM, FHSS/DSSS, UTP/STP/Coax/Fiber (Snell\'s Law), Radio/Microwave/IR, Circuit vs Datagram vs Virtual Circuit.', link: 'phase4.html' },
+      { id: 'p5', title: 'Phase 5: Error Control, MAC, Ethernet & Devices', desc: 'Error detection vs correction, Parity/CRC, Framing, Stop-and-Wait, HDLC, ALOHA, CSMA/CD & CA, Polling/Token, 10Base5/2/T, 802.11, SONET, Hub/Switch/Router/VLAN.', link: 'phase5.html' }
     ];
-    const saved = JSON.parse(localStorage.getItem('jamal_vu_phases') || '{}');
+    const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
     const container = document.getElementById('phaseList');
 
     function render() {
@@ -127,22 +129,22 @@
         div.style.padding = '14px';
         div.innerHTML = `
           <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
-            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="margin-top:4px; transform:scale(1.15);" />
+            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="margin-top:4px; transform:scale(1.1);" />
             <div>
               <strong>${p.title}</strong>
-              <p style="margin:4px 0 8px; font-size:0.88rem; color:var(--muted);">${p.desc}</p>
-              <a href="${p.link}" style="font-size:0.85rem; color:var(--accent); text-decoration:none; font-weight:600;">Open Module →</a>
+              <p style="margin:4px 0 8px; font-size:0.86rem; color:var(--muted);">${p.desc}</p>
+              <a href="${p.link}" style="font-size:0.84rem; color:var(--accent); text-decoration:none; font-weight:600;">Open Phase &rarr;</a>
             </div>
           </label>`;
         container.appendChild(div);
       });
       const pct = Math.round((done / phases.length) * 100);
       document.getElementById('planProgress').style.width = pct + '%';
-      document.getElementById('progressLabel').textContent = `${done} of ${phases.length} phases completed (${pct}%)`;
+      document.getElementById('progressLabel').textContent = done + ' of ' + phases.length + ' phases completed (' + pct + '%)';
       container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', e => {
           saved[e.target.dataset.id] = e.target.checked;
-          localStorage.setItem('jamal_vu_phases', JSON.stringify(saved));
+          localStorage.setItem('vu_prephub_phases', JSON.stringify(saved));
           render();
         });
       });
