@@ -119,6 +119,27 @@
           <br/>• <strong>Baseband Transmission:</strong> Sends a digital signal directly over a channel <em>without</em> changing it to an analog signal. Requires a <strong>low-pass channel</strong> (bandwidth starting near 0 Hz).
           <br/>• <strong>Broadband Transmission (Modulation):</strong> Converts the digital signal into an analog signal to send it over a <strong>band-pass channel</strong> (whose bandwidth does not start at 0 Hz).</li>
       </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Time-Domain Plot (Amplitude vs Time)</text>
+          <line x1="36" y1="92" x2="328" y2="92" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="36" y1="44" x2="36" y2="140" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M 36 92 Q 72 44, 108 92 T 180 92 T 252 92 T 324 92" fill="none" stroke="#275bb0" stroke-width="2.5"/>
+          <text x="180" y="154" text-anchor="middle" font-size="10" fill="#475569">Shows instantaneous voltage at time t (f = 6 Hz)</text>
+
+          <rect x="368" y="8" width="344" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Frequency-Domain Plot (Peak Amp vs Freq)</text>
+          <line x1="400" y1="128" x2="686" y2="128" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="400" y1="44" x2="400" y2="128" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="490" y1="128" x2="490" y2="54" stroke="#1f6b53" stroke-width="4"/>
+          <circle cx="490" cy="54" r="4" fill="#1f6b53"/>
+          <text x="490" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6b53">6 Hz</text>
+          <text x="540" y="157" text-anchor="middle" font-size="10" fill="#475569">Pure sine wave = 1 single vertical spike!</text>
+        </svg>
+        <div class="svg-caption">Figure 2.2 — Time-Domain vs. Frequency-Domain Representation of a 6 Hz Sine Wave</div>
+      </div>
       </div>
     </details>
 
@@ -152,6 +173,30 @@
         <span class="eq">SNR = <span class="frac"><span class="num">Average Signal Power</span><span class="den">Average Noise Power</span></span></span>
         <span class="eq">SNR<sub>dB</sub> = 10 log<sub>10</sub>(SNR)</span>
         <span class="eq">SNR = 10<sup>SNR<sub>dB</sub> / 10</sup></span>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="119" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">1. Attenuation (Weakens)</text>
+          <path d="M 24 85 Q 44 45, 64 85 T 104 85" fill="none" stroke="#275bb0" stroke-width="2.2"/>
+          <line x1="112" y1="85" x2="132" y2="85" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M 138 85 Q 158 68, 178 85 T 218 85" fill="none" stroke="#275bb0" stroke-width="2.2"/>
+          <text x="119" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Fix: Amplifier (+dB)</text>
+
+          <rect x="249" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="360" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">2. Distortion (Phase Shift)</text>
+          <rect x="266" y="64" width="60" height="40" fill="none" stroke="#1f6b53" stroke-width="2"/>
+          <line x1="336" y1="84" x2="356" y2="84" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M 366 104 Q 378 55, 398 70 T 426 62 L 426 104" fill="none" stroke="#1f6b53" stroke-width="2"/>
+          <text x="360" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Different speeds per freq</text>
+
+          <rect x="490" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="601" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">3. Impulse Noise (Spike)</text>
+          <polyline points="508,86 544,86 552,48 560,118 568,86 602,86 614,50 622,86 690,86" fill="none" stroke="#163250" stroke-width="2"/>
+          <text x="601" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Corrupts bursts of bits</text>
+        </svg>
+        <div class="svg-caption">Figure 2.3 — Three Transmission Impairments: Attenuation, Distortion, and Noise</div>
       </div>
       </div>
     </details>

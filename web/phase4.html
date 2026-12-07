@@ -66,6 +66,37 @@
       <p><strong>Spread Spectrum:</strong> Originally built for military security—adds redundancy to expand the signal bandwidth far beyond what is needed so it resists jamming and eavesdropping:<br/>
       • <strong>FHSS (Frequency Hopping Spread Spectrum):</strong> Transmitter rapidly hops across different carrier frequencies using a pseudorandom code sequence.<br/>
       • <strong>DSSS (Direct Sequence Spread Spectrum):</strong> Replaces each data bit with an <i>n</i>-bit <strong>chipping code</strong> (e.g., 11-bit Barker sequence).</p>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 170" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="154" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">FDM (Analog · Frequency Channels + Guard Bands)</text>
+          <rect x="28" y="46" width="52" height="22" rx="4" fill="#163250"/><text x="54" y="61" text-anchor="middle" font-size="9" fill="#fff">Ch 1</text>
+          <rect x="28" y="76" width="52" height="22" rx="4" fill="#275bb0"/><text x="54" y="91" text-anchor="middle" font-size="9" fill="#fff">Ch 2</text>
+          <rect x="28" y="106" width="52" height="22" rx="4" fill="#1f6b53"/><text x="54" y="121" text-anchor="middle" font-size="9" fill="#fff">Ch 3</text>
+          <polygon points="94,46 126,64 126,110 94,128" fill="#e2e8f0" stroke="#64748b"/>
+          <text x="110" y="91" text-anchor="middle" font-size="8.5" font-weight="700" fill="#163250">MUX</text>
+          <rect x="136" y="64" width="128" height="14" rx="3" fill="#163250"/><rect x="136" y="80" width="128" height="14" rx="3" fill="#275bb0"/><rect x="136" y="96" width="128" height="14" rx="3" fill="#1f6b53"/>
+          <polygon points="274,64 306,46 306,128 274,110" fill="#e2e8f0" stroke="#64748b"/>
+          <text x="290" y="91" text-anchor="middle" font-size="8" font-weight="700" fill="#163250">DMX</text>
+          <text x="180" y="148" text-anchor="middle" font-size="9.5" fill="#475569">All channels active simultaneously at different f</text>
+
+          <rect x="368" y="8" width="344" height="154" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">TDM (Digital · Time Slots in Frames)</text>
+          <rect x="386" y="46" width="52" height="22" rx="4" fill="#163250"/><text x="412" y="61" text-anchor="middle" font-size="9" fill="#fff">A1 A2</text>
+          <rect x="386" y="76" width="52" height="22" rx="4" fill="#275bb0"/><text x="412" y="91" text-anchor="middle" font-size="9" fill="#fff">B1 B2</text>
+          <rect x="386" y="106" width="52" height="22" rx="4" fill="#1f6b53"/><text x="412" y="121" text-anchor="middle" font-size="9" fill="#fff">C1 C2</text>
+          <polygon points="448,46 476,68 476,106 448,128" fill="#e2e8f0" stroke="#64748b"/>
+          <rect x="486" y="72" width="28" height="30" rx="4" fill="#163250"/><text x="500" y="91" text-anchor="middle" font-size="8.5" fill="#fff">A1</text>
+          <rect x="516" y="72" width="28" height="30" rx="4" fill="#275bb0"/><text x="530" y="91" text-anchor="middle" font-size="8.5" fill="#fff">B1</text>
+          <rect x="546" y="72" width="28" height="30" rx="4" fill="#1f6b53"/><text x="560" y="91" text-anchor="middle" font-size="8.5" fill="#fff">C1</text>
+          <rect x="578" y="72" width="28" height="30" rx="4" fill="#163250"/><text x="592" y="91" text-anchor="middle" font-size="8.5" fill="#fff">A2</text>
+          <rect x="608" y="72" width="28" height="30" rx="4" fill="#275bb0"/><text x="622" y="91" text-anchor="middle" font-size="8.5" fill="#fff">B2</text>
+          <rect x="638" y="72" width="28" height="30" rx="4" fill="#1f6b53"/><text x="652" y="91" text-anchor="middle" font-size="8.5" fill="#fff">C2</text>
+          <text x="540" y="148" text-anchor="middle" font-size="9.5" fill="#475569">Sync TDM: fixed slots · Stat TDM: on-demand</text>
+        </svg>
+        <div class="svg-caption">Figure 4.1 — Frequency-Division Multiplexing (FDM) vs. Time-Division Multiplexing (TDM)</div>
+      </div>
       </div>
     </details>
 
@@ -82,6 +113,29 @@
         <tr><td><strong>Coaxial Cable</strong></td><td>Central copper core + insulator + braided outer conductor (shield) + plastic jacket. Carries higher frequencies than twisted-pair.</td><td><strong>RG-59</strong> (75 &Omega;, Cable TV), <strong>RG-58</strong> (50 &Omega;, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 &Omega;, Thick Ethernet / 10Base5). Connectors: <strong>BNC, BNC-T, Terminator</strong>.</td></tr>
         <tr><td><strong>Fiber-Optic Cable</strong></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. Light reflects down the core via <strong>Total Internal Reflection (Snell's Law)</strong> when angle of incidence &gt; critical angle.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces, higher distortion), Multimode Graded-Index (smooth density), Single-Mode (narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</td></tr>
       </table>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 155" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="119" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Multimode Step-Index</text>
+          <rect x="24" y="46" width="190" height="62" rx="4" fill="#cbd5e1"/><rect x="24" y="58" width="190" height="38" fill="#e0ecfc"/>
+          <polyline points="24,77 64,58 114,96 164,58 214,88" fill="none" stroke="#275bb0" stroke-width="2.2"/>
+          <text x="119" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Sharp bounces · Higher distortion</text>
+
+          <rect x="249" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="360" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Multimode Graded-Index</text>
+          <rect x="265" y="46" width="190" height="62" rx="4" fill="#cbd5e1"/><rect x="265" y="58" width="190" height="38" fill="#e0ecfc"/>
+          <path d="M 265 77 Q 312 50, 360 77 T 455 77" fill="none" stroke="#1f6b53" stroke-width="2.2"/>
+          <text x="360" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Smooth curve · Less distortion</text>
+
+          <rect x="490" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="601" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Single-Mode Fiber</text>
+          <rect x="506" y="46" width="190" height="62" rx="4" fill="#cbd5e1"/><rect x="506" y="71" width="190" height="12" fill="#dbeafe"/>
+          <line x1="506" y1="77" x2="696" y2="77" stroke="#163250" stroke-width="2.5"/>
+          <text x="601" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Narrow core · Longest distance</text>
+        </svg>
+        <div class="svg-caption">Figure 4.2 — Optical Fiber Total Internal Reflection &amp; Propagation Modes (n1 &gt; n2)</div>
+      </div>
 
       <h3>Unguided Media (Wireless Propagation)</h3>
       <p>Wireless waves travel in three ways: <strong>Ground Propagation</strong> (&lt; 2 MHz, hugs Earth's curvature), <strong>Sky Propagation</strong> (2–30 MHz, bounces off the ionosphere), and <strong>Line-of-Sight</strong> (&gt; 30 MHz, straight line between antennas).</p>
@@ -113,6 +167,36 @@
         <li><strong>Space-Division Switch:</strong> Paths are separated physically in space (<strong>Crossbar switch</strong> requires <i>n</i> &times; <i>m</i> crosspoints; <strong>Multistage switch</strong> reduces crosspoints).</li>
         <li><strong>Time-Division Switch:</strong> Uses TDM inside the switch via a <strong>Time-Slot Interchange (TSI)</strong> unit (RAM + control unit) to reorder time slots.</li>
       </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 155" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="119" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Circuit Switching (Layer 1)</text>
+          <circle cx="44" cy="84" r="14" fill="#163250"/><text x="44" y="88" text-anchor="middle" font-size="9.5" fill="#fff">A</text>
+          <circle cx="119" cy="64" r="11" fill="#e2e8f0" stroke="#163250"/><circle cx="119" cy="104" r="11" fill="#e2e8f0" stroke="#64748b"/>
+          <circle cx="194" cy="84" r="14" fill="#163250"/><text x="194" y="88" text-anchor="middle" font-size="9.5" fill="#fff">B</text>
+          <polyline points="58,84 108,64 130,64 180,84" fill="none" stroke="#1f6b53" stroke-width="3"/>
+          <text x="119" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Dedicated physical path</text>
+
+          <rect x="249" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="360" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Datagram Packet (Layer 3)</text>
+          <circle cx="285" cy="84" r="14" fill="#275bb0"/><text x="285" y="88" text-anchor="middle" font-size="9.5" fill="#fff">A</text>
+          <circle cx="360" cy="62" r="11" fill="#e2e8f0" stroke="#275bb0"/><circle cx="360" cy="106" r="11" fill="#e2e8f0" stroke="#275bb0"/>
+          <circle cx="435" cy="84" r="14" fill="#275bb0"/><text x="435" y="88" text-anchor="middle" font-size="9.5" fill="#fff">B</text>
+          <polyline points="299,80 349,62 371,62 421,80" fill="none" stroke="#275bb0" stroke-width="2" stroke-dasharray="4 2"/>
+          <polyline points="299,88 349,106 371,106 421,88" fill="none" stroke="#163250" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="360" y="132" text-anchor="middle" font-size="9.5" fill="#475569">Packets take different routes</text>
+
+          <rect x="490" y="8" width="222" height="138" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="601" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Virtual-Circuit (Layer 2)</text>
+          <circle cx="526" cy="84" r="14" fill="#1f6b53"/><text x="526" y="88" text-anchor="middle" font-size="9.5" fill="#fff">A</text>
+          <circle cx="601" cy="64" r="11" fill="#eef6f2" stroke="#1f6b53"/><circle cx="601" cy="104" r="11" fill="#e2e8f0" stroke="#94a3b8"/>
+          <circle cx="676" cy="84" r="14" fill="#1f6b53"/><text x="676" y="88" text-anchor="middle" font-size="9.5" fill="#fff">B</text>
+          <polyline points="540,84 590,64 612,64 662,84" fill="none" stroke="#1f6b53" stroke-width="2.5"/>
+          <text x="601" y="132" text-anchor="middle" font-size="9.5" fill="#475569">All packets follow VCI path</text>
+        </svg>
+        <div class="svg-caption">Figure 4.3 — Circuit Switching vs. Datagram Packet Switching vs. Virtual-Circuit Switching</div>
+      </div>
       </div>
     </details>
 

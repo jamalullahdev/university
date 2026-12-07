@@ -44,6 +44,21 @@
         <li><strong>Data-Link Sublayers (IEEE 802 Project):</strong> Splits Data Link into 2 sublayers: <strong>LLC (Logical Link Control)</strong> (top, framing/flow/error control) and <strong>MAC (Media Access Control)</strong> (bottom, hardware MAC addressing &amp; channel access).</li>
         <li><strong>HDLC Frame Types (3 Types):</strong> <strong>I-frames</strong> (Information—user data), <strong>S-frames</strong> (Supervisory—flow/error control ACK/NAK), and <strong>U-frames</strong> (Unnumbered—link setup/management).</li>
       </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">IEEE 802.3 Ethernet Frame Structure (Min 64 bytes · Max 1518 bytes)</text>
+          <rect x="14" y="34" width="84" height="44" rx="6" fill="#475569"/><text x="56" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Preamble</text><text x="56" y="68" text-anchor="middle" font-size="8.5" fill="#e2e8f0">7 bytes</text>
+          <rect x="102" y="34" width="52" height="44" rx="6" fill="#163250"/><text x="128" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SFD</text><text x="128" y="68" text-anchor="middle" font-size="8.5" fill="#cbd5e1">1 B</text>
+          <rect x="158" y="34" width="94" height="44" rx="6" fill="#275bb0"/><text x="205" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Dest MAC</text><text x="205" y="68" text-anchor="middle" font-size="8.5" fill="#dbeafe">6 bytes</text>
+          <rect x="256" y="34" width="94" height="44" rx="6" fill="#275bb0"/><text x="303" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Src MAC</text><text x="303" y="68" text-anchor="middle" font-size="8.5" fill="#dbeafe">6 bytes</text>
+          <rect x="354" y="34" width="70" height="44" rx="6" fill="#163250"/><text x="389" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Len/Type</text><text x="389" y="68" text-anchor="middle" font-size="8.5" fill="#cbd5e1">2 bytes</text>
+          <rect x="428" y="34" width="194" height="44" rx="6" fill="#eef6f2" stroke="#1f6b53"/><text x="525" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6b53">Data &amp; Padding</text><text x="525" y="68" text-anchor="middle" font-size="8.5" fill="#1f6b53">46 – 1500 bytes</text>
+          <rect x="626" y="34" width="80" height="44" rx="6" fill="#1f6b53"/><text x="666" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">CRC-32</text><text x="666" y="68" text-anchor="middle" font-size="8.5" fill="#d1fae5">4 bytes</text>
+          <text x="360" y="102" text-anchor="middle" font-size="9.5" fill="#475569">Physical Layer adds Preamble (10101010...) + SFD (10101011) for bit sync; MAC adds addresses + CRC</text>
+        </svg>
+        <div class="svg-caption">Figure 5.1 — IEEE 802.3 Standard Ethernet Frame Fields</div>
+      </div>
       </div>
     </details>
 
@@ -57,6 +72,28 @@
         <tr><td><strong>Controlled Access</strong></td><td><strong>Reservation, Polling, Token Passing</strong></td><td>Stations consult each other to decide who sends.<br/>• <strong>Polling:</strong> Works with a <strong>Primary station</strong> and <strong>Secondary stations</strong>; all data exchanges go through the primary device (Primary sends <em>Poll</em> or <em>Select</em>).<br/>• <strong>Token Passing:</strong> Stations pass a special frame (token); only the token holder can transmit.</td></tr>
         <tr><td><strong>Channelization</strong></td><td><strong>FDMA, TDMA, CDMA</strong></td><td>Channel bandwidth is shared by frequency (FDMA), time slots (TDMA), or unique codes (CDMA).</td></tr>
       </table>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="122" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">CSMA/CD (Wired Ethernet)</text>
+          <rect x="24" y="46" width="86" height="34" rx="6" fill="#163250"/><text x="67" y="67" text-anchor="middle" font-size="9" fill="#fff">Sense Carrier</text>
+          <line x1="112" y1="63" x2="132" y2="63" stroke="#275bb0" stroke-width="2"/><polygon points="132,59 138,63 132,67" fill="#275bb0"/>
+          <rect x="140" y="46" width="86" height="34" rx="6" fill="#275bb0"/><text x="183" y="67" text-anchor="middle" font-size="9" fill="#fff">Send + Listen</text>
+          <line x1="228" y1="63" x2="248" y2="63" stroke="#275bb0" stroke-width="2"/><polygon points="248,59 254,63 248,67" fill="#275bb0"/>
+          <rect x="256" y="46" width="82" height="34" rx="6" fill="#1f6b53"/><text x="297" y="61" text-anchor="middle" font-size="8.5" fill="#fff">Collision?</text><text x="297" y="73" text-anchor="middle" font-size="8" fill="#d1fae5">Jam + Backoff</text>
+          <text x="180" y="110" text-anchor="middle" font-size="9.5" fill="#475569">Detects collisions while transmitting</text>
+
+          <rect x="368" y="8" width="344" height="122" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">CSMA/CA (Wireless 802.11 Wi-Fi)</text>
+          <rect x="386" y="48" width="64" height="30" rx="6" fill="#163250"/><text x="418" y="67" text-anchor="middle" font-size="9" fill="#fff">Wait IFS</text>
+          <rect x="458" y="48" width="82" height="30" rx="6" fill="#275bb0"/><text x="499" y="67" text-anchor="middle" font-size="9" fill="#fff">Contention</text>
+          <rect x="548" y="48" width="76" height="30" rx="6" fill="#1f6b53"/><text x="586" y="67" text-anchor="middle" font-size="9" fill="#fff">RTS / CTS</text>
+          <rect x="632" y="48" width="64" height="30" rx="6" fill="#163250"/><text x="664" y="67" text-anchor="middle" font-size="9" fill="#fff">Data+ACK</text>
+          <text x="540" y="110" text-anchor="middle" font-size="9.5" fill="#475569">Avoids hidden-station collisions before sending</text>
+        </svg>
+        <div class="svg-caption">Figure 5.2 — CSMA/CD (Wired Collision Detection) vs. CSMA/CA (Wireless Collision Avoidance)</div>
+      </div>
       </div>
     </details>
 
@@ -71,7 +108,7 @@
         <li><strong>IEEE 802.11 Wireless LAN ("Wireless Ethernet"):</strong> Covers Physical &amp; Data-Link layers. Architectures: <strong>BSS</strong> (Basic Service Set) &amp; <strong>ESS</strong> (Extended Service Set). Access methods: <strong>DCF</strong> (Distributed Coordination Function) &amp; <strong>PCF</strong> (Point Coordination Function). <strong>3 Frame Types:</strong> Management, Control, and Data frames.</li>
         <li><strong>Telephone &amp; Cable Broadband:</strong>
           <br/>• Telephone Switching Offices: End office, Tandem office, Toll office. Carriers in <strong>LATA</strong>: <strong>LEC</strong> (Local Exchange Carrier) &amp; <strong>IXC</strong> (Interexchange Carrier).
-          <br/>• <strong>DSL:</strong> High-speed digital access over existing twisted-pair phone lines.
+          <br/>• <strong>DSL &amp; ADSL (Asymmetric DSL):</strong> High-speed digital access over existing twisted-pair phone lines using <strong>DMT (Discrete Multitone)</strong>. POTS voice uses 0–4 kHz; upstream (25–160 kHz) is narrower than downstream (240 kHz–1.1 MHz).
           <br/>• <strong>Cable Network (HFC — Hybrid Fiber Coaxial):</strong> Uses <strong>CM (Cable Modem)</strong> at home and <strong>CMTS (Cable Modem Transmission System)</strong> at the cable office.</li>
         <li><strong>SONET (Synchronous Optical Network):</strong> High-speed optical standard using <strong>STS</strong> (Synchronous Transport Signals), <strong>OC</strong> (Optical Carriers), and <strong>STM</strong> (Synchronous Transport Modules). Three layers: <strong>Path, Line, Section</strong> (plus Photonic).</li>
       </ul>
@@ -88,6 +125,34 @@
         <tr><td><strong>Router</strong></td><td><strong>Layer 1, 2 &amp; 3</strong></td><td>Reads IP addresses and routes packets between different networks.</td></tr>
         <tr><td><strong>VLAN (Virtual LAN)</strong></td><td>Software-defined LAN</td><td>Groups workstations logically by software/port rather than physical location, reducing broadcast traffic.</td></tr>
       </table>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="18" width="150" height="128" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="91" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Repeater / Hub</text>
+          <rect x="34" y="98" width="114" height="28" rx="6" fill="#475569"/><text x="91" y="116" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Layer 1: Physical</text>
+          <text x="91" y="64" text-anchor="middle" font-size="9" fill="#475569">Bit regeneration</text>
+          <text x="91" y="78" text-anchor="middle" font-size="9" fill="#475569">No MAC filtering</text>
+
+          <rect x="192" y="18" width="158" height="128" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="271" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Bridge / Switch</text>
+          <rect x="210" y="66" width="122" height="28" rx="6" fill="#275bb0"/><text x="271" y="84" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Layer 2: Data Link</text>
+          <rect x="210" y="98" width="122" height="28" rx="6" fill="#475569"/><text x="271" y="116" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Layer 1: Physical</text>
+          <text x="271" y="56" text-anchor="middle" font-size="9" fill="#475569">MAC table + STA</text>
+
+          <rect x="376" y="18" width="158" height="128" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="455" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Router</text>
+          <rect x="394" y="48" width="122" height="24" rx="5" fill="#1f6b53"/><text x="455" y="64" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">Layer 3: Network</text>
+          <rect x="394" y="75" width="122" height="24" rx="5" fill="#275bb0"/><text x="455" y="91" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">Layer 2: Data Link</text>
+          <rect x="394" y="102" width="122" height="24" rx="5" fill="#475569"/><text x="455" y="118" text-anchor="middle" font-size="9" fill="#fff" font-weight="600">Layer 1: Physical</text>
+
+          <rect x="560" y="18" width="144" height="128" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="632" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Gateway</text>
+          <rect x="576" y="54" width="112" height="72" rx="8" fill="#163250"/><text x="632" y="86" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">All 7 Layers</text>
+          <text x="632" y="103" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Protocol translator</text>
+        </svg>
+        <div class="svg-caption">Figure 5.3 — OSI Layer Scope of Connecting Devices (Hub, Switch, Router, Gateway)</div>
+      </div>
       </div>
     </details>
 

@@ -117,7 +117,37 @@
       <div class="eq-box">
         <span class="eq"><i>f<sub>s</sub></i> &ge; 2 &times; <i>f</i><sub>max</sub></span>
         <span class="eq">PCM Bit Rate = <i>f<sub>s</sub></i> &times; <i>n<sub>b</sub></i></span>
+        <span class="eq">SNR<sub>dB</sub> = 6.02<i>n<sub>b</sub></i> + 1.76 dB</span>
         <span class="eq"><strong>Voice Example:</strong> <i>f</i><sub>max</sub> = 4000 Hz &rArr; <i>f<sub>s</sub></i> = 8000 samples/s &times; 8 bits = <strong>64 kbps</strong></span>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 135" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="28" width="115" height="62" rx="10" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="67" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">Analog Input</text>
+          <path d="M 26 76 Q 46 56, 66 76 T 106 76" fill="none" stroke="#275bb0" stroke-width="2"/>
+          <line x1="128" y1="59" x2="152" y2="59" stroke="#275bb0" stroke-width="2"/><polygon points="152,55 159,59 152,63" fill="#275bb0"/>
+
+          <rect x="162" y="28" width="128" height="62" rx="10" fill="#163250"/>
+          <text x="226" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1. Sampler (PAM)</text>
+          <text x="226" y="72" text-anchor="middle" font-size="9.5" fill="#cbd5e1">fs &ge; 2 &times; fmax</text>
+          <line x1="293" y1="59" x2="317" y2="59" stroke="#275bb0" stroke-width="2"/><polygon points="317,55 324,59 317,63" fill="#275bb0"/>
+
+          <rect x="327" y="28" width="128" height="62" rx="10" fill="#275bb0"/>
+          <text x="391" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2. Quantizer</text>
+          <text x="391" y="72" text-anchor="middle" font-size="9.5" fill="#e0ecfc">Round to L levels</text>
+          <line x1="458" y1="59" x2="482" y2="59" stroke="#275bb0" stroke-width="2"/><polygon points="482,55 489,59 482,63" fill="#275bb0"/>
+
+          <rect x="492" y="28" width="128" height="62" rx="10" fill="#1f6b53"/>
+          <text x="556" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3. Encoder</text>
+          <text x="556" y="72" text-anchor="middle" font-size="9.5" fill="#d1fae5">nb = log2(L) bits</text>
+          <line x1="623" y1="59" x2="646" y2="59" stroke="#1f6b53" stroke-width="2"/><polygon points="646,55 653,59 646,63" fill="#1f6b53"/>
+
+          <rect x="656" y="34" width="54" height="50" rx="8" fill="#eef6f2" stroke="#1f6b53"/>
+          <text x="683" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6b53">0110</text>
+          <text x="683" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6b53">1001</text>
+        </svg>
+        <div class="svg-caption">Figure 3.2 — The 3-Stage Pulse Code Modulation (PCM) Pipeline</div>
       </div>
       <p><strong>Delta Modulation (DM):</strong> Simpler than PCM—instead of sending <i>n<sub>b</sub></i> bits per sample, DM compares each sample with the previous one and sends only <strong>1 bit</strong> (<code>1</code> if the signal went up, <code>0</code> if down). Can suffer from <em>slope overload</em> (signal rises too fast) or <em>granular noise</em> (signal is flat).</p>
 
@@ -137,6 +167,10 @@
       <summary>Digital-to-Analog &amp; Analog-to-Analog Modulation</summary>
       <div class="topic-body">
         <p>At the physical layer, <strong>DTE</strong> (Data Terminal Equipment, e.g., your computer) generates raw data, and <strong>DCE</strong> (Data Circuit-Terminating Equipment, e.g., a modem) converts it into an analog signal by modifying a high-frequency sine wave called the <strong>Carrier Signal</strong>.</p>
+        <div class="callout">
+          <strong>EIA-232 (RS-232) Interface &amp; Null Modem (Exam Topic!):</strong><br/>
+          <strong>EIA-232 (RS-232)</strong> is the standard DTE–DCE serial interface (DB-25 or DB-9 connector; logic <code>1</code> = &minus;3V to &minus;15V, logic <code>0</code> = +3V to +15V). When connecting two DTEs directly <em>without</em> modems over short distances, a <strong>Null Modem</strong> cable is used—crossing Transmit (TXD) to Receive (RXD) and RTS/CTS handshaking lines!
+        </div>
       <table>
         <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth Formula &amp; Exam Facts</th></tr>
         <tr><td><strong>ASK</strong> (Amplitude Shift Keying)</td><td><strong>Amplitude</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. Binary ASK is called <strong>OOK (On-Off Keying)</strong>. Baud rate = Bit rate. Very susceptible to noise.</td></tr>
@@ -154,6 +188,42 @@
         • Point <code>(6, 0)</code>: X = 6, Y = 0 &rArr; Amplitude = &radic;(6<sup>2</sup> + 0<sup>2</sup>) = <strong>6</strong>, Phase = <strong>0&deg;</strong>.<br/>
         <em>Similarities between 4-QAM &amp; 8-QAM:</em> Both combine Amplitude + Phase modulation, have the same baud rate for a given signal rate, and both map bits to points on an I-Q constellation diagram.<br/>
         <em>PM vs. FM (5-Mark Question):</em> In <strong>FM</strong>, instantaneous frequency varies linearly with the message signal; in <strong>PM</strong>, the phase varies linearly with the message signal (equivalent to FM with the derivative of the signal). Both are angle-modulation schemes with better noise immunity than AM.</div></details>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- BPSK -->
+          <rect x="8" y="8" width="222" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="119" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">BPSK (2-PSK · 1 bit/baud)</text>
+          <line x1="34" y1="95" x2="204" y2="95" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="119" y1="44" x2="119" y2="146" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="72" cy="95" r="7" fill="#163250"/><text x="72" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#163250">0 (180°)</text>
+          <circle cx="166" cy="95" r="7" fill="#275bb0"/><text x="166" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#275bb0">1 (0°)</text>
+          <text x="119" y="156" text-anchor="middle" font-size="9.5" fill="#475569">I-axis (In-Phase)</text>
+
+          <!-- QPSK -->
+          <rect x="249" y="8" width="222" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="360" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">QPSK (4-PSK · 2 bits/baud)</text>
+          <line x1="275" y1="95" x2="445" y2="95" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="360" y1="44" x2="360" y2="146" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="322" cy="62" r="6" fill="#275bb0"/><text x="303" y="56" font-size="9.5" font-weight="700" fill="#163250">01</text>
+          <circle cx="398" cy="62" r="6" fill="#275bb0"/><text x="408" y="56" font-size="9.5" font-weight="700" fill="#163250">11</text>
+          <circle cx="322" cy="128" r="6" fill="#275bb0"/><text x="303" y="138" font-size="9.5" font-weight="700" fill="#163250">00</text>
+          <circle cx="398" cy="128" r="6" fill="#275bb0"/><text x="408" y="138" font-size="9.5" font-weight="700" fill="#163250">10</text>
+          <text x="360" y="156" text-anchor="middle" font-size="9.5" fill="#475569">Same amplitude · 4 phases</text>
+
+          <!-- 16-QAM -->
+          <rect x="490" y="8" width="222" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="601" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">16-QAM (4 bits/baud)</text>
+          <line x1="516" y1="95" x2="686" y2="95" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="601" y1="44" x2="601" y2="146" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="545" cy="56" r="4" fill="#1f6b53"/><circle cx="578" cy="56" r="4" fill="#1f6b53"/><circle cx="624" cy="56" r="4" fill="#1f6b53"/><circle cx="657" cy="56" r="4" fill="#1f6b53"/>
+          <circle cx="545" cy="79" r="4" fill="#1f6b53"/><circle cx="578" cy="79" r="4" fill="#1f6b53"/><circle cx="624" cy="79" r="4" fill="#1f6b53"/><circle cx="657" cy="79" r="4" fill="#1f6b53"/>
+          <circle cx="545" cy="111" r="4" fill="#1f6b53"/><circle cx="578" cy="111" r="4" fill="#1f6b53"/><circle cx="624" cy="111" r="4" fill="#1f6b53"/><circle cx="657" cy="111" r="4" fill="#1f6b53"/>
+          <circle cx="545" cy="134" r="4" fill="#1f6b53"/><circle cx="578" cy="134" r="4" fill="#1f6b53"/><circle cx="624" cy="134" r="4" fill="#1f6b53"/><circle cx="657" cy="134" r="4" fill="#1f6b53"/>
+          <text x="601" y="156" text-anchor="middle" font-size="9.5" fill="#475569">Amp + Phase (4x4 grid)</text>
+        </svg>
+        <div class="svg-caption">Figure 3.3 — Constellation Diagrams for BPSK, QPSK, and 16-QAM</div>
+      </div>
       </div>
     </details>
 
