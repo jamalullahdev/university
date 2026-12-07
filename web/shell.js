@@ -57,8 +57,32 @@
       <span class="brand-mark">VU</span>
       <span class="brand-text">VU <span>PrepHub</span></span>
     </a>`;
-  navGroups.forEach(g => {
-    sideHTML += `<div class="nav-section-label">${g.label}</div>`;
+  navGroups.forEach((g, idx) => {
+    const hasActive = g.items.some(it => path === it.href);
+    const savedState = localStorage.getItem('vu_nav_group_' + idx);
+    const isCollapsed = savedState === '1' && !hasActive;
+    const isOverview = g.label === 'Overview';
+
+    if (isOverview) {
+      sideHTML += `<div class="nav-section-label">${g.label}</div>`;
+      g.items.forEach(it => {
+        const isActive = path === it.href;
+        sideHTML += `
+          <a class="side-link ${isActive ? 'active' : ''}" href="${it.href}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
+            <span class="nav-item-text">${it.text}</span>
+          </a>`;
+      });
+      return;
+    }
+
+    sideHTML += `
+      <div class="nav-group ${isCollapsed ? 'collapsed' : ''}" data-group-idx="${idx}">
+        <button type="button" class="nav-section-toggle" aria-expanded="${!isCollapsed}">
+          <span>${g.label}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-group-items">`;
     g.items.forEach(it => {
       const isActive = path === it.href;
       sideHTML += `
@@ -67,9 +91,20 @@
           <span class="nav-item-text">${it.text}</span>
         </a>`;
     });
+    sideHTML += `</div></div>`;
   });
   sideHTML += `<div class="sidebar-foot"><span class="sidebar-foot-text">CS601 · Data Communication</span></div>`;
   sidebar.innerHTML = sideHTML;
+
+  sidebar.querySelectorAll('.nav-section-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('.nav-group');
+      const idx = group.getAttribute('data-group-idx');
+      const nowCollapsed = group.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', String(!nowCollapsed));
+      localStorage.setItem('vu_nav_group_' + idx, nowCollapsed ? '1' : '0');
+    });
+  });
 
   const mainArea = document.createElement('div');
   mainArea.className = 'main-area';
