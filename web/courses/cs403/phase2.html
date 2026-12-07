@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS403 2. Relational Model &amp; Normalization</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,7 +18,7 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Relational Mapping &amp;</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Relational Mapping</tspan><tspan x="117" dy="13">&amp; Integrity</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
@@ -26,20 +26,20 @@
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Dependencies &amp;</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Dependencies &amp;</tspan><tspan x="602" dy="13">Normalization</tspan></text>
       </svg>
       <div class="svg-caption">Figure 2.1 — CS403 2. Relational Model &amp; Normalization Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Relational Mapping &amp; Integrity</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Entity/Referential integrity rules</li><li>Transforming ER/EER to relational tables</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">The Existence dependency: This is the type of dependency which exists when one entity instance needs instance of another entity for its existence. As we have seen earlier in case of employee of and organization and the projects associated with the employees there we see that employees are dependent on projects, it means that if no project is assigned to an employee it can not exist. In other words we can say that at a certain time an employee must be working on at least one project.</p></div></div></details>
 <details class="topic-card" ><summary><span>Relational Algebra</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Selection, Projection, Union &amp; Set Diff</li><li>Theta, Equi, Natural &amp; Outer Joins</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">This rule or constraint defines the existence of a supertype entity in a subtype entity. There exist type types of disjoint rules.</p></div></div></details>
 <details class="topic-card" ><summary><span>Dependencies &amp; Normalization</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Partial -&gt; 2NF, Transitive -&gt; 3NF, Determinant -&gt; BCNF</li><li>Eliminating Insert, Update &amp; Delete anomalies</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Disjoint constraint: This constraint restricts the existence of one instance of any supertype entity to exactly one instance of any of the subtype entities. Considering the example given in Fig 1a it is seen that there can be two types of employees, one which are fixed salary employees and the others are hourly paid employees. Now the disjoint rule tells that at a certain type an employee will be either hourly paid employee or salaried employee, he can not be placed in both the categories in parallel.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS403 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">The outcome of analysis phase is the conceptual database design, which is drawn through E-R model. This design is independent of any tool or data model. This design can be implemented in multiple data models like network, relational or hierarchal models.</p></div></details>
-<details class="topic-card"><summary><span>Official CS403 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">Logical Database Design This is the next phase of database design, in which appropriate data model is chosen, and from here onwards it becomes tool dependent. We will select relational data model and our further lectures will be concerning relational data models 1 COURSE OFFERED 1 - * COURSE STUDENT TEACHER 0 - * we relational data model.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: The outcome of analysis phase is the</span></summary><div class="topic-body"><p style="margin:0;">The outcome of analysis phase is the conceptual database design, which is drawn through E-R model. This design is independent of any tool or data model. This design can be implemented in multiple data models like network, relational or hierarchal models.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Logical Database Design This is the next</span></summary><div class="topic-body"><p style="margin:0;">Logical Database Design This is the next phase of database design, in which appropriate data model is chosen, and from here onwards it becomes tool dependent. We will select relational data model and our further lectures will be concerning relational data models 1 COURSE OFFERED 1 - * COURSE STUDENT TEACHER 0 - * we relational data model.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS403 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>When is a functional dependency F said to be minimal?</strong><br/><span>rep CS403- Database Management Systems (Session - 4)</span></li><li><strong>How many types of dependencies are?</strong><br/><span>209. In _______ join, only selected rows of a relation are made cross product with second relation.</span></li><li><strong>What is System R? What are its two major subsystems?</strong><br/><span>System R was designed and developed over a period of 1974-79 at IBM San Jose Research Center . It is a prototype and its purpose was to demonstrate that it is possible to build a Relational System that can be used in a real life environment to solve real life</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS403 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>When is a functional dependency F said to be minimal?</strong><br/><span>rep CS403- Database Management Systems (Session - 4)</span></li><li><strong>How many types of dependencies are?</strong><br/><span>In _______ join, only selected rows of a relation are made cross product with second relation.</span></li><li><strong>What is System R? What are its two major subsystems?</strong><br/><span>System R was designed and developed over a period of 1974-79 at IBM San Jose Research Center . It is a prototype and its purpose was to demonstrate that it is possible to build a Relational System that can be used in a real life environment to solve real life</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs403/phase1">&larr; Phase 1</a><a class="btn" href="/courses/cs403/phase3">Next: Phase 3 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs403/shell.js?v=7"></script>
+  <script src="/courses/cs403/shell.js?v=8"></script>
 </body>
 </html>

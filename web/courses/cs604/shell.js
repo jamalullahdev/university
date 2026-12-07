@@ -12,7 +12,7 @@
   const shell = document.createElement('div'); shell.className = 'shell';
   if (localStorage.getItem('vu_sidebar_collapsed') === '1') shell.classList.add('collapsed');
   const sidebar = document.createElement('aside'); sidebar.className = 'sidebar';
-  let sideHTML = `<a class="brand" href="/"><img class="brand-logo brand-logo-light" src="/assets/logo-light.png" alt="VU PrepHub" /><img class="brand-logo brand-logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" /><span class="brand-text">VU <span>PrepHub</span></span></a>`;
+  let sideHTML = `<div class="sidebar-head"><a class="brand" href="/"><img class="brand-logo brand-logo-light" src="/assets/logo-light.png" alt="VU PrepHub" /><img class="brand-logo brand-logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" /><span class="brand-text">VU <span>PrepHub</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button></div>`;
   navGroups.forEach((g, idx) => {
     const hasActive = g.items.some(it => pathKey === it.key);
     const isCollapsed = localStorage.getItem('vu_cs604_nav_' + idx) === '1' && !hasActive;
@@ -35,9 +35,12 @@
   });
   const mainArea = document.createElement('div'); mainArea.className = 'main-area';
   const topbar = document.createElement('header'); topbar.className = 'topbar';
-  topbar.innerHTML = `<div class="topbar-left"><button type="button" class="collapse-btn" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button><div class="breadcrumbs">VU PrepHub &nbsp;/&nbsp; CS604 &nbsp;/&nbsp; <strong>${pageNames[pathKey] || 'Study'}</strong></div></div><div class="topbar-right"><div class="topbar-meta">CS604 · Official Syllabus</div><div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>CS604</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div><button type="button" class="ai-agent-btn" id="openAiAgentBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg><span>AI Agent</span></button><button type="button" class="auth-btn" id="openAuthBtn">Sign In</button></div>`;
+  topbar.innerHTML = `<div class="topbar-left"><button type="button" class="collapse-btn" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button><div class="breadcrumbs"><span class="crumb-prefix">VU PrepHub &nbsp;/&nbsp; </span>CS604 &nbsp;/&nbsp; <strong>${pageNames[pathKey] || 'Study'}</strong></div></div><div class="topbar-right"><div class="topbar-meta">CS604 · Official Syllabus</div><div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>CS604</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div><button type="button" class="ai-agent-btn" id="openAiAgentBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg><span>AI Agent</span></button><button type="button" class="auth-btn" id="openAuthBtn">Sign In</button></div>`;
   mainArea.appendChild(topbar); if (mainEl) mainArea.appendChild(mainEl); if (footerEl) mainArea.appendChild(footerEl);
-  shell.appendChild(sidebar); shell.appendChild(mainArea); document.body.prepend(shell);
+  const sideBackdrop = document.createElement('div'); sideBackdrop.className = 'sidebar-backdrop';
+  shell.appendChild(sideBackdrop); shell.appendChild(sidebar); shell.appendChild(mainArea); document.body.prepend(shell);
+  document.getElementById('sidebarCloseBtn')?.addEventListener('click', () => shell.classList.remove('mobile-open'));
+  sideBackdrop.addEventListener('click', () => shell.classList.remove('mobile-open'));
   const aiBackdrop = document.createElement('div'); aiBackdrop.id = 'vuAiDrawer'; aiBackdrop.className = 'ai-drawer-backdrop';
   aiBackdrop.innerHTML = `<aside class="ai-drawer" role="dialog" aria-modal="true" aria-label="VU PrepHub AI Agent"><div class="ai-drawer-head"><div><div class="eyebrow">Context-Specific Tutor</div><h2>VU PrepHub AI Agent</h2></div><button type="button" class="auth-close" id="aiCloseBtn" aria-label="Close">&times;</button></div><div class="ai-coming-box"><span class="ai-coming-badge">Coming Soon</span><h3 style="margin:4px 0 8px;">CS604 Handout &amp; Exam Tutor</h3><p style="margin:0; font-size:0.88rem; color:var(--muted);">Context-specific RAG assistant grounded in CS604 official handouts &amp; past papers coming soon.</p></div></aside>`;
   document.body.appendChild(aiBackdrop);
@@ -45,7 +48,7 @@
   document.getElementById('aiCloseBtn').addEventListener('click', () => aiBackdrop.classList.remove('open'));
   aiBackdrop.addEventListener('click', e => { if (e.target === aiBackdrop) aiBackdrop.classList.remove('open'); });
   if (!document.querySelector('script[src*="firebase-auth.js"]')) {
-    const s = document.createElement('script'); s.type = 'module'; s.src = '/firebase-auth.js?v=7'; document.body.appendChild(s);
+    const s = document.createElement('script'); s.type = 'module'; s.src = '/firebase-auth.js?v=8'; document.body.appendChild(s);
   }
   document.getElementById('sidebarToggle').addEventListener('click', e => {
     e.stopPropagation();

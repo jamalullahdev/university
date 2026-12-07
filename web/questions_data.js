@@ -1,4 +1,4 @@
-window.CS601_MCQS = [
+window.CS601_MCQS = window.MCQS = [
   {
     "p": 1,
     "src": "Verified Past Paper",
@@ -2256,7 +2256,7 @@ window.CS601_MCQS = [
   {
     "p": 1,
     "src": "Verified Past Paper",
-    "q": "requires the maximum number of I/O ports.",
+    "q": "Which topology requires the maximum number of I/O ports?",
     "o": [
       "Bus",
       "Star",
@@ -2307,20 +2307,6 @@ window.CS601_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: digital-to-analog. — PCM converts analog to digital via Sampling (fs >= 2*fmax), Quantization (rounding to L levels), and Encoding (nb = log2 L bits). Carrier modulation varies Amplitude (ASK), Frequency (FSK), Phase (PSK), or both (QAM).",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "src": "Verified Past Paper",
-    "q": "Asynchronous transmission is",
-    "o": [
-      "Slow",
-      "costly",
-      "non-effective",
-      "fast"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Slow. — In CS601 Data Communication, 'Slow' is the accurate technical choice for this requirement based on the official handout definition.",
     "verified": true
   },
   {
@@ -2548,7 +2534,8 @@ window.CS601_MCQS = [
     "verified": true
   }
 ];
-window.CS601_SUBJS = [
+const MCQS = window.MCQS;
+window.CS601_SUBJS = window.SUBJS = [
   {
     "m": "Past Paper",
     "q": "How many types of Bipolar encoding scheme exist?",
@@ -2583,12 +2570,6 @@ window.CS601_SUBJS = [
     "m": "Past Paper",
     "q": "Describe different types of NRZ encoding scheme?",
     "a": "In NRZ encoding the level of signal is either positive or negative. NRZ is classified into 2 types: NRZ-L NRZ-I NRZ-L: Level of the signal depends on the type of bit it represents. Positive voltage usually means the bit is a 1 and a negative voltage usually means the bit is a 0. NRZ-I: The inversion of the level represents a 1 bit. A bit 0 is represented by no change. NRZ-I is superior to NRZ-L.",
-    "verified": true
-  },
-  {
-    "m": "Past Paper",
-    "q": "Define Sampling Rate.",
-    "a": "The accuracy of any digital reproduction of an analog signal depends upon the o. of samples taken",
     "verified": true
   },
   {
@@ -2679,12 +2660,6 @@ window.CS601_SUBJS = [
     "m": "Past Paper",
     "q": "Differentiate between the following terms. a) Frequency spectrum and bandwidth.",
     "a": "Frequency Spectrum / Bandwidth Frequency Spectrum: of a signal is the collection of all the component frequencies it contains It is shown using a Frequency domain graph Bandwidth: of a signal is the width of the frequency spectrum In other words, Bandwidth refers to the range of the component frequencies and Frequency Spectrum refers to the elements within that range (b) Bandwidth and throughput. Answer: Measurement of how fast data can pass through a point o In other words, if we consider any point in the TX Medium as a wall through which bits pass, then throughput is the number of bits that can pass this wall in second",
-    "verified": true
-  },
-  {
-    "m": "Past Paper",
-    "q": "What is CSMA/CA?",
-    "a": "To minimize the chance of collision and, therefore, increase the performance, CSMA was developed. CSMA/CA was invented for Wireless Networks",
     "verified": true
   },
   {
@@ -2791,12 +2766,6 @@ window.CS601_SUBJS = [
   },
   {
     "m": "Past Paper",
-    "q": "Cable Modem (CM):",
-    "a": "Cable modem, modem used to convert analog data signals to digital form and vise versa, for transmission or receipt over cable television lines, especially for connecting to the Internet.",
-    "verified": true
-  },
-  {
-    "m": "Past Paper",
     "q": "Formula of calculating standard Ethernet efficiency?",
     "a": "The practical efficiency of standard Ethernet has been measured to be Efficiency = 1/ (1+6.4 x a) where a = number of frames that can fit on a medium",
     "verified": true
@@ -2805,12 +2774,6 @@ window.CS601_SUBJS = [
     "m": "Past Paper",
     "q": "What does ALOHA stand for in networking?",
     "a": "ALOHA stands for Areal Locations of Hazardous Atmospheres (ALOHAnet, developed at the University of Hawaii as the pioneering random-access wireless packet protocol).",
-    "verified": true
-  },
-  {
-    "m": "Past Paper",
-    "q": "Define DSL/data rate?",
-    "a": "After traditional dialup modems reached their peak data rate, telephone companies developed another technology, DSL, to provide higher-speed access to the Internet. DSL supports high speed digital communication over the existing telephone. DSL technology is a set of technologies, each differing in the first letter (ADSL, VDSL, HDSL, and SDSL)",
     "verified": true
   },
   {
@@ -2857,12 +2820,6 @@ window.CS601_SUBJS = [
   },
   {
     "m": "Past Paper",
-    "q": "1-Persistent Method?",
-    "a": "The standard Ethernet chose CSMA/CD with 1-Persistent Method",
-    "verified": true
-  },
-  {
-    "m": "Past Paper",
     "q": "List four Address Resolution Protocol variants/mechanisms.",
     "a": "1) ARP (maps IPv4 to MAC address), 2) Proxy ARP (router answers ARP requests on behalf of another host), 3) RARP (Reverse ARP), and 4) InARP (Inverse ARP).",
     "verified": true
@@ -2886,3 +2843,4 @@ window.CS601_SUBJS = [
     "verified": true
   }
 ];
+const SUBJS = window.SUBJS;

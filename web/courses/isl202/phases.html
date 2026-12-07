@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — ISL202 Curriculum &amp; Mind Map</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -25,6 +25,7 @@
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
               <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
               <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomIn" title="Zoom in">+</button>
               <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
               <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
               <a class="open-pill" href="/courses/isl202/cheatsheet">Cheat Sheet &rarr;</a>
@@ -52,7 +53,7 @@
 <details class="topic-card" ><summary><span>5. Seerah &amp; Early Islamic History</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Makki Period &amp; Hijrah · Madani Period &amp; Conquest of Makkah · Rightly Guided Caliphate</p><a class="open-pill" href="/courses/isl202/phase5">Open Phase 5 &rarr;</a></div></details>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/isl202/shell.js?v=7"></script>
+  <script src="/courses/isl202/shell.js?v=8"></script>
   <script>
     (function () {
       const mindData = {"label": "ISL202 · Islamic Studies", "open": true, "children": [{"label": "1. Faith, Taqwa & Obedience", "href": "/courses/isl202/phase1", "open": true, "children": [{"label": "Definition & Premises of Faith", "open": true, "children": [{"label": "Tauheed (Oneness of Allah), Risalat & Akhirah"}, {"label": "Four rational & Quranic premises of Belief"}]}, {"label": "Taqwa & Sincerity (Ikhlaas)", "open": false, "children": [{"label": "Meaning of Taqwa (guarding against evil)"}, {"label": "Purity of intention (Niyyah) vs Riya (show-off)"}]}, {"label": "Obedience & Prophetic Character", "open": false, "children": [{"label": "Obedience to Allah, His Messenger & Ulul-Amr"}, {"label": "Morality of Prophet Muhammad (PBUH) (Surah Qalam)"}]}]}, {"label": "2. Worship (Ibadat) & Knowledge", "href": "/courses/isl202/phase2", "open": false, "children": [{"label": "Practical Law & Ibadat", "open": false, "children": [{"label": "Purpose & spiritual pillars of Worship"}, {"label": "Salat, Zakat social solidarity, Sawm & Hajj"}]}, {"label": "Islamic Practices & Ethics", "open": false, "children": [{"label": "Balancing Deen and Dunya cleanly"}, {"label": "Truthfulness, patience & gratitude"}]}, {"label": "Concept of Knowledge (Ilm)", "open": false, "children": [{"label": "First revelation (Iqra), Knowledge with Faith"}, {"label": "Rank of scholars, reflection on creation & reason"}]}]}, {"label": "3. Social System & Moral Values", "href": "/courses/isl202/phase3", "open": false, "children": [{"label": "Islamic Social Order & Family", "open": false, "children": [{"label": "Equality beyond race/lineage (Surah Hujurat)"}, {"label": "Respect & kindness to Parents (Bani Israel 23-24)"}]}, {"label": "Brotherhood, Manners & Justice", "open": false, "children": [{"label": "Manners of greeting, speaking & privacy"}, {"label": "Universal brotherhood (Muhajirin & Ansar model)"}]}, {"label": "Honesty, Trusts & Forgiveness", "open": false, "children": [{"label": "Fulfilling Amanat (Trusts), contracts & oaths"}, {"label": "Forgiveness, patience & controlling anger"}]}]}, {"label": "4. Sciences of Quran & Hadith", "href": "/courses/isl202/phase4", "open": false, "children": [{"label": "Uloom-ul-Quran (Sciences)", "open": false, "children": [{"label": "Revelation (Wahy) & Compilation under Abu Bakr/Uthman"}, {"label": "Makki vs Madani Surahs & Tafseer rules"}]}, {"label": "Uloom-ul-Hadith (Foundations)", "open": false, "children": [{"label": "Hadith vs Sunnah; Qawl, Fi'l & Taqrir"}, {"label": "Isnad (chain of narrators) & Matn (text)"}]}, {"label": "Classification & Collections", "open": false, "children": [{"label": "Sahih, Hasan, Da'eef & Mawdu classification"}, {"label": "Sihah Sittah (Six authentic books: Bukhari, Muslim...)"}]}]}, {"label": "5. Seerah & Early Islamic History", "href": "/courses/isl202/phase5", "open": false, "children": [{"label": "Makki Period & Hijrah", "open": false, "children": [{"label": "Dawah, patience under persecution, Isra/Mi'raj"}, {"label": "Migration to Madinah & Charter of Madinah"}]}, {"label": "Madani Period & Conquest of Makkah", "open": false, "children": [{"label": "Badr, Uhud, Trench & Treaty of Hudaybiyyah"}, {"label": "Farewell Sermon (Khutbah Hajjat-ul-Wida)"}]}, {"label": "Rightly Guided Caliphate", "open": false, "children": [{"label": "Abu Bakr, Umar, Uthman & Ali (RA) governance"}, {"label": "Justice, Shura consultation & administration"}]}]}]};
@@ -99,6 +100,12 @@
         return row;
       }
 
+      function relPos(el, root) {
+        let x = 0, y = 0, cur = el;
+        while (cur && cur !== root) { x += cur.offsetLeft; y += cur.offsetTop; cur = cur.offsetParent; }
+        return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      }
+
       function syncOuterSize() {
         if (!zoomOuter) return;
         zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
@@ -108,29 +115,32 @@
       function drawConnectors() {
         syncOuterSize();
         svgEl.innerHTML = '';
-        const sr = stageEl.getBoundingClientRect();
-        svgEl.setAttribute('width', stageEl.scrollWidth);
-        svgEl.setAttribute('height', stageEl.scrollHeight);
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        svgEl.setAttribute('width', natW);
+        svgEl.setAttribute('height', natH);
+        svgEl.style.width = natW + 'px';
+        svgEl.style.height = natH + 'px';
         treeEl.querySelectorAll('.nlm-node-row').forEach(r => {
           const p = r.querySelector(':scope > .nlm-pill');
           const ul = r.querySelector(':scope > .nlm-tree-ul');
           if (!p || !ul) return;
-          const pr = p.getBoundingClientRect();
-          const x1 = (pr.right - sr.left) / curZoom, y1 = (pr.top + pr.height / 2 - sr.top) / curZoom;
+          const pp = relPos(p, stageEl);
+          const x1 = pp.x + pp.w, y1 = pp.y + pp.h / 2;
           ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp => {
-            const cr = cp.getBoundingClientRect();
-            const x2 = (cr.left - sr.left) / curZoom, y2 = (cr.top + cr.height / 2 - sr.top) / curZoom;
+            const cc = relPos(cp, stageEl);
+            const x2 = cc.x, y2 = cc.y + cc.h / 2;
             const cx = (x1 + x2) / 2;
             const pt = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             pt.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
-            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#94a3b8'); pt.setAttribute('stroke-width', '1.8');
+            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#64748b'); pt.setAttribute('stroke-width', '1.8');
             svgEl.appendChild(pt);
           });
         });
       }
 
       function applyZoom(z) {
-        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        curZoom = Math.min(1.25, Math.max(0.30, Math.round(z * 100) / 100));
         stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
         if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
         requestAnimationFrame(drawConnectors);
@@ -142,11 +152,18 @@
       document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
       document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
       document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomIn').addEventListener('click', () => applyZoom(curZoom + 0.15));
       document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
       document.getElementById('mmZoomFit').addEventListener('click', () => {
-        const natW = stageEl.scrollWidth;
-        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
-        applyZoom(natW > availW ? availW / natW : 1);
+        const prevT = stageEl.style.transform;
+        stageEl.style.transform = '';
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 48);
+        const availH = Math.max(360, (canvasEl ? canvasEl.clientHeight : 640) - 48);
+        stageEl.style.transform = prevT;
+        applyZoom(Math.min(1, availW / natW, availH / natH));
+        if (canvasEl) { canvasEl.scrollLeft = 0; canvasEl.scrollTop = 0; }
       });
       window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
       renderMindMap();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 1. Events &amp; C# Fundamentals</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -22,24 +22,24 @@
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
-        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">C# OOP, Properties &amp;</text>
+        <text x="359" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="359" dy="0">C# OOP, Properties</tspan><tspan x="359" dy="13">&amp; Indexers</tspan></text>
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Delegates, Events &amp;</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Delegates, Events</tspan><tspan x="602" dy="13">&amp; Exceptions</tspan></text>
       </svg>
       <div class="svg-caption">Figure 1.1 — CS411 1. Events &amp; C# Fundamentals Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Event-Driven Model</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Event loop, Polling vs Callbacks</li><li>Synchronous vs asynchronous UI flow</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">What is the concept of namespace? A namespace is a declarative region that provides a scope to the identifiers (the names of types, functions, variables, etc) inside it. When aNamespace is declared inside the other namespace that declaration is called nesting namespaces.</p></div></div></details>
 <details class="topic-card" ><summary><span>C# OOP, Properties &amp; Indexers</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Interfaces, struct vs class &amp; indexers [i]</li><li>Global namespaces, attributes &amp; enums</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Multiple classes are conventionally stored in multiple files. To create a new class in IDE, use the new class wizard.</p></div></div></details>
 <details class="topic-card" ><summary><span>Delegates, Events &amp; Exceptions</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Multicast delegates, lambdas &amp; event +=/-=</li><li>try-catch-finally &amp; XML/File I/O</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Draw (); } return 0; } } Polymorphic methods are declared with “virtual” keyword and the “override” keyword is used to provide an implementation. Polymorphism needs the signatures to be the same. Because of inheritance, the three derived classes can be treated as the base class. Because of polymorphism, the methods from drived can still be called.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS411 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">Visual tree is empty until the dialog box is rendered. Navigating either can be done in instance methods of the elements themselves e.g. visual class has protected members VisualParent, VisualChildrenCount, and GetVisualChild. Frameworkelement and frameworkcontentelement have Parent property and LogicalChildren property.</p></div></details>
-<details class="topic-card"><summary><span>Official CS411 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">We are setting the FontSize property by unrelated class TextElement. We could also have used TextBlock but TextElement.FontSizeProperty is a separate DependencyProperty field from Control.FontSizeProperty.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Visual tree is empty until the dialog</span></summary><div class="topic-body"><p style="margin:0;">Visual tree is empty until the dialog box is rendered. Navigating either can be done in instance methods of the elements themselves e.g. visual class has protected members VisualParent, VisualChildrenCount, and GetVisualChild. Frameworkelement and frameworkcontentelement have Parent property and LogicalChildren property.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: We are setting the FontSize property by</span></summary><div class="topic-body"><p style="margin:0;">We are setting the FontSize property by unrelated class TextElement. We could also have used TextBlock but TextElement.FontSizeProperty is a separate DependencyProperty field from Control.FontSizeProperty.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What are Default Values of These?</strong><br/><span>1. Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.</span></li><li><strong>How matrix transform is work like translate transform and give example?</strong><br/><span>Ans. Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix)</span></li><li><strong>Syntax of CDATA Section?</strong><br/><span>Ans. &lt;x:Code&gt; &lt;![CDATA[ Void button_Click(object sender, routedeventargs e) { This.Close(); } ]]&gt;</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What are Default Values of These?</strong><br/><span>Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.</span></li><li><strong>How matrix transform is work like translate transform and give example?</strong><br/><span>Ans. Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix)</span></li><li><strong>Syntax of CDATA Section?</strong><br/><span>Ans. &lt;x:Code&gt; &lt;![CDATA[ Void button_Click(object sender, routedeventargs e) { This.Close(); } ]]&gt;</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phases">&larr; Mind Map</a><a class="btn" href="/courses/cs411/phase2">Next: Phase 2 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=7"></script>
+  <script src="/courses/cs411/shell.js?v=8"></script>
 </body>
 </html>

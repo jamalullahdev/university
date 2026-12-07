@@ -1,31 +1,5 @@
 window.PAK301_MCQS = [
   {
-    "p": 4,
-    "q": "developments in Pakistan?",
-    "o": [
-      "The Constitution of 1956",
-      "The Constitution of 1962",
-      "The Constitution of 1973",
-      "The Objectives Resolution 1949"
-    ],
-    "a": 3,
-    "e": "Correct Answer: The Objectives Resolution 1949. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "This text belongs to which constitution?",
-    "o": [
-      "The Constitution of 1956",
-      "The Constitution of 1962",
-      "The Constitution of 1973",
-      "The Objectives Resolution"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The Constitution of 1956. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "When did Industrial Development Bank establish in Pakistan?",
     "o": [
@@ -91,19 +65,6 @@ window.PAK301_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Why did Quaid-i-Azam launch “Direct Action Day” on August 16, 1946?",
-    "o": [
-      "Against the attacks of the Hindus on the Muslims holy places",
-      "Against the British policy of injustice towards the Muslims",
-      "Against the harsh treatment of Congress towards the minorities",
-      "Against the visit of the British King Lord Wavel"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Against the British policy of injustice towards the Muslims. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "In which year Quad-e-Azam joined Muslim League?",
     "o": [
@@ -117,21 +78,8 @@ window.PAK301_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "8 - Please choose one For what purpose Wardha Educational Scheme was introduced by Hindus?",
-    "o": [
-      "To convert Muslims into Hinduism through primary educational literature",
-      "To preach the basics of Hindu religion at the primary level",
-      "To convert Sikhs into Hinduism through primary educational literature",
-      "To convert the British into Hinduism through primary educational literature"
-    ],
-    "a": 0,
-    "e": "Correct Answer: To convert Muslims into Hinduism through primary educational literature. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "12 - Please choose one What is literacy rate of Pakistan?",
+    "q": "What is literacy rate of Pakistan?",
     "o": [
       "40%",
       "46%",
@@ -144,7 +92,7 @@ window.PAK301_MCQS = [
   },
   {
     "p": 5,
-    "q": "13 - Please choose one What is meant by Distance Education?",
+    "q": "What is meant by Distance Education?",
     "o": [
       "Education through phone",
       "Education through post mail",
@@ -157,7 +105,7 @@ window.PAK301_MCQS = [
   },
   {
     "p": 5,
-    "q": "14 - Please choose one How many kinds of education are there in Pakistan?",
+    "q": "How many kinds of education are there in Pakistan?",
     "o": [
       "8",
       "6",
@@ -170,7 +118,7 @@ window.PAK301_MCQS = [
   },
   {
     "p": 1,
-    "q": "17- Please choose one What was sure about Pakistan?",
+    "q": "What was sure about Pakistan?",
     "o": [
       "That Pakistan would be An Islamic state",
       "That Pakistan would be A secular state",
@@ -183,7 +131,7 @@ window.PAK301_MCQS = [
   },
   {
     "p": 4,
-    "q": "19 - Please choose one Which constitutional body in Pakistan enjoys only advisory capacity?",
+    "q": "Which constitutional body in Pakistan enjoys only advisory capacity?",
     "o": [
       "National Assembly",
       "Senate",
@@ -377,19 +325,6 @@ window.PAK301_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "For what purpose Muslim League branch in London was established?",
-    "o": [
-      "To organize the Muslim community in London",
-      "To draw attention to the misinterpretation and plans of the Hindus against the",
-      "To emphasize the conspiracy of the British against the Muslims",
-      "To create better understanding between Muslims and the British Government"
-    ],
-    "a": 1,
-    "e": "Correct Answer: To draw attention to the misinterpretation and plans of the Hindus against the. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Which Act is called as Minto-Morley Reforms also?",
     "o": [
@@ -413,45 +348,6 @@ window.PAK301_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: To understand their educational system. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which document this text belongs to?",
-    "o": [
-      "Allama Iqbal Allahabad Address 1930",
-      "The Lahore Resolution 1940",
-      "Fourteen Points of Jinnah, 1929",
-      "Delhi Proposals, 1927"
-    ],
-    "a": 1,
-    "e": "Correct Answer: The Lahore Resolution 1940. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which report this text belongs to?",
-    "o": [
-      "The Pirpur Report",
-      "The Sharif Report",
-      "Fazal-e-Haq Report",
-      "Nehru Report"
-    ],
-    "a": 1,
-    "e": "Correct Answer: The Sharif Report. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In which year Sir Syed Ahmad Khan published \"RISAL-I-ASBAB-I-BAGHAWATIHIND\"",
-    "o": [
-      "1857",
-      "1858",
-      "1859",
-      "1864"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 1858. — Verified from PAK301 (Pakistan Studies) solved past papers.",
     "verified": true
   },
   {
@@ -573,19 +469,6 @@ window.PAK301_MCQS = [
   },
   {
     "p": 1,
-    "q": "Principles Committee Report? •",
-    "o": [
-      "Equal representation for both houses",
-      "Population-based representation for both houses",
-      "Equal representation in the upper house and population-based in the lower house",
-      "Population-based representation in the upper house and equal in the lower house"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Equal representation for both houses. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Which house of Parliament in Pakistan has equal representation for all provinces?",
     "o": [
       "National Assembly",
@@ -638,19 +521,6 @@ window.PAK301_MCQS = [
   },
   {
     "p": 1,
-    "q": "dismissed in 1999?",
-    "o": [
-      "Benazir Bhutto",
-      "Z. A. Bhutto",
-      "Pervez Musharraf",
-      "Asif Ali Zardari"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Pervez Musharraf. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Which major political change was introduced by Pervez Musharraf during his rule in 2002?",
     "o": [
       "Introduction of Islamic punishments",
@@ -660,45 +530,6 @@ window.PAK301_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: New Local Bodies System. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "democracy in 2002?",
-    "o": [
-      "Z. A. Bhutto",
-      "Nawaz Sharif",
-      "Mir Zafer-Ullah-Khan Jamali",
-      "Benazir Bhutto"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Mir Zafer-Ullah-Khan Jamali. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "rule established after 2002?",
-    "o": [
-      "Pakistan People's Party (PPP)",
-      "Pakistan Muslim League-Nawaz (PML-N)",
-      "Pakistan Muslim League-Quaid (PML-Q)",
-      "Muttahida Majlis-e-Amal (MMA)"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Pakistan Muslim League-Quaid (PML-Q). — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "industries and institutions?",
-    "o": [
-      "Privatization",
-      "Denationalization",
-      "Capitalism",
-      "Nationalization"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Nationalization. — Verified from PAK301 (Pakistan Studies) solved past papers.",
     "verified": true
   },
   {
@@ -793,32 +624,6 @@ window.PAK301_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "local deposits?",
-    "o": [
-      "Gypsum",
-      "Coal",
-      "Iron ore",
-      "Chromite"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Iron ore. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "power generation?",
-    "o": [
-      "Ganges",
-      "Nile",
-      "Indus",
-      "Yangtze"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Indus. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "What percentage of Pakistan's total area is covered by forests?",
     "o": [
@@ -881,19 +686,6 @@ window.PAK301_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Agriculture. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "became Pakistan?",
-    "o": [
-      "About 10%",
-      "About 15%",
-      "About 20%",
-      "About 4%"
-    ],
-    "a": 3,
-    "e": "Correct Answer: About 4%. — Verified from PAK301 (Pakistan Studies) solved past papers.",
     "verified": true
   },
   {
@@ -1050,19 +842,6 @@ window.PAK301_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: 9/11 Attacks. — Verified from PAK301 (Pakistan Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Why did Muslims demand a separate state in British India?",
-    "o": [
-      "To compete with the British rulers",
-      "To escape economic hardships",
-      "To safeguard their rights and interests",
-      "To establish a monarchy"
-    ],
-    "a": 2,
-    "e": "Correct Answer: To safeguard their rights and interests. — Verified from PAK301 (Pakistan Studies) solved past papers.",
     "verified": true
   },
   {

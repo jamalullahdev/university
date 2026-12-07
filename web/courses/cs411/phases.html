@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 Curriculum &amp; Mind Map</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -25,6 +25,7 @@
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
               <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
               <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomIn" title="Zoom in">+</button>
               <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
               <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
               <a class="open-pill" href="/courses/cs411/cheatsheet">Cheat Sheet &rarr;</a>
@@ -52,7 +53,7 @@
 <details class="topic-card" ><summary><span>5. Web DOM, jQuery &amp; iOS UI</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">HTML, CSS &amp; jQuery DOM · Objective-C &amp; iOS Cocoa · Mobile Touch &amp; GCD Blocks</p><a class="open-pill" href="/courses/cs411/phase5">Open Phase 5 &rarr;</a></div></details>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=7"></script>
+  <script src="/courses/cs411/shell.js?v=8"></script>
   <script>
     (function () {
       const mindData = {"label": "CS411 · Visual Programming", "open": true, "children": [{"label": "1. Events & C# Fundamentals", "href": "/courses/cs411/phase1", "open": true, "children": [{"label": "Event-Driven Model", "open": true, "children": [{"label": "Event loop, Polling vs Callbacks"}, {"label": "Synchronous vs asynchronous UI flow"}]}, {"label": "C# OOP, Properties & Indexers", "open": false, "children": [{"label": "Interfaces, struct vs class & indexers [i]"}, {"label": "Global namespaces, attributes & enums"}]}, {"label": "Delegates, Events & Exceptions", "open": false, "children": [{"label": "Multicast delegates, lambdas & event +=/-="}, {"label": "try-catch-finally & XML/File I/O"}]}]}, {"label": "2. XAML & WPF Architecture", "href": "/courses/cs411/phase2", "open": false, "children": [{"label": "WPF & XAML Syntax", "open": false, "children": [{"label": "Property elements vs attributes"}, {"label": "Type converters & markup extensions ({Binding})"}]}, {"label": "Logical vs Visual Tree", "open": false, "children": [{"label": "Element hierarchy vs template rendering tree"}, {"label": "Procedural C# code vs declarative XAML"}]}, {"label": "Dependency & Attached Props", "open": false, "children": [{"label": "DependencyProperty value precedence"}, {"label": "Routed events (Tunneling Preview vs Bubbling)"}]}]}, {"label": "3. Panels, Graphics & Binding", "href": "/courses/cs411/phase3", "open": false, "children": [{"label": "Transforms & Layout Panels", "open": false, "children": [{"label": "Grid row/column stars, StackPanel & Canvas"}, {"label": "RenderTransform vs LayoutTransform & clipping"}]}, {"label": "Commands & Navigation", "open": false, "children": [{"label": "ICommand / RoutedCommand & CanExecute"}, {"label": "Frame Navigation & XBAP isolated sandbox"}]}, {"label": "Data Binding & Templates", "open": false, "children": [{"label": "StaticResource/DynamicResource & INotifyPropertyChanged"}, {"label": "DataTemplate, CollectionView & HierarchicalDataTemplate"}]}]}, {"label": "4. Concurrency, Tasks & Async", "href": "/courses/cs411/phase4", "open": false, "children": [{"label": "Input & Multi-Touch Events", "open": false, "children": [{"label": "Mouse, Keyboard & Touch Manipulation events"}, {"label": "UI Dispatcher thread affinity rule"}]}, {"label": "Tasks & Async/Await", "open": false, "children": [{"label": "Task vs Thread, ContinueWith continuations"}, {"label": "async/await non-blocking UI updates"}]}, {"label": "Parallel & Thread Safety", "open": false, "children": [{"label": "Parallel.For / PLINQ data parallelism"}, {"label": "ConcurrentBag / ConcurrentQueue collections"}]}]}, {"label": "5. Web DOM, jQuery & iOS UI", "href": "/courses/cs411/phase5", "open": false, "children": [{"label": "HTML, CSS & jQuery DOM", "open": false, "children": [{"label": "DOM selection, .hover() vs .toggle()"}, {"label": "AJAX asynchronous requests & callbacks"}]}, {"label": "Objective-C & iOS Cocoa", "open": false, "children": [{"label": "Header/implementation syntax & [obj msg]"}, {"label": "Delegates, Protocols & CoreLocation GPS"}]}, {"label": "Mobile Touch & GCD Blocks", "open": false, "children": [{"label": "UIResponder touch phases & gestures"}, {"label": "Objective-C Blocks & Grand Central Dispatch queues"}]}]}]};
@@ -99,6 +100,12 @@
         return row;
       }
 
+      function relPos(el, root) {
+        let x = 0, y = 0, cur = el;
+        while (cur && cur !== root) { x += cur.offsetLeft; y += cur.offsetTop; cur = cur.offsetParent; }
+        return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      }
+
       function syncOuterSize() {
         if (!zoomOuter) return;
         zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
@@ -108,29 +115,32 @@
       function drawConnectors() {
         syncOuterSize();
         svgEl.innerHTML = '';
-        const sr = stageEl.getBoundingClientRect();
-        svgEl.setAttribute('width', stageEl.scrollWidth);
-        svgEl.setAttribute('height', stageEl.scrollHeight);
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        svgEl.setAttribute('width', natW);
+        svgEl.setAttribute('height', natH);
+        svgEl.style.width = natW + 'px';
+        svgEl.style.height = natH + 'px';
         treeEl.querySelectorAll('.nlm-node-row').forEach(r => {
           const p = r.querySelector(':scope > .nlm-pill');
           const ul = r.querySelector(':scope > .nlm-tree-ul');
           if (!p || !ul) return;
-          const pr = p.getBoundingClientRect();
-          const x1 = (pr.right - sr.left) / curZoom, y1 = (pr.top + pr.height / 2 - sr.top) / curZoom;
+          const pp = relPos(p, stageEl);
+          const x1 = pp.x + pp.w, y1 = pp.y + pp.h / 2;
           ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp => {
-            const cr = cp.getBoundingClientRect();
-            const x2 = (cr.left - sr.left) / curZoom, y2 = (cr.top + cr.height / 2 - sr.top) / curZoom;
+            const cc = relPos(cp, stageEl);
+            const x2 = cc.x, y2 = cc.y + cc.h / 2;
             const cx = (x1 + x2) / 2;
             const pt = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             pt.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
-            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#94a3b8'); pt.setAttribute('stroke-width', '1.8');
+            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#64748b'); pt.setAttribute('stroke-width', '1.8');
             svgEl.appendChild(pt);
           });
         });
       }
 
       function applyZoom(z) {
-        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        curZoom = Math.min(1.25, Math.max(0.30, Math.round(z * 100) / 100));
         stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
         if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
         requestAnimationFrame(drawConnectors);
@@ -142,11 +152,18 @@
       document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
       document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
       document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomIn').addEventListener('click', () => applyZoom(curZoom + 0.15));
       document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
       document.getElementById('mmZoomFit').addEventListener('click', () => {
-        const natW = stageEl.scrollWidth;
-        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
-        applyZoom(natW > availW ? availW / natW : 1);
+        const prevT = stageEl.style.transform;
+        stageEl.style.transform = '';
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 48);
+        const availH = Math.max(360, (canvasEl ? canvasEl.clientHeight : 640) - 48);
+        stageEl.style.transform = prevT;
+        applyZoom(Math.min(1, availW / natW, availH / natH));
+        if (canvasEl) { canvasEl.scrollLeft = 0; canvasEl.scrollTop = 0; }
       });
       window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
       renderMindMap();

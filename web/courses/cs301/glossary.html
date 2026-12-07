@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS301 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,7 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs301/shell.js?v=7"></script>
+  <script src="/courses/cs301/shell.js?v=8"></script>
   <script>
     const terms = [["AVL Tree", "Self-balancing Binary Search Tree where heights of child subtrees differ by at most 1."], ["Binary Search Tree (BST)", "Binary tree where every left descendant is smaller and every right descendant is larger than the node."], ["Disjoint Set (Union-Find)", "Structure maintaining non-overlapping sets with near-O(1) find and union operations via path compression."], ["Hash Collision", "Occurs when two distinct keys map to the same hash table bucket."], ["Heap", "Complete binary tree satisfying the heap-order property (parent <= children in a min-heap)."], ["Huffman Encoding", "Optimal prefix-free compression assigning shorter binary codes to higher-frequency symbols."], ["Inorder Traversal", "Visiting Left subtree, then Node, then Right subtree — yields sorted keys on a BST."], ["Linked List", "Linear sequence of heap-allocated nodes connected via pointers."], ["Load Factor (lambda)", "Ratio of stored elements n to hash table size M (n / M)."], ["Postfix (RPN)", "Operator-after-operands notation needing no parentheses and evaluated directly with a stack."], ["Queue", "FIFO (First-In, First-Out) linear structure adding at rear and removing at front."], ["Quick Sort", "Fast divide-and-conquer sort partitioning elements around a pivot; O(n log n) expected time."], ["Rotation (LL/RR/LR/RL)", "Local tree pointer restructuring in O(1) time to restore AVL height balance."], ["Separate Chaining", "Collision strategy storing colliding keys inside a linked list at each bucket."], ["Stack", "LIFO (Last-In, First-Out) structure restricting push and pop to the top."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

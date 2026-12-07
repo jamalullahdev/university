@@ -1,33 +1,7 @@
 window.CS411_MCQS = [
   {
     "p": 1,
-    "q": "Event-based programming is also known as: Service-oriented architecture (SOA) Event-driven Architecture (EDA) Service-driven Architecture (SDA) Event-based Architecture (EBA) Question No: 2",
-    "o": [
-      "Only one",
-      "No",
-      "Few",
-      "All"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Different Question No: 4 Clean room design is also called__________",
-    "o": [
-      "Clear Room Design",
-      "Wall Technique Design",
-      "Chinese Wall Technique",
-      "French Wall Technique"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Wall Technique Design. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Indexers are similar to properties, but are accessed via a/an____________rather than a property name.",
+    "q": "French Wall Technique 2 5 - Indexers are similar to properties, but are accessed via a/an____________rather than a property name.",
     "o": [
       "Index Argument",
       "Reference",
@@ -53,20 +27,7 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "A compiled C# file is called",
-    "o": [
-      "Complied File",
-      "Source File",
-      "Assembly File",
-      "EXE File"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Assembly File. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Cool stands for______________.",
+    "q": "EXE File 8 - Cool stands for______________.",
     "o": [
       "Class Oriented Object Language",
       "Consumer Oriented Object Language",
@@ -79,20 +40,20 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "Source of Program",
+    "q": "Exception in Program 11 - Attributes add ____________to year program.",
     "o": [
-      "Error in Program",
-      "Termination of Program",
-      "Exception in Program",
-      "Clearance"
+      "Clearance",
+      "Errors",
+      "Meta Data",
+      "Ambiguity"
     ],
-    "a": 0,
-    "e": "Correct Answer: Error in Program. — Verified from CS411 (Visual Programming) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: Meta Data. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Ambiguity Question No: 12 Wait for a single event is ____________operation.",
+    "q": "Wait for a single event is ____________operation.",
     "o": [
       "Waiting",
       "Waste",
@@ -118,28 +79,15 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "Event-processing Architecture (EDA)",
+    "q": "Event-bas Architecture (EBA) 4 15 - __________let any classes behave like an array.",
     "o": [
-      "Service-driven Architecture (SDA)",
-      "Service-oriented Architecture (SOA)",
-      "Event-bas Architecture (EBA)",
-      "Properties"
+      "Properties",
+      "Fields",
+      "Indexers",
+      "Finalizers"
     ],
-    "a": 1,
-    "e": "Correct Answer: Service-oriented Architecture (SOA). — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Abstract Question No: 17 ___________methods do not have names.",
-    "o": [
-      "Attribute",
-      "Anonymous",
-      "None of given",
-      "Non-Anonymous"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Anonymous. — Verified from CS411 (Visual Programming) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: Indexers. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -157,19 +105,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "“Situation” is an event ocurrence that requires a(n) ______________.",
-    "o": [
-      "Reaction",
-      "Class",
-      "Object",
-      "Action"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Reaction. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "In C#, comments are written using ___________.",
     "o": [
       "# and *//*",
@@ -179,19 +114,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: // and /**/. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Which statement is True about “else” clause?",
-    "o": [
-      "An else clause always applies to the one after next preceding if statement in the statement block.",
-      "An else clause always applies to the immediately preceding if statement in the statement block.",
-      "An else clause can or cannot applies to the immediately preceding if statement in the statement block.",
-      "An else clause never applies to the immediately preceding if statement in the statement block."
-    ],
-    "a": 1,
-    "e": "Correct Answer: An else clause always applies to the immediately preceding if statement in the statement block.. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -221,19 +143,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "___________ are special dependency properties that can be attached to arbitrary objects.",
-    "o": [
-      "Attached properties",
-      "Global properties",
-      "Static properties",
-      "Procedural properties"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Attached properties. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Default padding of label in WPF is equal to ___________.",
     "o": [
@@ -244,19 +153,6 @@ window.CS411_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Five. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If element is invisible and does not participate in layout, then which property is used?",
-    "o": [
-      "Visible",
-      "Collapsed",
-      "Hidden",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Collapsed. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -326,19 +222,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "In C#, instances of values types do not have __________",
-    "o": [
-      "Referential identity",
-      "Referential comparison semantics",
-      "Referential identity and Referential comparison semantics",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Referential identity and Referential comparison semantics. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "There is/are _____________ type/s of parameters that can be used on attribute.",
     "o": [
       "Four (4)",
@@ -348,19 +231,6 @@ window.CS411_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Two (2). — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "There are few properties to position an element on “canvas”. If we want to assign a value of “10” to its “Left” property then which option will be used?",
-    "o": [
-      "LeftCanvas",
-      "Canvas.Left",
-      "Left.Canvas",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Canvas.Left. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -429,32 +299,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "\"Situation\" is an event occurrence that requires a (n) __________.",
-    "o": [
-      "Reaction",
-      "Class",
-      "Object",
-      "Action"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Reaction. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Events can be ______________.",
-    "o": [
-      "Specialized",
-      "All of the given options",
-      "Composed",
-      "Generalized"
-    ],
-    "a": 1,
-    "e": "Correct Answer: All of the given options. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "When WPF 3.5 was released ___________.",
     "o": [
@@ -482,45 +326,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "“Stretch = ________”.",
-    "o": [
-      "1",
-      "Fill",
-      "UniformToFill",
-      "Uniform"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Fill. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "called_____________.",
-    "o": [
-      "Event Based architecture",
-      "Event Driven architecture",
-      "Event-based programming",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Event-based programming. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Unlike type converters, however, markup extensions are invoked from XAML with ___________.",
-    "o": [
-      "Bridge assemblies",
-      "Wrapper code",
-      "Explicit and consistent syntax",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Explicit and consistent syntax. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A class can inherit from ___________class/classes.",
     "o": [
       "Two",
@@ -534,28 +339,15 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "Cool stands for_________.",
+    "q": "Indexers are similar to properties, but are accessed via a/an ____________ rather than a property name.",
     "o": [
-      "Class Oriented Object Language",
-      "Consumer Oriented Object Language",
-      "C-like Object Oriented Language",
-      "C++-like Object Oriented Language"
+      "Index Argument",
+      "Reference",
+      "Pointer",
+      "Integer Argument"
     ],
-    "a": 2,
-    "e": "Correct Answer: C-like Object Oriented Language. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "___________methods do not have names.",
-    "o": [
-      "Attribute",
-      "Anonymous",
-      "None of given",
-      "Non-Anonymous"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Anonymous. — Verified from CS411 (Visual Programming) solved past papers.",
+    "a": 0,
+    "e": "Correct Answer: Index Argument. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -573,84 +365,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "________ is an occurrence within a particular system or domain.",
-    "o": [
-      "Function",
-      "Event",
-      "Information",
-      "Transaction"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Event. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which statement is true?",
-    "o": [
-      "A \"catch\" block always executes whether or not an exception is thrown and whether or not the \"try\" block",
-      "A \"finally\" block executes only, when an exception is thrown and when the \"try\" block runs to completion.",
-      "A \"finally\" block may or may not executes whether or not an exception is thrown and whether or not the",
-      "A \"finally\" block always executes whether or not an exception is thrown and whether or not the \"try\""
-    ],
-    "a": 3,
-    "e": "Correct Answer: A \"finally\" block always executes whether or not an exception is thrown and whether or not the \"try\". — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Clean room design is also called__________.",
-    "o": [
-      "Clear Room Design",
-      "Wall Technique Design",
-      "Chinese Wall Technique",
-      "French Wall Technique"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Chinese Wall Technique. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Clean room design is useful as a defense against __________.",
-    "o": [
-      "Copyright",
-      "Trade secret infringement",
-      "Copyright and trade secret infringement",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Copyright and trade secret infringement. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ events may or may not relate to an actual occurrence.",
-    "o": [
-      "Observed Events",
-      "Deducted Events",
-      "Probabilistic Events",
-      "None of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Probabilistic Events. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________ events may or may not relate to an actual occurrence",
-    "o": [
-      "Probabilistic",
-      "Event properties",
-      "Layer",
-      "Properties"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Probabilistic. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Event-based programming is also known as:",
     "o": [
       "Service-oriented architecture (SOA)",
@@ -660,19 +374,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Event-driven Architecture (EDA). — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Wait for a single event is ____________operation.",
-    "o": [
-      "Waiting",
-      "Waste",
-      "Idle",
-      "Blocking"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Blocking. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -686,45 +387,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: 2010. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "which property will be used?",
-    "o": [
-      "HeightMinimum",
-      "MinimumHeight",
-      "MinHeight",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: MinHeight. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "specific amount?",
-    "o": [
-      "MaxWidth",
-      "MaximumWidth",
-      "WidthMaximum",
-      "None of given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: MaxWidth. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "XAML specification defines rules that map \".NET\" namespaces, types, properties, and events into_______________________. I) XML namespaces II) XML elements III) XML Attributes",
-    "o": [
-      "Only",
-      "Only",
-      "(I), (II) and (III) only",
-      "Only"
-    ],
-    "a": 2,
-    "e": "Correct Answer: (I), (II) and (III) only. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -754,19 +416,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "We use \"UIElement\" property ClipToBounds= “True” when ________________________.",
-    "o": [
-      "We want area of child element is allowed to cross the boundary of parent",
-      "Parent area also increases on increasing of area of child element",
-      "None of given",
-      "We want area child element don’t cross the boundary of parent"
-    ],
-    "a": 3,
-    "e": "Correct Answer: We want area child element don’t cross the boundary of parent. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "BAML is compressed representation of _________.",
     "o": [
@@ -793,19 +442,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "BAML stands for:",
-    "o": [
-      "binary application map language",
-      "binary application markup linkage",
-      "binary application markup language",
-      "binary application map linkage"
-    ],
-    "a": 2,
-    "e": "Correct Answer: binary application markup language. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "If we want to place a component at top in \"dockpanel\" then which one is correct syntax?",
     "o": [
@@ -829,19 +465,6 @@ window.CS411_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Static ctor exists to initialize class static members and called only ________.",
-    "o": [
-      "Once",
-      "Twice",
-      "Anytime",
-      "All of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Once. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -894,32 +517,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: False. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Events may live ________ events like in event logs.",
-    "o": [
-      "Inside",
-      "Outside",
-      "Both of above",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Outside. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________ to keep screen from going away.",
-    "o": [
-      "Console.ReadLine( )",
-      "Console.WriteLine()",
-      "Console.Title",
-      "Console.Clear"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Console.ReadLine( ). — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -989,19 +586,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "________ is basically array of arrays.",
-    "o": [
-      "Stack",
-      "Pointer",
-      "Jagged",
-      "Function"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Jagged. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Cast back to base type to call a/an ________ method of base.",
     "o": [
       "Instance",
@@ -1015,19 +599,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "________ invoke derived class methods through base class reference during run-time.",
-    "o": [
-      "Abstraction",
-      "Polymorphism",
-      "Composition",
-      "Association"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Polymorphism. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "An object initializer is a syntax for initializing a struct without using a ctor.",
     "o": [
       "True",
@@ -1037,19 +608,6 @@ window.CS411_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Enum of one type may not be ________ assigned to an enum of another type.",
-    "o": [
-      "Implicitly",
-      "Explicitly",
-      "Both of above",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Implicitly. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1076,19 +634,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: False. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Derived Event is:",
-    "o": [
-      "Introduced into an event processing system by an event consumer.",
-      "Generated as a result of event that takes place inside an event processing system.",
-      "Introduced into an event processing system by an event producer.",
-      "A set of associated events."
-    ],
-    "a": 1,
-    "e": "Correct Answer: Generated as a result of event that takes place inside an event processing system.. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1236,45 +781,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "_________ is an event that is introduced into an event processing system by an event producer.",
-    "o": [
-      "Event Producer",
-      "Event Consumer",
-      "Raw Event",
-      "Event Stream"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Raw Event. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ are algorithms that operate on data.",
-    "o": [
-      "Variables",
-      "Functions",
-      "Methods",
-      "Classes"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Methods. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_________ are unique types that allow you to assign symbolic names to integral values.",
-    "o": [
-      "Structures",
-      "Enumerations",
-      "Typedefs",
-      "Unions"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Enumerations. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Attributes are generally applied ________ in front of type and type member declarations.",
     "o": [
       "Logically",
@@ -1284,19 +790,6 @@ window.CS411_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Physically. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________let any classes behave like an array.",
-    "o": [
-      "Properties",
-      "Fields",
-      "Indexers",
-      "Finalizers"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Indexers. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1313,19 +806,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "_________ are called by garbage collector.",
-    "o": [
-      "Constructors",
-      "Destructors",
-      "Both of above",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Destructors. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Single Threaded Apartment model is used for communicating with unmanaged COM.",
     "o": [
@@ -1336,19 +816,6 @@ window.CS411_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ can leave your program in an inconsistent state by not releasing resources or doing some other type",
-    "o": [
-      "f cleanup.",
-      "Functions",
-      "Exception",
-      "Abstraction"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Exception. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1379,32 +846,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "____________ is a base class similar to UIElement but for document-related pieces of content that don’t have rendering behavior on their own.",
-    "o": [
-      "ContentElement",
-      "VisualElement",
-      "SystemElement",
-      "XAMLElement"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ContentElement. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ have already happened whereas ________ are asking something to happen.",
-    "o": [
-      "Requests, Events",
-      "Events, Requests",
-      "Functions, Events",
-      "Requests, Functions"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Events, Requests. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "IsNumeric(string s) is a function of ______________ class.",
     "o": [
       "Math class",
@@ -1418,19 +859,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "________ add declarative information to your programs.",
-    "o": [
-      "Attributes",
-      "Functions",
-      "Exception",
-      "Objects"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Attributes. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A compiled C# file is called ________.",
     "o": [
       "Complied File",
@@ -1440,58 +868,6 @@ window.CS411_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Assembly File. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "To delcare an anonymous method, you just use keyword “________”.",
-    "o": [
-      "handler",
-      "event",
-      "delegate",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: delegate. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Obsoleteattribute causes a ________ warning to appear.",
-    "o": [
-      "compile-time",
-      "run-time",
-      "anytime",
-      "none of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: compile-time. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ decouple producers and consumers.",
-    "o": [
-      "Requests",
-      "Events",
-      "Functions",
-      "All of these"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Events. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Markup extensions are invoked from ________ with explicit and consistent syntax.",
-    "o": [
-      "C#",
-      "HTML",
-      "XAML",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: XAML. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1534,19 +910,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "A customer order can be represented as ________.",
-    "o": [
-      "Event",
-      "Request",
-      "Event or Request",
-      "All of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Event or Request. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "XAML is a declarative programming language for creating and initializing objects.",
     "o": [
@@ -1560,32 +923,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "___________ may contain events.",
-    "o": [
-      "Requests",
-      "Service",
-      "Messages",
-      "Applications"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Messages. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "___________ reads entire document in memory.",
-    "o": [
-      "Xmldocuments",
-      "Xmlreader",
-      "Both of above",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Xmldocuments. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "XML is a stricter version of ____________.",
     "o": [
@@ -1596,19 +933,6 @@ window.CS411_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: HTML. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "g++ is a command of ____________.",
-    "o": [
-      "Dev C++",
-      "Unix based system",
-      "Windows based system",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Unix based system. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1691,19 +1015,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 2,
-    "q": "_________ rather than a/an __________.",
-    "o": [
-      "Markup event, property",
-      "Markup property, Event",
-      "Literal string, Markup extension value",
-      "Markup extension value, literal string"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Markup extension value, literal string. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
     "q": "In Visual Studio 2012, expression blend is _________ WPF feature.",
     "o": [
       "80%",
@@ -1726,19 +1037,6 @@ window.CS411_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Dependency properties. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________where multiple GUI elements and many sources of events exist.",
-    "o": [
-      "Visual programming",
-      "Event properties",
-      "Control Language Interface",
-      "Content property"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Visual programming. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1795,19 +1093,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "Attribute parameters can be either positional parameters or _______ parameters.",
-    "o": [
-      "Name",
-      "Static",
-      "Global",
-      "None Of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Name. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "WPF element in \"DockPanel\" has property \"dock\". There is/are __________ possible value(s) of \"dock\" property.",
     "o": [
       "two",
@@ -1833,32 +1118,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "All elements of WPF have following property/properties. o Width o None of given options o Height and Width",
-    "o": [
-      "It has a message property",
-      "It contains a stacktrace",
-      "It has tostring method",
-      "All of the given options"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is an event that is introduced into an event processing system byan event producer.",
-    "o": [
-      "Event Producer",
-      "Event Consumer",
-      "Raw Event",
-      "Event Stream"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Raw Event. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "HTML is called layer. o Physical o Presentation o",
     "o": [
@@ -1872,19 +1131,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "from its center?",
-    "o": [
-      "ScaleY",
-      "None of given options",
-      "ScaleX",
-      "RenderTransformOrigin"
-    ],
-    "a": 3,
-    "e": "Correct Answer: RenderTransformOrigin. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Refresh\" is a predefined building command classified as:",
     "o": [
@@ -1895,45 +1141,6 @@ window.CS411_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Navigation command. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "URI stands for:",
-    "o": [
-      "Universal Resource Identifier",
-      "Uniform Resource Identifier",
-      "Uniform Resource Identification",
-      "Universal Resource Identification"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Uniform Resource Identifier. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "resources in Window?",
-    "o": [
-      "<windowResources></windowResources>",
-      "<windowsResources></windowsResources>",
-      "<window.Resources></window.Resources>",
-      "NSCoder"
-    ],
-    "a": 2,
-    "e": "Correct Answer: <window.Resources></window.Resources>. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "helps us in provisioning ease of access to data source for databinding.",
-    "o": [
-      "Data Provider",
-      "Interfaces",
-      "Source",
-      "Data Organizer"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Data Provider. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1977,45 +1184,6 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "We use \"UIElement\" property ClipToBounds= ―false‖ . when",
-    "o": [
-      "We want area child element don‘t cross the boundary of parent",
-      "None of given",
-      "We want area of child element is allowed to cross the",
-      "Parent area also increases on increasing of area of child element"
-    ],
-    "a": 2,
-    "e": "Correct Answer: We want area of child element is allowed to cross the. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is used to perform navigation.",
-    "o": [
-      "Session",
-      "Hyperlink",
-      "Hypertext markup language code",
-      "Internet protocol"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Hyperlink. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "throughout WPF?",
-    "o": [
-      "ContentStringFormat",
-      "ItemStringFormat",
-      "RowHeaderStringFormat",
-      "StringFormat"
-    ],
-    "a": 2,
-    "e": "Correct Answer: RowHeaderStringFormat. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "In multi touch events, a/an id is assigned to each individualevent.",
     "o": [
       "Device",
@@ -2041,19 +1209,6 @@ window.CS411_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "versatile andcustomizable?",
-    "o": [
-      "Grid Panel",
-      "Canvas panel",
-      "Doc panel",
-      "Stack panel"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Grid Panel. — Verified from CS411 (Visual Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Data binding is about tying together arbitrary .NET .",
     "o": [
@@ -2068,7 +1223,7 @@ window.CS411_MCQS = [
   },
   {
     "p": 1,
-    "q": "In _ browser app, you change\"<TargetZone>Internet</TargetZone>\"to \"<TargetZone>Custom</TargetZone>\"  Partial-trust  Full-reject  Partial-reject",
+    "q": "In _ browser app, you change\"<TargetZone>Internet</TargetZone>\"to \"<TargetZone>Custom</TargetZone>\" Partial-trust Full-reject Partial-reject",
     "o": [
       "Hyperlink",
       "Navigation Window",
@@ -2078,13 +1233,533 @@ window.CS411_MCQS = [
     "a": 3,
     "e": "Correct Answer: Journal. — Verified from CS411 (Visual Programming) solved past papers.",
     "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In multi touch events, when multiple fingers are touching simultaneously,these events get raised for each finger.",
+    "o": [
+      "Independently",
+      "Completely",
+      "Partially",
+      "Dependently"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Independently. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A _ receives keyboard events only if it has keyboard focus.",
+    "o": [
+      "Mouse",
+      "Keyboard Controls",
+      "Keyboard",
+      "UIElement"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Keyboard Controls. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A/An screen is an image that appears while a game or program isloading.",
+    "o": [
+      "Opening",
+      "Initial",
+      "Splash",
+      "Startup"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Splash. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In case of integrating Navigation to XBAP, \"ShowNavigationUI\" should be setto in order to bypass integration.",
+    "o": [
+      "False",
+      "True",
+      "Null",
+      "0"
+    ],
+    "a": 0,
+    "e": "Correct Answer: False. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Mode of binding is",
+    "o": [
+      "pposite to OneWay mode ofbinding.",
+      "OneWay To source",
+      "TwoWay",
+      "One Time"
+    ],
+    "a": 1,
+    "e": "Correct Answer: OneWay To source. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Why we use ―Alloc‖ message? o Which o jQuery",
+    "o": [
+      "To create a class",
+      "To create an instance",
+      "To extend functions",
+      "To inherent methods"
+    ],
+    "a": 1,
+    "e": "Correct Answer: To create an instance. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Objective – c introduces messaging in c?",
+    "o": [
+      "Smalltalk style",
+      "Short session",
+      "Group",
+      "New Style"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Smalltalk style. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Interact with web page layout",
+    "o": [
+      "Java script",
+      "HTML",
+      "XML",
+      "DOM"
+    ],
+    "a": 1,
+    "e": "Correct Answer: HTML. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is ―nil‖ like?",
+    "o": [
+      "Null",
+      "zero",
+      "terminate",
+      "move to new line"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Null. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Web servers receive request and responds as .",
+    "o": [
+      "Html only",
+      "Plan Text only",
+      "JSON only",
+      "Html, plain text and JSON"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Html, plain text and JSON. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Ajax stands for------ =====> Asynchronous JavaScript And XML Thread pooling is a form of multi reading in which tasks are added to a queue and automatically started when threads are-----.",
+    "o": [
+      "Executed",
+      "Terminated",
+      "Created",
+      "Paused"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Executed. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In C#,Instances of value Type do not have-----.",
+    "o": [
+      "Referential Identity",
+      "Referential comparison semantics",
+      "Referential Identity and Referential comparison semantics =====>",
+      "Semantic Value"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Referential Identity and Referential comparison semantics =====>. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How to set flow direction of an element in stack panel",
+    "o": [
+      "FlowDirection=”LefttoRight”",
+      "Flow.Direction=”LefttoRight”",
+      "Flow =”LefttoRight”",
+      "Direction=”LefttoRight”"
+    ],
+    "a": 0,
+    "e": "Correct Answer: FlowDirection=”LefttoRight”. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Compiler compiles objective C code.",
+    "o": [
+      "GCC",
+      "NASM",
+      "LCC",
+      "Turbo"
+    ],
+    "a": 0,
+    "e": "Correct Answer: GCC. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Correct syntax for column span in grid (XAML).",
+    "o": [
+      "Grid.colspan",
+      "Grid.span",
+      "Grid.columnspan ====>",
+      "Colspan"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Grid.columnspan ====>. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "In Jquery ---is an easy value while using slide up.",
+    "o": [
+      "Swing",
+      "Non-Linear",
+      "Transparent",
+      "Dracula"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Swing. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "In Xaml browser application, how much isolated memory we can use?",
+    "o": [
+      "256 kb",
+      "128 kb",
+      "512 kb",
+      "1024 kb"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 512 kb. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In C#, comments are written using ________________.",
+    "o": [
+      "# and */ /*",
+      "// and /* */",
+      "# and /*",
+      "// and */ /*"
+    ],
+    "a": 1,
+    "e": "Correct Answer: // and /* */. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "HTML is called ____________ layer.",
+    "o": [
+      "Physical",
+      "Presentation",
+      "Behavioral",
+      "Structural"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Structural. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "CSS is called ____________ layer.",
+    "o": [
+      "Physical",
+      "Presentation",
+      "Behavioral",
+      "Structural"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Presentation. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "JS (JavaScript) is called ____________ layer.",
+    "o": [
+      "Physical",
+      "Presentation",
+      "Behavioral",
+      "Structural"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Behavioral. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "ManipulationCompleted gets raised after ___________ is raised for all fingers.",
+    "o": [
+      "TouchMove",
+      "TouchUp",
+      "TouchDown",
+      "TouchRight"
+    ],
+    "a": 1,
+    "e": "Correct Answer: TouchUp. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "JavaScript code is written inside file having extension_________.",
+    "o": [
+      "JSC",
+      "JS",
+      "Javasript",
+      "JVS"
+    ],
+    "a": 1,
+    "e": "Correct Answer: JS. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Window is sometimes called a _________.",
+    "o": [
+      "Modeless Dialog",
+      "Inherited Window",
+      "Super Window",
+      "Sibling Window"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Modeless Dialog. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which JQuery object is used with bind() function to pass data to an event handling function?",
+    "o": [
+      "Target",
+      "Bind",
+      "Data",
+      "Jobj"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Data. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which function is used to create cancel button event of dialog box ________________.",
+    "o": [
+      "OnInitCancel()",
+      "OnClickCancel()",
+      "CancelClick()",
+      "OnCancel()"
+    ],
+    "a": 3,
+    "e": "Correct Answer: OnCancel(). — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Multi touch events are categorized into _____________ and ______________.",
+    "o": [
+      "Touch events, touchup events",
+      "Touchdown events, touchup events",
+      "Advanced touch events, low‐level manipulation events",
+      "Basic touch events, higher‐level manipulation events"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Basic touch events, higher‐level manipulation events. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In multi touch events, a/an __________ id is assigned to each individual event.",
+    "o": [
+      "Device",
+      "Processor",
+      "CPU",
+      "Event"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Event. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Commonly we have two types of custom command bindings named as ______________.",
+    "o": [
+      "StartBindings and StopBindings",
+      "EventBindings and InstanceBindings",
+      "ButtonBindings and TextboxBindings",
+      "KeyBindings and MouseBindings"
+    ],
+    "a": 3,
+    "e": "Correct Answer: KeyBindings and MouseBindings. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Data binding is about tying together arbitrary .NET _________.",
+    "o": [
+      "Objects",
+      "Functions",
+      "Properties",
+      "Variables"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Objects. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In ________ browser app, you change\"<TargetZone>Internet</TargetZone>\" to \"<TargetZone>Custom</TargetZone>\"",
+    "o": [
+      "Partial‐trust",
+      "Full‐reject",
+      "Partial‐reject",
+      "Full‐trust"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Full‐trust. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A Window can spawn ____________ number of additional Windows by instantiating a Window‐derived Class and calling Show (...).",
+    "o": [
+      "Four",
+      "Any",
+      "Six",
+      "Five"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Any. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A __________ receives keyboard events only if it has keyboard focus.",
+    "o": [
+      "Mouse",
+      "Keyboard Controls",
+      "Keyboard",
+      "UIElement"
+    ],
+    "a": 3,
+    "e": "Correct Answer: UIElement. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A/An _________ screen is an image that appears while a game or program is loading.",
+    "o": [
+      "Opening",
+      "Initial",
+      "Splash",
+      "Startup"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Splash. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We can perform sorting through View by using an object of ___________ class.",
+    "o": [
+      "ViewOrder",
+      "ViewDescription",
+      "SortOrder",
+      "SortDescription"
+    ],
+    "a": 3,
+    "e": "Correct Answer: SortDescription. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "HTML is a _________ helper function.",
+    "o": [
+      "RQuery",
+      "Browser",
+      "jQuery",
+      "JS"
+    ],
+    "a": 2,
+    "e": "Correct Answer: jQuery. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why we use ―Alloc‖ message?",
+    "o": [
+      "To create a class",
+      "To create an instance",
+      "To extend functions",
+      "To inherent methods"
+    ],
+    "a": 1,
+    "e": "Correct Answer: To create an instance. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Objective – c introduces _________________ messaging in c?",
+    "o": [
+      "Smalltalk style",
+      "Short session",
+      "Group",
+      "New Style"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Smalltalk style. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "AJAX stands for ___________.",
+    "o": [
+      "Abstract JSON and XML",
+      "Asynchronous JavaScript and XHtml",
+      "Asynchronous JavaScript and XML",
+      "Abstract Java and XML Library"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Asynchronous JavaScript and XML. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Web servers receive request and responds as _____________.",
+    "o": [
+      "Html only",
+      "Plan Text only",
+      "JSON only",
+      "Html, plain text and JSON"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Html, plain text and JSON. — Verified from CS411 (Visual Programming) solved past papers.",
+    "verified": true
   }
 ];
 window.CS411_SUBJS = [
   {
     "p": 3,
     "q": "To use kbhit() command, you need to include which header file in your program?",
-    "a": "1. fstream.h 2. stdio.h 3. iostream.h 4. conio.h",
+    "a": "fstream.h 2. stdio.h 3. iostream.h 4. conio.h",
     "verified": true
   },
   {
@@ -2102,7 +1777,7 @@ window.CS411_SUBJS = [
   {
     "p": 1,
     "q": "What are Default Values of These?",
-    "a": "1. Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.",
+    "a": "Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.",
     "verified": true
   },
   {
@@ -2150,31 +1825,25 @@ window.CS411_SUBJS = [
   {
     "p": 3,
     "q": "What is WPF Transform?",
-    "a": "Which is true regarding Grid layout?  A Grid arranges elements in a single line only",
+    "a": "Which is true regarding Grid layout? A Grid arranges elements in a single line only",
     "verified": true
   },
   {
     "p": 3,
     "q": "Which is true regarding Grid layout?",
-    "a": " A Grid arranges elements in a single line only  A Grid arranges elements in rows and column  A Grid allows elements to overlap  A Grid has a fixed size",
+    "a": "A Grid arranges elements in a single line only A Grid arranges elements in rows and column A Grid allows elements to overlap A Grid has a fixed size",
     "verified": true
   },
   {
     "p": 3,
     "q": "Which is true regarding StackPanel?",
-    "a": " StackPanel arranges elements in rows and columns  StackPanel arranges elements in a single line only  Stackpanel can only arrange elements horizontally  Stackpanel can only arrange elements vertically",
+    "a": "StackPanel arranges elements in rows and columns StackPanel arranges elements in a single line only Stackpanel can only arrange elements horizontally Stackpanel can only arrange elements vertically",
     "verified": true
   },
   {
     "p": 5,
     "q": "Write syntax to create instance of XMLHttpRequest?",
     "a": "Xmlhttp = new XMLHttpRequest(); xmlhttp.open(\"GET\",\"ajax_info.tx t\",true); xmlhttp",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "JavaScript andJQuery?",
-    "a": "var element = document.getElementsByTagName(\"p\"); for (index = element.length - 1; index >= 0; index--) { element[index].parentNode.removeChild(element [index]);",
     "verified": true
   },
   {
@@ -2198,7 +1867,7 @@ window.CS411_SUBJS = [
   {
     "p": 1,
     "q": "Name of Touch Events only three?",
-    "a": " touchenter  touchleave  touchmove  previewtouchmove  touchdown  touchup",
+    "a": "touchenter touchleave touchmove previewtouchmove touchdown touchup",
     "verified": true
   },
   {
@@ -2287,12 +1956,6 @@ window.CS411_SUBJS = [
   },
   {
     "p": 1,
-    "q": "What is objectdataprovider?",
-    "a": "Objectdataprovider is .net object as a data source. So that we can add binding directly to a .net obj. We declare directly source object with a parameterized constructor. We have more options for asynchronous data binding. When binding not quickly asynchronous. So it does not stuck. WPF has two ways to mark asynchronous that are asynchronous property of Binding.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "What is different between convert method and convert back method?",
     "a": "Convert method is used during bringing data from source to target. While convert back used during bringing data from target to source.",
     "verified": true
@@ -2371,18 +2034,6 @@ window.CS411_SUBJS = [
   },
   {
     "p": 4,
-    "q": "What is pseudo-concurrency?",
-    "a": "A N S W E R : Pseudo-concurrency means a program is running and wait for something then resuming and then awaiting. INSTITUTE",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Cancellation?",
-    "a": "Class cancellationtoken { Public bool iscancellationrequested { get; private set;} Public void Cancel() { iscancellationrequested = true; } Public void throwifcancellationrequested() { If(iscancellationrequested)",
-    "verified": true
-  },
-  {
-    "p": 4,
     "q": "Cancellation by using task?",
     "a": "Var cancelsource= new cancellationtokensource(); Task.Delay (5000).continuewith(ant => cancelsource.Cancel());",
     "verified": true
@@ -2396,7 +2047,7 @@ window.CS411_SUBJS = [
   {
     "p": 4,
     "q": "When Task Combinators is used?",
-    "a": " When we have one task we can use it.  We can also use it in multiple tasks as well. EXAMPLE: Task<int> winningtask = await Task.whenanyConsole.writeline (\"Done\"); Console.writeline (winningtask.Result); 4 (Delay1(),",
+    "a": "When we have one task we can use it. We can also use it in multiple tasks as well. EXAMPLE: Task<int> winningtask = await Task.whenanyConsole.writeline (\"Done\"); Console.writeline (winningtask.Result); 4 (Delay1(),",
     "verified": true
   },
   {
@@ -2438,7 +2089,7 @@ window.CS411_SUBJS = [
   {
     "p": 5,
     "q": "What is Java script?",
-    "a": "JS is a programming language. Jqueryis a JS library.It make JS programming easier. Jquery solves JS complexity and browser incompatibilities. Can do things in single LOC(abbreviation(mukhafaf he) of lines of codes )  HTML: structural layer  CSS: presentation layer  JS: behavioral layer.",
+    "a": "JS is a programming language. Jqueryis a JS library.It make JS programming easier. Jquery solves JS complexity and browser incompatibilities. Can do things in single LOC(abbreviation(mukhafaf he) of lines of codes ) HTML: structural layer CSS: presentation layer JS: behavioral layer.",
     "verified": true
   },
   {
@@ -2474,19 +2125,13 @@ window.CS411_SUBJS = [
   {
     "p": 1,
     "q": "How many advanced selectors?",
-    "a": " Descendent selectors $(’#navbar a’) ,  Child selectors $(’body ¿ p’) ,  Adjacent sibling $(’h2 + div’) , INSTITUTE  Attribute",
+    "a": "Descendent selectors $(’#navbar a’) , Child selectors $(’body ¿ p’) , Adjacent sibling $(’h2 + div’) , INSTITUTE Attribute",
     "verified": true
   },
   {
     "p": 5,
     "q": "Let’s see jquery functions to add content?",
     "a": "<div id=\"container\"> <div id=\"errors\"> <h2>Errors:</h2> </div > </div >",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are events?",
-    "a": "Things happen to webpage. Page loading, mouse move, key press you respond to events.",
     "verified": true
   },
   {
@@ -2499,12 +2144,6 @@ window.CS411_SUBJS = [
     "p": 5,
     "q": "What are Jquery animations?",
     "a": "Fadein, fadeout, fadetoggle. Slidedown, slideup, slidetoggle.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What are selectors?",
-    "a": "public ComplexSelector ConcludeSelector(Selector selector) { if (!IsReady) { null }); selectors.Add(new CombinatorSelector { selector = selector, transform =",
     "verified": true
   },
   {
@@ -2539,7 +2178,7 @@ window.CS411_SUBJS = [
   },
   {
     "p": 2,
-    "q": "Question # 1: In Xaml browser application, how much isolated memory we can use?",
+    "q": "In Xaml browser application, how much isolated memory we can use?",
     "a": "width of a WPF element from a specific amount?",
     "verified": true
   },

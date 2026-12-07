@@ -442,19 +442,6 @@ window.CS401_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Assembly language is:",
-    "o": [
-      "Low-level programming language",
-      "High-level programming language",
-      "Also known as machine language",
-      "Not considered closer to the computer"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Low-level programming language. — In CS401 Computer Architecture & Assembly Language, this follows the 8088/8086 hardware & NASM specification.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "The number of bits required to access 1MB of memory are",
     "o": [
@@ -846,7 +833,7 @@ window.CS401_MCQS = [
   },
   {
     "p": 5,
-    "q": "one Each screen location corresponds to a word, the lower byte of this word contains _",
+    "q": "Each screen location corresponds to a word, the lower byte of this word contains _",
     "o": [
       "The character code",
       "The attribute byte",
@@ -923,19 +910,6 @@ window.CS401_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "allow changing specific processor behaviors and are used to play with it.",
-    "o": [
-      "Special Instructions",
-      "Data Movement Instructions",
-      "Program Control Instructions",
-      "Arithmetic and Logic Instructions"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Special Instructions. — CMP subtracts internally to update FLAGS without altering operands. Unsigned jumps use Above/Below (JA/JB); signed jumps use Greater/Less (JG/JL). Control flags DF/IF/TF govern string direction, interrupts, and single-step trapping.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "8088 is a 16bit processor with its accumulator and all registers of .",
     "o": [
@@ -950,7 +924,7 @@ window.CS401_MCQS = [
   },
   {
     "p": 4,
-    "q": "decrements SP (the stack pointer) by two and then transfers a word from the source operand to the top of stack",
+    "q": "Which instruction decrements SP (the stack pointer) by two and transfers a word from the source operand onto the stack?",
     "o": [
       "PUSH",
       "POP",
@@ -1158,19 +1132,6 @@ window.CS401_MCQS = [
   },
   {
     "p": 3,
-    "q": "DIV instruction has",
-    "o": [
-      "Two forms",
-      "Three forms",
-      "Four forms",
-      "Five forms"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Two forms. — Physical Address = (Segment * 16) + Offset (20-bit, 1 MB space). Only BX, BP, SI, DI can appear inside [] for indirect addressing, and x86 stores multi-byte values in Little-Endian order (LSB at lowest address).",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "When the operand of DIV instruction is of 16 bits then implied dividend will be of",
     "o": [
       "8 bits",
@@ -1261,19 +1222,6 @@ window.CS401_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "which bit sets the character \"blinking\" on the screen?",
-    "o": [
-      "5",
-      "6",
-      "7",
-      "8"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 7. — In VGA text mode (0xB800), each character cell takes 2 bytes (even = ASCII, odd = attribute) at offset (row*80+col)*2. In graphics mode each memory location maps to a dot (pixel), and VESA VBE 2.0 standardizes high-resolution modes.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "If we want to divide a signed number by 2, this operation can better be accomplished by",
     "o": [
@@ -1284,32 +1232,6 @@ window.CS401_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: SAR. — Left shift (SHL/SAL) multiplies by 2 per bit; logical right shift (SHR) inserts 0 at MSB for unsigned division, whereas arithmetic right shift (SAR) preserves the sign bit for signed numbers. RCL/RCR rotate through the Carry Flag (CF).",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "mov ax,5 has",
-    "o": [
-      "1 operand",
-      "2 opeand",
-      "3 operand",
-      "4 opeand"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 2 opeand. — Physical Address = (Segment * 16) + Offset (20-bit, 1 MB space). Only BX, BP, SI, DI can appear inside [] for indirect addressing, and x86 stores multi-byte values in Little-Endian order (LSB at lowest address).",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "REP will always",
-    "o": [
-      "Increment CX by 1",
-      "Increment CX by 2",
-      "Decrement CX by 1",
-      "Decrement CX by 2"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Decrement CX by 1. — Physical Address = (Segment * 16) + Offset (20-bit, 1 MB space). Only BX, BP, SI, DI can appear inside [] for indirect addressing, and x86 stores multi-byte values in Little-Endian order (LSB at lowest address).",
     "verified": true
   },
   {
@@ -1405,7 +1327,7 @@ window.CS401_MCQS = [
   },
   {
     "p": 4,
-    "q": "one The maximum parameters a subroutine can receive (with the help of registers) are",
+    "q": "The maximum parameters a subroutine can receive (with the help of registers) are",
     "o": [
       "6",
       "7",
@@ -1427,19 +1349,6 @@ window.CS401_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: AX. — Physical Address = (Segment * 16) + Offset (20-bit, 1 MB space). Only BX, BP, SI, DI can appear inside [] for indirect addressing, and x86 stores multi-byte values in Little-Endian order (LSB at lowest address).",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "in Left-Shift-Operation the left most bit",
-    "o": [
-      "will drop",
-      "will go into CF",
-      "Will come to the right most",
-      "will be always 1"
-    ],
-    "a": 1,
-    "e": "Correct Answer: will go into CF. — Left shift (SHL/SAL) multiplies by 2 per bit; logical right shift (SHR) inserts 0 at MSB for unsigned division, whereas arithmetic right shift (SAR) preserves the sign bit for signed numbers. RCL/RCR rotate through the Carry Flag (CF).",
     "verified": true
   },
   {
@@ -1648,32 +1557,6 @@ window.CS401_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: A copy of AX will go on the stack. — The 8088 stack (SS:SP) is LIFO and grows downward toward lower addresses: PUSH decrements SP by 2 then writes; POP reads then increments SP by 2. CALL pushes IP (and CS for far calls); RET pops IP (RET n also cleans n parameter bytes).",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "physical address of the stack is obtained by",
-    "o": [
-      "SS:SP combination",
-      "SS:SI combination",
-      "SS:SP combination rep",
-      "ES:BP combination"
-    ],
-    "a": 2,
-    "e": "Correct Answer: SS:SP combination rep. — The 8088 stack (SS:SP) is LIFO and grows downward toward lower addresses: PUSH decrements SP by 2 then writes; POP reads then increments SP by 2. CALL pushes IP (and CS for far calls); RET pops IP (RET n also cleans n parameter bytes).",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "assembly the CX register is used normally as a ______________register.",
-    "o": [
-      "source",
-      "counter",
-      "index",
-      "pointer"
-    ],
-    "a": 1,
-    "e": "Correct Answer: counter. — Physical Address = (Segment * 16) + Offset (20-bit, 1 MB space). Only BX, BP, SI, DI can appear inside [] for indirect addressing, and x86 stores multi-byte values in Little-Endian order (LSB at lowest address).",
     "verified": true
   },
   {
@@ -1950,19 +1833,6 @@ window.CS401_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "in Left-Shift-Operation the left most bit _______",
-    "o": [
-      "will drop",
-      "will go into CF",
-      "Will come to the right most",
-      "will be always 1"
-    ],
-    "a": 1,
-    "e": "Correct Answer: will go into CF. — Left shift (SHL/SAL) multiplies by 2 per bit; logical right shift (SHR) inserts 0 at MSB for unsigned division, whereas arithmetic right shift (SAR) preserves the sign bit for signed numbers. RCL/RCR rotate through the Carry Flag (CF).",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "_________ is one of the reasons due to which string instructions are used in 8088",
     "o": [
@@ -2015,18 +1885,6 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "types of User descriptor?",
-    "a": "The S bit tells that this is a system descriptor",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "system descriptor?",
-    "a": "The S bit tells that this is a system descriptor",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "What is speed of multitasking?",
     "a": "When new threads are added, there is an obvious slowdown in the speed of multitasking. To improve that, We can change the timer interrupt frequency. The following can be used to set to an approximately 1ms interval.",
     "verified": true
@@ -2069,8 +1927,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "What dose descriptor 1st 16 bit tell?",
-    "a": "Question No: 31 List down any three common video services for INT 10 used in text mode. Answer:- rep",
+    "q": "What does descriptor 1st 16 bit tell?",
+    "a": "List down any three common video services for INT 10 used in text mode. Answer:- rep",
     "verified": true
   },
   {
@@ -2268,7 +2126,7 @@ window.CS401_SUBJS = [
   {
     "p": 0,
     "q": "What are the ranges of addressable memory in protected mode?",
-    "a": "Question No.96 Define Device drivers. Why device drivers are used when BIOS already have all available codes. write its need Answer:-",
+    "a": ".96 Define Device drivers. Why device drivers are used when BIOS already have all available codes. write its need Answer:-",
     "verified": true
   },
   {
@@ -2279,20 +2137,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "hardware interrupt: real time interrupt. .. ??",
-    "a": "Example of real interrupt: close valve of boiler Syntax of INT: single byte argument from 0 -255. unpredictable : not predictable aysnchronous: not related to",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "How interrupt is generated..??",
     "a": "Ans: 1 1 Search \" CS401 Short Lecture Series By Faisal Kaleem \" on Youtube. Thanks a Lot",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "what is the use of time interrupt frequency.??",
-    "a": "when new threads are registered, there is obvious slowdown in speed of multitasking. To improve this, change the time interrupt frequency. separate multitasking kernal",
     "verified": true
   },
   {
@@ -2303,44 +2149,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "what BIOS and DOS do..??",
-    "a": "1. 2. 3. 4. 32 sector reserved for root directory contains 512",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "what are important partition types?",
-    "a": "Mention partition table entry format..?? Extended partition type: recursion: the repeated application of a recursive procedure or definition. specified area is treated as complete hard disk,",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "what are port parameters in AL?",
-    "a": "Ans: baud rate, parity scheme, no.of stop bits, no. of data bits what is difference between parallel and serial ports.?? 3 wire connections are sufficient for full duplex serial communication. 2.",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "what is difference between parallel and serial ports.??",
-    "a": "3 wire connections are sufficient for full duplex serial communication. 2. 3. 4.",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "How to switch in 32 bit mode..??",
     "a": "Ans: just turn on the least significant bit of new register ( Control register 0) 32 register: 4 GB memory working of segment register: selector: select descriptor",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Define Null descriptor?",
-    "a": "Ans: first entry of GDT must always be zero. (memory address) 32 bit base: limit is stored in 20 bits G bit defines limit is in terms",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "how interrupt is handled in protected mode..??",
-    "a": "interrupt handling in protected mode: IDT: interrupt descriptor table IDTR: 48 bit register, special instruction LGDT S bit: system descriptor",
     "verified": true
   },
   {
@@ -2358,19 +2168,7 @@ window.CS401_SUBJS = [
   {
     "p": 0,
     "q": "In which of the following addressing both registers are not constant?",
-    "a": " Index +offset  Base+ Index  Base +offset  Base+ offset+ index Question No:105",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "How many are the functions of a register?",
-    "a": " 3  2  1  4 Question No:111",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "transfers a word from the source operand to the top of stack?",
-    "a": "Or function decrements SP (the stack pointer) by two and then transfers a word from the source operand to the top of stack now pointed to by SP. Push",
+    "a": " Index +offset  Base+ Index  Base +offset  Base+ offset+ index ",
     "verified": true
   },
   {
@@ -2416,3 +2214,5 @@ window.CS401_SUBJS = [
     "verified": true
   }
 ];
+const CS401_MCQS = window.CS401_MCQS;
+const CS401_SUBJS = window.CS401_SUBJS;

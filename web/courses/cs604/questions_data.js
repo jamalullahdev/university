@@ -1,32 +1,6 @@
 window.CS604_MCQS = [
   {
     "p": 1,
-    "q": "is used in real time operating systems.",
-    "o": [
-      "Non-preemptive scheduling",
-      "◻ Preemptive scheduling My Point of View",
-      "Dispatching scheduling",
-      "FCFS scheduling"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dispatching scheduling. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is a segment of code that access a shared resource like data structure or device that must not be concurrently accessed by more than one thread of execution.  Multithreading  Context switching ◻◻◻◻ Critical section",
-    "o": [
-      "nce the CPU has been allocated to a process the process",
-      "Non-preemptive scheduling",
-      "Preemptive scheduling",
-      "Force scheduling"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Non-preemptive scheduling. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A/an is software generated call caused by error, or when a user request for 29 INSTITUTE an operating system service",
     "o": [
       "4",
@@ -40,45 +14,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "2 __________ commands in Linux is used to copy file",
-    "o": [
-      "is",
-      "cp",
-      "mv",
-      "mkdir"
-    ],
-    "a": 1,
-    "e": "Correct Answer: cp. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Linux is a version of _______ operating system.",
-    "o": [
-      "OS/2",
-      "Windows",
-      "Unix",
-      "None of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Unix. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Current working directory can be accessed using --------- Command.",
-    "o": [
-      ". (dot)",
-      "# ( hash )",
-      "/ (slash)",
-      "~ (tilt)"
-    ],
-    "a": 3,
-    "e": "Correct Answer: ~ (tilt). — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Mkfifo() is a _______.",
     "o": [
       "Library Call",
@@ -88,19 +23,6 @@ window.CS604_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Library Call. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "8 ________ scheduling algorithm is sometimes called shortest remaining time first scheduling algorithm.",
-    "o": [
-      "Non-preemptive SJF",
-      "Priority Scheduling",
-      "Preemptive Shortest Job First",
-      "FCFS"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Preemptive Shortest Job First. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -130,45 +52,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "You can terminate a foreground process by pressing",
-    "o": [
-      "<Ctrl-A>",
-      "<Ctrl-C>",
-      "<Ctrl-Z>",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: <Ctrl-C>. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A time sharing system is",
-    "o": [
-      "Multi tasking",
-      "Interactive",
-      "Multi user",
-      "All of these"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of these. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Shared libraries and kernel modules are stored in directory",
-    "o": [
-      "/bin",
-      "/dev",
-      "/boot",
-      "/lib"
-    ],
-    "a": 3,
-    "e": "Correct Answer: /lib. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "A_______ is an integer variable that, apart from initialization is accessible only through two standard atomic",
     "o": [
@@ -179,32 +62,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Semaphore. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "A semaphore that cause Busy-Waiting is termed as .",
-    "o": [
-      "Spinlock",
-      "Monitor",
-      "Critical region",
-      "Critical section"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Spinlock. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "20 _______ is also called Swapper.",
-    "o": [
-      "Swap space",
-      "Medium term scheduler",
-      "Short term scheduler",
-      "Long term scheduler"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Medium term scheduler. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -248,32 +105,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "9 rm and [r]mkdir commands are used to _____________ directory.",
-    "o": [
-      "Create",
-      "Move",
-      "Remove",
-      "Modify"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Remove. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "process A will be called as _________ process.",
-    "o": [
-      "Child",
-      "Thread",
-      "Zombie",
-      "Fork"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Child. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "When a process opens its first file explicitly it will get descriptor number _________",
     "o": [
       "1",
@@ -287,45 +118,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "I MB or 1 megabyte is equivalent to",
-    "o": [
-      "1024 bytes",
-      "10242 bytes",
-      "10243 bytes",
-      "1000000 bytes"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 10242 bytes. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "3 ------------has a hierarchical file system structure.",
-    "o": [
-      "DOS",
-      "Windows",
-      "UNIX",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: UNIX. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Files that start with a -------- in UNIX/Linux directory structure are known as hidden files .",
-    "o": [
-      ". (dot)",
-      "# ( hash )",
-      "/ (slash)",
-      "~ (tilt)"
-    ],
-    "a": 0,
-    "e": "Correct Answer: . (dot). — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A_____ is an abstract key for accessing a file.",
     "o": [
       "File descriptor",
@@ -335,32 +127,6 @@ window.CS604_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: File descriptor. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "First-Come, First-Served (FCFS) is a --------------scheduling algorithm.",
-    "o": [
-      "preemptive",
-      "non-preemptive",
-      "both preemptive and non- preemptive",
-      "none of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: non-preemptive. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Preemptive ----------------scheduling is sometimes called shortestremaining-time-first scheduling.",
-    "o": [
-      "First-Come-First-Served (FCFS)",
-      "Round-Robin",
-      "Sorted Job First (SJF)",
-      "Priority"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Sorted Job First (SJF). — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -378,20 +144,7 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "20 n-process critical section problem can be solved by using",
-    "o": [
-      "The bakery algorithm",
-      "Deterministing modeling",
-      "Analytic evaluation",
-      "None of above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The bakery algorithm. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "2 of 10 Round Robin algorithm is similar to ____________ scheduling but preemption is added to switch between processes.",
+    "q": "Round Robin algorithm is similar to ____________ scheduling but preemption is added to switch between processes.",
     "o": [
       "Shortest job first",
       "Shortest Remaining Time First",
@@ -404,46 +157,20 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "4 of 10 A process is said to be in critical section if it executes code that manipulates shared data",
+    "q": "When process opens its first file explicitly it will get descriptor number ______",
     "o": [
-      "True",
-      "False",
       "1",
-      "2"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "6 of 10 A major problem with priority scheduling algorithms is ______.",
-    "o": [
-      "Deadlock",
-      "Aging",
-      "Starvation",
-      "None of the these"
+      "2",
+      "3",
+      "4"
     ],
     "a": 2,
-    "e": "Correct Answer: Starvation. — Verified from CS604 (Operating Systems) solved past papers.",
+    "e": "Correct Answer: 3. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "1 of 10 POSIX is a standard developed by ANSI",
-    "o": [
-      "IEEE (not sure)",
-      "ISO",
-      "ACM",
-      "Little’s Formula"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Little’s Formula. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "5 of 10 Batch programs are usually _________ programs.",
+    "q": "Batch programs are usually _________ programs.",
     "o": [
       "Interactive",
       "Non-interactive",
@@ -456,20 +183,7 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "6 of 10 A process consists of __________",
-    "o": [
-      "One or more threads",
-      "Code",
-      "Data",
-      "All of the given"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "9 of 10 Linux uses ___________ directory to store system configuration files.",
+    "q": "Linux uses ___________ directory to store system configuration files.",
     "o": [
       "/bin",
       "/dev",
@@ -482,7 +196,7 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "1 of 10 If your processor does not have two slots empty in Per Process File Descriptor Table, then your _________ system call will fail.",
+    "q": "If your processor does not have two slots empty in Per Process File Descriptor Table, then your _________ system call will fail.",
     "o": [
       "Pipe",
       "read",
@@ -495,72 +209,7 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "6 of 10 ____ is a virtual directory in Linux and Unix.",
-    "o": [
-      "/proc",
-      "/temp",
-      "/ver",
-      "/boot"
-    ],
-    "a": 0,
-    "e": "Correct Answer: /proc. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "1 of 10 _____________ determines How to do something.",
-    "o": [
-      "Mechanism",
-      "Policy",
-      "Mechanism and Policy:",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Mechanism. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "4 of 10 Mach, MacOS X Server, QNX, OS/2 and Windows NT are examples of OS Based on ______.",
-    "o": [
-      "Layered",
-      "Micro Kernal",
-      "Virtual Machine",
-      "None of The Given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Micro Kernal. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "6 of 10 In Layered approach of OS, Lowest Layer is known as ________.",
-    "o": [
-      "Software Layer",
-      "Hardware Layer",
-      "Lower Level Layer",
-      "None of The Given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Hardware Layer. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "10 of 10 ________ determines What will be done.",
-    "o": [
-      "Mechanism",
-      "Policy",
-      "Mechanism and Policy",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Policy. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "6 of 10 Database, Complier, Video games are examples of ________.",
+    "q": "Database, Complier, Video games are examples of ________.",
     "o": [
       "Hardware",
       "Application",
@@ -572,21 +221,8 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "10 of 10 Hardware provide basic computing resource.",
-    "o": [
-      "True",
-      "False",
-      "First Come First Serve",
-      "Shortest Job First"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": "1 of 10 A dashed line is used to represent a _________ in Resource Allocation Graph.",
+    "q": "A dashed line is used to represent a _________ in Resource Allocation Graph.",
     "o": [
       "Claim edge",
       "Request edge",
@@ -599,33 +235,7 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "held by other processes is known as________.",
-    "o": [
-      "Mutual exclusion",
-      "Hold and wait",
-      "No preemption",
-      "Circular wait"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Hold and wait. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "resource held by Pn, and Pn is waiting for a resource held by P0. This condition is known as ______________.",
-    "o": [
-      "Mutual exclusion",
-      "Hold and wait",
-      "No preemption",
-      "Circular wait"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Circular wait. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "3 of 10 - Please choose one Using _________system, we can create a new process in Linux.",
+    "q": "Using _________system, we can create a new process in Linux.",
     "o": [
       "Fork",
       "exec",
@@ -637,112 +247,8 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "7 of 10 _____ system call is used to write to a file or FIFO or any other IPC channel.",
-    "o": [
-      "read",
-      "write",
-      "pen",
-      "fork"
-    ],
-    "a": 1,
-    "e": "Correct Answer: write. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "will be called as _____ process.",
-    "o": [
-      "Child",
-      "Thread",
-      "Zombie",
-      "Fork"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Zombie. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "9 of 10 _________________ scheduling allows a process to move between queues.",
-    "o": [
-      "Round Robin",
-      "First Come First Serve",
-      "Multilevel Feedback Queue",
-      "Shortest Remaining Time First"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Multilevel Feedback Queue. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "2 of 10 A ---------------- (or an exception) is a software-generated interrupt caused either by an error (division by zero or invalid memory access) or by a user request for an operating system service.",
-    "o": [
-      "Interrupt",
-      "Trap",
-      "Signal",
-      "Process"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Trap. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "5 of 10 Binary semaphores are those that have only two values",
-    "o": [
-      "0 and n",
-      "0 and 0",
-      "0 and 1",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 0 and 1. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "9 of 10 Each page is a power of -------- bytes long in paging scheme.",
-    "o": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 4. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": "6 of 10 ___________ algorithm is used in Deadlock avoidance.",
-    "o": [
-      "Bakery",
-      "Banker’s",
-      "Mutual exclusion",
-      "Safe Sequence"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Banker’s. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "9 of 10 A system call________",
-    "o": [
-      "Is an entry point into the kernel code",
-      "Allows a program to request a kernel service",
-      "Is a technique to protect I/O devices and other system resources",
-      "All of the these"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Is an entry point into the kernel code. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "1 of 10 Banker‟s algorithm is used for ________________",
+    "q": "Banker‟s algorithm is used for ________________",
     "o": [
       "Deadlock avoidance",
       "Deadlock detection",
@@ -754,34 +260,8 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "3 of 10 ________________ is an integer variable accessible through wait and signal which are atomic operations.",
-    "o": [
-      "Semaphore",
-      "Mutex",
-      "Busy w aiting",
-      "Signal"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Semaphore. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "5 of 10 ___________ is used in real time operating systems.",
-    "o": [
-      "Non-preemptive scheduling",
-      "Preemptive scheduling",
-      "Dispatching scheduling",
-      "FCFS scheduling"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Non-preemptive scheduling. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": "1 of 10 Preventing a condition of ________ to happen, deadlocks can be prevented to happen.",
+    "q": "Preventing a condition of ________ to happen, deadlocks can be prevented to happen.",
     "o": [
       "Critical region",
       "Circular wait",
@@ -790,19 +270,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Circular wait. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ enable processes to communicate with each other",
-    "o": [
-      "Directory",
-      "FIFO",
-      "Link File",
-      "Ordinary File"
-    ],
-    "a": 1,
-    "e": "Correct Answer: FIFO. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -820,19 +287,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "________ is used to store data on secondary storage device.",
-    "o": [
-      "Block Special File",
-      "Link File",
-      "Ordinary File",
-      "Directory"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Ordinary File. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "In Unix/Linux, pipes provide a method of one-way communication and for this reason it may be called ___________.",
     "o": [
       "Soft pipes",
@@ -842,19 +296,6 @@ window.CS604_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Half-duplex pipes. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "protection scheme provide protection against such actions under paging?",
-    "o": [
-      "Valid/invalid (v) bit",
-      "Null bit/parity (n) bit",
-      "Execute/parity (e) bit",
-      "Write/null (w) bit"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Valid/invalid (v) bit. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -910,19 +351,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "contains a _____________",
-    "o": [
-      "Cycle",
-      "Graph",
-      "Edge",
-      "Node"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Cycle. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "External Fragmentation takes place in ______________",
     "o": [
@@ -962,71 +390,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "............. wastes CPU cycles and hence a problem in real multiprogramming system.",
-    "o": [
-      "Busy Waiting",
-      "Semaphore",
-      "Critical Section",
-      "Mutex"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Busy Waiting. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "............ is single program that produces an object file.",
-    "o": [
-      "Linker",
-      "Compiler",
-      "loader",
-      "text editor"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Compiler. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In ................. frame allocation scheme free frames are equally divided among processes.",
-    "o": [
-      "Proportional",
-      "Priority",
-      "All of the given",
-      "half-duplex"
-    ],
-    "a": 3,
-    "e": "Correct Answer: half-duplex. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "............ enables process to communicate with each other.",
-    "o": [
-      "Directory",
-      "FIFO",
-      "Linked File",
-      "Ordinary File"
-    ],
-    "a": 1,
-    "e": "Correct Answer: FIFO. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In .............. allocation scheme number of frames allocated to a process is proportional to its size.",
-    "o": [
-      "None of the given",
-      "Fixed",
-      "Proportional",
-      "Priority"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Proportional. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "If validation bit 0, it indicates a/an ............ state of segment.",
     "o": [
@@ -1053,19 +416,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "................. Automatically holds for printer and other non-sharables.",
-    "o": [
-      "Hold and Wait",
-      "Circular Wait",
-      "Mutual exclusion",
-      "no preemption"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Mutual exclusion. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "In ................ page replacement algorithm oldest frame is replaced with another.",
     "o": [
@@ -1080,41 +430,15 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "In Layered approach of OS, Lowest Layer is known as .",
+    "q": "Preemptive ................. scheduling is sometimes called Shortest-remaining- time-first scheduling",
     "o": [
-      "Software Layer",
-      "Hardware Layer",
-      "Lower Level Layer",
-      "None of The Given"
+      "FCFS(First-Come-First-Served)",
+      "Round-Rubin",
+      "Shorted Job First",
+      "Priority"
     ],
-    "a": 1,
-    "e": "Correct Answer: Hardware Layer. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Mach, Mac OS X Server, QNX, OS/2 and Windows NT are examples of OS Based on",
-    "o": [
-      "Layered",
-      "Micro Kernel",
-      "Virtual Machine",
-      "None of The Given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Micro Kernel. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "determines How to do something.",
-    "o": [
-      "Mechanism",
-      "Policy",
-      "Mechanism and Policy:",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Mechanism. — Verified from CS604 (Operating Systems) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: Shorted Job First. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1132,32 +456,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "is a virtual directory in Linux and Unix.",
-    "o": [
-      "/proc",
-      "/temp",
-      "/ver",
-      "/boot"
-    ],
-    "a": 0,
-    "e": "Correct Answer: /proc. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If your processor does not have two slots empty in Per Process File Descriptor Table, then your system callwill fail.",
-    "o": [
-      "Pipe",
-      "read",
-      "write",
-      "open"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Pipe. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Linux uses directory to store system configuration files.",
     "o": [
       "/bin",
@@ -1171,19 +469,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "A process consists of",
-    "o": [
-      "One or more threads",
-      "Code",
-      "Data",
-      "All of the given"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "POSIX is a standard developed by ANSI",
     "o": [
       "IEEE",
@@ -1193,32 +478,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: ISO. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "A major problem with priority scheduling algorithms is .",
-    "o": [
-      "Deadlock",
-      "Aging",
-      "Starvation",
-      "None of the these"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Starvation. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When process opens its first file explicitly it will get descriptor number",
-    "o": [
-      "1",
-      "2",
-      "3",
-      "4"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 3. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1249,19 +508,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "n-process critical section problem can be solved by using",
-    "o": [
-      "The bakery algorithm",
-      "Determinizing modeling",
-      "Analytic evaluation",
-      "None of above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The bakery algorithm. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A parent process calling system call will be suspended until children process terminates.",
     "o": [
       "wait",
@@ -1287,6 +533,32 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
+    "p": 1,
+    "q": "Files that start with a in UNIX/Linux directory structure are known as hidden files.",
+    "o": [
+      ". (dot)",
+      "# ( hash )",
+      "/ (slash)",
+      "~ (tilt)"
+    ],
+    "a": 0,
+    "e": "Correct Answer: . (dot). — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "I MB or 1 megabyte is equivalent to",
+    "o": [
+      "1024 bytes",
+      "10242 bytes",
+      "10243 bytes",
+      "1000000 bytes"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 10242 bytes. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
     "p": 3,
     "q": "Bounded Buffer is a buffer of size",
     "o": [
@@ -1297,19 +569,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: fixed. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "rm and [r]mkdir commands are used to directory.",
-    "o": [
-      "Create",
-      "Move",
-      "Remove",
-      "Modify"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Remove. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1353,6 +612,19 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
+    "q": "A time sharing system is",
+    "o": [
+      "Multitasking",
+      "Interactive",
+      "Multi user",
+      "All of these"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of these. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
     "q": "A program in execution is called a .",
     "o": [
       "Command",
@@ -1366,15 +638,15 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "Mkfifo() is a .",
+    "q": "Current working directory can be accessed using Command.",
     "o": [
-      "Library Call",
-      "Command",
-      "Directory",
-      "None of Above"
+      ". (dot)",
+      "# ( hash )",
+      "/ (slash)",
+      "~ (tilt)"
     ],
-    "a": 0,
-    "e": "Correct Answer: Library Call. — Verified from CS604 (Operating Systems) solved past papers.",
+    "a": 3,
+    "e": "Correct Answer: ~ (tilt). — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1404,6 +676,19 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
+    "p": 3,
+    "q": "A semaphore that cause Busy-Waiting is termed as .",
+    "o": [
+      "Spinlock",
+      "Monitor",
+      "Critical region",
+      "Critical section"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Spinlock. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
     "p": 4,
     "q": "Preventing a condition of to happen, deadlocks can be prevented to happen. AL-JUNAI D INSTITUTE GROUP",
     "o": [
@@ -1427,71 +712,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Banker’s. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Segmentation is a memory management scheme that support ?",
-    "o": [
-      "Programmer’s view of memory",
-      "System’s view of memory",
-      "Hardware’s view of memory",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Programmer’s view of memory. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Address Binding will be at in multiprogramming with fixed tasks (MFT)",
-    "o": [
-      "Rub time",
-      "Load time",
-      "Dynamic time",
-      "None of the"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Load time. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What do we name to an address that is generated by CPU?",
-    "o": [
-      "Logical address",
-      "Physical address",
-      "Binary address",
-      "None of the above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Logical address. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Secondary storage memory devices have memory.",
-    "o": [
-      "Volatile",
-      "Permanent and nonvolatile",
-      "Temporary",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Permanent and nonvolatile. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is a segment of code that accesses a shared resource like data structure or device that must not beconcurrently accessed by more than one thread of execution.",
-    "o": [
-      "Multithreading",
-      "Context switching",
-      "Critical section",
-      "Pipelining"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Critical section. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1531,32 +751,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Non-interactive. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Algorithm is used for solving n-process critical section problem.",
-    "o": [
-      "Bankers",
-      "Bakery",
-      "Babbles",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Bakery. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "is a preemptive scheduling algorithm.",
-    "o": [
-      "First Come First Serve",
-      "Shortest Job First",
-      "Round Robin",
-      "None of these"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Round Robin. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1638,19 +832,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "is used to store data on secondary storage device, e.g., a source program(in C), an executableprogram.",
-    "o": [
-      "Block Special File",
-      "Link File",
-      "Ordinary File",
-      "Directory"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Ordinary File. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Deadlocks can be described more precisely in terms of a directed graph called a system",
     "o": [
@@ -1677,19 +858,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "spend more time doing IO than computations",
-    "o": [
-      "short CPU bursts",
-      "CPU bound processes",
-      "IO bound processes",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: IO bound processes. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "If a process continues to fault, replacing pages, for which it then faults and brings back in right away. This highpaging activity is called.",
     "o": [
@@ -1704,32 +872,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "_ commands in Linux is used to copy file",
-    "o": [
-      "Is",
-      "cp",
-      "mv",
-      "mkdir"
-    ],
-    "a": 1,
-    "e": "Correct Answer: cp. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Swapper is also termed as Short term scheduler.",
-    "o": [
-      "1",
-      "0",
-      "1",
-      "2"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 1. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "A _ (or an exception) is a software-generated interrupt caused either by an error (division by zero or invalid memory access) or by a user request for an operating system service",
     "o": [
       "Interrupt",
@@ -1739,19 +881,6 @@ window.CS604_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Trap. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Binary semaphores are those that have only two values",
-    "o": [
-      "0 and n",
-      "0 and 0",
-      "0 and 1",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 0 and 1. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1781,45 +910,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "Wrong use of wait and signal operations (in context with semaphores) can cause problem(s).",
-    "o": [
-      "Mutual Exclusion",
-      "Deadlock",
-      "Bounded Waiting",
-      "All of the given options are correct"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options are correct. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "memory management system?",
-    "o": [
-      "Operating System",
-      "Device Drivers",
-      "Application Software",
-      "Hardware"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Operating System. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "If a system is not in a safe state, there can be no deadlocks.",
-    "o": [
-      "True",
-      "False",
-      "True",
-      "False"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Intel is basically designed for following Operating Systems except _ .",
     "o": [
@@ -1834,45 +924,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 5,
-    "q": "Following is NOT true about Virtual memory.",
-    "o": [
-      "Virtual memory help in executing bigger programs even greater in",
-      "Virtual memory makes the processes to stuck when the collective size",
-      "f all the processes becomes greater than the size of main memory.",
-      "Virtual memory also allows files and memory to be shared by several"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Virtual memory help in executing bigger programs even greater in. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "_ an integer variable accessible through wait and signal which are atomic operations.",
-    "o": [
-      "Semaphore",
-      "Mutex",
-      "Busy waiting",
-      "Signal"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Semaphore. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "_ is used due to un-used space in fixed size blocks/ pages.",
-    "o": [
-      "Internal fragmentation",
-      "External fragmentation",
-      "Paging",
-      "MVT"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Internal fragmentation. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
     "q": "Fragmentation when using ICMP for path MTU should be avoided.",
     "o": [
       "True",
@@ -1882,19 +933,6 @@ window.CS604_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "_ is caused due to un-used in physical memory.",
-    "o": [
-      "Internal fragmentation",
-      "External fragmentation",
-      "Paging",
-      "MVT"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Internal fragmentation. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1925,19 +963,6 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "_ _ scheduling algorithm is sometimes called shortest remaining time first scheduling algorithm.",
-    "o": [
-      "Non-preemptive SJF",
-      "Priority Scheduling",
-      "Preemptive Shortest Job First",
-      "FCFS"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Preemptive Shortest Job First. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "We can install and run multiple OS by using VMWare.",
     "o": [
       "True",
@@ -1947,19 +972,6 @@ window.CS604_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_ _ determines What will be done.",
-    "o": [
-      "Mechanism",
-      "Policy",
-      "Mechanism and Policy",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Policy. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1976,32 +988,6 @@ window.CS604_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "_ system call is used to write to a file or FIFO or any other IPC channel.",
-    "o": [
-      "read",
-      "write",
-      "pen",
-      "Fork"
-    ],
-    "a": 1,
-    "e": "Correct Answer: write. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_ scheduling allows a process to move between queues.",
-    "o": [
-      "Round Robin",
-      "First Come First Serve",
-      "Multilevel Feedback Queue",
-      "Shortest Remaining Time First"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Multilevel Feedback Queue. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Round Robin algorithm is most suitable for _.",
     "o": [
@@ -2012,19 +998,6 @@ window.CS604_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Time sharing system. — Verified from CS604 (Operating Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A system call _",
-    "o": [
-      "Is an entry point into the kernel code",
-      "Allows a program to request a kernel service",
-      "Is a technique to protect I/O devices and other system resources",
-      "All of the these"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Is an entry point into the kernel code. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
@@ -2055,28 +1028,132 @@ window.CS604_MCQS = [
   },
   {
     "p": 1,
-    "q": "management system?",
+    "q": "Intel is basically designed for following Operating Systems except .",
     "o": [
-      "SSTF",
-      "True",
-      "False",
-      "Operating System"
+      "MULTICS",
+      "OS/2",
+      "Windows",
+      "Linux"
     ],
     "a": 0,
-    "e": "Correct Answer: SSTF. — Verified from CS604 (Operating Systems) solved past papers.",
+    "e": "Correct Answer: MULTICS. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "External Fragmentation takes place in",
+    "o": [
+      "Multiprogramming with Variable Tasks (MVT)",
+      "Multiprogramming with Fixed Tasks (MFT)",
+      "Multi-tasking",
+      "Paging"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Multiprogramming with Variable Tasks (MVT). — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "A process is if it is spending more time on paging",
+    "o": [
+      "Thrashing",
+      "Demand paging",
+      "Paging",
+      "Fixed Allocation"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Thrashing. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A ________ (or an exception) is a software-generated interrupt caused either by an error (division by zero or invalid memory access) or by a user request for an operating system service.",
+    "o": [
+      "Interrupt",
+      "Trap",
+      "Signal",
+      "Process"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Trap. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Intel 80386 used paged segmentation with _________ level paging.",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Variable name are _____ address.",
+    "o": [
+      "Physical",
+      "Reloadable",
+      "Relative",
+      "Symbolic"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Symbolic. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Main memory is ______ memory.",
+    "o": [
+      "Volatile memory",
+      "Non-volatile",
+      "Permanent",
+      "Virtual"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Volatile memory. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In ______ allocation scheme number of frames allocated to a process is proportional to its size .",
+    "o": [
+      "Proportional Allocation",
+      "Fixed allocation",
+      "Priority allocation",
+      "None of these"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Proportional Allocation. — Verified from CS604 (Operating Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Shared libraries and kernel modules are stored in _____________ directory",
+    "o": [
+      "/bin",
+      "/dev",
+      "/boot",
+      "/lib"
+    ],
+    "a": 3,
+    "e": "Correct Answer: /lib. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   },
   {
     "p": 3,
-    "q": "is used to store data on secondary storage device.",
+    "q": "A ______________ is an integer variable that, apart from initialization is accessible",
     "o": [
-      "Block Special File",
-      "Mutual exclusion",
-      "Hold and Wait",
-      "Circular Wait"
+      "nly through two standard atomic operations: wait and signal.",
+      "Semaphore",
+      "Monitor",
+      "Critical region"
     ],
-    "a": 3,
-    "e": "Correct Answer: Circular Wait. — Verified from CS604 (Operating Systems) solved past papers.",
+    "a": 1,
+    "e": "Correct Answer: Semaphore. — Verified from CS604 (Operating Systems) solved past papers.",
     "verified": true
   }
 ];
@@ -2090,25 +1167,25 @@ window.CS604_SUBJS = [
   {
     "p": 1,
     "q": "Which is not basic computing hardware?",
-    "a": " CPU  Memory  I/O Devices 45. Consider a system of N processes (Po, P1 ......... Pn-1). Each process in its critical section and process may be changing common, updating a table. No other process is allowed to execute in its section. This problem is called",
+    "a": "CPU Memory I/O Devices 45. Consider a system of N processes (Po, P1 ......... Pn-1). Each process in its critical section and process may be changing common, updating a table. No other process is allowed to execute in its section. This problem is called",
     "verified": true
   },
   {
     "p": 1,
     "q": "This makes it a more heavy. Which strategy can be used to make it light?",
-    "a": " Termination of child process when these become more  Scheduling of each process  Use of batch systems  Use of threads  136. All UNIX and LINUX systems have one thing in common which is",
+    "a": "Termination of child process when these become more Scheduling of each process Use of batch systems Use of threads 136. All UNIX and LINUX systems have one thing in common which is",
     "verified": true
   },
   {
     "p": 1,
     "q": "What do we name to an address that is generated by CPU?",
-    "a": "Question 1 of 10 Address Binding will be at _____ in multiprogramming with fixed tasks (MFT)",
+    "a": "Question 1 of 10 - Address Binding will be at _____ in multiprogramming with fixed tasks (MFT)",
     "verified": true
   },
   {
     "p": 1,
     "q": "QNo.1 Name of three major frame allocation schemes?",
-    "a": "There are three major allocation schemes:  Fixed allocation  Proportional Allocation  Priority allocation QNo.2 how to protection of files and giving access to be secured in UNIX ? Answer:",
+    "a": "There are three major allocation schemes: Fixed allocation Proportional Allocation Priority allocation QNo.2 how to protection of files and giving access to be secured in UNIX ? Answer:",
     "verified": true
   },
   {

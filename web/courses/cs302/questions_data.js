@@ -1,279 +1,6 @@
 window.CS302_MCQS = [
   {
     "p": 3,
-    "q": "8 - A particular Full Adder has",
-    "o": [
-      "3 inputs and 2 output ()",
-      "3 inputs and 3 output",
-      "2 inputs and 3 output",
-      "2 inputs and 2 output"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 3 inputs and 2 output (). — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "10 - More Files Join VU Group: For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
-    "o": [
-      "2",
-      "1",
-      "3",
-      "4"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 2. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "11 - GAL is an acronym for ________.",
-    "o": [
-      "Giant Array Logic",
-      "General Array Logic",
-      "Generic Array Logic",
-      "Generic Analysis Logic"
-    ],
-    "a": 1,
-    "e": "Correct Answer: General Array Logic. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "14 - 2's complement of any binary number can be calculated by",
-    "o": [
-      "adding 1's complement twice",
-      "adding 1 to 1's complement",
-      "subtracting 1 from 1's complement.",
-      "calculating 1's complement and inverting Most significant bit"
-    ],
-    "a": 1,
-    "e": "Correct Answer: adding 1 to 1's complement. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "16 - Tri-State Buffer is basically a/an _________ gate.",
-    "o": [
-      "AND",
-      "OR",
-      "NOT",
-      "XOR"
-    ],
-    "a": 3,
-    "e": "Correct Answer: XOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "4 - NOR gate is formed by connecting _________",
-    "o": [
-      "OR Gate and then NOT Gate",
-      "NOT Gate and then OR Gate",
-      "AND Gate and then OR Gate",
-      "OR Gate and then AND Gate"
-    ],
-    "a": 0,
-    "e": "Correct Answer: OR Gate and then NOT Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "6 - Two 2-bit comparator circuits can be connected to form single 4-bit comparator",
-    "o": [
-      "True",
-      "False",
-      "AND",
-      "OR"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "13 - \"Sum-of-Weights\" method is used __________",
-    "o": [
-      "to convert from one number system to other",
-      "to encode data",
-      "to decode data",
-      "to convert from serial to parralel data"
-    ],
-    "a": 0,
-    "e": "Correct Answer: to convert from one number system to other. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15 - (A B)(A B C)(A C) is an example of ______________",
-    "o": [
-      "Product of sum form No.41",
-      "Sum of product form",
-      "Demorgans law",
-      "Associative law"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Product of sum form No.41. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "16 - Which one is true:",
-    "o": [
-      "Power consumption of TTL is higher than of CMOS",
-      "Power consumption of CMOS is higher than of TTL",
-      "Both TTL and CMOS have same power consumption",
-      "Power consumption of both CMOS and TTL depends on no. of gates in the circuit."
-    ],
-    "a": 0,
-    "e": "Correct Answer: Power consumption of TTL is higher than of CMOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "1 - A SOP expression is equal to 1 ______________",
-    "o": [
-      "All the variables in domain of expression are present",
-      "At least one variable in domain of expression is present.",
-      "When one or more product terms in the expression are equal to 0.",
-      "When one or more product terms in the expression are equal to 1."
-    ],
-    "a": 3,
-    "e": "Correct Answer: When one or more product terms in the expression are equal to 1.. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "3 - Two 2-bit comparator circuits can be connected to form single 4-bit comparator More Files Join VU Group:",
-    "o": [
-      "True",
-      "False",
-      "0.3 V",
-      "0.5 V"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "12 - NOT Gate level AND Gate level",
-    "o": [
-      "boolean",
-      "arbitrary",
-      "POS",
-      "SOP"
-    ],
-    "a": 2,
-    "e": "Correct Answer: POS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "14 - Demultiplexer has",
-    "o": [
-      "Single input and single outputs.",
-      "Multiple inputs and multiple outputs.",
-      "Single input and multiple outputs.",
-      "Multiple inputs and single output."
-    ],
-    "a": 2,
-    "e": "Correct Answer: Single input and multiple outputs.. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "16 - \"Sum-of-Weights\" method is used __________",
-    "o": [
-      "to convert from one number system to other",
-      "to encode data",
-      "to decode data",
-      "to convert from serial to parralel data"
-    ],
-    "a": 0,
-    "e": "Correct Answer: to convert from one number system to other. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "2 - An S-R latch can be implemented by using _________ gates",
-    "o": [
-      "AND, OR",
-      "NAND, NOR (,220)",
-      "NAND, XOR",
-      "NOT, XOR"
-    ],
-    "a": 1,
-    "e": "Correct Answer: NAND, NOR (,220). — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "3 - A latch has _____ stable states",
-    "o": [
-      "One",
-      "Two",
-      "Three",
-      "Four"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Two. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "1 - GAL can be reprogrammed because instead of fuses _______ logic is used in it",
-    "o": [
-      "E2CMOS",
-      "TTL",
-      "CMOS+",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: E2CMOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "4 - Half-Adder Logic circuit contains 2 XOR Gates",
-    "o": [
-      "True",
-      "False",
-      "3 inputs and 2 output",
-      "3 inputs and 3 output"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 3 inputs and 2 output. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "16 - Caveman number system is Base _5_____ number system",
-    "o": [
-      "2",
-      "5",
-      "10",
-      "16"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 5. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "A particular Full Adder has",
-    "o": [
-      "3 inputs and 2 output",
-      "3 inputs and 3 output",
-      "2 inputs and 3 output",
-      "2 inputs and 2 output"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 3 inputs and 2 output. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
     "o": [
       "2",
@@ -313,145 +40,15 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "4 one More Files Join VU Group: NOR gate is formed by connecting _________",
+    "q": "NOR gate is formed by connecting _________",
     "o": [
       "OR Gate and then NOT Gate",
       "NOT Gate and then OR Gate",
       "AND Gate and then OR Gate",
       "OR Gate and then AND Gate"
     ],
-    "a": 1,
-    "e": "Correct Answer: NOT Gate and then OR Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "6 one Two 2-bit comparator circuits can be connected to form single 4-bit comparator",
-    "o": [
-      "True",
-      "False",
-      "AND",
-      "OR"
-    ],
     "a": 0,
-    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "13one \"Sum-of-Weights\" method is used __________",
-    "o": [
-      "to convert from one number system to other",
-      "to encode data",
-      "to decode data",
-      "to convert from serial to parralel data"
-    ],
-    "a": 0,
-    "e": "Correct Answer: to convert from one number system to other. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15one (A + B)(A + B + C)(A + C) is an example of ______________",
-    "o": [
-      "Product of sum form",
-      "Sum of product form",
-      "Demorgans law",
-      "Associative law"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Product of sum form. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "16one Which one is true:",
-    "o": [
-      "Power consumption of TTL is higher than of CMOS",
-      "Power consumption of CMOS is higher than of TTL",
-      "Both TTL and CMOS have same power consumption",
-      "Power consumption of both CMOS and TTL depends on no. of gates in the circuit."
-    ],
-    "a": 0,
-    "e": "Correct Answer: Power consumption of TTL is higher than of CMOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one An S-R latch can be implemented by using _________ gates",
-    "o": [
-      "AND, OR",
-      "NAND, NOR",
-      "NAND, XOR",
-      "NOT, XOR"
-    ],
-    "a": 1,
-    "e": "Correct Answer: NAND, NOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Please choose one A latch has _____ stable states",
-    "o": [
-      "One",
-      "Two",
-      "Three",
-      "Four"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Two. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "GAL can be reprogrammed because instead of fuses _______ logic is used in it",
-    "o": [
-      "E2CMOS",
-      "TTL",
-      "CMOS+",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: E2CMOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Sum A B C CarryOut C(A",
-    "o": [
-      "Half Adder",
-      "Full Adder",
-      "3-bit parralel adder",
-      "MSI adder cicuit"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Full Adder. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "12 (A+B).(A+C) = ___________",
-    "o": [
-      "B+C",
-      "A+BCNo.56",
-      "AB+C",
-      "AC+B"
-    ],
-    "a": 1,
-    "e": "Correct Answer: A+BCNo.56. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Caveman number system is Base _5_____ number system",
-    "o": [
-      "2",
-      "5",
-      "10",
-      "16"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 5. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "e": "Correct Answer: OR Gate and then NOT Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -459,12 +56,12 @@ window.CS302_MCQS = [
     "q": "An S-R latch can be implemented by using _________ gates",
     "o": [
       "AND, OR",
-      "NAND, NOR",
+      "NAND, NOR (,220)",
       "NAND, XOR",
       "NOT, XOR"
     ],
     "a": 1,
-    "e": "Correct Answer: NAND, NOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "e": "Correct Answer: NAND, NOR (,220). — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -482,46 +79,20 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "Sequential circuits have storage elements",
+    "q": "Caveman number system is Base _5_____ number system",
     "o": [
-      "True",
-      "FalsePage No.57",
-      "True",
-      "False"
+      "2",
+      "5",
+      "10",
+      "16"
     ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "According to Demorgan‟s theorem: _________",
-    "o": [
-      "B.C",
-      "Addition",
-      "Subtraction",
-      "Multiplication"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Multiplication. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "NOR gate is formed by connecting _________",
-    "o": [
-      "OR Gate and then NOT Gate",
-      "NOT Gate and then OR Gate",
-      "AND Gate and then OR Gate",
-      "OR Gate and then AND Gate"
-    ],
-    "a": 0,
-    "e": "Correct Answer: OR Gate and then NOT Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "a": 1,
+    "e": "Correct Answer: 5. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
     "p": 3,
-    "q": "Please choose one A particular Full Adder has",
+    "q": "A particular Full Adder has",
     "o": [
       "3 inputs and 2 output",
       "3 inputs and 3 output",
@@ -533,60 +104,8 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "Please choose one For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
-    "o": [
-      "2",
-      "1",
-      "3",
-      "4"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 2. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "Please choose one GAL is an acronym for ________.",
-    "o": [
-      "Giant Array Logic",
-      "General Array Logic",
-      "Generic Array Logic",
-      "Generic Analysis Logic"
-    ],
-    "a": 1,
-    "e": "Correct Answer: General Array Logic. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one 2's complement of any binary number can be calculated by More Files Join VU Group:",
-    "o": [
-      "adding 1's complement twice",
-      "adding 1 to 1's complement",
-      "subtracting 1 from 1's complement.",
-      "calculating 1's complement and inverting Most significant bit"
-    ],
-    "a": 1,
-    "e": "Correct Answer: adding 1 to 1's complement. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one Tri-State Buffer is basically a/an _________ gate.",
-    "o": [
-      "AND",
-      "OR",
-      "NOT",
-      "XOR"
-    ],
-    "a": 3,
-    "e": "Correct Answer: XOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one A BCD to 7-Segment decoder has",
+    "q": "A BCD to 7-Segment decoder has",
     "o": [
       "3 inputs and 7 outputs",
       "4 inputs and 7 outputs",
@@ -595,58 +114,6 @@ window.CS302_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: 4 inputs and 7 outputs. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Please choose one Demultiplexer has",
-    "o": [
-      "Single input and single outputs.",
-      "Multiple inputs and multiple outputs.",
-      "Single input and multiple outputs.",
-      "Multiple inputs and single output."
-    ],
-    "a": 2,
-    "e": "Correct Answer: Single input and multiple outputs.. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Please choose one A SOP expression is equal to 1 ______________",
-    "o": [
-      "All the variables in domain of expression are present",
-      "At least one variable in domain of expression is present.",
-      "When one or more product terms in the expression are equal to 0.",
-      "When one or more product terms in the expression are equal to 1."
-    ],
-    "a": 3,
-    "e": "Correct Answer: When one or more product terms in the expression are equal to 1.. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one High level Noise Margins (VNH) of CMOS 5 volt series circuits is _____________",
-    "o": [
-      "0.3 V",
-      "0.5 V",
-      "0.9 V",
-      "V"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 0.9 V. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Please choose one",
-    "o": [
-      "(B + C) = A.B + A.C is the expression of _________________",
-      "Demorgan‟s Law",
-      "Commutative Law",
-      "Distributive Law"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Distributive Law. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -660,71 +127,6 @@ window.CS302_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Two AND gates, one OR gate, two inverters. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Following is standard POS expression",
-    "o": [
-      "True",
-      "False",
-      "All the variables in domain of expression are present",
-      "At least one variable in domain of expression is present."
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Demultiplexer has More Files Join VU Group:",
-    "o": [
-      "Single input and single outputs.",
-      "Multiple inputs and multiple outputs.",
-      "Single input and multiple outputs. Pag 178",
-      "Multiple inputs and single output."
-    ],
-    "a": 2,
-    "e": "Correct Answer: Single input and multiple outputs. Pag 178. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "More Files Join VU Group: GAL is an acronym for ________.",
-    "o": [
-      "Giant Array Logic",
-      "General Array Logic",
-      "Generic Array Logic",
-      "Generic Analysis Logic"
-    ],
-    "a": 1,
-    "e": "Correct Answer: General Array Logic. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "6 74HC163 has two enable input pins which are _______ and _________",
-    "o": [
-      "ENP, ENT",
-      "ENI, ENC",
-      "ENP, ENC",
-      "ENT, ENI"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ENP, ENT. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "7 ____________ is said to occur when multiple internal variables change due to change in one input variable",
-    "o": [
-      "Clock Skew",
-      "Race condition",
-      "Hold delay",
-      "Hold and Wait"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Race condition. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -820,19 +222,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 5,
-    "q": "A GAL is essentially a ________.",
-    "o": [
-      "Non-reprogrammable PAL",
-      "PAL that is programmed only by the manufacturer",
-      "Very large PAL",
-      "Reprogrammable PAL"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Reprogrammable PAL. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
     "q": "In order to synchronize two devices that consume and produce data at different rates, we can use _________",
     "o": [
       "Read Only Memory",
@@ -885,32 +274,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "8 74HC163 has two enable input pins which are _______ and _________",
-    "o": [
-      "ENP, ENT",
-      "ENI, ENC",
-      "ENP, ENC",
-      "ENT, ENI"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ENP, ENT. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "9 ____________ is said to occur when multiple internal variables change due to change in one input variable",
-    "o": [
-      "Clock Skew",
-      "Race condition",
-      "Hold delay",
-      "Hold and Wait"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Race condition. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "LUT is acronym for ________",
     "o": [
       "Look Up Table rep",
@@ -936,19 +299,6 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "18 5-bit Johnson counter sequences through ____ states",
-    "o": [
-      "7",
-      "10",
-      "32",
-      "25"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 10. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "FIFO is an acronym for __________",
     "o": [
@@ -959,45 +309,6 @@ window.CS302_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: First In, First Out. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "1 \"A + B = B + A\" is __________",
-    "o": [
-      "Demorgan‟s Law",
-      "Distributive Law",
-      "Commutative Law",
-      "Associative Law"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Commutative Law. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Demultiplexer is also called",
-    "o": [
-      "Data selector",
-      "Data router",
-      "Data distributor",
-      "Data encoder"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Data distributor. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "10 74HC163 has two enable input pins which are _______ and _________",
-    "o": [
-      "ENP, ENT rep",
-      "ENI, ENC",
-      "ENP, ENC",
-      "ENT, ENI"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ENP, ENT rep. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1067,19 +378,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 4,
-    "q": "We have a digital circuit. Different parts of circuit operate at different clock frequencies (4MHZ, 2MHZ and 1MHZ), but we have a single clock source having a fix clock frequency (4MHZ), we can get help by ___________",
-    "o": [
-      "Using S-R Flop-Flop",
-      "D-flipflop",
-      "J-K flip-flop",
-      "T-Flip-Flop"
-    ],
-    "a": 2,
-    "e": "Correct Answer: J-K flip-flop. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
     "q": "A counter is implemented using three (3) flip-flops, possibly it will have ________ maximum output status.",
     "o": [
       "3",
@@ -1089,32 +387,6 @@ window.CS302_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: 8. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "NOT Gate level OR Gate level AND",
-    "o": [
-      "boolean",
-      "arbitrary",
-      "POS",
-      "SOP"
-    ],
-    "a": 2,
-    "e": "Correct Answer: POS. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Demultiplexer converts _______ data to __________ data",
-    "o": [
-      "Parallel data, serial data",
-      "Serial data, parallel data",
-      "Encoded data, decoded data",
-      "All of the given options."
-    ],
-    "a": 1,
-    "e": "Correct Answer: Serial data, parallel data. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1171,19 +443,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "29 ) C A )( C B",
-    "o": [
-      "Product of sum form",
-      "Sum of product form",
-      "Demorgans law",
-      "Associative law"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Product of sum form. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Caveman number system is Base ______ number system",
     "o": [
       "2",
@@ -1206,19 +465,6 @@ window.CS302_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Ripple Clock Output. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "A transparent mode means _____________",
-    "o": [
-      "The changes in the data at the inputs of the latch are seen at the output",
-      "The changes in the data at the inputs of the latch are not seen at the output",
-      "Propagation Delay is zero (Output is immediately changed when clock signal is applied)",
-      "Input Hold time is zero (no need to maintain input after clock transition)"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The changes in the data at the inputs of the latch are seen at the output. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1249,19 +495,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 3,
-    "q": "A particular half adder has",
-    "o": [
-      "INPUTS AND 1 OUTPUT",
-      "INPUTS AND 2 OUTPUT",
-      "INPUTS AND 1 OUTPUT",
-      "INPUTS AND 2 OUTPUT"
-    ],
-    "a": 1,
-    "e": "Correct Answer: INPUTS AND 2 OUTPUT. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "MULTIPLEXER, ARE CONNECTED TOGETHER THROUGH A 4-INPUT __________ GATE",
     "o": [
       "AND",
@@ -1275,7 +508,7 @@ window.CS302_MCQS = [
   },
   {
     "p": 4,
-    "q": "21 5-BIT JOHNSON COUNTER SEQUENCES THROUGH ____ STATES",
+    "q": "BIT JOHNSON COUNTER SEQUENCES THROUGH ____ STATES",
     "o": [
       "7",
       "10 rep",
@@ -1284,32 +517,6 @@ window.CS302_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: 10 rep. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "74HC163 has two enable input pins which are _______ and _________",
-    "o": [
-      "ENP, ENT",
-      "ENI, ENC",
-      "ENP, ENC",
-      "ENT, ENI"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ENP, ENT. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "____________ is said to occur when multiple internal variables change due to change in one input variable",
-    "o": [
-      "Clock Skew",
-      "Race condition",
-      "Hold delay",
-      "Hold and Wait"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Race condition. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1349,19 +556,6 @@ window.CS302_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Four. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "8-bit parallel data can be converted into serial data by using ________ multiplexer.",
-    "o": [
-      "4-to-2",
-      "8-to-1",
-      "XOR, NAND",
-      "NOR, XOR"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 8-to-1. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1482,19 +676,6 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "In DRAM read cycle R /W- signal is activated to read data which is made available",
-    "o": [
-      "n the ________ data line.",
-      "D(IN)",
-      "D(OUT)",
-      "D(AB)"
-    ],
-    "a": 2,
-    "e": "Correct Answer: D(OUT). — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Canonical form is a unique way of representing ________.",
     "o": [
@@ -1508,68 +689,42 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "UVERPROM is stands for",
-    "o": [
-      "Ultra-Variant",
-      "Ultra-Vibrant",
-      "Ultra-Violet",
-      "The input will be distributed to one of the outputs"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Ultra-Violet. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "________ to be programmed after they have been installed on a circuit board.",
-    "o": [
-      "PLAs",
-      "PALs",
-      "PLDs",
-      "MIN = Q0Q1"
-    ],
-    "a": 2,
-    "e": "Correct Answer: PLDs. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": "A flip-flop is connected to +5 volts and it draws 5 mA of current during its",
+    "q": "Which one flip-flop has an invalid output state?",
     "o": [
-      "peration, the power dissipation of the flip-flop is",
-      "10 mW",
-      "25 mW",
-      "3"
+      "T",
+      "JK",
+      "SR",
+      "AND"
     ],
     "a": 2,
-    "e": "Correct Answer: 25 mW. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "e": "Correct Answer: SR. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "2 74HC163 has two enable input pins which are and",
+    "p": 3,
+    "q": "Demultiplexer is also called",
     "o": [
-      "ENP, ENT",
-      "ENI, ENC",
-      "ENP, ENC",
-      "ENT, ENI"
+      "Data selector",
+      "Data router",
+      "Data distributor",
+      "multiplication"
     ],
-    "a": 0,
-    "e": "Correct Answer: ENP, ENT. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: Data distributor. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "3 is said to occur when multiple internal variables change due to change in one input variable",
+    "p": 3,
+    "q": "Demultiplexer converts _______ data to __________ data",
     "o": [
-      "Clock Skew",
-      "Race condition",
-      "Hold delay",
-      "Hold and Wait"
+      "Parallel data, serial data",
+      "Serial data, parallel data",
+      "Truth table",
+      "k-map"
     ],
     "a": 1,
-    "e": "Correct Answer: Race condition. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "e": "Correct Answer: Serial data, parallel data. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1613,7 +768,7 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "INSTITUTE Question No: 14 LUT is acronym for",
+    "q": "INSTITUTE 14 LUT is acronym for",
     "o": [
       "Look Up Table",
       "Local User Terminal",
@@ -1651,19 +806,6 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "GAL is essentially a .",
-    "o": [
-      "Non-reprogrammable PAL",
-      "PAL that is programmed only by the manufacturer",
-      "Very large PAL",
-      "Reprogrammable PAL"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Reprogrammable PAL. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "A flip-flop changes its state when",
     "o": [
@@ -1674,19 +816,6 @@ window.CS302_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Low-to-high transition of clock. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "A frequency counter",
-    "o": [
-      "Counts pulse width",
-      "Counts no. of clock pulses in 1 second",
-      "Counts high and low range of given clock pulse",
-      "None of given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Counts no. of clock pulses in 1 second. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1716,32 +845,6 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "DRAM stands for",
-    "o": [
-      "Dynamic RAM",
-      "Data RAM",
-      "Demoduler RAM",
-      "None of given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Dynamic RAM. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "60 5-bit Johnson counter sequences through states",
-    "o": [
-      "7",
-      "10",
-      "32",
-      "25"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 10. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "FIFO is an acronym for _",
     "o": [
@@ -1752,19 +855,6 @@ window.CS302_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: First In, First Out. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "67 \"A + B = B + A\" is",
-    "o": [
-      "Demorgan‟s Law",
-      "Distributive Law",
-      "Commutative Law",
-      "Associative Law"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Commutative Law. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1821,6 +911,19 @@ window.CS302_MCQS = [
   },
   {
     "p": 4,
+    "q": "We have a digital circuit. Different parts of circuit operate at different clock frequencies (4MHZ, 2MHZ and 1MHZ), but we have a single clock source having a fix clock frequency (4MHZ), we can get help by",
+    "o": [
+      "Using S-R Flop-Flop",
+      "D-flipflop",
+      "J-K flip-flop",
+      "T-Flip-Flop"
+    ],
+    "a": 2,
+    "e": "Correct Answer: J-K flip-flop. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
     "q": "A counter is implemented using three (3) flip-flops, possibly it will have maximum output status.",
     "o": [
       "3",
@@ -1830,19 +933,6 @@ window.CS302_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: 8. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "INSTITUTE DE multiplexer converts data to _ data",
-    "o": [
-      "Parallel data, serial data",
-      "Serial data, parallel data",
-      "Encoded data, decoded data",
-      "All of the given options."
-    ],
-    "a": 1,
-    "e": "Correct Answer: Serial data, parallel data. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1860,19 +950,6 @@ window.CS302_MCQS = [
   },
   {
     "p": 1,
-    "q": "219 ( A + B)( A + B + C)( A + C) is an example of",
-    "o": [
-      "Product of sum form",
-      "Sum of product form",
-      "Demorgans law",
-      "Associative law"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Product of sum form. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Caveman number system is Base number system ► 2",
     "o": [
       "5",
@@ -1882,32 +959,6 @@ window.CS302_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: 5. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "RCO Stands for",
-    "o": [
-      "Reconfiguration Counter Output",
-      "Reconfiguration Clock Output",
-      "Ripple Counter Output",
-      "Ripple Clock Output"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Ripple Clock Output. — Verified from CS302 (Digital Logic Design) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "A transparent mode means",
-    "o": [
-      "The changes in the data at the inputs of the latch are seen at the output",
-      "The changes in the data at the inputs of the latch are not seen at the output",
-      "Propagation Delay is zero (Output is immediately changed when clock signal is applied)",
-      "Input Hold time is zero (no need to maintain input after clock transition)"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The changes in the data at the inputs of the latch are seen at the output. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   },
   {
@@ -1950,16 +1001,965 @@ window.CS302_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "Each stage of Master-slave flip-flop works at",
+    "p": 5,
+    "q": "With a 100 KHz clock frequency, eight bits can be serially entered into a shift register in `",
     "o": [
-      "f the clock signal",
       "80 micro seconds",
       "8 micro seconds",
-      "80 mili seconds"
+      "80 mili seconds",
+      "10 micro seconds"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 80 micro seconds. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "INSTITUTE A Divide-by-20 counter can be achieved by using",
+    "o": [
+      "Flip-Flop and DIV 10",
+      "Flip-Flop and DIV 16",
+      "Flip-Flop and DIV 32",
+      "DIV 10 and DIV 16"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Flip-Flop and DIV 10. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A one-shot mono-stable device contains _",
+    "o": [
+      "AND gate, Resistor, Capacitor and NOT Gate",
+      "NAND gate, Resistor, Capacitor and NOT",
+      "NOR gate, Resistor, Capacitor and NOT",
+      "XNOR gate, Resistor, Capacitor and NOT Gate"
+    ],
+    "a": 3,
+    "e": "Correct Answer: XNOR gate, Resistor, Capacitor and NOT Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "An Astable multivibrator is known as a (n) .",
+    "o": [
+      "Oscillator",
+      "Booster",
+      "One-shot",
+      "Dual-shot"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Oscillator. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "State of flip-flop can be switched by changing its",
+    "o": [
+      "Input signal",
+      "Output signal",
+      "Momentary signal",
+      "Contemporary signal"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Input signal. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Design of state diagram is one of many steps used to design",
+    "o": [
+      "A clock",
+      "A truncated counter",
+      "An UP/DOWN counter",
+      "Any counter"
     ],
     "a": 1,
-    "e": "Correct Answer: 80 micro seconds. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "e": "Correct Answer: A truncated counter. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Three cascaded modulus-10 counters have an overall modulus of",
+    "o": [
+      "30",
+      "100",
+      "1000",
+      "Q=0, Q’=1"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 1000. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Memories are implemented in bit data unit sizes",
+    "o": [
+      "1 , 2 and 6",
+      "2 , 3 and 6",
+      "1 , 4 and 8",
+      "4 , 5 and 8"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 1 , 4 and 8. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Flash memory operation are classified into different operations",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Three. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Implementation of latch is required almost transistor?",
+    "o": [
+      "Two",
+      "Four",
+      "Six",
+      "Eight"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Six. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Memory is arranged in",
+    "o": [
+      "Liner fashion",
+      "Two dimensional manner",
+      "Three dimensional manner",
+      "Random fashion"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two dimensional manner. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "FLASH memory cell is implemented using a single floating gate transistor",
+    "o": [
+      "MOS",
+      "LOS",
+      "GOS",
+      "POS"
+    ],
+    "a": 0,
+    "e": "Correct Answer: MOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "UVEPROM is stands for",
+    "o": [
+      "Ultra Variant",
+      "Ultra",
+      "Ultra Violet",
+      "Ultra Visible"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Ultra Violet. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "There are basic type of EPROM INSTITUTE",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Two. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "A memory organized to store nibble data values requires a wide databus",
+    "o": [
+      "2 bit",
+      "4 bit",
+      "8 bit",
+      "16 bit"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 4 bit. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Two State variable allow maximum of states",
+    "o": [
+      "Two",
+      "Four",
+      "Eight",
+      "Sixteen"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Four. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A 3-variable karnaugh map has combination of gates. considered 26. A SOP expression can be implemented by an",
+    "o": [
+      "OR-XOR",
+      "AND-NAND",
+      "AND-OR",
+      "XOR-NOR"
+    ],
+    "a": 2,
+    "e": "Correct Answer: AND-OR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Subtractors also have output to check if 1 has been .",
+    "o": [
+      "Shifted",
+      "Complemented",
+      "Borrowed",
+      "Primed"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Primed. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Parallel data to serial",
+    "o": [
+      "Serial data to serial",
+      "Parallel data to parallel",
+      "True",
+      "False"
+    ],
+    "a": 2,
+    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "It is set to logic low",
+    "o": [
+      "It is set to logic high",
+      "It remains in previous state",
+      "State of transmission line is not used to start",
+      "Ultra-Variant"
+    ],
+    "a": 0,
+    "e": "Correct Answer: It is set to logic high. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Write pulse width INSTITUTE OF GROUP",
+    "o": [
+      "Write delay width",
+      "Write data time",
+      "NOT",
+      "Single input to Single Output"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Single input to Single Output. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "High 46. Which signal must remain valid in memory write",
+    "o": [
+      "CS",
+      "WE",
+      "W",
+      "OE"
+    ],
+    "a": 1,
+    "e": "Correct Answer: WE. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "EWRed or EWYel 48. A NOR based S-R latch is implemented using gates instead of gates.",
+    "o": [
+      "XOR, NAND",
+      "NOR, XOR",
+      "NOR, NAND",
+      "OR, XOR"
+    ],
+    "a": 2,
+    "e": "Correct Answer: NOR, NAND. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Divide-by-32 counter can be achieved by using",
+    "o": [
+      "Flip-Flop and DIV 10",
+      "Flip-Flop and DIV 16",
+      "Flip-Flop and DIV 32",
+      "DIV 16 and DIV 32"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Flip-Flop and DIV 32. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "REQ1 INSTITUTE OF GROUP",
+    "o": [
+      "FLOOR1",
+      "0",
+      "1",
+      "x (don't care condition)"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 1. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Adding two octal numbers \"36\" and \"71\" result in",
+    "o": [
+      "213",
+      "123",
+      "127",
+      "345"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 127. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "In DRAM read cycle R /W- signal is activated to read",
+    "o": [
+      "D(IN)",
+      "D(OUT)",
+      "D(AB)",
+      "D(INT)"
+    ],
+    "a": 1,
+    "e": "Correct Answer: D(OUT). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Canonical form is a unique way of representing .",
+    "o": [
+      "Asynchronous",
+      "Five",
+      "A Product term is 0 when",
+      "Synchronous"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Synchronous. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Double 73. Flash memory Operation are classified into",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Any one literal is 0"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Any one literal is 0. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Boolean Addition operation is performed by a(an) gate.",
+    "o": [
+      "AND",
+      "OR",
+      "XOR",
+      "NAND"
+    ],
+    "a": 1,
+    "e": "Correct Answer: OR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A SOP expression can be implemented by an combination of gates.",
+    "o": [
+      "OR-XOR",
+      "AND-AND",
+      "AND-OR",
+      "XOR-NOR"
+    ],
+    "a": 2,
+    "e": "Correct Answer: AND-OR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "IN CMOS 5 Volt series, Input voltage of Logic high signal (VIH) with a ranges from to volts.",
+    "o": [
+      "4,5,5",
+      "0 ,5",
+      "0,3,5",
+      "3,5,5"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 3,5,5. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "All ABEL statements must end with .",
+    "o": [
+      ":",
+      ",",
+      ";",
+      "“"
+    ],
+    "a": 2,
+    "e": "Correct Answer: ;. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "In sequential circuit memory elements are connected with .",
+    "o": [
+      "Logical circuit",
+      "Clock",
+      "Feedback path",
+      "External Event"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Clock. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Portable devices that run on batteries use circuit that have low power dissipation.",
+    "o": [
+      "Series",
+      "Integrated",
+      "Parallel",
+      "Electric"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Integrated. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "BCD code of 16 is .",
+    "o": [
+      "10001",
+      "00010001",
+      "00010111",
+      "01110001"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 00010001. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In Odd parity generator circuit which gate is used to detect parity errors?",
+    "o": [
+      "OR",
+      "NOR",
+      "XOR",
+      "AND"
+    ],
+    "a": 2,
+    "e": "Correct Answer: XOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many of enable inputs is(are) active-low in 74xx138 3 to 8 Decorder?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Three. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "CMOS technology is characterized by low power dissipation with switching speeds.",
+    "o": [
+      "Slow",
+      "Fast",
+      "Average",
+      "Medium"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Slow. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many data select lines are required for selecting eight inputs?",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 3. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Demultiplexer has 32 INSTITUTE OF GROUP",
+    "o": [
+      "Single input and single outputs.",
+      "Multiple inputs and multiple outputs.",
+      "Single input and multiple outputs.",
+      "Multiple inputs and single output."
+    ],
+    "a": 2,
+    "e": "Correct Answer: Single input and multiple outputs.. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many outputs can an integrated circuit comparator have?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Three. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Multiplexers are also known as",
+    "o": [
+      "Date distributors",
+      "Data selectors",
+      "Data manipulators",
+      "Data setters"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Data selectors. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Cin is part of Adder.",
+    "o": [
+      "Half",
+      "Full",
+      "Single",
+      "Double"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Full. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A sop expression can be implemented by on combination of gates.",
+    "o": [
+      "OR-XOR",
+      "AND-NAND",
+      "AND-OR",
+      "XOR-NOR"
+    ],
+    "a": 2,
+    "e": "Correct Answer: AND-OR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Digital circuits operates with voltage value(s) 43 INSTITUTE OF GROUP",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 2. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A 5-Variable Karnaugh map has",
+    "o": [
+      "Sixteen cells",
+      "Thirty two cells",
+      "Sixty four cells",
+      "None of these"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Thirty two cells. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A standard sum term is equal to zero for only",
+    "o": [
+      "ne combination of",
+      "Literal",
+      "Maximum",
+      "Variable"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Variable. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "NOR gate is form by connecting",
+    "o": [
+      "OR Gate and then NOT Gate",
+      "NOT Gate and then OR Gate",
+      "AND Gate and then OR Gate",
+      "OR Gate and then AND Gate"
+    ],
+    "a": 0,
+    "e": "Correct Answer: OR Gate and then NOT Gate. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Gray code of 8 is: 49 INSTITUTE OF GROUP",
+    "o": [
+      "1100",
+      "1000",
+      "0100",
+      "0000"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 1100. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which circuit is used in 7-segments display?",
+    "o": [
+      "BCD Code",
+      "Excess Code",
+      "Binary code",
+      "Gray code"
+    ],
+    "a": 0,
+    "e": "Correct Answer: BCD Code. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A function represented by an expression in form can be readily programmed.",
+    "o": [
+      "Boolean",
+      "Standard POS",
+      "Standard SOP",
+      "Non-standard SOP"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Standard SOP. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "In a 4-variable K-map, a 2-variable product term is produced by",
+    "o": [
+      "A 4-cell group of 0s",
+      "A 8-cell group of 1s",
+      "A 4-cell group of 1s",
+      "a 2-cell group of 1s"
+    ],
+    "a": 2,
+    "e": "Correct Answer: A 4-cell group of 1s. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "A variable can have a value.",
+    "o": [
+      "0",
+      "0 or 1",
+      "0 and 1",
+      "1"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 0 or 1. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which one is true?",
+    "o": [
+      "Power consumption of both CMOS and TTL depends",
+      "n no. of gates in circuit.",
+      "Power consumption of CMOS is higher than TTL",
+      "Power consumption of TTL is higher than CMOS"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Power consumption of TTL is higher than CMOS. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "XOR is an abbreviation of .",
+    "o": [
+      "Inclusive-OR",
+      "Extended-OR",
+      "Extendable-NOR",
+      "Exclusive-OR"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Exclusive-OR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "TTL based devices work with a DC supply of volts.",
+    "o": [
+      "+5",
+      "3",
+      "+10",
+      "+3"
+    ],
+    "a": 0,
+    "e": "Correct Answer: +5. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "A function represented by an expression in from can be readily programmed.",
+    "o": [
+      "Non-standard SOP",
+      "Standard SOP",
+      "Boolean",
+      "Standard POS"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Standard SOP. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "GAL is an acronym for .",
+    "o": [
+      "Giant Array Logic",
+      "General Array Logic",
+      "Generic Array Logic",
+      "Generic Analysis Logic"
+    ],
+    "a": 1,
+    "e": "Correct Answer: General Array Logic. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Tri-State Buffer is basically a/an gate.",
+    "o": [
+      "AND",
+      "OR",
+      "NOT",
+      "XOR"
+    ],
+    "a": 3,
+    "e": "Correct Answer: XOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "An important application of AND Gate is its use in counter circuit",
+    "o": [
+      "True",
+      "False",
+      "f inputs and corresponding output values.",
+      "2"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Circuits having a bubble at their outputs are considered to have an active-low output.",
+    "o": [
+      "True",
+      "False",
+      "Power consumption of TTL is higher than of CMOS",
+      "Power consumption of CMOS is higher than of TTL"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "An S-R latch can be implemented by using gates",
+    "o": [
+      "AND, OR",
+      "NAND, NOR",
+      "NAND, XOR",
+      "NOT, XOR"
+    ],
+    "a": 1,
+    "e": "Correct Answer: NAND, NOR. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "A latch has stable states",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Following is standard POS expression",
+    "o": [
+      "True (According to logic)",
+      "False",
+      "Product of sum form",
+      "Sum of product form"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Sum of product form. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Boolean Addition operation is performed by a(n) gate.",
+    "o": [
+      "AND",
+      "OR (100% Sure)",
+      "XOR",
+      "NAND"
+    ],
+    "a": 1,
+    "e": "Correct Answer: OR (100% Sure). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In CMOS 5 Volt series, Input voltage of Logic high signal (VH) with a ranges from to volts.",
+    "o": [
+      "5, 5",
+      "0, 5",
+      "0, 3.5",
+      "5, 5 (100% Sure)"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 5, 5 (100% Sure). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Quine-McCluskey and K-Map methods are used for",
+    "o": [
+      "f",
+      "Multiplication",
+      "Addition",
+      "Simplification (100% Sure)"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Simplification (100% Sure). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "In sequential circuits memory elements are connected with .",
+    "o": [
+      "Logic Circuit",
+      "Clock (100% Sure)",
+      "Feedback path",
+      "External Event"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Clock (100% Sure). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Portable devices that run on batteries use circuits that have low power dissipation.",
+    "o": [
+      "Series",
+      "Integrated (100% Sure)",
+      "Parallel",
+      "Electric"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Integrated (100% Sure). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "TTL based devices work with a dc supply of ____ Volts",
+    "o": [
+      "+10",
+      "+5",
+      "+3",
+      "3"
+    ],
+    "a": 1,
+    "e": "Correct Answer: +5. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A SOP expression having a domain of 3 variables will have a truth table having ____ combinations of inputs and corresponding output values.",
+    "o": [
+      "2",
+      "4",
+      "8 (According to rule)",
+      "16"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 8 (According to rule). — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A.(B.C) = (A.B).C is an expression of __________",
+    "o": [
+      "Demorgan‟s Law",
+      "Distributive Law",
+      "Commutative Law",
+      "Associative Law"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Associative Law. — Verified from CS302 (Digital Logic Design) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Sum A B C CarryOut C(A",
+    "o": [
+      "Half Adder",
+      "Full Adder",
+      "bit parralel adder",
+      "MSI adder cicuit"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Full Adder. — Verified from CS302 (Digital Logic Design) solved past papers.",
     "verified": true
   }
 ];
@@ -1971,12 +1971,6 @@ window.CS302_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
-    "a": "More Files Join VU Group: GAL is an acronym for ________.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "How many bytes will be there in 32 K x 8 memory?",
     "a": "A 32 K x 4 memory stores 32K nibbles or 32 x 1024 = 32768 nibbles",
@@ -1985,7 +1979,7 @@ window.CS302_SUBJS = [
   {
     "p": 4,
     "q": "Which one flip-flop has an invalid output state?",
-    "a": "1. T 2. JK 3. SR 4. D 1. Zero 2. One 3. Available",
+    "a": "T 2. JK 3. SR 4. D 1. Zero 2. One 3. Available",
     "verified": true
   },
   {
@@ -1998,6 +1992,18 @@ window.CS302_SUBJS = [
     "p": 5,
     "q": "How many bytes will be there in 16K x 8 memory?",
     "a": "A 16 K x 8 memory, stores 16K bytes or 16 x 1024 = 16384 bytes or 131072 bits.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which gate is best used as a basic comparator?",
+    "a": "NOR 2. OR 3. exclusive-OR / 19 4. AND Correct Choice : 3 From Lectuer # 13",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
+    "a": "4 2. 3 / 19 3. 2 4. 1 Correct Choice : 3 From Lectuer # 17",
     "verified": true
   },
   {

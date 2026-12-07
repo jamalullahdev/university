@@ -13,47 +13,8 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "1 ( M a r k s: 1 ) Which feature of database provides conversion from inconsistent state of DB to a consistent state ensuring minimum data loss?",
-    "o": [
-      "User accessible catalog",
-      "Data processing",
-      "Authorization service",
-      "Recovery service"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Recovery service. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "20 ( M a r k s: 1 ) Only one type of constraint can be enforced in any table by CREATE command",
-    "o": [
-      "True",
-      "False",
-      "Unlimited Number of elements",
-      "Fast re-hashing"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "23 ( M a r k s: 1 ) An entity type is",
-    "o": [
-      "defined when the database is actually constructed",
-      "a specific type such as an integer, text, date, logical etc",
-      "a coherent set of similar objects that we want to store data on (e.g. STUDENT, COURSE, CAR)",
-      "defined by the database designer"
-    ],
-    "a": 2,
-    "e": "Correct Answer: a coherent set of similar objects that we want to store data on (e.g. STUDENT, COURSE, CAR). — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "24 ( M a r k s: 1 ) An entity can be logically connected to another by defining a ____.",
+    "q": "An entity can be logically connected to another by defining a ____.",
     "o": [
       "hyperlink",
       "common attribute",
@@ -62,32 +23,6 @@ window.CS403_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: common attribute. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "25 ( M a r k s: 1 ) You can’t modify more than one table at a time through a view.",
-    "o": [
-      "True",
-      "False",
-      "Creating databases",
-      "Destroying databases"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "GRANT SELECT, UPDATE(Designation) ON Employee TO Amali,Hiruni WITH GRANT OPTION; What does this SQL statement do?",
-    "o": [
-      "Grant permission to Amali,only to retrieve data from Employee table and grant permission to Hiruni, only to",
-      "Grant permission to Hiruni in order to grant, select and update permission to Amali.",
-      "Grant permission to Amali & Hiruni to update designation of employees in the Employee table",
-      "Grant permission to Amali and Hiruni to update all data except designation in Employee table"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Grant permission to Amali and Hiruni to update all data except designation in Employee table. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -117,136 +52,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "DML commands are used for:",
-    "o": [
-      "inserting data into databases",
-      "creating databases",
-      "destroying databases",
-      "creating DB objects"
-    ],
-    "a": 0,
-    "e": "Correct Answer: inserting data into databases. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Structural constraints of a relationship type refer to",
-    "o": [
-      "identifying the owner entity type relevant to a given entity type",
-      "whether the existence of an entity depends on it being related to another entity via the relationship",
-      "the role that a participating entity from the entity type plays in each relationship instance.",
-      "the constraints applicable in granting access to tables, columns and views in a database schema."
-    ],
-    "a": 1,
-    "e": "Correct Answer: whether the existence of an entity depends on it being related to another entity via the relationship. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "26 _______is a control that enables users to select one option from an associated list; users can also type an option.",
-    "o": [
-      "Combo box",
-      "Button",
-      "Text box",
-      "Static area"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Combo box. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "ALTER TABLE exams RENAME COLUMN Q_description TO Question_Descp, Std_ID to Student_ID. Syntax of ALTER TABLE is NOT correct.",
-    "o": [
-      "True",
-      "False rep",
-      "Index can only be created for a single table in database",
-      "Index can maximum be created for two tables in database"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Which feature of database provides conversion from inconsistent state of DB to a consistent state ensuring minimum data loss?",
-    "o": [
-      "User accessible catalog",
-      "Data processing",
-      "Authorization service",
-      "Recovery service rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Recovery service rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15 _______ is a control that users click to perform an action, set or toggle a state, or set an option.",
-    "o": [
-      "Button",
-      "Text box",
-      "Input form",
-      "Report"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Button. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "_______is a control that enables users to select one option from an associated list; users can also type an option.",
-    "o": [
-      "Combo box",
-      "Button",
-      "Text box",
-      "Static area"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Combo box. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Partitions may become unbalanced in:",
-    "o": [
-      "Range partitioning rep",
-      "Hash partitioning",
-      "List partitioning",
-      "Vertical partitioning"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Range partitioning rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "ALTER TABLE exams ALTER COLUMN Q_description varchar(50) Syntax of ALTER TABLE is NOT correct.",
-    "o": [
-      "True",
-      "False",
-      "Unlimited Number of elements",
-      "Fast re-hashing"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A software package designed to store and manage databases",
-    "o": [
-      "Database",
-      "DBMS",
-      "Data model",
-      "Data"
-    ],
-    "a": 1,
-    "e": "Correct Answer: DBMS. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "A superkey that does not contain a subset of attributes that is itself a superkey is called a ____.",
     "o": [
@@ -273,84 +78,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "You can’t modify more than one table at a time through a view.",
-    "o": [
-      "True rep",
-      "False",
-      "Creating databases",
-      "Destroying databases"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "4 ( M a r k s: 1 ) How many clustered index(es) do each database table have?",
-    "o": [
-      "2",
-      "3",
-      "5",
-      "1 rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: 1 rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "19 ( M a r k s: 1 ) ALTER TABLE exams RENAME COLUMN Q_description TO Question_Descp, Std_ID to Student_ID. Syntax of ALTER TABLE is NOT correct.",
-    "o": [
-      "True",
-      "False rep",
-      "Collisions don’t use primary table space",
-      "Unlimited number of elements"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "23 ( M a r k s: 1 ) A software package designed to store and manage databases",
-    "o": [
-      "Database",
-      "DBMS rep",
-      "Data model",
-      "Data"
-    ],
-    "a": 1,
-    "e": "Correct Answer: DBMS rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "25 ( M a r k s: 1 ) A super key that does not contain a subset of attributes that is itself a super key is called a ____.",
-    "o": [
-      "candidate key rep",
-      "primary key",
-      "superkey",
-      "secondary key"
-    ],
-    "a": 0,
-    "e": "Correct Answer: candidate key rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "In SQL queries, while creating tables or relations in database, key columns may be specified by",
-    "o": [
-      "Data type",
-      "Null",
-      "Not Null",
-      "Owner"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Not Null. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "In a conceptual model for a university, what type of relationship exists between Grade and Student entities?",
     "o": [
@@ -364,81 +91,16 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "2 ______ is a control that presents a set of choices from which a user can select one or more items; items can be text, graphics, or both.",
+    "p": 3,
+    "q": "What does this SQL statement do?",
     "o": [
-      "Text input",
-      "Report",
-      "Button",
-      "List box"
+      "Grant permission to Amali,only to retrieve data from Employee table and grant permission to Hiruni, only",
+      "Grant permission to Amali & Hiruni to retrieve data from Employee table.",
+      "Grant permission to Hiruni in order to grant, select and update permission to Amali.",
+      "Grant permission to Amali and Hiruni to update all data except designation in Employee table"
     ],
     "a": 3,
-    "e": "Correct Answer: List box. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "3 _______is a control that enables users to select one option from an associated list; users can also type an",
-    "o": [
-      "ption.",
-      "Combo box rep",
-      "Button",
-      "Text box"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Combo box rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "4 _______ is a control that users click to perform an action, set or toggle a state, or set an option.",
-    "o": [
-      "Button rep",
-      "Text box",
-      "Input form",
-      "Report"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Button rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Controlling redundancy in a database management system DOES NOT help to",
-    "o": [
-      "avoid duplication",
-      "avoid unnecessary wastage of storage space",
-      "avoid unauthorised access to data",
-      "avoid inconsistency among data"
-    ],
-    "a": 2,
-    "e": "Correct Answer: avoid unauthorised access to data. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "User rights information is stored in",
-    "o": [
-      "Physical database",
-      "Catalog",
-      "Logical database",
-      "Buffer"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Catalog. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "An entity can be logically connected to another by defining a ____.",
-    "o": [
-      "hyperlink",
-      "common attribute",
-      "primary key",
-      "superkey"
-    ],
-    "a": 1,
-    "e": "Correct Answer: common attribute. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "e": "Correct Answer: Grant permission to Amali and Hiruni to update all data except designation in Employee table. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -456,223 +118,15 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "A collection of related data is",
+    "q": "Columns used to uniquely identify individual rows of a given table, may be specified to be NOT NULL.",
     "o": [
-      "Logical model",
-      "Database",
-      "Data",
-      "Relational model"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Database. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A weak entity type",
-    "o": [
-      "must have total participation in an identifying relationship",
-      "does not have a key attribute(s)",
-      "both (a) and (b)",
-      "none of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: both (a) and (b). — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If K is a foreign key in relation R1, then",
-    "o": [
-      "every tuple of R1 has a distinct value for K.",
-      "K cannot have a null value for tuples in R1.",
-      "K is a key for some other relation.",
-      "K is a primary key for R1."
-    ],
-    "a": 2,
-    "e": "Correct Answer: K is a key for some other relation.. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "12 ( M a r k s: 1 ) A collection of related data is",
-    "o": [
-      "Logical model",
-      "Database rep",
-      "Data",
-      "Relational model"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Database rep. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "14 ( M a r k s: 1 ) A superkey that does not contain a subset of attributes that is itself a superkey is called a ____.",
-    "o": [
-      "candidate key",
-      "primary key",
-      "superkey",
-      "secondary key"
+      "True",
+      "False",
+      "COUNT(*)",
+      "COUNT(expression)"
     ],
     "a": 0,
-    "e": "Correct Answer: candidate key. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Consider two sets A and B. A contains 2 elements and B contains 3. How many elements do their cartesian product contains?",
-    "o": [
-      "6",
-      "9",
-      "5",
-      "4"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 6. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Description on particular collection of data using data model",
-    "o": [
-      "Schema",
-      "Relation",
-      "Data base",
-      "None of the above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Schema. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one is true regarding relation?",
-    "o": [
-      "Every attribute value Non atomic",
-      "Attribute in table may not have unique name",
-      "table order of the column is relevant",
-      "the order of the rows is irrelevant"
-    ],
-    "a": 3,
-    "e": "Correct Answer: the order of the rows is irrelevant. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "dependencies is correct?",
-    "o": [
-      "If (X, Z) -> Y then X -> Y and Z -> Y.",
-      "If X -> Y and X -> Z then X -> (Y, Z).",
-      "If X Y then Y -> X",
-      "If X -> Y then (X, Z) -> (Y,W)."
-    ],
-    "a": 1,
-    "e": "Correct Answer: If X -> Y and X -> Z then X -> (Y, Z).. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A candidate key that does not have a null value and is selected to uniquely identify all other attribute values in any given row is called a .",
-    "o": [
-      "superkey",
-      "candidate key",
-      "primary key",
-      "secondary key"
-    ],
-    "a": 2,
-    "e": "Correct Answer: primary key. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Consider two sets A and B. A contains 3 elements and B contains 4. How many elements do their Cartesian product contains?",
-    "o": [
-      "12",
-      "9",
-      "16",
-      "7"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 12. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "DML does not used to:",
-    "o": [
-      "Add new rows to tables",
-      "Retrieve rows from table",
-      "Modify the rows of tablesd.",
-      "DISTINCT"
-    ],
-    "a": 3,
-    "e": "Correct Answer: DISTINCT. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "DML stands for .",
-    "o": [
-      "Dynamic Modeling Languageb.",
-      "Data Management Language",
-      "Domain Modeling Language",
-      "True"
-    ],
-    "a": 3,
     "e": "Correct Answer: True. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "SQL is used for:",
-    "o": [
-      "Creating, managing and deleting tables and manage the relationships among the",
-      "Generating queries, organizing, managing and retrieving data stored in a",
-      "Maintaining data integrity and coordinate data sharing.",
-      "All of the above"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the above. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "General reasoning for horizontal or vertical partitioning is.",
-    "o": [
-      "Increasing the consistency",
-      "Decreasing the query response time",
-      "Smaller tables are more efficient to process as compared to the larger tables.",
-      "All of the above"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the above. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "types of caching are commonly used in personal computers:",
-    "o": [
-      "Two",
-      "Three",
-      "Four",
-      "Five"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Two. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "GRANT is a command.",
-    "o": [
-      "DDL",
-      "DMLc.",
-      "None of the above",
-      "SELECT S_name FROM Supplier WHERE Item_no=’555’"
-    ],
-    "a": 3,
-    "e": "Correct Answer: SELECT S_name FROM Supplier WHERE Item_no=’555’. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -702,16 +156,16 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "In vertical partitioning if we divide a table into two vertical partitions then efficiency of those applications will be reduced which is used to:",
+    "p": 5,
+    "q": "Which feature of database provides conversion from inconsistent state of DB to a consistent state ensuring minimum data loss?",
     "o": [
-      "Access data from both the vertical partitions",
-      "Access data from first vertical partition",
-      "Access data from second vertical partition",
-      "None of the above"
+      "User accessible catalog",
+      "Data processing",
+      "Authorization service",
+      "Recovery service"
     ],
-    "a": 2,
-    "e": "Correct Answer: Access data from second vertical partition. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "a": 3,
+    "e": "Correct Answer: Recovery service. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -729,19 +183,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "An entity type is",
-    "o": [
-      "defined when the database is actually constructed",
-      "a specific type such as an integer, text, date, logical etc",
-      "a coherent set of similar objects that we want to store data on (e.g. STUDENT, COURSE, CAR) Google",
-      "defined by the database designer"
-    ],
-    "a": 2,
-    "e": "Correct Answer: a coherent set of similar objects that we want to store data on (e.g. STUDENT, COURSE, CAR) Google. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "An entity can be logically connected to another by defining a _.",
     "o": [
       "hyperlink",
@@ -755,15 +196,28 @@ window.CS403_MCQS = [
   },
   {
     "p": 3,
-    "q": "last name is ALI?",
+    "q": "Partitions may become unbalanced in:",
     "o": [
-      "SELECT * FROM CUST WHERE last_name='ALI';",
-      "SELECT * FROM CUST WHERE last_name=ALI;",
-      "creating DB objects",
-      "SELECT * FROM CUSTOMER WHERE name=ALI;"
+      "Range partitioning",
+      "Hash partitioning",
+      "List partitioning",
+      "Vertical partitioning"
     ],
     "a": 0,
-    "e": "Correct Answer: SELECT * FROM CUST WHERE last_name='ALI';. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "e": "Correct Answer: Range partitioning. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "ALTER TABLE exams ALTER COLUMN Q_description varchar(50) Syntax of ALTER TABLE is NOT correct.",
+    "o": [
+      "True",
+      "False",
+      "Data warehousing",
+      "Decision support"
+    ],
+    "a": 1,
+    "e": "Correct Answer: False. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -794,15 +248,28 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "monitoring its use ?",
+    "q": "A software package designed to store and manage databases",
     "o": [
-      "Database Designers",
-      "Database Administrators",
-      "End Users",
-      "Application Programmers"
+      "Database",
+      "DBMS",
+      "Data model",
+      "Data"
     ],
     "a": 1,
-    "e": "Correct Answer: Database Administrators. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "e": "Correct Answer: DBMS. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "In SQL queries, while creating tables or relations in database, key columns may be specified by",
+    "o": [
+      "Data type",
+      "Null",
+      "Not Null",
+      "Owner"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Not Null. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -858,19 +325,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "“A shared collection of logically related data” is known as",
-    "o": [
-      "Database Page no 10",
-      "File Processing System",
-      "Program and Data Interdependence",
-      "DBMS"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Database Page no 10. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Text Images Binary format Google Tables On magnetic media, data is stored in 200.",
     "o": [
@@ -897,19 +351,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "“Select * from STUDENT, DEPARTMENT” is an example of",
-    "o": [
-      "Cartesian Join",
-      "Inner Join",
-      "Outer Join",
-      "Full Outer Join"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Cartesian Join. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "A Table can have clustered index (es).",
     "o": [
@@ -920,19 +361,6 @@ window.CS403_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Only one. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "manages mass storage devices like hard disks and tape drive.",
-    "o": [
-      "Index",
-      "Operating System Google",
-      "RAID",
-      "Sequential File Access"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Operating System Google. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -976,19 +404,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "is also known as Community View of Database.",
-    "o": [
-      "External Schema",
-      "Conceptual Schema Google",
-      "User views",
-      "Internal Schema"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Conceptual Schema Google. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "SQL is an _ standard computer language",
     "o": [
       "ANSI Google",
@@ -998,19 +413,6 @@ window.CS403_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: ANSI Google. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is a control that users click to perform an action.",
-    "o": [
-      "Input form",
-      "Report",
-      "Button google",
-      "Text box"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Button google. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1024,19 +426,6 @@ window.CS403_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Priority Conceptual. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "are called participants, when enrolled in a relationship.",
-    "o": [
-      "Attributes",
-      "Relations",
-      "Entities google",
-      "Keys"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Entities google. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1066,32 +455,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "generally are complex views , views of views, and view of multipletable",
-    "o": [
-      "Dynamic views",
-      "Simple views",
-      "Materialized view",
-      "Generalized view"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Dynamic views. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Relational Algebra",
-    "o": [
-      "Select operator",
-      "П",
-      "Relational Data Model",
-      "Sigma C. Select operator"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Sigma C. Select operator. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Functional dependencies under interference rule reflexivity are called ________dependencies.",
     "o": [
@@ -1102,19 +465,6 @@ window.CS403_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Trivial. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Unary operations involves",
-    "o": [
-      "Only one relation",
-      "Only two relations",
-      "More than two relations",
-      "Not more than five relations"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Only one relation. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1158,32 +508,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "table to implement?",
-    "o": [
-      "A ternary relationship",
-      "A recursive relationship",
-      "An identify relationship",
-      "A binary relationship"
-    ],
-    "a": 0,
-    "e": "Correct Answer: A ternary relationship. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "_________ is same as equi-join with a slight difference.",
-    "o": [
-      "Natural join",
-      "Semi join",
-      "Outer join",
-      "Theta join"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Natural join. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Conceptual database design is implemented using a _______.",
     "o": [
       "Hierarchical data model",
@@ -1197,7 +521,7 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "data entry process? Null value Integer value Default value String value 200. 3 NF relation is converted to BCNF by",
+    "q": "NF relation is converted to BCNF by",
     "o": [
       "Removing composite keys",
       "Removing multivalued dependencies",
@@ -1232,32 +556,6 @@ window.CS403_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: It has no overlapping composite keys which have related attributes. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "An instance is",
-    "o": [
-      "A particular occurance of an entity",
-      "A special type of relation",
-      "An attribute of an entity",
-      "Any particular entity"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Any particular entity. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_________ is an example of metadata",
-    "o": [
-      "Ali",
-      "Address",
-      "Person",
-      "Student"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Student. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1353,32 +651,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "Within a table, each primary key value ______.",
-    "o": [
-      "Is a minimal super key",
-      "Is always the first field in each table",
-      "Must be numeric",
-      "Must be unique"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Must be unique. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "________ is not an operation of relational algebra.",
-    "o": [
-      "Addition",
-      "Union",
-      "Cartesian product",
-      "Set difference"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Addition. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Candidate keys which are not selected as primary key are called ______",
     "o": [
       "Secondary keys",
@@ -1405,32 +677,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "“CNIC_NO” as primary key, then “Registration_NO” is a ____ key.",
-    "o": [
-      "Foreign",
-      "Secondary",
-      "Primary",
-      "Alternative"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Alternative. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Theta join is denoted mathematically as ________.",
-    "o": [
-      "R X S",
-      "R X",
-      "R X S",
-      "RX RS"
-    ],
-    "a": 2,
-    "e": "Correct Answer: R X S. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Each component of DBMS performs _______ functions.",
     "o": [
       "Similar",
@@ -1453,6 +699,19 @@ window.CS403_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Many instances of second entity type. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "User rights information is stored in",
+    "o": [
+      "Physical database",
+      "Catalog",
+      "Logical database",
+      "Buffer"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Catalog. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1573,19 +832,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Data Redundancy means",
-    "o": [
-      "Security of data",
-      "Duplication of data",
-      "Management of data",
-      "Recovery of data"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Duplication of data. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "In your opinion, why relational database is widely acceptable?",
     "o": [
@@ -1612,19 +858,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "A relational database is",
-    "o": [
-      "One that consist of two or more tables",
-      "A database that is able to process tables, queries, forms, reports and macros",
-      "One that consists of two or more tables that are joined in some way",
-      "The same as a flat file database"
-    ],
-    "a": 2,
-    "e": "Correct Answer: One that consists of two or more tables that are joined in some way. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Database is a computerized representation of any organization’s flow of ______ and storage of _____.",
     "o": [
@@ -1635,19 +868,6 @@ window.CS403_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Information, data. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "___________ operates on a single table vertically.",
-    "o": [
-      "Binary operator",
-      "Project operator",
-      "Join operator",
-      "Select operator"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Project operator. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1691,19 +911,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "Data about data is metadata",
-    "o": [
-      "True",
-      "False",
-      "Development, implementation operation of the physical database",
-      "Creation of the system catalog"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Each table must have a _____ key.",
     "o": [
       "Primary",
@@ -1730,45 +937,6 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "following is a correct statement?",
-    "o": [
-      "Shape is a super type entity and triangle is a sub type entity",
-      "Shape is a sub type entity and triangle is a super type entity",
-      "Shape and triangle both are super type entities",
-      "Shape and triangle both are sub type entities"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Shape is a super type entity and triangle is a sub type entity. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "known as _______ entity.",
-    "o": [
-      "Weak",
-      "Strong",
-      "Derived",
-      "Dependent"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Strong. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In cross reference matrix attributes are specified on ________",
-    "o": [
-      "X axis",
-      "Y axis",
-      "Z axis",
-      "None of the above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: X axis. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "How many types of cardinality is specified about relationship?",
     "o": [
       "Two",
@@ -1778,32 +946,6 @@ window.CS403_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Four. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "entity to another entity automatically? BSCS 4th semester INSTITUTE 57",
-    "o": [
-      "Abstraction",
-      "Encapsulation",
-      "Inheritance",
-      "Dependencies"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Inheritance. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "which is also called as ________",
-    "o": [
-      "Binary relation",
-      "Associative entity type",
-      "Unary relationship",
-      "Composite attributes"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Associative entity type. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1847,67 +989,15 @@ window.CS403_MCQS = [
   },
   {
     "p": 1,
-    "q": "_________ attribute.",
+    "q": "Controlling redundancy in a database management system DOES NOT help to",
     "o": [
-      "Stored",
-      "Single value",
-      "Multi value",
-      "Derived"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Derived. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________ bytes",
-    "o": [
-      "42767",
-      "52767",
-      "32767",
-      "28767"
+      "avoid duplication",
+      "avoid unnecessary wastage of storage space",
+      "avoid unauthorized access to data",
+      "avoid inconsistency among data"
     ],
     "a": 2,
-    "e": "Correct Answer: 32767. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "___________ states that in a relation no attributes of a primary key (PK) can have a null value.",
-    "o": [
-      "Referential integrity constraint",
-      "Null constraint",
-      "Domain constraint",
-      "Entity integrity constraint"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Entity integrity constraint. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_______ attributes.",
-    "o": [
-      "Multi-valued",
-      "Single-valued",
-      "No-valued",
-      "Composite"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Composite. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________ are those attributes that are a combination of two or more than two attributes.",
-    "o": [
-      "Default value",
-      "Null value",
-      "Primary key",
-      "Composite attributes"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Composite attributes. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "e": "Correct Answer: avoid unauthorized access to data. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -1924,32 +1014,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "to design logical database design?",
-    "o": [
-      "Relational",
-      "Hierarchal",
-      "Object oriented",
-      "Any model can be used"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Relational. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is stored in a ____________.",
-    "o": [
-      "Memory buffer",
-      "EPROM",
-      "ROM",
-      "Hard disk"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Memory buffer. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Browser Based & Non-Browser/Simple are two different types of _______________.",
     "o": [
@@ -1960,19 +1024,6 @@ window.CS403_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Forms. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Suppose we have two tables T1 and T2, Tuples of T1 that do not match some row in T2 will not appear in",
-    "o": [
-      "Outer join",
-      "Inner join",
-      "Both I and II",
-      "None of the above"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Inner join. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
@@ -2002,45 +1053,6 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "an SQL statement?",
-    "o": [
-      "DISTINCT",
-      "DELETE",
-      "UPDATE",
-      "ALTER"
-    ],
-    "a": 0,
-    "e": "Correct Answer: DISTINCT. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "GRANT belongs to which type of SQL commands classification",
-    "o": [
-      "DML",
-      "DDL",
-      "DCL",
-      "DQL"
-    ],
-    "a": 2,
-    "e": "Correct Answer: DCL. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_________ user interface is preferred over _______ user interface with respect to user.",
-    "o": [
-      "Easy to understand, efficient",
-      "Hard to understand, efficient",
-      "Easy to understand, effective",
-      "Hard to understand, effective"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Easy to understand, effective. — Verified from CS403 (Database Management Systems) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "WORM Stands for _________.",
     "o": [
@@ -2054,29 +1066,263 @@ window.CS403_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "At which design level de-normalization will take place.",
+    "p": 3,
+    "q": "In SQL, which command is used to delete rows from table.",
     "o": [
-      "Conceptual design",
-      "Logical design",
-      "Physical design",
-      "All of the above"
+      "DELETE",
+      "REMOVE",
+      "TRUNCATE",
+      "Both I and II"
     ],
-    "a": 2,
-    "e": "Correct Answer: Physical design. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "a": 0,
+    "e": "Correct Answer: DELETE. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "“It should be user friendly and user must not search for required buttons or text boxes” this statement is about _____________________.",
+    "q": "Users know what to do and how to do it are called _____",
     "o": [
-      "Application program",
-      "User friendly interface",
-      "Language",
-      "System program"
+      "Beginners",
+      "Intermediate",
+      "Experts",
+      "New"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Experts. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There are ______ types of user interfaces.",
+    "o": [
+      "Three",
+      "Two",
+      "Four",
+      "One"
     ],
     "a": 1,
-    "e": "Correct Answer: User friendly interface. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "e": "Correct Answer: Two. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "DML stands for _______.",
+    "o": [
+      "Dynamic Modeling Language",
+      "Data Manipulation Language",
+      "Data Management Language",
+      "Domain Modeling Language"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Data Manipulation Language. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "REVOKE is a ______________ statement.",
+    "o": [
+      "Data Definition",
+      "Control Access",
+      "Data manipulation",
+      "Data description"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Control Access. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "SQL stands for ______________. I - Structured Query Language II – Standard Query Language lll- Status Query Language",
+    "o": [
+      "ONLY I",
+      "ONLY II",
+      "BOTH I AND II",
+      "ONLY III"
+    ],
+    "a": 0,
+    "e": "Correct Answer: ONLY I. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Objective of an order by clause is to display or arrange output of a select statement in a particular order.",
+    "o": [
+      "True",
+      "False",
+      "SELECT *",
+      "FROM emp"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Truncate command responses time is ____________ as compared to delete command.",
+    "o": [
+      "Poor",
+      "Same",
+      "Better",
+      "Worst"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Better. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Update command belong to which type of classification",
+    "o": [
+      "DML",
+      "DDL",
+      "DCL",
+      "DQL"
+    ],
+    "a": 0,
+    "e": "Correct Answer: DML. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "There are _____ways to create a new view in your database",
+    "o": [
+      "Three",
+      "Two",
+      "Five",
+      "Six"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Conceptual database design is implemented using a _______. a. Hierarchical data model",
+    "o": [
+      "Semantic data model",
+      "Network data model",
+      "Integer value",
+      "String value"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Semantic data model. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Each _______ of a table contains atomic/single value. a. Cell",
+    "o": [
+      "Row",
+      "Record",
+      "It has no composite keys",
+      "It has no overlapping composite keys which have related attributes"
+    ],
+    "a": 3,
+    "e": "Correct Answer: It has no overlapping composite keys which have related attributes. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many types of dependencies are? a. One",
+    "o": [
+      "Two",
+      "Four",
+      "Theta",
+      "Semi"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Theta. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Any combination of attributes with super key is ____ a. Primary key",
+    "o": [
+      "Foreign key",
+      "Candidate key",
+      "Two entity type",
+      "Unlimited entities"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Two entity type. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Each component of DBMS performs _______ functions. a. Similar",
+    "o": [
+      "Different",
+      "Computational",
+      "Hierarchical Data Model",
+      "Network Data model"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Different. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "User rights information is stored in a. Physical database",
+    "o": [
+      "Catalog",
+      "Buffer",
+      "Logical",
+      "Internal"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Catalog. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which levels are mostly used for detailed DFD? a. Level-0, Level-1",
+    "o": [
+      "Level-1, Level-2",
+      "Level-3, Level-4",
+      "Null",
+      "Integer"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Null. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Normalization is a process of restricting a relation to a. Minimize duplication of data in a database",
+    "o": [
+      "Maximize duplication of data to ensure reliability",
+      "Allow addition of data",
+      "One to many relationship",
+      "Recursive relationship"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Recursive relationship. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "A table can be logically connected to another table by defining a ______. a. Hyper link",
+    "o": [
+      "Common attribute",
+      "Super key",
+      "Duplication of data",
+      "Recovery of data"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Duplication of data. — Verified from CS403 (Database Management Systems) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Free standing data dictionary is created by a. DFD",
+    "o": [
+      "Database",
+      "Cross reference matrix",
+      "Total completeness",
+      "Partial completeness"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Total completeness. — Verified from CS403 (Database Management Systems) solved past papers.",
     "verified": true
   }
 ];
@@ -2180,37 +1426,31 @@ window.CS403_SUBJS = [
   {
     "p": 3,
     "q": "Which key word is available in SQL to enforce referential integrity?",
-    "a": "112. How many clustered index(es) do each database table have?",
+    "a": "How many clustered index(es) do each database table have?",
     "verified": true
   },
   {
     "p": 4,
     "q": "Which file organization is allowed by direct access storage device?",
-    "a": "269. generally are complex views , views of views, and view of multipletable",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Index called branchNoIndex?",
-    "a": " DROP INDEX branchNoIndex;  APPEND INDEX branchNoIndex;  REMOVE INDEX branchNoIndex;  DEL INDEX branchNoIndex; BSCS 4th semester INSTITUTE 7",
+    "a": "generally are complex views , views of views, and view of multipletable",
     "verified": true
   },
   {
     "p": 4,
     "q": "Controlling redundancy in database does not help to?",
-    "a": " Avoid data duplication Conceptual  Avoid unnecessary wastage of storage space  Avoid unauthorized access to data  Avoid data inconsistency 119.",
+    "a": "Avoid data duplication Conceptual Avoid unnecessary wastage of storage space Avoid unauthorized access to data Avoid data inconsistency 119.",
     "verified": true
   },
   {
     "p": 2,
     "q": "How many types of dependencies are?",
-    "a": "209. In _______ join, only selected rows of a relation are made cross product with second relation.",
+    "a": "In _______ join, only selected rows of a relation are made cross product with second relation.",
     "verified": true
   },
   {
     "p": 1,
     "q": "Which levels are mostly used for detailed DFD?",
-    "a": "243. By default, a non-key attribute in a relation can have ________ value.",
+    "a": "By default, a non-key attribute in a relation can have ________ value.",
     "verified": true
   },
   {

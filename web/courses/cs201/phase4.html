@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS201 4. Memory, Macros &amp; Classes</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,7 +18,7 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Preprocessor &amp; Dynamic</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Preprocessor</tspan><tspan x="117" dy="13">&amp; Dynamic RAM</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
@@ -26,20 +26,20 @@
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Constructors &amp;</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Constructors</tspan><tspan x="602" dy="13">&amp; Destructors</tspan></text>
       </svg>
       <div class="svg-caption">Figure 4.1 — CS201 4. Memory, Macros &amp; Classes Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Preprocessor &amp; Dynamic RAM</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>#include, #define macros vs inline</li><li>malloc/free vs new/delete &amp; memory leaks</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">C++ is an object-oriented programming language which gives a clear structure to programs and allows code to be reused, lowering development costs.</p></div></div></details>
 <details class="topic-card" ><summary><span>Classes &amp; Objects</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Encapsulation (private/public access)</li><li>Member functions &amp; getters/setters</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Functions are used to perform certain actions, and they are important for reusing code: Define the code once, and use it many times.</p></div></div></details>
 <details class="topic-card" ><summary><span>Constructors &amp; Destructors</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Default, parameterized &amp; overloaded constructors</li><li>~ClassName cleanup &amp; object lifecycle</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">C++ provides some pre-defined functions, such as main(), which is used to execute code. But you can also create your own functions to perform certain actions.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS201 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">Everything in C++ is associated with classes and objects, along with its attributes and methods. For example: in real life, a car is an object. The car has attributes, such as weight and color, and methods, such as drive and brake.</p></div></details>
-<details class="topic-card"><summary><span>Official CS201 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">Attributes and methods are basically variables and functions that belongs to the class. These are often referred to as &quot;class members&quot;.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Everything in C++ is associated with classes</span></summary><div class="topic-body"><p style="margin:0;">Everything in C++ is associated with classes and objects, along with its attributes and methods. For example: in real life, a car is an object. The car has attributes, such as weight and color, and methods, such as drive and brake.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Attributes and methods are basically variables and</span></summary><div class="topic-body"><p style="margin:0;">Attributes and methods are basically variables and functions that belongs to the class. These are often referred to as &quot;class members&quot;.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>When does an get destroyed?</strong><br/><span>4. Suppose an object of class A is declared as data member of class B:</span></li><li><strong>Which is NOT a protection level provided by classes in C++?</strong><br/><span>Users must not know about ____________________.</span></li><li><strong>Can we overload NEW and DELETE operators?</strong><br/><span>Yes, it is possible to overload new and delete operators to customize memory management. These operators can be overloaded in global (non-member) scope and in class scope as member operators.</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>When does an get destroyed?</strong><br/><span>Suppose an object of class A is declared as data member of class B:</span></li><li><strong>Which is NOT a protection level provided by classes in C++?</strong><br/><span>Users must not know about ____________________.</span></li><li><strong>Can we overload NEW and DELETE operators?</strong><br/><span>Yes, it is possible to overload new and delete operators to customize memory management. These operators can be overloaded in global (non-member) scope and in class scope as member operators.</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs201/phase3">&larr; Phase 3</a><a class="btn" href="/courses/cs201/phase5">Next: Phase 5 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs201/shell.js?v=7"></script>
+  <script src="/courses/cs201/shell.js?v=8"></script>
 </body>
 </html>

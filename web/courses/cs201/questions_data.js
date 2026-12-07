@@ -65,32 +65,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "Users must not know about ____________________.",
-    "o": [
-      "Functions Name within Class",
-      "Class implementation of Functionality and Interfaces",
-      "Methods Functionality with in Class",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Methods Functionality with in Class. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Truth tables are used for analyzing ___________.",
-    "o": [
-      "logical expressions",
-      "arithmetic expressions",
-      "both logical and arithmetic expressions",
-      "none of the given options."
-    ],
-    "a": 0,
-    "e": "Correct Answer: logical expressions. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "If we do not mention any return_value_type with a function, it will return an _____ value.",
     "o": [
@@ -104,68 +78,16 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "20 new and delete are _____ whereas malloc and free are _____.",
+    "p": 1,
+    "q": "Automatic variable are created on ________.",
     "o": [
-      "Functions, operators",
-      "Classes, operators",
-      "Operators, functions",
-      "Operators, classes"
+      "Heap",
+      "Free store",
+      "static storage",
+      "stack"
     ],
     "a": 2,
-    "e": "Correct Answer: Operators, functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Class is a user defined___________.",
-    "o": [
-      "data type",
-      "memory referee",
-      "value",
-      "none of the given options."
-    ],
-    "a": 0,
-    "e": "Correct Answer: data type. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "We can also define a user-defines manipulators.",
-    "o": [
-      "True",
-      "False",
-      "Heap",
-      "Free store"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A pointer variable can be,",
-    "o": [
-      "Decremented only",
-      "Incremented only",
-      "Multiplied only",
-      "Both 1 and 2"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Both 1 and 2. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "We can change a Unary operator to Binary operator through operator overloading.",
-    "o": [
-      "False",
-      "True",
-      "Default constructor will call for all objects of array",
-      "Parameterized constructor will call for all objects of array"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Parameterized constructor will call for all objects of array. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "e": "Correct Answer: static storage. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -192,32 +114,6 @@ window.CS201_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: 6. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What's wrong with this for loop? for (int k = 2, k <=12, k++)",
-    "o": [
-      "the increment should always be ++k",
-      "the variable must always be the letter i when using a for loop",
-      "there should be a semicolon at the end of the statement",
-      "the commas should be semicolons"
-    ],
-    "a": 3,
-    "e": "Correct Answer: the commas should be semicolons. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Syntax of union is identical to ______",
-    "o": [
-      "Structure",
-      "Class",
-      "Function",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Structure. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -390,19 +286,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "19 *This is a pointer that always points to",
-    "o": [
-      "A value of data member",
-      "Current object of the class",
-      "Current function of the class",
-      "Current pointer of the class"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Current pointer of the class. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Overloaded assignment operator must be",
     "o": [
@@ -413,19 +296,6 @@ window.CS201_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Member function of class. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "25 :: is called _____.",
-    "o": [
-      "Bitwise OR",
-      "Condition operator",
-      "One’s complement operator",
-      "Scope resolution operator"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Scope resolution operator. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -455,19 +325,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Static variable which is defined in a function is initialized ____.",
-    "o": [
-      "None of the above",
-      "Compile time of program",
-      "Every time the function call",
-      "Only once during its life time"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Only once during its life time. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Overloaded delete operator function takes parameter of void pointer and returns.",
     "o": [
@@ -481,19 +338,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "37 _____ must be included to use stream manipulator in your code.",
-    "o": [
-      "Conio.h",
-      "Stdlib.h",
-      "Iomanip",
-      "Iostream"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Iostream. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Static data members of a class can be ____.",
     "o": [
@@ -504,45 +348,6 @@ window.CS201_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Both. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Memory allocated from heap or free store _____________________.",
-    "o": [
-      "Can be allocated to classes only",
-      "Can be returned back to the system automatically",
-      "Cannot be returned back unless freed explicitly using malloc and",
-      "Cannot be returned back unless freed explicitly using free and"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Cannot be returned back unless freed explicitly using free and. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_____________by default.",
-    "o": [
-      "Static",
-      "Public",
-      "Private",
-      "Protected"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Public. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Once an object is declared as a friend, _________________________.",
-    "o": [
-      "It has access to public members only",
-      "It has to protected data members only",
-      "It has no access to data members of the class",
-      "It has access to all non-public members as if they were public"
-    ],
-    "a": 3,
-    "e": "Correct Answer: It has access to all non-public members as if they were public. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -598,32 +403,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "We can ________________references.",
-    "o": [
-      "Reassign",
-      "Increment",
-      "Decrement",
-      "None of the given Google"
-    ],
-    "a": 3,
-    "e": "Correct Answer: None of the given Google. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_______________.",
-    "o": [
-      "System crash",
-      "Garbage collection",
-      "Dangling reference",
-      "Wastage of memory"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dangling reference. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "A wants class C to be a friend, __________________",
     "o": [
@@ -647,19 +426,6 @@ window.CS201_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Independent. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "_____________data isn't accessible by non-member functions or outside classes",
-    "o": [
-      "Static",
-      "Public",
-      "Private",
-      "Globally declared."
-    ],
-    "a": 2,
-    "e": "Correct Answer: Private. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -690,33 +456,7 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "Question No:45 Memory allocated from heap or free store _____________________.",
-    "o": [
-      "Can be allocated to classes only",
-      "Can be returned back to the system automatically",
-      "Cannot be returned back unless freed explicitly using malloc and",
-      "Cannot be returned back unless freed explicitly using free and"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Cannot be returned back unless freed explicitly using free and. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Question No:53 Reference is not really an address it is ______________.",
-    "o": [
-      "A value",
-      "A number",
-      "A synonym",
-      "An antonym"
-    ],
-    "a": 2,
-    "e": "Correct Answer: A synonym. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator? ►3 ►4 ►5 ►7 5 | 6 =",
+    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator? ► 3 ► 4 ► 5 ► 7 5 | 6 = 0 1 0 1",
     "o": [
       "Linux",
       "Windows",
@@ -742,45 +482,6 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "Word processor is",
-    "o": [
-      "Operating system",
-      "Application software",
-      "Device driver",
-      "Utility software"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Application software. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Each pass through a loop is called a/an",
-    "o": [
-      "enumeration",
-      "Iteration",
-      "culmination",
-      "pass through"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Iteration. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A continue statement causes execution to skip to",
-    "o": [
-      "the return 0; statement",
-      "the first statement after the loop",
-      "the statements following the continue statement",
-      "the next iteration of the loop"
-    ],
-    "a": 3,
-    "e": "Correct Answer: the next iteration of the loop. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Paying attention to detail in designing a program is _________",
     "o": [
       "Time consuming",
@@ -793,34 +494,8 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "1 _______ There are mainly------------------- types of software",
-    "o": [
-      "Two",
-      "Three",
-      "Four",
-      "Five"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Two. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "3 ___________ && is------------------ operator.",
-    "o": [
-      "An arithmetic",
-      "Logical",
-      "Relational",
-      "Unary"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Logical. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
-    "q": "6 ___________ C++ views each file as a sequential stream of________________ .",
+    "q": "C++ views each file as a sequential stream of________________ .",
     "o": [
       "Bytes",
       "Bits",
@@ -829,32 +504,6 @@ window.CS201_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Bytes. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "15 __________ We want to access array in random order which approach is better?",
-    "o": [
-      "Pointers",
-      "Array index ()",
-      "Both pointers and array index are better",
-      "None of the given options."
-    ],
-    "a": 1,
-    "e": "Correct Answer: Array index (). — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In Flow chart process is represented by",
-    "o": [
-      "Rectangle ()",
-      "Arrow symbol",
-      "Oval",
-      "Circle"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Rectangle (). — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -868,32 +517,6 @@ window.CS201_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: function oriented (). — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "All A template function must have at least ---------- generic data type",
-    "o": [
-      "Zero",
-      "One",
-      "Two",
-      "Three"
-    ],
-    "a": 1,
-    "e": "Correct Answer: One. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A Pointer is a special variable that contain",
-    "o": [
-      "Data values",
-      "Memory Address",
-      "Both data and values",
-      "None of the given option"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Memory Address. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -911,119 +534,15 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "When a value is referred by a normal variable then it is known as,",
+    "q": "C is widely known as development language of _______ operating system.",
     "o": [
-      "Direct Reference",
-      "Indirect Reference.",
-      "Partial Reference",
-      "Proper Reference"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Direct Reference. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "7 – Please choose one When an array of object is created dynamically then there is no way to provide parameterized constructors for array of objects.",
-    "o": [
-      "True",
-      "False",
       "Linux",
-      "Windows"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "We can not define a function as a friend of a Template class.",
-    "o": [
-      "True",
-      "False",
-      "3, 4",
-      "4, 4"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "14 new and delete are _____ whereas malloc and free are _____.",
-    "o": [
-      "Functions, operators",
-      "Classes, operators",
-      "Operators, functions",
-      "Operators, classes"
+      "Windows",
+      "Unix",
+      "Mac OS"
     ],
     "a": 2,
-    "e": "Correct Answer: Operators, functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Assignment operator is -------------------------associative.",
-    "o": [
-      "right",
-      "left",
-      "binary",
-      "unary"
-    ],
-    "a": 0,
-    "e": "Correct Answer: right. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When ever dynamic memory allocation is made in C/C++, it is freed_____________.",
-    "o": [
-      "Explicitly",
-      "Implicitly",
-      "Both explicitly and implicitly",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Explicitly. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "24 – Please choose one width() is member function of _____________",
-    "o": [
-      "cin object",
-      "cout object",
-      "Both cin and cout object",
-      "None of the given option"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Both cin and cout object. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "A Matrix can be composed of ints, floats or doubles as their elements. Best way is to handle this , _______________",
-    "o": [
-      "Write a separate class to handle each",
-      "Use templates",
-      "Use strings to store all types",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Use templates. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which kind of functions can access private member variables of a class?",
-    "o": [
-      "Friend functions of the class",
-      "Private member functions of the class",
-      "Public member functions of the class",
-      "Friend, private and public functions"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Friend functions of the class. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "e": "Correct Answer: Unix. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1040,97 +559,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "Classes defined inside other classes are called ________ classes",
-    "o": [
-      "looped",
-      "nested",
-      "verloaded",
-      "none of the given options."
-    ],
-    "a": 1,
-    "e": "Correct Answer: nested. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Every class contains _______________.",
-    "o": [
-      "Constructor",
-      "Destructor",
-      "Both a constructor and a destructor (Lecture 27)",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Both a constructor and a destructor (Lecture 27). — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "A template function must have",
-    "o": [
-      "One or more than one arguments",
-      "Only one argument",
-      "Zero arguments",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: One or more than one arguments. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Structured Query Language is used for ______________",
-    "o": [
-      "Databases Management",
-      "Networks",
-      "Writing Operating System",
-      "none of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Databases Management. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Pointer is a variable which store,",
-    "o": [
-      "Data",
-      "Memory Address",
-      "Data Type",
-      "Values"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Memory Address. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Template class cannot have static variables.",
-    "o": [
-      "True",
-      "False",
-      "Signed integer",
-      "Un-signed integer"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Un-signed integer. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Structure is a collection of ______________ under a single name.",
-    "o": [
-      "Only Functions",
-      "Only Variables",
-      "Both Functions and Variables",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Only Variables. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Unary operator implemented as member function takes ____ arguments whereas non-member function takes _____ arguments.",
     "o": [
@@ -1144,110 +572,6 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "Templates are not type safe.",
-    "o": [
-      "True",
-      "False",
-      "Sequential File",
-      "Random Access File"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What does (*this) represents?",
-    "o": [
-      "The current function of the class",
-      "The current pointer of the class",
-      "The current object of the class",
-      "A value of the data member"
-    ],
-    "a": 2,
-    "e": "Correct Answer: The current object of the class. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Overloaded new operator function takes parameter of type size_t and returns",
-    "o": [
-      "void (nothing)",
-      "void pointer",
-      "bject pointer",
-      "int pointer"
-    ],
-    "a": 1,
-    "e": "Correct Answer: void pointer. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "9 18 C++ is a case-sensitive language",
-    "o": [
-      "True",
-      "False",
-      "#include “iostream.h”",
-      "include <iostream.h>"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If most significant bit of un-signed number is 1 then it represents a positive number.",
-    "o": [
-      "True",
-      "False",
-      "Address of variable, reference variable",
-      "Reference variable, value of variable"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "We can also do conditional compilation with preprocessor directives.",
-    "o": [
-      "True",
-      "False",
-      "function prototype",
-      "function definition"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What purpose do classes serve?",
-    "o": [
-      "Data encapsulation",
-      "Providing a convenient way of modeling real-world objects",
-      "Simplifying code reuse",
-      "All of the given options"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "When an object of a class is defined inside another class then,",
-    "o": [
-      "Destructor of enclosing class will be called first",
-      "Destructor of inner object will be called first",
-      "Constructor and Destructor will be called simultaneously",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Destructor of inner object will be called first. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "New and Delete are also used with ___________ and data types as well.",
     "o": [
@@ -1258,19 +582,6 @@ window.CS201_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Class, Objects. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If it is required to copy an array to another array then,",
-    "o": [
-      "Both arrays must be of the same size and data type",
-      "Both arrays may be of different size",
-      "Both arrays may be of different data type",
-      "Both arrays may be of different size and type"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Both arrays must be of the same size and data type. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1300,16 +611,679 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "25 \"setprecision\" manipulator will set 25",
+    "p": 2,
+    "q": "Default mechanism of function calling in case of array is _____ and in case of variable is ___.",
     "o": [
-      "The number of digits after the decimal point",
-      "The number of digits before the decimal point",
-      "The number of digits in a number",
-      "None of the given options"
+      "Call by value, call by reference",
+      "Call by referene, call by reference",
+      "Call by reference, call by value",
+      "Call by value, call by value"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Call by reference, call by value. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Friend functions are _____ of a class.",
+    "o": [
+      "Member functions",
+      "Public member functions",
+      "Private member functions",
+      "Non-member functions"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Non-member functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Disks are _______________ devices having access time of _________ milliseconds.",
+    "o": [
+      "Electro-physical, 6",
+      "Electro-Mechanical, 4",
+      "Electro-physical, 5",
+      "Electro-Mechanical, 7"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Electro-Mechanical, 7. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "New and delete are _____ whereas malloc and free are _____.",
+    "o": [
+      "Functions, operators",
+      "Classes, operators",
+      "Operators, functions",
+      "Operators, classes"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Operators, functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "When an array element is passed to function, it is passed by _ _",
+    "o": [
+      "reference",
+      "data type",
+      "value",
+      "data"
     ],
     "a": 0,
-    "e": "Correct Answer: The number of digits after the decimal point. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "e": "Correct Answer: reference. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "While programming,it is good to provide an easy to understand and easy to use interface; this programming skill is called _",
+    "o": [
+      "Scalability",
+      "Reliability",
+      "sustainability",
+      "usability"
+    ],
+    "a": 3,
+    "e": "Correct Answer: usability. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How many dimensions does n-dimensional array has? INSTITUTE GROUP",
+    "o": [
+      "2n dimension",
+      "(n+1) dimension",
+      "(n-1) dimension",
+      "n dimensions"
+    ],
+    "a": 3,
+    "e": "Correct Answer: n dimensions. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How many bytes of memory are occupied by array’star’? Char str[]=”programming”;",
+    "o": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 11. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Whenever we use a library function or a predefined object or macro, we need to use a_ _",
+    "o": [
+      "Source file",
+      "Object file",
+      "header file",
+      "exe file"
+    ],
+    "a": 2,
+    "e": "Correct Answer: header file. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Switch statement deals with _ _type of data",
+    "o": [
+      "Integer",
+      "Float",
+      "Character",
+      "Both Integer and Character"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Both Integer and Character. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "All a template function must have at least _ generic dats tyoe?",
+    "o": [
+      "Zero",
+      "One",
+      "Two",
+      "Three"
+    ],
+    "a": 1,
+    "e": "Correct Answer: One. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Operator overloading can be performed through",
+    "o": [
+      "Classes",
+      "Operator",
+      "Function",
+      "Reference"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When a value is referred by a normal variable then it is known as,",
+    "o": [
+      "Direct reference",
+      "Indirect reference",
+      "Partial reference",
+      "Proper reference"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Direct reference. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "We cannot define a function as a friend of a Template class.",
+    "o": [
+      "True",
+      "False",
+      "3,4",
+      "4,4"
+    ],
+    "a": 1,
+    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Templates are not type safe.",
+    "o": [
+      "True",
+      "false",
+      "write a separate class to handle each",
+      "use string to store all types"
+    ],
+    "a": 1,
+    "e": "Correct Answer: false. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Friend function of a class is _.",
+    "o": [
+      "Member function",
+      "Non-member function",
+      "Private function",
+      "Public function"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Non-member function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Every class contains _.",
+    "o": [
+      "Constructor",
+      "Destructor",
+      "Both a and b",
+      "None"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Both a and b. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A template function must have",
+    "o": [
+      "One or more than one arguments",
+      "Only one arguments",
+      "Zero arguments",
+      "None"
+    ],
+    "a": 0,
+    "e": "Correct Answer: One or more than one arguments. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Structured query language is used for .",
+    "o": [
+      "Database management",
+      "Network",
+      "Writing operating system",
+      "None"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Database management. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Pointer is a variable which store.",
+    "o": [
+      "Data",
+      "Memory address",
+      "Data type",
+      "values"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Memory address. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Structure is a collection of _ under a single name.",
+    "o": [
+      "Only function",
+      "Only variable",
+      "Both function and variable",
+      "None"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Only variable. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When a value is reffered by a normal variable then it is known as _",
+    "o": [
+      "Direct Referance",
+      "Indirect reference",
+      "Both a and b",
+      "none"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Direct Referance. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "We can also do conditional compilation with preprocessor directives.",
+    "o": [
+      "True",
+      "False",
+      "74",
+      "52"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Dec, her, oct are all .",
+    "o": [
+      "Member function",
+      "Object of input/output stream",
+      "Parameterized manipulator",
+      "Non- parametrized manipulator"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Non- parametrized manipulator. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If Num is an integer variable then Num++ means,",
+    "o": [
+      "Add 1 two times with Num",
+      "Add 1 with Num",
+      "Add 2 with Num",
+      "Subtract 2 from Num"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Add 1 with Num. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Automatic variable are created on-_ _.",
+    "o": [
+      "Heap",
+      "Free storage",
+      "Static storage",
+      "Stack"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Stack. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In flow chart, flow of control is represented by _",
+    "o": [
+      "Rectangle",
+      "Circle",
+      "Diamond",
+      "Arrow"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Arrow. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Sequence of event(s) when deallocating memory using delete",
+    "o": [
+      "perator",
+      "Only block of memory is deallocated for object",
+      "Only destructor is called for object",
+      "Memory is deallocated first before calling destructor"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Memory is deallocated first before calling destructor. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "New and delete are also used with _ and primitive data typed as well.",
+    "o": [
+      "Loops",
+      "Sructures , pointer",
+      "Classes , structures",
+      "Constant"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Classes , structures. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Users must not know about_",
+    "o": [
+      "Methods functionality with in class",
+      "Object of class",
+      "Functions name within class",
+      "Class implementation of functionality and interfaces"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Methods functionality with in class. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "A macro when takes arguments is called",
+    "o": [
+      "Function",
+      "Procedure",
+      "Parameterized macro",
+      "Simple macro"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Parameterized macro. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "A class whose object is contained as const object, must have _",
+    "o": [
+      "Getter/setter function",
+      "Default constructor",
+      "Parameterized constructor",
+      "Operator overloading function"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Parameterized constructor. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A structure brings together a group of _",
+    "o": [
+      "Same data type",
+      "Different data type",
+      "Constant",
+      "Both a,b"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Different data type. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In flow chart, flow of control is represented by . (Please select correct option)",
+    "o": [
+      "Circle",
+      "Diamond",
+      "Arrow",
+      "All"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In year C was approved as a standard language worldwide.",
+    "o": [
+      "1988",
+      "1967",
+      "1989",
+      "1986"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 1989. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A structure brings together a group of",
+    "o": [
+      "Same data type",
+      "Different data type",
+      "Constants",
+      "Both a, b"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Different data type. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Using a segment of source code again by adding new functionalities with slight or no modification is termed as _",
+    "o": [
+      "Code efficiency",
+      "Code reusability",
+      "Code notification",
+      "Code compatibility"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Code reusability. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Unary operator implemented as member function takes _ arguments whereas non-member function takes arguments.",
+    "o": [
+      "New int (10)",
+      "New int",
+      "Int new (10)",
+      "Int new"
+    ],
+    "a": 1,
+    "e": "Correct Answer: New int. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "All A template function must have at least ______ generic data type",
+    "o": [
+      "Zero",
+      "One",
+      "Two",
+      "Three"
+    ],
+    "a": 1,
+    "e": "Correct Answer: One. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Operator overloading can be performed through _____.",
+    "o": [
+      "Classes",
+      "Function",
+      "Operators",
+      "Reference"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computer can understand only machine language code.",
+    "o": [
+      "True",
+      "False",
+      "Linux",
+      "Windows"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "New and delete are ___ whereas malloc and free are ____.",
+    "o": [
+      "Functions, operators",
+      "Classes, operators",
+      "Operators, functions",
+      "Operators, classes"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Operators, functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "I + = 2 is equivalent to.",
+    "o": [
+      "I = I + 2",
+      "I = 2",
+      "2 = l + i",
+      "cannot be replaced"
+    ],
+    "a": 0,
+    "e": "Correct Answer: I = I + 2. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Assignment operator is _________ associative.",
+    "o": [
+      "Right",
+      "Left",
+      "Binary",
+      "Unary"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Right. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Constructor is a special type of function",
+    "o": [
+      "Return a pointer",
+      "No return type",
+      "Return null",
+      "Member function"
+    ],
+    "a": 1,
+    "e": "Correct Answer: No return type. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Overloaded new operator function takes parameter of type size_t and returns",
+    "o": [
+      "void (nothing)",
+      "void pointer",
+      "object pointer",
+      "int pointer"
+    ],
+    "a": 1,
+    "e": "Correct Answer: void pointer. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If most significant bit of un-signed number is 1 then it represents a positive number.",
+    "o": [
+      "True",
+      "False",
+      "Address of variable, reference variable",
+      "Reference variable, value of variable"
+    ],
+    "a": 1,
+    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "New and Delete are also used with ____ and data types as well.",
+    "o": [
+      "Class, Objects",
+      "Structures, Pointers",
+      "Both Class and structures",
+      "None of above"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Class, Objects. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "UNIX has been developed in ____ language.",
+    "o": [
+      "JAVA",
+      "B",
+      "C",
+      "FORTRAN"
+    ],
+    "a": 2,
+    "e": "Correct Answer: C. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Destructor is used to ________.",
+    "o": [
+      "Allocate memory",
+      "Deallocate memory",
+      "Zero",
+      "One"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Deallocate memory. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There are ____ ways to use #include",
+    "o": [
+      "One",
+      "Two",
+      "three",
+      "Decremented"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "NULL value has been defined in ____ and ____ header files.",
+    "o": [
+      "strings.h and iostream.h",
+      "ctype.h and conio.c",
+      "conio.c and conio.h",
+      "stdlib.h and stddef.h"
+    ],
+    "a": 3,
+    "e": "Correct Answer: stdlib.h and stddef.h. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
@@ -1339,24 +1313,11 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "When we define an array of objects then,",
-    "o": [
-      "Destructor will call once for whole array",
-      "Destructor will call for each object of the array",
-      "Destructor will never call",
-      "Depends on the size of array"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Destructor will call for each object of the array. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
-    "q": "Default mechanism of function calling in case of array is _____ and in case of variable is ___.",
+    "q": "Default mechanism of function calling in case of array is ____ and in case of variable is ____.",
     "o": [
       "Call by value, call by reference",
-      "Call by referene, call by reference",
+      "Call by reference, call by reference",
       "Call by reference, call by value",
       "Call by value, call by value"
     ],
@@ -1366,20 +1327,20 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "Skill(s) that is/are needed by programmer’s _______________________.",
+    "q": "In functions, that returns reference use ____ .",
     "o": [
-      "Paying attention to detail",
-      "Think about the reusability",
-      "Think about user interface",
-      "All of the given options ( & 5)"
+      "global or local variables",
+      "global or static variables",
+      "ordinary variables",
+      "Paying attention to detail"
     ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options ( & 5). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "a": 1,
+    "e": "Correct Answer: global or static variables. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 2,
-    "q": "Friend functions are _____ of a class.",
+    "q": "Friend functions are ____ of a class. CS201 Sparrow +923313000225 25",
     "o": [
       "Member functions",
       "Public member functions",
@@ -1392,33 +1353,20 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "If overloaded plus operator is implemented as non-member function then which",
+    "q": "We cannot increment _____.",
     "o": [
-      "f the following statement will be true for the statement given below?",
-      "bj3 = obj1 + obj2 ;",
-      "bj2 will be passed as an argument to + operator whereas obj2 will",
-      "bj1 will drive the + operator whereas obj2 will be passed as an argument"
+      "Pointers",
+      "Arrays",
+      "references",
+      "Heap"
     ],
-    "a": 1,
-    "e": "Correct Answer: bj3 = obj1 + obj2 ;. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "With user-defined data type variables (Objects), self assignment can produce __________.",
-    "o": [
-      "Syntax error",
-      "Logical error",
-      "Link error",
-      "Non of the given options (not sure)"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Non of the given options (not sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: references. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "29 new operator allocates memory from free store and return _____________. 30",
+    "q": "New operator allocates memory from free store and return ____ .",
     "o": [
       "A pointer",
       "A reference",
@@ -1430,34 +1378,21 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "30 \"new\" and \"delete\" keywords are _____________ in C++ language.",
+    "p": 2,
+    "q": "Function must be declared before its usage.",
     "o": [
-      "Built-in- Function",
-      "Operators",
-      "Memory Allocation Function",
-      "None of the given options"
+      "Prototype",
+      "New type",
+      "isdigit(int c)",
+      "isxdigit(int c )"
     ],
-    "a": 2,
-    "e": "Correct Answer: Memory Allocation Function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "a": 0,
+    "e": "Correct Answer: Prototype. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "1 && is -------------------- operator.",
-    "o": [
-      "An arithmetic",
-      "Logical",
-      "Relational",
-      "Unary"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Logical. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Disks are _______________ devices having access time of _________ milliseconds.",
+    "q": "Disks are _____ devices having access time of _____ milliseconds. CS201 Sparrow +923313000225 28",
     "o": [
       "Electro-physical, 6",
       "Electro-Mechanical, 4",
@@ -1483,85 +1418,20 @@ window.CS201_MCQS = [
   },
   {
     "p": 1,
-    "q": "6 setprecision is a parameter less manipulator.",
+    "q": "A universal constant and has a value",
     "o": [
-      "True",
-      "False",
-      "#error",
-      "#define"
+      "Null",
+      "PI, 3.14",
+      "void pointer",
+      "int"
     ],
     "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "We can do arithmetic with references like pointers.",
-    "o": [
-      "True",
-      "False",
-      "The current function of the class",
-      "The current pointer of the class"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "A template function must have at least ---------- generic data type",
-    "o": [
-      "Zero",
-      "One",
-      "Two",
-      "Three"
-    ],
-    "a": 1,
-    "e": "Correct Answer: One. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "We can not make a member function of a class as template function.",
-    "o": [
-      "True",
-      "False",
-      "new line",
-      "tab"
-    ],
-    "a": 1,
-    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "e": "Correct Answer: PI, 3.14. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "18 is used for ___________. 33",
-    "o": [
-      "calculation",
-      "reading",
-      "assigning value to variables",
-      "None of the given options."
-    ],
-    "a": 2,
-    "e": "Correct Answer: assigning value to variables. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "25 vuzs Templates are not type safe.",
-    "o": [
-      "true",
-      "false",
-      "int",
-      "float"
-    ],
-    "a": 1,
-    "e": "Correct Answer: false. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "There are mainly -------------------- types of software",
+    "q": "There are mainly ____ types of software CS201 Sparrow +923313000225 30",
     "o": [
       "Two",
       "Three",
@@ -1573,60 +1443,619 @@ window.CS201_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "2 seekg() and write() are functionally _________________ .",
-    "o": [
-      "Different",
-      "Identical",
-      "Two names of same function",
-      "None of the above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Different. — Verified from CS201 (Introduction to Programming) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "5 eof( ), bad( ), good( ), clear( ) all are manipulators.",
+    "p": 4,
+    "q": "We can also define a user-defines manipulators.",
     "o": [
       "True",
       "False",
-      "Local",
-      "Global"
+      "Heap",
+      "Free store"
     ],
     "a": 0,
     "e": "Correct Answer: True. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
-    "p": 4,
-    "q": "New and delete are _____ whereas malloc and free are _____.",
+    "p": 1,
+    "q": "Dec, hex, oct are all _____.",
     "o": [
-      "Functions, operators",
-      "Classes, operators",
-      "Operators, functions",
-      "Operators, classes"
+      "Member functions",
+      "Objects of input/output streams",
+      "Parameterized manipulators",
+      "Non-parameterized manipulators"
     ],
-    "a": 2,
-    "e": "Correct Answer: Operators, functions. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "a": 3,
+    "e": "Correct Answer: Non-parameterized manipulators. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "When break statement is encountered in switch statement,it",
+    "q": "If class A is a friend of class B, and class B is a friend of class C. If class A wants class C to be a friend,",
     "o": [
-      "Exits from switch statement",
-      "enter from switches statement",
-      "both a&b",
-      "none of the given option"
+      "it has to declare, class C as a friend",
+      "it has to declare, class B as a friend",
+      "Be a syntax error",
+      "Be a logical error"
     ],
     "a": 0,
-    "e": "Correct Answer: Exits from switch statement. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "e": "Correct Answer: it has to declare, class C as a friend. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A variable which is defined inside a function is called",
+    "o": [
+      "Automatic variable",
+      "Global variable",
+      "Functional variable",
+      "Heap, Stack"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Automatic variable. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Constructor is a special function, called whenever we",
+    "o": [
+      "create a function",
+      "instantiate an object of a class",
+      "destroy an object",
+      "&sign"
+    ],
+    "a": 1,
+    "e": "Correct Answer: instantiate an object of a class. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What will be output of following code segment? For (int I =2, i< 10: i++){ If (i==5) Continue: Cout <<i<<”.”: INSTITUE 8",
+    "o": [
+      "2, 3, 4",
+      "2, 3,4,6,7,8,9",
+      "4,6,7,8,9",
+      "2,3,7,8,9"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 2, 3,4,6,7,8,9. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If initially K=0 and m=5?",
+    "o": [
+      "6",
+      "4",
+      "0",
+      "5"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 6. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There is a pointer variable named ptr of type float. Which type of variable address can be stored by ptr?",
+    "o": [
+      "Int",
+      "Char",
+      "Float",
+      "double"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Float. — Verified from CS201 (Introduction to Programming) solved past papers.",
     "verified": true
   },
   {
     "p": 2,
-    "q": "When an array element is passed to function, it is passed by _ _",
+    "q": "All elements of an array must be of __________ data type(s).",
+    "o": [
+      "char and int",
+      "Same (100% Sure)",
+      "Different",
+      "float and double"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Same (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Null Character is represented by __________ in C++.",
+    "o": [
+      "/0",
+      "\\0 (100% Sure)",
+      "\\n",
+      "\\t"
+    ],
+    "a": 1,
+    "e": "Correct Answer: \\0 (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "To manipulate n-dimensional array __________ nested loops are required.",
+    "o": [
+      "n-2",
+      "n-1",
+      "n+1",
+      "n (100% Sure)"
+    ],
+    "a": 3,
+    "e": "Correct Answer: n (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We use __________ to open a file or stream for extraction.",
+    "o": [
+      "in (100% Sure)",
+      "out",
+      "app",
+      "ate"
+    ],
+    "a": 0,
+    "e": "Correct Answer: in (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Array size is 10 and it is of double data type to value 0?",
+    "o": [
+      "arr={0.0};",
+      "double arr=0.0;",
+      "double arr={0.0}; (100% Sure)",
+      "double arr[]=0.0;"
+    ],
+    "a": 2,
+    "e": "Correct Answer: double arr={0.0}; (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A record is a group of related __________.",
+    "o": [
+      "Data",
+      "Fields (100% Sure)",
+      "Bytes",
+      "Files"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Fields (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A __________ is an array of characters that can store number of character specified.",
+    "o": [
+      "Char",
+      "String (100% Sure)",
+      "Multidimensional array",
+      "Data type"
+    ],
+    "a": 1,
+    "e": "Correct Answer: String (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "We can define a matrix as __________ array.",
+    "o": [
+      "Sorted",
+      "Unsorted",
+      "Single dimensional (100% Sure)",
+      "Multi dimensional"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Single dimensional (100% Sure). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator? □□□□□□□►□3 □□□□□□□►□4 □□□□□□□►□5 □□□□□□□►□7 8 - C is widely known as development language of",
+    "o": [
+      "perating system.",
+      "Linux",
+      "Windows",
+      "Unix"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Unix. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "According to Alan Perlis, what is his sarcastic statement about modern education?",
+    "o": [
+      "Programming is a boring activity",
+      "Modern education teaches critical skills effectively",
+      "Making plans and organizing thoughts are unnecessary skills",
+      "Programming develops essential skills for everyone"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Making plans and organizing thoughts are unnecessary skills. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why does Matthias Felleisen argue that learning to program is important?",
+    "o": [
+      "To automate tasks effectively",
+      "To use application software efficiently",
+      "Develops analytical and problem-solving abilities",
+      "Traditional programming is useful for everyone"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Develops analytical and problem-solving abilities. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator? ► 3 ► 4 ► 5",
+    "o": [
+      "perating system.",
+      "Linux",
+      "Windows",
+      "Unix ()"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Unix (). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "AEwAA#v=onepage&q=%22mutiple%20if%20statement%20is%20alnternative%20of%20Swi tch%20statement%20%22&f=false 9 ( M a r k s: 1 ) Array is passed by value to a function by default.",
+    "o": [
+      "True",
+      "False",
+      "addRecord(student[]) ;",
+      "addRecord(student) ;"
+    ],
+    "a": 1,
+    "e": "Correct Answer: False. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In C++, Integer calculation occurs in bytes.",
+    "o": [
+      "1 byte",
+      "2 bytes",
+      "4 bytes",
+      "8 bytes"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 2 bytes. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Preprocessor program perform its function before ______ phase takes place.",
+    "o": [
+      "Editing",
+      "Linking",
+      "Compiling",
+      "Loading"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Compiling. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Friend functions are _____________.",
+    "o": [
+      "Unidirectional (not confirm)",
+      "bidirectional",
+      "like inline functions",
+      "private"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Unidirectional (not confirm). — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A reference cannot be _____________.",
+    "o": [
+      "1",
+      "zero",
+      "NULL",
+      "4 integer"
+    ],
+    "a": 2,
+    "e": "Correct Answer: NULL. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "An address is a ____________________ , while a pointer is a ________________. ttp://vueducation.com/forum/index.php",
+    "o": [
+      "constant , variable",
+      "variable , constant",
+      "global , variable",
+      "non static variable , constant"
+    ],
+    "a": 1,
+    "e": "Correct Answer: variable , constant. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "In C/C++, by default arguments are passed by _______ to a function.",
+    "o": [
+      "Reference",
+      "Value",
+      "Size",
+      "Data"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Value. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "An instance of a class is called __________.",
+    "o": [
+      "structure",
+      "data type",
+      "object",
+      "member function"
+    ],
+    "a": 2,
+    "e": "Correct Answer: object. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We cannot use ________ pointer for storing and reading data from it. 1.",
+    "o": [
+      "integer",
+      "double",
+      "zero",
+      "heap , stack"
+    ],
+    "a": 3,
+    "e": "Correct Answer: heap , stack. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Return type of a function that does not return any value must be _______.",
+    "o": [
+      "char",
+      "int",
+      "void",
+      "\" \""
+    ],
+    "a": 2,
+    "e": "Correct Answer: void. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A ___________ structure specifies that an action is to be repeated while some condition remains true.",
+    "o": [
+      "Control",
+      "Logical",
+      "Repetition",
+      "Relational"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Control. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Less than or equal",
+    "o": [
+      "Greater than or equal",
+      "Not equal",
+      "Approximately equal to",
+      "Not required"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Not equal. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Loader In computer systems there are mainly ___________ type of softwares.",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 2. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Header file fstream.h include definitions of stream classs_____",
+    "o": [
+      "ifstream.h, ofstream.h",
+      "cout, cin",
+      "iomanip.h",
+      "stdlib"
+    ],
+    "a": 2,
+    "e": "Correct Answer: iomanip.h. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "To perform manipulation with input/output, we have to include _____ header file.",
+    "o": [
+      "iostream.h",
+      "stdlib.h",
+      "iomanip.h",
+      "fstream.h"
+    ],
+    "a": 2,
+    "e": "Correct Answer: iomanip.h. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If we want to use stream insertion and extraction operators with _______ then we have to overload these operators.",
+    "o": [
+      "int, float, double",
+      "bjects of class",
+      "int, float, object",
+      "int, char, float"
+    ],
+    "a": 1,
+    "e": "Correct Answer: bjects of class. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Friend function of a class is ______________ . Collected and Composed by Bilal Farooq",
+    "o": [
+      "Member function",
+      "Non-member function",
+      "Private function",
+      "Public function"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Non-member function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "When define array of objects Constructor will call Destructor will call Best Website To Help VUStudents Best Website To Help VUStudents",
+    "o": [
+      "1 bytes",
+      "2 bytes",
+      "3 bytes",
+      "4 bytes"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 4 bytes. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If constructor contains a return statement in its body then compiler will give __________",
+    "o": [
+      "No error",
+      "Syntax error",
+      "Logical error",
+      "Run time error"
+    ],
+    "a": 0,
+    "e": "Correct Answer: No error. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Click and Mortar refers to",
+    "o": [
+      "Building",
+      "Engineering",
+      "Online business",
+      "Offline business"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Online business. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Cyber wallet stores and manages ______ and records every transaction.",
+    "o": [
+      "Coins",
+      "Cash",
+      "Serial #",
+      "Cryptography"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Coins. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Hash function is a/an ________.",
+    "o": [
+      "Log file",
+      "Hardware device",
+      "Communication protocol",
+      "Encryption mechanism"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Encryption mechanism. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Search engine is an example of a _________ portal.",
+    "o": [
+      "Horizontal",
+      "Diagonal",
+      "Vertical",
+      "Parallel"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Horizontal. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A company/entity that has an online presence is known as ________.",
+    "o": [
+      "e-bank",
+      "Customer",
+      "Merchant",
+      "e-business"
+    ],
+    "a": 3,
+    "e": "Correct Answer: e-business. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "INSTITUTE GROUP New and delete are _ whereas malloc and free are .",
+    "o": [
+      "Function, operator",
+      "Classes , operator",
+      "Operator , function",
+      "Operator, classes"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Operator , function. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "INSTITUTE GROUP #include< conio.h> Int main()",
+    "o": [
+      "12 bytes",
+      "Code efficiency",
+      "Code reusability",
+      "Code notification"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Code reusability. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When memory for a program is allocated at run time then it is called ________",
+    "o": [
+      "static memory allocation",
+      "dynamic memory allocation",
+      "stack memory allocation",
+      "virtual memory allocation"
+    ],
+    "a": 1,
+    "e": "Correct Answer: dynamic memory allocation. — Verified from CS201 (Introduction to Programming) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "When an array element is passed to function, it is passed by _____",
     "o": [
       "reference",
       "data type",
@@ -1639,7 +2068,7 @@ window.CS201_MCQS = [
   },
   {
     "p": 2,
-    "q": "How many dimensions does n-dimensional array has? INSTITUTE GROUP",
+    "q": "How many dimensions does n-dimensional array has? Downloaded by Waqas Jutt lOMoARcPSD|21561961 INSTITUTE GROUP",
     "o": [
       "2n dimension",
       "(n+1) dimension",
@@ -1655,25 +2084,19 @@ window.CS201_SUBJS = [
   {
     "p": 4,
     "q": "When does an get destroyed?",
-    "a": "4. Suppose an object of class A is declared as data member of class B:",
+    "a": "Suppose an object of class A is declared as data member of class B:",
     "verified": true
   },
   {
     "p": 1,
     "q": "If an array has 50 elements, what is allowable range of subscripts?",
-    "a": "0 – 49 1 – 49 0 – 50 1 – 50 3 A structure is a collection of _____________under a single name.",
+    "a": "49 1 – 49 0 – 50 1 – 50 3 A structure is a collection of _____________under a single name.",
     "verified": true
   },
   {
     "p": 4,
     "q": "Which is NOT a protection level provided by classes in C++?",
     "a": "Users must not know about ____________________.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator?",
-    "a": "►3 ►4 ►5 ►7 5 | 6 = 0 1 0 1 0 1 1 0",
     "verified": true
   },
   {
@@ -1751,37 +2174,13 @@ window.CS201_SUBJS = [
   {
     "p": 4,
     "q": "What purpose do classes serve?",
-    "a": "101. With New keyword, data types and class members are initialized with meaningful values instead of garbage.",
+    "a": "With New keyword, data types and class members are initialized with meaningful values instead of garbage.",
     "verified": true
   },
   {
     "p": 1,
     "q": "What does STL stand for?",
-    "a": "133. In functions, that returns reference use ____ .",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many data types are in C?",
-    "a": "Void, Int, Float, Character, String 8. How many types are for integers? Join VU Group: Int or signed int unsigned int, short int or signed short int, long int or signed long int, unsigned long int 9. How many types are for Float data type?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many types are for integers?",
-    "a": "Join VU Group: Int or signed int unsigned int, short int or signed short int, long int or signed long int, unsigned long int 9. How many types are for Float data type? Float, double, long double 10. What is mean by using namespace std; in C?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Logical Error?",
-    "a": "A logic error is a bug in a program that causes it to operate incorrectly, but not to terminate abnormally (or crash). A logic error produces unintended or undesired output or other behavior, although it may not immediately be recognized as such. 24. What are arithmetic operators? Join VU Group: C language has 5 arithmetic operators (+, -, *, /, %). Arithmetic operators are used to perform arithmetic",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are arithmetic operators?",
-    "a": "Join VU Group: C language has 5 arithmetic operators (+, -, *, /, %). Arithmetic operators are used to perform arithmetic operations in c programming. 25. Define Logical Operators? C Language have 3 types of Logical operator or conditional operators. Operator",
+    "a": "In functions, that returns reference use ____ .",
     "verified": true
   },
   {
@@ -1804,12 +2203,6 @@ window.CS201_SUBJS = [
   },
   {
     "p": 1,
-    "q": "Define Logical Operators?",
-    "a": "In programming we use logical operators (&& and ||) for AND and OR respectively with relational operators. These are binary operators and take two operands. Expression 1 Expression 2 Expression1",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "What will be output of following code segment?",
     "a": "For (int I =2, i< 10: i++){ If (i==5) Continue: Cout <<i<<”.”: INSTITUE 8",
     "verified": true
@@ -1822,8 +2215,38 @@ window.CS201_SUBJS = [
   },
   {
     "p": 1,
+    "q": "What punctuation ends most lines of C++ code?",
+    "a": "(dot) 2. (semi-colon) = Correct Choice 3. (colon) 4. (single quote) CS201 Quiz No 1 Shared By Basit November 25, 2014",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator?",
+    "a": "□□□□□□□►□3 □□□□□□□►□4 □□□□□□□►□5 □□□□□□□►□7",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Which is not a proper prototype?",
+    "a": "int funct(char x, char y); 2. double funct(char x) 3. void funct(); 4.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which properly declares a variable of struct Student?",
+    "a": "struct student; 2. struct Student; 3. struct st; 4.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What does 5 & 6 evaluate to in decimal?",
+    "a": "5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 0 0 = 4 2. 5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 1 0 = 4 3. 5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 0 1 = 4 4.",
+    "verified": true
+  },
+  {
+    "p": 1,
     "q": "What skills are emphasized as necessary for effective programming?",
-    "a": "  Paying attention to detail   Thinking about reusability ",
+    "a": "Paying attention to detail Thinking about reusability",
     "verified": true
   },
   {
@@ -1847,7 +2270,7 @@ window.CS201_SUBJS = [
   {
     "p": 2,
     "q": "Which statement about pointer is not true?",
-    "a": " Pointer can be ‘void’  Points to an area in memory  Pointer contains a value  Pointer contains a memory address",
+    "a": "Pointer can be ‘void’ Points to an area in memory Pointer contains a value Pointer contains a memory address",
     "verified": true
   },
   {

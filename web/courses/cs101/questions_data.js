@@ -27,32 +27,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 3,
-    "q": "_ is used to transfer files between computers on a TCP/IP network",
-    "o": [
-      "TCP",
-      "FTP",
-      "Telnet Protocol",
-      "All of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: FTP. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "One can browse documents residing on a remote computer using ___________ protocol.",
-    "o": [
-      "SMTP",
-      "TELNET",
-      "HTTP",
-      "None of the given choices"
-    ],
-    "a": 2,
-    "e": "Correct Answer: HTTP. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "VoIP stands for ___________________________________",
     "o": [
       "Video over Internet Protocol",
@@ -65,60 +39,8 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "ARPANET splits into two nets to keep military & non-military network sites separate, named :",
-    "o": [
-      "ARPANET & MILNET",
-      "MICRONET & MILNET",
-      "PICONET & ARPANET",
-      "None of the given choices"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ARPANET & MILNET. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 10:12:23 PM ) Total Marks: 1 Browser sends ‘_________’ request to web server to access a file.",
-    "o": [
-      "SET",
-      "GET",
-      "Correct",
-      "These Mcqs are solved by students up to their best knowledge. But if you find any"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Correct. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "________________of storage.",
-    "o": [
-      "22.5 MB",
-      "KB",
-      "MB",
-      "Correct"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Correct. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 10:18:30 PM ) Total Marks: 1 Internet domain names are located & translated into IP addresses through:",
-    "o": [
-      "Domain Name Software",
-      "Domain Name System",
-      "Correct",
-      "Domain Name"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Correct. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
-    "q": "of 10 ( Start time: 03:41:34 PM ) Total Marks: 1 In spreadsheets, cell address B10 means _______.",
+    "q": "In spreadsheets, cell address B10 means _______.",
     "o": [
       "Row B, Cloumn 10",
       "Row 10, Cloumn B",
@@ -130,34 +52,8 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "of 10 ( Start time: 03:42:32 PM ) Total Marks: 1 In Algorithms semantic correctness is easier to check as compared with Syntactic",
-    "o": [
-      "True",
-      "False",
-      "Total Marks: 1",
-      "These Mcqs are solved by students up to their best knowledge. But if you find any"
-    ],
-    "a": 3,
-    "e": "Correct Answer: These Mcqs are solved by students up to their best knowledge. But if you find any. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "of 10 ( Start time: 03:49:16 PM ) Total Marks: 1 Objects are modified with ______ that are associated with that object – e.g. a resize a Window with resizeTo(150, 200)",
-    "o": [
-      "Properties",
-      "Events",
-      "Methods",
-      "All of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Methods. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 12:19:34 AM ) Total Marks: 1 In __________________ automatic machines perform various tasks that were previously performed by humans.",
+    "q": "In __________________ automatic machines perform various tasks that were previously performed by humans.",
     "o": [
       "Fuzzy Logic",
       "Robotics",
@@ -169,21 +65,8 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "of 10 ( Start time: 12:20:09 AM ) Total Marks: 1 ___________________ is a branch f computer science concerned with manipulating and enhancing computer graphics.",
-    "o": [
-      "Image Handling",
-      "Image Processing",
-      "Image Engineering",
-      "None of these"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Image Processing. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "of 10 ( Start time: 12:21:17 AM ) Total Marks: 1 Using Color Mapping scheme only a limited number of color called _____________ are allowed.",
+    "q": "Using Color Mapping scheme only a limited number of color called _____________ are allowed.",
     "o": [
       "Reserved",
       "Pointers",
@@ -195,21 +78,8 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "of 10 ( Start time: 12:22:19 AM ) Total Marks: 1 Browser sends ‘_________’ request to web server to access a file.",
-    "o": [
-      "SET",
-      "These Mcqs are solved by students up to their best knowledge. But if you find any",
-      "mistake then do let us know about it.",
-      "GET"
-    ],
-    "a": 3,
-    "e": "Correct Answer: GET. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
-    "q": "of 10 ( Start time: 12:23:57 AM ) Total Marks: 1 JavaScript doesn’t support ___________",
+    "q": "JavaScript doesn’t support ___________",
     "o": [
       "Mathematics",
       "Functions in Separate File",
@@ -222,59 +92,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 12:25:50 AM ) Total Marks: 1 ____________________ can be used for entering, editing or viewing data , one record at a time",
-    "o": [
-      "Forms",
-      "Reports",
-      "Queries",
-      "Tables"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Forms. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_________ Strategy",
-    "o": [
-      "Heuristic",
-      "Deterministic",
-      "Randomization",
-      "Brute Force"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Brute Force. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:13:41 PM ) Total Marks: 1 Heuristics are used because they",
-    "o": [
-      "Always give the best results",
-      "Mostly gives good-enough results",
-      "Don’t give wrong results",
-      "Are commonly used as rule of thumb"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Are commonly used as rule of thumb. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:15:56 PM ) Total Marks: 1 According to a popular heuristic, success is defined by ___________.",
-    "o": [
-      "The user",
-      "The builder",
-      "Both user and builder",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The user. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:18:11 PM ) Total Marks: 1 Rule of thumb learned through trial and error is called ___________.",
+    "q": "Rule of thumb learned through trial and error is called ___________.",
     "o": [
       "Aim",
       "Plan",
@@ -287,20 +105,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "use ___________ .",
-    "o": [
-      "The lowest level language",
-      "The middle level language",
-      "The highest level language",
-      "Any programming language"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Any programming language. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:23:09 PM ) Total Marks: 1 In Goal Seek there will be _____ boxes to fill in.",
+    "q": "In Goal Seek there will be _____ boxes to fill in.",
     "o": [
       "One",
       "Two",
@@ -313,98 +118,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 3,
-    "q": "of 10 ( Start time: 04:23:31 PM ) Total Marks: 1 ______ are names used by JavaScript to refer to variables.",
-    "o": [
-      "Identifiers",
-      "Constants",
-      "Objects",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Identifiers. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "of 10 ( Start time: 04:25:15 PM ) Total Marks: 1 _____________ loop is a flow control statement that allows code to be executed repeatedly based on a given Boolean condition.",
-    "o": [
-      "For",
-      "Do-While",
-      "If-else",
-      "While"
-    ],
-    "a": 2,
-    "e": "Correct Answer: If-else. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:26:27 PM ) Total Marks: 1 Heuristics are used because they",
-    "o": [
-      "Always give the best results",
-      "Mostly gives good-enough results",
-      "Don’t give wrong results",
-      "Are commonly used as rule of thumb"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Are commonly used as rule of thumb. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:27:07 PM ) Total Marks: 1 In partitioning of program/module, it should be assured that partitioned chunks should be as _________ as possible.",
-    "o": [
-      "Dependent",
-      "Independent",
-      "Complex",
-      "All of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Independent. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:28:45 PM ) Total Marks: 1 Avoid lines of type shorter than ____ characters and longer than ____ characters.",
-    "o": [
-      "40,60",
-      "30,60",
-      "20,30",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 40,60. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 04:30:08 PM ) Total Marks: 1 Rule of thumb learned through trial and error is called ___________.",
-    "o": [
-      "Aim",
-      "Plan",
-      "Heuristic",
-      "Design"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Heuristic. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 02:00:06 AM ) Total Marks: 1 In programming Software methodology ____________ is also called top down design.",
-    "o": [
-      "Object oriented design",
-      "Structured design",
-      "These Mcqs are solved by students up to their best knowledge. But if you find any",
-      "mistake then do let us know about it."
-    ],
-    "a": 1,
-    "e": "Correct Answer: Structured design. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 02:00:41 AM ) Total Marks: 1 Good navigation should be invisible until it is",
+    "q": "Good navigation should be invisible until it is",
     "o": [
       "Clicked",
       "Browsed",
@@ -413,45 +127,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Wanted. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Objects are modified with ______ that are associated with that object – e.g. a resize a Window with resizeTo(150, 200)",
-    "o": [
-      "Properties",
-      "Events",
-      "Methods",
-      "All of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Methods. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "of 10 ( Start time: 02:03:39 AM ) Total Marks: 1 A data value that appears directly in a statement is known as _________",
-    "o": [
-      "Numeric Literals",
-      "String Literals",
-      "JavaScript Literals",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: JavaScript Literals. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 02:05:00 AM ) Total Marks: 1 ______ are names used by JavaScript to refer to variables.",
-    "o": [
-      "Identifiers",
-      "Constants",
-      "Objects",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Identifiers. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -468,47 +143,8 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "of 10 ( Start time: 10:21:11 AM ) Total Marks: 1 TCP stands for :",
-    "o": [
-      "Transmission Control Practical",
-      "Transmission Control Protocol",
-      "Transfer Center Protocol",
-      "None of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Transmission Control Protocol. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 10:24:42 AM ) Total Marks: 1 Internet is an example of ______________ network.",
-    "o": [
-      "Private",
-      "Public",
-      "Both Private and Public",
-      "None of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Public. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 10:27:05 AM ) Total Marks: 1 _________________ are used for transferring files between computers on TCP/IP network.",
-    "o": [
-      "FTP",
-      "DNS",
-      "Telnet",
-      "None of these"
-    ],
-    "a": 0,
-    "e": "Correct Answer: FTP. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
-    "q": "of 10 ( Start time: 10:31:45 AM ) Total Marks: 1 A group of information is called __________________",
+    "q": "A group of information is called __________________",
     "o": [
       "File",
       "Database",
@@ -521,20 +157,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:36:31 AM ) Total Marks: 1 To ensure that a function is defined before it is called up:",
-    "o": [
-      "Define all functions in the HEAD portion of Web pages",
-      "Define all functions in the Bottom of Web pages",
-      "Define all functions in the Middle of Web pages",
-      "None of the given choices"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Define all functions in the HEAD portion of Web pages. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 10:43:50 AM ) Total Marks: 1 Table rows are called ___________________",
+    "q": "Table rows are called ___________________",
     "o": [
       "Records",
       "Fields",
@@ -547,33 +170,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:44:19 AM ) Total Marks: 1 Using Color Mapping scheme only a limited number of color called _____________ are allowed.",
-    "o": [
-      "Reserved",
-      "Pointers",
-      "Platelet",
-      "None of these"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Platelet. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "of 10 ( Start time: 10:45:30 AM ) Total Marks: 1 Internet is an example of ______________ network.",
-    "o": [
-      "Private",
-      "These Mcqs are solved by students up to their best knowledge. But if you find any",
-      "mistake then do let us know about it.",
-      "Public"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Public. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 10:45:42 AM ) Total Marks: 1 Whenever a contact in our list comes online, who informs us through an alert message and by playing a sound ?",
+    "q": "Whenever a contact in our list comes online, who informs us through an alert message and by playing a sound ?",
     "o": [
       "IM server",
       "IM client",
@@ -586,7 +183,7 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:46:05 AM ) Total Marks: 1 IP address consist of 8-bit number can be 0 to __________.",
+    "q": "IP address consist of 8-bit number can be 0 to __________.",
     "o": [
       "1024",
       "256",
@@ -599,93 +196,15 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:46:37 AM ) Total Marks: 1 _________________ is a field that uniquely identifies each record stored in a table",
+    "q": "In programming Software methodology ____________ is also called top down design.",
     "o": [
-      "Key",
-      "Primary Key",
-      "Foreign Key",
-      "Query"
+      "Object oriented design",
+      "Structured design",
+      "Flow Chart design",
+      "Use case design"
     ],
     "a": 1,
-    "e": "Correct Answer: Primary Key. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "A data value that appears directly in a statement is known as _________ These Mcqs are solved by students up to their best knowledge. But if you find any mistake then do let us know about it.",
-    "o": [
-      "Numeric Literals",
-      "String Literals",
-      "JavaScript Literals",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: JavaScript Literals. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 02:05:51 AM ) Total Marks: 1 A ________ and set of ____________ for instructing a computer to perform a specific task is called programming Language.",
-    "o": [
-      "Vocabulary, grammatical rules",
-      "Sequence, related",
-      "Vocabulary, Instructions",
-      "All of above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Vocabulary, grammatical rules. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Global variables are:",
-    "o": [
-      "Visible everywhere on the web page",
-      "Visible only in the block in which they are declared",
-      "Visible only in the main code",
-      "None of the given choices"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Visible everywhere on the web page. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "__________ is a special purpose computer that connects and translates between network that use different communication protocols.",
-    "o": [
-      "Bridge",
-      "Router",
-      "Gateway",
-      "None of the given choices"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Gateway. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "SCSI stands for:",
-    "o": [
-      "Small Computer System Interface",
-      "System Common Small Integration",
-      "Silicon Computer System Interface",
-      "None of the given choices"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Small Computer System Interface. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Internet is an example of ______________ network.",
-    "o": [
-      "Private",
-      "Public",
-      "Both Private and Public",
-      "None of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Public. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "e": "Correct Answer: Structured design. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -699,71 +218,6 @@ window.CS101_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Sequence of steps to solve a problem. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A group of information is called __________________",
-    "o": [
-      "File",
-      "Database",
-      "Record",
-      "Field"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Record. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "___________________ is a branch f computer science concerned with manipulating and enhancing computer graphics.",
-    "o": [
-      "Image Handling",
-      "Image Processing",
-      "Image Engineering",
-      "None of these"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Image Processing. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "__________has changed our way of life like no other technology.",
-    "o": [
-      "Computational technology",
-      "Computer technology",
-      "Computing technology",
-      "None of the Above"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Computer technology. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "CS101 Solved MCQS Sophisticated event handling is not possible with _______________ event handling",
-    "o": [
-      "Off-Line",
-      "In-Line",
-      "Out-Line",
-      "Non of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: In-Line. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Babbage’s Analytical Engine could store information permanently in:",
-    "o": [
-      "Magnetic Tape",
-      "Floppy Disk",
-      "Punched Cards",
-      "None of the given choices"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Punched Cards. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -794,45 +248,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "is placed upon ______________.",
-    "o": [
-      "Cooperation",
-      "Shared responsibility",
-      "Networking",
-      "All of the given"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Monitor is an example of __________devices",
-    "o": [
-      "Output",
-      "Input",
-      "Processing",
-      "None of the given choices"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Output. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In __________________ automatic machines perform various tasks that were previously performed by humans.",
-    "o": [
-      "Fuzzy Logic",
-      "Robotics",
-      "Rule based Systems",
-      "None of these"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Robotics. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Avoid __________ to ensure readability of web page",
     "o": [
       "Overuse of bold and italics",
@@ -842,45 +257,6 @@ window.CS101_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Overuse of bold and italics. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "DoS is________ ?",
-    "o": [
-      "Crime",
-      "Cyber crime",
-      "Not a crime",
-      "A software"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Cyber crime. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_______________ is responsible for day to day operations.",
-    "o": [
-      "CEO",
-      "COO",
-      "CMSO",
-      "Developer"
-    ],
-    "a": 1,
-    "e": "Correct Answer: COO. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "_____ terminals.",
-    "o": [
-      "ne",
-      "two",
-      "three",
-      "four"
-    ],
-    "a": 2,
-    "e": "Correct Answer: three. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -897,32 +273,6 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "Monte Carlo algorithm is an example of",
-    "o": [
-      "Randomized algorithm",
-      "Greedy algorithm",
-      "both greedy and randomized",
-      "Heuristics"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Randomized algorithm. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A set of stand alone productivity applications designed to work together known as __",
-    "o": [
-      "Productivity software suites",
-      "Compiled software",
-      "Secure software",
-      "Intelligent software"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Productivity software suites. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "A protocol used for receiving email messages is called ____________.",
     "o": [
@@ -933,32 +283,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: POP3. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "which one is correct?",
-    "o": [
-      "nUnload",
-      "nUnLoad",
-      "nUNLOAD",
-      "All of the above"
-    ],
-    "a": 0,
-    "e": "Correct Answer: nUnload. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "statements executing one by one, is called __________.",
-    "o": [
-      "Loop",
-      "Sequence",
-      "Condition",
-      "Array"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Sequence. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1041,19 +365,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 3,
-    "q": "______ is simply a fast port that lets you connect computer peripherals and consumer electronics to your computer without restart.",
-    "o": [
-      "Freeware",
-      "Shareware",
-      "Firewire",
-      "Firmware"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Firewire. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "JavaScript function fixed() has equivalent HTML tag-set ____",
     "o": [
       "<.FIX>……………</FIX>",
@@ -1063,19 +374,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: <PRE>………….</PRE>. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "finding an answer is called____.",
-    "o": [
-      "Deterministic Algorithm",
-      "Non deterministic Algorithm",
-      "Greedy Algorithm",
-      "Randomized Algorithm"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Greedy Algorithm. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1106,19 +404,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "effective manner if emphasis is placed upon ___________.",
-    "o": [
-      "Cooperation",
-      "Shared responsibility",
-      "Networking",
-      "All of the given options"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "ERP is a type of __________________ .",
     "o": [
       "Entertainment software",
@@ -1128,58 +413,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Business software. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "According to a popular heuristic, success is defined by ___________.",
-    "o": [
-      "The user",
-      "The builder",
-      "Both user and builder",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The user. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Rule of thumb learned through trial and error is called ___________.",
-    "o": [
-      "Design",
-      "Heuristic",
-      "Plan",
-      "Aim"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Heuristic. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "JavaScript Variables are ____________.",
-    "o": [
-      "Dynamically Typed",
-      "Statically Typed",
-      "Strong Typed",
-      "None of the given options"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Dynamically Typed. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "behavior) is called ____________.",
-    "o": [
-      "Array",
-      "Function",
-      "Variable",
-      "Object"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Object. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1193,19 +426,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: ARPANET. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "pattern, such as statements executing one by one, is called __________.",
-    "o": [
-      "Loop",
-      "Sequence",
-      "Condition",
-      "Array"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Sequence. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1223,19 +443,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "________________ flow chart element.",
-    "o": [
-      "Process",
-      "Input or Output",
-      "Decision",
-      "Connector"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Input or Output. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "URL is a/an ________",
     "o": [
       "Device",
@@ -1245,19 +452,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Address. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "which are ____________.",
-    "o": [
-      "IMAP and SMTP",
-      "FTP and HTTP",
-      "TCP and IP",
-      "TCP and HTTP"
-    ],
-    "a": 2,
-    "e": "Correct Answer: TCP and IP. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1274,32 +468,6 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "behavior) is called ____________. CS101 Solved MCQS",
-    "o": [
-      "Array",
-      "Function",
-      "Variable",
-      "Object"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Object. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "by humans, are called ____________.",
-    "o": [
-      "Robotics",
-      "Computers",
-      "Decision Making Systems",
-      "Autonomous Web Agents"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Robotics. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Adding images to html page, we use___________ tag.",
     "o": [
@@ -1310,19 +478,6 @@ window.CS101_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: <IMG>. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "each line into _________.",
-    "o": [
-      "Real code & Pseudo code",
-      "Pseudo code & Real code",
-      "Real code & Artificial code",
-      "None of the given options"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Pseudo code & Real code. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1365,32 +520,6 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "known as ______________ .",
-    "o": [
-      "Productivity software suites",
-      "Compiled software",
-      "Secure software",
-      "Intelligent software"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Productivity software suites. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "effective manner if emphasis is placed upon ___________. CS101 Solved MCQS",
-    "o": [
-      "Cooperation",
-      "Shared responsibility",
-      "Networking",
-      "All of the given options"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given options. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "First computer network was ___________. CS101 Solved MCQS",
     "o": [
@@ -1404,19 +533,6 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "E-mail system has ______ component(s)",
-    "o": [
-      "E-mail client",
-      "SMTP server",
-      "POP3 server",
-      "All of the given choices"
-    ],
-    "a": 3,
-    "e": "Correct Answer: All of the given choices. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "URL is a/an ________ CS101 Solved MCQS",
     "o": [
@@ -1427,110 +543,6 @@ window.CS101_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: Address. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Abstract view of all major courses in CS",
-    "o": [
-      "Understanding what will be studied in CS",
-      "Why each course is important",
-      "Clarifying the bigger Picture",
-      "1."
-    ],
-    "a": 3,
-    "e": "Correct Answer: 1.. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "3. Try Searching on Google",
-    "o": [
-      "“Airport”",
-      "“Where is the closest airport”",
-      "“Virtual University in Islamabad”",
-      "Search Engines"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Search Engines. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Searching Tricks Join VU Group for More Files MUHAMMAD IMRAN 5 Join VU Group for More Files",
-    "o": [
-      "2.",
-      "ur query, have translated our query and given this query to calculator application and have shown the result as well.",
-      "12-5",
-      "Sin 90"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 2.. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "80/100*200 5. Subtract 10 from 30",
-    "o": [
-      "3.",
-      "Kph in Mph",
-      "m in cm",
-      "Pakistan Cricket team"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 3.. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Start from right most bit.",
-    "o": [
-      "Start copying until first 1 arrives",
-      "After first 1 is found, complement all numbers i.e 0 to 1 and 1 to 0",
-      "f -7, apply the above rule and you will get 1001.",
-      "Using 4 bits, maximum positive number 7 can be represented and -8 on the negative side. ✓ 5+4 = 9 which cannot"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Using 4 bits, maximum positive number 7 can be represented and -8 on the negative side. ✓ 5+4 = 9 which cannot. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Web is a unique invention by humans in terms that it is:",
-    "o": [
-      "accessible to only the owners who control it",
-      "accessible from particular locations only",
-      "accessible to all humans",
-      "accessible to only the educational institutes"
-    ],
-    "a": 2,
-    "e": "Correct Answer: accessible to all humans. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In which case Cache Memory is used",
-    "o": [
-      "To increase RAM speed",
-      "To overcome BUS speed",
-      "To overcome Speed rate between RAM and CPU",
-      "To overcome CPU speed"
-    ],
-    "a": 2,
-    "e": "Correct Answer: To overcome Speed rate between RAM and CPU. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "If an algorithm is syntactically correct, but semantically incorrect then this situation is",
-    "o": [
-      "Very good situation",
-      "Very dangerous situation",
-      "Not very bad",
-      "Neutral situation"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Very dangerous situation. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1548,45 +560,6 @@ window.CS101_MCQS = [
   },
   {
     "p": 1,
-    "q": "form is called _____________.",
-    "o": [
-      "Telecom Engineering",
-      "Computer Engineering",
-      "Computer Science",
-      "Information Technology"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Information Technology. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "A large number of networks interconnected physically are called ______",
-    "o": [
-      "LAN ► MAN ► Internet ► Network collection",
-      "Transfer Center protocol ► Transmission Control Protocol",
-      "Transmission Center Protocol ► Telephone Center Protocol",
-      "rganized in such a way that the computer can quickly search for a desired data item is known as:"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Transfer Center protocol ► Transmission Control Protocol. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "friendly way of presenting data?",
-    "o": [
-      "Query ► Form ► Report ► All of the given options",
-      "<.FIX>……………</FIX> ► <F>………………..</F>",
-      "<PRE>…………. </PRE> ► <H>………………..</H>",
-      "True"
-    ],
-    "a": 3,
-    "e": "Correct Answer: True. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Register is a kind of ______memory",
     "o": [
       "Fast ► Super fast ► Slow ► Very slow",
@@ -1600,132 +573,15 @@ window.CS101_MCQS = [
   },
   {
     "p": 3,
-    "q": "In JavaScript, a || b is interpreted as",
+    "q": "TCP stands for ___________.",
     "o": [
-      "a is true or b is false ► a is true and b is true",
-      "a is false and b is true ► a is true or b is true or both are true",
-      "True ► False",
-      "nBlur event is occurred for a form element when it ____________"
-    ],
-    "a": 1,
-    "e": "Correct Answer: a is false and b is true ► a is true or b is true or both are true. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is NOT a key factor while designing a website?",
-    "o": [
-      "Usability ► User-friendly ► Consistency ► Complexity",
-      "IMAP and SMTP ► FTP and HTTP ► TCP and IP ► TCP and HTTP",
-      "Local ► Global ► Either local or global",
-      "None of the given options"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Local ► Global ► Either local or global. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "emphasis is placed upon ___________.",
-    "o": [
-      "Cooperation ► Shared responsibility ► Networking",
-      "All of the given options",
-      "Architect ► Team Lead ► Developer ► CEO",
-      "Syntax ► Semantic ► Run time ► Load time"
-    ],
-    "a": 1,
-    "e": "Correct Answer: All of the given options. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Microsoft Word is a type of:",
-    "o": [
-      "System Software ► Freeware Software",
-      "Shrink-Wrapped Software ► Custom-built Software",
-      "Software ► Hardware ► Operating System",
-      "Application Software"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Shrink-Wrapped Software ► Custom-built Software. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "18 ___________ means to break down into simpler components and analyze.",
-    "o": [
-      "Recursion ► Parsing ► Scope ► Navigation",
-      "Sorted Words: Sorted Words: ►Sorted Words:Sorted Words:",
-      "Sorted Words: “<BR>” Sorted Words: “<BR>”",
-      "Sorted Words: <BR> Sorted Words: <BR> (correct)"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Sorted Words: <BR> Sorted Words: <BR> (correct). — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "CEO stands for____________________",
-    "o": [
-      "Central Executive officer ► Chief External officer",
-      "Chief executive officer ► None of given",
-      "Doctors ► Mangers ► Marketers ► All of above",
-      "MAX-MAX ► MAX-MIN ► MIN-MAX ► None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Chief executive officer ► None of given. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Website design should NOT be __________.",
-    "o": [
-      "Unified ► Complex ► Consistent ► Predictable",
-      "Any ► Red ► Green ► Blue",
-      "Windows ► Linux ► DOS ► Solaris",
-      "The number found on very first day."
-    ],
-    "a": 3,
-    "e": "Correct Answer: The number found on very first day.. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "To start an ordered list from 20 instead of 1, we will write",
-    "o": [
-      "<OL begin = “20\"> ► <OL initiate = “20\">",
-      "<OL start = “20\"> ► <OL from = “20\">",
-      "Desktops ► Portables ► Servers ► Workstations",
-      "TEXT ► TEXTAREA ► INPUT ► INPUTAREA"
-    ],
-    "a": 1,
-    "e": "Correct Answer: <OL start = “20\"> ► <OL from = “20\">. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "_____________ object.",
-    "o": [
-      "Math ► Calculate ► Compute ► None of the given options",
-      "Efficiency ► Accuracy ► Pattern recognition ► None of the given choices",
       "Total communication protocol ► Transmission control protocol",
-      "Transfer control protocol ► Transfer collection protocol"
+      "Transfer control protocol ► Transfer collection protocol",
+      "NSFNET ► FIRSTNET ► ARPANET ► ORPHANET",
+      "URL ► Telnet ► POP ► SMTP"
     ],
-    "a": 2,
+    "a": 0,
     "e": "Correct Answer: Total communication protocol ► Transmission control protocol. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Trinoo is a __________ software.",
-    "o": [
-      "DoS ► Scanning ► Utility ► None of the given options",
-      "source ► path ► loc ► src",
-      "Team Lead ► Project Manager ► CEO ► IT Manager",
-      "Programming Mechanism ► Programming Methodology"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Programming Mechanism ► Programming Methodology. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1742,55 +598,16 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "When we have to show value as part of a whole picture, which type of chart is used.",
+    "p": 1,
+    "q": "Backbone is also called as ________.",
     "o": [
-      "Bar chart ► Pie chart ► Line graph ► None of the given",
-      "Application software ► System software",
-      "Anonymous software ► Interactive software",
-      "Difficult to understand ► Easier to understand and maintain"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Application software ► System software. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Using only HTML we can create",
-    "o": [
-      "Dynamic web pages ► Static web pages",
-      "Both Static and Dynamic pages ► None of these",
-      "round(x) ► floor ► ceil ► abs(x)",
-      "Reduced, Poorer ► Reduced, Better ► Increased, Poorer ► Increased, Better"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Dynamic web pages ► Static web pages. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "One can browse documents residing on a remote computer using ________ protocol.",
-    "o": [
-      "HTTP ► SMTP ► FTP ► TELNET",
-      "MS Word ► MS PowerPoint ► MS Excel ► MS Access",
-      "TelNet Protocol",
-      "TelNet Protocol and connected to the user through TCP/IP network"
+      "vBNS ► BNS ► vHBNS ► HBNS",
+      "Difficult to understand ► Easier to understand and maintain",
+      "Difficult to reuse and maintain ► Difficult to understand, reuse and maintain",
+      "documentwrite( \"Grade A\") ► document.write( \"Grade A\");"
     ],
     "a": 3,
-    "e": "Correct Answer: TelNet Protocol and connected to the user through TCP/IP network. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Hardware malfunctions is related to",
-    "o": [
-      "Data updates ► Data integrity ► Data security ► Data accessibility",
-      "Assembly Languages ► 4-th Generation Languages",
-      "Machine Languages ► High-Level Languages",
-      "vBNS ► BNS ► vHBNS ► HBNS"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Machine Languages ► High-Level Languages. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "e": "Correct Answer: documentwrite( \"Grade A\") ► document.write( \"Grade A\");. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -1820,123 +637,6 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "In TCPIP communication fragmentation is responsibility of",
-    "o": [
-      "TCP ► IP ► Both TCP and IP ► Internet",
-      "WWW & Web Browsers",
-      "Mainframes",
-      "Binary system"
-    ],
-    "a": 1,
-    "e": "Correct Answer: WWW & Web Browsers. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "User can remotely log on to a computer and can have a control over it like a local user using",
-    "o": [
-      "TelNet Protocol",
-      "TelNet Protocol and connected to the user through TCP/IP network",
-      "TelNet protocol and FTP",
-      "TCP/IP and FTP"
-    ],
-    "a": 1,
-    "e": "Correct Answer: TelNet Protocol and connected to the user through TCP/IP network. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Tag used to make a Text Bold is __________________",
-    "o": [
-      "<BOLD></BOLD> ► <B></B> ► <BODY></BODY> ► None of these",
-      "<p></p> goes to the next line",
-      "<BR> goes to the next after next line",
-      "<P></P> goes to the next after next line"
-    ],
-    "a": 3,
-    "e": "Correct Answer: <P></P> goes to the next after next line. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "19 ______ is also known as System Architecture",
-    "o": [
-      "High level system design",
-      "Low level system design",
-      "Every system design",
-      "Software Requirement"
-    ],
-    "a": 0,
-    "e": "Correct Answer: High level system design. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Popular schemes used for reducing bytes for storage are:",
-    "o": [
-      "RGB and Color mapping",
-      "RGB and Dithering",
-      "RGB, Color mapping and Dithering",
-      "Color mapping and Dithering"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Color mapping and Dithering. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "27 _____________ loop is a flow control statement that allows code to be executed repeatedly based on a given Boolean condition.",
-    "o": [
-      "For ► Do-While ► If-else ► While",
-      "nBlur event is occurred for a form element when it ____________",
-      "Gets focus ► Losts focus",
-      "Some thing is typed in ► onBlur is not an event"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Gets focus ► Losts focus. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "29 <script> Number=new Array(5); for(var i=1; i<=5 ; i=i+1) { for( var k=6; k<=10; k=k+1) {",
-    "o": [
-      "20",
-      "15",
-      "25",
-      "Shall terminate in first loop."
-    ],
-    "a": 3,
-    "e": "Correct Answer: Shall terminate in first loop.. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "18 ___________ has great PR skills.",
-    "o": [
-      "Architect ► Team Lead ► Project Manager ► Chief Executive Officer",
-      "Executive ► Architect ► Development ► HR",
-      "LAN ► WAN",
-      "Internet"
-    ],
-    "a": 2,
-    "e": "Correct Answer: LAN ► WAN. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Hexadecimal number system is based on -------------------- digits",
-    "o": [
-      "2 ► 8 ► 12 ► 16",
-      "Function ► Identifier ► Equal sign",
-      "String consisting of JavaScript statements",
-      "nUnload ► onUnLoad ► onUNLOAD ► All of the above"
-    ],
-    "a": 2,
-    "e": "Correct Answer: String consisting of JavaScript statements. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Logic Bombs executes its payload when _________________",
     "o": [
@@ -1950,133 +650,1433 @@ window.CS101_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "Which Internet Service is comparatively Slow but Inexpensive and Fast.",
+    "p": 1,
+    "q": "Which one is correct?",
     "o": [
-      "E-mail ► Instant Messaging ► Web ► None of the given",
-      "One big processor is more expensive than parallel processors",
-      "Through parallel processors problems can be solved easily",
-      "Small processors are easy to manufacture"
+      "<HEAD> </HEAD> ► <HEAD> <END>",
+      "<HEAD> </END> ► <HEAD> <\\HEAD>",
+      "Object ► Window ► Text ► Script",
+      "Server-Side Scripting ► Client-Side Scripting"
     ],
-    "a": 2,
-    "e": "Correct Answer: Through parallel processors problems can be solved easily. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Operating System talks to and manages devices through",
-    "o": [
-      "Loader ► File Manager ► Memory Manager ► Device Driver",
-      "Only read ► Only write ► Read and write ► Not read and write",
-      "Software, Hardware ► Hardware, Software",
-      "System Software, Application Software ► Graph, Monitor"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Software, Hardware ► Hardware, Software. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "7 ______ is simply a fast port that lets you connect computer peripherals and consumer electronics to your computer without restart.",
-    "o": [
-      "Freeware ► Shareware ► Firewire ► Firmware",
-      "<BODY></BODY> ► <body></body>",
-      "Both <BODY></BODY> and <body></body> ► <BODY/>",
-      "Pattern recognition & Storage ► Speed & Innovative ideas"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Both <BODY></BODY> and <body></body> ► <BODY/>. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "a": 0,
+    "e": "Correct Answer: <HEAD> </HEAD> ► <HEAD> <END>. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "14 ------------ is volatile memory",
+    "q": "By default in a web page Hyper Link for another web page is represented as ________________",
     "o": [
-      "RAM ► ROM ► Hard Disk ► CD ROM",
-      "What you say is what you get ► Where you see is where you go",
-      "What you see is what you get ► When you see is when you get",
-      "To write a letter"
-    ],
-    "a": 2,
-    "e": "Correct Answer: What you see is what you get ► When you see is when you get. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Preliminary exploration of possible solutions, technologies, suppliers is called",
-    "o": [
-      "Viability ► Feasibility ► Specification ► Integration",
-      "Definition of a problem ► Sequence of steps to solve a problem",
-      "Proper understanding of a problem ► Solution to a problem",
-      "Web pages ► Information ► Search Engines ► None of the given choices"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Definition of a problem ► Sequence of steps to solve a problem. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Functions are also called:",
-    "o": [
-      "Heuristics ► Variables ► Arrays ► Subprograms",
-      "A Number ► An Array ► A String variable ► All of the given choices",
-      "Pattern recognition & Storage ► Speed & Innovative ideas",
-      "Pattern recognition & Innovative ideas ► Speed & Storage"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Pattern recognition & Innovative ideas ► Speed & Storage. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Processed data is called ________.",
-    "o": [
-      "Information ► Data ► Entity ► Attribute",
-      "Real code & Pseudo code ► Pseudo code & Real code",
-      "Real code & Artificial code ► None of the given options",
-      "Agreement ► Ownership ► Membership ► Software"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Real code & Pseudo code ► Pseudo code & Real code. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15 ______________ is a field that uniquely identifies each record stored in a table.",
-    "o": [
-      "Composite Key ► Primary key ► Foreign key ► None of the given options",
-      "Easy communication ► Online interactive contents ► Flexibility",
-      "All of the given options",
-      "Blue only ► Black and Underlined ► Blue and Bold ► Blue and Underlined"
-    ],
-    "a": 2,
-    "e": "Correct Answer: All of the given options. — Verified from CS101 (Introduction to Computing) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "To store rounded number of 8.6 in a variable called \"r_number\", we write _____________.",
-    "o": [
+      "Blue only ► Black and Underlined ► Blue and Bold ► Blue and Underlined",
       "r_number=Maths.round(8.6) ► r_numbers=Maths.rounds(8.6)",
       "r_number=Math.rounds(8.6) ► r_number=Math.round(8.6)",
-      "Rule Based System ► Genetic Algorithm ► Fuzzy Logic ► Neural Network",
-      "Actual Value ► Reference ► Length ► Name"
+      "Rule Based System ► Genetic Algorithm ► Fuzzy Logic ► Neural Network"
     ],
-    "a": 1,
+    "a": 2,
     "e": "Correct Answer: r_number=Math.rounds(8.6) ► r_number=Math.round(8.6). — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "23 ___________ color should be used in background for a good presentation.",
+    "q": "Spread sheet is a type of _ Mathematical software ________.",
     "o": [
-      "Light ► Dark ► Red ► None of the given options",
-      "/ ► // ► /* ► //*",
-      "0 ►1 ► 2 ► 3",
-      "<TC>…</TC> ► <TR>…</TR>"
+      "Productivity software ► Engineering software",
+      "Mathematical software ► Business software",
+      "System Software ► Application Software ► Device ► Utility",
+      "n."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Mathematical software ► Business software. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Software development starts from ____________ and ends with _____________.",
+    "o": [
+      "Design, Coding",
+      "Concept, Designing",
+      "Coding, Testing",
+      "Concept, Decommissioning"
     ],
     "a": 3,
-    "e": "Correct Answer: <TC>…</TC> ► <TR>…</TR>. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "e": "Correct Answer: Concept, Decommissioning. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Notepad is an example of ____________",
+    "o": [
+      "System Software",
+      "Application Software",
+      "Device Driver",
+      "Kernal"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Application Software. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In order to refer to an object’s property _________ is used.",
+    "o": [
+      "Comma",
+      "Asterisk",
+      "Dot",
+      "Ampersand"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Dot. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Total number of elements in flow chart are ________________.",
+    "o": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 7. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "You are asked to pick two things from different types of things like jewelry, mobile phones and cars. Which algorithm will be best suited in this situation to get maximum benefits?",
+    "o": [
+      "Deterministic Algorithm",
+      "Non Deterministic Algorithm",
+      "Greedy Algorithm",
+      "Randomized Algorithm"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Randomized Algorithm. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Just like JavaScript, _____________ was used for writing script.",
+    "o": [
+      "FORTRAN",
+      "QBasic",
+      "Perl",
+      "JAVA"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Perl. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "JavaScript stores all numbers as ________________.",
+    "o": [
+      "Integers",
+      "Floating point numbers",
+      "String",
+      "Dynamic typed"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Floating point numbers. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Mr. Abdullah has to go from Lahore to Islamabad. He decided to go by Motorway instead of going by GT Road because he wanted to reach there as soon as possible. \"What sort of algorithm will he apply?",
+    "o": [
+      "Greedy Algorithm",
+      "Deterministic Algorithm",
+      "Randomized Algorithm",
+      "Heuristic Algorithm"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Heuristic Algorithm. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "For computers, ________________ number system is natural.",
+    "o": [
+      "Decimal",
+      "Octal",
+      "Binary",
+      "Hexadecimal"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Binary. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Analytical Engine used ___________ for storing data.",
+    "o": [
+      "Floppy Disk",
+      "Magnetic Tape",
+      "Punched Cards",
+      "Hard Disk"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Punched Cards. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Output in cell D4 due to logical expression will be:",
+    "o": [
+      "True",
+      "False",
+      "65",
+      "An error message"
+    ],
+    "a": 0,
+    "e": "Correct Answer: True. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "You cannot close Microsoft Word 2003 by ______________.",
+    "o": [
+      "Choosing File menu then Exit command",
+      "Pressing Alt+F4",
+      "Clicking X button on title bar",
+      "Choosing Close submenu from File menu"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Choosing Close submenu from File menu. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Language translator is a computer _______________.",
+    "o": [
+      "Program",
+      "Hardware",
+      "Internet Browser",
+      "Mobile device"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Program. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Graphics creation in JavaScript is ______________.",
+    "o": [
+      "Easy",
+      "Difficult",
+      "Simple",
+      "Not Possible"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Not Possible. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computer works same like a human but in _____________, computer can’t work well than a human.",
+    "o": [
+      "Speed",
+      "Accuracy",
+      "Image recognition",
+      "Storage"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Image recognition. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many symbols are used in Binary Number System?",
+    "o": [
+      "10",
+      "2",
+      "8",
+      "16"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 2. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A software that allows an operating system to interact with a hardware device is called ____________.",
+    "o": [
+      "Compiler",
+      "Linker",
+      "Driver",
+      "Kernel"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Driver. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Today’s fastest computer can do ______________ of calculations in a second.",
+    "o": [
+      "Thousands",
+      "Billions",
+      "Trillions",
+      "Millions"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Trillions. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Processing speed of a super computer is measured in ___________________.",
+    "o": [
+      "Giga Hertz",
+      "Millions of instructions per second",
+      "Trillions of floating point instructions per second",
+      "Mega bytes"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Trillions of floating point instructions per second. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "A new cell is added in a table row by using _________ tag in html.",
+    "o": [
+      "<BR>…</BR>",
+      "<TR>…. </TR>",
+      "<TD> . . . </TD>",
+      "<TABLE> . . . </TABLE>"
+    ],
+    "a": 2,
+    "e": "Correct Answer: <TD> . . . </TD>. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Anti Virus software is a kind of ______________.",
+    "o": [
+      "Utility Program",
+      "System Software",
+      "Device Driver",
+      "Freeware"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Utility Program. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "If there are multiple programs running on my PC having windows XP, then it refers to:",
+    "o": [
+      "Multi User",
+      "Single User",
+      "Single user, Multitasking",
+      "Multiuser, Multiprocessing"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Single user, Multitasking. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Usually there is only a single hard drive in a computer but you can insert _____________ hard drives in a modern PC.",
+    "o": [
+      "Only One",
+      "Only Two",
+      "Only Three",
+      "More than three"
+    ],
+    "a": 3,
+    "e": "Correct Answer: More than three. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Video card has its own ______________ and processor.",
+    "o": [
+      "Network Card",
+      "Memory",
+      "Serial Port",
+      "Power Supply"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Memory. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "If we use <INPUT type= “password” > in HTML, what will happen?",
+    "o": [
+      "Text will not be visible",
+      "Text will be in normal format",
+      "Text will be in **** format",
+      "Text will be in #### format"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Text will be in **** format. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "UNIVAC contained _________ vacuum tubes and was able to process instructions _____________per second.",
+    "o": [
+      "5000, 5000",
+      "19000, 5000",
+      "5000, 2000",
+      "19000, 2000"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 5000, 2000. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Which computer category is widely used in our daily life?",
+    "o": [
+      "Super Computer",
+      "Main Frame",
+      "Personal Computer",
+      "Laptop"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Personal Computer. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computers loses accuracy for a task after doing that task for:",
+    "o": [
+      "One millions of times",
+      "One billions of times",
+      "One trillions of times",
+      "Computer never loses accuracy"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Computer never loses accuracy. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "There are _____________ tags in html.",
+    "o": [
+      "Only Single",
+      "Only Paired",
+      "Single and Paired",
+      "Multiple"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Single and Paired. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Web standards are being developed by ________________.",
+    "o": [
+      "Mozilla",
+      "Microsoft",
+      "IBM",
+      "Worldwide Web Consortium"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Worldwide Web Consortium. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "I developed an algorithm myself But after testing it deeply, I found it syntactically excellent but semantically not well, this situation is ____________.",
+    "o": [
+      "Very good",
+      "Very dangerous",
+      "Not very bad",
+      "Neutral"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Very dangerous. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "While writing Pseudo code of an algorithm, there are ________________ rules to follow.",
+    "o": [
+      "Standard",
+      "No standard",
+      "Strict",
+      "Pre-defined"
+    ],
+    "a": 1,
+    "e": "Correct Answer: No standard. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Preliminary exploration of possible solutions, technologies and suppliers is called ______________________.",
+    "o": [
+      "Designing",
+      "Feasibility",
+      "Planning",
+      "Integration"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Feasibility. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Concatenate Operator in JavaScript is used to _________________ elements.",
+    "o": [
+      "Subtract",
+      "Multiply",
+      "Join",
+      "Add"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Join. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Forms can be submitted through____________ and_______ methods.",
+    "o": [
+      "Include, Post",
+      "Include, Get.",
+      "Get, Post",
+      "Send , Post"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Get, Post. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Anchor tag is used to create:",
+    "o": [
+      "Address",
+      "Hyperlink",
+      "Paragraph",
+      "Title"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Hyperlink. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "This element of Flow Chart is called __________________.",
+    "o": [
+      "Process",
+      "Off-page connecter",
+      "Decision",
+      "Connector"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Off-page connecter. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Google Drive is an example of_______",
+    "o": [
+      "Grid and cluster computing",
+      "Cluster computing",
+      "Cloud computing",
+      "Grid computing"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Cloud computing. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "An algorithm is ______ and distinct from its representation.",
+    "o": [
+      "Abstract",
+      "Vision",
+      "Visual",
+      "Clear"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Abstract. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In computer, GUI stands for____",
+    "o": [
+      "General user interrupt",
+      "Grayed user interface",
+      "Graphical user interface",
+      "Graphical utility icon"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Graphical user interface. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Pseudo Code is a language_______",
+    "o": [
+      "Algorithm",
+      "Independent",
+      "Dependent",
+      "Sequence"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Independent. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "A single algorithm can be represented in _____ way(s).",
+    "o": [
+      "Single",
+      "Malicious",
+      "Modern",
+      "Many"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Many. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We need ______memory to store data permanently.",
+    "o": [
+      "Volatile",
+      "DRAM",
+      "RAM",
+      "Non-Volatile"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Non-Volatile. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Telnet is used to ______ between two systems.",
+    "o": [
+      "Establish a secure remote connection",
+      "Securely share information",
+      "Establish a remote connection",
+      "Securely transfer files"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Establish a remote connection. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Starting with vocabulary words and them giving students a reading passage is an example",
+    "o": [
+      "f:",
+      "A top-down approach",
+      "A cron-up approach",
+      "A bottom-up approach"
+    ],
+    "a": 3,
+    "e": "Correct Answer: A bottom-up approach. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Capacity of one sector CD is of ________ KB.",
+    "o": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 2. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "A________ transport layer is said to establish a connection before sending a message.",
+    "o": [
+      "HTTP",
+      "SMTP",
+      "TCP",
+      "UDP"
+    ],
+    "a": 2,
+    "e": "Correct Answer: TCP. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Most________ codes used today are Huffman codes.",
+    "o": [
+      "Differential",
+      "Relative",
+      "Frequency-dependent",
+      "Run-length"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Frequency-dependent. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In black and whites, each pixel is represented as one bit- e.g., 0 for black and 1 for white. It is an example of________",
+    "o": [
+      "Matrix",
+      "Email",
+      "Facsimile",
+      "Searching"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Facsimile. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many commons forms of data mining?",
+    "o": [
+      "Five",
+      "Four",
+      "Three",
+      "Two"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Two. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In context of environment, computer science have impacts:",
+    "o": [
+      "Positive",
+      "Negative",
+      "Dangerous",
+      "Both positive and negative"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Both positive and negative. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Programming languages are well-designed so that each statement has______ meaning:",
+    "o": [
+      "Only once",
+      "Multiple",
+      "No",
+      "Same"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Only once. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Content filtering works by matching_____ of characters:",
+    "o": [
+      "String",
+      "Codes",
+      "Values",
+      "Paragraphs"
+    ],
+    "a": 0,
+    "e": "Correct Answer: String. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Copyrights can be applied on:",
+    "o": [
+      "Dramatic works",
+      "Music",
+      "Artistic work",
+      "All of these"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of these. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Editing Group have commands:",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 3. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Major components of syntactic analysis is:",
+    "o": [
+      "Context",
+      "Identifying",
+      "Parsing",
+      "Understanding syntax"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Parsing. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Attacks can be made to prevent access to websites by crashing:",
+    "o": [
+      "Websites",
+      "Servers",
+      "Network",
+      "Database"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Servers. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Page group includes options:",
+    "o": [
+      "Cover page",
+      "Page margins",
+      "Page color",
+      "All of these"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Cover page. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Home ribbon contains groups:",
+    "o": [
+      "Paragraph",
+      "Font",
+      "Clipboard",
+      "All of these"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of these. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Easy access to online health centers is because of:",
+    "o": [
+      "Computer science",
+      "Artificial Intelligence",
+      "Database",
+      "Intelligent agents"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Computer science. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Matching Geometric Characteristics technique Cannot read:",
+    "o": [
+      "Images",
+      "Pictures",
+      "Optical characters",
+      "Handwritten Material"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Handwritten Material. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Turing gave a percentage of a machine that will have a chance to pass Turing test in year:",
+    "o": [
+      "2000",
+      "2002",
+      "2008",
+      "2012"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 2000. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We can add charts in MS-word from group:",
+    "o": [
+      "Illustrations",
+      "Table",
+      "Symbols",
+      "Apps"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Illustrations. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computer Security is also Known as:",
+    "o": [
+      "System-Security",
+      "Cyber-Security",
+      "Password",
+      "Copyright"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Cyber-Security. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Attacks can be made to prevent access to website by crashing:",
+    "o": [
+      "Website",
+      "Servers",
+      "Network",
+      "Databases"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Servers. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Most famous word processor is:",
+    "o": [
+      "MS- Excel",
+      "MS-Word",
+      "WordPad",
+      "Notepad"
+    ],
+    "a": 1,
+    "e": "Correct Answer: MS-Word. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Researchers are trying to develop systems that exhibits intelligent behavior in _________ track:",
+    "o": [
+      "Theoretical",
+      "Intelligent",
+      "Artificial",
+      "Engineering"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Engineering. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There are many types of sensors including:",
+    "o": [
+      "Camera",
+      "Range Sensors",
+      "Microphone",
+      "All of these"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of these. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Reports can be received at home through email because of advancement in: AL-JUNATD TECH INSTITUTE",
+    "o": [
+      "Computer science",
+      "Artificial Intelligence",
+      "Medical databases",
+      "Hospitals"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Computer science. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "MS-word is an example of:",
+    "o": [
+      "Digital software",
+      "System software",
+      "Word processors",
+      "Utility Programs"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Word processors. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Ethics and legality are essentials in many industries including:",
+    "o": [
+      "Government Officers",
+      "Doctors",
+      "Teachers",
+      "All of these"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of these. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computer is known is also known as:",
+    "o": [
+      "System- Security",
+      "Cyber-security",
+      "Password",
+      "Copyright"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Cyber-security. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When we use _______ tag while searching it shows only a particular pages related to it.",
+    "o": [
+      "@",
+      "*",
+      "``",
+      "#"
+    ],
+    "a": 3,
+    "e": "Correct Answer: #. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In CS, we Store and link data in an organized Way using",
+    "o": [
+      "SDLC",
+      "MSDB",
+      "DMBS",
+      "DBMS"
+    ],
+    "a": 3,
+    "e": "Correct Answer: DBMS. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In binary Addition 1+0=",
+    "o": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 1. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Computer does not stand any language except",
+    "o": [
+      "Machine Language",
+      "Assembly Language",
+      "Binary Language",
+      "Programming Language"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Binary Language. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "CPU required at least _______ to fetch instructions from memory.",
+    "o": [
+      "Two Nanosecond",
+      "Nanosecond",
+      "Three Nanosecond",
+      "One billion second"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Two Nanosecond. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Each Textual Symbol is represented with a__________ pattern.",
+    "o": [
+      "Kilo byte",
+      "Unique byte",
+      "Byte",
+      "Bit"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Unique byte. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Software units that communicate with controller or sometimes directly to peripheral devices called",
+    "o": [
+      "Utility program",
+      "System software",
+      "Device drivers",
+      "Operating system"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Device drivers. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Approximately how many entries a typical dictionary in a word processor can contain?",
+    "o": [
+      "25,000 entries",
+      "250,000 entries",
+      "Less than 25,000 entries",
+      "More than 250,000 entries"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 25,000 entries. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Previously how many bits were used to store 2`s complement notation.",
+    "o": [
+      "8 bits",
+      "16 bits",
+      "64 bits",
+      "128 bits"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 16 bits. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "If you want to search for an exact phrase on google ten enclose it in_________.",
+    "o": [
+      "@",
+      "” ” INSTITUE OF GROUP",
+      "*",
+      "#"
+    ],
+    "a": 1,
+    "e": "Correct Answer: ” ” INSTITUE OF GROUP. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "On social media, some times a particular _______ is very popular.",
+    "o": [
+      "Hash tag",
+      "Symbol",
+      "Operator",
+      "Word"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Hash tag. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "While (________): here what will be written?",
+    "o": [
+      "Body",
+      "Condition",
+      "Function definition",
+      "Total number of code lines"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Condition. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Establishing a well-defined set of building blocks form which algorithm representations can b constructed such a building block is called a _______.",
+    "o": [
+      "Program",
+      "Primitive",
+      "Block",
+      "Pile"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Primitive. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "One is that a CPU should be designed to execute a minimal set of instructions. This approach is called a_________",
+    "o": [
+      "CISI",
+      "RISC INSTITUE OF GROUP",
+      "ENVIAC",
+      "RISC/CISI"
+    ],
+    "a": 1,
+    "e": "Correct Answer: RISC INSTITUE OF GROUP. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "For a network to function reliably, it is important to establish rules by which activities are conducted. Such rules are called________.",
+    "o": [
+      "Properties",
+      "Patterns",
+      "Premises",
+      "Protocols"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Protocols. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is full form of JSP?",
+    "o": [
+      "Java server Pages",
+      "Java Script pages",
+      "Java semantic pages",
+      "Java Source pages"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Java server Pages. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Generally how many steps a machine cycle have?",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Two or more"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Three. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "A directories can contain other directories called subdirectories constructed a ____________.",
+    "o": [
+      "Directory system",
+      "Network organization",
+      "Tree organization",
+      "Hierarchical organization"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Hierarchical organization. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A CPU consists of three parts_______.",
+    "o": [
+      "ALU/ control unit, register",
+      "ALU/MJPEJ/CU",
+      "CIRCUIT/MP3/CU",
+      "RAM/CACHE/DRAM"
+    ],
+    "a": 0,
+    "e": "Correct Answer: ALU/ control unit, register. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "By using 16 bits in 2`s complement notation how many maximum positive number can be represented",
+    "o": [
+      "32768",
+      "32678",
+      "32867",
+      "32868"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 32768. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A private Key is used to_______ messages.",
+    "o": [
+      "Send",
+      "Receive",
+      "Encrypt",
+      "Decrypt"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Decrypt. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Computer science approaches some problem by establishing a well-defined set of building blocks from which algorithms representations can be constructed. These building blocks are________",
+    "o": [
+      "Primitive",
+      "Non-Primitive",
+      "Scalar",
+      "Non-scalar"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Primitive. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is NOT a key factor while designing a website?",
+    "o": [
+      "Usability",
+      "User-friendly",
+      "Consistency",
+      "Complexity"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Complexity. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Serial arrangement in which things follow logical order or a recurrent pattern, such as statements executing one by one, is called __________.",
+    "o": [
+      "Loop",
+      "Sequence",
+      "Condition",
+      "Array"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Loop. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Java script has ----------------- ability to create and draw graphics.",
+    "o": [
+      "Limited",
+      "Versatile",
+      "Medium",
+      "Not at all"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Not at all. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Google Drive is an example of -----------.",
+    "o": [
+      "Grid and cluster Computing",
+      "Cluster Computing",
+      "Cloud Computing",
+      "Grid Computing"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Cloud Computing. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "An algorithm is ------and district from its representation.",
+    "o": [
+      "Abstract",
+      "vision",
+      "Visual",
+      "Clear"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Abstract. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Conects computer over a large geographical area od world.",
+    "o": [
+      "LAN",
+      "MAN",
+      "WAN",
+      "PAN"
+    ],
+    "a": 2,
+    "e": "Correct Answer: WAN. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In computer, GUI stands for-----------.",
+    "o": [
+      "general user interrupt",
+      "grayed user interface",
+      "graphical user interface",
+      "graphical utility icon"
+    ],
+    "a": 2,
+    "e": "Correct Answer: graphical user interface. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Pseudo code is language:",
+    "o": [
+      "Algorithm",
+      "independent",
+      "dependent",
+      "Sequence"
+    ],
+    "a": 1,
+    "e": "Correct Answer: independent. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "A single algorithm can be represented In ------- way(s).",
+    "o": [
+      "Single",
+      "malicious",
+      "Modern",
+      "Many"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Many. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "We need -----------memory to store data permanently.",
+    "o": [
+      "Volatile",
+      "DRAM",
+      "RAM",
+      "Non- Volatile"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Non- Volatile. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Telnet is used to ------- between two systems.",
+    "o": [
+      "Establish a secure remote connection",
+      "Securely share information",
+      "Establish a remote connection",
+      "securely transfer files"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Establish a remote connection. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "One term could be used for more than one thing For example word “Jaguar” is used in two meaning such as:",
+    "o": [
+      "Car and cat",
+      "car and bus",
+      "Animal and car",
+      "Car and helicopter"
+    ],
+    "a": 1,
+    "e": "Correct Answer: car and bus. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Starting with vocabulary words and then giving student a reading passage is an examples of:",
+    "o": [
+      "A top- down approach",
+      "A cron-up approach",
+      "A bottom – up approach",
+      "A pop- up approach"
+    ],
+    "a": 2,
+    "e": "Correct Answer: A bottom – up approach. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   }
 ];
@@ -2101,14 +2101,20 @@ window.CS101_SUBJS = [
   },
   {
     "p": 1,
-    "q": "Question No: 27 What BIOS stands for?",
+    "q": "What BIOS stands for?",
     "a": "BIOS stand for Basic input/output system.",
     "verified": true
   },
   {
     "p": 3,
-    "q": "Question No: 32 Why do we call JavaScript an Object-based Language?",
+    "q": "Why do we call JavaScript an Object-based Language?",
     "a": "JavaScript shares many similarities with object-oriented languages, and therefore is called an object-based language.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "NIC stands for ------------?",
+    "a": "national internet cables 2-national interface cards 3-network interface cards 4-none 14-cables are either------------? 1-electrical 2-digita l3-optical 4-1 and 2 15- hub component of comp network is ------------? 1-I/O device 2-traffic controller 3-network traffic controller 4-none",
     "verified": true
   },
   {
@@ -2144,7 +2150,7 @@ window.CS101_SUBJS = [
   {
     "p": 5,
     "q": "Which computer category is widely used in our daily life?",
-    "a": "110. ____________ is a programming language which was specifically designed to develop business applications.",
+    "a": "____________ is a programming language which was specifically designed to develop business applications.",
     "verified": true
   },
   {
@@ -2156,13 +2162,13 @@ window.CS101_SUBJS = [
   {
     "p": 1,
     "q": "How many commons forms of data mining?",
-    "a": "32. In context of environment, computer science have impacts:",
+    "a": "In context of environment, computer science have impacts:",
     "verified": true
   },
   {
     "p": 1,
     "q": "Approximately how many entries a typical dictionary in a word processor can contain?",
-    "a": "101. Previously how many bits were used to store 2`s complement notation.",
+    "a": "Previously how many bits were used to store 2`s complement notation.",
     "verified": true
   },
   {
@@ -2292,15 +2298,9 @@ window.CS101_SUBJS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "Which is correct?",
-    "a": "10. substring(n, m) returns a string containing characters copied from position n to___________.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "What is NOT a key factor while designing a website?",
-    "a": "80. onBlur event is occurred for a form element when it ____________",
+    "a": "onBlur event is occurred for a form element when it ____________",
     "verified": true
   },
   {
@@ -2319,12 +2319,6 @@ window.CS101_SUBJS = [
     "p": 4,
     "q": "In programming, what is a loop?",
     "a": "In computer science a for loop is a programming language statement which allows code to be repeatedly executed. A for loop is classified as an iteration statement.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why do we call JavaScript an Object-based Language?",
-    "a": "Java Script is a language by which we are writing our web-pages, this language is designed to work for web pages Final",
     "verified": true
   },
   {
@@ -2377,20 +2371,8 @@ window.CS101_SUBJS = [
   },
   {
     "p": 1,
-    "q": "What BIOS stands for?",
-    "a": "BIOS stand for Basic input/output system. COMPOSED BY SADIA ALI SADI",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "What is an intelligent system?",
     "a": "Intelligent system is a SW programs or SW/HW systems designed to perform complex tasks employing strategies that mimic some aspect of human thought.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Geometric characteristics?",
-    "a": "greater than 100? 9:style is predifined in ms word can we customize own style in MS Word? 10:Match column A to B and write in column C Arithmetic operation on data......... A use of stack.....",
     "verified": true
   },
   {
@@ -2420,13 +2402,13 @@ window.CS101_SUBJS = [
   {
     "p": 1,
     "q": "Which function returns integer nearest to x?",
-    "a": " random()  exp(x)  log(x)  round(x) Hardware malfunctions is related to  Data updates  Data integrity",
+    "a": "random() exp(x) log(x) round(x) Hardware malfunctions is related to Data updates Data integrity",
     "verified": true
   },
   {
     "p": 3,
     "q": "Which one is NOT a presentation software?",
-    "a": " MS Access  CA Harvard Graphics  Corel Presentation  Lotus Freelance Command that allows you to recover form mistakes is called _______. of 11 For more papers, go on to VUAssist.blogspot.com",
+    "a": "MS Access CA Harvard Graphics Corel Presentation Lotus Freelance Command that allows you to recover form mistakes is called _______. of 11 For more papers, go on to VUAssist.blogspot.com",
     "verified": true
   },
   {

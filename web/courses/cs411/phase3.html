@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 3. Panels, Graphics &amp; Binding</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,7 +18,7 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Transforms &amp; Layout</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Transforms &amp;</tspan><tspan x="117" dy="13">Layout Panels</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
@@ -26,20 +26,20 @@
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Data Binding &amp; Templates</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Data Binding</tspan><tspan x="602" dy="13">&amp; Templates</tspan></text>
       </svg>
       <div class="svg-caption">Figure 3.1 — CS411 3. Panels, Graphics &amp; Binding Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Transforms &amp; Layout Panels</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Grid row/column stars, StackPanel &amp; Canvas</li><li>RenderTransform vs LayoutTransform &amp; clipping</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Transforms are from the base class System.Windows.Media.Transform. All framework elements have LayoutTrans- form and RenderTransform. One applied before layout and one after. UIElements have RenderTransformOrigin.</p></div></div></details>
 <details class="topic-card" ><summary><span>Commands &amp; Navigation</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>ICommand / RoutedCommand &amp; CanExecute</li><li>Frame Navigation &amp; XBAP isolated sandbox</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Lets revise size and position properties. Layout transform vs render transform. One is applied before rendering and one after.</p></div></div></details>
 <details class="topic-card" ><summary><span>Data Binding &amp; Templates</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>StaticResource/DynamicResource &amp; INotifyPropertyChanged</li><li>DataTemplate, CollectionView &amp; HierarchicalDataTemplate</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Stretch and scaletransform only effect if more than stretch. Padding is scaled but margin is not. Does not effect actualhieght actualwidth rendersize etc.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS411 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">(default value = 0), CenterX — Origin for horizontal skew (default value = 0), CenterY — Origin for vertical skew (default value = 0). It is applied as a render transform here.</p></div></details>
-<details class="topic-card"><summary><span>Official CS411 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix) representing a 3x3 affine transformation matrix.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: (default value = 0), CenterX — Origin</span></summary><div class="topic-body"><p style="margin:0;">(default value = 0), CenterX — Origin for horizontal skew (default value = 0), CenterY — Origin for vertical skew (default value = 0). It is applied as a render transform here.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Translate Transform has X — Amount to</span></summary><div class="topic-body"><p style="margin:0;">Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix) representing a 3x3 affine transformation matrix.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>To use kbhit() command, you need to include which header file in your program?</strong><br/><span>1. fstream.h 2. stdio.h 3. iostream.h 4. conio.h</span></li><li><strong>If we want to place a component at top in &quot;dockpanel&quot; then which one is correct syntax?</strong><br/><span>PanelDock=&quot;Top&quot; Dock=&quot;Top&quot; DockPanel.Dock=&quot;Top&quot; DockPanel=&quot;Top&quot;</span></li><li><strong>Which provide multi-touch support, WPF3 or WPF4?</strong><br/><span>Ans. WPF 4.0 includes multi-touch support. 9 Name of three type of row-definition and column-definition sizing that are supported by WPF “GRID” panel? 3 Ways of Rows and Columns Sizing? Ans. 1. Absolute sizing: device independent pixels means no grow shrink,</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>To use kbhit() command, you need to include which header file in your program?</strong><br/><span>fstream.h 2. stdio.h 3. iostream.h 4. conio.h</span></li><li><strong>If we want to place a component at top in &quot;dockpanel&quot; then which one is correct syntax?</strong><br/><span>PanelDock=&quot;Top&quot; Dock=&quot;Top&quot; DockPanel.Dock=&quot;Top&quot; DockPanel=&quot;Top&quot;</span></li><li><strong>Which provide multi-touch support, WPF3 or WPF4?</strong><br/><span>Ans. WPF 4.0 includes multi-touch support. 9 Name of three type of row-definition and column-definition sizing that are supported by WPF “GRID” panel? 3 Ways of Rows and Columns Sizing? Ans. 1. Absolute sizing: device independent pixels means no grow shrink,</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phase2">&larr; Phase 2</a><a class="btn" href="/courses/cs411/phase4">Next: Phase 4 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=7"></script>
+  <script src="/courses/cs411/shell.js?v=8"></script>
 </body>
 </html>

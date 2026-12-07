@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — ENG101 Curriculum &amp; Mind Map</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -25,6 +25,7 @@
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
               <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
               <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomIn" title="Zoom in">+</button>
               <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
               <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
               <a class="open-pill" href="/courses/eng101/cheatsheet">Cheat Sheet &rarr;</a>
@@ -52,7 +53,7 @@
 <details class="topic-card" ><summary><span>5. Summary Writing, Tenses &amp; Usage</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Paraphrasing &amp; Summarizing · Tenses &amp; Active/Passive Voice · Articles, Adverbs &amp; Functions</p><a class="open-pill" href="/courses/eng101/phase5">Open Phase 5 &rarr;</a></div></details>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/eng101/shell.js?v=7"></script>
+  <script src="/courses/eng101/shell.js?v=8"></script>
   <script>
     (function () {
       const mindData = {"label": "ENG101 · English Comprehension", "open": true, "children": [{"label": "1. Dictionary, Main Idea & Scanning", "href": "/courses/eng101/phase1", "open": true, "children": [{"label": "Using Dictionaries Effectively", "open": true, "children": [{"label": "Entry words, stress marks, etymology & usage"}, {"label": "Contextual meaning vs literal definition"}]}, {"label": "Main Ideas & Topic Sentences", "open": false, "children": [{"label": "Locating stated vs implied main ideas"}, {"label": "Distinguishing major vs minor support"}]}, {"label": "References & Transitional Signals", "open": false, "children": [{"label": "Pronoun antecedents (anaphoric reference)"}, {"label": "Skimming (gist) vs Scanning (specific fact)"}]}]}, {"label": "2. Vocabulary, Inferences & Tone", "href": "/courses/eng101/phase2", "open": false, "children": [{"label": "Word Formation (Affixes)", "open": false, "children": [{"label": "Prefixes, suffixes (noun/verb/adj) & roots"}, {"label": "Decoding unfamiliar words from context clues"}]}, {"label": "Making Inferences", "open": false, "children": [{"label": "Reading between lines using textual evidence"}, {"label": "Contextual clues in Cloze passages"}]}, {"label": "Assessing Texts & Visuals", "open": false, "children": [{"label": "Separating verifiable Facts from Opinions"}, {"label": "Author's tone (objective/ironic/persuasive)"}]}]}, {"label": "3. Effective Sentences & Grammar", "href": "/courses/eng101/phase3", "open": false, "children": [{"label": "Sentence Types & Clauses", "open": false, "children": [{"label": "Simple, Compound, Complex & Compound-Complex"}, {"label": "Fixing Fragments, Run-ons & Comma splices"}]}, {"label": "Agreement & Modifiers", "open": false, "children": [{"label": "Subject-Verb agreement with collective nouns"}, {"label": "Clear pronoun reference & dangling modifiers"}]}, {"label": "Mechanics & Punctuation", "open": false, "children": [{"label": "Comma rules, Semicolons & Apostrophe possession"}, {"label": "Unity, Coherence & Parallel structure"}]}]}, {"label": "4. Paragraphs & Essay Organization", "href": "/courses/eng101/phase4", "open": false, "children": [{"label": "Paragraph Structure", "open": false, "children": [{"label": "Topic Sentence + Body Support + Concluding line"}, {"label": "Maintaining unity and logical transitions"}]}, {"label": "Organizational Patterns", "open": false, "children": [{"label": "Chronological/Linear, Spatial & Process Cycle"}, {"label": "Cause-Effect, Comparison & Classification"}]}, {"label": "Essay Outlining & Research", "open": false, "children": [{"label": "Thesis statement framing & topic narrowing"}, {"label": "Building formal alphanumeric outlines"}]}]}, {"label": "5. Summary Writing, Tenses & Usage", "href": "/courses/eng101/phase5", "open": false, "children": [{"label": "Paraphrasing & Summarizing", "open": false, "children": [{"label": "Restating ideas accurately in own words"}, {"label": "Trimming redundancy to ~1/3 length"}]}, {"label": "Tenses & Active/Passive Voice", "open": false, "children": [{"label": "12 verb tense time frames & sequence of tenses"}, {"label": "Selecting Active vs Passive for scientific prose"}]}, {"label": "Articles, Adverbs & Functions", "open": false, "children": [{"label": "Definite (the) vs Indefinite (a/an) rules"}, {"label": "Adverb placement & formal language functions"}]}]}]};
@@ -99,6 +100,12 @@
         return row;
       }
 
+      function relPos(el, root) {
+        let x = 0, y = 0, cur = el;
+        while (cur && cur !== root) { x += cur.offsetLeft; y += cur.offsetTop; cur = cur.offsetParent; }
+        return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      }
+
       function syncOuterSize() {
         if (!zoomOuter) return;
         zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
@@ -108,29 +115,32 @@
       function drawConnectors() {
         syncOuterSize();
         svgEl.innerHTML = '';
-        const sr = stageEl.getBoundingClientRect();
-        svgEl.setAttribute('width', stageEl.scrollWidth);
-        svgEl.setAttribute('height', stageEl.scrollHeight);
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        svgEl.setAttribute('width', natW);
+        svgEl.setAttribute('height', natH);
+        svgEl.style.width = natW + 'px';
+        svgEl.style.height = natH + 'px';
         treeEl.querySelectorAll('.nlm-node-row').forEach(r => {
           const p = r.querySelector(':scope > .nlm-pill');
           const ul = r.querySelector(':scope > .nlm-tree-ul');
           if (!p || !ul) return;
-          const pr = p.getBoundingClientRect();
-          const x1 = (pr.right - sr.left) / curZoom, y1 = (pr.top + pr.height / 2 - sr.top) / curZoom;
+          const pp = relPos(p, stageEl);
+          const x1 = pp.x + pp.w, y1 = pp.y + pp.h / 2;
           ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp => {
-            const cr = cp.getBoundingClientRect();
-            const x2 = (cr.left - sr.left) / curZoom, y2 = (cr.top + cr.height / 2 - sr.top) / curZoom;
+            const cc = relPos(cp, stageEl);
+            const x2 = cc.x, y2 = cc.y + cc.h / 2;
             const cx = (x1 + x2) / 2;
             const pt = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             pt.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
-            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#94a3b8'); pt.setAttribute('stroke-width', '1.8');
+            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#64748b'); pt.setAttribute('stroke-width', '1.8');
             svgEl.appendChild(pt);
           });
         });
       }
 
       function applyZoom(z) {
-        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        curZoom = Math.min(1.25, Math.max(0.30, Math.round(z * 100) / 100));
         stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
         if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
         requestAnimationFrame(drawConnectors);
@@ -142,11 +152,18 @@
       document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
       document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
       document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomIn').addEventListener('click', () => applyZoom(curZoom + 0.15));
       document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
       document.getElementById('mmZoomFit').addEventListener('click', () => {
-        const natW = stageEl.scrollWidth;
-        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
-        applyZoom(natW > availW ? availW / natW : 1);
+        const prevT = stageEl.style.transform;
+        stageEl.style.transform = '';
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 48);
+        const availH = Math.max(360, (canvasEl ? canvasEl.clientHeight : 640) - 48);
+        stageEl.style.transform = prevT;
+        applyZoom(Math.min(1, availW / natW, availH / natH));
+        if (canvasEl) { canvasEl.scrollLeft = 0; canvasEl.scrollTop = 0; }
       });
       window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
       renderMindMap();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS403 3. Denormalization &amp; SQL Queries</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,7 +18,7 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Physical Design Choices</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Physical</tspan><tspan x="117" dy="13">Design Choices</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
@@ -33,13 +33,13 @@
     <details class="topic-card" open><summary><span>Physical Design Choices</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Horizontal/Vertical partitioning &amp; clustering</li><li>Controlled denormalization for read speed</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">The operations on databases include right from creating them to add, remove and modify data in the database and to access by different ways. The tools that we will be studying are a manipulation language (SQL) and a DBMS (SQL Server).</p></div></div></details>
 <details class="topic-card" ><summary><span>SQL DDL &amp; DML Basics</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>CREATE TABLE, ALTER, INSERT, UPDATE, DELETE</li><li>Data types &amp; CHECK/DEFAULT constraints</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">These operations may contain insertion of data into a database or extracting some data from the database based on a certain condition, updating data in the database, producing the data as output on any device such as Screen, disk or printer.</p></div></div></details>
 <details class="topic-card" ><summary><span>Advanced SQL Queries</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>WHERE filters (BETWEEN, IN, LIKE)</li><li>GROUP BY, HAVING, Aggregates &amp; Subqueries</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">2: Levels of Data End Users Skilled people, clear idea about the structure of the database and need of the organization. create different types of database application programs.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS403 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">     This category of users is that category who simply use the application database programs created by the programmers. This group has no interaction with other parts of there database and only use the programs meant for them. They have not to worry about the further working of the database.</p></div></details>
-<details class="topic-card"><summary><span>Official CS403 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">This could be serious because any application which is using this attribute may not be able to run any more. So having data independence available to us we still get problem after a certain change, it means that before making a certain change its impact should also be kept in mind and the changes should be made while remaining in the limi ts of the data independence.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: This category of users is that category</span></summary><div class="topic-body"><p style="margin:0;">This category of users is that category who simply use the application database programs created by the programmers. This group has no interaction with other parts of there database and only use the programs meant for them. They have not to worry about the further working of the database.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: This could be serious because any application</span></summary><div class="topic-body"><p style="margin:0;">This could be serious because any application which is using this attribute may not be able to run any more. So having data independence available to us we still get problem after a certain change, it means that before making a certain change its impact should also be kept in mind and the changes should be made while remaining in the limi ts of the data independence.</p></div></details>
 
     <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS403 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Name two types of anomalies?</strong><br/><span>Two type of anomalies are: 1. Insertion 2. Deletion</span></li><li><strong>How many ways to create a new view in your data base?</strong><br/><span>There are two ways to create a new view in your database. You can: • Create a new view from scratch. • Or, make a copy of an existing view and then modify it.</span></li><li><strong>What is serial execution?</strong><br/><span>Serial execution is an execution where transactions are executed in a sequential order, that is, one after another.</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs403/phase2">&larr; Phase 2</a><a class="btn" href="/courses/cs403/phase4">Next: Phase 4 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs403/shell.js?v=7"></script>
+  <script src="/courses/cs403/shell.js?v=8"></script>
 </body>
 </html>

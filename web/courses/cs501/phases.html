@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS501 Curriculum &amp; Mind Map</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -25,6 +25,7 @@
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
               <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
               <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomIn" title="Zoom in">+</button>
               <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
               <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
               <a class="open-pill" href="/courses/cs501/cheatsheet">Cheat Sheet &rarr;</a>
@@ -52,7 +53,7 @@
 <details class="topic-card" ><summary><span>5. Memory, Cache &amp; Networks</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Memory Chips &amp; Interleaving · Cache Mapping &amp; Hit Rate · Virtual Memory &amp; Networks</p><a class="open-pill" href="/courses/cs501/phase5">Open Phase 5 &rarr;</a></div></details>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs501/shell.js?v=7"></script>
+  <script src="/courses/cs501/shell.js?v=8"></script>
   <script>
     (function () {
       const mindData = {"label": "CS501 · Advanced Computer Architec", "open": true, "children": [{"label": "1. ISA Design, SRC & RTL", "href": "/courses/cs501/phase1", "open": true, "children": [{"label": "Performance & ISA Taxonomy", "open": true, "children": [{"label": "CPU Time = IC * CPI * T; Amdahl's Law"}, {"label": "Accumulator, Stack vs Load-Store (GPR) ISAs"}]}, {"label": "SRC & Behavioral RTL", "open": false, "children": [{"label": "Register Transfer Language syntax & timing"}, {"label": "SRC instruction formats & reverse assembly"}]}, {"label": "FALCON-A, FALCON-E & RISC/CISC", "open": false, "children": [{"label": "Fixed-length RISC vs variable CISC instructions"}, {"label": "EAGLE/FALCON processor comparison"}]}]}, {"label": "2. CPU Control & Pipelining", "href": "/courses/cs501/phase2", "open": false, "children": [{"label": "1-Bus/2-Bus/3-Bus Datapath", "open": false, "children": [{"label": "Structural RTL steps per instruction cycle"}, {"label": "Hardwired control signal generation"}]}, {"label": "Microprogramming & Exceptions", "open": false, "children": [{"label": "Control store ROM, micro-PC & branching"}, {"label": "Machine reset & precise exception handling"}]}, {"label": "Pipelining & Hazards", "open": false, "children": [{"label": "5-stage IF/ID/EX/MEM/WB speedup"}, {"label": "Structural, Data & Control hazards; Forwarding"}]}]}, {"label": "3. I/O Subsystems, DMA & RAID", "href": "/courses/cs501/phase3", "open": false, "children": [{"label": "Ports & Programmed I/O", "open": false, "children": [{"label": "Memory-mapped vs Isolated I/O ports"}, {"label": "Polling/Strobe handshaking & FALSIM"}]}, {"label": "Interrupts & DMA Controllers", "open": false, "children": [{"label": "Vector interrupts, priority & daisy-chaining"}, {"label": "Direct Memory Access stealing bus cycles"}]}, {"label": "Disks, Error Control & RAID", "open": false, "children": [{"label": "Seek, Rotational latency & Transfer time"}, {"label": "RAID levels 0, 1, 3, 5 striping & parity"}]}]}, {"label": "4. Computer Arithmetic", "href": "/courses/cs501/phase4", "open": false, "children": [{"label": "Radix & Integer Adders", "open": false, "children": [{"label": "Fast Carry Lookahead & Sign-extension"}, {"label": "Radix conversions"}]}, {"label": "Multiplication & Division", "open": false, "children": [{"label": "Booth's signed multiplication algorithm"}, {"label": "Restoring vs Non-restoring division"}]}, {"label": "IEEE 754 Floating-Point", "open": false, "children": [{"label": "Single (32-bit, bias 127) & Double (64-bit)"}, {"label": "Normalization, Guard/Round bits & Overflow"}]}]}, {"label": "5. Memory, Cache & Networks", "href": "/courses/cs501/phase5", "open": false, "children": [{"label": "Memory Chips & Interleaving", "open": false, "children": [{"label": "DRAM refresh vs SRAM speed & decoders"}, {"label": "High-order vs Low-order memory interleaving"}]}, {"label": "Cache Mapping & Hit Rate", "open": false, "children": [{"label": "Direct, Fully & Set-Associative (Tag/Line/Word)"}, {"label": "Effective Access Time = h*Tc + (1-h)*Tm"}]}, {"label": "Virtual Memory & Networks", "open": false, "children": [{"label": "Page tables, TLB & Dynamic topologies"}, {"label": "Bus arbitration & Interconnection networks"}]}]}]};
@@ -99,6 +100,12 @@
         return row;
       }
 
+      function relPos(el, root) {
+        let x = 0, y = 0, cur = el;
+        while (cur && cur !== root) { x += cur.offsetLeft; y += cur.offsetTop; cur = cur.offsetParent; }
+        return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      }
+
       function syncOuterSize() {
         if (!zoomOuter) return;
         zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
@@ -108,29 +115,32 @@
       function drawConnectors() {
         syncOuterSize();
         svgEl.innerHTML = '';
-        const sr = stageEl.getBoundingClientRect();
-        svgEl.setAttribute('width', stageEl.scrollWidth);
-        svgEl.setAttribute('height', stageEl.scrollHeight);
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        svgEl.setAttribute('width', natW);
+        svgEl.setAttribute('height', natH);
+        svgEl.style.width = natW + 'px';
+        svgEl.style.height = natH + 'px';
         treeEl.querySelectorAll('.nlm-node-row').forEach(r => {
           const p = r.querySelector(':scope > .nlm-pill');
           const ul = r.querySelector(':scope > .nlm-tree-ul');
           if (!p || !ul) return;
-          const pr = p.getBoundingClientRect();
-          const x1 = (pr.right - sr.left) / curZoom, y1 = (pr.top + pr.height / 2 - sr.top) / curZoom;
+          const pp = relPos(p, stageEl);
+          const x1 = pp.x + pp.w, y1 = pp.y + pp.h / 2;
           ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp => {
-            const cr = cp.getBoundingClientRect();
-            const x2 = (cr.left - sr.left) / curZoom, y2 = (cr.top + cr.height / 2 - sr.top) / curZoom;
+            const cc = relPos(cp, stageEl);
+            const x2 = cc.x, y2 = cc.y + cc.h / 2;
             const cx = (x1 + x2) / 2;
             const pt = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             pt.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
-            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#94a3b8'); pt.setAttribute('stroke-width', '1.8');
+            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#64748b'); pt.setAttribute('stroke-width', '1.8');
             svgEl.appendChild(pt);
           });
         });
       }
 
       function applyZoom(z) {
-        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        curZoom = Math.min(1.25, Math.max(0.30, Math.round(z * 100) / 100));
         stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
         if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
         requestAnimationFrame(drawConnectors);
@@ -142,11 +152,18 @@
       document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
       document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
       document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomIn').addEventListener('click', () => applyZoom(curZoom + 0.15));
       document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
       document.getElementById('mmZoomFit').addEventListener('click', () => {
-        const natW = stageEl.scrollWidth;
-        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
-        applyZoom(natW > availW ? availW / natW : 1);
+        const prevT = stageEl.style.transform;
+        stageEl.style.transform = '';
+        const natW = Math.max(1, stageEl.scrollWidth);
+        const natH = Math.max(1, stageEl.scrollHeight);
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 48);
+        const availH = Math.max(360, (canvasEl ? canvasEl.clientHeight : 640) - 48);
+        stageEl.style.transform = prevT;
+        applyZoom(Math.min(1, availW / natW, availH / natH));
+        if (canvasEl) { canvasEl.scrollLeft = 0; canvasEl.scrollTop = 0; }
       });
       window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
       renderMindMap();

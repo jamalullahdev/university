@@ -1,33 +1,7 @@
 window.CS610_MCQS = [
   {
     "p": 1,
-    "q": "5 ( M a r k s: 1 ) Computer networks are often called -------------- because they use packet technology.",
-    "o": [
-      "Ethernet",
-      "Switch networks",
-      "Packet networks (Computer Networks and Internets, )",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Packet networks (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "7 ( M a r k s: 1 ) Most LANs that employ ring topology use an access mechanism known as",
-    "o": [
-      "CSMA/CD",
-      "CSMA/CA",
-      "TOKEN PASSING (Computer Networks and Internets, )",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: TOKEN PASSING (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "10 ( M a r k s: 1 ) An interface for twisted pair Ethernet must have an ____________ connector , and must generate signals according to the_____________ specification.",
+    "q": "An interface for twisted pair Ethernet must have an ____________ connector , and must generate signals according to the_____________ specification.",
     "o": [
       "RJ-45, 10 Base T (Computer Networks and Internets, )",
       "RJ-45, 10 Base 5",
@@ -40,72 +14,7 @@ window.CS610_MCQS = [
   },
   {
     "p": 2,
-    "q": "12 ( M a r k s: 1 ) A Bridge can ________",
-    "o": [
-      "Filter a frame",
-      "Forward a frame",
-      "Extend a LAN",
-      "Do all the above"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Do all the above. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "14 ( M a r k s: 1 ) ________ computes shortest paths in a graph by using weights on edges as a measure of distance.",
-    "o": [
-      "Greedy algorithm",
-      "Distance vector algorithm",
-      "Dijksta’s algorithm (Computer Networks and Internets, )",
-      "Non of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dijksta’s algorithm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15 ( M a r k s: 1 ) ___________ is used for audio and video, since these have predefined maximum data rates",
-    "o": [
-      "Constant Bit Rate (CBR) service",
-      "Variable Bit Rate (VBR) service",
-      "Available Bit Rate (ABR) service",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Constant Bit Rate (CBR) service. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "16 ( M a r k s: 1 ) Unlike Frame Relay and ATM, SMDS (Switched multi-megabit Data service) offers_______ .",
-    "o": [
-      "Connectionless service paradigm (Computer Networks and Internets, )",
-      "Connection oriented service paradigm",
-      "Both Connectionless and Connection-oriented service paradigm",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Connectionless service paradigm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "17 ( M a r k s: 1 ) A network with throughput T and delay D has a total of ________ bit in transit at any time.",
-    "o": [
-      "T / D",
-      "T x D (Computer Networks and Internets, )",
-      "T + D",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: T x D (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "18 ( M a r k s: 1 ) ATM is designed to work on___________.",
+    "q": "ATM is designed to work on___________.",
     "o": [
       "Twisted Pair",
       "Coaxial",
@@ -114,97 +23,6 @@ window.CS610_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Fiber (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "20 ( M a r k s: 1 ) FDDI can transmits data at a rate of",
-    "o": [
-      "100 million bits per second",
-      "10 million bits per second",
-      "1000 million bits per second",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 100 million bits per second. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "1 ( M a r k s: 1 ) In Point-to-Point topology there are two topologies.",
-    "o": [
-      "Star and Tree",
-      "Tree and Ring",
-      "Star and Ring",
-      "Star and Tree"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Star and Tree. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "5 ( M a r k s: 1 ) ---------- scheme, which is designed to help detect transmissions errors, send one extra bit of information with each character",
-    "o": [
-      "Parity (Computer Networks and Internets, )",
-      "Checksums",
-      "CRC",
-      "None of given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Parity (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "6 ( M a r k s: 1 ) Local Talk is a LAN technology that employs",
-    "o": [
-      "Bus topology",
-      "Ring topology",
-      "Star topology",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Bus topology. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "13 ( M a r k s: 1 ) _______ computes shortest paths in a graph by using weights on edges as a measure of distance.",
-    "o": [
-      "Greedy algorithm",
-      "Distance vector algorithm",
-      "Dijksta’s algorithm (Computer Networks and Internets, ) rep",
-      "Non of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dijksta’s algorithm (Computer Networks and Internets, ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "15 ( M a r k s: 1 ) Basic LAN technologies such as Ethernet, Token Ring, and FDDI use a _____.",
-    "o": [
-      "Connectionless service paradigm (Computer Networks and Internets, )",
-      "Connection-oriented service paradigm",
-      "Both Connectionless and Connection-oriented service paradigm",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Connectionless service paradigm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "19 ( M a r k s: 1 ) A network uses a ------ if all computers attach to a central point",
-    "o": [
-      "Star Topology",
-      "Ring Topology",
-      "Bus Topology",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Star Topology. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -222,19 +40,6 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "1 ________ has a jitter zero",
-    "o": [
-      "None of the given",
-      "Virtual Private Network",
-      "Isochronous Network",
-      "Asynchronous Network"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Asynchronous Network. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Dotted decimal represents each octet in and uses a dot to separate octets.",
     "o": [
       "Binary",
@@ -244,32 +49,6 @@ window.CS610_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: decimal. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "are two standard implementations to improve computational efficiency.",
-    "o": [
-      "Hashing and Direct indexing",
-      "Segmentation and Fragmentation",
-      "Queuing and Packetizing",
-      "Indexing and Framing"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Hashing and Direct indexing. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "ATM assigns each VC a identifier that is divided two parts to produce a hierarchy.",
-    "o": [
-      "21-bit",
-      "IP",
-      "None of the given",
-      "Available Bit Rate (ABR) service"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Available Bit Rate (ABR) service. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -286,32 +65,6 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "Address mask defines how many bits of address are in suffix. ► True",
-    "o": [
-      "T",
-      "D",
-      "False",
-      "False"
-    ],
-    "a": 2,
-    "e": "Correct Answer: False. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "and \"D\" for Data Exchange?",
-    "o": [
-      "T, C",
-      "D",
-      "C",
-      "T, D"
-    ],
-    "a": 3,
-    "e": "Correct Answer: T, D. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "A computer needs a complete stack of protocols to run either a client or a server. True) False door window acknowledgment new",
     "o": [
@@ -322,71 +75,6 @@ window.CS610_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Router detects datagram ---------than network MTU",
-    "o": [
-      "Double, triple",
-      "Double, half",
-      "False",
-      "False"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Double, triple. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Mapping between a protocol address and a hardware address is called Address Resolution.",
-    "o": [
-      "False",
-      "True",
-      "True",
-      "False"
-    ],
-    "a": 3,
-    "e": "Correct Answer: False. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "CRC can detect more errors than a simple checksum. false 10 Mbps 100 Mbps Ethernet. specification. 93.",
-    "o": [
-      "Greedy algorithm",
-      "Distance vector algorithm",
-      "None of the given",
-      "true"
-    ],
-    "a": 3,
-    "e": "Correct Answer: true. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "48-bit 32-bit 24-bit 98.",
-    "o": [
-      "Class C",
-      "Class D",
-      "Connectionless service paradigm",
-      "Class A"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Connectionless service paradigm. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "106. UDP TCP 107. . hardware",
-    "o": [
-      "Intranet, WAN",
-      "True",
-      "Internet, LAN",
-      "True"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Internet, LAN. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -429,19 +117,6 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "ATM assigns each VC a __ identifier that is divided two parts to produce a hierarchy.",
-    "o": [
-      "21-bit",
-      "22-bit",
-      "23-bit",
-      "24-bit"
-    ],
-    "a": 3,
-    "e": "Correct Answer: 24-bit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "ARP is almost always used to bind a -bit IP address to a -bit Ethernet address.",
     "o": [
@@ -452,32 +127,6 @@ window.CS610_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: 32, 48. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A network uses a ------ arranges for computers to be connected in a closed loop.",
-    "o": [
-      "Star Topology",
-      "Ring Topology",
-      "Bus Topology",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Ring Topology. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "_ protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Connectionless service paradigm",
-      "Network Interface Layer",
-      "Internet Layer"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Connectionless service paradigm. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -495,14 +144,14 @@ window.CS610_MCQS = [
   },
   {
     "p": 4,
-    "q": "Special types of addresses in IPv6 used for multiple destinations; possibly not at same site. Are known as .",
+    "q": "UDP offers application programs a Message-Oriented Interface, applications can depend on protocol to preserve data boundaries.",
     "o": [
-      "Unicast",
-      "Anycast",
-      "Non of the given",
-      "False"
+      "False",
+      "Network",
+      "Datalink",
+      "Application"
     ],
-    "a": 3,
+    "a": 0,
     "e": "Correct Answer: False. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
@@ -520,159 +169,16 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "_ is used for single destination computer.",
-    "o": [
-      "Multicast",
-      "Broadcast",
-      "Unicast",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Unicast. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Serve Same purpose in Internet as frames on LAN",
-    "o": [
-      "Packets",
-      "False",
-      "True",
-      "False"
-    ],
-    "a": 2,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": ". A popular use of ----------- is TCP Splicing. It interconnects two independent TCP connections and performs segment rewriting.",
+    "q": "TCP connections are not called Virtual connections.",
     "o": [
-      "NAT",
-      "NAPT",
-      "Packet control",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: NAPT. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Class A mask is 255.0.0.0 which is used for",
-    "o": [
-      "Unicasting",
-      "Multicasting",
-      "All of the given",
-      "Point-to-Point"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Point-to-Point. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": ". Preliminary version of IP was called",
-    "o": [
-      "Source port",
       "True",
       "Rectifier",
-      "Other delivery information"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Source port. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "sends ICMP echo messages with increasing TTL. g. Ping h. Trace route",
-    "o": [
-      "Tracert",
-      "None of the given",
-      "Destination",
-      "Intermediate routers"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Tracert. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": ". For , information about forwarding is stored in a routing table, which is initialized at system initialization and must be updated as network topology changes. Efficiency HO Security",
-    "o": [
-      "True",
-      "Network Interface Layer",
-      "Datalink Layer",
-      "Network Layer"
+      "Other delivery information",
+      "Packet"
     ],
     "a": 1,
-    "e": "Correct Answer: Network Interface Layer. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "_----------- protocol uses three way handshake to begin a connection.",
-    "o": [
-      "UDP",
-      "TCP",
-      "IP",
-      "none of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: TCP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "MTU Stands for",
-    "o": [
-      "Minimum transmission unit",
-      "Maximum transmission unit",
-      "Multicast transmission unit",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Maximum transmission unit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": ". Fragmentation when using ICMP for path MTU should be avoided.",
-    "o": [
-      "False",
-      "False",
-      "True",
-      "False"
-    ],
-    "a": 2,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": ". TCP provides _ communication.",
-    "o": [
-      "Half-duplex",
-      "Full-duplex",
-      "Both (a) and (b)",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Full-duplex. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": ". HEADER LEN field gives size of extention header.",
-    "o": [
-      "False",
-      "True",
-      "none of the given",
-      "True"
-    ],
-    "a": 3,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
+    "e": "Correct Answer: Rectifier. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -690,149 +196,6 @@ window.CS610_MCQS = [
   },
   {
     "p": 4,
-    "q": ". NAPT stands for _ _.",
-    "o": [
-      "Network Address and Protocol Translation",
-      "Network Address and Port Translation",
-      "Network Address and Packet Translation",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Network Address and Port Translation. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": ". ICMP message transport is acted upon by getting ICMP in IP",
-    "o": [
-      "De-encapsulated",
-      "Encapsulated",
-      "Segmented",
-      "none of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Encapsulated. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": ". Address mask defines how many bits of address are in prefix.",
-    "o": [
-      "Connectionless",
-      "Both a and b",
-      "none of the given",
-      "True"
-    ],
-    "a": 3,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": ". _ shows senders preference for low latency, high Reliability.",
-    "o": [
-      "TYPE",
-      "SERVICE TYPE",
-      "SERVICE PRIORITY",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: SERVICE TYPE. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": ". IP datagram can contains",
-    "o": [
-      "ctets.",
-      "0-65.535",
-      "1-65.535",
-      "1-65.536"
-    ],
-    "a": 2,
-    "e": "Correct Answer: 1-65.535. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "IPV6 address consists of _",
-    "o": [
-      "Bits",
-      "Bits",
-      "Bits",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Bits. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": ". End to End delivery Service of IP datagram is",
-    "o": [
-      "Connection oriented",
-      "Segmentation",
-      "Defragmentation",
-      "Fragmentation"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Fragmentation. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": ". is a technique used to Limit datagram size to small MTU of any network",
-    "o": [
-      "Segmentation",
-      "Fragmentation",
-      "Encapsulation",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Fragmentation. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": ". Message is sent in response to incoming datagrams with problems. TCP/IP IGMP ICMP HO",
-    "o": [
-      "ICMP",
-      "IGMP",
-      "TCP/IP",
-      "none of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: ICMP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": ". In 3-way handshake TCP requires to generate a random sequence number.",
-    "o": [
-      "30 bit",
-      "34 bit",
-      "none of the given",
-      "56kbps to 1gbps"
-    ],
-    "a": 3,
-    "e": "Correct Answer: 56kbps to 1gbps. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is a type of address used for collection of computers with same prefix.",
-    "o": [
-      "Cluster",
-      "unicast",
-      "Multicast",
-      "none of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Cluster. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
     "q": "UDP and TCP are both_ layer protocols",
     "o": [
       "Physical",
@@ -842,45 +205,6 @@ window.CS610_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Transport. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport Layer. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "OSPF is based on",
-    "o": [
-      "Distance vector routing",
-      "Link state routing",
-      "Path vector routing",
-      "Distance vector routing and Link state routing"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Link state routing. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Although message exchange can be used to bind addresses, sending a request for each binding is hopelessly inefficient.",
-    "o": [
-      "True",
-      "False",
-      "True",
-      "False"
-    ],
-    "a": 2,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -910,16 +234,16 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "A routing table contains_",
+    "p": 3,
+    "q": "Router detects datagram than network MTU",
     "o": [
-      "The destination network ID",
-      "The hop count to reach the network",
-      "The router ID of the next hop",
-      "All of the given"
+      "Larger",
+      "Smaller",
+      "None of given",
+      "Equal"
     ],
-    "a": 2,
-    "e": "Correct Answer: The router ID of the next hop. — Verified from CS610 (Computer Networks) solved past papers.",
+    "a": 0,
+    "e": "Correct Answer: Larger. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -936,32 +260,6 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "IPV6 address consists of",
-    "o": [
-      "Bits",
-      "Bits",
-      "Bits",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Bits. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "UDP offers application programs a Message-Oriented Interface, applications can depend on protocol to preserve data boundaries.",
-    "o": [
-      "True",
-      "False",
-      "Seconds",
-      "Micro seconds"
-    ],
-    "a": 0,
-    "e": "Correct Answer: True. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Protocol addresses are abstractions provided by .",
     "o": [
@@ -972,136 +270,6 @@ window.CS610_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: software. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In Point-to-Point topology there are two topologies.",
-    "o": [
-      "Tree and Ring",
-      "Star and Ring",
-      "Star and Tree",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Star and Tree. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Hardware that calculates a CRC uses two simple components.",
-    "o": [
-      "AND unit and XOR unit",
-      "Shift register and XOR unit",
-      "Shift register and AND unit",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Shift register and XOR unit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "CRC can detect more errors than a simple checksum.",
-    "o": [
-      "true",
-      "false",
-      "Mbps",
-      "Mbps"
-    ],
-    "a": 0,
-    "e": "Correct Answer: true. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "computes shortest paths in a graph by using weights on edges as a measure of distance.",
-    "o": [
-      "Greedy algorithm",
-      "Distance vector algorithm",
-      "Dijksta’s algorithm",
-      "Non of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dijksta’s algorithm. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Basic LAN technologies such as Ethernet, Token Ring, and FDDI use a .",
-    "o": [
-      "Connectionless service paradigm",
-      "Connection-oriented service paradigm",
-      "Both Connectionless and Connection-oriented service paradigm",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Connectionless service paradigm. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "An Internet Address (IP address) is a unique binary number assigned to a host and used for allcommunication with host",
-    "o": [
-      "48-bit",
-      "32-bit",
-      "24-bit",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 32-bit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "field of header indicates whether a datagram is a fragment or a complete datagram.",
-    "o": [
-      "FLAGS",
-      "FLAGMENT OFFSET",
-      "IDENTIFICATION",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: FLAGS. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "provides connectionless service.",
-    "o": [
-      "TCP",
-      "UDP",
-      "IP",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: UDP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "uses distance vector approach to define routing",
-    "o": [
-      "BGP",
-      "OSPF",
-      "RIP",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: RIP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "address?Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "o": [
-      "T",
-      "D",
-      "C",
-      "T, C"
-    ],
-    "a": 2,
-    "e": "Correct Answer: C. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1132,19 +300,6 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "FDDI can transmits data at a rate of",
-    "o": [
-      "100 million bits per second",
-      "10 million bits per second",
-      "1000 million bits per second",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 100 million bits per second. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "An interface for thin Ethernet must have an connector , and must generate signals according tothe specification.",
     "o": [
       "RJ-45, 10 Base T",
@@ -1154,19 +309,6 @@ window.CS610_MCQS = [
     ],
     "a": 2,
     "e": "Correct Answer: BNC, 10 Base 2. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "is called an end-to-end protocol because it provide a connection directly from an application on one computer to an application on a remote computer. ► IP ► UDP",
-    "o": [
-      "TCP",
-      "None of the given",
-      "BGP",
-      "OSPF"
-    ],
-    "a": 0,
-    "e": "Correct Answer: TCP. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1184,19 +326,6 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "\"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "o": [
-      "T",
-      "D",
-      "C",
-      "T, C"
-    ],
-    "a": 2,
-    "e": "Correct Answer: C. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Which method of Address Resolution Protocol is useful with any hardware? Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
     "o": [
       "T",
@@ -1210,7 +339,7 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "2 ( M a r k s: 1 ) An interface for thin Ethernet must have an ____________ connector, and must enerate signals according to the_____________ specification.",
+    "q": "An interface for thin Ethernet must have an ____________ connector, and must enerate signals according to the_____________ specification.",
     "o": [
       "RJ-45, 10 Base T",
       "RJ-45, 10 Base 5",
@@ -1222,47 +351,8 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "4( M a r k s: 1 ) A Bridge can ________",
-    "o": [
-      "Filter a frame",
-      "Forward a frame",
-      "Extend a LAN",
-      "Do all the"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Do all the. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "6( M a r k s: 1 ) ATM assigns each VC a _____________ identifier that is divided two parts to produce a hierarchy.",
-    "o": [
-      "21-bit",
-      "22-bit",
-      "23-bit",
-      "24-bit"
-    ],
-    "a": 3,
-    "e": "Correct Answer: 24-bit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 4,
-    "q": "7( M a r k s: 1 ) ________ of TCP/IP layering model, corresponds to basic network hardware.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Physical Layer. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "9( M a r k s: 1 ) UDP and TCP are both_________ layer protocols",
+    "q": "UDP and TCP are both_________ layer protocols",
     "o": [
       "Physical",
       "Data link",
@@ -1274,21 +364,8 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "11( M a r k s: 1 ) _______ protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport Layer. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 5,
-    "q": "17( M a r k s: 1 ) OSPF is based on____",
+    "q": "OSPF is based on____",
     "o": [
       "Distance vector routing",
       "Link state routing",
@@ -1297,71 +374,6 @@ window.CS610_MCQS = [
     ],
     "a": 1,
     "e": "Correct Answer: Link state routing. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "18( M a r k s: 1 ) _________ performs local multicast and uses IP-in-IP encapsulation to send multicast datagrams from one site",
-    "o": [
-      "n the Internet to another.",
-      "Distance Vector Multicast Routing Protocol (DVMRP)",
-      "Core Based Trees (CBT)",
-      "Protocol Independent Multicast_ Sparse Mode (PIM-SM)"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Distance Vector Multicast Routing Protocol (DVMRP). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Connectionless service, Message-Oriented protocol, best-effort delivery service, arbitrary interaction &",
-    "o": [
-      "perating system independent are the characteristics of ___________________",
-      "TCP",
-      "UDP",
-      "IP"
-    ],
-    "a": 2,
-    "e": "Correct Answer: UDP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "10 ----------- provide Application to application communication it also called end to end communication",
-    "o": [
-      "IP",
-      "TP",
-      "RIP",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: TP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "A routing table contains_______",
-    "o": [
-      "The destination network ID",
-      "The hop count to reach the network",
-      "The router ID of the next hop",
-      "All of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: The router ID of the next hop. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "IPV6 address consists of ________",
-    "o": [
-      "Bits",
-      "Bits",
-      "Bits",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Bits. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1379,136 +391,6 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "An interface for thin Ethernet must have an ____________ connector , and must generate signals according to the_____________ specification.",
-    "o": [
-      "RJ-45, 10 Base T",
-      "RJ-45, 10 Base 5",
-      "BNC, 10 Base 2 ( cs610 reference book )",
-      "BNC, 10 Base T"
-    ],
-    "a": 2,
-    "e": "Correct Answer: BNC, 10 Base 2 ( cs610 reference book ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "10 ________ computes shortest paths in a graph by using weights on edges as a measure of distance.",
-    "o": [
-      "Greedy algorithm",
-      "Distance vector algorithm",
-      "Dijksta’s algorithm (Computer Networks and Internets, )",
-      "Non of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Dijksta’s algorithm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Basic LAN technologies such as Ethernet, Token Ring, and FDDI use a _____.",
-    "o": [
-      "Connectionless service paradigm (Computer Networks and Internets, )",
-      "Connection-oriented service paradigm",
-      "Both Connectionless and Connection-oriented service paradigm",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Connectionless service paradigm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "12 _______ protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport Layer rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "An Internet Address (IP address) is a unique __________ binary number assigned to a host and used for all communication with host",
-    "o": [
-      "48-bit",
-      "32-bit",
-      "24-bit",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: 32-bit. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "17 ________ field of header indicates whether a datagram is a fragment or a complete datagram.",
-    "o": [
-      "FLAGS",
-      "FLAGMENT OFFSET",
-      "IDENTIFICATION",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: FLAGS. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "18 ______ provides connectionless service.",
-    "o": [
-      "TCP",
-      "UDP",
-      "IP",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: UDP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "UDP and TCP are both_________ layer protocols",
-    "o": [
-      "Physical",
-      "Data link",
-      "Network",
-      "Transport rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "21 _______ protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport Layer rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "26 ____________ uses distance vector approach to define routing",
-    "o": [
-      "BGP",
-      "OSPF",
-      "RIP (Computer Networks and Internets, )",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: RIP (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "These packets serve same purpose on ________ as frames on ______",
     "o": [
       "Intranet, LAN",
@@ -1518,188 +400,6 @@ window.CS610_MCQS = [
     ],
     "a": 3,
     "e": "Correct Answer: Internet, LAN. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "1 ( M a r k s: 1 ) Computer networks are often called -------------- because they use packet technology.",
-    "o": [
-      "Ethernet",
-      "Switch networks",
-      "Packet networks (Computer Networks and Internets, )",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Packet networks (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "2 ( M a r k s: 1 ) A network uses a ------arranges for computers to be connected in a closed loop.",
-    "o": [
-      "Star Topology",
-      "Ring Topology rep",
-      "Bus Topology",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Ring Topology rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "4 ( M a r k s: 1 ) An interface for thin Ethernet must have an ____________ connector , and must generate signals according to the_____________ specification.",
-    "o": [
-      "RJ-45, 10 Base T",
-      "RJ-45, 10 Base 5",
-      "BNC, 10 Base 2 (cs610 reference book ) rep",
-      "BNC, 10 Base T"
-    ],
-    "a": 2,
-    "e": "Correct Answer: BNC, 10 Base 2 (cs610 reference book ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "is called___________",
-    "o": [
-      "Hierarchal address",
-      "Default route (Computer Networks and Internets, )",
-      "Shortest path",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Default route (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "8 ( M a r k s: 1 ) _______ protocols of TCP/IP layering model specify how to ensure reliable transfer.",
-    "o": [
-      "Physical Layer",
-      "Network Interface Layer",
-      "Internet Layer",
-      "Transport Layer rep"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Transport Layer rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "9 ( M a r k s: 1 ) ________is called an end-to-end protocol because it provide a connection directly from an application on one computer to an application on a remote computer.",
-    "o": [
-      "IP",
-      "UDP",
-      "TCP (Computer Networks and Internets, )",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: TCP (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "10 ( M a r k s: 1 ) ____________ uses distance vector approach to define routing",
-    "o": [
-      "BGP",
-      "OSPF",
-      "RIP (Computer Networks and Internets, ) rep",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: RIP (Computer Networks and Internets, ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "12 ( M a r k s: 1 ) Router that decrements TTL to __ sends ICMP time exceeded message, with router’s address as source address",
-    "o": [
-      "3",
-      "2",
-      "1",
-      "0"
-    ],
-    "a": 3,
-    "e": "Correct Answer: 0. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "13 ( M a r k s: 1 ) Protocol addresses are abstractions provided by ___________.",
-    "o": [
-      "hardware",
-      "software rep",
-      "perating system",
-      "internet"
-    ],
-    "a": 1,
-    "e": "Correct Answer: software rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "15 ( M a r k s: 1 ) ARP is almost always used to bind a ___-bit IP address to a ___-bit Ethernet address.",
-    "o": [
-      "32, 48",
-      "24, 32",
-      "32, 64",
-      "32, 128"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 32, 48. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "9 ____________ uses distance vector approach to define routing",
-    "o": [
-      "BGP",
-      "OSPF",
-      "RIP (Computer Networks and Internets, ) rep",
-      "None of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: RIP (Computer Networks and Internets, ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "called__________",
-    "o": [
-      "Distance Vector Multicast Routing Protocol (DVMRP)",
-      "Core Based Trees (CBT)",
-      "Protocol Independent Multicast_ Sparse Mode (PIM-SM)",
-      "Protocol Independent Multicast _ Dense Mode (PIM-DM)"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Core Based Trees (CBT). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "ARP is almost always used to bind a ___-bit IP address to a ___-bit Ethernet address.",
-    "o": [
-      "32, 48",
-      "24, 32",
-      "32, 64",
-      "32, 128"
-    ],
-    "a": 0,
-    "e": "Correct Answer: 32, 48. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Classful Addressing",
-    "o": [
-      "Determining Address Class",
-      "IP Address Class A, B and C Network and Host Capacities",
-      "IP Addresses with Special Meanings",
-      "Classful Addressing"
-    ],
-    "a": 3,
-    "e": "Correct Answer: Classful Addressing. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1716,19 +416,6 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "________ encapsulates IP datagram as data area in hardware frame.",
-    "o": [
-      "Network Interface Layer",
-      "Data link Layer",
-      "Network Layer",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Network Interface Layer. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "For _____________, information about forwarding is stored in a routing table, which is initialized at system initialization and must be updated as network topology changes.",
     "o": [
@@ -1739,97 +426,6 @@ window.CS610_MCQS = [
     ],
     "a": 0,
     "e": "Correct Answer: Efficiency. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "_______ is a technique used to Limit datagram size to small MTU of any network",
-    "o": [
-      "Segmentation",
-      "Fragmentation",
-      "Encapsulation",
-      "none of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Fragmentation. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Class A mask is 255.0.0.0 which is used for ______",
-    "o": [
-      "Unicasting",
-      "Multicasting",
-      "Subnetting",
-      "All of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: Subnetting. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "________ message is sent in response to incoming datagrams with problems.",
-    "o": [
-      "TCP/IP",
-      "IGMP",
-      "ICMP",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: ICMP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "A datagram cannot be larger than ________ of a network over which it is sent.",
-    "o": [
-      "MTU",
-      "Size",
-      "IP header",
-      "None of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: MTU. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "____________ Transmission Unit.",
-    "o": [
-      "Least",
-      "Maximum",
-      "Fragment",
-      "Frame"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Maximum. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "_____ Protocol provides error reporting mechanism.",
-    "o": [
-      "IGMP",
-      "SNMP",
-      "ICMP",
-      "none of the given"
-    ],
-    "a": 2,
-    "e": "Correct Answer: ICMP. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "_______ Source is responsible for fragmentation.",
-    "o": [
-      "IPV4",
-      "IPV6",
-      "IPv6 source (not intermediate routers) is responsible for fragmentation",
-      "MTU Stands for _______"
-    ],
-    "a": 1,
-    "e": "Correct Answer: IPV6. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1849,26 +445,26 @@ window.CS610_MCQS = [
     "p": 3,
     "q": "If you wanted to have 12 subnets with a Class C network ID, which subnet mask would you use?",
     "o": [
-      "255.255.255.252",
-      "255.255.255.248",
-      "255.255.255.240",
-      "255.255.255.255"
+      "255.255.252",
+      "255.255.248",
+      "255.255.240",
+      "255.255.255"
     ],
     "a": 2,
-    "e": "Correct Answer: 255.255.255.240. — Verified from CS610 (Computer Networks) solved past papers.",
+    "e": "Correct Answer: 255.255.240. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
     "p": 3,
     "q": "If you need to have a Class B network address subnetted into exactly 510 subnets, what subnet mask would you assign?",
     "o": [
-      "255.255.255.252",
-      "255.255.255.128",
-      "255.255.0.0",
-      "255.255.255.192"
+      "255.255.252",
+      "255.255.128",
+      "255.0.0",
+      "255.255.192"
     ],
     "a": 1,
-    "e": "Correct Answer: 255.255.255.128. — Verified from CS610 (Computer Networks) solved past papers.",
+    "e": "Correct Answer: 255.255.128. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
   },
   {
@@ -1950,52 +546,13 @@ window.CS610_MCQS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Local Talk is a LAN technology that employs",
-    "o": [
-      "Star topology",
-      "Bus topology rep",
-      "Ring topology",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Bus topology rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "11 ---------- scheme, which is designed to help detect transmissions errors, send one extra bit of information with each character",
-    "o": [
-      "Parity(Computer Networks and Internets, ) rep",
-      "Checksums",
-      "CRC",
-      "None of given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Parity(Computer Networks and Internets, ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "In ---------, network occupies larger areas like cities & countries.",
-    "o": [
-      "LAN",
-      "WAN",
-      "MAN",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: WAN. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Unlike Frame Relay and ATM, SMDS (Switched multi-megabit Data service) offers_______ .",
     "o": [
       "Connectionless service paradigm (Computer Networks and Internets, )",
       "Connection oriented service paradigm",
       "Both Connectionless and Connection-oriented service",
-      "21-bit"
+      "bit"
     ],
     "a": 0,
     "e": "Correct Answer: Connectionless service paradigm (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
@@ -2003,46 +560,7 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "Thenext hop to which a packet is sent depends only on",
-    "o": [
-      "Packet’s destination (Computer Networks and Internets, )",
-      "Packet’s original source",
-      "Path the packet has taken",
-      "Non of the given"
-    ],
-    "a": 0,
-    "e": "Correct Answer: Packet’s destination (Computer Networks and Internets, ). — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Aninterface for twisted pair Ethernet must have an ____________ connector , and must generate signals according to the_____________ specification.",
-    "o": [
-      "RJ-45, 10 Base T (Computer Networks and Internets, ) rep",
-      "RJ-45, 10 Base 5",
-      "BNC, 10 Base 2",
-      "BNC, 10 Base T"
-    ],
-    "a": 0,
-    "e": "Correct Answer: RJ-45, 10 Base T (Computer Networks and Internets, ) rep. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "A---------- provide a mechanism that a customer can use to set a physical address.",
-    "o": [
-      "Static addressing scheme",
-      "Configurable addressing scheme",
-      "Dynamic addressing scheme",
-      "None of the given"
-    ],
-    "a": 1,
-    "e": "Correct Answer: Configurable addressing scheme. — Verified from CS610 (Computer Networks) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "of 10 ( Start time: 10:29:56 PM ) Total Marks: 1 A network that uses __________ usually consists of a single long cable to which computer attach.",
+    "q": "A network that uses __________ usually consists of a single long cable to which computer attach.",
     "o": [
       "Star Topology",
       "Ring Topology",
@@ -2055,7 +573,7 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:30:36 PM ) Total Marks: 1 No error detection scheme is perfect because transmission errors can affect _________.",
+    "q": "No error detection scheme is perfect because transmission errors can affect _________.",
     "o": [
       "Data",
       "Additional Information",
@@ -2068,7 +586,7 @@ window.CS610_MCQS = [
   },
   {
     "p": 1,
-    "q": "of 10 ( Start time: 10:31:44 PM ) Total Marks: 1 A network uses _______ to arrange computers to be connected in a single closed loop.",
+    "q": "A network uses _______ to arrange computers to be connected in a single closed loop.",
     "o": [
       "Star Topology",
       "Dual Ring Topology",
@@ -2078,25 +596,194 @@ window.CS610_MCQS = [
     "a": 2,
     "e": "Correct Answer: Ring Topology. — Verified from CS610 (Computer Networks) solved past papers.",
     "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Hardware that calculates a CRC uses two simple components.",
+    "o": [
+      "AND unit and XOR unit",
+      "Shift register and XOR unit",
+      "Shift register & AND unit",
+      "Shift register and shift XOR unit"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Shift register and XOR unit. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "For how much time would other computers be in wait while one computer was transferring 56MB file with packet size of 1000 bytes and transmission speed of 56Kbps",
+    "o": [
+      "143 sec",
+      "243 0.343",
+      "343 0.343",
+      "443 0.343"
+    ],
+    "a": 0,
+    "e": "Correct Answer: 143 sec. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "LAN that use ATM technology have a",
+    "o": [
+      "Bus topology",
+      "Star topology",
+      "Ring topology",
+      "Mesh Topology"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Star topology. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "FDDI can transmits data at a rate of",
+    "o": [
+      "3 million bits per second",
+      "1000 million bits per second",
+      "10 million bits per second",
+      "100 million bits per second"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 100 million bits per second. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Most LANs that employ ring topology use an access mechanism known as",
+    "o": [
+      "CSMA/CD",
+      "CSMA/CA",
+      "CSMA",
+      "TOKEN PASSING"
+    ],
+    "a": 3,
+    "e": "Correct Answer: TOKEN PASSING. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "LAN and WAN are classified according to their.........",
+    "o": [
+      "Size",
+      "Connectivity",
+      "Medium",
+      "Mobility"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Size. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "ATM is also called",
+    "o": [
+      "Label rewriting",
+      "Label switching system",
+      "Label rewriting and label switching system",
+      "All of above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Label rewriting and label switching system. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "For large networks, _______ topology is used.",
+    "o": [
+      "Bus",
+      "Star",
+      "Ring",
+      "International Standard Organization"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Bus. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "ISO OSI model is used in",
+    "o": [
+      "Stand alone PC",
+      "Network environment",
+      "Application",
+      "Network"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Application. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "X.25 is an example of ______ network",
+    "o": [
+      "Circuit switched",
+      "Packet switched",
+      "Communication server",
+      "Print server"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Communication server. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A standalone program that has been modified to work on a LAN by including concurrency controls such as file and record locking is an example of____",
+    "o": [
+      "LAN intrinsic software",
+      "LAN aware software",
+      "Groupware",
+      "LAN ignorant software"
+    ],
+    "a": 0,
+    "e": "Correct Answer: LAN intrinsic software. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which connector STP uses?",
+    "o": [
+      "BNC",
+      "RJ-11",
+      "RJ-45",
+      "RJ-69"
+    ],
+    "a": 2,
+    "e": "Correct Answer: RJ-45. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is max data capacity for optical fiber cable?",
+    "o": [
+      "10 mbps",
+      "100 mbps",
+      "1000 mbps",
+      "10000 mbps"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 1000 mbps. — Verified from CS610 (Computer Networks) solved past papers.",
+    "verified": true
   }
 ];
 window.CS610_SUBJS = [
   {
     "p": 3,
     "q": "Address mask defines how many bits of address are in suffix?",
-    "a": "75. A single networking technology is best for all needs.",
+    "a": "A single networking technology is best for all needs.",
     "verified": true
   },
   {
     "p": 1,
     "q": "Which statement is correct about Network Interface Card (NIC)?",
-    "a": "I. NIC contains sufficient hardware to process data independent of system CPU II. NIC looks like any other I/O device to system CPU III. NIC also receives interrupt on incoming data.  I and II",
+    "a": "I. NIC contains sufficient hardware to process data independent of system CPU II. NIC looks like any other I/O device to system CPU III. NIC also receives interrupt on incoming data. I and II",
     "verified": true
   },
   {
     "p": 3,
     "q": "Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "a": "398. Reconstruction of original datagram is called reassembly.",
+    "a": "Reconstruction of original datagram is called reassembly.",
     "verified": true
   },
   {

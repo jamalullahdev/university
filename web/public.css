@@ -79,7 +79,7 @@ html[data-theme="dark"] .logo-dark { display: block; mix-blend-mode: screen; }
 .lp-nav { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; font-weight: 500; }
 .lp-nav > a { color: var(--muted); transition: color 0.15s; white-space: nowrap; }
 .lp-nav > a:hover, .lp-nav > a.active { color: var(--fg); font-weight: 600; }
-.lp-products-menu { position: relative; }
+.lp-products-menu { position: relative; flex-shrink: 0; }
 .lp-products-menu summary {
   list-style: none;
   cursor: pointer;
@@ -89,6 +89,8 @@ html[data-theme="dark"] .logo-dark { display: block; mix-blend-mode: screen; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
   user-select: none;
 }
 .lp-products-menu summary:hover { color: var(--fg); }

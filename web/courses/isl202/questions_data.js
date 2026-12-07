@@ -1,19 +1,6 @@
 window.ISL202_MCQS = [
   {
     "p": 1,
-    "q": "Basic principles of faith",
-    "o": [
-      "The fruits of faith",
-      "Faith in Allah",
-      "Faith in prophets",
-      "The life in the Hereafter"
-    ],
-    "a": 0,
-    "e": "Correct Answer: The fruits of faith. — Verified from ISL202 (Islamic Studies) solved past papers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "According to ISL202 Lesson 1, belief in Islam rests upon three fundamental principles: Tauheed, Risalat, and:",
     "o": [
       "Qiyas",

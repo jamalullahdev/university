@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS304 2. Classes, Lifecycle &amp; Modifiers</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,28 +18,28 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Classes, Objects &amp;</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Classes, Objects</tspan><tspan x="117" dy="13">&amp; Lifecycle</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
-        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Accessors &amp; this Pointer</text>
+        <text x="359" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="359" dy="0">Accessors &amp;</tspan><tspan x="359" dy="13">this Pointer</tspan></text>
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Static &amp; Dynamic Objects</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Static &amp;</tspan><tspan x="602" dy="13">Dynamic Objects</tspan></text>
       </svg>
       <div class="svg-caption">Figure 2.1 — CS304 2. Classes, Lifecycle &amp; Modifiers Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Classes, Objects &amp; Lifecycle</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Constructors, member initializer lists &amp; destructors</li><li>Deep vs shallow copy constructor</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Object-Orientation (OO) What is Object-Orientation? It is a technique in which we visualize our programming problems in the form of objects and their interactions as happens in real life.</p></div></div></details>
 <details class="topic-card" ><summary><span>Accessors &amp; this Pointer</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Getters/setters maintaining invariants</li><li>const member functions &amp; mutable</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Suppose we want to develop a fee collection system for a school for this we will need to find out related objects and their interactions as happens in real life. In this way we can say that object orientation makes it easier for us to solve our real world problems by thinking solution of the problem in terms of real world objects.</p></div></div></details>
 <details class="topic-card" ><summary><span>Static &amp; Dynamic Objects</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Static class variables shared across objects</li><li>Arrays of objects &amp; dynamic new/delete</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">So we can say that in our daily life everything can be taken as an object that behaves in a certain way and has certain attributes.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS304 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">In object orientation we move our concentration to objects in contrast to procedural paradigm in which we simply write our code in functions and call them in our main program.</p></div></details>
-<details class="topic-card"><summary><span>Official CS304 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">In the context of programming models are used to understand the problem before starting developing it. We make Object Oriented models showing several interacting objects to understand a system given to us for implementation.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: In object orientation we move our concentration</span></summary><div class="topic-body"><p style="margin:0;">In object orientation we move our concentration to objects in contrast to procedural paradigm in which we simply write our code in functions and call them in our main program.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: In the context of programming models are</span></summary><div class="topic-body"><p style="margin:0;">In the context of programming models are used to understand the problem before starting developing it. We make Object Oriented models showing several interacting objects to understand a system given to us for implementation.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS304 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What is meant by direct base class?</strong><br/><span>A direct base class is explicitly listed in a derived class&#x27;s header with a colon (:) class Child1:public Parent1 { // Here Parent1 is Direct Base Class of Child1 … };</span></li><li><strong>Object oriented Model?</strong><br/><span>Object oriented model show some interacting objects to understand a system given to us for execution. Advantages: I. It is easy to understand II. It can be easily develop because it is closer to real life.</span></li><li><strong>What problem(s) may occur when we copy objects without using deep copy constructor?</strong><br/><span>this pointers are not accessible for static member functions.</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS304 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What is meant by direct base class?</strong><br/><span>A direct base class is explicitly listed in a derived class&#x27;s header with a colon (:) class Child1:public Parent1 { // Here Parent1 is Direct Base Class of Child1 … };</span></li><li><strong>What problem(s) may occur when we copy objects without using deep copy constructor?</strong><br/><span>this pointers are not accessible for static member functions.</span></li><li><strong>Which operator can not be overloaded?</strong><br/><span>To convert from a user-defined class to a basic type, you would most likely use</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs304/phase1">&larr; Phase 1</a><a class="btn" href="/courses/cs304/phase3">Next: Phase 3 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs304/shell.js?v=7"></script>
+  <script src="/courses/cs304/shell.js?v=8"></script>
 </body>
 </html>

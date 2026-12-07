@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS403 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,7 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs403/shell.js?v=7"></script>
+  <script src="/courses/cs403/shell.js?v=8"></script>
   <script>
     const terms = [["ACID Properties", "Four transaction guarantees: Atomicity, Consistency, Isolation, and Durability."], ["BCNF (Boyce-Codd Normal Form)", "Strict normal form where every determinant of a functional dependency is a candidate key."], ["B+ Tree Index", "Balanced multi-way search tree storing pointers only at leaf nodes linked sequentially for fast range scans."], ["Candidate Key", "Minimal superkey uniquely identifying each tuple without redundant attributes."], ["Data Independence", "Capacity to change internal storage (physical) or conceptual structure (logical) without breaking user views."], ["Denormalization", "Intentional re-introduction of controlled redundancy to eliminate expensive joins in read-heavy queries."], ["Foreign Key", "Column referencing a candidate/primary key in another (or same) table to enforce referential integrity."], ["Functional Dependency (X -> Y)", "Constraint meaning attribute set X uniquely determines the value of Y."], ["Normalization", "Stepwise decomposition (1NF -> 2NF -> 3NF -> BCNF) removing redundancy and update anomalies."], ["Relational Algebra", "Procedural query formalism operating on relations using select, project, union, product, and join."], ["Serializability", "Correctness criterion ensuring concurrent execution yields the same outcome as some serial order."], ["SQL DDL vs DML", "DDL defines schema objects (CREATE, DROP); DML manipulates/queries rows (SELECT, INSERT, UPDATE)."], ["Two-Phase Locking (2PL)", "Protocol with growing (acquire locks) and shrinking (release locks) phases guaranteeing conflict serializability."], ["Weak Entity", "Entity lacking a key of its own, identified via a partial key and identifying owner relationship."], ["Write-Ahead Log (WAL)", "Rule forcing redo/undo log records to disk before dirty data pages are written."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

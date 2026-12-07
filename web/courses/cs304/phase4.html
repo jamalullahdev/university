@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS304 4. Inheritance &amp; Polymorphism</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -18,28 +18,28 @@
     <div class="svg-box">
       <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
-        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Public, Protected &amp;</text>
+        <text x="117" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="117" dy="0">Public, Protected</tspan><tspan x="117" dy="13">&amp; Private Inher.</tspan></text>
         <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
         <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
         <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
-        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Multiple Inheritance &amp;</text>
+        <text x="359" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="359" dy="0">Multiple Inheritance</tspan><tspan x="359" dy="13">&amp; Diamond</tspan></text>
         <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
         <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
         <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
-        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Virtual Functions &amp;</text>
+        <text x="602" y="42" text-anchor="middle" font-size="10" fill="#fff" font-weight="700"><tspan x="602" dy="0">Virtual Functions</tspan><tspan x="602" dy="13">&amp; Abstract Classes</tspan></text>
       </svg>
       <div class="svg-caption">Figure 4.1 — CS304 4. Inheritance &amp; Polymorphism Concept Progression</div>
     </div>
     <details class="topic-card" open><summary><span>Public, Protected &amp; Private Inher.</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Base access visibility rules in derived classes</li><li>Constructor/Destructor chaining order</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Reuse with Inheritance Main purpose of inheritance is reuse, we can easily add new classes by inheriting from existing classes.</p></div></div></details>
 <details class="topic-card" ><summary><span>Multiple Inheritance &amp; Diamond</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Ambiguity resolution via virtual base class</li><li>Function overriding vs overloading</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Add method behaviour is present in both base and derived classes but derived class behaviour is different in derived class. Derived class will not exhibit the behaviour of base class but it is overriding behaviour of base class with its own behaviour.</p></div></div></details>
 <details class="topic-card" ><summary><span>Virtual Functions &amp; Abstract Classes</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Dynamic dispatch (vptr / vtable)</li><li>Pure virtual = 0 &amp; Abstract interfaces</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">A class may need to override the default behaviour provided by its base class Derived class overrides the behaviour of its base class. Reasons for overriding Provide behaviour specific to a derived class (specialization) Extend the default behaviour (extension) Restrict the default behaviour (restriction) Improve performance It is used for the implementation of inheritance.</p></div></div></details>
-<details class="topic-card"><summary><span>Official CS304 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">In our examples we made classes for shape and person. These are abstract concepts and the classes we make against abstract concepts are called abstract classes. They are present at or near the top in the class hierarchy to present most generalized behaviour.</p></div></details>
-<details class="topic-card"><summary><span>Official CS304 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">Abstract and concrete classes, former is used to represent abstract concepts later is used to represent concrete concepts. Overriding derived classes override inherited classes (base classes) behaviour. Overriding is used for Specialization, Extention, Restriction, and Performance.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: In our examples we made classes for</span></summary><div class="topic-body"><p style="margin:0;">In our examples we made classes for shape and person. These are abstract concepts and the classes we make against abstract concepts are called abstract classes. They are present at or near the top in the class hierarchy to present most generalized behaviour.</p></div></details>
+<details class="topic-card"><summary><span>Concept Focus: Abstract and concrete classes, former is used</span></summary><div class="topic-body"><p style="margin:0;">Abstract and concrete classes, former is used to represent abstract concepts later is used to represent concrete concepts. Overriding derived classes override inherited classes (base classes) behaviour. Overriding is used for Specialization, Extention, Restriction, and Performance.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS304 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>When is a constructor called?</strong><br/><span>148. Associativity can be changed in operator overloading.</span></li><li><strong>Question No: 21 Which sentence clearly defines an object?</strong><br/><span>, which means if A declares B as its friend it does NOT mean that A can access private data of B. It only means that B can access all</span></li><li><strong>Question No: 3 What is true about function templates?</strong><br/><span>required to have more than one functions having exactly same functionality and implemented on different data types?</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS304 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What is interface give two real life examples?</strong><br/><span>Interface is a set of functions of an object that he wants to expose to other objects. Interface of a Car is set of these functions</span></li><li><strong>Friend functions increase „Programming bugs‟. What is your opinion?</strong><br/><span>Yes friend functions can increase programming bugs some time.</span></li><li><strong>Friend functions minimize &quot;Encapsulation&quot;, What is your opinion?</strong><br/><span>Friend functions minimize encapsulation as we can access private data of any class using friend functions, This can result in: Data vulnerability Programming bugs Tough debugging</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs304/phase3">&larr; Phase 3</a><a class="btn" href="/courses/cs304/phase5">Next: Phase 5 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs304/shell.js?v=7"></script>
+  <script src="/courses/cs304/shell.js?v=8"></script>
 </body>
 </html>

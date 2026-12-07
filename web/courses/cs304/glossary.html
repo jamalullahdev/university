@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS304 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,7 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs304/shell.js?v=7"></script>
+  <script src="/courses/cs304/shell.js?v=8"></script>
   <script>
     const terms = [["Abstract Class", "Class containing at least one pure virtual function (= 0) that cannot be instantiated directly."], ["Aggregation", "Weak 'has-a' relationship where the child object's lifetime is independent of the container."], ["Composition", "Strong 'has-a' ownership where part objects are created and destroyed along with the whole object."], ["Diamond Problem", "Multiple-inheritance ambiguity when two parent classes inherit from the same grandparent; solved with virtual inheritance."], ["Encapsulation", "Wrapping data and operating methods together while restricting direct external mutation via private/protected access."], ["Function Overriding", "Redefining a base class virtual method in a derived class with identical signature for runtime polymorphism."], ["Inheritance", "Mechanism allowing a derived class to reuse and extend attributes and behaviors of a base class."], ["Iterator", "Pointer-like STL abstraction providing uniform traversal across containers."], ["Polymorphism", "Ability for a base pointer/reference to invoke derived implementations dynamically via virtual tables."], ["Pure Virtual Function", "Method declared with '= 0' forcing concrete subclasses to supply an override."], ["Shallow vs Deep Copy", "Shallow copies raw pointer addresses (causing double-free bugs); deep copies duplicate the underlying heap data."], ["Static Member", "Class-wide variable or method shared among all instances rather than duplicated per object."], ["STL (Standard Template Library)", "C++ library of reusable generic containers, iterators, and algorithms."], ["Virtual Destructor", "Base-class destructor marked virtual so deleting via a base pointer runs the derived destructor safely."], ["Vtable (Virtual Table)", "Compiler-generated lookup table of function pointers enabling dynamic runtime dispatch."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

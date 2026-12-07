@@ -73,11 +73,14 @@
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   let sideHTML = `
-    <a class="brand" href="/">
-      <img class="brand-logo brand-logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
-      <img class="brand-logo brand-logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
-      <span class="brand-text">VU <span>PrepHub</span></span>
-    </a>`;
+    <div class="sidebar-head">
+      <a class="brand" href="/">
+        <img class="brand-logo brand-logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
+        <img class="brand-logo brand-logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
+        <span class="brand-text">VU <span>PrepHub</span></span>
+      </a>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+    </div>`;
 
   navGroups.forEach((g, idx) => {
     const hasActive = g.items.some(it => pathKey === it.key);
@@ -132,8 +135,8 @@
   mainArea.className = 'main-area';
 
   const crumbHtml = isDash
-    ? `VU PrepHub &nbsp;/&nbsp; Platform &nbsp;/&nbsp; <strong>Study Dashboard</strong>`
-    : `VU PrepHub &nbsp;/&nbsp; CS601 &nbsp;/&nbsp; <strong>${pageNames[pathKey] || 'Study'}</strong>`;
+    ? `<span class="crumb-prefix">VU PrepHub &nbsp;/&nbsp; </span>Platform &nbsp;/&nbsp; <strong>Study Dashboard</strong>`
+    : `<span class="crumb-prefix">VU PrepHub &nbsp;/&nbsp; </span>CS601 &nbsp;/&nbsp; <strong>${pageNames[pathKey] || 'Study'}</strong>`;
 
   const topbar = document.createElement('header');
   topbar.className = 'topbar';
@@ -159,9 +162,14 @@
   if (mainEl) mainArea.appendChild(mainEl);
   if (footerEl) mainArea.appendChild(footerEl);
 
+  const sideBackdrop = document.createElement('div');
+  sideBackdrop.className = 'sidebar-backdrop';
+  shell.appendChild(sideBackdrop);
   shell.appendChild(sidebar);
   shell.appendChild(mainArea);
   document.body.prepend(shell);
+  document.getElementById('sidebarCloseBtn')?.addEventListener('click', () => shell.classList.remove('mobile-open'));
+  sideBackdrop.addEventListener('click', () => shell.classList.remove('mobile-open'));
 
   const aiBackdrop = document.createElement('div');
   aiBackdrop.id = 'vuAiDrawer';
@@ -198,7 +206,7 @@
   if (!document.querySelector('script[src*="firebase-auth.js"]')) {
     const authScript = document.createElement('script');
     authScript.type = 'module';
-    authScript.src = '/firebase-auth.js?v=7';
+    authScript.src = '/firebase-auth.js?v=8';
     document.body.appendChild(authScript);
   }
 
