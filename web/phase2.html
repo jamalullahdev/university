@@ -34,9 +34,10 @@
     </div>
 
     <!-- LESSON 1 -->
-    <section class="card lesson">
-      <h2>Lesson 1: Analog &amp; Digital Signals + Sine Wave Anatomy</h2>
-      <div class="qa-block">
+    <details class="topic-card" open>
+      <summary>Analog &amp; Digital Signals + Sine Wave Anatomy</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>Data vs. Signals — Why Must Data Become a Signal?</h4>
         <p><strong>Analog Data</strong> refers to continuous information (like human voice or an analog clock with sweeping hands). <strong>Digital Data</strong> takes discrete values (like data in computer memory or a digital clock). Before any data can travel across a wire or air, it <strong>must be transformed into electromagnetic signals</strong>.<br/>
         • <strong>Analog Signal:</strong> Has <em>infinitely many levels</em> of intensity over time (smooth wave).<br/>
@@ -97,12 +98,14 @@
         <tr><td>1 nanosecond (ns) = 10<sup>&minus;9</sup> s</td><td>1 gigahertz (GHz) = 10<sup>9</sup> Hz</td></tr>
         <tr><td>1 picosecond (ps) = 10<sup>&minus;12</sup> s</td><td>1 terahertz (THz) = 10<sup>12</sup> Hz</td></tr>
       </table>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 2 -->
-    <section class="card lesson">
-      <h2>Lesson 2: Time/Frequency Domains, Bandwidth &amp; Baseband vs. Broadband</h2>
-      <ul>
+    <details class="topic-card">
+      <summary>Time/Frequency Domains, Bandwidth &amp; Baseband vs. Broadband</summary>
+      <div class="topic-body">
+        <ul>
         <li><strong>Time-Domain Plot:</strong> Shows instantaneous amplitude with respect to time (phase is visible, frequency is inferred).</li>
         <li><strong>Frequency-Domain Plot:</strong> Horizontal axis is <strong>Frequency</strong>; vertical axis is <strong>Peak Amplitude</strong>. A complete pure sine wave is drawn as a <strong>single vertical spike</strong> at its frequency <i>f</i>!</li>
         <li><strong>Zero &amp; Infinite Frequency:</strong> When a signal never changes (constant DC voltage), its frequency is <strong>0 Hz</strong> (if a component has <i>f</i> = 0, average amplitude &gt; 0). When a signal changes instantaneously (vertical jump), its frequency is <strong>infinite (&infin;)</strong>.</li>
@@ -116,12 +119,14 @@
           <br/>• <strong>Baseband Transmission:</strong> Sends a digital signal directly over a channel <em>without</em> changing it to an analog signal. Requires a <strong>low-pass channel</strong> (bandwidth starting near 0 Hz).
           <br/>• <strong>Broadband Transmission (Modulation):</strong> Converts the digital signal into an analog signal to send it over a <strong>band-pass channel</strong> (whose bandwidth does not start at 0 Hz).</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 3 -->
-    <section class="card lesson">
-      <h2>Lesson 3: Transmission Impairments ("A-D-N")</h2>
-      <p>Signals travel through imperfect media, causing three impairments ("<strong>A-D-N</strong>"):</p>
+    <details class="topic-card">
+      <summary>Transmission Impairments ("A-D-N")</summary>
+      <div class="topic-body">
+        <p>Signals travel through imperfect media, causing three impairments ("<strong>A-D-N</strong>"):</p>
       <div class="step-box">
         <div class="step-item">
           <strong>1. Attenuation (Energy Loss)</strong>
@@ -148,12 +153,14 @@
         <span class="eq">SNR<sub>dB</sub> = 10 log<sub>10</sub>(SNR)</span>
         <span class="eq">SNR = 10<sup>SNR<sub>dB</sub> / 10</sup></span>
       </div>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 4 -->
-    <section class="card lesson">
-      <h2>Lesson 4: Data Rate Limits (Nyquist &amp; Shannon) &amp; Performance</h2>
-      <div class="qa-block">
+    <details class="topic-card">
+      <summary>Data Rate Limits (Nyquist &amp; Shannon) &amp; Performance</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>What is the difference between Nyquist and Shannon?</h4>
         <p>Data rate depends on 3 things: available <strong>Bandwidth (<i>B</i>)</strong>, <strong>Signal Levels (<i>L</i>)</strong>, and <strong>Channel Quality (Noise / SNR)</strong>. <strong>Nyquist</strong> gives the theoretical max bit rate for an ideal <em>noiseless</em> channel. <strong>Shannon</strong> gives the theoretical maximum capacity (<i>C</i>) for a real <em>noisy</em> channel. In practice, engineers use <strong>Shannon</strong> to find the max capacity <i>C</i>, and then <strong>Nyquist</strong> to calculate how many signal levels <i>L</i> are needed!</p>
       </div>
@@ -180,7 +187,8 @@
         <span class="eq">Bandwidth-Delay Product (BDP) = Bandwidth &times; Delay</span>
       </div>
       <p><strong>What does BDP mean?</strong> It defines the <strong>maximum number of bits that can fill the communication link</strong> (pipe) at any given instant.</p>
-    </section>
+      </div>
+    </details>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
       <a class="btn btn-outline" href="phase1.html">&larr; Phase 1: Intro, Topologies &amp; OSI</a>

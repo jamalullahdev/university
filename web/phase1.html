@@ -46,9 +46,10 @@
     </div>
 
     <!-- LESSON 1 -->
-    <section class="card lesson">
-      <h2>Lesson 1: Data Communication, Protocols &amp; Characteristics</h2>
-      <div class="qa-block">
+    <details class="topic-card" open>
+      <summary>Data Communication, Protocols &amp; Characteristics</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>What is Data Communication?</h4>
         <p><strong>Telecommunication</strong> means communication at a distance (<em>tele</em> = Greek for "far"), such as telephony, telegraphy, and television. <strong>Data</strong> means information presented in whatever form is agreed upon by the parties creating and using it. <strong>Data Communication</strong> is the exchange of data between two devices via some form of transmission medium (a wire cable or wireless medium). For it to happen, devices must be part of a communication system made of both <strong>hardware</strong> (physical equipment) and <strong>software</strong> (programs).</p>
       </div>
@@ -94,12 +95,14 @@
         <tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, <strong>one at a time</strong></td><td>When one device sends, the other can only receive (Walkie-talkies). Entire capacity is taken over by whichever device is transmitting.</td></tr>
         <tr><td><strong>Full-Duplex</strong></td><td>Bidirectional <strong>simultaneously</strong></td><td>Both stations send and receive at the same time (Telephone network). Link capacity is shared between signals going in both directions.</td></tr>
       </table>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 2 -->
-    <section class="card lesson">
-      <h2>Lesson 2: Networks, Connections, Topologies &amp; Standards</h2>
-      <p><strong>Network:</strong> A set of devices (often called <em>nodes</em>) connected by communication links. A node can be a computer, printer, or any device capable of sending/receiving data.</p>
+    <details class="topic-card">
+      <summary>Networks, Connections, Topologies &amp; Standards</summary>
+      <div class="topic-body">
+        <p><strong>Network:</strong> A set of devices (often called <em>nodes</em>) connected by communication links. A node can be a computer, printer, or any device capable of sending/receiving data.</p>
       <p><strong>3 Network Criteria ("P-R-S"):</strong> <strong>P</strong>erformance (measured by <em>transit time</em> = travel time from A to B, and <em>response time</em> = time between inquiry and response; depends on number of users, medium, hardware, software), <strong>R</strong>eliability (frequency of failure, recovery time, catastrophe robustness), and <strong>S</strong>ecurity (protecting data from unauthorized access/damage and recovery policies).</p>
       <p><strong>Physical Structures (Types of Connection):</strong></p>
       <ul>
@@ -125,12 +128,14 @@
         <li><strong>De Jure Standards ("by law"):</strong> Standards legislated by an officially recognized body (e.g., IEEE 802.3 Ethernet, IETF RFCs).</li>
         <li><strong>Organizations:</strong> <strong>ISOC</strong> (Internet Society), <strong>IAB</strong> (Internet Architecture Board), <strong>IETF</strong> (develops Internet standards &amp; publishes <strong>RFCs</strong> — Request for Comments), <strong>IRTF</strong> (research), <strong>ICANN</strong> (domains &amp; IP addresses), <strong>ISO</strong>, <strong>ITU-T</strong>, <strong>IEEE</strong>, <strong>ANSI</strong>, <strong>EIA</strong>.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 3: PROTOCOL LAYERING & 7-LAYER ENCAPSULATION -->
-    <section class="card lesson">
-      <h2>Lesson 3: Protocol Layering, TCP/IP &amp; The 7-Layer Encapsulation System</h2>
-      <div class="qa-block">
+    <details class="topic-card">
+      <summary>Protocol Layering, TCP/IP &amp; The 7-Layer Encapsulation System</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>1. Why do we need Protocol Layering at all?</h4>
         <p>In <em>simple communication</em> (say, two devices on one short wire), one single protocol is enough. In <em>complex communication</em> (sending an email from Pakistan to a server in Germany over Wi-Fi, fiber cables, and 15 routers), there are too many tasks for one giant program. So we split communication into <strong>layers</strong>, where each layer has its own focused job and protocol.<br/>
         <strong>Handout Advantages of Protocol Layering:</strong> (1) <strong>Modularity</strong>, (2) <strong>Separation of Service &amp; Implementation</strong> (you can upgrade Wi-Fi hardware without rewriting your web browser), and (3) <strong>Reduced Complexity &amp; Cost</strong>. <strong>Disadvantages:</strong> <em>None really!</em></p>
@@ -194,7 +199,8 @@
         2) Some layers in OSI were not fully defined.<br/>
         3) The performance of TCP/IP was better than that of OSI.
       </div>
-    </section>
+      </div>
+    </details>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
       <a class="btn btn-outline" href="index.html">&larr; Back to Study Plan</a>

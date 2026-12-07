@@ -34,9 +34,10 @@
     </div>
 
     <!-- LESSON 1 -->
-    <section class="card lesson">
-      <h2>Lesson 1: Multiplexing &amp; Spread Spectrum</h2>
-      <div class="qa-block">
+    <details class="topic-card" open>
+      <summary>Multiplexing &amp; Spread Spectrum</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>Why do we need Multiplexing?</h4>
         <p>When a link (like an optical fiber or coaxial trunk) has far more bandwidth than one user needs, leaving it to a single user wastes capacity. <strong>Multiplexing</strong> is the set of techniques that allow simultaneous transmission of multiple signals across a single data link. A <strong>Multiplexer (MUX)</strong> combines <i>n</i> input lines into 1 link (many-to-one); a <strong>Demultiplexer (DEMUX)</strong> separates them back at the receiver (one-to-many).</p>
       </div>
@@ -65,12 +66,14 @@
       <p><strong>Spread Spectrum:</strong> Originally built for military security—adds redundancy to expand the signal bandwidth far beyond what is needed so it resists jamming and eavesdropping:<br/>
       • <strong>FHSS (Frequency Hopping Spread Spectrum):</strong> Transmitter rapidly hops across different carrier frequencies using a pseudorandom code sequence.<br/>
       • <strong>DSSS (Direct Sequence Spread Spectrum):</strong> Replaces each data bit with an <i>n</i>-bit <strong>chipping code</strong> (e.g., 11-bit Barker sequence).</p>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 2 -->
-    <section class="card lesson">
-      <h2>Lesson 2: Transmission Media — Layer 0</h2>
-      <p>Transmission media sit <strong>below the Physical Layer</strong> (often called <strong>Layer 0</strong>). They are divided into <strong>Guided (Wired)</strong> and <strong>Unguided (Wireless)</strong> media.</p>
+    <details class="topic-card">
+      <summary>Transmission Media — Layer 0</summary>
+      <div class="topic-body">
+        <p>Transmission media sit <strong>below the Physical Layer</strong> (often called <strong>Layer 0</strong>). They are divided into <strong>Guided (Wired)</strong> and <strong>Unguided (Wireless)</strong> media.</p>
 
       <h3>Guided Media (Wired Cables)</h3>
       <table>
@@ -88,12 +91,14 @@
         <tr><td><strong>Microwaves</strong></td><td>1 GHz – 300 GHz</td><td><strong>Unidirectional (Line-of-Sight)</strong></td><td>Requires aligned parabolic dish or horn antennas; affected by rain; used for cellular &amp; satellites.</td></tr>
         <tr><td><strong>Infrared</strong></td><td>300 GHz – 400 THz</td><td><strong>Line-of-Sight</strong> (short-range)</td><td><strong>Cannot penetrate walls</strong> (prevents interference between rooms); used in TV remotes &amp; IrDA (keyboards, mice, printers).</td></tr>
       </table>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 3 -->
-    <section class="card lesson">
-      <h2>Lesson 3: Switching &amp; Switch Structure</h2>
-      <div class="qa-block">
+    <details class="topic-card">
+      <summary>Switching &amp; Switch Structure</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>What is Switching?</h4>
         <p>A switched network consists of a series of interlinked nodes called <strong>switches</strong> that create temporary connections between two or more devices. There are three traditional methods: <strong>Circuit Switching</strong>, <strong>Packet Switching</strong> (Datagram &amp; Virtual-Circuit), and <strong>Message Switching</strong>.</p>
       </div>
@@ -108,7 +113,8 @@
         <li><strong>Space-Division Switch:</strong> Paths are separated physically in space (<strong>Crossbar switch</strong> requires <i>n</i> &times; <i>m</i> crosspoints; <strong>Multistage switch</strong> reduces crosspoints).</li>
         <li><strong>Time-Division Switch:</strong> Uses TDM inside the switch via a <strong>Time-Slot Interchange (TSI)</strong> unit (RAM + control unit) to reorder time slots.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
       <a class="btn btn-outline" href="phase3.html">&larr; Phase 3: Line Coding, PCM &amp; Mod</a>

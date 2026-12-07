@@ -34,9 +34,10 @@
     </div>
 
     <!-- LESSON 1 -->
-    <section class="card lesson">
-      <h2>Lesson 1: Digital-to-Digital Conversion — Line Coding</h2>
-      <div class="qa-block">
+    <details class="topic-card" open>
+      <summary>Digital-to-Digital Conversion — Line Coding</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>Why do we need Line Coding, and why do simple voltages fail?</h4>
         <p><strong>Line Coding</strong> is the process of converting digital data (<code>0</code>s and <code>1</code>s inside computer memory) into a digital signal (voltage pulses on a cable).<br/>
         If you naively send <code>+5V</code> for <code>1</code> and <code>0V</code> for <code>0</code>, two major problems happen when long runs of identical bits (like <code>00000000</code>) arrive:<br/>
@@ -83,12 +84,14 @@
         <tr><td><strong>Pseudoternary</strong></td><td>Opposite of AMI: <code>1</code> = 0V, <code>0</code>s alternate +<i>V</i> &amp; &minus;<i>V</i>.</td><td><strong>No</strong></td><td>No (long 1s)</td><td><i>B</i> = <i>N</i>/2.</td></tr>
         <tr><td><strong>2B1Q / 8B6T / MLT-3</strong></td><td><strong>2B1Q:</strong> 2 bits per 1 quaternary level. <strong>MLT-3:</strong> 3 levels (+,0,&minus;).</td><td>Low</td><td>Partial</td><td>2B1Q used in DSL; MLT-3 used in 100BASE-TX.</td></tr>
       </table>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 2 -->
-    <section class="card lesson">
-      <h2>Lesson 2: Block Coding &amp; Scrambling</h2>
-      <ul>
+    <details class="topic-card">
+      <summary>Block Coding &amp; Scrambling</summary>
+      <div class="topic-body">
+        <ul>
         <li><strong>Block Coding (<i>m</i>B/<i>n</i>B):</strong> Replaces a block of <i>m</i> bits with a slightly larger block of <i>n</i> bits (<i>n</i> &gt; <i>m</i>) to guarantee synchronization and add error detection.
           <br/>• <strong>4B/5B:</strong> Maps 4-bit groups to 5-bit groups (adds <strong>20% overhead</strong>) chosen so there are <strong>never more than 3 consecutive <code>0</code>s</strong>. Combined with NRZ-I in 100 Mbps Ethernet.
           <br/>• <strong>8B/10B:</strong> Maps 8 bits to 10 bits (25% overhead) for even better error detection.</li>
@@ -96,12 +99,14 @@
           <br/>• <strong>B8ZS (Bipolar with 8-Zero Substitution — North America):</strong> Replaces <strong>8 consecutive <code>0</code>s</strong> with <code>000VB0VB</code>.
           <br/>• <strong>HDB3 (High-Density Bipolar 3-Zero — Europe/Japan):</strong> Replaces <strong>4 consecutive <code>0</code>s</strong> with <code>000V</code> (if the number of nonzero pulses since the last substitution is <strong>odd</strong>) or <code>B00V</code> (if <strong>even</strong>).</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 3 -->
-    <section class="card lesson">
-      <h2>Lesson 3: Analog-to-Digital Conversion (PCM &amp; DM) + Transmission Modes</h2>
-      <div class="qa-block">
+    <details class="topic-card">
+      <summary>Analog-to-Digital Conversion (PCM &amp; DM) + Transmission Modes</summary>
+      <div class="topic-body">
+        <div class="qa-block">
         <h4>How does Pulse Code Modulation (PCM) convert voice into 0s and 1s?</h4>
         <p>PCM performs 3 exact steps:<br/>
         <strong>Step 1 — Sampling (PAM — Pulse Amplitude Modulation):</strong> Analog signal is sampled every <i>T<sub>s</sub></i> seconds. According to the <strong>Nyquist Sampling Theorem</strong>, the sampling rate must be at least <strong>twice</strong> the highest frequency in the signal:<br/>
@@ -124,12 +129,14 @@
           <br/>• <strong>Synchronous:</strong> Sends a continuous bit stream grouped into frames without start/stop bits; uses a shared clock or self-syncing encoding.
           <br/>• <strong>Isochronous:</strong> Guarantees fixed-rate delivery with zero uneven delay for real-time audio/video.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
     <!-- LESSON 4 -->
-    <section class="card lesson">
-      <h2>Lesson 4: Digital-to-Analog &amp; Analog-to-Analog Modulation</h2>
-      <p>At the physical layer, <strong>DTE</strong> (Data Terminal Equipment, e.g., your computer) generates raw data, and <strong>DCE</strong> (Data Circuit-Terminating Equipment, e.g., a modem) converts it into an analog signal by modifying a high-frequency sine wave called the <strong>Carrier Signal</strong>.</p>
+    <details class="topic-card">
+      <summary>Digital-to-Analog &amp; Analog-to-Analog Modulation</summary>
+      <div class="topic-body">
+        <p>At the physical layer, <strong>DTE</strong> (Data Terminal Equipment, e.g., your computer) generates raw data, and <strong>DCE</strong> (Data Circuit-Terminating Equipment, e.g., a modem) converts it into an analog signal by modifying a high-frequency sine wave called the <strong>Carrier Signal</strong>.</p>
       <table>
         <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth Formula &amp; Exam Facts</th></tr>
         <tr><td><strong>ASK</strong> (Amplitude Shift Keying)</td><td><strong>Amplitude</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. Binary ASK is called <strong>OOK (On-Off Keying)</strong>. Baud rate = Bit rate. Very susceptible to noise.</td></tr>
@@ -147,8 +154,8 @@
         • Point <code>(6, 0)</code>: X = 6, Y = 0 &rArr; Amplitude = &radic;(6<sup>2</sup> + 0<sup>2</sup>) = <strong>6</strong>, Phase = <strong>0&deg;</strong>.<br/>
         <em>Similarities between 4-QAM &amp; 8-QAM:</em> Both combine Amplitude + Phase modulation, have the same baud rate for a given signal rate, and both map bits to points on an I-Q constellation diagram.<br/>
         <em>PM vs. FM (5-Mark Question):</em> In <strong>FM</strong>, instantaneous frequency varies linearly with the message signal; in <strong>PM</strong>, the phase varies linearly with the message signal (equivalent to FM with the derivative of the signal). Both are angle-modulation schemes with better noise immunity than AM.</div></details>
-    
-    </section>
+      </div>
+    </details>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
       <a class="btn btn-outline" href="phase2.html">&larr; Phase 2: Signals &amp; Limits</a>
