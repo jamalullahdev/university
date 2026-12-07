@@ -38,11 +38,28 @@
       <summary>Analog &amp; Digital Signals + Sine Wave Anatomy</summary>
       <div class="topic-body">
         <div class="qa-block">
-        <h4>Data vs. Signals — Why Must Data Become a Signal?</h4>
-        <p><strong>Analog Data</strong> refers to continuous information (like human voice or an analog clock with sweeping hands). <strong>Digital Data</strong> takes discrete values (like data in computer memory or a digital clock). Before any data can travel across a wire or air, it <strong>must be transformed into electromagnetic signals</strong>.<br/>
-        • <strong>Analog Signal:</strong> Has <em>infinitely many levels</em> of intensity over time (smooth wave).<br/>
-        • <strong>Digital Signal:</strong> Has only a <em>limited number of defined values</em> (often just 0 and 1).<br/>
-        • <strong>Periodic Signal:</strong> Completes a pattern within a measurable time frame called a <strong>Period (<i>T</i>)</strong> and repeats identically. <strong>Nonperiodic (Aperiodic) Signal:</strong> Changes without repeating a pattern.</p>
+        <h4>Start From Zero: Data vs. Signals (Plain-English Foundation)</h4>
+        <p>Think of <strong>Data</strong> as the <em>meaningful information</em> you want to share (your voice, a text message, a photo), and a <strong>Signal</strong> as the <em>vehicle</em> (electricity, light, or radio wave) that actually carries it through a wire or air. Your voice cannot fly through a copper cable as sound—it must first become an electrical or light signal!<br/><br/>
+        • <strong>Analog Data:</strong> Smooth, continuous information (like human voice, room temperature, or a clock with sweeping hands).<br/>
+        • <strong>Digital Data:</strong> Discrete values stored as exact numbers (like <code>0</code>s and <code>1</code>s inside computer memory or a digital watch).<br/>
+        • <strong>Analog Signal:</strong> A smooth wave with <em>infinitely many voltage levels</em> over time.<br/>
+        • <strong>Digital Signal:</strong> A stepped square wave with only a <em>few fixed voltage levels</em> (often just <code>+V</code> and <code>0V</code>).<br/>
+        • <strong>Periodic vs. Nonperiodic:</strong> A <strong>Periodic Signal</strong> repeats the exact same pattern over and over (like a steady musical note); a <strong>Nonperiodic Signal</strong> keeps changing without repeating (like live speech or data).</p>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="114" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Analog Signal (Continuous Smooth Wave)</text>
+          <path d="M 30 74 Q 70 28, 110 74 T 190 74 T 270 74 T 330 74" fill="none" stroke="#275bb0" stroke-width="2.5"/>
+          <text x="180" y="109" text-anchor="middle" font-size="9.5" fill="#475569">Infinite values between +A and -A (voice, radio)</text>
+
+          <rect x="368" y="8" width="344" height="114" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Digital Signal (Discrete Fixed Levels)</text>
+          <polyline points="392,88 442,88 442,46 492,46 492,88 542,88 542,46 642,46 642,88 692,88" fill="none" stroke="#1f6b53" stroke-width="2.5"/>
+          <text x="540" y="109" text-anchor="middle" font-size="9.5" fill="#475569">Only fixed steps: 1 (+V) and 0 (0V)</text>
+        </svg>
+        <div class="svg-caption">Figure 2.0 — Analog Signal (Smooth) vs. Digital Signal (Discrete Steps)</div>
       </div>
 
       <h3>Understanding a Sine Wave (The Ferris Wheel Analogy)</h3>
@@ -83,10 +100,10 @@
           • 360&deg; (2&pi; rad): full cycle
         </div>
         <div class="step-item">
-          <strong>Wavelength (&lambda;)</strong>
-          Distance a simple signal travels in one period:<br/>
-          <span class="formula">&lambda; = <i>c</i> &times; <i>T</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>f</i></span></span></span><br/>
-          In vacuum, light speed <i>c</i> = 3 &times; 10<sup>8</sup> m/s.
+          <strong>Wavelength (&lambda;) &amp; Channel</strong>
+          <strong>What is Wavelength?</strong> Imagine ocean waves hitting a beach: the physical distance from one wave crest to the next crest is <strong>Wavelength (&lambda;)</strong>:<br/>
+          <span class="formula">&lambda; = <i>c</i> &times; <i>T</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>f</i></span></span></span> (light speed <i>c</i> = 3 &times; 10<sup>8</sup> m/s).<br/>
+          <strong>What is a Channel?</strong> The communication path (wire, fiber, or air) carrying the signal. A channel's <strong>Bandwidth</strong> is like highway lanes—wider bandwidth carries faster data!
         </div>
       </div>
 

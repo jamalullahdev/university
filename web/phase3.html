@@ -57,6 +57,16 @@
       </div>
       <p><strong>Engineering Goal:</strong> Maximize Data Rate (<i>N</i>) while minimizing Signal/Baud Rate (<i>S</i>) to save bandwidth.</p>
 
+      <div class="callout tip">
+        <strong>Start From Zero: What Do "Unipolar", "Polar", "Bipolar", and "NRZ" Mean?</strong><br/>
+        Before reading the table below, decode the 4 basic building-block words:<br/>
+        • <strong>Unipolar ("One Side"):</strong> Uses only <strong>one</strong> voltage side (<code>+V</code> and <code>0V</code>), like turning a flashlight ON and OFF.<br/>
+        • <strong>Polar ("Two Sides"):</strong> Uses <strong>both</strong> positive and negative voltages (<code>+V</code> and <code>&minus;V</code>), like flipping a battery.<br/>
+        • <strong>Bipolar ("Three Levels"):</strong> Uses <strong>three</strong> voltage levels (<code>+V</code>, <code>0V</code>, and <code>&minus;V</code>).<br/>
+        • <strong>NRZ (Non-Return to Zero):</strong> The voltage stays flat for the <em>entire</em> bit and never drops back to <code>0V</code> in the middle. (<strong>NRZ-L</strong> = the voltage <em>Level</em> decides 0 or 1; <strong>NRZ-I</strong> = a voltage <em>Inversion/flip</em> means 1, no flip means 0).<br/>
+        • <strong>RZ (Return to Zero):</strong> Drops back to <code>0V</code> halfway through every single bit so the receiver always sees a clock tick!
+      </div>
+
       <div class="svg-box">
         <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
           <text x="10" y="20" font-size="11" font-weight="700">Bits:</text>
@@ -91,6 +101,12 @@
     <details class="topic-card">
       <summary>Block Coding &amp; Scrambling</summary>
       <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: Why Do We Need Block Coding &amp; Scrambling?</strong><br/>
+          If a long string of <code>00000000</code> arrives on a wire, the receiver loses track of time (clock sync). We fix long flat runs in two ways:<br/>
+          • <strong>Block Coding:</strong> Swaps 4 bits for a slightly bigger 5-bit pattern that never has too many 0s in a row (costs 20% extra bits).<br/>
+          • <strong>Scrambling:</strong> Replaces long runs of 0s <em>on the fly</em> using special voltage pulses so we keep sync <strong>without</strong> adding extra bits!
+        </div>
         <ul>
         <li><strong>Block Coding (<i>m</i>B/<i>n</i>B):</strong> Replaces a block of <i>m</i> bits with a slightly larger block of <i>n</i> bits (<i>n</i> &gt; <i>m</i>) to guarantee synchronization and add error detection.
           <br/>• <strong>4B/5B:</strong> Maps 4-bit groups to 5-bit groups (adds <strong>20% overhead</strong>) chosen so there are <strong>never more than 3 consecutive <code>0</code>s</strong>. Combined with NRZ-I in 100 Mbps Ethernet.

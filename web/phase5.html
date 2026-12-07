@@ -30,6 +30,12 @@
     <details class="topic-card" open>
       <summary>1. Error Detection vs. Correction &amp; Framing</summary>
       <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: Why Do Framing and Error Control Exist?</strong><br/>
+          At Layer 1, a wire only carries an endless stream of <code>0</code>s and <code>1</code>s—the receiver wouldn't even know where one message ends and the next begins, or if lightning flipped a bit! Layer 2 (Data Link) solves both:<br/>
+          • <strong>Framing:</strong> Puts clear "Start" and "End" borders around each chunk of bits.<br/>
+          • <strong>Error Control:</strong> Adds a quick math check (like Parity, Checksum, or CRC) so the receiver immediately knows if a bit flipped during travel.
+        </div>
         <div class="qa-block">
         <h4>Error Detection vs. Error Correction (Exact Past-Paper Answer)</h4>
         <p>• <strong>Error Detection:</strong> We only check <em>if</em> any error occurred (Yes or No)—we don't care how many bits flipped or where. A single-bit error is treated the same as a burst error.<br/>
@@ -65,6 +71,12 @@
     <details class="topic-card">
       <summary>2. Media Access Control (MAC): Who Talks Next?</summary>
       <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: What Is MAC? (The Classroom Talking Analogy)</strong><br/>
+          If 30 students in a classroom all shout at the exact same time, nobody understands anything (a <strong>Collision</strong>!). A shared Wi-Fi channel or Ethernet wire has the same problem. <strong>MAC Protocols</strong> are simply the politeness rules:<br/>
+          • <strong>Random Access (ALOHA / CSMA):</strong> Listen first; if the room is quiet, speak! If two speak together, wait a random time and retry.<br/>
+          • <strong>Controlled Access (Polling / Token):</strong> A teacher calls on students one by one, or only the person holding the talking stick (Token) may speak.
+        </div>
         <p>When multiple computers share one wire or Wi-Fi channel, they need rules so their signals don't collide:</p>
       <table>
         <tr><th>Family</th><th>Protocols</th><th>How It Works &amp; Exam Facts</th></tr>

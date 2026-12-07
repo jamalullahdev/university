@@ -213,6 +213,18 @@
     <details class="topic-card">
       <summary>Protocol Layering, TCP/IP &amp; The 7-Layer Encapsulation System</summary>
       <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: What Are TCP/IP, OSI, and Encapsulation? (The Postal Letter Analogy)</strong><br/>
+          If you have never studied networking before, forget the jargon for 30 seconds and picture sending a <strong>physical letter</strong> from Lahore to your friend Ali in Karachi:<br/>
+          1. <strong>You write the letter</strong> (your message = <em>Application / Presentation / Session</em>).<br/>
+          2. <strong>You write "For Ali" on it</strong> so the right person inside the house opens it (<em>Transport Layer = Port Number</em>).<br/>
+          3. <strong>You put it in an envelope</strong> with the city &amp; house address (<em>Network Layer = IP Address</em>).<br/>
+          4. <strong>The post office puts it in a mailbag</strong> for the next truck hop (<em>Data Link Layer = Frame &amp; MAC Address</em>).<br/>
+          5. <strong>The truck drives down the highway</strong> (<em>Physical Layer = Raw Bits on wire/air</em>).<br/><br/>
+          • <strong>What is Encapsulation?</strong> Simply wrapping your message in envelopes <em>layer by layer</em> as it goes down the sender. <strong>Decapsulation</strong> is opening those envelopes one by one at the receiver.<br/>
+          • <strong>What is TCP/IP?</strong> It is the <strong>5-layer rulebook that the real Internet actually uses</strong> today. <strong>OSI</strong> is the <strong>7-layer classroom blueprint</strong> used to teach and compare every networking job cleanly.
+        </div>
+
         <div class="qa-block">
         <h4>1. Why do we need Protocol Layering at all?</h4>
         <p>In <em>simple communication</em> (say, two devices on one short wire), one single protocol is enough. In <em>complex communication</em> (sending an email from Pakistan to a server in Germany over Wi-Fi, fiber cables, and 15 routers), there are too many tasks for one giant program. So we split communication into <strong>layers</strong>, where each layer has its own focused job and protocol.<br/>

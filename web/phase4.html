@@ -37,6 +37,13 @@
     <details class="topic-card" open>
       <summary>Multiplexing &amp; Spread Spectrum</summary>
       <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: What Is Multiplexing? (The Multi-Lane Highway Analogy)</strong><br/>
+          Imagine a 10-lane highway where only 1 bicycle is riding—that wastes 9 lanes! A fiber-optic cable is like a super-highway that can carry thousands of phone calls or streams at once. <strong>Multiplexing</strong> simply means combining many slow signals onto one fast highway (at the <strong>MUX</strong>) and separating them back into individual signals at the other end (at the <strong>DEMUX</strong>):<br/>
+          • <strong>FDM:</strong> Give each user their own <em>frequency lane</em> (like FM radio stations).<br/>
+          • <strong>WDM:</strong> Give each user their own <em>color of light</em> inside glass fiber.<br/>
+          • <strong>TDM:</strong> Everyone uses the whole road, taking fast <em>time turns</em>!
+        </div>
         <div class="qa-block">
         <h4>Why do we need Multiplexing?</h4>
         <p>When a link (like an optical fiber or coaxial trunk) has far more bandwidth than one user needs, leaving it to a single user wastes capacity. <strong>Multiplexing</strong> is the set of techniques that allow simultaneous transmission of multiple signals across a single data link. A <strong>Multiplexer (MUX)</strong> combines <i>n</i> input lines into 1 link (many-to-one); a <strong>Demultiplexer (DEMUX)</strong> separates them back at the receiver (one-to-many).</p>
