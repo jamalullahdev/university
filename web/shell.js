@@ -50,11 +50,26 @@
   shell.className = 'shell';
   if (localStorage.getItem('vu_sidebar_collapsed') === '1') shell.classList.add('collapsed');
 
+  const head = document.head;
+  if (head && !head.querySelector('link[rel="icon"]')) {
+    const iconLight = document.createElement('link');
+    iconLight.rel = 'icon';
+    iconLight.media = '(prefers-color-scheme: light)';
+    iconLight.href = 'assets/logo-light.png';
+    const iconDark = document.createElement('link');
+    iconDark.rel = 'icon';
+    iconDark.media = '(prefers-color-scheme: dark)';
+    iconDark.href = 'assets/logo-dark.jpg';
+    head.appendChild(iconLight);
+    head.appendChild(iconDark);
+  }
+
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   let sideHTML = `
     <a class="brand" href="index.html">
-      <span class="brand-mark">VU</span>
+      <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
+      <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
       <span class="brand-text">VU <span>PrepHub</span></span>
     </a>`;
   navGroups.forEach((g, idx) => {
