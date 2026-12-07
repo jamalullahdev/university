@@ -26,7 +26,7 @@
     .h-app { background:#dbeafe; color:#1e40af; }
     .h-tr { background:#d1fae5; color:#065f46; }
     .h-net { background:#fef3c7; color:#92400e; }
-    .h-dl { background:#fee2e2; color:#991b1b; }
+    .h-dl { background:#e0ecfc; color:#144e89; }
     .d-pay { background:#f1f5f9; color:#0f172a; font-weight:700; }
   </style>
 </head>
@@ -34,11 +34,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html"><span class="brand-mark">VU</span><span>VU <span class="sub">PrepHub</span></span></a>
-      <nav class="nav">
+            <nav class="nav">
         <a href="index.html">Study Plan</a>
-        <a href="phases.html" class="active">Phases</a>
-        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="phases.html" class="active">Full Detailed</a>
+        <a href="fast-track.html">Short-Time Prep</a>
         <a href="glossary.html">Glossary</a>
+        <a href="cheatsheet.html">Formula Sheet</a>
         <a href="test.html">Exam Simulator</a>
       </nav>
     </div>
@@ -174,11 +175,11 @@
         <h4><span>Layer 4: Transport Layer</span> <span class="tag tag-tip">PDU: Segment / User Datagram · Port Address</span></h4>
         <p><strong>Work of this layer:</strong> Responsible for <strong>Process-to-Process delivery</strong> of the entire message! Why? An IP address gets a packet to your <em>computer</em>, but your computer is running Chrome, WhatsApp, and Zoom at the same time. The Transport Layer uses <strong>Port Numbers (Service-Point Addressing)</strong> to deliver the data to the exact app. It also handles <strong>Segmentation &amp; Reassembly</strong> (chopping a big message into numbered segments), <strong>Connection Control</strong> (TCP vs. UDP), and end-to-end <strong>Flow &amp; Error Control</strong>.</p>
       </div>
-      <div class="layer-card" style="border-left-color:#b45309;">
+      <div class="layer-card" style="border-left-color:#1e40af;">
         <h4><span>Layer 3: Network Layer</span> <span class="tag tag-imp">PDU: Packet / Datagram · IP Address</span></h4>
         <p><strong>Work of this layer:</strong> Responsible for <strong>Host-to-Host (Source-to-Destination) delivery</strong> across multiple connected networks. If two computers are on different networks separated by routers, Layer 3 handles <strong>Logical Addressing (IP Address)</strong> and <strong>Routing</strong> (choosing the best path through routers to reach the destination network).</p>
       </div>
-      <div class="layer-card" style="border-left-color:#b91c1c;">
+      <div class="layer-card" style="border-left-color:#255ea8;">
         <h4><span>Layer 2: Data Link Layer</span> <span class="tag tag-imp">PDU: Frame · MAC Address · Header + Trailer!</span></h4>
         <p><strong>Work of this layer:</strong> Responsible for <strong>Node-to-Node (Hop-to-Hop) delivery</strong> across a single physical link (e.g., from your laptop to your Wi-Fi router, then router to next router). It performs <strong>Framing</strong> (wrapping the Packet with a Header and Trailer), <strong>Physical Addressing (MAC Address)</strong>, hop-to-hop <strong>Flow Control</strong>, <strong>Error Control</strong> (using the Trailer), and <strong>Access Control</strong> (deciding who gets to talk on a shared cable).</p>
       </div>

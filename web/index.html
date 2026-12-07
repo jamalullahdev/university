@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — CS601 Data Communication Mastery</title>
+  <title>VU PrepHub — CS601 Data Communication Exam Mastery</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,9 +15,10 @@
       </a>
       <nav class="nav">
         <a href="index.html" class="active">Study Plan</a>
-        <a href="phases.html">Phases</a>
-        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="phases.html">Full Detailed</a>
+        <a href="fast-track.html">Short-Time Prep</a>
         <a href="glossary.html">Glossary</a>
+        <a href="cheatsheet.html">Formula Sheet</a>
         <a href="test.html">Exam Simulator</a>
       </nav>
     </div>
@@ -26,82 +27,52 @@
   <main class="container">
     <section class="hero">
       <div class="hero-kicker">Virtual University · CS601 Data Communication</div>
-      <h1>Structured Exam &amp; Concept Mastery</h1>
-      <p>Built from zero assuming no prior background—covering every concept tested across VU midterm handouts and past papers, organized into 5 clear learning phases plus an interactive exam simulator.</p>
+      <h1>Choose Your Exam Preparation Track</h1>
+      <p>Designed specifically for VU students preparing for midterms—whether you are starting from zero and need deep conceptual clarity, or revising rapidly right before your exam.</p>
       <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
       <small id="progressLabel" style="color:var(--muted)">0 of 5 phases completed</small>
     </section>
 
-    <section class="card" style="margin-bottom:20px;">
-      <h2>5-Phase Learning Architecture</h2>
-      <div class="svg-box">
-        <svg viewBox="0 0 940 110" width="100%" height="105" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/>
-            </marker>
-          </defs>
-          <rect x="8" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
-          <text x="92" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 1</text>
-          <text x="92" y="58" text-anchor="middle" font-size="11" fill="#374151">Foundations, Topologies</text>
-          <text x="92" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; 7-Layer OSI Model</text>
-
-          <line x1="176" y1="53" x2="196" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
-
-          <rect x="199" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
-          <text x="283" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 2</text>
-          <text x="283" y="58" text-anchor="middle" font-size="11" fill="#374151">Signals, Impairments</text>
-          <text x="283" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Channel Limits</text>
-
-          <line x1="367" y1="53" x2="387" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
-
-          <rect x="390" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
-          <text x="474" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 3</text>
-          <text x="474" y="58" text-anchor="middle" font-size="11" fill="#374151">Line Coding, PCM</text>
-          <text x="474" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Carrier Modulation</text>
-
-          <line x1="558" y1="53" x2="578" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
-
-          <rect x="581" y="16" width="168" height="74" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
-          <text x="665" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Phase 4</text>
-          <text x="665" y="58" text-anchor="middle" font-size="11" fill="#374151">Multiplexing, Media</text>
-          <text x="665" y="74" text-anchor="middle" font-size="11" fill="#374151">&amp; Network Switching</text>
-
-          <line x1="749" y1="53" x2="769" y2="53" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
-
-          <rect x="772" y="16" width="160" height="74" rx="5" fill="#fef2f2" stroke="#991b1b" stroke-width="1.2"/>
-          <text x="852" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Phase 5</text>
-          <text x="852" y="58" text-anchor="middle" font-size="11" fill="#374151">Error Control, MAC,</text>
-          <text x="852" y="74" text-anchor="middle" font-size="11" fill="#374151">LANs &amp; Devices</text>
-        </svg>
-      </div>
-    </section>
-
-    <div class="grid grid-2" style="margin-bottom:20px;">
+    <div class="grid grid-2" style="margin-bottom:22px;">
       <div class="card">
-        <h3>Exam Pattern &amp; Weightage</h3>
+        <span class="tag tag-accent">Category 1 · Deep Learning</span>
+        <h2 style="margin-top:10px;">Full Detailed Study (Zero to Hero)</h2>
+        <p style="color:var(--muted);">Step-by-step beginner explanations across 5 structured phases. Covers why each concept exists, visual diagrams, worked numericals, and every detail behind past-paper questions.</p>
+        <a class="btn" href="phases.html">Start Full Detailed Track &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tip">Category 2 · Rapid Revision</span>
+        <h2 style="margin-top:10px;">Comprehensive Short-Time Exam Prep</h2>
+        <p style="color:var(--muted);">Sequenced high-efficiency revision for students with limited time. Condenses all 5 phases into exact definitions, comparison tables, numerical traps, and direct past-paper triggers.</p>
+        <a class="btn" href="fast-track.html">Open Short-Time Prep &rarr;</a>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:22px;">
+      <div class="card">
+        <h3>Exam Format &amp; Weightage</h3>
         <table>
-          <tr><th>Component</th><th>Structure</th></tr>
-          <tr><td><strong>Duration &amp; Marks</strong></td><td>50 Minutes · 30 Marks</td></tr>
+          <tr><th>Component</th><th>Details</th></tr>
+          <tr><td><strong>Time &amp; Total Marks</strong></td><td>50 Minutes · 30 Marks</td></tr>
           <tr><td><strong>Objective Section</strong></td><td>18–22 MCQs (1 mark each) — heavily sourced from past papers</td></tr>
-          <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — crisp definitions &amp; short numericals</td></tr>
-          <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, modulation, OSI, Shannon/Nyquist</td></tr>
+          <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — crisp definitions &amp; quick numericals</td></tr>
+          <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, modulation, Shannon/Nyquist</td></tr>
         </table>
       </div>
       <div class="card">
-        <h3>Workspace Tools</h3>
-        <p style="color:var(--muted); margin-top:0;">Everything needed to go from zero knowledge to exam-ready:</p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <a class="btn" href="phases.html">1. Open 5-Phase Concept Lessons</a>
-          <a class="btn btn-outline" href="glossary.html">2. Search Complete 90+ Term Glossary</a>
-          <a class="btn btn-outline" href="cheatsheet.html">3. Open Printable Formula &amp; Mnemonic Sheet</a>
-          <a class="btn btn-outline" href="test.html">4. Launch VU Exam Simulator (206 MCQs + 90 Subjectives)</a>
+        <h3>Essential Study Tools</h3>
+        <p style="color:var(--muted); margin-top:0;">Pair either study category with these core exam tools:</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a class="btn btn-outline" href="glossary.html">Complete Glossary (90+ Terms, Devices &amp; Abbreviations)</a>
+          <a class="btn btn-outline" href="cheatsheet.html">Printable Formula &amp; Memory Sheet</a>
+          <a class="btn" href="test.html">Launch Exam Simulator (206 MCQs + 90 Subjectives)</a>
         </div>
       </div>
     </div>
 
     <section class="card">
-      <h2>Study Progress Tracker</h2>
+      <h2>5-Phase Mastery Checklist</h2>
       <div id="phaseList" class="grid grid-2"></div>
     </section>
   </main>
@@ -126,14 +97,15 @@
         if (saved[p.id]) done++;
         const div = document.createElement('div');
         div.className = 'card';
-        div.style.padding = '14px';
+        div.style.padding = '14px 16px';
+        div.style.boxShadow = 'none';
         div.innerHTML = `
           <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
             <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="margin-top:4px; transform:scale(1.1);" />
             <div>
               <strong>${p.title}</strong>
               <p style="margin:4px 0 8px; font-size:0.86rem; color:var(--muted);">${p.desc}</p>
-              <a href="${p.link}" style="font-size:0.84rem; color:var(--accent); text-decoration:none; font-weight:600;">Open Phase &rarr;</a>
+              <a href="${p.link}" style="font-size:0.84rem; color:var(--accent); text-decoration:none; font-weight:600;">Open Detailed Lesson &rarr;</a>
             </div>
           </label>`;
         container.appendChild(div);
