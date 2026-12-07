@@ -90,13 +90,10 @@ body {
   border-radius: 10px;
   object-fit: contain;
 }
+.brand-logo-light { mix-blend-mode: multiply; }
 .brand-logo-dark { display: none; }
 html[data-theme="dark"] .brand-logo-light { display: none; }
-html[data-theme="dark"] .brand-logo-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .brand-logo-light { display: none; }
-  html:not([data-theme="light"]) .brand-logo-dark { display: block; }
-}
+html[data-theme="dark"] .brand-logo-dark { display: block; mix-blend-mode: screen; }
 .brand-text span { color: var(--blue); }
 
 .nav-section-label {
