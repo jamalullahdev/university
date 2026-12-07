@@ -8,142 +8,189 @@
   <meta property="og:description" content="Master CS601, CS401, CS411, CS201, CS101, MGT101, ENG101 and 11 more VU courses from zero." />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://vu-prephub.web.app/" />
-  <title>VU PrepHub — Master Virtual University Courses From Zero</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <title>VU PrepHub — Calm, Structured Virtual University Exam Mastery</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
   <style>
-    .pub-nav { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #d8e2ef; position: sticky; top: 0; z-index: 50; }
-    .pub-nav-inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .pub-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    .pub-links a:not(.btn) { text-decoration: none; color: #475569; font-size: 0.9rem; font-weight: 600; }
-    .pub-links a:not(.btn):hover { color: #275bb0; }
-    .hero-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
-    @media (max-width: 900px) { .hero-wrap { grid-template-columns: 1fr; padding: 32px 18px 24px; } }
-    .hero-title { font-size: clamp(2rem, 3.8vw, 2.85rem); line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); margin: 10px 0 16px; font-weight: 700; }
-    .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.65; margin: 0 0 26px; max-width: 560px; }
-    .hero-preview { background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-float); padding: 18px; }
-    .sec-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    @media (max-width: 820px) { .feat-grid { grid-template-columns: 1fr; } }
-    .feat-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
-    .feat-card h3 { margin: 8px 0 8px; font-size: 1.05rem; color: var(--ink); }
-    .feat-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
-    .cta-band { background: #163250; color: #fff; border-radius: 22px; padding: 36px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    body { background: #f8fafd; color: #0f172a; }
+    .lp-header {
+      position: sticky; top: 12px; z-index: 60;
+      max-width: 1120px; margin: 14px auto 0; padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+      border: 1px solid #dce5f2; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .lp-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #0f172a; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .lp-brand span { color: #275bb0; }
+    .lp-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .lp-nav > a:not(.btn) { text-decoration: none; color: #475569; font-size: 0.88rem; font-weight: 600; }
+    .lp-nav > a:not(.btn):hover { color: #0f172a; }
+    .lp-products-menu { position: relative; }
+    .lp-products-menu summary { list-style: none; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: #475569; display: inline-flex; align-items: center; gap: 4px; }
+    .lp-products-menu summary::-webkit-details-marker { display: none; }
+    .lp-products-panel {
+      position: absolute; top: calc(100% + 14px); left: 0; width: 310px;
+      background: #ffffff; border: 1px solid #d8e2ef; border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14); padding: 10px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .lp-products-panel a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f172a; }
+    .lp-products-panel a:hover { background: #f1f5fb; }
+    .lp-products-panel strong { display: block; font-size: 0.85rem; }
+    .lp-products-panel small { display: block; font-size: 0.76rem; color: #64748b; }
+
+    .lp-hero { max-width: 900px; margin: 0 auto; padding: 56px 24px 28px; text-align: center; }
+    .lp-hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.2rem); line-height: 1.12; letter-spacing: -0.035em; color: #0f172a; margin: 12px 0 16px; font-weight: 700; }
+    .lp-hero p { font-size: 1.08rem; color: #475569; line-height: 1.65; margin: 0 auto 26px; max-width: 650px; }
+    .lp-hero-cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    /* Framed CRM-style Interactive Preview Window */
+    .cd-preview-frame {
+      max-width: 1060px; margin: 20px auto 48px; background: #ffffff;
+      border: 1px solid #d8e2ef; border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1); overflow: hidden;
+    }
+    .cd-preview-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; background: #f8fafd; border-bottom: 1px solid #e2e8f0;
+    }
+    .window-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .window-dots i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+    .cd-preview-body { display: grid; grid-template-columns: 220px 1fr; min-height: 300px; }
+    @media (max-width: 780px) { .cd-preview-body { grid-template-columns: 1fr; } .lp-header { border-radius: 18px; } }
+    .cd-preview-nav { border-right: 1px solid #e2e8f0; padding: 14px; background: #fbfcfe; display: flex; flex-direction: column; gap: 6px; }
+    .cd-preview-tab {
+      text-align: left; border: 0; background: transparent; padding: 9px 12px; border-radius: 10px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 600; color: #475569; cursor: pointer;
+    }
+    .cd-preview-tab.active { background: #e9f1fc; color: #1a4387; }
+    .cd-preview-stage { padding: 22px 26px; }
+
+    .lp-sec { max-width: 1080px; margin: 0 auto; padding: 36px 24px; }
+    .lp-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 820px) { .lp-3col { grid-template-columns: 1fr; } }
+    .lp-card { background: #fff; border: 1px solid #d8e2ef; border-radius: 16px; padding: 24px; }
+    .lp-card h3 { margin: 8px 0 8px; font-size: 1.04rem; color: #0f172a; }
+    .lp-card p { margin: 0; font-size: 0.9rem; color: #475569; line-height: 1.6; }
   </style>
 </head>
 <body>
-  <header class="pub-nav">
-    <div class="pub-nav-inner">
-      <a class="brand" href="index.html" style="padding:0;">
-        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
-        <span class="brand-text">VU <span>PrepHub</span></span>
-      </a>
-      <nav class="pub-links">
-        <a href="#features">Features</a>
-        <a href="catalog">Courses (18)</a>
-        <a href="pricing">Pricing</a>
-        <a href="login">Sign In</a>
-        <a class="btn" href="login" style="padding:8px 18px; color:#fff;">Get Started &rarr;</a>
-      </nav>
-    </div>
+  <header class="lp-header">
+    <a class="lp-brand" href="index.html">
+      <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
+      <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
+      <span>vuprephub<span>.</span></span>
+    </a>
+    <nav class="lp-nav" aria-label="Main navigation">
+      <details class="lp-products-menu">
+        <summary>Platform &#9662;</summary>
+        <div class="lp-products-panel">
+          <a href="catalog"><strong>18 VU Courses</strong><small>CS601, CS401, CS411, CS501, CS101–MGT101 &amp; Allied</small></a>
+          <a href="phases"><strong>4-Level Mind Maps</strong><small>NotebookLM-style interactive concept branches</small></a>
+          <a href="cheatsheet"><strong>Real-Time Cheat Sheets</strong><small>Live-searchable equations &amp; comparison tables</small></a>
+          <a href="test"><strong>Flexible Exam Simulator</strong><small>25/50/90 min or untimed practice + full bank</small></a>
+        </div>
+      </details>
+      <a href="catalog">Courses (18)</a>
+      <a href="pricing">Pricing</a>
+      <a href="login">Sign In</a>
+      <a class="btn" href="login" style="padding:8px 18px; color:#fff;">Get Started &rarr;</a>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-wrap">
-    <div>
+  <main>
+    <section class="lp-hero">
       <div class="eyebrow">Virtual University Exam &amp; Concept Platform</div>
-      <h1 class="hero-title">Understand Every VU Subject From Zero. Walk Into Exams Ready.</h1>
-      <p class="hero-sub">Stop drowning in scattered 400-page PDFs and unverified past-paper files. VU PrepHub structures official handouts into plain-English phases, architectural diagrams, interactive 4-level Mind Maps, and flexible exam simulators.</p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
-        <a class="btn" href="login" style="padding:12px 22px; font-size:0.95rem;">Start 3-Step Enrollment &rarr;</a>
-        <a class="btn btn-outline" href="catalog" style="padding:12px 20px; font-size:0.95rem;">Explore 18 Courses</a>
+      <h1>One calm study workspace for every Virtual University course.</h1>
+      <p>Replace scattered 400-page PDFs and unverified past-paper files with beginner-first explanations, architectural SVG diagrams, 4-level branched Mind Maps, and flexible exam simulators.</p>
+      <div class="lp-hero-cta">
+        <a class="btn" href="login" style="padding:12px 24px; font-size:0.95rem;">Start 3-Step Enrollment &rarr;</a>
+        <a class="btn btn-outline" href="catalog" style="padding:12px 22px; font-size:0.95rem;">Browse 18 Courses</a>
       </div>
-      <p style="font-size:0.84rem; color:var(--muted); margin:0;">End-of-Session Offer: <strong>PKR 400</strong> (1–3 courses) · <strong>PKR 500</strong> (4 courses, 50% off) · +PKR 200/extra</p>
-    </div>
+    </section>
 
-    <div class="hero-preview">
-      <svg viewBox="0 0 420 270" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="404" height="254" rx="14" fill="#f8fafd" stroke="#d8e2ef"/>
-        <rect x="22" y="22" width="120" height="32" rx="16" fill="#163250"/>
-        <text x="82" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">VU Course Root</text>
-
-        <path d="M 142 38 C 175 38, 175 88, 206 88" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
-        <path d="M 142 38 C 175 38, 175 152, 206 152" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
-        <path d="M 142 38 C 175 38, 175 216, 206 216" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
-
-        <rect x="206" y="70" width="190" height="36" rx="18" fill="#eaf1fc" stroke="#bfd4f4"/>
-        <text x="301" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#163250">1. Beginner-First Phases + SVGs</text>
-
-        <rect x="206" y="134" width="190" height="36" rx="18" fill="#eef6f2" stroke="#b7dccd"/>
-        <text x="301" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#164e3d">2. 4-Level Branched Mind Map</text>
-
-        <rect x="206" y="198" width="190" height="36" rx="18" fill="#fff" stroke="#cbd5e1"/>
-        <text x="301" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">3. Verified Bank &amp; Flex Timer</text>
-      </svg>
-    </div>
-  </section>
-
-  <!-- 3-Column Feature Section -->
-  <section class="sec-wrap" id="features">
-    <div style="margin-bottom:22px;">
-      <div class="eyebrow">Why VU PrepHub</div>
-      <h2 style="margin:4px 0 0; font-size:1.65rem; color:var(--ink);">Built Around How Students Actually Learn</h2>
-    </div>
-    <div class="feat-grid">
-      <div class="feat-card">
-        <div class="eyebrow">01 · Zero Assumptions</div>
-        <h3>Plain-English Base First</h3>
-        <p>Every concept starts with a real-world analogy and decodes technical terms before introducing equations, diagrams, or exam tables.</p>
+    <!-- Interactive CRM-Style Workspace Preview -->
+    <section class="cd-preview-frame" aria-label="Interactive study workspace preview">
+      <div class="cd-preview-head">
+        <div class="window-dots"><i></i><i></i><i></i><strong style="margin-left:8px; font-size:0.84rem; color:#0f172a;">VU PrepHub Workspace Preview</strong></div>
+        <small style="color:#64748b; font-size:0.78rem;">Interactive sample · Click tabs on left</small>
       </div>
-      <div class="feat-card">
-        <div class="eyebrow">02 · Visual Clarity</div>
-        <h3>SVGs &amp; 4-Level Mind Maps</h3>
-        <p>Layer stacks, waveforms, CPU registers, and protocol flows are drawn as clean architectural SVGs alongside interactive branched Mind Maps.</p>
+      <div class="cd-preview-body">
+        <div class="cd-preview-nav">
+          <button type="button" class="cd-preview-tab active" data-pane="paneNotes">Phase Notes + SVGs</button>
+          <button type="button" class="cd-preview-tab" data-pane="paneMind">4-Level Mind Map</button>
+          <button type="button" class="cd-preview-tab" data-pane="paneExam">Flexible Exam Portal</button>
+        </div>
+        <div class="cd-preview-stage" id="previewStage"></div>
       </div>
-      <div class="feat-card">
-        <div class="eyebrow">03 · 100% Exam Coverage</div>
-        <h3>Verified Banks &amp; Sideboxes</h3>
-        <p>Every past-paper question is cross-checked against the syllabus, covered via Past-Paper Sideboxes, and open for full-bank practice.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ Section -->
-  <section class="sec-wrap" style="padding-top:12px;">
-    <div style="margin-bottom:18px;">
-      <div class="eyebrow">Common Questions</div>
-      <h2 style="margin:4px 0 0; font-size:1.5rem; color:var(--ink);">Frequently Asked Questions</h2>
-    </div>
-    <details class="faq-item" open>
-      <summary><span>Which Virtual University courses are included?</span></summary>
-      <div class="faq-body">18 high-enrollment courses are structured and ready: CS601, CS401, CS411, CS501, CS101, CS201, CS301, CS302, CS304, CS403, CS604, CS610, ENG101, ENG201, MTH101, MGT101, PAK301, and ISL202.</div>
-    </details>
-    <details class="faq-item">
-      <summary><span>How does the End-of-Session Pricing work?</span></summary>
-      <div class="faq-body">1 to 3 subjects cost PKR 400 flat. Selecting 4 subjects unlocks the End-of-Session Bundle for PKR 500 (50% off PKR 1,000), and each additional subject beyond 4 is PKR 200.</div>
-    </details>
-    <details class="faq-item">
-      <summary><span>Can I preview the study workspace before enrolling?</span></summary>
-      <div class="faq-body">Yes — you can explore the CS601 workspace and browse all 18 courses in the catalog anytime.</div>
-    </details>
-  </section>
-
-  <!-- Bottom CTA -->
-  <section class="sec-wrap">
-    <div class="cta-band">
-      <div>
-        <h2 style="margin:0 0 6px; font-size:1.45rem; color:#fff;">Ready to start preparing smarter?</h2>
-        <p style="margin:0; color:#cbd5e1; font-size:0.94rem;">Create your email account, pick your semester courses, and start studying in under 2 minutes.</p>
+    <section class="lp-sec">
+      <div style="text-align:center; margin-bottom:26px;">
+        <div class="eyebrow">Designed for Complete Beginners</div>
+        <h2 style="margin:4px 0 0; font-size:1.7rem; color:#0f172a;">Zero skipped handout topics. Zero AI slop.</h2>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn" href="login" style="background:#fff; color:#163250;">Create Account &rarr;</a>
-        <a class="btn btn-outline" href="dashboard" style="border-color:rgba(255,255,255,0.35); color:#fff;">Open Study Dashboard</a>
+      <div class="lp-3col">
+        <div class="lp-card">
+          <div class="eyebrow">01 · Start From Zero</div>
+          <h3>Analogies Before Formulas</h3>
+          <p>Every topic begins with a real-world analogy and decodes technical acronyms before diving into equations and exam tables.</p>
+        </div>
+        <div class="lp-card">
+          <div class="eyebrow">02 · Visualize Everything</div>
+          <h3>SVGs &amp; Branched Trees</h3>
+          <p>OSI stacks, waveforms, CPU registers, and protocol flows are drawn clearly alongside 4-level NotebookLM-style Mind Maps.</p>
+        </div>
+        <div class="lp-card">
+          <div class="eyebrow">03 · 100% Exam Audited</div>
+          <h3>Past-Paper Sideboxes</h3>
+          <p>Every past-paper question is cross-checked against the curriculum and answered clearly inside the full exposed question bank.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery · <a href="catalog">Courses</a> · <a href="pricing">Pricing</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms</a> · <a href="account-deletion">Account Deletion</a></footer>
+    <section class="lp-sec" style="padding-top:10px;">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="eyebrow">Transparent Pricing</div>
+        <h2 style="margin:4px 0 0; font-size:1.55rem; color:#0f172a;">PKR 400 Starter · PKR 500 4-Subject Bundle</h2>
+      </div>
+      <div class="lp-3col" style="grid-template-columns:repeat(2,minmax(0,1fr)); max-width:820px; margin:0 auto;">
+        <div class="lp-card">
+          <div class="eyebrow">1–3 Subjects</div>
+          <h3>PKR 400 Flat</h3>
+          <p>Pick any 1, 2, or 3 VU courses with full phases, diagrams, cheat sheets, and exam simulators.</p>
+        </div>
+        <div class="lp-card" style="border-color:#275bb0;">
+          <div class="eyebrow">4-Subject End-of-Session Offer</div>
+          <h3><span style="text-decoration:line-through; color:#64748b; font-weight:500;">PKR 1,000</span> PKR 500</h3>
+          <p>Any 4 subjects for PKR 500 (50% off). Add extra subjects anytime for PKR 200 each.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:24px;">
+        <a class="btn" href="login" style="padding:11px 24px;">Create Account &amp; Choose Courses &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>VU PrepHub · <a href="catalog">Courses (18)</a> · <a href="pricing">Pricing</a> · <a href="dashboard">Study Dashboard</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms</a> · <a href="account-deletion">Account Deletion</a></footer>
+
+  <script>
+    const panes = {
+      paneNotes: `<div class="eyebrow">CS601 · Phase 1 Sample</div><h3 style="margin:4px 0 8px;">Postal Letter Analogy &rarr; 7-Layer OSI</h3><p style="color:#475569; font-size:0.9rem; margin:0 0 12px;">Every topic starts with plain-English intuition, followed by clean HTML equations, architectural SVG diagrams, and Past-Paper Sideboxes.</p><a class="open-pill" href="phase1">Preview CS601 Phase 1 &rarr;</a>`,
+      paneMind: `<div class="eyebrow">Interactive 4-Level Tree</div><h3 style="margin:4px 0 8px;">Course &rarr; Phase &rarr; Topic &rarr; Exam Detail</h3><p style="color:#475569; font-size:0.9rem; margin:0 0 12px;">Click any branch node to expand or collapse deeper sub-topics with curved Bezier connectors—just like Google NotebookLM.</p><a class="open-pill" href="phases">Open CS601 Mind Map &rarr;</a>`,
+      paneExam: `<div class="eyebrow">Audited Question Bank</div><h3 style="margin:4px 0 8px;">Flexible Timer (25 / 50 / 90 Min or Untimed)</h3><p style="color:#475569; font-size:0.9rem; margin:0 0 12px;">Simulate real VULMS exams with a Question Navigator Grid or study the entire exposed MCQ and Subjective bank with detailed explanations.</p><a class="open-pill" href="test">Launch CS601 Exam Portal &rarr;</a>`
+    };
+    const stage = document.getElementById('previewStage');
+    function showPane(k) { stage.innerHTML = panes[k]; }
+    document.querySelectorAll('.cd-preview-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cd-preview-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        showPane(btn.dataset.pane);
+      });
+    });
+    showPane('paneNotes');
+  </script>
 </body>
 </html>
