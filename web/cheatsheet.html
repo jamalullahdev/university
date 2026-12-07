@@ -25,7 +25,7 @@
       <div>
         <span class="badge badge-imp">High-Yield Exam Reference</span>
         <h1>CS601 Master Cheat Sheet</h1>
-        <p>Every mnemonic, formula, unit conversion, and exam trap on one printable page.</p>
+        <p>Every mnemonic, equation, unit conversion, and exam trap on one printable page.</p>
       </div>
       <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
     </section>
@@ -38,7 +38,7 @@
         <tr><td><strong>4 Effectiveness</strong></td><td><strong>"DAT-J"</strong></td><td>Delivery, Accuracy, Timeliness, Jitter</td></tr>
         <tr><td><strong>3 Protocol Elements</strong></td><td><strong>"S-S-T"</strong></td><td>Syntax, Semantics, Timing</td></tr>
         <tr><td><strong>3 Network Criteria</strong></td><td><strong>"P-R-S"</strong></td><td>Performance, Reliability, Security</td></tr>
-        <tr><td><strong>OSI 7 Layers (1→7)</strong></td><td><strong>"Please Do Not Throw Sausage Pizza Away"</strong></td><td>Physical, Data Link, Network, Transport, Session, Presentation, Application</td></tr>
+        <tr><td><strong>OSI 7 Layers (1&rarr;7)</strong></td><td><strong>"Please Do Not Throw Sausage Pizza Away"</strong></td><td>Physical, Data Link, Network, Transport, Session, Presentation, Application</td></tr>
         <tr><td><strong>3 Impairments</strong></td><td><strong>"A-D-N"</strong></td><td>Attenuation, Distortion, Noise</td></tr>
         <tr><td><strong>4 Noise Types</strong></td><td><strong>"T-I-C-I"</strong></td><td>Thermal, Induced, Crosstalk, Impulse</td></tr>
         <tr><td><strong>FDM Hierarchy</strong></td><td><strong>"G-S-M-J"</strong></td><td>Group (12), Supergroup (60), Mastergroup (600), Jumbogroup (3600)</td></tr>
@@ -48,18 +48,18 @@
     <section class="card" style="margin-bottom:18px;">
       <h2>2. Complete Midterm Formula Sheet <span class="badge badge-imp">Memorize</span></h2>
       <table>
-        <tr><th>Topic</th><th>Formula</th><th>Exam Trap / Unit</th></tr>
-        <tr><td><strong>Mesh Links &amp; Ports</strong></td><td class="formula">Links = n(n-1)/2 | Ports = n-1</td><td>Full-duplex links</td></tr>
-        <tr><td><strong>Period &amp; Frequency</strong></td><td class="formula">T = 1/f | f = 1/T</td><td>T in sec, f in Hz</td></tr>
-        <tr><td><strong>Wavelength</strong></td><td class="formula">λ = c * T = c / f</td><td>c = 3 × 10^8 m/s (vacuum)</td></tr>
-        <tr><td><strong>Bandwidth</strong></td><td class="formula">B = f_high - f_low</td><td>Hz (analog) or bps (modem/digital)</td></tr>
-        <tr><td><strong>Decibel (dB)</strong></td><td class="formula">dB = 10 log10(P2 / P1)</td><td>Negative = loss; Positive = gain</td></tr>
-        <tr><td><strong>SNR &amp; SNR_dB</strong></td><td class="formula">SNR = P_sig / P_noise | SNR = 10^(SNR_dB/10)</td><td>Convert dB to ratio before Shannon!</td></tr>
-        <tr><td><strong>Nyquist (Noiseless)</strong></td><td class="formula">BitRate = 2 * B * log2(L)</td><td>L = signal levels</td></tr>
-        <tr><td><strong>Shannon (Noisy)</strong></td><td class="formula">C = B * log2(1 + SNR)</td><td>Theoretical max capacity (bps)</td></tr>
-        <tr><td><strong>Latency &amp; BDP</strong></td><td class="formula">t_p = Dist/Speed | t_t = Size/BW | BDP = BW * Delay</td><td>BDP = max bits filling link</td></tr>
-        <tr><td><strong>Baud Rate</strong></td><td class="formula">S = c * N * (1 / r), r = log2(L)</td><td>avg c = 1/2; ASK: baud = bit rate</td></tr>
-        <tr><td><strong>PCM Sampling</strong></td><td class="formula">f_s ≥ 2 * f_max | BitRate = f_s * n_b</td><td>n_b = log2(L) bits/sample</td></tr>
+        <tr><th>Topic</th><th>Equation</th><th>Exam Trap / Unit</th></tr>
+        <tr><td><strong>Mesh Links &amp; Ports</strong></td><td class="formula">Links = <span class="frac"><span class="num"><i>n</i>(<i>n</i> &minus; 1)</span><span class="den">2</span></span> &nbsp;|&nbsp; Ports = <i>n</i> &minus; 1</td><td>Full-duplex links (Simplex = <i>n</i>(<i>n</i> &minus; 1))</td></tr>
+        <tr><td><strong>Period &amp; Frequency</strong></td><td class="formula"><i>T</i> = <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span> &nbsp;|&nbsp; <i>f</i> = <span class="frac"><span class="num">1</span><span class="den"><i>T</i></span></span></td><td><i>T</i> in sec, <i>f</i> in Hz</td></tr>
+        <tr><td><strong>Wavelength</strong></td><td class="formula">&lambda; = <i>c</i> &times; <i>T</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>f</i></span></span></td><td><i>c</i> = 3 &times; 10<sup>8</sup> m/s (vacuum)</td></tr>
+        <tr><td><strong>Bandwidth</strong></td><td class="formula"><i>B</i> = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub></td><td>Hz (analog) or bps (modem/digital)</td></tr>
+        <tr><td><strong>Decibel (dB)</strong></td><td class="formula">dB = 10 log<sub>10</sub>(<span class="frac"><span class="num"><i>P</i><sub>2</sub></span><span class="den"><i>P</i><sub>1</sub></span></span>)</td><td>Negative = loss (&minus;3 dB = half); Positive = gain</td></tr>
+        <tr><td><strong>SNR &amp; SNR<sub>dB</sub></strong></td><td class="formula">SNR = <span class="frac"><span class="num"><i>P</i><sub>sig</sub></span><span class="den"><i>P</i><sub>noise</sub></span></span> &nbsp;|&nbsp; SNR = 10<sup>SNR<sub>dB</sub> / 10</sup></td><td>Convert dB to ratio before Shannon!</td></tr>
+        <tr><td><strong>Nyquist (Noiseless)</strong></td><td class="formula">BitRate = 2 &times; <i>B</i> &times; log<sub>2</sub>(<i>L</i>)</td><td><i>L</i> = signal levels</td></tr>
+        <tr><td><strong>Shannon (Noisy)</strong></td><td class="formula"><i>C</i> = <i>B</i> &times; log<sub>2</sub>(1 + SNR)</td><td>Theoretical max capacity (bps)</td></tr>
+        <tr><td><strong>Latency &amp; BDP</strong></td><td class="formula"><i>t<sub>p</sub></i> = <span class="frac"><span class="num">Dist</span><span class="den">Speed</span></span> &nbsp;|&nbsp; <i>t<sub>t</sub></i> = <span class="frac"><span class="num">Size</span><span class="den">BW</span></span> &nbsp;|&nbsp; BDP = BW &times; Delay</td><td>BDP = max bits filling link</td></tr>
+        <tr><td><strong>Baud Rate</strong></td><td class="formula"><i>S</i> = <i>c</i> &times; <i>N</i> &times; <span class="frac"><span class="num">1</span><span class="den"><i>r</i></span></span>, &nbsp; <i>r</i> = log<sub>2</sub>(<i>L</i>)</td><td>avg <i>c</i> = 1/2; ASK: baud = bit rate</td></tr>
+        <tr><td><strong>PCM Sampling</strong></td><td class="formula"><i>f<sub>s</sub></i> &ge; 2 &times; <i>f</i><sub>max</sub> &nbsp;|&nbsp; BitRate = <i>f<sub>s</sub></i> &times; <i>n<sub>b</sub></i></td><td><i>n<sub>b</sub></i> = log<sub>2</sub>(<i>L</i>) bits/sample</td></tr>
       </table>
     </section>
 
@@ -68,10 +68,10 @@
         <h3>3. Unit Conversion Ladder</h3>
         <table>
           <tr><th>Time</th><th>Frequency</th></tr>
-          <tr><td>1 ms = 10^-3 s</td><td>1 kHz = 10^3 Hz</td></tr>
-          <tr><td>1 μs = 10^-6 s</td><td>1 MHz = 10^6 Hz</td></tr>
-          <tr><td>1 ns = 10^-9 s</td><td>1 GHz = 10^9 Hz</td></tr>
-          <tr><td>1 ps = 10^-12 s</td><td>1 THz = 10^12 Hz</td></tr>
+          <tr><td>1 ms = 10<sup>&minus;3</sup> s</td><td>1 kHz = 10<sup>3</sup> Hz</td></tr>
+          <tr><td>1 &mu;s = 10<sup>&minus;6</sup> s</td><td>1 MHz = 10<sup>6</sup> Hz</td></tr>
+          <tr><td>1 ns = 10<sup>&minus;9</sup> s</td><td>1 GHz = 10<sup>9</sup> Hz</td></tr>
+          <tr><td>1 ps = 10<sup>&minus;12</sup> s</td><td>1 THz = 10<sup>12</sup> Hz</td></tr>
         </table>
       </div>
       <div class="card">
@@ -82,6 +82,7 @@
           <li><strong>Manchester:</strong> mid-bit transition; <strong>No DC component</strong>.</li>
           <li><strong>QAM:</strong> varies <strong>Amplitude + Phase</strong>.</li>
           <li><strong>Radio waves:</strong> omnidirectional; <strong>Microwaves/IR:</strong> line-of-sight.</li>
+          <li><strong>Data Link Layer:</strong> ONLY layer adding both Header and Trailer.</li>
         </ul>
       </div>
     </div>

@@ -8,8 +8,8 @@
   <style>
     .lesson { margin-bottom: 24px; }
     .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
-    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.95rem; }
-    .qa-block p { margin:0; font-size:0.92rem; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.96rem; }
+    .qa-block p { margin:0; font-size:0.93rem; }
     .phase-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
     .phase-nav a { text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--muted); font-weight:600; font-size:0.88rem; }
     .phase-nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -41,26 +41,33 @@
     </div>
 
     <section class="hero">
-      <span class="badge badge-blue">Phase 3 · Modules 054–088 · Zero-to-Hero</span>
-      <h1>Turning Bits into Waves &amp; Voice into Bits</h1>
-      <p>Learn why raw `0`s and `1`s fail on a wire, how every line-coding scheme fixes synchronization, how microphones convert sound to binary (PCM), and how modems encode bits into radio waves.</p>
+      <span class="badge badge-blue">Phase 3 · Modules 054–088 · Full Textbook Depth</span>
+      <h1>Digital &amp; Analog Conversions: Line Coding, PCM &amp; Modulation</h1>
+      <p>Complete step-by-step explanations of how bits become wire voltages, how analog voice becomes binary bits, and how bits modulate carrier waves.</p>
     </section>
 
     <!-- LESSON 1 -->
     <section class="card lesson">
-      <h2>Lesson 1: Why Line Coding Exists &amp; Bit Rate vs. Baud Rate <span class="badge badge-imp">Important</span></h2>
+      <h2>Lesson 1: Digital-to-Digital Conversion — Line Coding (Modules 054–060) <span class="badge badge-imp">Important</span></h2>
       <div class="qa-block">
-        <h4>What is Line Coding, and why not just send +5V for 1 and 0V for 0?</h4>
-        <p><strong>Line Coding</strong> is converting digital data (<code>0</code>s and <code>1</code>s) into a digital voltage signal on a wire. If you simply send <code>0V</code> for <code>0</code> and <code>+5V</code> for <code>1</code> (<strong>Unipolar NRZ</strong>), two disasters happen when you send a long string like <code>00000000</code>:<br/>
-        1) <strong>Loss of Synchronization:</strong> With no voltage changes, the receiver's clock drifts—it can't tell if 7 zeros or 8 zeros just passed!<br/>
-        2) <strong>Baseline Wandering (DC Component):</strong> Long flat voltages create a constant DC current that cannot pass through transformers or certain cables.</p>
+        <h4>Why do we need Line Coding, and why do simple voltages fail?</h4>
+        <p><strong>Line Coding</strong> is the process of converting digital data (<code>0</code>s and <code>1</code>s inside computer memory) into a digital signal (voltage pulses on a cable).<br/>
+        If you naively send <code>+5V</code> for <code>1</code> and <code>0V</code> for <code>0</code>, two major problems happen when long runs of identical bits (like <code>00000000</code>) arrive:<br/>
+        <strong>1. Loss of Synchronization:</strong> If the receiver's internal clock is slightly faster or slower than the sender's, a flat line with no voltage transitions makes it impossible to count how many bits passed!<br/>
+        <strong>2. Baseline Wandering &amp; DC Component:</strong> A receiver tracks the running average voltage (the <em>baseline</em>) to tell <code>0</code> from <code>1</code>. Long flat runs drift that baseline away and create low-frequency (DC) energy that cannot pass through transformers or certain media.</p>
       </div>
-      <p><strong>Data Rate ($N$) vs. Signal / Baud Rate ($S$):</strong></p>
+
+      <h3>Data Rate (<i>N</i>) vs. Signal / Baud Rate (<i>S</i>)</h3>
       <ul>
-        <li><strong>Data Element (Bit):</strong> The smallest piece of information. <strong>Data Rate ($N$)</strong> is bits per second (bps).</li>
-        <li><strong>Signal Element:</strong> The shortest pulse on the wire. <strong>Signal / Baud Rate ($S$)</strong> is signal elements per second (baud).</li>
-        <li><strong>Formula:</strong> <span class="formula">S = c * N / r</span> where <span class="formula">r = log2(L)</span> (bits per signal element) and <span class="formula">c</span> is the case factor (average <span class="formula">c = 1/2</span>). Goal: <strong>High $N$</strong> (fast data) and <strong>Low $S$</strong> (less bandwidth).</li>
+        <li><strong>Data Element (Bit):</strong> Smallest entity representing information. <strong>Data Rate (<i>N</i>)</strong> = bits per second (bps).</li>
+        <li><strong>Signal Element:</strong> Shortest unit of a digital signal (carries <i>r</i> data elements). <strong>Signal / Baud Rate (<i>S</i>)</strong> = signal elements per second (baud).</li>
       </ul>
+      <div class="eq-box">
+        <span class="eq"><i>S</i> = <i>c</i> &times; <i>N</i> &times; <span class="frac"><span class="num">1</span><span class="den"><i>r</i></span></span></span>
+        <span class="eq"><i>r</i> = log<sub>2</sub>(<i>L</i>)</span>
+        <span class="eq">0 &le; <i>c</i> &le; 1 (average <i>c</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>)</span>
+      </div>
+      <p><strong>Engineering Goal:</strong> Maximize Data Rate (<i>N</i>) while minimizing Signal/Baud Rate (<i>S</i>) to save bandwidth.</p>
 
       <div class="svg-box">
         <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
@@ -77,64 +84,81 @@
         </svg>
       </div>
 
-      <h3>All Line Coding Schemes Compared</h3>
       <table>
-        <tr><th>Scheme</th><th>How It Works</th><th>Why Engineers Use/Avoid It</th></tr>
-        <tr><td><strong>NRZ-L</strong> (Level)</td><td>Voltage level = bit (`0` = +V, `1` = -V)</td><td>Simple, but loses sync on long runs of `0`s or `1`s.</td></tr>
-        <tr><td><strong>NRZ-I</strong> (Invert)</td><td><strong>Flip voltage</strong> on `1`; <strong>no change</strong> on `0`</td><td>Superior to NRZ-L because `1`s always keep the clock synced.</td></tr>
-        <tr><td><strong>Polar RZ</strong></td><td>Uses 3 levels (+, 0, -); returns to `0V` mid-bit</td><td>Self-syncing, but needs <strong>2 signal changes per bit</strong> (doubles bandwidth!).</td></tr>
-        <tr><td><strong>Manchester</strong> <span class="badge badge-imp">Exam</span></td><td>Always transitions mid-bit: `0` = High→Low, `1` = Low→High</td><td>Zero DC + self-syncing! Used in <strong>10Mbps Ethernet (IEEE 802.3)</strong>.</td></tr>
-        <tr><td><strong>Diff. Manchester</strong></td><td>Mid-bit transition; `0` = flip at <em>start</em>, `1` = no flip at <em>start</em></td><td>Used in <strong>Token Ring (IEEE 802.5)</strong>.</td></tr>
-        <tr><td><strong>Bipolar AMI</strong></td><td>`0` = 0V; `1`s <strong>alternate</strong> +V and -V</td><td>Zero DC component! (<strong>Pseudoternary</strong> is the opposite: `1`=0V, `0`=alt ±V).</td></tr>
-        <tr><td><strong>2B1Q / MLT-3</strong></td><td><strong>2B1Q:</strong> 2 bits per 1 level (DSL). <strong>MLT-3:</strong> 3 levels (+,0,-)</td><td>MLT-3 is used in 100BASE-TX Fast Ethernet.</td></tr>
+        <tr><th>Category &amp; Scheme</th><th>Voltage Rule</th><th>DC Component?</th><th>Self-Sync?</th><th>Bandwidth &amp; Standard</th></tr>
+        <tr><td><strong>Unipolar NRZ</strong></td><td>Uses only 1 polarity: <code>1</code> = +<i>V</i>, <code>0</code> = 0V.</td><td>Yes (high)</td><td>No</td><td>Obsolete; high power &amp; baseline wander.</td></tr>
+        <tr><td><strong>Polar NRZ-L</strong></td><td>Voltage <strong>level</strong> determines bit (<code>0</code> = +<i>V</i>, <code>1</code> = &minus;<i>V</i>).</td><td>Yes</td><td>No</td><td><i>B</i> = <i>N</i>/2; suffers on long runs of 0s or 1s.</td></tr>
+        <tr><td><strong>Polar NRZ-I</strong></td><td><strong>Inversion</strong> (flip) represents <code>1</code>; no change represents <code>0</code>.</td><td>Yes</td><td>On 1s only</td><td><i>B</i> = <i>N</i>/2; superior to NRZ-L (used with 4B/5B).</td></tr>
+        <tr><td><strong>Polar RZ</strong></td><td>Uses 3 levels (+, 0, &minus;); returns to 0V <strong>mid-bit</strong>.</td><td>No</td><td><strong>Yes</strong></td><td><i>B</i> = <i>N</i> (requires <strong>2 signal changes/bit</strong> &rarr; double BW).</td></tr>
+        <tr><td><strong>Manchester</strong> <span class="badge badge-imp">Exam</span></td><td>Always transitions mid-bit: <code>0</code> = High&rarr;Low, <code>1</code> = Low&rarr;High.</td><td><strong>No</strong></td><td><strong>Yes</strong></td><td><i>B</i> = <i>N</i>; used in <strong>10 Mbps Ethernet (IEEE 802.3)</strong>.</td></tr>
+        <tr><td><strong>Diff. Manchester</strong></td><td>Mid-bit transition always; <code>0</code> = flip at <em>start</em>, <code>1</code> = no flip at <em>start</em>.</td><td><strong>No</strong></td><td><strong>Yes</strong></td><td><i>B</i> = <i>N</i>; used in <strong>Token Ring (IEEE 802.5)</strong>.</td></tr>
+        <tr><td><strong>Bipolar AMI</strong></td><td>Uses 3 levels (+, 0, &minus;): <code>0</code> = 0V, <code>1</code>s alternate +<i>V</i> &amp; &minus;<i>V</i>.</td><td><strong>No</strong></td><td>No (long 0s)</td><td><i>B</i> = <i>N</i>/2; simple error detection if alternation breaks.</td></tr>
+        <tr><td><strong>Pseudoternary</strong></td><td>Opposite of AMI: <code>1</code> = 0V, <code>0</code>s alternate +<i>V</i> &amp; &minus;<i>V</i>.</td><td><strong>No</strong></td><td>No (long 1s)</td><td><i>B</i> = <i>N</i>/2.</td></tr>
+        <tr><td><strong>2B1Q / 8B6T / MLT-3</strong></td><td><strong>2B1Q:</strong> 2 bits per 1 quaternary level. <strong>MLT-3:</strong> 3 levels (+,0,&minus;).</td><td>Low</td><td>Partial</td><td>2B1Q used in DSL; MLT-3 used in 100BASE-TX.</td></tr>
       </table>
     </section>
 
     <!-- LESSON 2 -->
     <section class="card lesson">
-      <h2>Lesson 2: Block Coding &amp; Scrambling (B8ZS &amp; HDB3) <span class="badge badge-imp">Important</span></h2>
+      <h2>Lesson 2: Block Coding &amp; Scrambling (Modules 061–066) <span class="badge badge-imp">Important</span></h2>
       <ul>
-        <li><strong>Block Coding (4B/5B):</strong> Instead of sending 4 bits directly, replace every 4 bits with a special 5-bit code (adds 20% overhead) chosen so there are <strong>never more than 3 consecutive <code>0</code>s</strong>. Used with NRZ-I in 100Mbps Ethernet!</li>
-        <li><strong>Scrambling (No Extra Bandwidth!):</strong> Fixes long runs of `0`s in Bipolar AMI by replacing zeros with intentional "rule-breaking" pulses (<strong>V = Violation</strong>, same polarity as previous `1`; <strong>B = Bipolar</strong>, opposite polarity):
-          <br/>• <strong>B8ZS (North America):</strong> Replaces <strong>8 consecutive `0`s</strong> with <code>000VB0VB</code>.
-          <br/>• <strong>HDB3 (Europe/Japan):</strong> Replaces <strong>4 consecutive `0`s</strong> with <code>000V</code> (if nonzero pulses since last substitution is <strong>odd</strong>) or <code>B00V</code> (if <strong>even</strong>).</li>
+        <li><strong>Block Coding (<i>m</i>B/<i>n</i>B):</strong> Replaces a block of <i>m</i> bits with a slightly larger block of <i>n</i> bits (<i>n</i> &gt; <i>m</i>) to guarantee synchronization and add error detection.
+          <br/>• <strong>4B/5B:</strong> Maps 4-bit groups to 5-bit groups (adds <strong>20% overhead</strong>) chosen so there are <strong>never more than 3 consecutive <code>0</code>s</strong>. Combined with NRZ-I in 100 Mbps Ethernet.
+          <br/>• <strong>8B/10B:</strong> Maps 8 bits to 10 bits (25% overhead) for even better error detection.</li>
+        <li><strong>Scrambling (Fixes Long Zeros WITHOUT Increasing Bandwidth!):</strong> Bipolar AMI loses sync during long runs of <code>0</code>s. Scrambling replaces specific strings of zeros with combinations containing intentional <strong>Violation pulses (V)</strong> (same polarity as previous nonzero pulse) and <strong>Bipolar pulses (B)</strong> (normal opposite polarity):
+          <br/>• <strong>B8ZS (Bipolar with 8-Zero Substitution — North America):</strong> Replaces <strong>8 consecutive <code>0</code>s</strong> with <code>000VB0VB</code>.
+          <br/>• <strong>HDB3 (High-Density Bipolar 3-Zero — Europe/Japan):</strong> Replaces <strong>4 consecutive <code>0</code>s</strong> with <code>000V</code> (if the number of nonzero pulses since the last substitution is <strong>odd</strong>) or <code>B00V</code> (if <strong>even</strong>).</li>
       </ul>
     </section>
 
     <!-- LESSON 3 -->
     <section class="card lesson">
-      <h2>Lesson 3: Analog-to-Digital (PCM) &amp; Transmission Modes <span class="badge badge-imp">Important</span></h2>
+      <h2>Lesson 3: Analog-to-Digital Conversion (PCM &amp; DM) + Transmission Modes (Modules 067–075) <span class="badge badge-imp">Important</span></h2>
       <div class="qa-block">
-        <h4>How does a microphone turn your smooth voice into 1s and 0s? (PCM)</h4>
-        <p><strong>Pulse Code Modulation (PCM)</strong> does it in 3 steps:<br/>
-        <strong>1. Sampling (PAM):</strong> Takes snapshots of the voice wave every $T_s$ seconds. By the <strong>Nyquist Sampling Theorem</strong>, you must sample at least <strong>twice</strong> the highest frequency (<span class="formula">f_s ≥ 2 × f_max</span>). For human voice ($4\text{ kHz}$), $f_s = 8,000\text{ samples/sec}$.<br/>
-        <strong>2. Quantization:</strong> Rounds each snapshot to the nearest discrete voltage level (say, 256 levels = 8 bits/sample).<br/>
-        <strong>3. Encoding:</strong> Converts each level into binary (<span class="formula">BitRate = 8,000 × 8 = 64 kbps</span>).</p>
+        <h4>How does Pulse Code Modulation (PCM) convert voice into 0s and 1s?</h4>
+        <p>PCM performs 3 exact steps:<br/>
+        <strong>Step 1 — Sampling (PAM — Pulse Amplitude Modulation):</strong> Analog signal is sampled every <i>T<sub>s</sub></i> seconds. According to the <strong>Nyquist Sampling Theorem</strong>, the sampling rate must be at least <strong>twice</strong> the highest frequency in the signal:<br/>
+        <span class="formula"><i>f<sub>s</sub></i> &ge; 2 &times; <i>f</i><sub>max</sub></span>.<br/>
+        <strong>Step 2 — Quantization:</strong> Each sampled amplitude is rounded to the nearest value among <i>L</i> discrete levels (causing tiny rounding difference called <em>quantization error</em>).<br/>
+        <strong>Step 3 — Encoding:</strong> Each quantized level is converted into an <i>n<sub>b</sub></i>-bit binary word, where <span class="formula"><i>n<sub>b</sub></i> = log<sub>2</sub>(<i>L</i>)</span>.</p>
       </div>
-      <p><strong>Delta Modulation (DM):</strong> Simpler alternative—sends only <strong>1 bit per sample</strong> (`1` if signal goes up, `0` if down). Can suffer from <em>slope overload</em> (signal changes too fast) or <em>granular noise</em>.</p>
-      <p><strong>Parallel vs. Serial Modes:</strong> <strong>Parallel</strong> uses $n$ wires (fast, short distance). <strong>Serial</strong> uses 1 wire: <strong>Asynchronous</strong> wraps each byte with a Start bit (`0`) and Stop bit (`1`); <strong>Synchronous</strong> sends a continuous framed stream with a shared clock; <strong>Isochronous</strong> guarantees fixed-rate delivery for live audio/video.</p>
+      <div class="eq-box">
+        <span class="eq"><i>f<sub>s</sub></i> &ge; 2 &times; <i>f</i><sub>max</sub></span>
+        <span class="eq">PCM Bit Rate = <i>f<sub>s</sub></i> &times; <i>n<sub>b</sub></i></span>
+        <span class="eq"><strong>Voice Example:</strong> <i>f</i><sub>max</sub> = 4000 Hz &rArr; <i>f<sub>s</sub></i> = 8000 samples/s &times; 8 bits = <strong>64 kbps</strong></span>
+      </div>
+      <p><strong>Delta Modulation (DM):</strong> Simpler than PCM—instead of sending <i>n<sub>b</sub></i> bits per sample, DM compares each sample with the previous one and sends only <strong>1 bit</strong> (<code>1</code> if the signal went up, <code>0</code> if down). Can suffer from <em>slope overload</em> (signal rises too fast) or <em>granular noise</em> (signal is flat).</p>
+
+      <h3>Parallel vs. Serial Transmission</h3>
+      <ul>
+        <li><strong>Parallel Transmission:</strong> Sends <i>n</i> bits simultaneously over <i>n</i> wires (fast, expensive, used only for short distances like inside a PC due to wire skew).</li>
+        <li><strong>Serial Transmission:</strong> Sends 1 bit at a time over 1 wire (cheaper, long distance):
+          <br/>• <strong>Asynchronous:</strong> Sends 1 byte at a time, wrapped with a <strong>Start bit (0)</strong> and <strong>Stop bit(s) (1)</strong>; idle line stays at <code>1</code>. No shared clock needed.
+          <br/>• <strong>Synchronous:</strong> Sends a continuous bit stream grouped into frames without start/stop bits; uses a shared clock or self-syncing encoding.
+          <br/>• <strong>Isochronous:</strong> Guarantees fixed-rate delivery with zero uneven delay for real-time audio/video.</li>
+      </ul>
     </section>
 
     <!-- LESSON 4 -->
     <section class="card lesson">
-      <h2>Lesson 4: Digital-to-Analog &amp; Analog-to-Analog Modulation <span class="badge badge-imp">Important</span></h2>
-      <div class="qa-block">
-        <h4>The Flashlight Across a Lake Analogy (ASK, FSK, PSK, QAM)</h4>
-        <p>To send `0`s and `1`s over air or phone lines (band-pass channels), your modem (<strong>DCE</strong> — Data Circuit-Terminating Equipment, taking data from your PC = <strong>DTE</strong>) modifies a high-frequency <strong>Carrier Signal</strong>:</p>
-      </div>
+      <h2>Lesson 4: Digital-to-Analog &amp; Analog-to-Analog Modulation (Modules 076–088) <span class="badge badge-imp">Important</span></h2>
+      <p>At the physical layer, <strong>DTE</strong> (Data Terminal Equipment, e.g., your computer) generates raw data, and <strong>DCE</strong> (Data Circuit-Terminating Equipment, e.g., a modem) converts it into an analog signal by modifying a high-frequency sine wave called the <strong>Carrier Signal</strong>.</p>
       <table>
-        <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth &amp; Key Exam Facts</th></tr>
-        <tr><td><strong>ASK</strong></td><td><strong>Amplitude</strong> (brightness)</td><td><span class="formula">B = (1+d)S</span>. Simple (OOK = On-Off Keying), baud = bit rate, very sensitive to noise.</td></tr>
-        <tr><td><strong>FSK</strong></td><td><strong>Frequency</strong> (blink speed)</td><td><span class="formula">B = (1+d)S + 2Δf</span>. Less noise-sensitive than ASK, uses more bandwidth.</td></tr>
-        <tr><td><strong>PSK</strong></td><td><strong>Phase</strong> (timing shift)</td><td><strong>BPSK</strong> = 2 phases (1 bit/baud); <strong>QPSK</strong> = 4 phases (2 bits/baud).</td></tr>
-        <tr><td><strong>QAM</strong> <span class="badge badge-imp">Exam</span></td><td><strong>Amplitude + Phase</strong></td><td>Most efficient! <strong>16-QAM</strong> = 4 bits/baud; <strong>64-QAM</strong> = 6 bits/baud. Shown on a <strong>Constellation Diagram</strong> (X = In-phase $I$, Y = Quadrature $Q$).</td></tr>
+        <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth Formula &amp; Exam Facts</th></tr>
+        <tr><td><strong>ASK</strong> (Amplitude Shift Keying)</td><td><strong>Amplitude</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. Binary ASK is called <strong>OOK (On-Off Keying)</strong>. Baud rate = Bit rate. Very susceptible to noise.</td></tr>
+        <tr><td><strong>FSK</strong> (Frequency Shift Keying)</td><td><strong>Frequency</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i> + 2&Delta;<i>f</i></span>. Less susceptible to noise than ASK, needs wider bandwidth.</td></tr>
+        <tr><td><strong>PSK</strong> (Phase Shift Keying)</td><td><strong>Phase</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. <strong>BPSK</strong> uses 2 phases (1 bit/baud); <strong>QPSK</strong> uses 4 phases (2 bits/baud).</td></tr>
+        <tr><td><strong>QAM</strong> <span class="badge badge-imp">Exam</span></td><td><strong>Amplitude + Phase</strong></td><td>Most bandwidth-efficient! <strong>16-QAM</strong> = 4 bits/baud; <strong>64-QAM</strong> = 6 bits/baud. Represented on a <strong>Constellation Diagram</strong> (X-axis = In-phase <i>I</i>, Y-axis = Quadrature <i>Q</i>).</td></tr>
       </table>
-      <p><strong>Analog-to-Analog (Radio Broadcasting):</strong> <strong>AM</strong> ($530–1700\text{ kHz}$, $B_{\text{AM}} = 2 B_{\text{sig}}$), <strong>FM</strong> ($88–108\text{ MHz}$, $B_{\text{FM}} = 2(1+\beta)B_{\text{sig}}$), and <strong>PM</strong>.</p>
+      <p><strong>Analog-to-Analog Conversion (Radio Broadcasting):</strong> Used to shift low-frequency voice/music onto higher carrier frequencies:<br/>
+      • <strong>AM (Amplitude Modulation):</strong> 530–1700 kHz; <span class="formula"><i>B</i><sub>AM</sub> = 2 &times; <i>B</i><sub>signal</sub></span>.<br/>
+      • <strong>FM (Frequency Modulation):</strong> 88–108 MHz; <span class="formula"><i>B</i><sub>FM</sub> = 2(1 + &beta;) &times; <i>B</i><sub>signal</sub></span> (less noise, stereo quality).<br/>
+      • <strong>PM (Phase Modulation):</strong> Carrier phase varies proportionally to the modulating signal amplitude.</p>
     </section>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
-      <a class="btn btn-outline" href="phase2.html">← Phase 2: Signals &amp; Limits</a>
-      <a class="btn" href="phase4.html">Next: Phase 4 (MUX, Media &amp; Switching) →</a>
+      <a class="btn btn-outline" href="phase2.html">&larr; Phase 2: Signals &amp; Limits</a>
+      <a class="btn" href="phase4.html">Next: Phase 4 (MUX, Media &amp; Switching) &rarr;</a>
     </div>
   </main>
 

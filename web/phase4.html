@@ -8,8 +8,8 @@
   <style>
     .lesson { margin-bottom: 24px; }
     .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
-    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.95rem; }
-    .qa-block p { margin:0; font-size:0.92rem; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.96rem; }
+    .qa-block p { margin:0; font-size:0.93rem; }
     .phase-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
     .phase-nav a { text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--muted); font-weight:600; font-size:0.88rem; }
     .phase-nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -41,9 +41,9 @@
     </div>
 
     <section class="hero">
-      <span class="badge badge-blue">Phase 4 · Modules 089–123 · Zero-to-Hero</span>
-      <h1>Sharing Highways, Physical Cables &amp; Network Switching</h1>
-      <p>Understand how millions of calls share one fiber cable, how light stays trapped inside glass, and how networks route packets from your phone to any server.</p>
+      <span class="badge badge-blue">Phase 4 · Modules 089–123 · Full Textbook Depth</span>
+      <h1>Multiplexing, Transmission Media &amp; Network Switching</h1>
+      <p>Complete theory and visual intuition for sharing high-bandwidth links, wired &amp; wireless transmission media, and Circuit vs. Packet Switching.</p>
     </section>
 
     <!-- LESSON 1 -->
@@ -51,66 +51,81 @@
       <h2>Lesson 1: Multiplexing &amp; Spread Spectrum (Modules 089–100) <span class="badge badge-imp">Important</span></h2>
       <div class="qa-block">
         <h4>Why do we need Multiplexing?</h4>
-        <p>Laying a separate cable for every phone call or Netflix stream between cities would cost trillions. <strong>Multiplexing (MUX)</strong> combines $n$ slow signals into <strong>one high-capacity link</strong> at the sender, and a <strong>Demultiplexer (DEMUX)</strong> splits them back apart at the receiver.</p>
+        <p>When a link (like an optical fiber or coaxial trunk) has far more bandwidth than one user needs, leaving it to a single user wastes capacity. <strong>Multiplexing</strong> is the set of techniques that allow simultaneous transmission of multiple signals across a single data link. A <strong>Multiplexer (MUX)</strong> combines <i>n</i> input lines into 1 link (many-to-one); a <strong>Demultiplexer (DEMUX)</strong> separates them back at the receiver (one-to-many).</p>
       </div>
       <div class="step-box">
         <div class="step-item">
-          <strong>1. FDM (Frequency-Division)</strong>
-          <em>Analogy:</em> A multi-lane highway where every signal gets its own frequency lane simultaneously (Analog).
-          <br/><br/>• Uses empty <strong>Guard Bands</strong> between lanes so signals don't interfere.
-          <br/>• <strong>Analog Carrier Hierarchy ("G-S-M-J"):</strong> Voice ($4\text{ kHz}$) → Group (12) → Supergroup (60) → Mastergroup (600) → Jumbogroup (3600).
+          <strong>1. FDM (Frequency-Division Multiplexing)</strong>
+          An <strong>analog</strong> technique. The total link bandwidth is divided into non-overlapping frequency channels, separated by unused strips called <strong>Guard Bands</strong> so signals never overlap.<br/><br/>
+          <strong>Analog Carrier Hierarchy ("G-S-M-J"):</strong><br/>
+          • Voice channel = 4 kHz<br/>
+          • <strong>G</strong>roup = 12 voice channels (48 kHz)<br/>
+          • <strong>S</strong>upergroup = 5 Groups = 60 channels<br/>
+          • <strong>M</strong>astergroup = 10 Supergroups = 600 channels<br/>
+          • <strong>J</strong>umbogroup = 6 Mastergroups = 3600 channels
         </div>
         <div class="step-item">
-          <strong>2. WDM (Wavelength-Division)</strong>
-          <em>Analogy:</em> Shining red, green, and blue laser beams down the <strong>same glass fiber</strong> at once!
-          <br/><br/>• Same idea as FDM, but for <strong>optical (light)</strong> signals in fiber-optic cables using <strong>prisms</strong>.
+          <strong>2. WDM (Wavelength-Division Multiplexing)</strong>
+          An <strong>optical</strong> (light) technique conceptually identical to FDM, designed for high-speed <strong>fiber-optic cables</strong>. Different light sources (different wavelengths/colors) are combined into one fiber using a <strong>prism</strong> and split back at the receiver.
         </div>
         <div class="step-item">
           <strong>3. Synchronous vs. Statistical TDM</strong>
-          <em>Analogy:</em> A 1-lane bridge where cars take turns in time slots (Digital).
-          <br/><br/>• <strong>Synchronous TDM:</strong> Everyone gets a fixed turn even if they have no data → <strong>empty slots are wasted</strong>.
-          <br/>• <strong>Statistical TDM:</strong> Only gives slots to active users on demand, attaching an <strong>address</strong> to each slot → zero wasted slots!
+          A <strong>digital</strong> technique where users share the link's <strong>time</strong>:<br/>
+          • <strong>Synchronous TDM:</strong> Each input gets a fixed time slot in every frame (uses framing bits for sync). <em>Weakness:</em> If an input has nothing to send, its slot sits empty and bandwidth is wasted.<br/>
+          • <strong>Statistical (Asynchronous) TDM:</strong> Slots are allocated dynamically <strong>on demand</strong> only to inputs that have data! Each slot carries an <strong>address</strong> so the DEMUX knows who owns it. Zero wasted slots!
         </div>
       </div>
-      <p><strong>Spread Spectrum (Military &amp; Wireless Anti-Jamming):</strong> Spreads a narrow signal over a huge bandwidth so it can't be jammed or eavesdropped. <strong>FHSS</strong> (Frequency Hopping) hops frequencies using a pseudorandom sequence; <strong>DSSS</strong> (Direct Sequence) multiplies each bit by a fast <strong>chipping code</strong> (e.g., Barker sequence).</p>
+      <p><strong>Spread Spectrum (Modules 099–100):</strong> Originally built for military security—adds redundancy to expand the signal bandwidth far beyond what is needed so it resists jamming and eavesdropping:<br/>
+      • <strong>FHSS (Frequency Hopping Spread Spectrum):</strong> Transmitter rapidly hops across different carrier frequencies using a pseudorandom code sequence.<br/>
+      • <strong>DSSS (Direct Sequence Spread Spectrum):</strong> Replaces each data bit with an <i>n</i>-bit <strong>chipping code</strong> (e.g., 11-bit Barker sequence).</p>
     </section>
 
     <!-- LESSON 2 -->
     <section class="card lesson">
-      <h2>Lesson 2: Guided &amp; Unguided Transmission Media — Layer 0 (Modules 101–113) <span class="badge badge-imp">Important</span></h2>
-      <div class="qa-block">
-        <h4>Why are wires twisted in Twisted-Pair, and how does light bend inside Fiber?</h4>
-        <p>• <strong>Twisted-Pair (UTP/STP):</strong> If two parallel wires run side by side, one wire picks up more electrical interference than the other. Twisting them together ensures both wires feel equal interference, which cancels out! Uses <strong>RJ-45</strong> connectors (Cat 3, 5, 5e, 6, 7).<br/>
-        • <strong>Coaxial Cable:</strong> Copper core + insulator + braided metal shield + outer jacket. <strong>RG-59</strong> (75 Ω, Cable TV), <strong>RG-58</strong> (50 Ω, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 Ω, Thick Ethernet / 10Base5). Uses <strong>BNC</strong> connectors.<br/>
-        • <strong>Fiber-Optic:</strong> A glass <strong>Core ($n_1$)</strong> wrapped in <strong>Cladding ($n_2 &lt; n_1$)</strong>. Because the outer cladding has a lower refractive index, light hits the wall at a shallow angle (above the critical angle) and bounces forward via <strong>Total Internal Reflection (Snell's Law)</strong>! Connectors: <strong>SC, ST, MT-RJ</strong>. Modes: Multimode Step-Index, Graded-Index, Single-Mode. Completely <strong>immune to EMI</strong>.</p>
-      </div>
+      <h2>Lesson 2: Transmission Media — Layer 0 (Modules 101–113) <span class="badge badge-imp">Important</span></h2>
+      <p>Transmission media sit <strong>below the Physical Layer</strong> (often called <strong>Layer 0</strong>). They are divided into <strong>Guided (Wired)</strong> and <strong>Unguided (Wireless)</strong> media.</p>
+
+      <h3>Guided Media (Wired Cables)</h3>
       <table>
-        <tr><th>Unguided (Wireless) Band</th><th>Frequency</th><th>How It Travels</th><th>Exam Facts</th></tr>
-        <tr><td><strong>Radio Waves</strong></td><td>$3\text{ kHz} - 1\text{ GHz}$</td><td><strong>Omnidirectional</strong> (all directions)</td><td>Penetrates walls; ideal for multicasting (AM/FM radio, TV).</td></tr>
-        <tr><td><strong>Microwaves</strong></td><td>$1\text{ GHz} - 300\text{ GHz}$</td><td><strong>Unidirectional (Line-of-Sight)</strong></td><td>Uses parabolic dish &amp; horn antennas; affected by rain.</td></tr>
-        <tr><td><strong>Infrared</strong></td><td>$300\text{ GHz} - 400\text{ THz}$</td><td>Short-range Line-of-Sight</td><td><strong>Cannot penetrate walls</strong> (great for indoor remotes/IrDA without interfering next door).</td></tr>
+        <tr><th>Medium</th><th>Structure &amp; Why It Works</th><th>Categories / Connectors / Exam Facts</th></tr>
+        <tr><td><strong>Twisted-Pair (UTP &amp; STP)</strong></td><td>Two insulated copper wires twisted together in a spiral. <em>Why twisted?</em> Twisting guarantees both wires face equal interference from external noise/crosstalk, which cancels out!</td><td><strong>UTP</strong> (Unshielded) Categories: Cat 3, Cat 5, Cat 5e, Cat 6, Cat 7. <strong>STP</strong> adds metal foil/braided shield (bulkier, pricier). Connector: <strong>RJ-45</strong>.</td></tr>
+        <tr><td><strong>Coaxial Cable</strong></td><td>Central copper core + insulator + braided outer conductor (shield) + plastic jacket. Carries higher frequencies than twisted-pair.</td><td><strong>RG-59</strong> (75 &Omega;, Cable TV), <strong>RG-58</strong> (50 &Omega;, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 &Omega;, Thick Ethernet / 10Base5). Connectors: <strong>BNC, BNC-T, Terminator</strong>.</td></tr>
+        <tr><td><strong>Fiber-Optic Cable</strong> <span class="badge badge-imp">Exam</span></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. Light reflects down the core via <strong>Total Internal Reflection (Snell's Law)</strong> when angle of incidence &gt; critical angle.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces, higher distortion), Multimode Graded-Index (smooth density), Single-Mode (narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</td></tr>
+      </table>
+
+      <h3>Unguided Media (Wireless Propagation)</h3>
+      <p>Wireless waves travel in three ways: <strong>Ground Propagation</strong> (&lt; 2 MHz, hugs Earth's curvature), <strong>Sky Propagation</strong> (2–30 MHz, bounces off the ionosphere), and <strong>Line-of-Sight</strong> (&gt; 30 MHz, straight line between antennas).</p>
+      <table>
+        <tr><th>Band</th><th>Frequency Range</th><th>Propagation</th><th>Key Characteristics</th></tr>
+        <tr><td><strong>Radio Waves</strong></td><td>3 kHz – 1 GHz</td><td><strong>Omnidirectional</strong> (broadcasts in all directions)</td><td>Penetrates walls; ideal for multicasting (AM/FM radio, TV, cordless phones).</td></tr>
+        <tr><td><strong>Microwaves</strong></td><td>1 GHz – 300 GHz</td><td><strong>Unidirectional (Line-of-Sight)</strong></td><td>Requires aligned parabolic dish or horn antennas; affected by rain; used for cellular &amp; satellites.</td></tr>
+        <tr><td><strong>Infrared</strong></td><td>300 GHz – 400 THz</td><td><strong>Line-of-Sight</strong> (short-range)</td><td><strong>Cannot penetrate walls</strong> (prevents interference between rooms); used in TV remotes &amp; IrDA (keyboards, mice, printers).</td></tr>
       </table>
     </section>
 
     <!-- LESSON 3 -->
     <section class="card lesson">
-      <h2>Lesson 3: Switching — Circuit vs. Datagram vs. Virtual Circuit (Modules 114–123)</h2>
+      <h2>Lesson 3: Switching &amp; Switch Structure (Modules 114–123)</h2>
       <div class="qa-block">
-        <h4>How does a huge network connect millions of users without direct wires?</h4>
-        <p>Networks use <strong>Switches</strong> to connect links dynamically in three ways:</p>
+        <h4>What is Switching?</h4>
+        <p>A switched network consists of a series of interlinked nodes called <strong>switches</strong> that create temporary connections between two or more devices. There are three traditional methods: <strong>Circuit Switching</strong>, <strong>Packet Switching</strong> (Datagram &amp; Virtual-Circuit), and <strong>Message Switching</strong>.</p>
       </div>
       <table>
-        <tr><th>Type</th><th>Analogy &amp; How It Works</th><th>Phases &amp; Order</th></tr>
-        <tr><td><strong>Circuit-Switched</strong></td><td><em>Private Train Track:</em> Reserves an entire dedicated path before sending (Physical Layer). Wastes bandwidth if nobody speaks.</td><td>Setup → Transfer → Teardown; continuous stream.</td></tr>
-        <tr><td><strong>Datagram (Packet)</strong></td><td><em>Mailing 10 Postcards:</em> Splits data into packets; each router picks the best path independently (Network Layer — Internet).</td><td>Transfer only; packets <strong>may arrive out of order</strong>.</td></tr>
-        <tr><td><strong>Virtual-Circuit (VC)</strong></td><td><em>Convoy with ID Label:</em> Reserves a logical path using a <strong>VCI</strong> label (Data-Link Layer).</td><td>Setup → Transfer → Teardown; packets arrive <strong>in order</strong>.</td></tr>
+        <tr><th>Type</th><th>Layer &amp; Path</th><th>Phases &amp; Packet Order</th></tr>
+        <tr><td><strong>Circuit-Switched</strong></td><td><strong>Physical Layer</strong>; reserves a dedicated physical path end-to-end.</td><td>3 Phases: <strong>Setup &rarr; Data Transfer &rarr; Teardown</strong>. Continuous stream, minimal transfer delay, wastes idle capacity.</td></tr>
+        <tr><td><strong>Datagram Network</strong> (Packet-Switched)</td><td><strong>Network Layer</strong>; connectionless (no setup).</td><td>Transfer only. Each packet is routed independently using destination address and <strong>may arrive out of order</strong> (Internet).</td></tr>
+        <tr><td><strong>Virtual-Circuit Network</strong> (Packet-Switched)</td><td><strong>Data-Link Layer</strong>; logical path labeled by a <strong>VCI (Virtual Circuit Identifier)</strong>.</td><td>3 Phases: <strong>Setup &rarr; Transfer &rarr; Teardown</strong>. All packets follow the same pre-established path <strong>in order</strong>.</td></tr>
       </table>
-      <p><strong>Circuit Switch Hardware:</strong> <strong>Space-division switch</strong> (Crossbar, Multistage) vs. <strong>Time-division switch</strong> (Time-Slot Interchange / <strong>TSI</strong>).</p>
+      <p><strong>Structure of a Circuit Switch:</strong></p>
+      <ul>
+        <li><strong>Space-Division Switch:</strong> Paths are separated physically in space (<strong>Crossbar switch</strong> requires <i>n</i> &times; <i>m</i> crosspoints; <strong>Multistage switch</strong> reduces crosspoints).</li>
+        <li><strong>Time-Division Switch:</strong> Uses TDM inside the switch via a <strong>Time-Slot Interchange (TSI)</strong> unit (RAM + control unit) to reorder time slots.</li>
+      </ul>
     </section>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
-      <a class="btn btn-outline" href="phase3.html">← Phase 3: Line Coding, PCM &amp; Mod</a>
-      <a class="btn" href="test.html">Ready? Launch Exam Simulator →</a>
+      <a class="btn btn-outline" href="phase3.html">&larr; Phase 3: Line Coding, PCM &amp; Mod</a>
+      <a class="btn" href="test.html">Launch 206-MCQ &amp; 90-Subjective Test Simulator &rarr;</a>
     </div>
   </main>
 

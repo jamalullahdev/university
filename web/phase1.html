@@ -3,19 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jamal VU Workspace — Phase 1: How Networks Talk (Modules 001–027)</title>
+  <title>Jamal VU Workspace — Phase 1: Intro, Topologies &amp; 7-Layer OSI (Modules 001–027)</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
     .lesson { margin-bottom: 24px; }
     .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
-    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.95rem; }
-    .qa-block p { margin:0; font-size:0.92rem; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.96rem; }
+    .qa-block p { margin:0; font-size:0.93rem; }
     .phase-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
     .phase-nav a { text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--muted); font-weight:600; font-size:0.88rem; }
     .phase-nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     .step-box { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:12px 0; }
     .step-item { background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px; }
     .step-item strong { display:block; margin-bottom:4px; color:var(--text); }
+    .layer-card { border:1px solid var(--border); border-left:5px solid var(--accent); border-radius:8px; padding:14px 16px; margin:10px 0; background:#fff; }
+    .layer-card h4 { margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .encap-row { display:flex; align-items:center; gap:8px; margin:6px 0; flex-wrap:wrap; font-family:monospace; font-size:0.86rem; }
+    .encap-lbl { min-width:140px; font-family:sans-serif; font-weight:700; color:var(--text); }
+    .pkt { display:inline-flex; border-radius:5px; overflow:hidden; border:1px solid #cbd5e1; }
+    .pkt span { padding:4px 9px; border-right:1px solid #cbd5e1; }
+    .pkt span:last-child { border-right:none; }
+    .h-app { background:#dbeafe; color:#1e40af; }
+    .h-tr { background:#d1fae5; color:#065f46; }
+    .h-net { background:#fef3c7; color:#92400e; }
+    .h-dl { background:#fee2e2; color:#991b1b; }
+    .d-pay { background:#f1f5f9; color:#0f172a; font-weight:700; }
   </style>
 </head>
 <body>
@@ -41,177 +53,162 @@
     </div>
 
     <section class="hero">
-      <span class="badge badge-blue">Phase 1 · Modules 001–027 · Zero-to-Hero</span>
-      <h1>How Computers Actually Talk to Each Other</h1>
-      <p>Written for complete beginners: every single term is explained from scratch—<strong>what it is</strong>, <strong>why it exists</strong>, and <strong>how it works step-by-step</strong>.</p>
+      <span class="badge badge-blue">Phase 1 · Modules 001–027 · Full Textbook Depth</span>
+      <h1>Introduction, Networks, Protocol Layering &amp; The 7-Layer OSI Model</h1>
+      <p>Complete, beginner-friendly guide assuming zero prior knowledge—every concept, every OSI layer, how the <strong>7-Layer Encapsulation System</strong> works in real time, and every exam fact.</p>
     </section>
 
     <!-- LESSON 1 -->
     <section class="card lesson">
-      <h2>Lesson 1: Data Communication &amp; Its 5 Components <span class="badge badge-imp">Important</span></h2>
+      <h2>Lesson 1: Data Communication, Protocols &amp; Characteristics (Modules 001–006) <span class="badge badge-imp">Important</span></h2>
       <div class="qa-block">
         <h4>What is Data Communication?</h4>
-        <p>When you send a WhatsApp message to a friend, two devices are exchanging data over a physical path (a cable or wireless airwaves). That exchange of data between two devices via a transmission medium is <strong>Data Communication</strong>. <em>Telecommunication</em> simply means communicating at a distance (from the Greek word <em>tele</em> = "far").</p>
-      </div>
-      <p>Every single communication system—whether it's two laptops, a keyboard and a PC, or a satellite and your phone—requires <strong>5 essential components</strong> ("<strong>My Sister Reads Many Pages</strong>"):</p>
-      <div class="step-box">
-        <div class="step-item"><strong>1. Message</strong>The actual information being sent (text, numbers, image, audio, or video).</div>
-        <div class="step-item"><strong>2. Sender</strong>The device that creates and sends the message (phone, computer, camera).</div>
-        <div class="step-item"><strong>3. Receiver</strong>The device that accepts the message (another PC, printer, TV).</div>
-        <div class="step-item"><strong>4. Transmission Medium</strong>The physical road the message travels on (copper wire, fiber-optic glass, or wireless radio waves).</div>
-        <div class="step-item"><strong>5. Protocol</strong>The shared set of rules both devices agree on. <em>Without a protocol, two devices can be physically plugged together and still fail to understand a single bit!</em></div>
+        <p><strong>Telecommunication</strong> means communication at a distance (<em>tele</em> = Greek for "far"), such as telephony, telegraphy, and television. <strong>Data</strong> means information presented in whatever form is agreed upon by the parties creating and using it. <strong>Data Communication</strong> is the exchange of data between two devices via some form of transmission medium (a wire cable or wireless medium). For it to happen, devices must be part of a communication system made of both <strong>hardware</strong> (physical equipment) and <strong>software</strong> (programs).</p>
       </div>
 
-      <h3>What is inside a Protocol? ("S-S-T")</h3>
-      <p>Think of a protocol like a conversation between two strangers. For them to understand each other, they need three things:</p>
+      <h3>The 5 Components ("My Sister Reads Many Pages")</h3>
+      <div class="step-box">
+        <div class="step-item"><strong>1. Message</strong>The information (data) to be communicated: text, numbers, pictures, audio, or video.</div>
+        <div class="step-item"><strong>2. Sender</strong>The device that sends the data message (computer, workstation, telephone handset, video camera).</div>
+        <div class="step-item"><strong>3. Receiver</strong>The device that receives the message (computer, workstation, telephone handset, TV).</div>
+        <div class="step-item"><strong>4. Transmission Medium</strong>The physical path by which a message travels from sender to receiver (twisted-pair wire, coaxial cable, fiber-optic cable, or radio waves).</div>
+        <div class="step-item"><strong>5. Protocol</strong>A set of rules that govern data communications. It represents an agreement between communicating devices. <em>Without a protocol, two devices may be connected but cannot communicate—just like a person speaking Japanese cannot understand someone speaking French!</em></div>
+      </div>
+
+      <h3>Key Elements of a Protocol ("S-S-T")</h3>
       <ul>
-        <li><strong>Syntax (Format/Structure):</strong> The grammar and order of data. For example, a protocol might say: <em>"The first 8 bits are the sender's ID, the next 8 bits are the receiver's ID, and the rest is the message."</em></li>
-        <li><strong>Semantics (Meaning):</strong> What each pattern of bits actually means. For example, does <code>0001</code> mean <em>"Delete file"</em> or <em>"Save file"</em>?</li>
-        <li><strong>Timing (When &amp; How Fast):</strong> Two rules—<em>when</em> data should be sent and <em>how fast</em>. If a supercomputer blasts 10 million bits per second at a tiny sensor that can only read 1,000 bits per second, data gets lost without timing rules.</li>
+        <li><strong>Syntax:</strong> Refers to the <em>structure or format</em> of the data—the exact order in which bits are presented. Example: a protocol may expect the first 8 bits to be the sender's address, the next 8 bits the receiver's address, and the rest the message.</li>
+        <li><strong>Semantics:</strong> Refers to the <em>meaning</em> of each section of bits. How is a particular pattern interpreted, and what action should be taken? Example: does an address identify the route or the final destination?</li>
+        <li><strong>Timing:</strong> Refers to two things—<em>when</em> data should be sent and <em>how fast</em> it can be sent. If a sender produces data at 100 Mbps but the receiver can only process 1 Mbps, timing rules prevent data overflow and loss.</li>
       </ul>
 
-      <h3>What Makes a Communication System "Good"? ("DAT-J")</h3>
+      <h3>4 Fundamental Characteristics of Effectiveness ("DAT-J")</h3>
       <table>
-        <tr><th>Characteristic</th><th>Beginner Explanation</th><th>What Happens If It Fails?</th></tr>
-        <tr><td><strong>Delivery</strong></td><td>The message must reach the <em>exact intended person/device</em>, nobody else.</td><td>Your private message goes to the wrong phone.</td></tr>
-        <tr><td><strong>Accuracy</strong></td><td>The bits must arrive <em>unchanged</em>.</td><td>"Send $100" turns into "Send $900".</td></tr>
-        <tr><td><strong>Timeliness</strong></td><td>Data must arrive <em>before it becomes useless</em>.</td><td>A live cricket match arrives 2 hours late.</td></tr>
-        <tr><td><strong>Jitter</strong> <span class="badge badge-imp">Exam</span></td><td><strong>Variation in arrival time</strong> between packets.</td><td>Even if packets arrive fast, if Packet 1 takes 10ms, Packet 2 takes 200ms, and Packet 3 takes 15ms, your Zoom call stutters and sounds robotic!</td></tr>
+        <tr><th>Characteristic</th><th>Plain-English Meaning</th><th>Why It Matters</th></tr>
+        <tr><td><strong>Delivery</strong></td><td>The system must deliver data to the <strong>correct destination</strong>.</td><td>Data must be received only by the intended device or user.</td></tr>
+        <tr><td><strong>Accuracy</strong></td><td>The system must deliver data <strong>accurately</strong> without alteration.</td><td>Data changed during transmission and left uncorrected is unusable.</td></tr>
+        <tr><td><strong>Timeliness</strong></td><td>The system must deliver data in a <strong>timely manner</strong>.</td><td>For video and audio, late delivery is useless. Delivering data as it is produced without significant delay is called <em>real-time transmission</em>.</td></tr>
+        <tr><td><strong>Jitter</strong> <span class="badge badge-imp">Exam</span></td><td><strong>Variation in packet arrival time</strong> (uneven delay).</td><td>If video packets are sent every 30 ms, but some arrive with 30 ms delay and others with 40 ms delay, uneven audio/video quality results.</td></tr>
+      </table>
+
+      <h3>5 Forms of Data Representation &amp; 3 Data Flow Modes</h3>
+      <ul>
+        <li><strong>Text:</strong> Represented as bit patterns (sequences of <code>0</code>s and <code>1</code>s). Today's prevalent system is <strong>Unicode</strong> (uses <strong>32 bits</strong> to represent a symbol/character in any language); <strong>ASCII</strong> constitutes the first 127 characters of Unicode (also called Basic Latin).</li>
+        <li><strong>Numbers:</strong> Represented by bit patterns, but <strong>NOT</strong> using ASCII. Numbers are converted <strong>directly to binary</strong> to simplify mathematical operations.</li>
+        <li><strong>Images:</strong> Composed of a matrix of <strong>pixels</strong> (picture elements). Higher pixel count = better resolution. Color images use <strong>RGB</strong> (Red, Green, Blue) or <strong>YCM</strong> (Yellow, Cyan, Magenta).</li>
+        <li><strong>Audio &amp; Video:</strong> Audio is continuous (analog) sound converted to electrical signals; Video is either a continuous entity (TV camera) or a combination of discrete image frames.</li>
+      </ul>
+      <table>
+        <tr><th>Data Flow</th><th>Direction</th><th>Example &amp; Capacity Rule</th></tr>
+        <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>Unidirectional (one-way street)</td><td>Only one device can transmit; the other can only receive (Keyboard → Monitor). Entire link capacity goes to the sender.</td></tr>
+        <tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, <strong>one at a time</strong></td><td>When one device sends, the other can only receive (Walkie-talkies). Entire capacity is taken over by whichever device is transmitting.</td></tr>
+        <tr><td><strong>Full-Duplex</strong></td><td>Bidirectional <strong>simultaneously</strong></td><td>Both stations send and receive at the same time (Telephone network). Link capacity is shared between signals going in both directions.</td></tr>
       </table>
     </section>
 
     <!-- LESSON 2 -->
     <section class="card lesson">
-      <h2>Lesson 2: How Data Is Stored &amp; How Traffic Flows</h2>
-      <p>Computers only understand <code>0</code>s and <code>1</code>s. So how do they send letters, numbers, pictures, sound, and video?</p>
+      <h2>Lesson 2: Networks, Connections, Topologies &amp; Standards (Modules 007–017) <span class="badge badge-imp">Important</span></h2>
+      <p><strong>Network:</strong> A set of devices (often called <em>nodes</em>) connected by communication links. A node can be a computer, printer, or any device capable of sending/receiving data.</p>
+      <p><strong>3 Network Criteria ("P-R-S"):</strong> <strong>P</strong>erformance (measured by <em>transit time</em> = travel time from A to B, and <em>response time</em> = time between inquiry and response; depends on number of users, medium, hardware, software), <strong>R</strong>eliability (frequency of failure, recovery time, catastrophe robustness), and <strong>S</strong>ecurity (protecting data from unauthorized access/damage and recovery policies).</p>
+      <p><strong>Physical Structures (Types of Connection):</strong></p>
       <ul>
-        <li><strong>Text:</strong> Each letter is given a unique bit code. Today, <strong>Unicode</strong> uses <strong>32 bits</strong> per character (enough for English, Urdu, Arabic, Chinese, and emojis). <strong>ASCII</strong> is an older 7-bit subset (the first 127 characters of Unicode).</li>
-        <li><strong>Numbers:</strong> Numbers are <strong>NOT</strong> stored as ASCII text—they are converted <strong>directly into binary</strong> (e.g., 5 becomes <code>101</code>) so the computer can add and multiply them directly.</li>
-        <li><strong>Images:</strong> An image is a grid of tiny colored squares called <strong>pixels</strong>. More pixels = higher resolution. Color is created by mixing <strong>RGB</strong> (Red, Green, Blue) or <strong>YCM</strong> (Yellow, Cyan, Magenta).</li>
-        <li><strong>Audio &amp; Video:</strong> Audio is continuous sound waves converted into electrical signals; Video is either a continuous signal or a rapid sequence of image frames.</li>
+        <li><strong>Point-to-Point:</strong> Provides a dedicated link between <strong>two devices</strong>. Entire capacity is reserved for those two devices (e.g., microwave link or infrared TV remote).</li>
+        <li><strong>Multipoint (Multidrop):</strong> More than two specific devices share a <strong>single link</strong>. Capacity is shared either <strong>spatially</strong> (several devices use the link simultaneously) or <strong>temporally</strong> (users take turns in time).</li>
       </ul>
 
-      <h3>3 Directions Data Can Flow</h3>
       <table>
-        <tr><th>Mode</th><th>Plain-English Analogy</th><th>How It Works</th></tr>
-        <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>A one-way street</td><td>Only one device can ever talk; the other can only listen (e.g., Keyboard → Monitor). Uses 100% of the cable capacity in one direction.</td></tr>
-        <tr><td><strong>Half-Duplex</strong></td><td>A narrow one-lane bridge</td><td>Both sides can talk, <strong>but only one at a time</strong> (e.g., Walkie-Talkies: you say "Over" so the other person can speak).</td></tr>
-        <tr><td><strong>Full-Duplex</strong></td><td>A two-lane highway</td><td>Both sides talk and listen <strong>at the exact same time</strong> (e.g., Telephone call). Capacity is shared between both directions.</td></tr>
+        <tr><th>Topology</th><th>How It Connects</th><th>Links &amp; Ports Formulas</th><th>Advantages &amp; Disadvantages</th></tr>
+        <tr><td><strong>Mesh</strong></td><td>Every device has a dedicated point-to-point link to every other device.</td><td>Full-duplex links = <span class="formula"><span class="frac"><span class="num"><i>n</i>(<i>n</i> &minus; 1)</span><span class="den">2</span></span></span><br/>Simplex links = <span class="formula"><i>n</i>(<i>n</i> &minus; 1)</span><br/>Ports/device = <span class="formula"><i>n</i> &minus; 1</span></td><td><strong>Pros:</strong> No traffic congestion, robust, total privacy/security, easy fault isolation.<br/><strong>Cons:</strong> Huge cabling &amp; I/O port cost; hard to install/reconfigure.</td></tr>
+        <tr><td><strong>Star</strong></td><td>Each device connects only to a central controller called a <strong>Hub</strong>.</td><td>Links = <span class="formula"><i>n</i></span><br/>Ports/device = <span class="formula">1</span></td><td><strong>Pros:</strong> Less expensive than mesh, easy to install/reconfigure, robust if 1 link breaks.<br/><strong>Cons:</strong> <strong>Single point of failure</strong> (if Hub dies, whole network dies).</td></tr>
+        <tr><td><strong>Bus</strong></td><td>One long <strong>backbone</strong> cable connects all devices via <strong>drop lines</strong> and <strong>taps</strong>.</td><td>1 backbone + <i>n</i> drop lines<br/>Ports/device = <span class="formula">1</span></td><td><strong>Pros:</strong> Easy installation, less cabling.<br/><strong>Cons:</strong> Needs <strong>terminators</strong> to absorb signals; difficult fault isolation; backbone break stops all traffic.</td></tr>
+        <tr><td><strong>Ring</strong></td><td>Each device connects only to its 2 neighbors; contains a <strong>repeater</strong>.</td><td>Links = <span class="formula"><i>n</i></span><br/>Ports/device = <span class="formula">2</span></td><td><strong>Pros:</strong> Easy to install/reconfigure, simple fault isolation (alarm).<br/><strong>Cons:</strong> Unidirectional traffic; break in ring disables network (solved by <strong>dual ring</strong>).</td></tr>
       </table>
-    </section>
 
-    <!-- LESSON 3 -->
-    <section class="card lesson">
-      <h2>Lesson 3: Network Topologies &amp; Why We Need Each One <span class="badge badge-imp">Important</span></h2>
-      <div class="qa-block">
-        <h4>What is a Topology and why do we care?</h4>
-        <p><strong>Topology</strong> simply means the physical shape/layout of how devices are wired together. Before choosing a shape, engineers check 3 Network Criteria ("<strong>P-R-S</strong>"): <strong>P</strong>erformance (transit time &amp; response time), <strong>R</strong>eliability (how often it breaks &amp; recovers), and <strong>S</strong>ecurity.</p>
-      </div>
-      <div class="step-box">
-        <div class="step-item">
-          <strong>1. Mesh Topology</strong>
-          Every device has its own private cable to every other device.
-          <br/><br/>• <em>Why use it?</em> Total privacy &amp; never gets congested. If one cable breaks, the rest keep working.
-          <br/>• <em>Why NOT use it everywhere?</em> For $n$ devices, you need <span class="formula">n(n-1)/2</span> duplex cables (or <span class="formula">n(n-1)</span> simplex) and <span class="formula">n-1</span> ports per PC. For 100 PCs = 4,950 cables!
-        </div>
-        <div class="step-item">
-          <strong>2. Star Topology</strong>
-          Every device plugs into one central box called a <strong>Hub</strong> (or Switch). Devices never talk directly—everything goes through the Hub.
-          <br/><br/>• <em>Why use it?</em> Only <span class="formula">n</span> cables and <span class="formula">1</span> port per PC. Easy to add/remove PCs.
-          <br/>• <em>The Catch:</em> <strong>Single point of failure</strong>—if the central Hub dies, the entire network goes offline.
-        </div>
-        <div class="step-item">
-          <strong>3. Bus Topology</strong>
-          One long main cable (<strong>Backbone</strong>) runs through the building, and each PC taps into it using a short <strong>drop line</strong> and a <strong>tap</strong>.
-          <br/><br/>• <em>Important Detail:</em> Both ends of the backbone must have <strong>Terminators</strong> (absorbing caps) so signals don't bounce back like an echo! If the backbone breaks, the whole network stops.
-        </div>
-        <div class="step-item">
-          <strong>4. Ring Topology</strong>
-          Devices are wired in a closed circle; each device connects only to its 2 neighbors (<span class="formula">2</span> ports each).
-          <br/><br/>• <em>How it works:</em> Each device has a <strong>Repeater</strong> that receives the signal, boosts it, and passes it to the next neighbor.
-          <br/>• <em>The Catch:</em> One broken wire breaks the circle (unless it's a dual ring).
-        </div>
-      </div>
-
-      <h3>Network Sizes: LAN vs. MAN vs. WAN</h3>
+      <h3>Network Categories &amp; Internet Standards ("De Facto" vs. "De Jure")</h3>
       <ul>
-        <li><strong>LAN (Local Area Network):</strong> Privately owned inside one room, building, or campus (up to a few km). Every host has a unique address.</li>
-        <li><strong>MAN (Metropolitan Area Network):</strong> Covers a whole town or city (e.g., high-speed city fiber or Cable TV).</li>
-        <li><strong>WAN (Wide Area Network):</strong> Covers countries or the entire globe. Unlike a LAN (which connects computers directly), a WAN connects <strong>connecting devices</strong> (routers, switches, modems). Two types: <em>Point-to-Point WAN</em> (connects 2 devices) and <em>Switched WAN</em> (connects many networks—the backbone of the Internet).</li>
+        <li><strong>LAN:</strong> Privately owned, links hosts in a single office, building, or campus (up to a few km). Hosts have unique identifiers/addresses.</li>
+        <li><strong>MAN:</strong> Size between LAN and WAN; covers a town or city (e.g., high-speed city backbone or Cable TV).</li>
+        <li><strong>WAN:</strong> Spans a large geographic area (country/continent/world). Unlike a LAN (which interconnects hosts), a WAN interconnects <strong>connecting devices</strong> (switches, routers, modems). Two types: <em>Point-to-Point WAN</em> and <em>Switched WAN</em> (backbone of the Internet).</li>
+        <li><strong>Internetwork (Internet):</strong> Two or more networks connected together. <strong>ARPANET (1969)</strong> was the first packet-switched network; <strong>TCP/IP</strong> became the official protocol in <strong>1983</strong>.</li>
+        <li><strong>De Facto Standards ("by fact"):</strong> Standards NOT approved by an organized body, adopted simply through widespread use (e.g., QWERTY keyboard).</li>
+        <li><strong>De Jure Standards ("by law"):</strong> Standards legislated by an officially recognized body (e.g., IEEE 802.3 Ethernet, IETF RFCs).</li>
+        <li><strong>Organizations:</strong> <strong>ISOC</strong> (Internet Society), <strong>IAB</strong> (Internet Architecture Board), <strong>IETF</strong> (develops Internet standards &amp; publishes <strong>RFCs</strong> — Request for Comments), <strong>IRTF</strong> (research), <strong>ICANN</strong> (domains &amp; IP addresses), <strong>ISO</strong>, <strong>ITU-T</strong>, <strong>IEEE</strong>, <strong>ANSI</strong>, <strong>EIA</strong>.</li>
       </ul>
     </section>
 
-    <!-- LESSON 4 -->
+    <!-- LESSON 3: PROTOCOL LAYERING & 7-LAYER ENCAPSULATION -->
     <section class="card lesson">
-      <h2>Lesson 4: Internet Standards — What Are "De Facto" &amp; "De Jure"? <span class="badge badge-imp">Important</span></h2>
+      <h2>Lesson 3: Protocol Layering, TCP/IP &amp; The 7-Layer Encapsulation System (Modules 018–027) <span class="badge badge-imp">Crucial Exam Topic</span></h2>
       <div class="qa-block">
-        <h4>Why was this confusing? Here is the plain-English truth:</h4>
-        <p>Imagine everyone in the world needs to use the same power plug or keyboard layout so devices can work together. A <strong>Standard</strong> is an agreed-upon rule so hardware from Apple, Dell, and Samsung can all talk to each other. There are two ways a standard is born:</p>
-      </div>
-      <div class="step-box">
-        <div class="step-item">
-          <strong>De Facto Standard ("By Fact")</strong>
-          Nobody passed a law or held a formal committee meeting to approve it. It became a standard simply because <strong>everyone started using it</strong> and it became the reality on the ground.
-          <br/><br/><em>Example:</em> The <strong>QWERTY</strong> keyboard layout, or early IBM PC standards—everyone copied them because they were already everywhere.
-        </div>
-        <div class="step-item">
-          <strong>De Jure Standard ("By Law / Official Rule")</strong>
-          An <strong>officially recognized standards organization</strong> formally debated, wrote, voted on, and published it as an official rule.
-          <br/><br/><em>Example:</em> <strong>IEEE 802.3</strong> (Ethernet), <strong>IEEE 802.11</strong> (Wi-Fi), and Internet <strong>RFCs</strong> published by the IETF.
-        </div>
-      </div>
-      <p><strong>Who runs the Internet &amp; its standards?</strong></p>
-      <ul>
-        <li><strong>ARPANET (1969):</strong> The grandfather of the Internet (first packet-switched network). <strong>TCP/IP</strong> became the official protocol in <strong>1983</strong>.</li>
-        <li><strong>IETF (Internet Engineering Task Force):</strong> Develops technical Internet standards and publishes them as documents called <strong>RFCs (Request for Comments)</strong>.</li>
-        <li><strong>ICANN:</strong> Manages domain names (like <code>.com</code>) and IP addresses globally.</li>
-        <li>Other key bodies: <strong>ISOC</strong> (Internet Society), <strong>IAB</strong> (Internet Architecture Board), <strong>IRTF</strong> (Research), <strong>ISO</strong> (made the OSI model), <strong>IEEE</strong> (LAN/Wi-Fi standards), <strong>ITU-T</strong> (telecom standards).</li>
-      </ul>
-    </section>
-
-    <!-- LESSON 5 -->
-    <section class="card lesson">
-      <h2>Lesson 5: Why Do We Need the 7-Layer OSI Model &amp; Encapsulation? <span class="badge badge-imp">Important</span></h2>
-      <div class="qa-block">
-        <h4>Why didn't engineers just write ONE giant program instead of 7 layers?</h4>
-        <p>Imagine if building a car required one person to mine the iron, smelt the steel, build the engine, sew the seats, and paint the doors. If you wanted to change the tire material, you'd have to redesign the entire car! By splitting networking into <strong>7 independent layers</strong>, engineers can upgrade Wi-Fi (Layer 1/2) without rewriting Chrome or WhatsApp (Layer 7).</p>
+        <h4>1. Why do we need Protocol Layering at all?</h4>
+        <p>In <em>simple communication</em> (say, two devices on one short wire), one single protocol is enough. In <em>complex communication</em> (sending an email from Pakistan to a server in Germany over Wi-Fi, fiber cables, and 15 routers), there are too many tasks for one giant program. So we split communication into <strong>layers</strong>, where each layer has its own focused job and protocol.<br/>
+        <strong>Handout Advantages of Protocol Layering:</strong> (1) <strong>Modularity</strong>, (2) <strong>Separation of Service &amp; Implementation</strong> (you can upgrade Wi-Fi hardware without rewriting your web browser), and (3) <strong>Reduced Complexity &amp; Cost</strong>. <strong>Disadvantages:</strong> <em>None really!</em></p>
       </div>
       <div class="qa-block">
-        <h4>How does Encapsulation actually work step-by-step?</h4>
-        <p>When you hit "Send" on an email, your message starts at the top (<strong>Layer 7</strong>) and travels <strong>downward</strong> to Layer 1. At each layer, the layer treats everything coming from above as raw cargo, wraps it, and attaches its own instruction sticker called a <strong>Header</strong>. When it arrives at the receiver's PC, it travels <strong>upward</strong> from Layer 1 to Layer 7, peeling off one sticker at each layer (<strong>Decapsulation</strong>).</p>
+        <h4>2. Two Principles of Protocol Layering (Exact Handout Rules)</h4>
+        <p><strong>Principle 1 (Bidirectional Communication):</strong> Each layer must perform <em>two opposite tasks</em>, one in each direction (e.g., Layer 6 encrypts when sending and decrypts when receiving).<br/>
+        <strong>Principle 2 (Identical Objects):</strong> The two objects handled under each layer at both sites must be <strong>identical</strong> (e.g., Layer 4 at Sender and Layer 4 at Receiver both handle <em>Segments</em>). Each pair of matching layers communicates via an imaginary <strong>Logical Connection</strong>.</p>
       </div>
-      <div class="callout imp"><strong>Exam Rule:</strong> Layer 2 (<strong>Data Link</strong>) is the <strong>ONLY</strong> layer that adds <strong>both a Header AND a Trailer</strong> (the trailer holds error-checking bits). Every other layer only adds a Header!</div>
 
-      <div class="svg-box">
-        <svg viewBox="0 0 780 250" width="100%" height="235" xmlns="http://www.w3.org/2000/svg">
-          <rect x="15" y="10" width="245" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="137" y="28" text-anchor="middle" font-size="11.5" font-weight="600">7. Application — User apps (HTTP, SMTP)</text>
-          <rect x="15" y="42" width="245" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="137" y="60" text-anchor="middle" font-size="11.5" font-weight="600">6. Presentation — Translate, Encrypt, Compress</text>
-          <rect x="15" y="74" width="245" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="137" y="92" text-anchor="middle" font-size="11.5" font-weight="600">5. Session — Dialog &amp; Sync Checkpoints</text>
-          <rect x="15" y="106" width="245" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="137" y="124" text-anchor="middle" font-size="11.5" font-weight="600">4. Transport — Segment · Port #</text>
-          <rect x="15" y="138" width="245" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="137" y="156" text-anchor="middle" font-size="11.5" font-weight="600">3. Network — Packet · IP Address · Routing</text>
-          <rect x="15" y="170" width="245" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="137" y="188" text-anchor="middle" font-size="11.5" font-weight="600">2. Data Link — Frame · MAC · H2+Data+T2</text>
-          <rect x="15" y="202" width="245" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="137" y="220" text-anchor="middle" font-size="11.5" font-weight="600">1. Physical — Raw Bits (0s &amp; 1s on wire)</text>
+      <h3>What Each of the 7 OSI Layers Actually Does (Bottom-to-Top &amp; Top-to-Bottom)</h3>
+      <p>The <strong>International Organization for Standardization (ISO)</strong> (established in <strong>1947</strong>) introduced the <strong>OSI (Open Systems Interconnection)</strong> 7-layer model in the <strong>late 1970s</strong>. Mnemonic (Layer 1 &rarr; 7): <strong>"Please Do Not Throw Sausage Pizza Away"</strong>.</p>
 
-          <rect x="285" y="10" width="175" height="92" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="372" y="60" text-anchor="middle" font-size="12" font-weight="700">TCP/IP: Application</text>
-          <rect x="285" y="106" width="175" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="372" y="124" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Transport</text>
-          <rect x="285" y="138" width="175" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="372" y="156" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Network</text>
-          <rect x="285" y="170" width="175" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="372" y="188" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Data Link</text>
-          <rect x="285" y="202" width="175" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="372" y="220" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Physical</text>
-
-          <text x="615" y="55" text-anchor="middle" font-size="11.5" fill="#1e40af">Top 3 OSI layers are combined</text>
-          <text x="615" y="72" text-anchor="middle" font-size="11.5" fill="#1e40af">into 1 Application layer in TCP/IP</text>
-          <text x="615" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Process-to-Process (App to App)</text>
-          <text x="615" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Host-to-Host (Source PC to Dest PC)</text>
-          <text x="615" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Node-to-Node (One router hop to next)</text>
-          <text x="615" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Physical Medium (Cable / Air)</text>
-        </svg>
+      <div class="layer-card" style="border-left-color:#2563eb;">
+        <h4><span>Layer 7: Application Layer</span> <span class="badge badge-blue">PDU: Message</span></h4>
+        <p><strong>Work of this layer:</strong> The only layer that directly faces you (the user/software). It provides network services such as web browsing (<strong>HTTP</strong>), email (<strong>SMTP</strong>), file transfer (<strong>FTP</strong>), remote login (Network Virtual Terminal), and directory services (<strong>DNS</strong>). <em>In TCP/IP, Layers 7, 6, and 5 are combined into one single Application Layer.</em></p>
       </div>
-      <div class="callout tip"><strong>OSI Mnemonic (1 → 7):</strong> "<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way"</div>
+      <div class="layer-card" style="border-left-color:#3b82f6;">
+        <h4><span>Layer 6: Presentation Layer</span> <span class="badge badge-blue">PDU: Message</span></h4>
+        <p><strong>Work of this layer:</strong> Acts as the <em>translator and security guard</em> for syntax and semantics of data. It performs three exact jobs: <strong>1) Translation</strong> (converting sender format like ASCII/Unicode into common network format), <strong>2) Encryption / Decryption</strong> (for privacy), and <strong>3) Compression</strong> (shrinking audio/video/text size).</p>
+      </div>
+      <div class="layer-card" style="border-left-color:#6366f1;">
+        <h4><span>Layer 5: Session Layer</span> <span class="badge badge-blue">PDU: Message</span></h4>
+        <p><strong>Work of this layer:</strong> Acts as the <em>meeting organizer</em>. It establishes, maintains, and terminates the dialog between two applications: <strong>1) Dialog Control</strong> (deciding half-duplex vs. full-duplex conversation) and <strong>2) Synchronization</strong> (inserting <strong>checkpoints</strong> inside long transfers so if a 10 GB file crashes at 9 GB, you resume from the last checkpoint instead of restarting at 0!).</p>
+      </div>
+      <div class="layer-card" style="border-left-color:#047857;">
+        <h4><span>Layer 4: Transport Layer</span> <span class="badge badge-tip">PDU: Segment / User Datagram · Port Address</span></h4>
+        <p><strong>Work of this layer:</strong> Responsible for <strong>Process-to-Process delivery</strong> of the entire message! Why? An IP address gets a packet to your <em>computer</em>, but your computer is running Chrome, WhatsApp, and Zoom at the same time. The Transport Layer uses <strong>Port Numbers (Service-Point Addressing)</strong> to deliver the data to the exact app. It also handles <strong>Segmentation &amp; Reassembly</strong> (chopping a big message into numbered segments), <strong>Connection Control</strong> (TCP vs. UDP), and end-to-end <strong>Flow &amp; Error Control</strong>.</p>
+      </div>
+      <div class="layer-card" style="border-left-color:#b45309;">
+        <h4><span>Layer 3: Network Layer</span> <span class="badge badge-imp">PDU: Packet / Datagram · IP Address</span></h4>
+        <p><strong>Work of this layer:</strong> Responsible for <strong>Host-to-Host (Source-to-Destination) delivery</strong> across multiple connected networks. If two computers are on different networks separated by routers, Layer 3 handles <strong>Logical Addressing (IP Address)</strong> and <strong>Routing</strong> (choosing the best path through routers to reach the destination network).</p>
+      </div>
+      <div class="layer-card" style="border-left-color:#b91c1c;">
+        <h4><span>Layer 2: Data Link Layer</span> <span class="badge badge-imp">PDU: Frame · MAC Address · Header + Trailer!</span></h4>
+        <p><strong>Work of this layer:</strong> Responsible for <strong>Node-to-Node (Hop-to-Hop) delivery</strong> across a single physical link (e.g., from your laptop to your Wi-Fi router, then router to next router). It performs <strong>Framing</strong> (wrapping the Packet with a Header and Trailer), <strong>Physical Addressing (MAC Address)</strong>, hop-to-hop <strong>Flow Control</strong>, <strong>Error Control</strong> (using the Trailer), and <strong>Access Control</strong> (deciding who gets to talk on a shared cable).</p>
+      </div>
+      <div class="layer-card" style="border-left-color:#475569;">
+        <h4><span>Layer 1: Physical Layer</span> <span class="badge badge-blue">PDU: Bits · NO Address!</span></h4>
+        <p><strong>Work of this layer:</strong> Responsible for moving <strong>individual raw bits (0s and 1s)</strong> from one node to the next over the physical medium. It defines mechanical/electrical cable specs, bit representation (voltages or light pulses), <strong>Data Rate</strong> (duration of each bit), <strong>Bit Synchronization</strong>, line configuration, topology, and transmission mode. <em>Exam Exception: Physical Layer has NO address!</em></p>
+      </div>
+
+      <h3>Visual Walkthrough: How Encapsulation &amp; Decapsulation Work in Real Time</h3>
+      <p>Suppose your browser sends a message <code>DATA</code> to a web server. Watch how the packet grows going <strong>DOWN</strong> at the Sender (<strong>Encapsulation</strong>), changes its Layer-2 wrapper at an intermediate Router, and shrinks going <strong>UP</strong> at the Receiver (<strong>Decapsulation</strong>):</p>
+
+      <div class="qa-block" style="background:#fff;">
+        <div class="encap-row"><div class="encap-lbl">Sender Layer 7–5 (App):</div><div class="pkt"><span class="h-app">H7/H6/H5</span><span class="d-pay">DATA</span></div></div>
+        <div class="encap-row"><div class="encap-lbl">Sender Layer 4 (Transport):</div><div class="pkt"><span class="h-tr">H4 (Ports)</span><span class="h-app">H5</span><span class="d-pay">DATA</span></div> <span>&larr; Segment</span></div>
+        <div class="encap-row"><div class="encap-lbl">Sender Layer 3 (Network):</div><div class="pkt"><span class="h-net">H3 (IPs)</span><span class="h-tr">H4</span><span class="h-app">H5</span><span class="d-pay">DATA</span></div> <span>&larr; Datagram / Packet</span></div>
+        <div class="encap-row"><div class="encap-lbl">Sender Layer 2 (Data Link):</div><div class="pkt"><span class="h-dl">H2 (MAC)</span><span class="h-net">H3</span><span class="h-tr">H4</span><span class="h-app">H5</span><span class="d-pay">DATA</span><span class="h-dl">T2 (Error)</span></div> <span>&larr; Frame (Header + Trailer!)</span></div>
+        <div class="encap-row"><div class="encap-lbl">Sender Layer 1 (Physical):</div><div class="pkt"><span class="d-pay">101100101011100010101...</span></div> <span>&larr; Bits over wire/air</span></div>
+        <hr style="border:none; border-top:1px dashed var(--border); margin:12px 0;" />
+        <p style="font-size:0.88rem; color:var(--muted); margin:0 0 8px;"><strong>At a Router (in the middle):</strong> The Router only operates up to <strong>Layer 3</strong>! It strips off the old Frame (<code>H2</code> &amp; <code>T2</code>), reads the destination IP in <code>H3</code> to pick the next hop, and wraps the Packet in a <strong>brand-new Frame</strong> for the next link!</p>
+        <div class="encap-row"><div class="encap-lbl">Receiver Layer 1 &rarr; 7:</div><span>Strips bits &rarr; checks <code>T2</code> &amp; removes <code>H2</code> &rarr; reads <code>H3</code> &rarr; reads Port in <code>H4</code> &rarr; removes <code>H5–H7</code> &rarr; delivers clean <strong style="color:var(--accent);">DATA</strong> to app!</span></div>
+      </div>
+
+      <div class="callout imp">
+        <strong>TCP/IP Suite &amp; Why OSI Did Not Replace TCP/IP (Exam Question!):</strong><br/>
+        TCP/IP was presented in <strong>1973</strong> and became the official Internet protocol in <strong>1983</strong> (5 layers: Physical, Data Link, Network, Transport, Application). ISO introduced OSI later, and OSI failed to replace TCP/IP for <strong>3 exact reasons</strong>:<br/>
+        1) OSI was completed when TCP/IP was already fully in place.<br/>
+        2) Some layers in OSI were not fully defined.<br/>
+        3) The performance of TCP/IP was better than that of OSI.
+      </div>
     </section>
 
     <div style="display:flex; justify-content:space-between; margin-top:20px;">
-      <a class="btn btn-outline" href="index.html">← Back to Study Plan</a>
-      <a class="btn" href="phase2.html">Next: Phase 2 (Signals &amp; Limits) →</a>
+      <a class="btn btn-outline" href="index.html">&larr; Back to Study Plan</a>
+      <a class="btn" href="phase2.html">Next: Phase 2 (Signals, Noise &amp; Limits) &rarr;</a>
     </div>
   </main>
 

@@ -139,11 +139,50 @@ th { background: var(--surface-alt); font-weight: 600; color: var(--text); }
 tr:hover td { background: #f8fafc; }
 
 .formula {
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
   background: var(--surface-alt);
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
-  font-size: 0.88em;
+  font-size: 0.96em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.eq-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.08rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.9em;
+  line-height: 1.1;
+  margin: 0 2px;
+}
+.frac .num {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 4px 2px;
+}
+.frac .den {
+  padding: 2px 4px 0;
 }
 .formula-block {
   font-family: "Cascadia Code", Consolas, monospace;
