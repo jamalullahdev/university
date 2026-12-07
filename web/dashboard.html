@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Student Study Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div class="eyebrow">Virtual University Study Workspace</div>
+        <h1>Study Dashboard</h1>
+        <p>Select your subject, follow the sequenced phases from zero, revise with the Real-Time Cheat Sheet, and practice the verified past-paper bank.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="phase1.html">Continue CS601 Phase 1 &rarr;</a>
+        <a class="btn btn-outline" href="test.html">Open Exam Portal</a>
+      </div>
+    </div>
+
+    <!-- Top CRM-Style KPI Cards -->
+    <section class="dashboard-summary">
+      <a class="stat-card" href="phases.html">
+        <span>Active Course</span>
+        <strong>CS601</strong>
+        <small>5 Phases · 15 SVG Diagrams</small>
+      </a>
+      <a class="stat-card" href="courses/cs401/phases.html">
+        <span>Next Course</span>
+        <strong>CS401</strong>
+        <small>Computer Arch &amp; Assembly</small>
+      </a>
+      <a class="stat-card" href="test.html">
+        <span>Verified Exam Bank</span>
+        <strong>296 Qs</strong>
+        <small>206 MCQs · 90 Subjectives</small>
+      </a>
+      <a class="stat-card" href="glossary.html">
+        <span>Glossary &amp; Cheat Sheet</span>
+        <strong>92+ Terms</strong>
+        <small>Formulas &amp; Mind Map</small>
+      </a>
+    </section>
+
+    <!-- Clear 3-Step Student Workflow -->
+    <section class="panel" style="margin-bottom:20px;">
+      <div class="panel-head">
+        <h2>3-Step Study Workflow</h2>
+        <a class="open-pill" href="cheatsheet.html">Real-Time Cheat Sheet &rarr;</a>
+      </div>
+      <div class="svg-box" style="margin:0; padding:12px;">
+        <svg viewBox="0 0 720 112" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="24" y="34" font-size="10.5" font-weight="700" fill="#275bb0">STEP 1 · BUILD THE BASE</text>
+          <text x="24" y="54" font-size="12" font-weight="700" fill="#163250">Phases 1–5 + Diagrams</text>
+          <text x="24" y="73" font-size="10" fill="#475569">Start from zero with analogies,</text>
+          <text x="24" y="87" font-size="10" fill="#475569">SVGs &amp; Past-Paper Sideboxes.</text>
+
+          <line x1="224" y1="56" x2="246" y2="56" stroke="#275bb0" stroke-width="2"/><polygon points="246,52 253,56 246,60" fill="#275bb0"/>
+
+          <rect x="256" y="12" width="208" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="272" y="34" font-size="10.5" font-weight="700" fill="#1f6b53">STEP 2 · CONNECT &amp; REVISE</text>
+          <text x="272" y="54" font-size="12" font-weight="700" fill="#163250">Mind Map &amp; Cheat Sheet</text>
+          <text x="272" y="73" font-size="10" fill="#475569">Explore 4-level branches, 92+</text>
+          <text x="272" y="87" font-size="10" fill="#475569">glossary Q&amp;As &amp; every formula.</text>
+
+          <line x1="468" y1="56" x2="490" y2="56" stroke="#1f6b53" stroke-width="2"/><polygon points="490,52 497,56 490,60" fill="#1f6b53"/>
+
+          <rect x="500" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="516" y="34" font-size="10.5" font-weight="700" fill="#163250">STEP 3 · TEST &amp; MASTER</text>
+          <text x="516" y="54" font-size="12" font-weight="700" fill="#163250">Exam Simulator &amp; Full Bank</text>
+          <text x="516" y="73" font-size="10" fill="#475569">Flexible timer (25/50/90 min or</text>
+          <text x="516" y="87" font-size="10" fill="#475569">untimed) + verified answer keys.</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <!-- Left: Sequenced Learning Path -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>CS601 Sequenced Learning Path</h2>
+            <small id="progressLabel" style="color:var(--muted);">0 of 5 phases completed</small>
+          </div>
+          <a class="open-pill" href="phases.html">Mind Map &rarr;</a>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
+        <div id="phaseList" style="margin-top:10px;"></div>
+      </section>
+
+      <!-- Right: Course Catalog Switcher -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Your VU Courses</h2>
+          <a class="open-pill" href="login.html">Bundle &amp; Account &rarr;</a>
+        </div>
+        <div class="module-row">
+          <div><strong>CS601 — Data Communication</strong><br/><small style="color:var(--muted);">5 Phases · 296 Verified Qs · Ready</small></div>
+          <a class="open-pill" href="phases.html">Open &rarr;</a>
+        </div>
+        <div class="module-row">
+          <div><strong>CS401 — Computer Architecture &amp; Assembly</strong><br/><small style="color:var(--muted);">5 Phases · 279 Qs · Live</small></div>
+          <a class="open-pill" href="courses/cs401/phases.html">Open &rarr;</a>
+        </div>
+        <div class="module-row">
+          <div><strong>CS411 — Visual Programming &amp; CS501</strong><br/><small style="color:var(--muted);">5 Phases · Mind Map · Exam Portal · Live</small></div>
+          <a class="open-pill" href="courses/cs411/phases.html">Open CS411 &rarr;</a>
+        </div>
+        <div class="module-row">
+          <div><strong>All 18 Courses (CS101–CS610, ENG, MTH, MGT, PAK, ISL)</strong><br/><small style="color:var(--muted);">Full Course Catalog &amp; Study Portals</small></div>
+          <a class="open-pill" href="catalog.html">Browse 18 &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+
+  <script src="shell.js"></script>
+  <script>
+    const phases = [
+      { id: 'p1', title: '1. Foundations, Topologies & 7-Layer OSI', link: 'phase1.html' },
+      { id: 'p2', title: '2. Signals, Impairments & Channel Limits', link: 'phase2.html' },
+      { id: 'p3', title: '3. Line Coding, PCM & Carrier Modulation', link: 'phase3.html' },
+      { id: 'p4', title: '4. Multiplexing, Media & Switching', link: 'phase4.html' },
+      { id: 'p5', title: '5. Error Control, MAC, Ethernet & Devices', link: 'phase5.html' }
+    ];
+    const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
+    const container = document.getElementById('phaseList');
+
+    function render() {
+      container.innerHTML = '';
+      let done = 0;
+      phases.forEach(p => {
+        if (saved[p.id]) done++;
+        const row = document.createElement('div');
+        row.className = 'module-row';
+        row.innerHTML = `
+          <label style="display:flex; gap:10px; align-items:center; cursor:pointer; font-size:0.9rem; font-weight:600;">
+            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="transform:scale(1.1);" />
+            <span>${p.title}</span>
+          </label>
+          <a class="open-pill" href="${p.link}">Open &rarr;</a>`;
+        container.appendChild(row);
+      });
+      const pct = Math.round((done / phases.length) * 100);
+      document.getElementById('planProgress').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = done + ' of ' + phases.length + ' phases completed (' + pct + '%)';
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', e => {
+          saved[e.target.dataset.id] = e.target.checked;
+          localStorage.setItem('vu_prephub_phases', JSON.stringify(saved));
+          render();
+        });
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

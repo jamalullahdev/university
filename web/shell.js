@@ -1,7 +1,7 @@
 (function () {
   const path = location.pathname.split('/').pop() || 'index.html';
   const pageNames = {
-    'index.html': 'Dashboard',
+    'dashboard.html': 'Dashboard',
     'phases.html': 'Curriculum Overview & Mind Map',
     'phase1.html': 'Foundations & 7-Layer OSI',
     'phase2.html': 'Signals & Channel Limits',
@@ -17,7 +17,7 @@
     {
       label: 'Overview',
       items: [
-        { href: 'index.html', text: 'Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }
+        { href: 'dashboard.html', text: 'Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }
       ]
     },
     {
@@ -67,7 +67,7 @@
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   let sideHTML = `
-    <a class="brand" href="index.html">
+    <a class="brand" href="dashboard.html">
       <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
       <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
       <span class="brand-text">VU <span>PrepHub</span></span>

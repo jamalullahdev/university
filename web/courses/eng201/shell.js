@@ -12,7 +12,7 @@
     'test.html': 'ENG201 Exam Simulator'
   };
   const navGroups = [
-    { label: 'Platform', items: [{ href: '../../index.html', text: 'All Courses (Home)', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }] },
+    { label: 'Platform', items: [{ href: '../../dashboard.html', text: 'Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }] },
     { label: 'ENG201 Detailed Study', items: [
       { href: 'phases.html', text: 'Curriculum & Mind Map', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
       { href: 'phase1.html', text: '1. Foundations', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>' },
