@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Sign In &amp; Semester Enrollment</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container" style="max-width:980px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+      <a class="brand" href="index.html" style="padding:0;">
+        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
+        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
+        <span class="brand-text">VU <span>PrepHub</span></span>
+      </a>
+      <a class="btn btn-outline" href="index.html">Enter Study Dashboard &rarr;</a>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start;">
+      <!-- Left: Dedicated Email Sign-In / Create Account Card -->
+      <section class="panel" style="background:#fff;">
+        <div class="eyebrow">Student Account</div>
+        <h1 style="margin:2px 0 6px; font-size:1.5rem; color:var(--ink);">Sign In or Create Account</h1>
+        <p style="margin:0 0 16px; font-size:0.88rem; color:var(--muted);">Use your email address to access your enrolled Virtual University subjects and save progress.</p>
+
+        <div class="auth-tabs" id="pageAuthTabs">
+          <button type="button" class="auth-tab active" data-mode="signin">Sign In</button>
+          <button type="button" class="auth-tab" data-mode="signup">Create Account</button>
+          <button type="button" class="auth-tab" data-mode="reset">Reset Password</button>
+        </div>
+
+        <form id="pageAuthForm">
+          <div class="auth-field" id="pageNameWrap" style="display:none;">
+            <label for="pageName">Full Name</label>
+            <input type="text" id="pageName" placeholder="e.g. Ayesha Khan" autocomplete="name" />
+          </div>
+          <div class="auth-field">
+            <label for="pageEmail">Email Address</label>
+            <input type="email" id="pageEmail" placeholder="student@vu.edu.pk" required autocomplete="email" />
+          </div>
+          <div class="auth-field" id="pagePassWrap">
+            <label for="pagePass">Password</label>
+            <input type="password" id="pagePass" placeholder="Minimum 8 characters (letters + numbers)" autocomplete="current-password" />
+          </div>
+          <div class="auth-msg" id="pageAuthMsg" style="display:none;"></div>
+          <button type="submit" class="btn" id="pageSubmitBtn" style="width:100%; justify-content:center; margin-top:6px;">Sign In to Dashboard</button>
+        </form>
+      </section>
+
+      <!-- Right: End-of-Session Enrollment Plan -->
+      <section class="pricing-card">
+        <div class="eyebrow">End-of-Session Offer · Spring / Fall</div>
+        <h2 style="margin:2px 0 4px; font-size:1.22rem; color:var(--ink);">4-Course Semester Bundle</h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">Full access to beginner-first notes, SVG diagrams, 4-level Mind Maps, Real-Time Cheat Sheets, Glossaries, and verified past-paper banks.</p>
+
+        <div class="price-row">
+          <span class="price-strike">PKR 1,000</span>
+          <span class="price-now" id="bundleTotal">PKR 500</span>
+          <span class="price-sub" id="bundleDesc">4 Subjects Included · +PKR 200 per extra subject</span>
+        </div>
+
+        <div style="font-size:0.8rem; font-weight:700; color:var(--ink-body);">Select Your Subjects (<span id="selectedCount">4</span> selected):</div>
+        <div class="course-chip-grid" id="coursePicker">
+          <button type="button" class="course-chip selected" data-code="CS601">CS601 · Data Comm</button>
+          <button type="button" class="course-chip selected" data-code="CS401">CS401 · Comp Arch</button>
+          <button type="button" class="course-chip selected" data-code="CS411">CS411 · Visual Prog</button>
+          <button type="button" class="course-chip selected" data-code="CS201">CS201 · Intro Prog</button>
+          <button type="button" class="course-chip" data-code="CS101">CS101 · Computing</button>
+          <button type="button" class="course-chip" data-code="CS301">CS301 · Data Struct</button>
+          <button type="button" class="course-chip" data-code="CS304">CS304 · OOP</button>
+          <button type="button" class="course-chip" data-code="CS403">CS403 · DBMS</button>
+          <button type="button" class="course-chip" data-code="MGT101">MGT101 · Accounting</button>
+          <button type="button" class="course-chip" data-code="ENG101">ENG101 · English</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const app = initializeApp({
+      projectId: "vu-prephub",
+      appId: "1:266443019906:web:47ca38f6c71e6962cfc69b",
+      storageBucket: "vu-prephub.firebasestorage.app",
+      apiKey: "AIzaSyBT3nmLsVd3Gtt3yFki-AZGjQCOvu7i1vE",
+      authDomain: "vu-prephub.firebaseapp.com",
+      messagingSenderId: "266443019906",
+      measurementId: "G-LXCWJGWHZ1"
+    });
+    const auth = getAuth(app);
+
+    let mode = "signin";
+    const nameWrap = document.getElementById("pageNameWrap");
+    const passWrap = document.getElementById("pagePassWrap");
+    const msgEl = document.getElementById("pageAuthMsg");
+    const submitBtn = document.getElementById("pageSubmitBtn");
+
+    function showMsg(t, ok) { msgEl.style.display = "block"; msgEl.className = "auth-msg " + (ok ? "ok" : "warn"); msgEl.textContent = t; }
+
+    document.querySelectorAll("#pageAuthTabs .auth-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        mode = tab.dataset.mode;
+        document.querySelectorAll("#pageAuthTabs .auth-tab").forEach(x => x.classList.remove("active"));
+        tab.classList.add("active");
+        msgEl.style.display = "none";
+        nameWrap.style.display = mode === "signup" ? "block" : "none";
+        passWrap.style.display = mode === "reset" ? "none" : "block";
+        submitBtn.textContent = mode === "signin" ? "Sign In to Dashboard" : mode === "signup" ? "Create Account & Verify Email" : "Send Reset Email";
+      });
+    });
+
+    document.getElementById("pageAuthForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = document.getElementById("pageEmail").value.trim();
+      const pw = document.getElementById("pagePass").value;
+      const name = document.getElementById("pageName").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showMsg("Enter a valid email address.", false);
+      if (mode === "signup" && (name.length < 2 || /[<>]/.test(name))) return showMsg("Enter a valid full name.", false);
+      if (mode !== "reset" && (pw.length < (mode === "signup" ? 8 : 6) || (mode === "signup" && (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw))))) {
+        return showMsg(mode === "signup" ? "Password needs 8+ chars with a letter and number." : "Password must be 6+ characters.", false);
+      }
+      submitBtn.disabled = true;
+      try {
+        if (mode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pw);
+          await updateProfile(cred.user, { displayName: name });
+          await sendEmailVerification(cred.user);
+          showMsg("Account created! Verification email sent. Redirecting...", true);
+          setTimeout(() => { location.href = "index.html"; }, 1200);
+        } else if (mode === "signin") {
+          await signInWithEmailAndPassword(auth, email, pw);
+          location.href = "index.html";
+        } else {
+          await sendPasswordResetEmail(auth, email);
+          showMsg("Password reset link sent to " + email + ".", true);
+        }
+      } catch (err) {
+        showMsg(err.message.replace("Firebase: ", ""), false);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function updatePricing() {
+      const count = document.querySelectorAll("#coursePicker .course-chip.selected").length;
+      const extra = Math.max(0, count - 4);
+      const total = count === 0 ? 0 : 500 + extra * 200;
+      document.getElementById("selectedCount").textContent = count;
+      document.getElementById("bundleTotal").textContent = "PKR " + total.toLocaleString();
+      document.getElementById("bundleDesc").textContent = count <= 4
+        ? "4-Subject End-of-Session Offer (50% Off PKR 1,000)"
+        : `PKR 500 (4 subjects) + PKR ${extra * 200} (${extra} extra @ 200/subject)`;
+    }
+    document.querySelectorAll("#coursePicker .course-chip").forEach(btn => {
+      btn.addEventListener("click", () => { btn.classList.toggle("selected"); updatePricing(); });
+    });
+    updatePricing();
+  </script>
+</body>
+</html>

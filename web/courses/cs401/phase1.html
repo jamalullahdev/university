@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS401 Phase 1: Registers &amp; Segmented Memory</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav">
+      <a href="phase1.html" class="active">Phase 1: Registers &amp; Memory</a>
+      <a href="phase2.html">Phase 2: Flags &amp; Branching</a>
+      <a href="phase3.html">Phase 3: Bitwise &amp; Shifts</a>
+      <a href="phase4.html">Phase 4: Stack &amp; Subroutines</a>
+      <a href="phase5.html">Phase 5: Interrupts &amp; Video</a>
+    </div>
+
+    <div class="page-head">
+      <div class="eyebrow">CS401 · Phase 1 · Zero-Assumption Foundation</div>
+      <h1>CPU Architecture, 8088 Registers &amp; Segmented Memory</h1>
+      <p>Start from zero: understand what a CPU register actually is, why 8088 uses segmented memory to reach 1 MB, and how data is stored in Little-Endian order.</p>
+    </div>
+
+    <details class="topic-card" open>
+      <summary>What Is Assembly Language &amp; What Are CPU Registers?</summary>
+      <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: The Chef's Desk vs. Pantry Analogy</strong><br/>
+          Imagine a chef cooking in a kitchen:<br/>
+          • <strong>Main Memory (RAM)</strong> is the giant <em>pantry</em> down the hall—it holds millions of bytes, but walking there takes time.<br/>
+          • <strong>CPU Registers</strong> are the <em>4–8 tiny bowls right on the chef's cutting board</em>—tiny (only 16 bits = 2 bytes each on the Intel 8088), but instant to read and write!<br/>
+          • <strong>Assembly Language</strong> is the human-readable shorthand (<code>MOV AX, 5</code>) that an <strong>Assembler</strong> translates 1-to-1 into raw binary machine code (<code>10111000...</code>) that the CPU executes.
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 720 195" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="224" height="174" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+            <text x="122" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">General-Purpose (16-bit / 8-bit)</text>
+            <rect x="26" y="42" width="94" height="26" rx="5" fill="#163250"/><text x="73" y="59" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">AH (8b)</text>
+            <rect x="124" y="42" width="94" height="26" rx="5" fill="#275bb0"/><text x="171" y="59" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">AL (8b) &rarr; AX</text>
+            <rect x="26" y="74" width="94" height="26" rx="5" fill="#163250"/><text x="73" y="91" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">BH (8b)</text>
+            <rect x="124" y="74" width="94" height="26" rx="5" fill="#275bb0"/><text x="171" y="91" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">BL (8b) &rarr; BX</text>
+            <rect x="26" y="106" width="94" height="26" rx="5" fill="#163250"/><text x="73" y="123" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">CH (8b)</text>
+            <rect x="124" y="106" width="94" height="26" rx="5" fill="#275bb0"/><text x="171" y="123" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">CL (8b) &rarr; CX</text>
+            <rect x="26" y="138" width="94" height="26" rx="5" fill="#163250"/><text x="73" y="155" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">DH (8b)</text>
+            <rect x="124" y="138" width="94" height="26" rx="5" fill="#275bb0"/><text x="171" y="155" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">DL (8b) &rarr; DX</text>
+
+            <rect x="248" y="10" width="224" height="174" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+            <text x="360" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Pointer &amp; Index Registers</text>
+            <rect x="266" y="42" width="188" height="28" rx="6" fill="#1f6b53"/><text x="360" y="60" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">SP (Stack Pointer)</text>
+            <rect x="266" y="76" width="188" height="28" rx="6" fill="#1f6b53"/><text x="360" y="94" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">BP (Base Pointer)</text>
+            <rect x="266" y="110" width="188" height="28" rx="6" fill="#275bb0"/><text x="360" y="128" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">SI (Source Index)</text>
+            <rect x="266" y="144" width="188" height="28" rx="6" fill="#275bb0"/><text x="360" y="162" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">DI (Destination Index)</text>
+
+            <rect x="486" y="10" width="224" height="174" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+            <text x="598" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Segment, IP &amp; FLAGS</text>
+            <rect x="504" y="42" width="90" height="26" rx="5" fill="#163250"/><text x="549" y="59" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">CS (Code)</text>
+            <rect x="602" y="42" width="90" height="26" rx="5" fill="#163250"/><text x="647" y="59" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">DS (Data)</text>
+            <rect x="504" y="74" width="90" height="26" rx="5" fill="#163250"/><text x="549" y="91" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">SS (Stack)</text>
+            <rect x="602" y="74" width="90" height="26" rx="5" fill="#163250"/><text x="647" y="91" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">ES (Extra)</text>
+            <rect x="504" y="110" width="188" height="28" rx="6" fill="#475569"/><text x="598" y="128" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">IP (Instruction Pointer)</text>
+            <rect x="504" y="144" width="188" height="28" rx="6" fill="#1f6b53"/><text x="598" y="162" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">FLAGS (16-bit Status)</text>
+          </svg>
+          <div class="svg-caption">Figure 1.1 — Complete Intel 8088 / 8086 16-bit Register Architecture (14 Registers)</div>
+        </div>
+
+        <table>
+          <tr><th>Register</th><th>Full Name</th><th>Special Built-In Role</th></tr>
+          <tr><td><strong>AX</strong> (AH/AL)</td><td>Accumulator</td><td>Arithmetic, I/O, multiplication/division (<code>MUL</code>/<code>DIV</code>), DOS/BIOS service numbers.</td></tr>
+          <tr><td><strong>BX</strong> (BH/BL)</td><td>Base</td><td>Only general register usable as a base pointer inside <code>[bx]</code>!</td></tr>
+          <tr><td><strong>CX</strong> (CH/CL)</td><td>Counter</td><td>Automatic loop counter for <code>LOOP</code> and shift count (<code>CL</code>) for shifts/rotates.</td></tr>
+          <tr><td><strong>DX</strong> (DH/DL)</td><td>Data</td><td>Holds upper 16 bits in 16-bit <code>MUL</code>/<code>DIV</code> and port numbers in <code>IN</code>/<code>OUT</code>.</td></tr>
+          <tr><td><strong>SI / DI</strong></td><td>Source / Dest Index</td><td>String &amp; array operations (<code>MOVSB</code>, <code>SCASB</code>, <code>[si]</code>, <code>[di]</code>).</td></tr>
+          <tr><td><strong>IP</strong></td><td>Instruction Pointer</td><td>Always points to the <strong>next instruction</strong> to fetch (paired with <code>CS</code>). Cannot be modified directly with <code>MOV</code>!</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card">
+      <summary>Segmented Memory Model &amp; Physical Address Calculation</summary>
+      <div class="topic-body">
+        <div class="callout tip">
+          <strong>Start From Zero: Why Segment + Offset? (The Book Page Analogy)</strong><br/>
+          The 8088 has a <strong>20-bit address bus</strong> (can reach 2<sup>20</sup> = <strong>1,048,576 bytes = 1 MB</strong>), but its registers are only <strong>16 bits</strong> wide (max 65,536 = <strong>64 KB</strong>)! How can a 16-bit register point inside a 1 MB memory? By using <strong>two</strong> 16-bit numbers: a <strong>Segment</strong> (like Chapter start page, shifted left by 1 hex digit = &times;16) plus an <strong>Offset</strong> (lines down from that start)!
+        </div>
+
+        <div class="eq-box">
+          <span class="eq">Physical Address (20-bit) = (Segment &times; 16) + Offset</span>
+          <span class="eq">In Hex: Shift Segment left 1 hex digit (append <code>0</code>) + Offset</span>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="175" height="44" rx="8" fill="#163250"/><text x="107" y="46" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Segment: 0x1234</text>
+            <line x1="198" y1="42" x2="232" y2="42" stroke="#275bb0" stroke-width="2"/><polygon points="232,38 238,42 232,46" fill="#275bb0"/>
+            <rect x="240" y="20" width="175" height="44" rx="8" fill="#275bb0"/><text x="327" y="46" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">&times; 16 = 0x12340</text>
+            <text x="435" y="47" font-size="16" font-weight="700" fill="#163250">+</text>
+            <rect x="455" y="20" width="110" height="44" rx="8" fill="#eef6f2" stroke="#1f6b53"/><text x="510" y="46" text-anchor="middle" font-size="11" fill="#1f6b53" font-weight="700">Offset: 0050</text>
+            <text x="580" y="47" font-size="16" font-weight="700" fill="#163250">=</text>
+            <rect x="598" y="20" width="106" height="44" rx="8" fill="#1f6b53"/><text x="651" y="46" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">0x12390</text>
+            <text x="360" y="96" text-anchor="middle" font-size="10" fill="#475569">Standard pairs: CS:IP (Code) · SS:SP / SS:BP (Stack) · DS:SI/BX (Data) · ES:DI (Extra)</text>
+          </svg>
+          <div class="svg-caption">Figure 1.2 — 20-Bit Physical Address Calculation (Segment &times; 16 + Offset)</div>
+        </div>
+
+        <aside class="callout sidebox">
+          <div class="sidebox-tag">Past-Paper Sidebox · Little-Endian &amp; iAPX88 Buses</div><br/>
+          • <strong>Little-Endian Storage:</strong> In x86 memory, the <strong>least significant byte (LSB)</strong> is stored at the <em>lower</em> memory address (e.g., <code>0x1234</code> is stored as <code>34</code> at offset <code>0</code> and <code>12</code> at offset <code>1</code>).<br/>
+          • <strong>Data Directives:</strong> <code>db</code> = define byte (8-bit), <code>dw</code> = define word (16-bit), <code>dd</code> = define doubleword (32-bit).<br/>
+          • <strong>3 System Buses:</strong> Address Bus (unidirectional, 20-bit), Data Bus (bidirectional, 8-bit on 8088 / 16-bit on 8086), Control Bus.
+        </aside>
+      </div>
+    </details>
+
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+      <a class="btn btn-outline" href="phases.html">&larr; CS401 Mind Map</a>
+      <a class="btn" href="phase2.html">Next: Phase 2 (Flags &amp; Branching) &rarr;</a>
+    </div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="shell.js"></script>
+</body>
+</html>

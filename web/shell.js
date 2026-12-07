@@ -139,7 +139,7 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
         <span>AI Agent</span>
       </button>
-      <button type="button" class="auth-btn" id="openAuthBtn">Sign In</button>
+      <a class="auth-btn" href="login.html" id="openAuthBtn" style="text-decoration:none;">Account</a>
     </div>
   `;
 
