@@ -204,7 +204,7 @@
         <li><strong>Internetwork (Internet):</strong> Two or more networks connected together. <strong>ARPANET (1969)</strong> was the first packet-switched network; <strong>TCP/IP</strong> became the official protocol in <strong>1983</strong>.</li>
         <li><strong>De Facto Standards ("by fact"):</strong> Standards NOT approved by an organized body, adopted simply through widespread use (e.g., QWERTY keyboard).</li>
         <li><strong>De Jure Standards ("by law"):</strong> Standards legislated by an officially recognized body (e.g., IEEE 802.3 Ethernet, IETF RFCs).</li>
-        <li><strong>Organizations:</strong> <strong>ISOC</strong> (Internet Society), <strong>IAB</strong> (Internet Architecture Board), <strong>IETF</strong> (develops Internet standards &amp; publishes <strong>RFCs</strong> — Request for Comments), <strong>IRTF</strong> (research), <strong>ICANN</strong> (domains &amp; IP addresses), <strong>ISO</strong>, <strong>ITU-T</strong>, <strong>IEEE</strong>, <strong>ANSI</strong>, <strong>EIA</strong>.</li>
+        <li><strong>Organizations:</strong> <strong>ISOC</strong> (Internet Society), <strong>IAB</strong> (Internet Architecture Board), <strong>IETF</strong> (develops Internet standards &amp; publishes <strong>RFCs</strong> — Request for Comments), <strong>IRTF</strong> (research), <strong>ICANN</strong> (domains &amp; IP addresses), <strong>FCC</strong> (Federal Communications Commission — has authority over interstate &amp; international communications commerce), <strong>ISO</strong>, <strong>ITU-T</strong>, <strong>IEEE</strong>, <strong>ANSI</strong>, <strong>EIA</strong>.</li>
       </ul>
       </div>
     </details>
@@ -238,6 +238,13 @@
 
       <h3>What Each of the 7 OSI Layers Actually Does (Bottom-to-Top &amp; Top-to-Bottom)</h3>
       <p>The <strong>International Organization for Standardization (ISO)</strong> (established in <strong>1947</strong>) introduced the <strong>OSI (Open Systems Interconnection)</strong> 7-layer model in the <strong>late 1970s</strong>. Mnemonic (Layer 1 &rarr; 7): <strong>"Please Do Not Throw Sausage Pizza Away"</strong>.</p>
+      <aside class="callout sidebox">
+        <div class="sidebox-tag">Past-Paper Sidebox · OSI Layer Groups &amp; Header Flow</div><br/>
+        • <strong>Network Support Layers (L1–L3):</strong> Physical, Data Link, Network (deal with physical movement of data).<br/>
+        • <strong>User Support Layers (L5–L7):</strong> Session, Presentation, Application (allow interoperability among unrelated software).<br/>
+        • <strong>Liaison Layer (L4 — Transport):</strong> Acts as the bridge/liaison between User Support and Network Support layers!<br/>
+        • <strong>Header Rule:</strong> Moving <em>upper &rarr; lower</em> (Encapsulation), headers are <strong>Added</strong>; moving <em>lower &rarr; upper</em> (Decapsulation), headers are <strong>Subtracted</strong>.
+      </aside>
 
       <div class="layer-card" style="border-left-color:#2563eb;">
         <h4><span>Layer 7: Application Layer</span></h4>

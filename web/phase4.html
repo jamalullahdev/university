@@ -66,8 +66,9 @@
         <div class="step-item">
           <strong>3. Synchronous vs. Statistical TDM</strong>
           A <strong>digital</strong> technique where users share the link's <strong>time</strong>:<br/>
-          • <strong>Synchronous TDM:</strong> Each input gets a fixed time slot in every frame (uses framing bits for sync). <em>Weakness:</em> If an input has nothing to send, its slot sits empty and bandwidth is wasted.<br/>
-          • <strong>Statistical (Asynchronous) TDM:</strong> Slots are allocated dynamically <strong>on demand</strong> only to inputs that have data! Each slot carries an <strong>address</strong> so the DEMUX knows who owns it. Zero wasted slots!
+          • <strong>Synchronous TDM:</strong> Each input gets a fixed time slot in every frame (uses framing bits for sync). The multiplexed link's transmission rate is usually <strong>greater than</strong> the sum of input rates. <em>Weakness:</em> Empty inputs waste slots.<br/>
+          • <strong>Statistical (Asynchronous) TDM:</strong> Slots are allocated dynamically <strong>on demand</strong> only to inputs that have data! Each slot carries an <strong>address</strong> so the DEMUX knows who owns it. Zero wasted slots!<br/>
+          • <strong>Digital Carrier Hierarchy:</strong> <strong>DS-1 to DS-4</strong> are the <em>services</em> (rates); <strong>T-1 to T-4</strong> are the physical <em>lines</em> (e.g., <strong>T-1</strong> = 1.544 Mbps using <strong>byte interleaving</strong>).
         </div>
       </div>
       <p><strong>Spread Spectrum:</strong> Originally built for military security—adds redundancy to expand the signal bandwidth far beyond what is needed so it resists jamming and eavesdropping:<br/>
@@ -118,7 +119,7 @@
         <tr><th>Medium</th><th>Structure &amp; Why It Works</th><th>Categories / Connectors / Exam Facts</th></tr>
         <tr><td><strong>Twisted-Pair (UTP &amp; STP)</strong></td><td>Two insulated copper wires twisted together in a spiral. <em>Why twisted?</em> Twisting guarantees both wires face equal interference from external noise/crosstalk, which cancels out!</td><td><strong>UTP</strong> (Unshielded) Categories: Cat 3, Cat 5, Cat 5e, Cat 6, Cat 7. <strong>STP</strong> adds metal foil/braided shield (bulkier, pricier). Connector: <strong>RJ-45</strong>.</td></tr>
         <tr><td><strong>Coaxial Cable</strong></td><td>Central copper core + insulator + braided outer conductor (shield) + plastic jacket. Carries higher frequencies than twisted-pair.</td><td><strong>RG-59</strong> (75 &Omega;, Cable TV), <strong>RG-58</strong> (50 &Omega;, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 &Omega;, Thick Ethernet / 10Base5). Connectors: <strong>BNC, BNC-T, Terminator</strong>.</td></tr>
-        <tr><td><strong>Fiber-Optic Cable</strong></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. Light reflects down the core via <strong>Total Internal Reflection (Snell's Law)</strong> when angle of incidence &gt; critical angle.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces, higher distortion), Multimode Graded-Index (smooth density), Single-Mode (narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</td></tr>
+        <tr><td><strong>Fiber-Optic Cable</strong></td><td>Glass/plastic <strong>Core</strong> (high refractive index <i>n</i><sub>1</sub>) surrounded by <strong>Cladding</strong> (lower refractive index <i>n</i><sub>2</sub> &lt; <i>n</i><sub>1</sub>) + outer jacket. <strong>Snell's Law 3 Cases:</strong> Angle &lt; critical &rarr; <strong>Refraction</strong>; Angle <strong>equal to</strong> critical &rarr; bends <strong>along interface</strong>; Angle &gt; critical &rarr; <strong>Total Internal Reflection</strong>.</td><td><strong>Modes:</strong> Multimode Step-Index (sharp bounces), Multimode Graded-Index (smooth), Single-Mode (almost horizontal beam, narrow core, highest speed &amp; distance). Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI (electromagnetic interference)</strong>!</td></tr>
       </table>
 
       <div class="svg-box">
@@ -145,7 +146,7 @@
       </div>
 
       <h3>Unguided Media (Wireless Propagation)</h3>
-      <p>Wireless waves travel in three ways: <strong>Ground Propagation</strong> (&lt; 2 MHz, hugs Earth's curvature), <strong>Sky Propagation</strong> (2–30 MHz, bounces off the ionosphere), and <strong>Line-of-Sight</strong> (&gt; 30 MHz, straight line between antennas).</p>
+      <p>Wireless waves travel in three ways: <strong>Ground Propagation</strong> (&lt; 2 MHz, <strong>VLF &amp; LF bands</strong>, hugs Earth's curvature), <strong>Sky Propagation</strong> (2–30 MHz, bounces off the ionosphere), and <strong>Line-of-Sight</strong> (&gt; 30 MHz, straight line between antennas).</p>
       <table>
         <tr><th>Band</th><th>Frequency Range</th><th>Propagation</th><th>Key Characteristics</th></tr>
         <tr><td><strong>Radio Waves</strong></td><td>3 kHz – 1 GHz</td><td><strong>Omnidirectional</strong> (broadcasts in all directions)</td><td>Penetrates walls; ideal for multicasting (AM/FM radio, TV, cordless phones).</td></tr>

@@ -184,19 +184,19 @@
       <div class="topic-body">
         <p>At the physical layer, <strong>DTE</strong> (Data Terminal Equipment, e.g., your computer) generates raw data, and <strong>DCE</strong> (Data Circuit-Terminating Equipment, e.g., a modem) converts it into an analog signal by modifying a high-frequency sine wave called the <strong>Carrier Signal</strong>.</p>
         <div class="callout">
-          <strong>EIA-232 (RS-232) Interface &amp; Null Modem (Exam Topic!):</strong><br/>
-          <strong>EIA-232 (RS-232)</strong> is the standard DTE–DCE serial interface (DB-25 or DB-9 connector; logic <code>1</code> = &minus;3V to &minus;15V, logic <code>0</code> = +3V to +15V). When connecting two DTEs directly <em>without</em> modems over short distances, a <strong>Null Modem</strong> cable is used—crossing Transmit (TXD) to Receive (RXD) and RTS/CTS handshaking lines!
+          <strong>EIA-232 (RS-232) Interface, 56K Modems &amp; Null Modem (Exam Topic!):</strong><br/>
+          <strong>EIA-232 (RS-232)</strong> is the standard DTE–DCE serial interface (DB-25 or DB-9 connector; logic <code>1</code> = &minus;3V to &minus;15V, logic <code>0</code> = +3V to +15V). Note: Even a <strong>human brain</strong> acts as a <strong>DTE</strong> (data source/destination)! When connecting two DTEs directly <em>without</em> modems, a <strong>Null Modem</strong> cable crosses TXD/RXD and RTS/CTS lines. A classic <strong>56K Modem</strong> downloads at <strong>56.6 kbps</strong> and uploads at <strong>33.6 kbps</strong>.
         </div>
       <table>
         <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth Formula &amp; Exam Facts</th></tr>
         <tr><td><strong>ASK</strong> (Amplitude Shift Keying)</td><td><strong>Amplitude</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. Binary ASK is called <strong>OOK (On-Off Keying)</strong>. Baud rate = Bit rate. Very susceptible to noise.</td></tr>
         <tr><td><strong>FSK</strong> (Frequency Shift Keying)</td><td><strong>Frequency</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i> + 2&Delta;<i>f</i></span>. Less susceptible to noise than ASK, needs wider bandwidth.</td></tr>
-        <tr><td><strong>PSK</strong> (Phase Shift Keying)</td><td><strong>Phase</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. <strong>BPSK</strong> uses 2 phases (1 bit/baud); <strong>QPSK</strong> uses 4 phases (2 bits/baud).</td></tr>
+        <tr><td><strong>PSK</strong> (Phase Shift Keying)</td><td><strong>Phase</strong></td><td><span class="formula"><i>B</i> = (1 + <i>d</i>) &times; <i>S</i></span>. <strong>BPSK</strong> = 2 phases (1 bit/baud); <strong>QPSK</strong> = 4 phases (dibits, 2 bits/baud); <strong>8-PSK</strong> = 8 phases (<strong>tribits</strong>, 3 bits/baud, 1 amplitude).</td></tr>
         <tr><td><strong>QAM</strong></td><td><strong>Amplitude + Phase</strong></td><td>Most bandwidth-efficient! <strong>16-QAM</strong> = 4 bits/baud; <strong>64-QAM</strong> = 6 bits/baud. Represented on a <strong>Constellation Diagram</strong> (X-axis = In-phase <i>I</i>, Y-axis = Quadrature <i>Q</i>).</td></tr>
       </table>
       <p><strong>Analog-to-Analog Conversion (Radio Broadcasting):</strong> Used to shift low-frequency voice/music onto higher carrier frequencies:<br/>
-      • <strong>AM (Amplitude Modulation):</strong> 530–1700 kHz; <span class="formula"><i>B</i><sub>AM</sub> = 2 &times; <i>B</i><sub>signal</sub></span>.<br/>
-      • <strong>FM (Frequency Modulation):</strong> 88–108 MHz; <span class="formula"><i>B</i><sub>FM</sub> = 2(1 + &beta;) &times; <i>B</i><sub>signal</sub></span> (less noise, stereo quality).<br/>
+      • <strong>AM (Amplitude Modulation):</strong> 530–1700 kHz; <span class="formula"><i>B</i><sub>AM</sub> = 2 &times; <i>B</i><sub>signal</sub></span>. Per FCC rules, adjacent AM stations are <strong>10 kHz apart</strong>.<br/>
+      • <strong>FM (Frequency Modulation):</strong> 88–108 MHz; <span class="formula"><i>B</i><sub>FM</sub> = 2(1 + &beta;) &times; <i>B</i><sub>signal</sub></span> (less noise, stereo quality). Per FCC rules, <strong>50</strong> potential FM stations are theoretically possible.<br/>
       • <strong>PM (Phase Modulation):</strong> Carrier phase varies proportionally to the modulating signal amplitude.</p>
     
       <details class="deep-box"><summary>Constellation Worked Example (Moaaz 10-Mark Exam Question):</summary><div class="deep-body"><em>Question:</em> Data points of a constellation are at <code>(4, 0)</code> and <code>(6, 0)</code>. Find amplitude and phase.<br/>
