@@ -3,52 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — Full Detailed Study</title>
+  <title>VU PrepHub — Curriculum Overview &amp; Mind Map</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
     <div class="page-head">
-      <div class="eyebrow">Category 1 · Full Detailed Study</div>
-      <h1>5-Phase Sequenced Curriculum</h1>
-      <p>Start with Phase 1 and move sequentially through Phase 5. Every concept is taught from scratch with visual diagrams and expandable deep-dives.</p>
+      <div class="eyebrow">Full Detailed Study · Sequenced Overview</div>
+      <h1>Curriculum Overview &amp; Visual Mind Map</h1>
+      <p>Expand any phase on the left to inspect its core topics, or use the sideways Mind Map on the right to see how every CS601 concept connects.</p>
     </div>
 
-    <div class="grid grid-2">
-      <div class="panel">
-        <div class="meta-label">Phase 01</div>
-        <h2 style="margin-top:4px;">Foundations, Topologies &amp; 7-Layer OSI</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Data communication components, protocol rules, Jitter, distributed processing, physical topologies, standards, and a full step-by-step walkthrough of the 7-layer encapsulation model.</p>
-        <a class="btn" href="phase1.html">Open Phase 1 &rarr;</a>
+    <div class="mindmap-split">
+      <!-- Left: Collapsible Phase Overview Cards -->
+      <div>
+        <details class="topic-card" open>
+          <summary><span>1. Foundations, Topologies &amp; 7-Layer OSI</span></summary>
+          <div class="topic-body">
+            <p style="color:var(--muted); margin-top:0;">How two devices establish rules, wire together, and wrap/unwrap data across 7 layers.</p>
+            <ul>
+              <li>5 Components (Message, Sender, Receiver, Medium, Protocol) &amp; S-S-T</li>
+              <li>Simplex, Half-Duplex, Full-Duplex &amp; Distributed Processing</li>
+              <li>Mesh, Star, Bus, Ring Topologies + <em>De facto</em> / <em>De jure</em> Standards</li>
+              <li>7-Layer OSI Model &amp; Step-by-Step Encapsulation / Decapsulation</li>
+            </ul>
+            <a class="open-pill" href="phase1.html">Open Phase 1 &rarr;</a>
+          </div>
+        </details>
+
+        <details class="topic-card">
+          <summary><span>2. Signals, Impairments &amp; Channel Limits</span></summary>
+          <div class="topic-body">
+            <p style="color:var(--muted); margin-top:0;">The physical behavior of analog &amp; digital waves and mathematical speed limits.</p>
+            <ul>
+              <li>Sine Wave Anatomy (Amplitude, Period, Frequency, Phase, Wavelength)</li>
+              <li>Bit Interval vs. Bit Rate, Time vs. Frequency Domain, Baseband vs. Broadband</li>
+              <li>Impairments: Attenuation (dB), Distortion, and 4 Noise Types</li>
+              <li>Nyquist Bit Rate, Shannon Capacity, Latency &amp; Bandwidth-Delay Product</li>
+            </ul>
+            <a class="open-pill" href="phase2.html">Open Phase 2 &rarr;</a>
+          </div>
+        </details>
+
+        <details class="topic-card">
+          <summary><span>3. Line Coding, PCM &amp; Carrier Modulation</span></summary>
+          <div class="topic-body">
+            <p style="color:var(--muted); margin-top:0;">Converting binary data to wire voltages, voice to bits, and bits to radio carriers.</p>
+            <ul>
+              <li>NRZ-L/I, RZ, Manchester, Diff. Manchester, AMI, 2B1Q, MLT-3</li>
+              <li>4B/5B Block Coding + B8ZS &amp; HDB3 Scrambling</li>
+              <li>PCM (Sampling, Quantization, Encoding), Delta Modulation &amp; Serial/Parallel</li>
+              <li>DTE/DCE, ASK, FSK, PSK, QAM (Constellation Math) &amp; AM/FM/PM</li>
+            </ul>
+            <a class="open-pill" href="phase3.html">Open Phase 3 &rarr;</a>
+          </div>
+        </details>
+
+        <details class="topic-card">
+          <summary><span>4. Multiplexing, Media &amp; Network Switching</span></summary>
+          <div class="topic-body">
+            <p style="color:var(--muted); margin-top:0;">Sharing high-bandwidth links, wired/wireless media, and packet/circuit switching.</p>
+            <ul>
+              <li>FDM (Group/Super/Master/Jumbo), WDM, Sync vs. Statistical TDM</li>
+              <li>Spread Spectrum (FHSS &amp; DSSS)</li>
+              <li>Guided (UTP/STP, Coax RG-59/58/11, Fiber Snell's Law) &amp; Unguided Media</li>
+              <li>Circuit, Datagram &amp; Virtual-Circuit Switching + Space/TSI Switches</li>
+            </ul>
+            <a class="open-pill" href="phase4.html">Open Phase 4 &rarr;</a>
+          </div>
+        </details>
+
+        <details class="topic-card">
+          <summary><span>5. Error Control, MAC, Ethernet &amp; Devices</span></summary>
+          <div class="topic-body">
+            <p style="color:var(--muted); margin-top:0;">Data-link reliability, collision control, LAN standards, SONET, and connecting hardware.</p>
+            <ul>
+              <li>Error Detection vs. Correction, Parity, CRC, Framing &amp; HDLC</li>
+              <li>ALOHA, CSMA/CD, CSMA/CA, Polling, Reservation &amp; Token Passing</li>
+              <li>Ethernet (10Base5/2/T, Fast, Gigabit), 802.11 Wi-Fi, SONET &amp; Cable HFC</li>
+              <li>Hub (L1), Switch (L1+2, Spanning Tree), Router (L1+2+3) &amp; VLANs</li>
+            </ul>
+            <a class="open-pill" href="phase5.html">Open Phase 5 &rarr;</a>
+          </div>
+        </details>
       </div>
 
-      <div class="panel">
-        <div class="meta-label">Phase 02</div>
-        <h2 style="margin-top:4px;">Signals, Impairments &amp; Channel Limits</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Analog vs. digital signals, sine wave anatomy, bit interval vs. bit rate, spectrum vs. bandwidth, Baseband vs. Broadband, impairments, Nyquist &amp; Shannon limits, and BDP.</p>
-        <a class="btn" href="phase2.html">Open Phase 2 &rarr;</a>
-      </div>
+      <!-- Right: Sideways Visual Mind Map -->
+      <aside class="panel" style="position:sticky; top:84px;">
+        <div class="panel-head">
+          <h2>CS601 Visual Mind Map</h2>
+          <a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a>
+        </div>
+        <div class="svg-box" style="padding:10px; margin:0;">
+          <svg viewBox="0 0 430 430" width="100%" height="410" xmlns="http://www.w3.org/2000/svg">
+            <!-- Connecting branches -->
+            <path d="M 105 215 C 145 215, 145 48, 195 48" fill="none" stroke="#163250" stroke-width="2"/>
+            <path d="M 105 215 C 145 215, 145 130, 195 130" fill="none" stroke="#275bb0" stroke-width="2"/>
+            <path d="M 105 215 L 195 215" fill="none" stroke="#1f6b53" stroke-width="2"/>
+            <path d="M 105 215 C 145 215, 145 300, 195 300" fill="none" stroke="#275bb0" stroke-width="2"/>
+            <path d="M 105 215 C 145 215, 145 382, 195 382" fill="none" stroke="#163250" stroke-width="2"/>
 
-      <div class="panel">
-        <div class="meta-label">Phase 03</div>
-        <h2 style="margin-top:4px;">Line Coding, PCM &amp; Carrier Modulation</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Baud vs. bit rate, NRZ-L/I, RZ, Manchester, AMI, 4B/5B, B8ZS &amp; HDB3 scrambling, PCM digitization, DTE/DCE, ASK/FSK/PSK/QAM, constellation coordinates, and AM/FM/PM.</p>
-        <a class="btn" href="phase3.html">Open Phase 3 &rarr;</a>
-      </div>
+            <!-- Root Node -->
+            <rect x="8" y="180" width="102" height="70" rx="12" fill="#163250"/>
+            <text x="59" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">CS601</text>
+            <text x="59" y="227" text-anchor="middle" font-size="10" fill="#cbd5e1">Data Comm.</text>
 
-      <div class="panel">
-        <div class="meta-label">Phase 04</div>
-        <h2 style="margin-top:4px;">Multiplexing, Media &amp; Switching</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">FDM hierarchy, WDM, Sync vs. Statistical TDM, FHSS/DSSS, UTP/STP, Coaxial, Fiber-Optic (Snell's Law), wireless bands, and Circuit vs. Datagram vs. Virtual-Circuit switching.</p>
-        <a class="btn" href="phase4.html">Open Phase 4 &rarr;</a>
-      </div>
+            <!-- Phase 1 -->
+            <a href="phase1.html">
+              <rect x="195" y="16" width="225" height="64" rx="12" fill="#163250"/>
+              <text x="210" y="39" font-size="11.5" font-weight="700" fill="#ffffff">1. Foundations &amp; OSI</text>
+              <text x="210" y="57" font-size="10" fill="#dbeafe">Topologies · Standards · 7-Layer Stack</text>
+            </a>
 
-      <div class="panel">
-        <div class="meta-label">Phase 05</div>
-        <h2 style="margin-top:4px;">Error Control, MAC, Ethernet &amp; Devices</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">Error detection vs. correction, Parity &amp; CRC, framing, HDLC, ALOHA, CSMA/CD &amp; CA, Polling/Token Passing, Ethernet standards, 802.11 Wi-Fi, SONET, and Hubs/Switches/Routers/VLANs.</p>
-        <a class="btn" href="phase5.html">Open Phase 5 &rarr;</a>
-      </div>
+            <!-- Phase 2 -->
+            <a href="phase2.html">
+              <rect x="195" y="98" width="225" height="64" rx="12" fill="#275bb0"/>
+              <text x="210" y="121" font-size="11.5" font-weight="700" fill="#ffffff">2. Signals &amp; Limits</text>
+              <text x="210" y="139" font-size="10" fill="#e0ecfc">Waves · dB · Noise · Nyquist &amp; Shannon</text>
+            </a>
+
+            <!-- Phase 3 -->
+            <a href="phase3.html">
+              <rect x="195" y="183" width="225" height="64" rx="12" fill="#1f6b53"/>
+              <text x="210" y="206" font-size="11.5" font-weight="700" fill="#ffffff">3. Coding &amp; Modulation</text>
+              <text x="210" y="224" font-size="10" fill="#d1fae5">NRZ/Manchester · PCM · ASK/FSK/QAM</text>
+            </a>
+
+            <!-- Phase 4 -->
+            <a href="phase4.html">
+              <rect x="195" y="268" width="225" height="64" rx="12" fill="#275bb0"/>
+              <text x="210" y="291" font-size="11.5" font-weight="700" fill="#ffffff">4. MUX, Media &amp; Switch</text>
+              <text x="210" y="309" font-size="10" fill="#e0ecfc">FDM/WDM/TDM · Fiber · Circuit/Packet</text>
+            </a>
+
+            <!-- Phase 5 -->
+            <a href="phase5.html">
+              <rect x="195" y="350" width="225" height="64" rx="12" fill="#163250"/>
+              <text x="210" y="373" font-size="11.5" font-weight="700" fill="#ffffff">5. Error, MAC &amp; Devices</text>
+              <text x="210" y="391" font-size="10" fill="#dbeafe">CRC · ALOHA/CSMA · Ethernet · Switch</text>
+            </a>
+          </svg>
+        </div>
+        <p style="font-size:0.82rem; color:var(--muted); margin:10px 0 0; text-align:center;">Click any branch in the Mind Map to jump straight to that phase.</p>
+      </aside>
     </div>
   </main>
 

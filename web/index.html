@@ -11,20 +11,19 @@
     <div class="page-head">
       <div class="eyebrow">CS601 · Data Communication · Midterm Workspace</div>
       <h1>Study Dashboard</h1>
-      <p>Follow the sequenced 5-phase path below, switch between Full Detailed lessons and Short-Time Revision, or test yourself directly with past-paper questions.</p>
+      <p>Follow the sequenced 5-phase curriculum for deep understanding, use the Real-Time Cheat Sheet for fast exam revision, or test yourself on past papers.</p>
     </div>
 
-    <!-- 4 Glassmorphic Dashboard Stat Cards (CRM Style) -->
     <section class="dashboard-summary">
       <a class="stat-card" href="phases.html">
         <span>Full Detailed Track</span>
         <strong>5 Phases</strong>
-        <small>Step-by-step beginner lessons</small>
+        <small>Curriculum &amp; Visual Mind Map</small>
       </a>
-      <a class="stat-card" href="fast-track.html">
-        <span>Short-Time Revision</span>
-        <strong>Rapid</strong>
-        <small>High-efficiency exam tables</small>
+      <a class="stat-card" href="cheatsheet.html">
+        <span>Real-Time Cheat Sheet</span>
+        <strong>All-in-1</strong>
+        <small>Searchable notes, formulas &amp; tables</small>
       </a>
       <a class="stat-card" href="test.html">
         <span>Past-Paper Bank</span>
@@ -34,38 +33,36 @@
       <a class="stat-card" href="glossary.html">
         <span>Concept Dictionary</span>
         <strong>92 Terms</strong>
-        <small>Definitions &amp; abbreviations</small>
+        <small>Expandable Q&amp;A glossary</small>
       </a>
     </section>
 
     <div class="grid grid-2">
-      <!-- Left Panel: Sequenced Learning Path -->
       <section class="panel">
         <div class="panel-head">
           <div>
             <h2>Sequenced Learning Path</h2>
             <small id="progressLabel" style="color:var(--muted);">0 of 5 phases completed</small>
           </div>
-          <a class="btn btn-outline" href="phases.html" style="padding:6px 12px; font-size:0.8rem;">View All</a>
+          <a class="open-pill" href="phases.html">Curriculum &rarr;</a>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
         <div id="phaseList" style="margin-top:10px;"></div>
       </section>
 
-      <!-- Right Panel: Study Categories & Exam Structure -->
       <section class="panel">
         <div class="panel-head">
           <h2>Study Modes</h2>
         </div>
         <div class="clean-subcard" style="margin-top:0;">
           <strong>1. Full Detailed Study</strong>
-          <p>Start here if you are learning a topic from zero. Topics are organized into clean collapsible sections so you never feel overwhelmed.</p>
-          <a class="btn" href="phase1.html" style="padding:7px 13px; font-size:0.82rem;">Start Phase 1 &rarr;</a>
+          <p>Start here if you are learning from zero. Every topic is organized into collapsible sections with diagrams and worked numericals.</p>
+          <a class="btn" href="phase1.html">Start Phase 1 &rarr;</a>
         </div>
         <div class="clean-subcard">
-          <strong>2. Short-Time Exam Revision</strong>
-          <p>Short on time before the exam? Review all 5 phases in sequenced tables containing only tested distinctions, equations, and triggers.</p>
-          <a class="btn btn-outline" href="fast-track.html" style="padding:7px 13px; font-size:0.82rem;">Open Short-Time Prep &rarr;</a>
+          <strong>2. Real-Time Cheat Sheet</strong>
+          <p>Search any topic, equation, mnemonic, or comparison across all 5 phases instantly for fast, structured exam revision.</p>
+          <a class="btn btn-outline" href="cheatsheet.html">Open Cheat Sheet &rarr;</a>
         </div>
 
         <details class="deep-box">
@@ -87,11 +84,11 @@
   <script src="shell.js"></script>
   <script>
     const phases = [
-      { id: 'p1', title: 'Phase 1 · Foundations, Topologies & 7-Layer OSI', link: 'phase1.html' },
-      { id: 'p2', title: 'Phase 2 · Signals, Impairments & Channel Limits', link: 'phase2.html' },
-      { id: 'p3', title: 'Phase 3 · Line Coding, PCM & Carrier Modulation', link: 'phase3.html' },
-      { id: 'p4', title: 'Phase 4 · Multiplexing, Media & Switching', link: 'phase4.html' },
-      { id: 'p5', title: 'Phase 5 · Error Control, MAC, Ethernet & Devices', link: 'phase5.html' }
+      { id: 'p1', title: '1. Foundations, Topologies & 7-Layer OSI', link: 'phase1.html' },
+      { id: 'p2', title: '2. Signals, Impairments & Channel Limits', link: 'phase2.html' },
+      { id: 'p3', title: '3. Line Coding, PCM & Carrier Modulation', link: 'phase3.html' },
+      { id: 'p4', title: '4. Multiplexing, Media & Switching', link: 'phase4.html' },
+      { id: 'p5', title: '5. Error Control, MAC, Ethernet & Devices', link: 'phase5.html' }
     ];
     const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
     const container = document.getElementById('phaseList');
@@ -108,7 +105,7 @@
             <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="transform:scale(1.1);" />
             <span>${p.title}</span>
           </label>
-          <a href="${p.link}">Open &rarr;</a>`;
+          <a class="open-pill" href="${p.link}">Open &rarr;</a>`;
         container.appendChild(row);
       });
       const pct = Math.round((done / phases.length) * 100);

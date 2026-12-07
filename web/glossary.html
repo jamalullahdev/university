@@ -3,35 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — Complete CS601 Glossary &amp; Abbreviations</title>
+  <title>VU PrepHub — Collapsible Glossary (92 Terms)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
-    <div class="page-head"><div class="eyebrow">Complete Reference Dictionary</div>
-      <h1>CS601 Comprehensive Glossary (90+ Terms &amp; Abbreviations)</h1>
-      <p>Every concept, standard, protocol, layer, device, and abbreviation tested across VU CS601 handouts and past papers.</p>
+    <div class="page-head">
+      <div class="eyebrow">Complete Reference Dictionary</div>
+      <h1>CS601 Collapsible Glossary</h1>
+      <p>Click any term heading below to expand its exact exam definition—clean, vertical, and distraction-free.</p>
     </div>
 
-    <div class="card">
+    <div class="panel" style="margin-bottom:18px;">
       <input type="text" id="glossarySearch" class="search-input" placeholder="Search any term, concept, device, or abbreviation..." />
-      <div class="tabs" id="filterBtns">
+      <div class="tabs" id="filterBtns" style="margin-bottom:8px;">
         <button class="tab-btn active" data-cat="all">All (92)</button>
         <button class="tab-btn" data-cat="concept">Core Concepts</button>
         <button class="tab-btn" data-cat="abbr">Abbreviations</button>
         <button class="tab-btn" data-cat="device">Devices &amp; Media</button>
         <button class="tab-btn" data-cat="exam">High-Yield Exam</button>
       </div>
-      <div id="glossaryCount" style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;"></div>
-      <table>
-        <thead><tr><th style="width:28%">Term / Abbreviation</th><th style="width:15%">Category</th><th>Complete Definition</th></tr></thead>
-        <tbody id="glossaryBody"></tbody>
-      </table>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <small id="glossaryCount" style="color:var(--muted);"></small>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" id="expandAllBtn" style="padding:5px 12px; font-size:0.78rem;">Expand All</button>
+          <button class="btn btn-outline" id="collapseAllBtn" style="padding:5px 12px; font-size:0.78rem;">Collapse All</button>
+        </div>
+      </div>
     </div>
+
+    <div id="glossaryList"></div>
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
 
+  <script src="shell.js"></script>
   <script>
     const terms = [
       { t: '10Base2 (Thin Ethernet)', c: 'device', imp: true, d: '10 Mbps Ethernet implemented on thin coaxial cable (RG-58, 50 ohm) using bus topology and BNC connectors.' },
@@ -140,25 +146,32 @@
     ];
 
     let activeCat = 'all';
-    const body = document.getElementById('glossaryBody');
+    const listBox = document.getElementById('glossaryList');
     const search = document.getElementById('glossarySearch');
     const countEl = document.getElementById('glossaryCount');
     document.querySelector('[data-cat="all"]').textContent = `All (${terms.length})`;
 
     function render() {
       const q = search.value.trim().toLowerCase();
-      body.innerHTML = '';
+      listBox.innerHTML = '';
       const filtered = terms.filter(item => {
         if (activeCat === 'exam' && !item.imp) return false;
         if (activeCat !== 'all' && activeCat !== 'exam' && item.c !== activeCat) return false;
         return !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q);
       });
-      countEl.textContent = `Showing ${filtered.length} of ${terms.length} terms`;
+      countEl.textContent = `Showing ${filtered.length} of ${terms.length} terms (click any heading to expand)`;
       filtered.forEach(item => {
-        const tr = document.createElement('tr');
         const catLabel = item.c === 'abbr' ? 'Abbreviation' : item.c === 'device' ? 'Device / Media' : 'Concept';
-        tr.innerHTML = `<td><strong>${item.t}</strong> ${item.imp ? '' : ''}</td><td>${catLabel}</td><td>${item.d}</td>`;
-        body.appendChild(tr);
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        if (q) det.open = true;
+        det.innerHTML = `
+          <summary><span>${item.t}</span></summary>
+          <div class="faq-body">
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--blue); margin-bottom:4px;">${catLabel}</div>
+            <div>${item.d}</div>
+          </div>`;
+        listBox.appendChild(det);
       });
     }
 
@@ -171,8 +184,13 @@
         render();
       });
     });
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      listBox.querySelectorAll('details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      listBox.querySelectorAll('details').forEach(d => d.open = false);
+    });
     render();
   </script>
-  <script src="shell.js"></script>
 </body>
 </html>

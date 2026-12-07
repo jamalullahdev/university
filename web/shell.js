@@ -2,15 +2,14 @@
   const path = location.pathname.split('/').pop() || 'index.html';
   const pageNames = {
     'index.html': 'Dashboard',
-    'phases.html': 'Full Detailed Curriculum',
+    'phases.html': 'Curriculum Overview & Mind Map',
     'phase1.html': 'Foundations & 7-Layer OSI',
     'phase2.html': 'Signals & Channel Limits',
     'phase3.html': 'Line Coding, PCM & Modulation',
     'phase4.html': 'Multiplexing, Media & Switching',
     'phase5.html': 'Error Control, MAC & Devices',
-    'fast-track.html': 'Short-Time Revision',
+    'cheatsheet.html': 'Real-Time Cheat Sheet',
     'glossary.html': 'Glossary (92 Terms)',
-    'cheatsheet.html': 'Formula Sheet',
     'test.html': 'Exam Simulator'
   };
 
@@ -24,7 +23,7 @@
     {
       label: 'Full Detailed Study',
       items: [
-        { href: 'phases.html', text: 'Curriculum Overview', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+        { href: 'phases.html', text: 'Curriculum & Mind Map', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
         { href: 'phase1.html', text: '1. Foundations & OSI', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>' },
         { href: 'phase2.html', text: '2. Signals & Limits', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
         { href: 'phase3.html', text: '3. Coding & Modulation', icon: '<path d="M3 17h4l3-10 4 10 3-6h4"/>' },
@@ -35,9 +34,8 @@
     {
       label: 'Revision & Practice',
       items: [
-        { href: 'fast-track.html', text: 'Short-Time Prep', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+        { href: 'cheatsheet.html', text: 'Cheat Sheet', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
         { href: 'glossary.html', text: 'Glossary (92)', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
-        { href: 'cheatsheet.html', text: 'Formula Sheet', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
         { href: 'test.html', text: 'Exam Simulator', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' }
       ]
     }

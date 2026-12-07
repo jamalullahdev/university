@@ -2,86 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — Short-Time Comprehensive Exam Prep</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="refresh" content="0; url=cheatsheet.html" />
+  <title>Redirecting to Cheat Sheet</title>
 </head>
 <body>
-  <main class="container">
-    <div class="page-head"><div class="eyebrow">Category 2 · High-Efficiency Rapid Revision</div>
-      <h1>Comprehensive Short-Time Exam Prep</h1>
-      <p>Built for students revising before exams with limited time. Every tested fact, equation, distinction, and past-paper answer sequenced cleanly from Phase 1 to Phase 5.</p>
-    </div>
-
-    <div class="card" style="margin-bottom:18px;">
-      <h2>Phase 1: Foundations, Topologies &amp; 7-Layer OSI <a class="tag tag-accent" href="phase1.html" style="text-decoration:none; margin-left:8px;">Open Full Lesson &rarr;</a></h2>
-      <table>
-        <tr><th style="width:28%">Concept</th><th>Exact Exam Summary</th></tr>
-        <tr><td><strong>5 Components</strong></td><td>Message, Sender, Receiver, Transmission Medium, Protocol (Syntax, Semantics, Timing).</td></tr>
-        <tr><td><strong>4 Characteristics (DAT-J)</strong></td><td>Delivery, Accuracy, Timeliness, <strong>Jitter</strong> (variation in packet arrival time).</td></tr>
-        <tr><td><strong>Distributed Processing</strong></td><td>Divides a task among multiple networked computers for security, speed, and shared databases.</td></tr>
-        <tr><td><strong>Data Representation</strong></td><td>Text = Unicode (32-bit) / ASCII (first 127 chars); Numbers = direct binary; Images = pixels (RGB / YCM).</td></tr>
-        <tr><td><strong>Flow Modes</strong></td><td>Simplex (1-way: keyboard&rarr;monitor), Half-Duplex (1 at a time), Full-Duplex (simultaneous).</td></tr>
-        <tr><td><strong>Topologies</strong></td><td>Mesh = <i>n</i>(<i>n</i>&minus;1)/2 duplex links, <i>n</i>&minus;1 ports; Star = central Hub (single point of failure), 1 port; Bus = backbone + drops + terminators; Ring = repeaters, 2 ports.</td></tr>
-        <tr><td><strong>Standards</strong></td><td><em>De facto</em> (widespread use, e.g., QWERTY) vs. <em>De jure</em> (official body: IETF RFCs, IEEE, ISO, ICANN).</td></tr>
-        <tr><td><strong>OSI 7 Layers (1&rarr;7)</strong></td><td>1 Physical (bits, <strong>no address</strong>) &rarr; 2 Data Link (Frame, MAC, <strong>ONLY layer adding Header + Trailer</strong>) &rarr; 3 Network (Packet, IP, routing) &rarr; 4 Transport (Segment, Ports, process-to-process) &rarr; 5 Session (dialog/sync) &rarr; 6 Presentation (translate/encrypt/compress) &rarr; 7 Application.</td></tr>
-        <tr><td><strong>TCP/IP vs. OSI</strong></td><td>TCP/IP has 5 layers (presented 1973, adopted 1983). OSI failed to replace TCP/IP because TCP/IP was already deployed, some OSI layers were incomplete, and TCP/IP performed better.</td></tr>
-      </table>
-    </div>
-
-    <div class="card" style="margin-bottom:18px;">
-      <h2>Phase 2: Signals, Impairments &amp; Limits <a class="tag tag-accent" href="phase2.html" style="text-decoration:none; margin-left:8px;">Open Full Lesson &rarr;</a></h2>
-      <table>
-        <tr><th style="width:28%">Concept</th><th>Exact Exam Summary</th></tr>
-        <tr><td><strong>Sine Wave</strong></td><td><i>s</i>(<i>t</i>) = <i>A</i> sin(2&pi;<i>ft</i> + &phi;); <i>T</i> = 1/<i>f</i>; &lambda; = <i>c</i>/<i>f</i> (<i>c</i> = 3 &times; 10<sup>8</sup> m/s). Frequency domain spike = 1 pure sine wave.</td></tr>
-        <tr><td><strong>Bit Interval vs. Bit Rate</strong></td><td>Bit Interval = time for 1 bit (1 / BitRate); Bit Rate = bits per second (bps).</td></tr>
-        <tr><td><strong>Spectrum vs. Bandwidth</strong></td><td>Frequency Spectrum = collection of all frequencies in a signal; Bandwidth = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub>.</td></tr>
-        <tr><td><strong>Baseband vs. Broadband</strong></td><td>Baseband = low-pass channel, no modulation; Broadband = band-pass channel, modulation required.</td></tr>
-        <tr><td><strong>Impairments (A-D-N)</strong></td><td>Attenuation (dB = 10 log<sub>10</sub>(<i>P</i><sub>2</sub>/<i>P</i><sub>1</sub>); &minus;3 dB = half power), Distortion (phase delay), Noise (Thermal, Induced, Crosstalk, Impulse — corrupts bursts of bits).</td></tr>
-        <tr><td><strong>Nyquist vs. Shannon</strong></td><td>Noiseless: BitRate = 2<i>B</i> log<sub>2</sub>(<i>L</i>). Noisy: <i>C</i> = <i>B</i> log<sub>2</sub>(1 + SNR), where SNR = 10<sup>SNR<sub>dB</sub>/10</sup>.</td></tr>
-        <tr><td><strong>Latency &amp; BDP</strong></td><td>Latency = Propagation (Dist/Speed) + Transmission (Size/BW) + Queuing + Processing. BDP = BW &times; Delay (max bits filling link).</td></tr>
-      </table>
-    </div>
-
-    <div class="card" style="margin-bottom:18px;">
-      <h2>Phase 3: Line Coding, PCM &amp; Modulation <a class="tag tag-accent" href="phase3.html" style="text-decoration:none; margin-left:8px;">Open Full Lesson &rarr;</a></h2>
-      <table>
-        <tr><th style="width:28%">Concept</th><th>Exact Exam Summary</th></tr>
-        <tr><td><strong>Baud vs. Bit Rate</strong></td><td><i>S</i> = <i>c</i> &times; <i>N</i> / <i>r</i>, where <i>r</i> = log<sub>2</sub>(<i>L</i>) and average <i>c</i> = 1/2. Goal: High <i>N</i>, Low <i>S</i>.</td></tr>
-        <tr><td><strong>Line Coding</strong></td><td>NRZ-L (level = bit); NRZ-I (invert on 1); RZ (3 levels, returns to 0 mid-bit, double BW); Manchester (0=H&rarr;L, 1=L&rarr;H, 802.3); Diff. Manchester (0=flip at start, 802.5); AMI (0=0V, 1=alt &plusmn;V, zero DC).</td></tr>
-        <tr><td><strong>Block Coding &amp; Scrambling</strong></td><td>4B/5B (20% overhead, max 3 zeros); B8ZS (8 zeros &rarr; <code>000VB0VB</code>); HDB3 (4 zeros &rarr; <code>000V</code> odd or <code>B00V</code> even).</td></tr>
-        <tr><td><strong>PCM &amp; DM</strong></td><td>PCM = Sampling (<i>f<sub>s</sub></i> &ge; 2<i>f</i><sub>max</sub>) + Quantization + Encoding (BitRate = <i>f<sub>s</sub></i> &times; <i>n<sub>b</sub></i>; voice = 64 kbps). DM = 1 bit/sample.</td></tr>
-        <tr><td><strong>DTE / DCE &amp; Modes</strong></td><td>DTE generates data; DCE converts to/from signals. Parallel (<i>n</i> wires) vs. Serial (Async = Start 0 + Stop 1; Sync = continuous; Isochronous = fixed real-time).</td></tr>
-        <tr><td><strong>D-to-A &amp; A-to-A</strong></td><td>ASK (amplitude, baud = bit rate), FSK (frequency), PSK (phase: BPSK, QPSK), QAM (amplitude + phase, constellation I-Q). AM (530–1700 kHz, <i>B</i>=2<i>B</i><sub>sig</sub>), FM (88–108 MHz), PM.</td></tr>
-      </table>
-    </div>
-
-    <div class="card" style="margin-bottom:18px;">
-      <h2>Phase 4: Multiplexing, Media &amp; Switching <a class="tag tag-accent" href="phase4.html" style="text-decoration:none; margin-left:8px;">Open Full Lesson &rarr;</a></h2>
-      <table>
-        <tr><th style="width:28%">Concept</th><th>Exact Exam Summary</th></tr>
-        <tr><td><strong>Multiplexing</strong></td><td>FDM (analog, guard bands, Group 12 / Super 60 / Master 600 / Jumbo 3600); WDM (optical prisms); Sync TDM (fixed slots, wastes idle); Statistical TDM (dynamic slots + address).</td></tr>
-        <tr><td><strong>Spread Spectrum</strong></td><td>FHSS (frequency hopping) &amp; DSSS (chipping codes / Barker sequence).</td></tr>
-        <tr><td><strong>Guided Media</strong></td><td>Twisted-Pair (UTP/STP, RJ-45); Coax (RG-59 75&Omega;, RG-58/RG-11 50&Omega;, BNC); Fiber-Optic (core <i>n</i><sub>1</sub> &gt; cladding <i>n</i><sub>2</sub>, Snell's Law, SC/ST/MT-RJ, immune to EMI).</td></tr>
-        <tr><td><strong>Unguided Media</strong></td><td>Radio (3 kHz–1 GHz, omnidirectional, penetrates walls); Microwaves (1–300 GHz, LOS); Infrared (300 GHz–400 THz, cannot pass walls).</td></tr>
-        <tr><td><strong>Switching</strong></td><td>Circuit (Physical, Setup/Transfer/Teardown); Datagram (Network, out-of-order); Virtual-Circuit (Data-Link, VCI, in-order). Switch hardware: Space-division vs. Time-division (TSI).</td></tr>
-      </table>
-    </div>
-
-    <div class="card">
-      <h2>Phase 5: Error Control, MAC, Ethernet &amp; Devices <a class="tag tag-accent" href="phase5.html" style="text-decoration:none; margin-left:8px;">Open Full Lesson &rarr;</a></h2>
-      <table>
-        <tr><th style="width:28%">Concept</th><th>Exact Exam Summary</th></tr>
-        <tr><td><strong>Error Control &amp; Framing</strong></td><td>Detection = Yes/No; Correction = exact count + location. Parity, CRC, Checksum. Framing = Byte stuffing (ESC) &amp; Bit stuffing (0 after five 1s). HDLC = I, S, U frames.</td></tr>
-        <tr><td><strong>MAC Protocols</strong></td><td>Random: Pure ALOHA (2<i>T<sub>fr</sub></i>), Slotted ALOHA (<i>T<sub>fr</sub></i>), CSMA/CD (Ethernet), CSMA/CA (Wi-Fi: IFS, Contention Window, ACK). Controlled: Reservation, Polling (Primary/Secondary), Token Passing.</td></tr>
-        <tr><td><strong>Ethernet &amp; 802.11</strong></td><td>802 sublayers = LLC + MAC. 10Base5 (RG-11), 10Base2 (RG-58), 10Base-T (Star), Fast (100M), Gigabit (1G). 802.11 Wi-Fi = BSS/ESS, DCF/PCF, Management/Control/Data frames.</td></tr>
-        <tr><td><strong>Broadband &amp; SONET</strong></td><td>LATA carriers = LEC &amp; IXC; Cable HFC = CM &amp; CMTS; SONET = Path, Line, Section layers (STS / OC / STM).</td></tr>
-        <tr><td><strong>Connecting Devices</strong></td><td>Repeater/Hub = Layer 1; Switch/Bridge = Layer 1+2 (Spanning Tree prevents loops); Router = Layer 1+2+3; VLAN = software-defined LAN.</td></tr>
-      </table>
-    </div>
-  </main>
-
-  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="shell.js"></script>
+  <p>Redirecting to <a href="cheatsheet.html">Real-Time Cheat Sheet</a>...</p>
 </body>
 </html>
