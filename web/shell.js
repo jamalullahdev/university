@@ -133,7 +133,10 @@
       </button>
       <div class="breadcrumbs">VU PrepHub &nbsp;/&nbsp; CS601 &nbsp;/&nbsp; <strong>${pageNames[path] || 'Study'}</strong></div>
     </div>
-    <div class="topbar-meta">Midterm · 50 Min Exam</div>
+    <div class="topbar-right">
+      <div class="topbar-meta">Midterm · 50 Min Exam</div>
+      <button type="button" class="auth-btn" id="openAuthBtn">Sign In</button>
+    </div>
   `;
 
   mainArea.appendChild(topbar);
@@ -143,6 +146,13 @@
   shell.appendChild(sidebar);
   shell.appendChild(mainArea);
   document.body.prepend(shell);
+
+  if (!document.querySelector('script[src="firebase-auth.js"]')) {
+    const authScript = document.createElement('script');
+    authScript.type = 'module';
+    authScript.src = 'firebase-auth.js';
+    document.body.appendChild(authScript);
+  }
 
   document.getElementById('sidebarToggle').addEventListener('click', () => {
     if (window.innerWidth <= 900) {

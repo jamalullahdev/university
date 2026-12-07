@@ -1,0 +1,201 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  projectId: "vu-prephub",
+  appId: "1:266443019906:web:47ca38f6c71e6962cfc69b",
+  storageBucket: "vu-prephub.firebasestorage.app",
+  apiKey: "AIzaSyBT3nmLsVd3Gtt3yFki-AZGjQCOvu7i1vE",
+  authDomain: "vu-prephub.firebaseapp.com",
+  messagingSenderId: "266443019906",
+  measurementId: "G-LXCWJGWHZ1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+function ensureModal() {
+  if (document.getElementById("vuAuthModal")) return;
+  const wrap = document.createElement("div");
+  wrap.id = "vuAuthModal";
+  wrap.className = "auth-modal-backdrop";
+  wrap.innerHTML = `
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="auth-modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">VU PrepHub Account</div>
+          <h2 id="authModalTitle">Sign In with Email</h2>
+        </div>
+        <button type="button" class="auth-close" id="authCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-mode="signup">Create Account</button>
+        <button type="button" class="auth-tab" data-mode="reset">Reset Password</button>
+      </div>
+      <form id="vuAuthForm">
+        <div class="auth-field" id="authNameWrap" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="e.g. Ayesha Khan" autocomplete="name" />
+        </div>
+        <div class="auth-field">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="student@vu.edu.pk" required autocomplete="email" />
+        </div>
+        <div class="auth-field" id="authPassWrap">
+          <label for="authPass">Password</label>
+          <input type="password" id="authPass" placeholder="Minimum 6 characters" minlength="6" autocomplete="current-password" />
+        </div>
+        <div class="auth-msg" id="authMsg" style="display:none;"></div>
+        <button type="submit" class="btn" id="authSubmitBtn" style="width:100%; justify-content:center; margin-top:6px;">Sign In</button>
+      </form>
+      <div id="authSignedInBox" style="display:none;">
+        <p class="auth-user-line">Signed in as <strong id="authUserEmail"></strong></p>
+        <p id="authVerifyNote" style="font-size:0.84rem; color:var(--muted); margin:6px 0 14px;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="authResendBtn" style="display:none;">Resend Verification Email</button>
+          <button type="button" class="btn" id="authSignOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  let mode = "signin";
+  const titleEl = document.getElementById("authModalTitle");
+  const nameWrap = document.getElementById("authNameWrap");
+  const passWrap = document.getElementById("authPassWrap");
+  const submitBtn = document.getElementById("authSubmitBtn");
+  const msgEl = document.getElementById("authMsg");
+  const formEl = document.getElementById("vuAuthForm");
+  const passInput = document.getElementById("authPass");
+
+  function showMsg(text, ok) {
+    msgEl.style.display = "block";
+    msgEl.className = "auth-msg " + (ok ? "ok" : "warn");
+    msgEl.textContent = text;
+  }
+
+  wrap.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      mode = tab.getAttribute("data-mode");
+      wrap.querySelectorAll(".auth-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      msgEl.style.display = "none";
+      if (mode === "signin") {
+        titleEl.textContent = "Sign In with Email";
+        nameWrap.style.display = "none";
+        passWrap.style.display = "block";
+        passInput.required = true;
+        submitBtn.textContent = "Sign In";
+      } else if (mode === "signup") {
+        titleEl.textContent = "Create Your Account";
+        nameWrap.style.display = "block";
+        passWrap.style.display = "block";
+        passInput.required = true;
+        submitBtn.textContent = "Create Account & Verify Email";
+      } else {
+        titleEl.textContent = "Reset Password";
+        nameWrap.style.display = "none";
+        passWrap.style.display = "none";
+        passInput.required = false;
+        submitBtn.textContent = "Send Reset Email";
+      }
+    });
+  });
+
+  document.getElementById("authCloseBtn").addEventListener("click", () => wrap.classList.remove("open"));
+  wrap.addEventListener("click", e => { if (e.target === wrap) wrap.classList.remove("open"); });
+
+  formEl.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = passInput.value;
+    const name = document.getElementById("authName").value.trim();
+    submitBtn.disabled = true;
+    try {
+      if (mode === "signup") {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        await sendEmailVerification(cred.user);
+        showMsg("Account created! Verification email sent to " + email + ".", true);
+      } else if (mode === "signin") {
+        await signInWithEmailAndPassword(auth, email, password);
+        showMsg("Signed in successfully.", true);
+        setTimeout(() => wrap.classList.remove("open"), 700);
+      } else {
+        await sendPasswordResetEmail(auth, email);
+        showMsg("Password reset link sent to " + email + ".", true);
+      }
+    } catch (err) {
+      showMsg(err.message.replace("Firebase: ", ""), false);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById("authResendBtn").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
+    try {
+      await sendEmailVerification(auth.currentUser);
+      document.getElementById("authVerifyNote").textContent = "Verification email resent! Check your inbox/spam.";
+    } catch (err) {
+      document.getElementById("authVerifyNote").textContent = err.message;
+    }
+  });
+
+  document.getElementById("authSignOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    wrap.classList.remove("open");
+  });
+}
+
+function bindTopbar() {
+  ensureModal();
+  const btn = document.getElementById("openAuthBtn");
+  const modal = document.getElementById("vuAuthModal");
+  if (btn) {
+    btn.addEventListener("click", () => modal.classList.add("open"));
+  }
+  onAuthStateChanged(auth, user => {
+    const formEl = document.getElementById("vuAuthForm");
+    const tabsEl = modal.querySelector(".auth-tabs");
+    const boxEl = document.getElementById("authSignedInBox");
+    const resendBtn = document.getElementById("authResendBtn");
+    const verifyNote = document.getElementById("authVerifyNote");
+    if (user) {
+      if (btn) btn.textContent = user.displayName || user.email.split("@")[0];
+      formEl.style.display = "none";
+      tabsEl.style.display = "none";
+      boxEl.style.display = "block";
+      document.getElementById("authUserEmail").textContent = user.email;
+      if (user.emailVerified) {
+        verifyNote.textContent = "Email verified.";
+        resendBtn.style.display = "none";
+      } else {
+        verifyNote.textContent = "Email not verified yet — check your inbox for the verification link.";
+        resendBtn.style.display = "inline-flex";
+      }
+    } else {
+      if (btn) btn.textContent = "Sign In";
+      formEl.style.display = "block";
+      tabsEl.style.display = "flex";
+      boxEl.style.display = "none";
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bindTopbar);
+} else {
+  bindTopbar();
+}
