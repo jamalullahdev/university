@@ -2339,6 +2339,231 @@
       "size_kb": 12036.8,
       "course_verified": false,
       "status": "downloaded"
+    },
+    {
+      "course": "CS101",
+      "term": "handout",
+      "label": "CS101 Official/Highlighted Handout (vu_updated)",
+      "file": "CS101/handout/CS101_vu_updated_1N_9ZMxb.pdf",
+      "pages": 382,
+      "size_kb": 19579.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS403",
+      "term": "handout",
+      "label": "CS403 Official/Highlighted Handout (vu_updated)",
+      "file": "CS403/handout/CS403_vu_updated_1ykT6xsL.pdf",
+      "pages": 324,
+      "size_kb": 6162.6,
+      "status": "cached"
+    },
+    {
+      "course": "CS601",
+      "term": "handout",
+      "label": "CS601 Official/Highlighted Handout (vu_updated)",
+      "file": "CS601/handout/CS601_vu_updated_11k00zle.pdf",
+      "pages": 806,
+      "size_kb": 20832.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS604",
+      "term": "handout",
+      "label": "CS604 Official/Highlighted Handout (vu_updated)",
+      "file": "CS604/handout/CS604_vu_updated_1sgBZYGP.pdf",
+      "pages": 251,
+      "size_kb": 7082.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS610",
+      "term": "handout",
+      "label": "CS610 Official/Highlighted Handout (vu_updated)",
+      "file": "CS610/handout/CS610_vu_updated_1knUa58N.pdf",
+      "pages": 155,
+      "size_kb": 3109.7,
+      "status": "downloaded"
+    },
+    {
+      "course": "ENG101",
+      "term": "handout",
+      "label": "ENG101 Official/Highlighted Handout (vu_updated)",
+      "file": "ENG101/handout/ENG101_vu_updated_1UiG73PC.pdf",
+      "pages": 293,
+      "size_kb": 4592.8,
+      "status": "downloaded"
+    },
+    {
+      "course": "ENG201",
+      "term": "handout",
+      "label": "ENG201 Official/Highlighted Handout (vu_updated)",
+      "file": "ENG201/handout/ENG201_vu_updated_1UJIQ5kd.pdf",
+      "pages": 251,
+      "size_kb": 3542.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "ISL202",
+      "term": "handout",
+      "label": "ISL202 Official/Highlighted Handout (vu_updated)",
+      "file": "ISL202/handout/ISL202_vu_updated_1cxf4jSR.pdf",
+      "pages": 209,
+      "size_kb": 4793.1,
+      "status": "downloaded"
+    },
+    {
+      "course": "MGT101",
+      "term": "handout",
+      "label": "MGT101 Official/Highlighted Handout (vu_updated)",
+      "file": "MGT101/handout/MGT101_vu_updated_1t3PP9ql.pdf",
+      "pages": 366,
+      "size_kb": 11728.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "MTH101",
+      "term": "handout",
+      "label": "MTH101 Official/Highlighted Handout (vu_updated)",
+      "file": "MTH101/handout/MTH101_vu_updated_1Iw91JTT.pdf",
+      "pages": 300,
+      "size_kb": 8316.1,
+      "status": "downloaded"
+    },
+    {
+      "course": "PAK301",
+      "term": "handout",
+      "label": "PAK301 Official/Highlighted Handout (vu_updated)",
+      "file": "PAK301/handout/PAK301_vu_updated_1PGh2JeM.pdf",
+      "pages": 70,
+      "size_kb": 999.6,
+      "status": "cached"
+    },
+    {
+      "course": "PAK301",
+      "term": "handout",
+      "label": "PAK301 Official/Highlighted Handout (vu_updated)",
+      "file": "PAK301/handout/PAK301_vu_updated_1GR7aGM2.pdf",
+      "pages": 112,
+      "size_kb": 2184.2,
+      "status": "cached"
+    },
+    {
+      "course": "CS201",
+      "term": "handout",
+      "label": "CS201 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS201/handout/CS201_vu_highlighted_1hs_Goz7.pdf",
+      "pages": 563,
+      "size_kb": 6862.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS301",
+      "term": "handout",
+      "label": "CS301 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS301/handout/CS301_vu_highlighted_1tY3Gq4f.pdf",
+      "pages": 505,
+      "size_kb": 14637.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS302",
+      "term": "handout",
+      "label": "CS302 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS302/handout/CS302_vu_highlighted_1zuZvboe.pdf",
+      "pages": 453,
+      "size_kb": 14595.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS304",
+      "term": "handout",
+      "label": "CS304 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS304/handout/CS304_vu_highlighted_1FhkuIRT.pdf",
+      "pages": 355,
+      "size_kb": 7493.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS401",
+      "term": "handout",
+      "label": "CS401 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS401/handout/CS401_vu_highlighted_1xftfPbO.pdf",
+      "pages": 193,
+      "size_kb": 10530.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS403",
+      "term": "handout",
+      "label": "CS403 Official/Highlighted Handout (vu_highlighted)",
+      "file": "CS403/handout/CS403_vu_highlighted_1L5zJqG_.pdf",
+      "pages": 163,
+      "size_kb": 4549.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "ENG101",
+      "term": "handout",
+      "label": "ENG101 Official/Highlighted Handout (vu_highlighted)",
+      "file": "ENG101/handout/ENG101_vu_highlighted_11fmXrx3.pdf",
+      "pages": 293,
+      "size_kb": 5052.7,
+      "status": "downloaded"
+    },
+    {
+      "course": "ENG201",
+      "term": "handout",
+      "label": "ENG201 Official/Highlighted Handout (vu_highlighted)",
+      "file": "ENG201/handout/ENG201_vu_highlighted_186bJaBj.pdf",
+      "pages": 218,
+      "size_kb": 4444.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "ISL202",
+      "term": "handout",
+      "label": "ISL202 Official/Highlighted Handout (vu_highlighted)",
+      "file": "ISL202/handout/ISL202_vu_highlighted_1lztBKDx.pdf",
+      "pages": 170,
+      "size_kb": 3982.8,
+      "status": "downloaded"
+    },
+    {
+      "course": "PAK301",
+      "term": "handout",
+      "label": "PAK301 Official/Highlighted Handout (vu_highlighted)",
+      "file": "PAK301/handout/PAK301_vu_highlighted_1VGK5cMn.pdf",
+      "pages": 71,
+      "size_kb": 1654.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "MGT101",
+      "term": "handout",
+      "label": "MGT101 Official/Highlighted Handout (vu_highlighted)",
+      "file": "MGT101/handout/MGT101_vu_highlighted_1GLORTzk.pdf",
+      "pages": 366,
+      "size_kb": 12100.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "MTH101",
+      "term": "handout",
+      "label": "MTH101 Official/Highlighted Handout (vu_highlighted)",
+      "file": "MTH101/handout/MTH101_vu_highlighted_1ZZeP0Ap.pdf",
+      "pages": 300,
+      "size_kb": 8118.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "MTH101",
+      "term": "handout",
+      "label": "MTH101 Official/Highlighted Handout (vu_highlighted)",
+      "file": "MTH101/handout/MTH101_vu_highlighted_19QcgAGk.pdf",
+      "pages": 331,
+      "size_kb": 10097.6,
+      "status": "downloaded"
     }
   ],
   "failed": [

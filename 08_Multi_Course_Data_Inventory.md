@@ -1,27 +1,27 @@
 # Multi-Course VU Data & Official Modules Inventory
 
 - **Total open Google Drive past-paper links discovered:** 1396
-- **Prioritized PDFs downloaded & verified (`pymupdf`):** 234
+- **Prioritized PDFs downloaded & verified (`pymupdf`):** 259
 - **Official VU OCW Course Outlines extracted (`ocw.vu.edu.pk`):** 15
 
 | Course | Official Title | Credits | Syllabus Topics | Official Lectures/Modules | Midterm PDFs | Final PDFs | Verified Pages |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **CS101** | Introduction to Computing | 3 | 68 | 0 | 18 | 8 | 321 |
-| **CS201** | Introduction to Programming | 3 | 1 | 45 | 16 | 8 | 383 |
-| **CS301** | Data Structures | 3 | 1 | 45 | 17 | 8 | 781 |
-| **CS302** | Digital Logic Design | 3 | 42 | 45 | 10 | 8 | 590 |
-| **CS304** | Object Oriented Programming | 3 | 31 | 0 | 8 | 7 | 996 |
-| **CS401** | Computer Architecture and Assembly Language Programming | 3 | 45 | 45 | 10 | 4 | 783 |
-| **CS403** | Database Management Systems | 3 | 36 | 45 | 11 | 8 | 585 |
-| **CS601** | Data Communication | 3 | 49 | 220 | 16 | 8 | 621 |
-| **CS604** | Operating Systems | 3 | 38 | 45 | 11 | 4 | 204 |
-| **CS610** | Computer Networks | 3 | 44 | 45 | 16 | 8 | 594 |
-| **ENG101** | English Comprehension | 3 | 46 | 45 | 8 | 6 | 338 |
-| **ENG201** | Business and Technical English Writing | 3 | 45 | 45 | 11 | 4 | 493 |
-| **ISL202** | Islamic Studies | 2 | 0 | 0 | 0 | 1 | 177 |
-| **MGT101** | Financial Accounting | 3 | 18 | 169 | 0 | 0 | 0 |
-| **MTH101** | Calculus And Analytical Geometry | 3 | 12 | 45 | 0 | 0 | 0 |
-| **PAK301** | Pakistan Studies | 2 | 28 | 30 | 0 | 0 | 0 |
+| **CS101** | Introduction to Computing | 3 | 68 | 0 | 18 | 8 | 703 |
+| **CS201** | Introduction to Programming | 3 | 1 | 45 | 16 | 8 | 946 |
+| **CS301** | Data Structures | 3 | 1 | 45 | 17 | 8 | 1286 |
+| **CS302** | Digital Logic Design | 3 | 42 | 45 | 10 | 8 | 1043 |
+| **CS304** | Object Oriented Programming | 3 | 31 | 0 | 8 | 7 | 1351 |
+| **CS401** | Computer Architecture and Assembly Language Programming | 3 | 45 | 45 | 10 | 4 | 976 |
+| **CS403** | Database Management Systems | 3 | 36 | 45 | 11 | 8 | 1072 |
+| **CS601** | Data Communication | 3 | 49 | 220 | 16 | 8 | 1427 |
+| **CS604** | Operating Systems | 3 | 38 | 45 | 11 | 4 | 455 |
+| **CS610** | Computer Networks | 3 | 44 | 45 | 16 | 8 | 749 |
+| **ENG101** | English Comprehension | 3 | 46 | 45 | 8 | 6 | 924 |
+| **ENG201** | Business and Technical English Writing | 3 | 45 | 45 | 11 | 4 | 962 |
+| **ISL202** | Islamic Studies | 2 | 0 | 0 | 0 | 1 | 556 |
+| **MGT101** | Financial Accounting | 3 | 18 | 169 | 0 | 0 | 732 |
+| **MTH101** | Calculus And Analytical Geometry | 3 | 12 | 45 | 0 | 0 | 931 |
+| **PAK301** | Pakistan Studies | 2 | 28 | 30 | 0 | 0 | 253 |
 
 ## Official Course Modules & Syllabus Previews
 
