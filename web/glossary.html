@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamal VU Workspace — High-Yield Glossary &amp; Abbreviations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html">Phased Notes</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="glossary.html" class="active">Glossary</a>
+        <a href="test.html">Test &amp; Exam Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge badge-blue">Past-Paper Definitions &amp; Abbreviations</span>
+      <h1>CS601 High-Yield Glossary</h1>
+      <p>Searchable definitions and abbreviations frequently tested in VU CS601 MCQs and 2–3 mark short questions.</p>
+    </section>
+
+    <div class="card">
+      <input type="text" id="glossarySearch" class="search-input" placeholder="Search term, abbreviation, or keyword (e.g., Jitter, DCE, B8ZS, OSI, QAM)..." />
+      <div class="tabs" id="filterBtns">
+        <button class="tab-btn active" data-cat="all">All</button>
+        <button class="tab-btn" data-cat="concept">Core Concepts</button>
+        <button class="tab-btn" data-cat="abbr">Abbreviations</button>
+        <button class="tab-btn" data-cat="exam">Exam Favorites</button>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Term / Abbr.</th><th style="width:14%">Category</th><th>Exam-Ready Definition</th></tr></thead>
+        <tbody id="glossaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+
+  <script>
+    const terms = [
+      { t: 'Jitter', c: 'concept', imp: true, d: 'Variation in packet arrival time; uneven delay causes choppy real-time audio/video.' },
+      { t: 'Protocol', c: 'concept', imp: true, d: 'Set of rules governing data communication; defined by Syntax, Semantics, and Timing (S-S-T).' },
+      { t: 'Simplex Mode', c: 'concept', imp: true, d: 'Unidirectional communication where only one device can transmit and the other only receives (e.g., keyboard to monitor).' },
+      { t: 'Half-Duplex', c: 'concept', imp: false, d: 'Bidirectional communication where both stations can transmit and receive, but not simultaneously (e.g., walkie-talkie).' },
+      { t: 'Full-Duplex', c: 'concept', imp: false, d: 'Bidirectional communication where both stations transmit and receive simultaneously (e.g., telephone).' },
+      { t: 'De facto vs De jure', c: 'concept', imp: true, d: 'De facto = adopted by widespread use without formal approval; De jure = legislated by an officially recognized body.' },
+      { t: 'Encapsulation', c: 'concept', imp: true, d: 'Process at sender where each layer adds its header (and trailer at Data Link) to data passed from the upper layer.' },
+      { t: 'Frequency Spectrum', c: 'concept', imp: true, d: 'Collection of all component frequencies contained in a signal (asked in Moaaz past papers).' },
+      { t: 'Periodic Signal', c: 'concept', imp: true, d: 'A signal that completes a pattern within a measurable time frame (period T) and repeats identically.' },
+      { t: 'Attenuation', c: 'concept', imp: true, d: 'Loss of signal energy over distance due to resistance of the medium; measured in decibels (dB) and fixed by amplifiers.' },
+      { t: 'Distortion', c: 'concept', imp: false, d: 'Change in signal shape/form because different frequency components travel at different speeds.' },
+      { t: 'Thermal Noise', c: 'concept', imp: true, d: 'Noise caused by random motion of electrons in a wire (increases with temperature).' },
+      { t: 'Impulse Noise', c: 'concept', imp: true, d: 'Sudden spikes of energy (lightning, power lines) that corrupt bursts of digital bits.' },
+      { t: 'Crosstalk', c: 'concept', imp: false, d: 'Effect of one wire acting as a transmitting antenna and interfering with an adjacent wire.' },
+      { t: 'Nyquist Bit Rate', c: 'concept', imp: true, d: 'Theoretical max bit rate for a noiseless channel: 2 * B * log2(L).' },
+      { t: 'Shannon Capacity', c: 'concept', imp: true, d: 'Theoretical max data rate (bps) for a noisy channel: B * log2(1 + SNR).' },
+      { t: 'Bandwidth-Delay Product', c: 'concept', imp: true, d: 'Product of bandwidth (bps) and delay (s); represents the max number of bits that can fill a link.' },
+      { t: 'Baud Rate (Signal Rate)', c: 'concept', imp: true, d: 'Number of signal elements sent per second (baud), distinct from bit rate (bps).' },
+      { t: 'DCE & DTE', c: 'abbr', imp: true, d: 'Data Circuit-Terminating Equipment (transmits/receives signal on network) & Data Terminal Equipment (user device generating data).' },
+      { t: 'NRZ-L & NRZ-I', c: 'abbr', imp: true, d: 'Non-Return-to-Zero Level (voltage level = bit) & Invert (inversion on 1, no change on 0).' },
+      { t: 'RZ', c: 'abbr', imp: true, d: 'Return-to-Zero: uses 3 voltage levels (+, 0, -) and returns to 0 mid-bit for synchronization.' },
+      { t: 'AMI', c: 'abbr', imp: true, d: 'Alternate Mark Inversion: 0 = 0V, 1 = alternating +V and -V (zero DC component).' },
+      { t: 'B8ZS', c: 'abbr', imp: true, d: 'Bipolar with 8-Zero Substitution: replaces 8 consecutive zeros with 000VB0VB.' },
+      { t: 'HDB3', c: 'abbr', imp: true, d: 'High-Density Bipolar 3-Zero: replaces 4 consecutive zeros with 000V or B00V.' },
+      { t: 'PCM', c: 'abbr', imp: true, d: 'Pulse Code Modulation: Analog-to-Digital conversion via Sampling, Quantization, and Encoding.' },
+      { t: 'ASK / FSK / PSK / QAM', c: 'abbr', imp: true, d: 'Amplitude, Frequency, Phase Shift Keying, and Quadrature Amplitude Modulation (Amplitude + Phase).' },
+      { t: 'FDM / WDM / TDM', c: 'abbr', imp: true, d: 'Frequency-Division (analog, guard bands), Wavelength-Division (optical), and Time-Division Multiplexing (digital).' },
+      { t: 'FHSS & DSSS', c: 'abbr', imp: false, d: 'Frequency Hopping Spread Spectrum & Direct Sequence Spread Spectrum (anti-jamming).' },
+      { t: 'UTP / STP', c: 'abbr', imp: false, d: 'Unshielded Twisted Pair / Shielded Twisted Pair.' },
+      { t: 'OSI / TCP/IP', c: 'abbr', imp: true, d: 'Open Systems Interconnection (7 layers) / Transmission Control Protocol / Internet Protocol (5 layers).' },
+      { t: 'RFC / IETF / ICANN', c: 'abbr', imp: false, d: 'Request for Comments / Internet Engineering Task Force / Internet Corp. for Assigned Names & Numbers.' },
+      { t: 'VCI', c: 'abbr', imp: false, d: 'Virtual Circuit Identifier: label used in Virtual-Circuit packet-switched networks.' },
+      { t: 'FTTC / FTTH / HFC', c: 'abbr', imp: false, d: 'Fiber to the Curb / Fiber to the Home / Hybrid Fiber Coaxial (from CS601 Abbreviations file).' },
+      { t: 'LATA / LEC / IXC', c: 'abbr', imp: false, d: 'Local-Access Transport Area / Local Exchange Carrier / Interexchange Carrier.' }
+    ];
+
+    let activeCat = 'all';
+    const body = document.getElementById('glossaryBody');
+    const search = document.getElementById('glossarySearch');
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      body.innerHTML = '';
+      terms.filter(item => {
+        if (activeCat === 'exam' && !item.imp) return false;
+        if (activeCat !== 'all' && activeCat !== 'exam' && item.c !== activeCat) return false;
+        return !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q);
+      }).forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${item.t}</strong> ${item.imp ? '<span class="badge badge-imp">Exam</span>' : ''}</td><td>${item.c === 'abbr' ? 'Abbreviation' : 'Concept'}</td><td>${item.d}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    search.addEventListener('input', render);
+    document.querySelectorAll('#filterBtns .tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#filterBtns .tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeCat = b.dataset.cat;
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

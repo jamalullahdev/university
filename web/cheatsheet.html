@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamal VU Workspace — Master Cheat Sheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html">Phased Notes</a>
+        <a href="cheatsheet.html" class="active">Cheat Sheet</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="test.html">Test &amp; Exam Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <span class="badge badge-imp">High-Yield Exam Reference</span>
+        <h1>CS601 Master Cheat Sheet</h1>
+        <p>Every mnemonic, formula, unit conversion, and exam trap on one printable page.</p>
+      </div>
+      <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+    </section>
+
+    <section class="card" style="margin-bottom:18px;">
+      <h2>1. 8 Must-Know Mnemonics</h2>
+      <table>
+        <tr><th>Concept</th><th>Mnemonic</th><th>Exact Breakdown</th></tr>
+        <tr><td><strong>5 Components</strong></td><td><strong>"My Sister Reads Many Pages"</strong></td><td>Message, Sender, Receiver, Medium, Protocol</td></tr>
+        <tr><td><strong>4 Effectiveness</strong></td><td><strong>"DAT-J"</strong></td><td>Delivery, Accuracy, Timeliness, Jitter</td></tr>
+        <tr><td><strong>3 Protocol Elements</strong></td><td><strong>"S-S-T"</strong></td><td>Syntax, Semantics, Timing</td></tr>
+        <tr><td><strong>3 Network Criteria</strong></td><td><strong>"P-R-S"</strong></td><td>Performance, Reliability, Security</td></tr>
+        <tr><td><strong>OSI 7 Layers (1→7)</strong></td><td><strong>"Please Do Not Throw Sausage Pizza Away"</strong></td><td>Physical, Data Link, Network, Transport, Session, Presentation, Application</td></tr>
+        <tr><td><strong>3 Impairments</strong></td><td><strong>"A-D-N"</strong></td><td>Attenuation, Distortion, Noise</td></tr>
+        <tr><td><strong>4 Noise Types</strong></td><td><strong>"T-I-C-I"</strong></td><td>Thermal, Induced, Crosstalk, Impulse</td></tr>
+        <tr><td><strong>FDM Hierarchy</strong></td><td><strong>"G-S-M-J"</strong></td><td>Group (12), Supergroup (60), Mastergroup (600), Jumbogroup (3600)</td></tr>
+      </table>
+    </section>
+
+    <section class="card" style="margin-bottom:18px;">
+      <h2>2. Complete Midterm Formula Sheet <span class="badge badge-imp">Memorize</span></h2>
+      <table>
+        <tr><th>Topic</th><th>Formula</th><th>Exam Trap / Unit</th></tr>
+        <tr><td><strong>Mesh Links &amp; Ports</strong></td><td class="formula">Links = n(n-1)/2 | Ports = n-1</td><td>Full-duplex links</td></tr>
+        <tr><td><strong>Period &amp; Frequency</strong></td><td class="formula">T = 1/f | f = 1/T</td><td>T in sec, f in Hz</td></tr>
+        <tr><td><strong>Wavelength</strong></td><td class="formula">λ = c * T = c / f</td><td>c = 3 × 10^8 m/s (vacuum)</td></tr>
+        <tr><td><strong>Bandwidth</strong></td><td class="formula">B = f_high - f_low</td><td>Hz (analog) or bps (modem/digital)</td></tr>
+        <tr><td><strong>Decibel (dB)</strong></td><td class="formula">dB = 10 log10(P2 / P1)</td><td>Negative = loss; Positive = gain</td></tr>
+        <tr><td><strong>SNR &amp; SNR_dB</strong></td><td class="formula">SNR = P_sig / P_noise | SNR = 10^(SNR_dB/10)</td><td>Convert dB to ratio before Shannon!</td></tr>
+        <tr><td><strong>Nyquist (Noiseless)</strong></td><td class="formula">BitRate = 2 * B * log2(L)</td><td>L = signal levels</td></tr>
+        <tr><td><strong>Shannon (Noisy)</strong></td><td class="formula">C = B * log2(1 + SNR)</td><td>Theoretical max capacity (bps)</td></tr>
+        <tr><td><strong>Latency &amp; BDP</strong></td><td class="formula">t_p = Dist/Speed | t_t = Size/BW | BDP = BW * Delay</td><td>BDP = max bits filling link</td></tr>
+        <tr><td><strong>Baud Rate</strong></td><td class="formula">S = c * N * (1 / r), r = log2(L)</td><td>avg c = 1/2; ASK: baud = bit rate</td></tr>
+        <tr><td><strong>PCM Sampling</strong></td><td class="formula">f_s ≥ 2 * f_max | BitRate = f_s * n_b</td><td>n_b = log2(L) bits/sample</td></tr>
+      </table>
+    </section>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>3. Unit Conversion Ladder</h3>
+        <table>
+          <tr><th>Time</th><th>Frequency</th></tr>
+          <tr><td>1 ms = 10^-3 s</td><td>1 kHz = 10^3 Hz</td></tr>
+          <tr><td>1 μs = 10^-6 s</td><td>1 MHz = 10^6 Hz</td></tr>
+          <tr><td>1 ns = 10^-9 s</td><td>1 GHz = 10^9 Hz</td></tr>
+          <tr><td>1 ps = 10^-12 s</td><td>1 THz = 10^12 Hz</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>4. Quick Modulation &amp; Coding Traps</h3>
+        <ul>
+          <li><strong>Modem bandwidth</strong> is measured in <strong>bps</strong>, not bytes.</li>
+          <li><strong>B8ZS</strong> = 8 zeros (<code>000VB0VB</code>); <strong>HDB3</strong> = 4 zeros (<code>000V</code> / <code>B00V</code>).</li>
+          <li><strong>Manchester:</strong> mid-bit transition; <strong>No DC component</strong>.</li>
+          <li><strong>QAM:</strong> varies <strong>Amplitude + Phase</strong>.</li>
+          <li><strong>Radio waves:</strong> omnidirectional; <strong>Microwaves/IR:</strong> line-of-sight.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+</body>
+</html>

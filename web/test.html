@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamal VU Workspace — Test &amp; Exam Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html">Phased Notes</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="test.html" class="active">Test &amp; Exam Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <span class="badge badge-imp">Past-Paper Practice &amp; 50-Min Sim</span>
+        <h1>Test &amp; Exam Simulator</h1>
+        <p>Practice repeated VU CS601 MCQs, 2/3/5-mark subjective questions, and numericals with instant feedback.</p>
+      </div>
+      <div style="text-align:right;">
+        <div id="timerDisplay" style="font-family:monospace; font-size:1.35rem; font-weight:700; color:var(--accent);">50:00</div>
+        <button class="btn btn-outline" id="timerBtn" style="margin-top:4px;">Start 50-Min Timer</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="mcqTab">Objective MCQs (24 Past-Paper Qs)</button>
+      <button class="tab-btn" data-tab="subjTab">Subjective &amp; Numericals (14 Qs)</button>
+    </div>
+
+    <section id="mcqTab" class="tab-panel active">
+      <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong>Score: <span id="scoreText">0 / 0</span></strong>
+          <span id="phaseFilterLabel" style="color:var(--muted); margin-left:10px;">Showing All Phases</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="phaseFilter" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border);">
+            <option value="all">All Phases (1–4)</option>
+            <option value="1">Phase 1: Intro &amp; OSI</option>
+            <option value="2">Phase 2: Signals &amp; Limits</option>
+            <option value="3">Phase 3: Coding &amp; Mod.</option>
+            <option value="4">Phase 4: MUX, Media &amp; Switch</option>
+          </select>
+          <button class="btn btn-outline" id="resetQuiz">Reset Quiz</button>
+        </div>
+      </div>
+      <div id="mcqContainer"></div>
+    </section>
+
+    <section id="subjTab" class="tab-panel">
+      <div id="subjContainer"></div>
+    </section>
+  </main>
+
+  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById(b.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Timer
+    let secs = 3000, timerInt = null;
+    const tDisp = document.getElementById('timerDisplay');
+    const tBtn = document.getElementById('timerBtn');
+    tBtn.addEventListener('click', () => {
+      if (timerInt) {
+        clearInterval(timerInt); timerInt = null; tBtn.textContent = 'Resume Timer';
+      } else {
+        tBtn.textContent = 'Pause Timer';
+        timerInt = setInterval(() => {
+          if (secs <= 0) { clearInterval(timerInt); tDisp.textContent = '00:00'; return; }
+          secs--;
+          const m = String(Math.floor(secs / 60)).padStart(2, '0');
+          const s = String(secs % 60).padStart(2, '0');
+          tDisp.textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    });
+
+    // MCQs
+    const mcqs = [
+      { p: 1, q: 'Which characteristic of a data communication system refers to variation in packet arrival time?', o: ['Delivery', 'Accuracy', 'Timeliness', 'Jitter'], a: 3, e: 'Jitter is uneven delay between packets, causing choppy audio/video.' },
+      { p: 1, q: 'In ______ mode, communication is unidirectional; only one device can transmit.', o: ['Simplex', 'Half-Duplex', 'Full-Duplex', 'Automatic'], a: 0, e: 'Simplex is one-way only (e.g., keyboard to monitor).' },
+      { p: 1, q: 'For n = 6 devices in a full-duplex Mesh topology, how many physical links are required?', o: ['6', '12', '15', '30'], a: 2, e: 'Formula: n(n-1)/2 = 6×5/2 = 15.' },
+      { p: 1, q: 'Which topology has a single point of failure at the central controller (hub)?', o: ['Mesh', 'Star', 'Bus', 'Ring'], a: 1, e: 'If the central hub fails in a Star topology, the entire network fails.' },
+      { p: 1, q: 'Standards legislated by an officially recognized body are called ______ standards.', o: ['De facto', 'De jure', 'Proprietary', 'Open'], a: 1, e: 'De jure = "by law"; De facto = "by fact" (widespread adoption).' },
+      { p: 1, q: 'Which OSI layer is responsible for process-to-process delivery?', o: ['Physical', 'Data Link', 'Network', 'Transport'], a: 3, e: 'Transport layer uses port numbers for process-to-process delivery.' },
+      { p: 1, q: 'The Data Link Layer encapsulates packets into ______.', o: ['Bits', 'Frames', 'Segments', 'Datagrams'], a: 1, e: 'Data Link layer creates frames (adds header and trailer).' },
+      { p: 1, q: 'Translation, encryption, and compression are functions of which OSI layer?', o: ['Session', 'Presentation', 'Application', 'Network'], a: 1, e: 'Layer 6 (Presentation) handles translation, encryption, and compression.' },
+      { p: 1, q: 'Logical addressing (IP) and routing are responsibilities of the ______ layer.', o: ['Data Link', 'Network', 'Transport', 'Physical'], a: 1, e: 'Layer 3 (Network) handles IP addressing and routing.' },
+      { p: 2, q: 'A pure sine wave in a frequency-domain plot is represented by:', o: ['A smooth curve', 'A single vertical spike', 'A square wave', 'Multiple spikes'], a: 1, e: 'A single-frequency sine wave appears as one vertical spike at frequency f.' },
+      { p: 2, q: 'If a periodic signal has a frequency of 100 Hz, what is its period T?', o: ['0.1 s', '0.01 s', '10 s', '100 s'], a: 1, e: 'T = 1/f = 1/100 = 0.01 s.' },
+      { p: 2, q: 'Which type of noise is caused by the random motion of electrons in a wire?', o: ['Induced noise', 'Crosstalk', 'Thermal noise', 'Impulse noise'], a: 2, e: 'Thermal noise is random electron motion and increases with temperature.' },
+      { p: 2, q: 'Which formula gives the theoretical maximum bit rate for a noiseless channel?', o: ['Shannon Capacity', 'Nyquist Bit Rate', 'Ohms Law', 'Fourier Transform'], a: 1, e: 'Nyquist Bit Rate = 2 * B * log2(L) for noiseless channels.' },
+      { p: 2, q: 'In Shannon capacity, if SNR_dB = 20 dB, what is the plain SNR ratio?', o: ['20', '100', '200', '1000'], a: 1, e: 'SNR = 10^(20/10) = 10^2 = 100.' },
+      { p: 3, q: 'Which line coding scheme has NO DC component and is self-synchronizing?', o: ['Unipolar NRZ', 'Polar NRZ-L', 'Manchester', 'Bipolar AMI'], a: 2, e: 'Manchester always transitions mid-bit (self-synchronizing, no DC).' },
+      { p: 3, q: 'In Bipolar AMI, a binary 0 is represented by:', o: ['Positive voltage', 'Negative voltage', 'Zero voltage', 'Alternating voltage'], a: 2, e: 'In AMI, 0 = 0V and 1s alternate between +V and -V.' },
+      { p: 3, q: 'B8ZS scrambling replaces ______ consecutive zeros with a violation pattern.', o: ['3', '4', '6', '8'], a: 3, e: 'B8ZS replaces 8 consecutive zeros with 000VB0VB (HDB3 replaces 4).' },
+      { p: 3, q: 'According to the Nyquist Sampling Theorem, sampling rate f_s must be at least:', o: ['f_max', '2 * f_max', 'f_max / 2', '4 * f_max'], a: 1, e: 'f_s >= 2 * f_max to accurately reconstruct an analog signal.' },
+      { p: 3, q: 'Which digital-to-analog modulation varies BOTH amplitude and phase?', o: ['ASK', 'FSK', 'PSK', 'QAM'], a: 3, e: 'QAM (Quadrature Amplitude Modulation) combines ASK + PSK.' },
+      { p: 3, q: 'Bandwidth of a modem is measured in:', o: ['Bytes per second', 'Bits per second (bps)', 'Megabytes', 'Volts'], a: 1, e: 'Moaaz Past Paper: Modem bandwidth is measured in bits per second (bps).' },
+      { p: 4, q: 'In FDM, channels are separated by unused frequency strips called:', o: ['Time slots', 'Guard bands', 'Cladding', 'Chips'], a: 1, e: 'Guard bands prevent adjacent frequency channels from overlapping.' },
+      { p: 4, q: 'Which multiplexing technique is used for light signals in fiber-optic cables?', o: ['FDM', 'WDM', 'Synchronous TDM', 'Statistical TDM'], a: 1, e: 'WDM (Wavelength-Division Multiplexing) combines light wavelengths.' },
+      { p: 4, q: 'Which guided medium is completely immune to electromagnetic interference (EMI)?', o: ['UTP', 'STP', 'Coaxial cable', 'Fiber-optic cable'], a: 3, e: 'Fiber-optic transmits light, so it is immune to EMI.' },
+      { p: 4, q: 'Which wireless band is omnidirectional and can penetrate walls?', o: ['Radio waves', 'Microwaves', 'Infrared', 'Laser'], a: 0, e: 'Radio waves (3 kHz–1 GHz) are omnidirectional and penetrate walls.' }
+    ];
+
+    let answered = 0, correct = 0;
+    const mcqBox = document.getElementById('mcqContainer');
+    const scoreText = document.getElementById('scoreText');
+    const filterSel = document.getElementById('phaseFilter');
+
+    function renderMCQs() {
+      const f = filterSel.value;
+      answered = 0; correct = 0;
+      scoreText.textContent = '0 / 0';
+      mcqBox.innerHTML = '';
+      mcqs.filter(m => f === 'all' || String(m.p) === f).forEach((m, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.marginBottom = '12px';
+        card.innerHTML = `<div style="margin-bottom:8px;"><span class="badge badge-blue">Phase ${m.p}</span> <strong>Q${idx + 1}. ${m.q}</strong></div>`;
+        const exp = document.createElement('div');
+        exp.className = 'callout tip';
+        exp.style.display = 'none';
+        exp.textContent = m.e;
+
+        let done = false;
+        m.o.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'mcq-opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (done) return;
+            done = true; answered++;
+            if (oi === m.a) { btn.classList.add('correct'); correct++; }
+            else {
+              btn.classList.add('wrong');
+              card.querySelectorAll('.mcq-opt')[m.a].classList.add('correct');
+            }
+            exp.style.display = 'block';
+            scoreText.textContent = `${correct} / ${answered}`;
+          });
+          card.appendChild(btn);
+        });
+        card.appendChild(exp);
+        mcqBox.appendChild(card);
+      });
+    }
+    filterSel.addEventListener('change', renderMCQs);
+    document.getElementById('resetQuiz').addEventListener('click', renderMCQs);
+    renderMCQs();
+
+    // Subjective
+    const subjs = [
+      { m: '2 Marks', q: 'List the 5 components of a data communication system.', a: 'Message, Sender, Receiver, Transmission Medium, and Protocol.' },
+      { m: '2 Marks', q: 'How many types of Bipolar encoding schemes exist? Name them. (Moaaz)', a: 'Three types: 1) AMI (Alternate Mark Inversion), 2) B8ZS, 3) HDB3.' },
+      { m: '2 Marks', q: 'Calculate the period of a sine wave with frequency 6 Hz.', a: 'T = 1 / f = 1 / 6 ≈ 0.167 seconds.' },
+      { m: '3 Marks', q: 'What is Frequency Spectrum? (Moaaz)', a: 'The frequency spectrum of a signal is the collection of all the component frequencies it contains.' },
+      { m: '3 Marks', q: 'How is the bandwidth of a Modem measured? (Moaaz)', a: 'Measured in bits per second (bps), not in bytes. For ASK on a 2400 Hz phone line, max baud = 2400 and bit rate = 2400 bps.' },
+      { m: '3 Marks', q: 'How does impulse noise affect FSK / digital data?', a: 'Impulse noise duration is normally longer than 1 bit, so it corrupts a burst (set) of bits rather than a single bit.' },
+      { m: '5 Marks', q: 'Explain DCE (Data Circuit-Terminating Equipment). (Moaaz)', a: 'Any functional unit that transmits or receives data in the form of an analog or digital signal through a network. At the physical layer, DCE takes data generated by DTE and converts it into a signal.' },
+      { m: '5 Marks', q: 'Describe NRZ-L vs NRZ-I encoding schemes. (Moaaz)', a: 'In NRZ-L, voltage level directly represents the bit (e.g., +V for 0, -V for 1). In NRZ-I, an inversion of voltage represents 1 while no change represents 0. NRZ-I provides better synchronization on 1s.' },
+      { m: '5 Marks', q: 'Describe Return-to-Zero (RZ) encoding and why it is used.', a: 'Uses 3 voltage levels (+, 0, -) and always returns to 0 mid-bit. This embeds synchronization in every bit (fixing NRZ sync loss), at the cost of 2 signal changes per bit (double bandwidth).' },
+      { m: '5 Marks (Num.)', q: 'A noisy channel has B = 4 kHz and SNR_dB = 30 dB. Find Shannon Capacity.', a: 'Step 1: SNR = 10^(30/10) = 1000. Step 2: C = 4000 * log2(1 + 1000) ≈ 4000 * 9.97 ≈ 39,880 bps.' }
+    ];
+    const subjBox = document.getElementById('subjContainer');
+    subjs.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.marginBottom = '12px';
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div><span class="badge badge-imp">${s.m}</span> <strong>Q${i + 1}. ${s.q}</strong></div>
+          <button class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;">Show Answer</button>
+        </div>
+        <div class="callout" style="display:none; margin-top:10px;">${s.a}</div>`;
+      const btn = card.querySelector('button');
+      const ans = card.querySelector('.callout');
+      btn.addEventListener('click', () => {
+        const open = ans.style.display === 'block';
+        ans.style.display = open ? 'none' : 'block';
+        btn.textContent = open ? 'Show Answer' : 'Hide Answer';
+      });
+      subjBox.appendChild(card);
+    });
+  </script>
+</body>
+</html>

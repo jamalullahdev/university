@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamal VU Workspace — Phased Notes (Modules 001–123)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html" class="active">Phased Notes</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="test.html">Test &amp; Exam Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge badge-blue">Complete Theory + Visuals</span>
+      <h1>Phased Study Notes (Modules 001–123)</h1>
+      <p>Switch between phases below. Topics marked <span class="badge badge-imp">Important</span> appear repeatedly in VU CS601 midterm past papers.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="phase1">Phase 1: Intro &amp; OSI (001–027)</button>
+      <button class="tab-btn" data-tab="phase2">Phase 2: Signals &amp; Limits (028–053)</button>
+      <button class="tab-btn" data-tab="phase3">Phase 3: Coding &amp; Mod. (054–088)</button>
+      <button class="tab-btn" data-tab="phase4">Phase 4: MUX, Media &amp; Switch (089–123)</button>
+    </div>
+
+    <!-- PHASE 1 -->
+    <section id="phase1" class="tab-panel active">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>1. Data Communication Fundamentals <span class="badge badge-imp">Important</span></h2>
+        <div class="callout tip"><strong>Memory Hook — 5 Components ("My Sister Reads Many Pages"):</strong> Message, Sender, Receiver, Transmission Medium, Protocol.</div>
+        <div class="callout"><strong>4 Effectiveness Characteristics ("DAT-J"):</strong> <strong>D</strong>elivery (correct destination), <strong>A</strong>ccuracy (unaltered), <strong>T</strong>imeliness (real-time), <strong>J</strong>itter (variation in packet arrival time).</div>
+        <p><strong>Protocol Elements ("S-S-T"):</strong> <em>Syntax</em> (structure/format), <em>Semantics</em> (meaning of bits), <em>Timing</em> (when &amp; how fast to send).</p>
+        <table>
+          <tr><th>Data Flow Mode</th><th>Direction</th><th>Example</th></tr>
+          <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>Unidirectional (1-way only)</td><td>Keyboard → Monitor</td></tr>
+          <tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, 1 at a time</td><td>Walkie-Talkie</td></tr>
+          <tr><td><strong>Full-Duplex</strong></td><td>Bidirectional simultaneously</td><td>Telephone network</td></tr>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h2>2. Physical Topologies &amp; Networks <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Network Criteria ("P-R-S"):</strong> Performance (transit + response time), Reliability (failure frequency &amp; recovery), Security.</p>
+        <p><strong>Connection Types:</strong> <em>Point-to-Point</em> (dedicated link between 2 devices) vs. <em>Multipoint</em> (shared spatially or temporally).</p>
+        <table>
+          <tr><th>Topology</th><th>Full-Duplex Links</th><th>I/O Ports/Device</th><th>Key Trade-off</th></tr>
+          <tr><td><strong>Mesh</strong></td><td class="formula">n(n - 1) / 2</td><td class="formula">n - 1</td><td>Highest fault tolerance &amp; privacy; expensive cabling</td></tr>
+          <tr><td><strong>Star</strong></td><td class="formula">n</td><td class="formula">1</td><td>Easy to manage; <strong>Hub = single point of failure</strong></td></tr>
+          <tr><td><strong>Bus</strong></td><td class="formula">1 backbone + n drops</td><td class="formula">1</td><td>Less cable; backbone break stops entire network</td></tr>
+          <tr><td><strong>Ring</strong></td><td class="formula">n</td><td class="formula">2</td><td>Simple fault isolation; 1 break disables unidirectional ring</td></tr>
+        </table>
+        <p><strong>Internet Standards:</strong> <em>De facto</em> ("by fact" — widespread use) vs. <em>De jure</em> ("by law" — officially legislated). Key bodies: ISOC, IAB, IETF (RFCs), IRTF, ICANN.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. OSI 7-Layer Model vs. TCP/IP <span class="badge badge-imp">Important</span></h2>
+        <div class="callout tip"><strong>OSI Mnemonic (Bottom → Top):</strong> "<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way"</div>
+        <div class="svg-box">
+          <svg viewBox="0 0 760 240" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="10" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="29" text-anchor="middle" font-size="12" font-weight="600">7. Application (Message)</text>
+            <rect x="20" y="42" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="61" text-anchor="middle" font-size="12" font-weight="600">6. Presentation (Translate/Encrypt)</text>
+            <rect x="20" y="74" width="220" height="28" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="130" y="93" text-anchor="middle" font-size="12" font-weight="600">5. Session (Dialog/Sync)</text>
+            <rect x="20" y="106" width="220" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="130" y="125" text-anchor="middle" font-size="12" font-weight="600">4. Transport (Segment · Ports)</text>
+            <rect x="20" y="138" width="220" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="130" y="157" text-anchor="middle" font-size="12" font-weight="600">3. Network (Packet · IP · Routing)</text>
+            <rect x="20" y="170" width="220" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="130" y="189" text-anchor="middle" font-size="12" font-weight="600">2. Data Link (Frame · MAC · Hop)</text>
+            <rect x="20" y="202" width="220" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="130" y="221" text-anchor="middle" font-size="12" font-weight="600">1. Physical (Bits · Signals)</text>
+
+            <rect x="300" y="10" width="200" height="92" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="400" y="60" text-anchor="middle" font-size="12" font-weight="700">TCP/IP: Application</text>
+            <rect x="300" y="106" width="200" height="28" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="400" y="125" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Transport</text>
+            <rect x="300" y="138" width="200" height="28" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="400" y="157" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Network</text>
+            <rect x="300" y="170" width="200" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="400" y="189" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Data Link</text>
+            <rect x="300" y="202" width="200" height="28" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="400" y="221" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Physical</text>
+
+            <text x="630" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Process-to-Process</text>
+            <text x="630" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Host-to-Host</text>
+            <text x="630" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Node-to-Node (Hop)</text>
+            <text x="630" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Raw Bits on Medium</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section id="phase2" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>1. Sine Waves, Spectrum &amp; Bandwidth <span class="badge badge-imp">Important</span></h2>
+        <div class="svg-box">
+          <svg viewBox="0 0 600 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="65" x2="570" y2="65" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="40" y1="15" x2="40" y2="115" stroke="#94a3b8" stroke-width="1"/>
+            <path d="M 40 65 Q 90 5, 140 65 T 240 65 T 340 65 T 440 65 T 540 65" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <line x1="90" y1="65" x2="90" y2="35" stroke="#b91c1c" stroke-dasharray="3,3"/>
+            <text x="95" y="45" font-size="11" fill="#b91c1c" font-weight="700">Peak Amplitude (A)</text>
+            <line x1="40" y1="108" x2="240" y2="108" stroke="#047857" stroke-width="1.5"/>
+            <text x="140" y="122" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">Period T = 1/f (1 full cycle)</text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>Frequency Spectrum:</strong> Collection of all component frequencies contained in a signal.</li>
+          <li><strong>Bandwidth:</strong> <span class="formula">B = f_high - f_low</span> (in Hz). A pure sine wave in the frequency domain is a <strong>single vertical spike</strong>.</li>
+          <li><strong>Baseband vs. Broadband:</strong> Baseband = low-pass channel, no modulation; Broadband = band-pass channel, requires modulation.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h2>2. Impairments ("A-D-N") &amp; Noise ("T-I-C-I") <span class="badge badge-imp">Important</span></h2>
+        <table>
+          <tr><th>Impairment</th><th>Meaning &amp; Fix</th></tr>
+          <tr><td><strong>Attenuation</strong></td><td>Loss of energy over distance (fixed by amplifiers). <span class="formula">dB = 10 log10(P2 / P1)</span></td></tr>
+          <tr><td><strong>Distortion</strong></td><td>Signal changes shape because frequencies travel at different speeds.</td></tr>
+          <tr><td><strong>Noise ("T-I-C-I")</strong></td><td><strong>T</strong>hermal (electron motion), <strong>I</strong>nduced (motors), <strong>C</strong>rosstalk (wire-to-wire), <strong>I</strong>mpulse (lightning/spikes — worst for digital).</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Data Rate Limits &amp; Latency <span class="badge badge-imp">Exam Numericals</span></h2>
+        <div class="formula-block">
+Nyquist (Noiseless):  BitRate = 2 * B * log2(L)
+Shannon (Noisy):      C = B * log2(1 + SNR)      [If SNR is in dB: SNR = 10^(SNR_dB / 10)]
+Latency:              Propagation(Dist/Speed) + Transmission(Size/BW) + Queuing + Processing
+Bandwidth-Delay Prod: BDP = Bandwidth(bps) * Delay(s)
+        </div>
+        <div class="callout imp"><strong>Solved Exam Trap:</strong> If <span class="formula">B = 3000 Hz</span> and <span class="formula">SNR_dB = 30 dB</span>, first convert <span class="formula">SNR = 10^(30/10) = 1000</span>. Then <span class="formula">C = 3000 * log2(1001) ≈ 29,910 bps</span>.</div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section id="phase3" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>1. Line Coding Schemes <span class="badge badge-imp">Important</span></h2>
+        <p><strong>Data Rate ($N$) vs. Baud Rate ($S$):</strong> <span class="formula">S = c * N * (1 / r)</span> where <span class="formula">r = log2(L)</span>, avg <span class="formula">c = 1/2</span>.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="20" font-size="11" font-weight="700">Bits:</text>
+            <text x="115" y="20" font-size="12" font-weight="700">0</text><text x="195" y="20" font-size="12" font-weight="700">1</text>
+            <text x="275" y="20" font-size="12" font-weight="700">0</text><text x="355" y="20" font-size="12" font-weight="700">0</text>
+            <text x="435" y="20" font-size="12" font-weight="700">1</text><text x="515" y="20" font-size="12" font-weight="700">1</text>
+
+            <text x="10" y="52" font-size="11" font-weight="700" fill="#2563eb">NRZ-L</text>
+            <polyline points="80,38 160,38 160,62 240,62 240,38 400,38 400,62 560,62" fill="none" stroke="#2563eb" stroke-width="2"/>
+
+            <text x="10" y="97" font-size="11" font-weight="700" fill="#047857">Manchester</text>
+            <polyline points="80,82 120,82 120,106 160,106 200,106 200,82 240,82 280,82 280,106 320,106 360,82 360,106 400,106 440,106 440,82 480,82 520,106 520,82 560,82" fill="none" stroke="#047857" stroke-width="2"/>
+
+            <text x="10" y="142" font-size="11" font-weight="700" fill="#b91c1c">Bipolar AMI</text>
+            <polyline points="80,140 160,140 160,124 240,124 240,140 400,140 400,156 480,156 480,124 560,124" fill="none" stroke="#b91c1c" stroke-width="2"/>
+          </svg>
+          <div class="svg-caption">Visual comparison for bit stream 0 1 0 0 1 1 (NRZ-L, Manchester mid-bit transition, Bipolar AMI alternating 1s)</div>
+        </div>
+        <ul>
+          <li><strong>NRZ-L vs NRZ-I:</strong> NRZ-L = level represents bit; NRZ-I = inversion on <code>1</code>, no change on <code>0</code>.</li>
+          <li><strong>RZ:</strong> 3 voltage levels (+, 0, -); returns to 0 mid-bit (doubles bandwidth).</li>
+          <li><strong>Manchester vs Diff. Manchester:</strong> Manchester looks at <em>middle</em> (0=H→L, 1=L→H); Diff. Manchester looks at <em>start</em> (0=transition, 1=no transition).</li>
+          <li><strong>Bipolar Schemes:</strong> AMI (0=0V, 1=alt ±V), B8ZS (8 zeros → <code>000VB0VB</code>), HDB3 (4 zeros → <code>000V</code> or <code>B00V</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. PCM, Serial/Parallel &amp; Modulation <span class="badge badge-imp">Important</span></h2>
+        <ul>
+          <li><strong>PCM (3 Steps):</strong> Sampling (Nyquist <span class="formula">f_s ≥ 2 * f_max</span>) → Quantization → Encoding (<span class="formula">BitRate = f_s * n_b</span>).</li>
+          <li><strong>Delta Modulation (DM):</strong> Sends 1 bit/sample (1 if signal rises, 0 if falls).</li>
+          <li><strong>Digital-to-Analog:</strong> <strong>ASK</strong> (Amplitude), <strong>FSK</strong> (Frequency), <strong>PSK</strong> (Phase: BPSK, QPSK), <strong>QAM</strong> (Amplitude + Phase).</li>
+          <li><strong>Analog-to-Analog:</strong> <strong>AM</strong> (<span class="formula">B = 2*B_sig</span>), <strong>FM</strong> (<span class="formula">B = 2(1+β)B_sig</span>), <strong>PM</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section id="phase4" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>1. Multiplexing &amp; Spread Spectrum <span class="badge badge-imp">Important</span></h2>
+        <table>
+          <tr><th>Technique</th><th>Domain / Signal</th><th>Key Mechanism</th></tr>
+          <tr><td><strong>FDM</strong></td><td>Frequency / Analog</td><td>Channels separated by <strong>guard bands</strong>. Hierarchy ("G-S-M-J"): Group(12), Super(60), Master(600), Jumbo(3600)</td></tr>
+          <tr><td><strong>WDM</strong></td><td>Wavelength / Optical</td><td>Combines light colors in fiber-optic cables via prisms</td></tr>
+          <tr><td><strong>Synchronous TDM</strong></td><td>Time / Digital</td><td>Fixed time slots; <strong>wastes empty slots</strong> when idle</td></tr>
+          <tr><td><strong>Statistical TDM</strong></td><td>Time / Digital</td><td>Dynamic slots on demand; each slot carries an <strong>address</strong></td></tr>
+        </table>
+        <p><strong>Spread Spectrum:</strong> <em>FHSS</em> (Frequency Hopping) &amp; <em>DSSS</em> (Direct Sequence — chipping codes).</p>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h2>2. Transmission Media (Layer 0) <span class="badge badge-imp">Important</span></h2>
+        <table>
+          <tr><th>Medium</th><th>Type</th><th>Key Fact for Exams</th></tr>
+          <tr><td><strong>Twisted-Pair (UTP/STP)</strong></td><td>Guided</td><td>Twisted to cancel crosstalk; RJ-45; cheap, short distance</td></tr>
+          <tr><td><strong>Coaxial</strong></td><td>Guided</td><td>Better shielding than TP; BNC connector</td></tr>
+          <tr><td><strong>Fiber-Optic</strong></td><td>Guided</td><td>Core + Cladding + Jacket; <strong>immune to EMI</strong>; Single-mode vs Multimode</td></tr>
+          <tr><td><strong>Radio Waves</strong></td><td>Unguided (3 kHz–1 GHz)</td><td><strong>Omnidirectional</strong>; penetrates walls (multicasting)</td></tr>
+          <tr><td><strong>Microwaves</strong></td><td>Unguided (1–300 GHz)</td><td><strong>Unidirectional (Line-of-Sight)</strong>; parabolic/horn antennas</td></tr>
+          <tr><td><strong>Infrared</strong></td><td>Unguided (300 GHz–400 THz)</td><td>Short-range Line-of-Sight; <strong>cannot penetrate walls</strong></td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Switching (Week 9 Overlap)</h2>
+        <table>
+          <tr><th>Switching Type</th><th>Path</th><th>Phases</th><th>Packet Order</th></tr>
+          <tr><td><strong>Circuit-Switched</strong></td><td>Dedicated physical</td><td>Setup → Transfer → Teardown</td><td>Continuous stream</td></tr>
+          <tr><td><strong>Datagram (Packet)</strong></td><td>Connectionless</td><td>Transfer only</td><td>May arrive out of order</td></tr>
+          <tr><td><strong>Virtual-Circuit (Packet)</strong></td><td>Logical (VCI)</td><td>Setup → Transfer → Teardown</td><td>Arrives in order</td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+
+  <script>
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    function openTab(id) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+    }
+    btns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+    if (location.hash && document.getElementById(location.hash.slice(1))) {
+      openTab(location.hash.slice(1));
+    }
+  </script>
+</body>
+</html>
