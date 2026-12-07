@@ -1,13 +1,13 @@
 # Multi-Course VU Data & Official Modules Inventory
 
 - **Total open Google Drive past-paper links discovered:** 1396
-- **Prioritized PDFs downloaded & verified (`pymupdf`):** 259
+- **Prioritized PDFs downloaded & verified (`pymupdf`):** 472
 - **Official VU OCW Course Outlines extracted (`ocw.vu.edu.pk`):** 15
 
 | Course | Official Title | Credits | Syllabus Topics | Official Lectures/Modules | Midterm PDFs | Final PDFs | Verified Pages |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **CS101** | Introduction to Computing | 3 | 68 | 0 | 18 | 8 | 703 |
-| **CS201** | Introduction to Programming | 3 | 1 | 45 | 16 | 8 | 946 |
+| **CS101** | Introduction to Computing | 3 | 68 | 0 | 31 | 37 | 1468 |
+| **CS201** | Introduction to Programming | 3 | 1 | 45 | 52 | 35 | 2648 |
 | **CS301** | Data Structures | 3 | 1 | 45 | 17 | 8 | 1286 |
 | **CS302** | Digital Logic Design | 3 | 42 | 45 | 10 | 8 | 1043 |
 | **CS304** | Object Oriented Programming | 3 | 31 | 0 | 8 | 7 | 1351 |
@@ -16,11 +16,11 @@
 | **CS601** | Data Communication | 3 | 49 | 220 | 16 | 8 | 1427 |
 | **CS604** | Operating Systems | 3 | 38 | 45 | 11 | 4 | 455 |
 | **CS610** | Computer Networks | 3 | 44 | 45 | 16 | 8 | 749 |
-| **ENG101** | English Comprehension | 3 | 46 | 45 | 8 | 6 | 924 |
+| **ENG101** | English Comprehension | 3 | 46 | 45 | 27 | 38 | 2190 |
 | **ENG201** | Business and Technical English Writing | 3 | 45 | 45 | 11 | 4 | 962 |
 | **ISL202** | Islamic Studies | 2 | 0 | 0 | 0 | 1 | 556 |
-| **MGT101** | Financial Accounting | 3 | 18 | 169 | 0 | 0 | 732 |
-| **MTH101** | Calculus And Analytical Geometry | 3 | 12 | 45 | 0 | 0 | 931 |
+| **MGT101** | Financial Accounting | 3 | 18 | 169 | 20 | 21 | 2082 |
+| **MTH101** | Calculus And Analytical Geometry | 3 | 12 | 45 | 1 | 0 | 962 |
 | **PAK301** | Pakistan Studies | 2 | 28 | 30 | 0 | 0 | 253 |
 
 ## Official Course Modules & Syllabus Previews
