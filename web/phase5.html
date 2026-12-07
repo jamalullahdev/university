@@ -51,6 +51,15 @@
         <li><strong>HDLC Frame Types (3 Types):</strong> <strong>I-frames</strong> (Information—user data), <strong>S-frames</strong> (Supervisory—flow/error control ACK/NAK), and <strong>U-frames</strong> (Unnumbered—link setup/management).</li>
       </ul>
 
+      <aside class="callout sidebox">
+        <div class="sidebox-tag">Past-Paper Sidebox · Hamming Distance &amp; Dataword-to-Codeword</div><br/>
+        <strong>1. Hamming Distance <i>d</i>(<i>x</i>, <i>y</i>):</strong> Count how many bit positions differ between two equal-length words (just XOR them and count the <code>1</code>s!). Example: <code>d(10101, 11110) = 3</code>.<br/>
+        <strong>2. Minimum Hamming Distance (<i>d</i><sub>min</sub>) Formulas (5-Mark Question!):</strong><br/>
+        • To <strong>detect</strong> up to <i>s</i> errors: <span class="formula"><i>d</i><sub>min</sub> = <i>s</i> + 1</span> (e.g., for <i>s</i> = 1 error, <i>d</i><sub>min</sub> = 2).<br/>
+        • To <strong>correct</strong> up to <i>t</i> errors: <span class="formula"><i>d</i><sub>min</sub> = 2<i>t</i> + 1</span> (e.g., to correct 1 bit, <i>d</i><sub>min</sub> = 3).<br/>
+        <strong>3. Dataword &rarr; Codeword (Even Parity):</strong> Count the <code>1</code>s in the <i>k</i>-bit dataword; append parity bit <code>1</code> if count is odd (to make total <code>1</code>s even) or <code>0</code> if already even!
+      </aside>
+
       <div class="svg-box">
         <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
           <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">IEEE 802.3 Ethernet Frame Structure (Min 64 bytes · Max 1518 bytes)</text>
@@ -84,6 +93,15 @@
         <tr><td><strong>Controlled Access</strong></td><td><strong>Reservation, Polling, Token Passing</strong></td><td>Stations consult each other to decide who sends.<br/>• <strong>Polling:</strong> Works with a <strong>Primary station</strong> and <strong>Secondary stations</strong>; all data exchanges go through the primary device (Primary sends <em>Poll</em> or <em>Select</em>).<br/>• <strong>Token Passing:</strong> Stations pass a special frame (token); only the token holder can transmit.</td></tr>
         <tr><td><strong>Channelization</strong></td><td><strong>FDMA, TDMA, CDMA</strong></td><td>Channel bandwidth is shared by frequency (FDMA), time slots (TDMA), or unique codes (CDMA).</td></tr>
       </table>
+
+      <aside class="callout sidebox">
+        <div class="sidebox-tag">Past-Paper Sidebox · CSMA Persistence &amp; ALOHA Facts</div><br/>
+        • <strong>ALOHA Origin:</strong> Developed at the University of Hawaii in the 1970s (named after the Hawaiian greeting "Hello").<br/>
+        • <strong>3 CSMA Persistence Methods (When Channel Is Busy):</strong><br/>
+        &nbsp;&nbsp;1) <strong>1-Persistent:</strong> Keep sensing continuously; the instant the line is idle, transmit with probability <code>1</code> (100%). High collision risk.<br/>
+        &nbsp;&nbsp;2) <strong>Non-Persistent:</strong> Wait a random amount of time before sensing again. Lower collisions, longer delay.<br/>
+        &nbsp;&nbsp;3) <strong><i>p</i>-Persistent:</strong> Used in slotted channels; when idle, transmit with probability <i>p</i> or wait 1 slot with probability <code>1 &minus; p</code>.
+      </aside>
 
       <div class="svg-box">
         <svg viewBox="0 0 720 140" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -120,6 +138,7 @@
         <li><strong>IEEE 802.11 Wireless LAN ("Wireless Ethernet"):</strong> Covers Physical &amp; Data-Link layers. Architectures: <strong>BSS</strong> (Basic Service Set) &amp; <strong>ESS</strong> (Extended Service Set). Access methods: <strong>DCF</strong> (Distributed Coordination Function) &amp; <strong>PCF</strong> (Point Coordination Function). <strong>3 Frame Types:</strong> Management, Control, and Data frames.</li>
         <li><strong>Telephone &amp; Cable Broadband:</strong>
           <br/>• Telephone Switching Offices: End office, Tandem office, Toll office. Carriers in <strong>LATA</strong>: <strong>LEC</strong> (Local Exchange Carrier) &amp; <strong>IXC</strong> (Interexchange Carrier).
+          <br/>• <strong>Intra-LATA vs. Inter-LATA Services (Exam Question):</strong> <strong>Intra-LATA</strong> calls stay <em>inside</em> a single Local Access &amp; Transport Area and are handled by a <strong>LEC</strong>; <strong>Inter-LATA</strong> calls cross <em>between</em> different LATAs and must be carried by an <strong>IXC</strong> (long-distance carrier).
           <br/>• <strong>DSL &amp; ADSL (Asymmetric DSL):</strong> High-speed digital access over existing twisted-pair phone lines using <strong>DMT (Discrete Multitone)</strong>. POTS voice uses 0–4 kHz; upstream (25–160 kHz) is narrower than downstream (240 kHz–1.1 MHz).
           <br/>• <strong>Cable Network (HFC — Hybrid Fiber Coaxial):</strong> Uses <strong>CM (Cable Modem)</strong> at home and <strong>CMTS (Cable Modem Transmission System)</strong> at the cable office.</li>
         <li><strong>SONET (Synchronous Optical Network):</strong> High-speed optical standard using <strong>STS</strong> (Synchronous Transport Signals), <strong>OC</strong> (Optical Carriers), and <strong>STM</strong> (Synchronous Transport Modules). Three layers: <strong>Path, Line, Section</strong> (plus Photonic).</li>

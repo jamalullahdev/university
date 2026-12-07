@@ -403,6 +403,22 @@ details.deep-box .deep-body { padding: 12px 16px 14px; font-size: 0.9rem; border
   font-size: 0.91rem;
 }
 .callout.tip { background: var(--mint-bg); border-color: #d2e7df; }
+.callout.sidebox {
+  background: #f4f7fc;
+  border: 1px solid #c7d7ee;
+  border-left: 4px solid var(--blue);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.sidebox-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-dark);
+  margin-bottom: 6px;
+}
 
 .meta-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); }
 
