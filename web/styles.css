@@ -900,13 +900,52 @@ tr:hover td { background: #f9fbfe; }
   background: #fff;
   color: var(--ink-body);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 8px 13px;
   border-radius: 10px;
   cursor: pointer;
+  transition: all 0.14s ease;
 }
-.course-chip.selected { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
+.course-chip:hover { border-color: var(--blue); background: #f8fbff; }
+.course-chip.selected { background: var(--blue); border-color: var(--blue); color: #ffffff; box-shadow: 0 3px 10px rgba(39, 91, 176, 0.22); }
+
+/* Minimal Multi-Page Nav & 3-Step Onboarding Stepper */
+.pub-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.pub-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pub-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.pub-links a { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+.pub-links a:hover, .pub-links a.active { color: var(--blue); }
+.stepper { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+}
+.step-pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.step-pill.done { background: var(--mint-bg); border-color: #b7dccd; color: var(--mint); }
 .auth-btn {
   border: 1px solid #c7d7ee;
   background: var(--blue-soft);
