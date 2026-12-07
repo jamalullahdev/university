@@ -9,10 +9,15 @@
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://vu-prephub.web.app/" />
   <title>VU PrepHub — Master Virtual University Courses From Zero</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
   <style>
+    .pub-nav { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #d8e2ef; position: sticky; top: 0; z-index: 50; }
+    .pub-nav-inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .pub-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .pub-links a:not(.btn) { text-decoration: none; color: #475569; font-size: 0.9rem; font-weight: 600; }
+    .pub-links a:not(.btn):hover { color: #275bb0; }
     .hero-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
     @media (max-width: 900px) { .hero-wrap { grid-template-columns: 1fr; padding: 32px 18px 24px; } }
     .hero-title { font-size: clamp(2rem, 3.8vw, 2.85rem); line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); margin: 10px 0 16px; font-weight: 700; }
