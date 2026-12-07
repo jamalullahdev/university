@@ -114,7 +114,7 @@
     </div>
     <div class="topbar-right">
       <div class="topbar-meta">CS401 · Assembly &amp; Arch</div>
-      <button type="button" class="ai-agent-btn" id="openAiAgentBtn">
+      <div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>CS401</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div><button type="button" class="ai-agent-btn" id="openAiAgentBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
         <span>AI Agent</span>
       </button>
@@ -167,4 +167,22 @@
       localStorage.setItem('vu_sidebar_collapsed', shell.classList.contains('collapsed') ? '1' : '0');
     }
   });
+
+  const swList = [{"c": "CS601", "t": "Data Communication", "h": "../../phases.html"}, {"c": "CS401", "t": "Computer Architecture", "h": "../../courses/cs401/phases.html"}, {"c": "CS411", "t": "Visual Programming", "h": "../../courses/cs411/phases.html"}, {"c": "CS501", "t": "Adv. Computer Arch", "h": "../../courses/cs501/phases.html"}, {"c": "CS101", "t": "Intro to Computing", "h": "../../courses/cs101/phases.html"}, {"c": "CS201", "t": "Intro to Programming", "h": "../../courses/cs201/phases.html"}, {"c": "CS301", "t": "Data Structures", "h": "../../courses/cs301/phases.html"}, {"c": "CS302", "t": "Digital Logic Design", "h": "../../courses/cs302/phases.html"}, {"c": "CS304", "t": "Object Oriented Prog", "h": "../../courses/cs304/phases.html"}, {"c": "CS403", "t": "Database Systems", "h": "../../courses/cs403/phases.html"}, {"c": "CS604", "t": "Operating Systems", "h": "../../courses/cs604/phases.html"}, {"c": "CS610", "t": "Computer Networks", "h": "../../courses/cs610/phases.html"}, {"c": "ENG101", "t": "English Comprehension", "h": "../../courses/eng101/phases.html"}, {"c": "ENG201", "t": "Tech English Writing", "h": "../../courses/eng201/phases.html"}, {"c": "MTH101", "t": "Calculus & Analyt. Geom", "h": "../../courses/mth101/phases.html"}, {"c": "MGT101", "t": "Financial Accounting", "h": "../../courses/mgt101/phases.html"}, {"c": "PAK301", "t": "Pakistan Studies", "h": "../../courses/pak301/phases.html"}, {"c": "ISL202", "t": "Islamic Studies", "h": "../../courses/isl202/phases.html"}];
+  const swWrap = document.getElementById('courseSwWrap');
+  const swMenu = document.getElementById('courseSwMenu');
+  if (swWrap && swMenu) {
+    swList.forEach(x => {
+      const a = document.createElement('a');
+      a.className = 'course-sw-item' + (x.c === 'CS401' ? ' active' : '');
+      a.href = x.h;
+      a.innerHTML = `<span>${x.c}</span><small>${x.t}</small>`;
+      swMenu.appendChild(a);
+    });
+    document.getElementById('courseSwBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      swWrap.classList.toggle('open');
+    });
+    document.addEventListener('click', () => swWrap.classList.remove('open'));
+  }
 })();

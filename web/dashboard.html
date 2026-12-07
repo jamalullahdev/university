@@ -12,73 +12,39 @@
       <div>
         <div class="eyebrow">Virtual University Study Workspace</div>
         <h1>Study Dashboard</h1>
-        <p>Select your subject, follow the sequenced phases from zero, revise with the Real-Time Cheat Sheet, and practice the verified past-paper bank.</p>
+        <p>Switch between any of your 18 Virtual University courses, track your phase progress, and jump straight into Mind Maps, Cheat Sheets, or Exam Simulators.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn" href="phase1.html">Continue CS601 Phase 1 &rarr;</a>
-        <a class="btn btn-outline" href="test.html">Open Exam Portal</a>
+        <a class="btn btn-outline" href="test.html">CS601 Exam Portal</a>
       </div>
     </div>
 
-    <!-- Top CRM-Style KPI Cards -->
     <section class="dashboard-summary">
       <a class="stat-card" href="phases.html">
         <span>Active Course</span>
         <strong>CS601</strong>
-        <small>5 Phases · 15 SVG Diagrams</small>
+        <small>5 Phases · 15 SVGs · 296 Qs</small>
       </a>
       <a class="stat-card" href="courses/cs401/phases.html">
-        <span>Next Course</span>
-        <strong>CS401</strong>
-        <small>Computer Arch &amp; Assembly</small>
+        <span>Systems &amp; Arch</span>
+        <strong>CS401 / 501</strong>
+        <small>Assembly &amp; Adv. Architecture</small>
       </a>
-      <a class="stat-card" href="test.html">
-        <span>Verified Exam Bank</span>
-        <strong>296 Qs</strong>
-        <small>206 MCQs · 90 Subjectives</small>
+      <a class="stat-card" href="courses/cs411/phases.html">
+        <span>Visual &amp; Core CS</span>
+        <strong>18 Courses</strong>
+        <small>CS411, CS101–CS610 &amp; Allied</small>
       </a>
-      <a class="stat-card" href="glossary.html">
-        <span>Glossary &amp; Cheat Sheet</span>
-        <strong>92+ Terms</strong>
-        <small>Formulas &amp; Mind Map</small>
+      <a class="stat-card" href="login.html">
+        <span>Semester Plan</span>
+        <strong>PKR 400–500</strong>
+        <small>Manage courses &amp; account</small>
       </a>
     </section>
 
-    <!-- Clear 3-Step Student Workflow -->
-    <section class="panel" style="margin-bottom:20px;">
-      <div class="panel-head">
-        <h2>3-Step Study Workflow</h2>
-        <a class="open-pill" href="cheatsheet.html">Real-Time Cheat Sheet &rarr;</a>
-      </div>
-      <div class="svg-box" style="margin:0; padding:12px;">
-        <svg viewBox="0 0 720 112" width="100%" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
-          <text x="24" y="34" font-size="10.5" font-weight="700" fill="#275bb0">STEP 1 · BUILD THE BASE</text>
-          <text x="24" y="54" font-size="12" font-weight="700" fill="#163250">Phases 1–5 + Diagrams</text>
-          <text x="24" y="73" font-size="10" fill="#475569">Start from zero with analogies,</text>
-          <text x="24" y="87" font-size="10" fill="#475569">SVGs &amp; Past-Paper Sideboxes.</text>
-
-          <line x1="224" y1="56" x2="246" y2="56" stroke="#275bb0" stroke-width="2"/><polygon points="246,52 253,56 246,60" fill="#275bb0"/>
-
-          <rect x="256" y="12" width="208" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
-          <text x="272" y="34" font-size="10.5" font-weight="700" fill="#1f6b53">STEP 2 · CONNECT &amp; REVISE</text>
-          <text x="272" y="54" font-size="12" font-weight="700" fill="#163250">Mind Map &amp; Cheat Sheet</text>
-          <text x="272" y="73" font-size="10" fill="#475569">Explore 4-level branches, 92+</text>
-          <text x="272" y="87" font-size="10" fill="#475569">glossary Q&amp;As &amp; every formula.</text>
-
-          <line x1="468" y1="56" x2="490" y2="56" stroke="#1f6b53" stroke-width="2"/><polygon points="490,52 497,56 490,60" fill="#1f6b53"/>
-
-          <rect x="500" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
-          <text x="516" y="34" font-size="10.5" font-weight="700" fill="#163250">STEP 3 · TEST &amp; MASTER</text>
-          <text x="516" y="54" font-size="12" font-weight="700" fill="#163250">Exam Simulator &amp; Full Bank</text>
-          <text x="516" y="73" font-size="10" fill="#475569">Flexible timer (25/50/90 min or</text>
-          <text x="516" y="87" font-size="10" fill="#475569">untimed) + verified answer keys.</text>
-        </svg>
-      </div>
-    </section>
-
-    <div class="grid grid-2">
-      <!-- Left: Sequenced Learning Path -->
+    <div class="grid grid-2" style="margin-bottom:22px;">
+      <!-- Left: CS601 Sequenced Learning Path -->
       <section class="panel">
         <div class="panel-head">
           <div>
@@ -91,34 +57,38 @@
         <div id="phaseList" style="margin-top:10px;"></div>
       </section>
 
-      <!-- Right: Course Catalog Switcher -->
+      <!-- Right: 3-Step Workflow Summary -->
       <section class="panel">
         <div class="panel-head">
-          <h2>Your VU Courses</h2>
-          <a class="open-pill" href="login.html">Bundle &amp; Account &rarr;</a>
+          <h2>3-Step Study Workflow</h2>
+          <a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a>
         </div>
-        <div class="module-row">
-          <div><strong>CS601 — Data Communication</strong><br/><small style="color:var(--muted);">5 Phases · 296 Verified Qs · Ready</small></div>
-          <a class="open-pill" href="phases.html">Open &rarr;</a>
-        </div>
-        <div class="module-row">
-          <div><strong>CS401 — Computer Architecture &amp; Assembly</strong><br/><small style="color:var(--muted);">5 Phases · 279 Qs · Live</small></div>
-          <a class="open-pill" href="courses/cs401/phases.html">Open &rarr;</a>
-        </div>
-        <div class="module-row">
-          <div><strong>CS411 — Visual Programming &amp; CS501</strong><br/><small style="color:var(--muted);">5 Phases · Mind Map · Exam Portal · Live</small></div>
-          <a class="open-pill" href="courses/cs411/phases.html">Open CS411 &rarr;</a>
-        </div>
-        <div class="module-row">
-          <div><strong>All 18 Courses (CS101–CS610, ENG, MTH, MGT, PAK, ISL)</strong><br/><small style="color:var(--muted);">Full Course Catalog &amp; Study Portals</small></div>
-          <a class="open-pill" href="catalog.html">Browse 18 &rarr;</a>
-        </div>
+        <div class="module-row"><div><strong>1. Build Your Base</strong><br/><small style="color:var(--muted);">Read beginner-first Phase notes, analogies &amp; SVG diagrams.</small></div><a class="open-pill" href="phase1.html">Phase 1 &rarr;</a></div>
+        <div class="module-row"><div><strong>2. Connect &amp; Revise</strong><br/><small style="color:var(--muted);">Use the 4-level Mind Map, Real-Time Cheat Sheet &amp; Glossary.</small></div><a class="open-pill" href="phases.html">Mind Map &rarr;</a></div>
+        <div class="module-row"><div><strong>3. Simulate &amp; Verify</strong><br/><small style="color:var(--muted);">Flexible timer (25/50/90 min or untimed) + full exposed bank.</small></div><a class="open-pill" href="test.html">Exam &rarr;</a></div>
       </section>
     </div>
+
+    <!-- Professional Mapped Course Directory -->
+    <section class="panel">
+      <div class="panel-head" style="flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2>Mapped VU Courses Directory (18 Courses)</h2>
+          <small style="color:var(--muted);">Filter by track or search any course to open its Mind Map, Phases, Cheat Sheet, or Exam Simulator.</small>
+        </div>
+        <div class="mm-toolbar" id="trackTabs">
+          <button type="button" class="mm-btn primary" data-track="all">All (18)</button>
+          <button type="button" class="mm-btn" data-track="arch">Systems &amp; Networks</button>
+          <button type="button" class="mm-btn" data-track="prog">Programming &amp; Data</button>
+          <button type="button" class="mm-btn" data-track="allied">Math, Mgmt &amp; English</button>
+        </div>
+      </div>
+      <input type="text" id="dashCourseSearch" class="search-input" placeholder="Search mapped courses (e.g., CS601, CS401, CS411, Accounting, English)..." />
+      <div class="grid grid-2" id="mappedCoursesGrid"></div>
+    </section>
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-
   <script src="shell.js"></script>
   <script>
     const phases = [
@@ -130,34 +100,87 @@
     ];
     const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
     const container = document.getElementById('phaseList');
-
-    function render() {
+    function renderPhases() {
       container.innerHTML = '';
       let done = 0;
       phases.forEach(p => {
         if (saved[p.id]) done++;
         const row = document.createElement('div');
         row.className = 'module-row';
-        row.innerHTML = `
-          <label style="display:flex; gap:10px; align-items:center; cursor:pointer; font-size:0.9rem; font-weight:600;">
-            <input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" style="transform:scale(1.1);" />
-            <span>${p.title}</span>
-          </label>
-          <a class="open-pill" href="${p.link}">Open &rarr;</a>`;
+        row.innerHTML = `<label style="display:flex; gap:10px; align-items:center; cursor:pointer; font-size:0.88rem; font-weight:600;"><input type="checkbox" ${saved[p.id] ? 'checked' : ''} data-id="${p.id}" /><span>${p.title}</span></label><a class="open-pill" href="${p.link}">Open &rarr;</a>`;
         container.appendChild(row);
       });
       const pct = Math.round((done / phases.length) * 100);
       document.getElementById('planProgress').style.width = pct + '%';
       document.getElementById('progressLabel').textContent = done + ' of ' + phases.length + ' phases completed (' + pct + '%)';
-      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', e => {
-          saved[e.target.dataset.id] = e.target.checked;
-          localStorage.setItem('vu_prephub_phases', JSON.stringify(saved));
-          render();
-        });
-      });
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', e => {
+        saved[e.target.dataset.id] = e.target.checked;
+        localStorage.setItem('vu_prephub_phases', JSON.stringify(saved));
+        renderPhases();
+      }));
     }
-    render();
+    renderPhases();
+
+    const mappedCourses = [
+      { c: 'CS601', t: 'Data Communication', tr: 'arch', meta: '5 Phases · 15 SVGs · 296 Qs', mm: 'phases.html', ex: 'test.html' },
+      { c: 'CS401', t: 'Computer Architecture & Assembly', tr: 'arch', meta: '5 Phases · 279 Qs', mm: 'courses/cs401/phases.html', ex: 'courses/cs401/test.html' },
+      { c: 'CS501', t: 'Advance Computer Architecture', tr: 'arch', meta: '5 Phases · 99 Qs', mm: 'courses/cs501/phases.html', ex: 'courses/cs501/test.html' },
+      { c: 'CS302', t: 'Digital Logic Design', tr: 'arch', meta: '5 Phases · 242 Qs', mm: 'courses/cs302/phases.html', ex: 'courses/cs302/test.html' },
+      { c: 'CS604', t: 'Operating Systems', tr: 'arch', meta: '5 Phases · Handout + Papers', mm: 'courses/cs604/phases.html', ex: 'courses/cs604/test.html' },
+      { c: 'CS610', t: 'Computer Networks', tr: 'arch', meta: '5 Phases · Handout + Papers', mm: 'courses/cs610/phases.html', ex: 'courses/cs610/test.html' },
+      { c: 'CS411', t: 'Visual Programming', tr: 'prog', meta: '5 Phases · 90 Subjectives', mm: 'courses/cs411/phases.html', ex: 'courses/cs411/test.html' },
+      { c: 'CS101', t: 'Introduction to Computing', tr: 'prog', meta: '5 Phases · 92 Qs', mm: 'courses/cs101/phases.html', ex: 'courses/cs101/test.html' },
+      { c: 'CS201', t: 'Introduction to Programming', tr: 'prog', meta: '5 Phases · 194 Qs', mm: 'courses/cs201/phases.html', ex: 'courses/cs201/test.html' },
+      { c: 'CS301', t: 'Data Structures', tr: 'prog', meta: '5 Phases · 203 Qs', mm: 'courses/cs301/phases.html', ex: 'courses/cs301/test.html' },
+      { c: 'CS304', t: 'Object Oriented Programming', tr: 'prog', meta: '5 Phases · Handout + Papers', mm: 'courses/cs304/phases.html', ex: 'courses/cs304/test.html' },
+      { c: 'CS403', t: 'Database Management Systems', tr: 'prog', meta: '5 Phases · Handout + Papers', mm: 'courses/cs403/phases.html', ex: 'courses/cs403/test.html' },
+      { c: 'ENG101', t: 'English Comprehension', tr: 'allied', meta: '5 Phases · 92 Qs', mm: 'courses/eng101/phases.html', ex: 'courses/eng101/test.html' },
+      { c: 'ENG201', t: 'Business & Technical English', tr: 'allied', meta: '5 Phases · 200 Qs', mm: 'courses/eng201/phases.html', ex: 'courses/eng201/test.html' },
+      { c: 'MTH101', t: 'Calculus & Analytical Geometry', tr: 'allied', meta: '5 Phases · Handout + Papers', mm: 'courses/mth101/phases.html', ex: 'courses/mth101/test.html' },
+      { c: 'MGT101', t: 'Financial Accounting', tr: 'allied', meta: '5 Phases · 121 Qs', mm: 'courses/mgt101/phases.html', ex: 'courses/mgt101/test.html' },
+      { c: 'PAK301', t: 'Pakistan Studies', tr: 'allied', meta: '5 Phases · 90 Subjectives', mm: 'courses/pak301/phases.html', ex: 'courses/pak301/test.html' },
+      { c: 'ISL202', t: 'Islamic Studies', tr: 'allied', meta: '5 Phases · Handout + Papers', mm: 'courses/isl202/phases.html', ex: 'courses/isl202/test.html' }
+    ];
+
+    let activeTrack = 'all';
+    const grid = document.getElementById('mappedCoursesGrid');
+    const search = document.getElementById('dashCourseSearch');
+
+    function renderCourses() {
+      const q = search.value.trim().toLowerCase();
+      grid.innerHTML = '';
+      mappedCourses
+        .filter(x => (activeTrack === 'all' || x.tr === activeTrack) && (!q || x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)))
+        .forEach(x => {
+          const card = document.createElement('div');
+          card.className = 'clean-subcard';
+          card.style.marginTop = '0';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div class="eyebrow" style="margin-bottom:2px;">${x.c}</div>
+                <strong>${x.t}</strong>
+                <p style="margin:3px 0 10px; font-size:0.8rem;">${x.meta}</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="open-pill" href="${x.mm}">Mind Map &amp; Notes &rarr;</a>
+              <a class="open-pill" href="${x.ex}" style="background:var(--mint-bg); color:var(--mint); border-color:#b7dccd;">Exam Bank</a>
+            </div>`;
+          grid.appendChild(card);
+        });
+    }
+
+    document.querySelectorAll('#trackTabs .mm-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        activeTrack = b.dataset.track;
+        document.querySelectorAll('#trackTabs .mm-btn').forEach(x => x.classList.remove('primary'));
+        b.classList.add('primary');
+        renderCourses();
+      });
+    });
+    search.addEventListener('input', renderCourses);
+    renderCourses();
   </script>
 </body>
 </html>

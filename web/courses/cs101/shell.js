@@ -59,7 +59,7 @@
   });
   const mainArea = document.createElement('div'); mainArea.className = 'main-area';
   const topbar = document.createElement('header'); topbar.className = 'topbar';
-  topbar.innerHTML = `<div class="topbar-left"><button class="collapse-btn" id="sidebarToggle" title="Toggle sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button><div class="breadcrumbs">VU PrepHub &nbsp;/&nbsp; CS101 &nbsp;/&nbsp; <strong>${pageNames[path] || 'Study'}</strong></div></div><div class="topbar-right"><div class="topbar-meta">CS101 · Official Syllabus</div><button type="button" class="ai-agent-btn" id="openAiAgentBtn"><span>AI Agent</span></button><a class="auth-btn" href="../../login.html" style="text-decoration:none;">Account</a></div>`;
+  topbar.innerHTML = `<div class="topbar-left"><button class="collapse-btn" id="sidebarToggle" title="Toggle sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button><div class="breadcrumbs">VU PrepHub &nbsp;/&nbsp; CS101 &nbsp;/&nbsp; <strong>${pageNames[path] || 'Study'}</strong></div></div><div class="topbar-right"><div class="topbar-meta">CS101 · Official Syllabus</div><div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>CS101</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div><button type="button" class="ai-agent-btn" id="openAiAgentBtn"><span>AI Agent</span></button><a class="auth-btn" href="../../login.html" style="text-decoration:none;">Account</a></div>`;
   mainArea.appendChild(topbar); if (mainEl) mainArea.appendChild(mainEl); if (footerEl) mainArea.appendChild(footerEl);
   shell.appendChild(sidebar); shell.appendChild(mainArea); document.body.prepend(shell);
   const aiBackdrop = document.createElement('div'); aiBackdrop.id = 'vuAiDrawer'; aiBackdrop.className = 'ai-drawer-backdrop';
@@ -72,4 +72,22 @@
     if (window.innerWidth <= 900) shell.classList.toggle('mobile-open');
     else { shell.classList.toggle('collapsed'); localStorage.setItem('vu_sidebar_collapsed', shell.classList.contains('collapsed') ? '1' : '0'); }
   });
+
+  const swList = [{"c": "CS601", "t": "Data Communication", "h": "../../phases.html"}, {"c": "CS401", "t": "Computer Architecture", "h": "../../courses/cs401/phases.html"}, {"c": "CS411", "t": "Visual Programming", "h": "../../courses/cs411/phases.html"}, {"c": "CS501", "t": "Adv. Computer Arch", "h": "../../courses/cs501/phases.html"}, {"c": "CS101", "t": "Intro to Computing", "h": "../../courses/cs101/phases.html"}, {"c": "CS201", "t": "Intro to Programming", "h": "../../courses/cs201/phases.html"}, {"c": "CS301", "t": "Data Structures", "h": "../../courses/cs301/phases.html"}, {"c": "CS302", "t": "Digital Logic Design", "h": "../../courses/cs302/phases.html"}, {"c": "CS304", "t": "Object Oriented Prog", "h": "../../courses/cs304/phases.html"}, {"c": "CS403", "t": "Database Systems", "h": "../../courses/cs403/phases.html"}, {"c": "CS604", "t": "Operating Systems", "h": "../../courses/cs604/phases.html"}, {"c": "CS610", "t": "Computer Networks", "h": "../../courses/cs610/phases.html"}, {"c": "ENG101", "t": "English Comprehension", "h": "../../courses/eng101/phases.html"}, {"c": "ENG201", "t": "Tech English Writing", "h": "../../courses/eng201/phases.html"}, {"c": "MTH101", "t": "Calculus & Analyt. Geom", "h": "../../courses/mth101/phases.html"}, {"c": "MGT101", "t": "Financial Accounting", "h": "../../courses/mgt101/phases.html"}, {"c": "PAK301", "t": "Pakistan Studies", "h": "../../courses/pak301/phases.html"}, {"c": "ISL202", "t": "Islamic Studies", "h": "../../courses/isl202/phases.html"}];
+  const swWrap = document.getElementById('courseSwWrap');
+  const swMenu = document.getElementById('courseSwMenu');
+  if (swWrap && swMenu) {
+    swList.forEach(x => {
+      const a = document.createElement('a');
+      a.className = 'course-sw-item' + (x.c === 'CS101' ? ' active' : '');
+      a.href = x.h;
+      a.innerHTML = `<span>${x.c}</span><small>${x.t}</small>`;
+      swMenu.appendChild(a);
+    });
+    document.getElementById('courseSwBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      swWrap.classList.toggle('open');
+    });
+    document.addEventListener('click', () => swWrap.classList.remove('open'));
+  }
 })();
