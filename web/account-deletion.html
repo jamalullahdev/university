@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Permanently delete your VU PrepHub student account and clear all stored data." />
+  <title>VU PrepHub — Account Deletion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
+</head>
+<body>
+  <header class="pub-nav">
+    <div class="pub-nav-inner">
+      <a class="brand" href="landing" style="padding:0;">
+        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
+        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
+        <span class="brand-text">VU <span>PrepHub</span></span>
+      </a>
+      <nav class="pub-links">
+        <a href="landing">Home</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="login">Sign In</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="max-width:700px;">
+    <section class="panel" style="background:#fff;">
+      <div class="eyebrow">Account &amp; Data Control</div>
+      <h1>Permanent Account Deletion</h1>
+      <p style="color:var(--muted);">Deleting your account permanently removes your Firebase Authentication user record and clears all locally stored VU PrepHub progress and session tokens.</p>
+      <div class="clean-subcard" id="delStatusBox" style="margin:14px 0;">
+        Checking sign-in status...
+      </div>
+      <div id="delMsg" class="auth-msg" style="display:none;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn" id="deleteAccBtn" disabled>Permanently Delete My Account</button>
+        <a class="btn btn-outline" href="login">Sign In to Verify Account</a>
+      </div>
+    </section>
+  </main>
+  <footer>VU PrepHub · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms</a></footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const app = initializeApp({
+      projectId: "vu-prephub",
+      appId: "1:266443019906:web:47ca38f6c71e6962cfc69b",
+      storageBucket: "vu-prephub.firebasestorage.app",
+      apiKey: "AIzaSyBT3nmLsVd3Gtt3yFki-AZGjQCOvu7i1vE",
+      authDomain: "vu-prephub.firebaseapp.com",
+      messagingSenderId: "266443019906",
+      measurementId: "G-LXCWJGWHZ1"
+    });
+    const auth = getAuth(app);
+    const box = document.getElementById("delStatusBox");
+    const btn = document.getElementById("deleteAccBtn");
+    const msg = document.getElementById("delMsg");
+
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        box.textContent = "Currently signed in as: " + user.email;
+        btn.disabled = false;
+      } else {
+        box.textContent = "You are not currently signed in. Sign in first to permanently delete your account.";
+        btn.disabled = true;
+      }
+    });
+
+    btn.addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      btn.disabled = true;
+      try {
+        await deleteUser(auth.currentUser);
+        localStorage.clear();
+        sessionStorage.clear();
+        msg.style.display = "block";
+        msg.className = "auth-msg ok";
+        msg.textContent = "Your account and local data have been permanently deleted.";
+      } catch (err) {
+        msg.style.display = "block";
+        msg.className = "auth-msg warn";
+        msg.textContent = err.message.replace("Firebase: ", "") + " (Sign in again if prompted for recent authentication.)";
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
