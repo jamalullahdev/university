@@ -3,16 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jamal VU Workspace — Visual Explanations (Modules 001–123)</title>
+  <title>Jamal VU Workspace — Phased Learning Hub (Modules 001–123)</title>
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .story-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
-    .story-box strong.title { color:var(--accent); display:block; margin-bottom:4px; }
-    .concept-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:12px 0; }
-    .mini-card { border:1px solid var(--border); border-radius:8px; padding:12px; background:#fff; }
-    .mini-card h4 { margin:0 0 6px; font-size:0.98rem; color:var(--text); }
-    .mini-card p { margin:0; font-size:0.88rem; color:var(--muted); }
-  </style>
 </head>
 <body>
   <header class="topbar">
@@ -30,254 +22,42 @@
 
   <main class="container">
     <section class="hero">
-      <span class="badge badge-blue">Learn From Zero · Visual Intuition First</span>
-      <h1>Phased Visual Textbook (Modules 001–123)</h1>
-      <p>Every concept explained from scratch using real-world analogies, visual diagrams, and the exact exam facts VU tests in MCQs and subjective questions.</p>
+      <span class="badge badge-blue">Zero-to-Hero · Full Visual Lessons</span>
+      <h1>CS601 Phased Learning Hub (Modules 001–123)</h1>
+      <p>Each phase has its own dedicated, beginner-friendly lesson page explaining <strong>what it is</strong>, <strong>why we need it</strong>, and <strong>how it works step-by-step</strong>.</p>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="phase1">Phase 1: How Networks Talk (001–027)</button>
-      <button class="tab-btn" data-tab="phase2">Phase 2: Physics of Signals (028–053)</button>
-      <button class="tab-btn" data-tab="phase3">Phase 3: Bits ↔ Waves (054–088)</button>
-      <button class="tab-btn" data-tab="phase4">Phase 4: Sharing &amp; Switching (089–123)</button>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="badge badge-imp">Modules 001–027</span>
+        <h2>Phase 1: How Networks Talk</h2>
+        <p style="color:var(--muted);">5 components, S-S-T protocol rules, DAT-J &amp; Jitter, Simplex/Half/Full-Duplex, Mesh/Star/Bus/Ring topologies, <em>De facto</em> vs. <em>De jure</em> standards, and the 7-layer OSI model &amp; encapsulation.</p>
+        <a class="btn" href="phase1.html">Start Phase 1 →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-imp">Modules 028–053</span>
+        <h2>Phase 2: The Physics of Signals</h2>
+        <p style="color:var(--muted);">Analog vs. digital signals, Ferris-wheel sine wave, Time vs. Frequency domain, Baseband vs. Broadband, A-D-N impairments, T-I-C-I noise, and Nyquist &amp; Shannon capacity numericals.</p>
+        <a class="btn" href="phase2.html">Start Phase 2 →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-imp">Modules 054–088</span>
+        <h2>Phase 3: Bits ↔ Waves &amp; Modulation</h2>
+        <p style="color:var(--muted);">Why line coding exists, NRZ-L/I, RZ, Manchester, AMI, B8ZS/HDB3 scrambling, 4B/5B, PCM 3-step voice digitization, and ASK/FSK/PSK/QAM flashlight analogies.</p>
+        <a class="btn" href="phase3.html">Start Phase 3 →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-imp">Modules 089–123</span>
+        <h2>Phase 4: Sharing, Media &amp; Switching</h2>
+        <p style="color:var(--muted);">FDM (G-S-M-J), WDM, Sync vs. Statistical TDM, FHSS/DSSS, UTP/Coax/Fiber (Snell's Law), Radio/Microwaves/IR, and Circuit vs. Datagram vs. Virtual-Circuit switching.</p>
+        <a class="btn" href="phase4.html">Start Phase 4 →</a>
+      </div>
     </div>
-
-    <!-- PHASE 1 -->
-    <section id="phase1" class="tab-panel active">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>1. What Actually Happens When Two Devices Communicate? <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">Think of it like mailing a registered letter across countries:</strong>
-          You write a letter (<strong>Message</strong>), you are the <strong>Sender</strong>, your friend is the <strong>Receiver</strong>, the postal truck/plane is the <strong>Transmission Medium</strong>, and the agreed postal rules &amp; language are the <strong>Protocol</strong>. Without a protocol, two computers can be plugged together with a cable and still understand nothing—just like two people on a phone call who don't speak a shared language!
-        </div>
-        <p><strong>What makes a Protocol work ("S-S-T")?</strong></p>
-        <div class="concept-grid">
-          <div class="mini-card"><h4>1. Syntax (Format)</h4><p>The exact order of fields/bits—like putting the postal code before the country name on an envelope.</p></div>
-          <div class="mini-card"><h4>2. Semantics (Meaning)</h4><p>What each bit pattern means—e.g., does `11` mean "resend" or "connection closed"?</p></div>
-          <div class="mini-card"><h4>3. Timing (When &amp; Speed)</h4><p>Prevents a fast sender from drowning a slow receiver by agreeing <em>when</em> and <em>how fast</em> to send.</p></div>
-        </div>
-
-        <h3>Why "Jitter" Matters in Real Life ("DAT-J")</h3>
-        <p>A system is effective only if it nails 4 things: <strong>D</strong>elivery (right person), <strong>A</strong>ccuracy (uncorrupted), <strong>T</strong>imeliness (arrives on time), and low <strong>J</strong>itter. <strong>Jitter</strong> is the <em>uneven gap</em> between packet arrival times: if video packets arrive at 10ms, 10ms, 400ms, 10ms, your call freezes and stutters.</p>
-
-        <h3>How Data is Represented (Exam Favorites)</h3>
-        <ul>
-          <li><strong>Text:</strong> Stored as bit patterns. <strong>Unicode</strong> uses <strong>32 bits</strong> per character (covers every language); <strong>ASCII</strong> is just the first 127 characters of Unicode.</li>
-          <li><strong>Numbers:</strong> Converted <strong>directly to binary</strong> (not ASCII!) so the CPU can do math directly.</li>
-          <li><strong>Images:</strong> Made of a grid of tiny dots called <strong>pixels</strong>; color is mixed using <strong>RGB</strong> (Red-Green-Blue) or <strong>YCM</strong> (Yellow-Cyan-Magenta).</li>
-        </ul>
-
-        <h3>3 Ways Traffic Flows</h3>
-        <table>
-          <tr><th>Mode</th><th>Real-World Analogy</th><th>Key Exam Fact</th></tr>
-          <tr><td><strong>Simplex</strong> <span class="badge badge-imp">Exam</span></td><td>A one-way street (Keyboard → Monitor)</td><td>Only 1 device can transmit; uses 100% of link capacity in one direction.</td></tr>
-          <tr><td><strong>Half-Duplex</strong></td><td>A narrow 1-lane bridge (Walkie-Talkie)</td><td>Both can send, but <strong>never at the same time</strong>.</td></tr>
-          <tr><td><strong>Full-Duplex</strong></td><td>A 2-lane highway (Telephone call)</td><td>Both send and receive <strong>simultaneously</strong>; capacity is shared.</td></tr>
-        </table>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <h2>2. Why Do We Have Different Topologies? <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">The Cable Explosion Problem:</strong>
-          If you connect every computer directly to every other computer (<strong>Mesh</strong>), 6 computers need <span class="formula">6×5/2 = 15</span> cables. For 100 computers, you'd need <strong>4,950 cables</strong>! That's why we invented <strong>Star</strong>, <strong>Bus</strong>, and <strong>Ring</strong>—each trades off cost against reliability.
-        </div>
-        <table>
-          <tr><th>Topology</th><th>How It Works Visually</th><th>Links / Ports</th><th>Weakness</th></tr>
-          <tr><td><strong>Mesh</strong></td><td>Every node has a private road to every other node</td><td class="formula">n(n-1)/2 links · n-1 ports</td><td>Extremely expensive cabling (used in WAN backbones)</td></tr>
-          <tr><td><strong>Star</strong></td><td>All nodes plug into one central <strong>Hub</strong></td><td class="formula">n links · 1 port</td><td><strong>Single point of failure</strong> (if Hub dies, all die)</td></tr>
-          <tr><td><strong>Bus</strong></td><td>One long highway (backbone) with <strong>drop lines &amp; taps</strong></td><td class="formula">1 backbone + n drops · 1 port</td><td>Needs <strong>terminators</strong> at ends to stop echoes; backbone cut kills all</td></tr>
-          <tr><td><strong>Ring</strong></td><td>Relay race: each node has a <strong>repeater</strong> passing to the next</td><td class="formula">n links · 2 ports</td><td>1 broken cable disables a unidirectional ring</td></tr>
-        </table>
-        <p><strong>LAN vs MAN vs WAN:</strong> <strong>LAN</strong> = private office/building (few km); <strong>MAN</strong> = city (e.g., cable TV); <strong>WAN</strong> = country/world, connects <em>connecting devices</em> (routers/switches/modems). <strong>Standards:</strong> <em>De facto</em> ("by fact", popular use) vs <em>De jure</em> ("by law", official body like IETF/RFC, IEEE, ISO, ITU-T, ICANN).</p>
-      </div>
-
-      <div class="card">
-        <h2>3. The OSI 7-Layer Assembly Line &amp; Encapsulation <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">The Shipping Warehouse Analogy:</strong>
-          Sending data down the 7 layers is like packing a fragile gift in a warehouse. Each department wraps the box in a slightly bigger box and sticks its own shipping label on the front (<strong>Header</strong>). When it reaches the destination, each matching department peels off its own label (<strong>Decapsulation</strong>).
-        </div>
-        <div class="callout imp"><strong>Crucial MCQ Fact:</strong> Layer 2 (<strong>Data Link</strong>) is the <strong>ONLY layer</strong> that adds <strong>both a Header AND a Trailer</strong> (for error checking)!</div>
-        <div class="svg-box">
-          <svg viewBox="0 0 760 230" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="10" width="230" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="135" y="27" text-anchor="middle" font-size="12" font-weight="600">7. Application — User Services (HTTP/SMTP)</text>
-            <rect x="20" y="40" width="230" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="135" y="57" text-anchor="middle" font-size="12" font-weight="600">6. Presentation — Translate, Encrypt, Zip</text>
-            <rect x="20" y="70" width="230" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="135" y="87" text-anchor="middle" font-size="12" font-weight="600">5. Session — Dialog &amp; Checkpoints</text>
-            <rect x="20" y="100" width="230" height="26" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="135" y="117" text-anchor="middle" font-size="12" font-weight="600">4. Transport — Segment · Port #</text>
-            <rect x="20" y="130" width="230" height="26" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="135" y="147" text-anchor="middle" font-size="12" font-weight="600">3. Network — Packet · IP · Routing</text>
-            <rect x="20" y="160" width="230" height="26" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="135" y="177" text-anchor="middle" font-size="12" font-weight="600">2. Data Link — Frame · MAC · Header+Trailer</text>
-            <rect x="20" y="190" width="230" height="26" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="135" y="207" text-anchor="middle" font-size="12" font-weight="600">1. Physical — Raw Bits (Voltages/Light)</text>
-
-            <rect x="290" y="10" width="180" height="86" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="380" y="56" text-anchor="middle" font-size="12" font-weight="700">TCP/IP: Application</text>
-            <rect x="290" y="100" width="180" height="26" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="380" y="117" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Transport</text>
-            <rect x="290" y="130" width="180" height="26" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="380" y="147" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Network</text>
-            <rect x="290" y="160" width="180" height="26" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="380" y="177" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Data Link</text>
-            <rect x="290" y="190" width="180" height="26" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="380" y="207" text-anchor="middle" font-size="12" font-weight="600">TCP/IP: Physical</text>
-
-            <text x="615" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Process-to-Process (App to App)</text>
-            <text x="615" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Host-to-Host (End to End)</text>
-            <text x="615" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Node-to-Node (Hop by Hop)</text>
-            <text x="615" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Physical Wire / Air</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHASE 2 -->
-    <section id="phase2" class="tab-panel">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>1. What is a Signal? (The Ferris Wheel Analogy) <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">Imagine a Ferris Wheel spinning over time:</strong>
-          If you track the height of one seat as the wheel spins, you draw a <strong>Sine Wave</strong>!
-          <strong>Amplitude ($A$)</strong> = how high the wheel goes. <strong>Period ($T$)</strong> = seconds for 1 full spin. <strong>Frequency ($f = 1/T$)</strong> = how many spins per second (Hz). <strong>Phase ($\phi$)</strong> = where the seat started at $t=0$ ($90^\circ$ means it started at the very top!).
-        </div>
-        <div class="svg-box">
-          <svg viewBox="0 0 600 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
-            <line x1="30" y1="65" x2="570" y2="65" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="40" y1="15" x2="40" y2="115" stroke="#94a3b8" stroke-width="1"/>
-            <path d="M 40 65 Q 90 5, 140 65 T 240 65 T 340 65 T 440 65 T 540 65" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-            <line x1="90" y1="65" x2="90" y2="35" stroke="#b91c1c" stroke-dasharray="3,3"/>
-            <text x="95" y="45" font-size="11" fill="#b91c1c" font-weight="700">Peak Amplitude (A)</text>
-            <line x1="40" y1="108" x2="240" y2="108" stroke="#047857" stroke-width="1.5"/>
-            <text x="140" y="122" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">Period T = 1/f (1 full cycle)</text>
-          </svg>
-        </div>
-        <ul>
-          <li><strong>Time Domain vs Frequency Domain:</strong> Time domain shows how voltage moves over time; Frequency domain is like a piano bar-chart showing <em>which frequencies exist</em>. A pure sine wave is a <strong>single vertical spike</strong> in the frequency domain.</li>
-          <li><strong>Zero &amp; Infinite Frequency:</strong> $0\text{ Hz}$ = flat constant line (DC component); $\infty\text{ Hz}$ = instantaneous vertical jump.</li>
-          <li><strong>Why Digital Signals Need Infinite Bandwidth:</strong> A square digital pulse (`0` jumping instantly to `1`) can only be built by adding together <strong>infinite smooth sine waves</strong> (odd harmonics)!</li>
-          <li><strong>Baseband vs Broadband:</strong> Baseband sends the digital square wave directly on a <em>low-pass</em> channel (near 0 Hz). Broadband converts it into an analog wave (modulation) to fit a <em>band-pass</em> channel (like Wi-Fi or cable).</li>
-        </ul>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <h2>2. Why Do Signals Break? ("A-D-N" Impairments) <span class="badge badge-imp">Important</span></h2>
-        <div class="concept-grid">
-          <div class="mini-card"><h4>1. Attenuation (Getting Weak)</h4><p>Like shouting down a long hallway—energy is lost as heat. Fixed by <strong>amplifiers</strong>. Measured in <span class="formula">dB = 10 log10(P2/P1)</span>. Half power = <strong>-3 dB</strong>; double power = <strong>+3 dB</strong>.</p></div>
-          <div class="mini-card"><h4>2. Distortion (Getting Scrambled)</h4><p>Like a marching band where tall runners move faster than short ones—different frequencies travel at different speeds and arrive out of sync, changing the wave's shape.</p></div>
-          <div class="mini-card"><h4>3. Noise ("T-I-C-I")</h4><p><strong>T</strong>hermal (electron jiggle), <strong>I</strong>nduced (motors), <strong>C</strong>rosstalk (neighboring wires), and <strong>I</strong>mpulse (lightning spikes—wrecks bursts of digital bits).</p></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>3. The Two Speed Limits: Nyquist vs. Shannon <span class="badge badge-imp">Exam Numericals</span></h2>
-        <div class="story-box">
-          <strong class="title">Silent Room vs. Noisy Cafeteria:</strong>
-          <strong>Nyquist</strong> asks: <em>"In a completely silent room (noiseless channel), how fast can I send bits if I use $L$ distinct voltage levels?"</em><br/>
-          <strong>Shannon</strong> asks: <em>"In a noisy cafeteria, what is the absolute physical speed limit before noise drowns out my signal?"</em><br/>
-          In real engineering, you use <strong>Shannon first</strong> to find the max capacity $C$, then <strong>Nyquist</strong> to find how many levels $L$ you need!
-        </div>
-        <div class="formula-block">
-Nyquist (Noiseless):  BitRate = 2 * B * log2(L)
-Shannon (Noisy):      C = B * log2(1 + SNR)      [If SNR is in dB: SNR = 10^(SNR_dB / 10)]
-Latency (Total Delay): Propagation(Dist/Speed) + Transmission(Size/BW) + Queuing + Processing
-Bandwidth-Delay Prod: BDP = Bandwidth(bps) * Delay(s)   [How many bits fit inside the "pipe" at once]
-        </div>
-      </div>
-    </section>
-
-    <!-- PHASE 3 -->
-    <section id="phase3" class="tab-panel">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>1. Line Coding: How Receivers Don't Lose Count <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">The Synchronization Problem:</strong>
-          Suppose I send <code>00000000</code> as a flat `0V` line. If the receiver's clock is even 1% off, how does it know whether it just saw 7 zeros or 8 zeros? And worse, a flat voltage creates a <strong>DC component</strong> that drifts the baseline (<strong>Baseline Wandering</strong>). Every line-coding scheme is a clever trick to solve this!
-        </div>
-        <div class="svg-box">
-          <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
-            <text x="10" y="20" font-size="11" font-weight="700">Bits:</text>
-            <text x="115" y="20" font-size="12" font-weight="700">0</text><text x="195" y="20" font-size="12" font-weight="700">1</text>
-            <text x="275" y="20" font-size="12" font-weight="700">0</text><text x="355" y="20" font-size="12" font-weight="700">0</text>
-            <text x="435" y="20" font-size="12" font-weight="700">1</text><text x="515" y="20" font-size="12" font-weight="700">1</text>
-            <text x="10" y="52" font-size="11" font-weight="700" fill="#2563eb">NRZ-L</text>
-            <polyline points="80,38 160,38 160,62 240,62 240,38 400,38 400,62 560,62" fill="none" stroke="#2563eb" stroke-width="2"/>
-            <text x="10" y="97" font-size="11" font-weight="700" fill="#047857">Manchester</text>
-            <polyline points="80,82 120,82 120,106 160,106 200,106 200,82 240,82 280,82 280,106 320,106 360,82 360,106 400,106 440,106 440,82 480,82 520,106 520,82 560,82" fill="none" stroke="#047857" stroke-width="2"/>
-            <text x="10" y="142" font-size="11" font-weight="700" fill="#b91c1c">Bipolar AMI</text>
-            <polyline points="80,140 160,140 160,124 240,124 240,140 400,140 400,156 480,156 480,124 560,124" fill="none" stroke="#b91c1c" stroke-width="2"/>
-          </svg>
-        </div>
-        <ul>
-          <li><strong>NRZ-L vs NRZ-I:</strong> NRZ-L uses voltage level (`0`=+V, `1`=-V). NRZ-I only flips voltage on a `1` (better sync for `1`s, still stuck on long `0`s).</li>
-          <li><strong>RZ (Return-to-Zero):</strong> Drops back to `0V` halfway through every bit—self-syncing, but uses <strong>2 signal changes per bit</strong> (doubles bandwidth!).</li>
-          <li><strong>Manchester (10Mbps Ethernet / IEEE 802.3):</strong> Forces a mid-bit jump on every bit (`0`=High→Low, `1`=Low→High). Zero DC, self-syncing! <strong>Diff. Manchester (Token Ring / 802.5)</strong> checks the <em>start</em> of the bit (`0`=flip, `1`=no flip).</li>
-          <li><strong>Bipolar AMI + Scrambling:</strong> AMI alternates `1`s (`+V`, `-V`) so DC averages to zero. To fix long `0`s without extra bandwidth, <strong>B8ZS</strong> replaces 8 zeros with <code>000VB0VB</code>, and <strong>HDB3</strong> replaces 4 zeros with <code>000V</code> (odd) or <code>B00V</code> (even).</li>
-          <li><strong>4B/5B Block Coding:</strong> Replaces 4-bit chunks with 5-bit codes (20% overhead) guaranteed to never have more than 3 consecutive `0`s.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>2. Turning Voice into Bits (PCM) &amp; Bits into Radio Waves (Modulation) <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">How Your Microphone Works (PCM):</strong>
-          1) <strong>Sampling (PAM):</strong> Take snapshots of the smooth sound wave. Nyquist says you must sample at least <strong>2×</strong> the highest frequency (<span class="formula">f_s ≥ 2 f_max</span>). Human voice ($4\text{ kHz}$) needs $8,000\text{ samples/s} \times 8\text{ bits} = 64\text{ kbps}$.<br/>
-          2) <strong>Quantization:</strong> Round each snapshot to the nearest ruler mark.<br/>
-          3) <strong>Encoding:</strong> Write each ruler mark as binary bits (<span class="formula">BitRate = f_s × n_b</span>).
-        </div>
-        <div class="story-box">
-          <strong class="title">Flashlight Across a Lake (ASK, FSK, PSK, QAM):</strong>
-          To send `0`s and `1`s over air (analog carrier), you vary one property of the carrier wave:<br/>
-          • <strong>ASK:</strong> Vary brightness (Amplitude) — simple, but ruined easily by fog/noise.<br/>
-          • <strong>FSK:</strong> Vary blink speed (Frequency) — noise-resistant, needs more bandwidth.<br/>
-          • <strong>PSK:</strong> Shift the timing (Phase) — BPSK (2 phases = 1 bit), QPSK (4 phases = 2 bits).<br/>
-          • <strong>QAM:</strong> Vary <strong>BOTH Amplitude AND Phase</strong> at once! (16-QAM sends 4 bits per signal change; 64-QAM sends 6 bits). Plotted on a <strong>Constellation Diagram</strong> (In-phase $I$ vs Quadrature $Q$).
-        </div>
-        <p><strong>Analog-to-Analog:</strong> <strong>AM</strong> ($530–1700\text{ kHz}$, $B=2B_{\text{sig}}$), <strong>FM</strong> ($88–108\text{ MHz}$, $B=2(1+\beta)B_{\text{sig}}$), <strong>PM</strong>.</p>
-      </div>
-    </section>
-
-    <!-- PHASE 4 -->
-    <section id="phase4" class="tab-panel">
-      <div class="card" style="margin-bottom:16px;">
-        <h2>1. Sharing One Highway: Multiplexing &amp; Spread Spectrum (Modules 089–100) <span class="badge badge-imp">Important</span></h2>
-        <div class="story-box">
-          <strong class="title">3 Ways to Share One Road:</strong>
-          • <strong>FDM (Analog):</strong> Split one wide highway into separate frequency lanes, with empty <strong>guard bands</strong> (painted lines) so signals don't crash. Hierarchy ("G-S-M-J"): Voice $4\text{ kHz}$ → Group(12) → Super(60) → Master(600) → Jumbo(3600).<br/>
-          • <strong>WDM (Optical):</strong> Shine red, green, and blue laser beams down the <em>same</em> glass fiber using prisms.<br/>
-          • <strong>TDM (Digital):</strong> Take turns in time! <strong>Synchronous TDM</strong> gives everyone a fixed turn (wastes time if a user is idle). <strong>Statistical TDM</strong> only gives turns to users who actually have data (attaches an address to each slot).
-        </div>
-        <p><strong>Spread Spectrum (Anti-Jamming):</strong> <strong>FHSS</strong> hops frequencies rapidly using a pseudorandom code; <strong>DSSS</strong> multiplies each bit by a fast <strong>chipping code</strong> (Barker sequence).</p>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <h2>2. Physical Cables &amp; Wireless Waves — Layer 0 (Modules 101–113) <span class="badge badge-imp">Important</span></h2>
-        <ul>
-          <li><strong>Twisted-Pair (UTP/STP):</strong> Why twisted? Twisting two wires together cancels out electromagnetic crosstalk! Uses <strong>RJ-45</strong> connectors (Cat 3, 5, 5e, 6, 7).</li>
-          <li><strong>Coaxial Cable:</strong> Copper core + insulator + braided shield. <strong>RG-59</strong> (75 Ω, Cable TV), <strong>RG-58</strong> (50 Ω, Thin Ethernet / 10Base2), <strong>RG-11</strong> (50 Ω, Thick Ethernet / 10Base5). Uses <strong>BNC</strong> connectors.</li>
-          <li><strong>Fiber-Optic:</strong> Light bounces inside a glass <strong>core ($n_1$)</strong> surrounded by <strong>cladding ($n_2 &lt; n_1$)</strong> via <strong>Total Internal Reflection (Snell's Law)</strong>. Modes: Multimode Step-Index, Graded-Index, Single-Mode. Connectors: <strong>SC, ST, MT-RJ</strong>. Completely <strong>immune to EMI</strong>!</li>
-          <li><strong>Wireless Bands:</strong> <strong>Radio ($3\text{ kHz}–1\text{ GHz}$)</strong> = omnidirectional, penetrates walls; <strong>Microwaves ($1–300\text{ GHz}$)</strong> = unidirectional Line-of-Sight (parabolic/horn antennas); <strong>Infrared ($300\text{ GHz}–400\text{ THz}$)</strong> = short-range LOS, cannot pass through walls.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>3. Switching: How Networks Route Traffic (Modules 114–123)</h2>
-        <div class="story-box">
-          <strong class="title">Private Track vs. Postcards vs. Convoy:</strong>
-          • <strong>Circuit Switching (Physical Layer):</strong> Reserves an entire private path first (Setup → Transfer → Teardown). Great for old voice calls, wastes idle bandwidth.<br/>
-          • <strong>Datagram Packet Switching (Network Layer):</strong> Splits data into packets—like mailing 10 postcards separately. Each takes its own route and <strong>may arrive out of order</strong> (used by the Internet).<br/>
-          • <strong>Virtual-Circuit Switching (Data-Link Layer):</strong> Stamps every packet with a <strong>VCI</strong> label after Setup, so all packets follow the same path <strong>in order</strong>.
-        </div>
-        <p><strong>Circuit Switch Hardware:</strong> <strong>Space-division</strong> (Crossbar, Multistage) vs. <strong>Time-division</strong> (Time-Slot Interchange / <strong>TSI</strong>).</p>
-      </div>
-    </section>
   </main>
 
   <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
-
-  <script>
-    const btns = document.querySelectorAll('.tab-btn');
-    const panels = document.querySelectorAll('.tab-panel');
-    function openTab(id) {
-      btns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-      panels.forEach(p => p.classList.toggle('active', p.id === id));
-    }
-    btns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
-    if (location.hash && document.getElementById(location.hash.slice(1))) {
-      openTab(location.hash.slice(1));
-    }
-  </script>
 </body>
 </html>

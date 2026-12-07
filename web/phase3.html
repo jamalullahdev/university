@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamal VU Workspace — Phase 3: Line Coding, PCM &amp; Modulation (Modules 054–088)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .lesson { margin-bottom: 24px; }
+    .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.95rem; }
+    .qa-block p { margin:0; font-size:0.92rem; }
+    .phase-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .phase-nav a { text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--muted); font-weight:600; font-size:0.88rem; }
+    .phase-nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .step-box { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:12px 0; }
+    .step-item { background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px; }
+    .step-item strong { display:block; margin-bottom:4px; color:var(--text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Jamal <span>VU Workspace</span></a>
+      <nav class="nav">
+        <a href="index.html">Study Plan</a>
+        <a href="phases.html" class="active">Phased Notes</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="test.html">Test &amp; Exam Sim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="phase-nav">
+      <a href="phase1.html">Phase 1: Intro, Topologies &amp; OSI (001–027)</a>
+      <a href="phase2.html">Phase 2: Signals, Noise &amp; Limits (028–053)</a>
+      <a href="phase3.html" class="active">Phase 3: Line Coding, PCM &amp; Mod (054–088)</a>
+      <a href="phase4.html">Phase 4: MUX, Media &amp; Switching (089–123)</a>
+    </div>
+
+    <section class="hero">
+      <span class="badge badge-blue">Phase 3 · Modules 054–088 · Zero-to-Hero</span>
+      <h1>Turning Bits into Waves &amp; Voice into Bits</h1>
+      <p>Learn why raw `0`s and `1`s fail on a wire, how every line-coding scheme fixes synchronization, how microphones convert sound to binary (PCM), and how modems encode bits into radio waves.</p>
+    </section>
+
+    <!-- LESSON 1 -->
+    <section class="card lesson">
+      <h2>Lesson 1: Why Line Coding Exists &amp; Bit Rate vs. Baud Rate <span class="badge badge-imp">Important</span></h2>
+      <div class="qa-block">
+        <h4>What is Line Coding, and why not just send +5V for 1 and 0V for 0?</h4>
+        <p><strong>Line Coding</strong> is converting digital data (<code>0</code>s and <code>1</code>s) into a digital voltage signal on a wire. If you simply send <code>0V</code> for <code>0</code> and <code>+5V</code> for <code>1</code> (<strong>Unipolar NRZ</strong>), two disasters happen when you send a long string like <code>00000000</code>:<br/>
+        1) <strong>Loss of Synchronization:</strong> With no voltage changes, the receiver's clock drifts—it can't tell if 7 zeros or 8 zeros just passed!<br/>
+        2) <strong>Baseline Wandering (DC Component):</strong> Long flat voltages create a constant DC current that cannot pass through transformers or certain cables.</p>
+      </div>
+      <p><strong>Data Rate ($N$) vs. Signal / Baud Rate ($S$):</strong></p>
+      <ul>
+        <li><strong>Data Element (Bit):</strong> The smallest piece of information. <strong>Data Rate ($N$)</strong> is bits per second (bps).</li>
+        <li><strong>Signal Element:</strong> The shortest pulse on the wire. <strong>Signal / Baud Rate ($S$)</strong> is signal elements per second (baud).</li>
+        <li><strong>Formula:</strong> <span class="formula">S = c * N / r</span> where <span class="formula">r = log2(L)</span> (bits per signal element) and <span class="formula">c</span> is the case factor (average <span class="formula">c = 1/2</span>). Goal: <strong>High $N$</strong> (fast data) and <strong>Low $S$</strong> (less bandwidth).</li>
+      </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 640 165" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="20" font-size="11" font-weight="700">Bits:</text>
+          <text x="115" y="20" font-size="12" font-weight="700">0</text><text x="195" y="20" font-size="12" font-weight="700">1</text>
+          <text x="275" y="20" font-size="12" font-weight="700">0</text><text x="355" y="20" font-size="12" font-weight="700">0</text>
+          <text x="435" y="20" font-size="12" font-weight="700">1</text><text x="515" y="20" font-size="12" font-weight="700">1</text>
+          <text x="10" y="52" font-size="11" font-weight="700" fill="#2563eb">NRZ-L</text>
+          <polyline points="80,38 160,38 160,62 240,62 240,38 400,38 400,62 560,62" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <text x="10" y="97" font-size="11" font-weight="700" fill="#047857">Manchester</text>
+          <polyline points="80,82 120,82 120,106 160,106 200,106 200,82 240,82 280,82 280,106 320,106 360,82 360,106 400,106 440,106 440,82 480,82 520,106 520,82 560,82" fill="none" stroke="#047857" stroke-width="2"/>
+          <text x="10" y="142" font-size="11" font-weight="700" fill="#b91c1c">Bipolar AMI</text>
+          <polyline points="80,140 160,140 160,124 240,124 240,140 400,140 400,156 480,156 480,124 560,124" fill="none" stroke="#b91c1c" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <h3>All Line Coding Schemes Compared</h3>
+      <table>
+        <tr><th>Scheme</th><th>How It Works</th><th>Why Engineers Use/Avoid It</th></tr>
+        <tr><td><strong>NRZ-L</strong> (Level)</td><td>Voltage level = bit (`0` = +V, `1` = -V)</td><td>Simple, but loses sync on long runs of `0`s or `1`s.</td></tr>
+        <tr><td><strong>NRZ-I</strong> (Invert)</td><td><strong>Flip voltage</strong> on `1`; <strong>no change</strong> on `0`</td><td>Superior to NRZ-L because `1`s always keep the clock synced.</td></tr>
+        <tr><td><strong>Polar RZ</strong></td><td>Uses 3 levels (+, 0, -); returns to `0V` mid-bit</td><td>Self-syncing, but needs <strong>2 signal changes per bit</strong> (doubles bandwidth!).</td></tr>
+        <tr><td><strong>Manchester</strong> <span class="badge badge-imp">Exam</span></td><td>Always transitions mid-bit: `0` = High→Low, `1` = Low→High</td><td>Zero DC + self-syncing! Used in <strong>10Mbps Ethernet (IEEE 802.3)</strong>.</td></tr>
+        <tr><td><strong>Diff. Manchester</strong></td><td>Mid-bit transition; `0` = flip at <em>start</em>, `1` = no flip at <em>start</em></td><td>Used in <strong>Token Ring (IEEE 802.5)</strong>.</td></tr>
+        <tr><td><strong>Bipolar AMI</strong></td><td>`0` = 0V; `1`s <strong>alternate</strong> +V and -V</td><td>Zero DC component! (<strong>Pseudoternary</strong> is the opposite: `1`=0V, `0`=alt ±V).</td></tr>
+        <tr><td><strong>2B1Q / MLT-3</strong></td><td><strong>2B1Q:</strong> 2 bits per 1 level (DSL). <strong>MLT-3:</strong> 3 levels (+,0,-)</td><td>MLT-3 is used in 100BASE-TX Fast Ethernet.</td></tr>
+      </table>
+    </section>
+
+    <!-- LESSON 2 -->
+    <section class="card lesson">
+      <h2>Lesson 2: Block Coding &amp; Scrambling (B8ZS &amp; HDB3) <span class="badge badge-imp">Important</span></h2>
+      <ul>
+        <li><strong>Block Coding (4B/5B):</strong> Instead of sending 4 bits directly, replace every 4 bits with a special 5-bit code (adds 20% overhead) chosen so there are <strong>never more than 3 consecutive <code>0</code>s</strong>. Used with NRZ-I in 100Mbps Ethernet!</li>
+        <li><strong>Scrambling (No Extra Bandwidth!):</strong> Fixes long runs of `0`s in Bipolar AMI by replacing zeros with intentional "rule-breaking" pulses (<strong>V = Violation</strong>, same polarity as previous `1`; <strong>B = Bipolar</strong>, opposite polarity):
+          <br/>• <strong>B8ZS (North America):</strong> Replaces <strong>8 consecutive `0`s</strong> with <code>000VB0VB</code>.
+          <br/>• <strong>HDB3 (Europe/Japan):</strong> Replaces <strong>4 consecutive `0`s</strong> with <code>000V</code> (if nonzero pulses since last substitution is <strong>odd</strong>) or <code>B00V</code> (if <strong>even</strong>).</li>
+      </ul>
+    </section>
+
+    <!-- LESSON 3 -->
+    <section class="card lesson">
+      <h2>Lesson 3: Analog-to-Digital (PCM) &amp; Transmission Modes <span class="badge badge-imp">Important</span></h2>
+      <div class="qa-block">
+        <h4>How does a microphone turn your smooth voice into 1s and 0s? (PCM)</h4>
+        <p><strong>Pulse Code Modulation (PCM)</strong> does it in 3 steps:<br/>
+        <strong>1. Sampling (PAM):</strong> Takes snapshots of the voice wave every $T_s$ seconds. By the <strong>Nyquist Sampling Theorem</strong>, you must sample at least <strong>twice</strong> the highest frequency (<span class="formula">f_s ≥ 2 × f_max</span>). For human voice ($4\text{ kHz}$), $f_s = 8,000\text{ samples/sec}$.<br/>
+        <strong>2. Quantization:</strong> Rounds each snapshot to the nearest discrete voltage level (say, 256 levels = 8 bits/sample).<br/>
+        <strong>3. Encoding:</strong> Converts each level into binary (<span class="formula">BitRate = 8,000 × 8 = 64 kbps</span>).</p>
+      </div>
+      <p><strong>Delta Modulation (DM):</strong> Simpler alternative—sends only <strong>1 bit per sample</strong> (`1` if signal goes up, `0` if down). Can suffer from <em>slope overload</em> (signal changes too fast) or <em>granular noise</em>.</p>
+      <p><strong>Parallel vs. Serial Modes:</strong> <strong>Parallel</strong> uses $n$ wires (fast, short distance). <strong>Serial</strong> uses 1 wire: <strong>Asynchronous</strong> wraps each byte with a Start bit (`0`) and Stop bit (`1`); <strong>Synchronous</strong> sends a continuous framed stream with a shared clock; <strong>Isochronous</strong> guarantees fixed-rate delivery for live audio/video.</p>
+    </section>
+
+    <!-- LESSON 4 -->
+    <section class="card lesson">
+      <h2>Lesson 4: Digital-to-Analog &amp; Analog-to-Analog Modulation <span class="badge badge-imp">Important</span></h2>
+      <div class="qa-block">
+        <h4>The Flashlight Across a Lake Analogy (ASK, FSK, PSK, QAM)</h4>
+        <p>To send `0`s and `1`s over air or phone lines (band-pass channels), your modem (<strong>DCE</strong> — Data Circuit-Terminating Equipment, taking data from your PC = <strong>DTE</strong>) modifies a high-frequency <strong>Carrier Signal</strong>:</p>
+      </div>
+      <table>
+        <tr><th>Technique</th><th>What Varies?</th><th>Bandwidth &amp; Key Exam Facts</th></tr>
+        <tr><td><strong>ASK</strong></td><td><strong>Amplitude</strong> (brightness)</td><td><span class="formula">B = (1+d)S</span>. Simple (OOK = On-Off Keying), baud = bit rate, very sensitive to noise.</td></tr>
+        <tr><td><strong>FSK</strong></td><td><strong>Frequency</strong> (blink speed)</td><td><span class="formula">B = (1+d)S + 2Δf</span>. Less noise-sensitive than ASK, uses more bandwidth.</td></tr>
+        <tr><td><strong>PSK</strong></td><td><strong>Phase</strong> (timing shift)</td><td><strong>BPSK</strong> = 2 phases (1 bit/baud); <strong>QPSK</strong> = 4 phases (2 bits/baud).</td></tr>
+        <tr><td><strong>QAM</strong> <span class="badge badge-imp">Exam</span></td><td><strong>Amplitude + Phase</strong></td><td>Most efficient! <strong>16-QAM</strong> = 4 bits/baud; <strong>64-QAM</strong> = 6 bits/baud. Shown on a <strong>Constellation Diagram</strong> (X = In-phase $I$, Y = Quadrature $Q$).</td></tr>
+      </table>
+      <p><strong>Analog-to-Analog (Radio Broadcasting):</strong> <strong>AM</strong> ($530–1700\text{ kHz}$, $B_{\text{AM}} = 2 B_{\text{sig}}$), <strong>FM</strong> ($88–108\text{ MHz}$, $B_{\text{FM}} = 2(1+\beta)B_{\text{sig}}$), and <strong>PM</strong>.</p>
+    </section>
+
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+      <a class="btn btn-outline" href="phase2.html">← Phase 2: Signals &amp; Limits</a>
+      <a class="btn" href="phase4.html">Next: Phase 4 (MUX, Media &amp; Switching) →</a>
+    </div>
+  </main>
+
+  <footer>Jamal VU Workspace · CS601 Data Communication Midterm Prep</footer>
+</body>
+</html>
