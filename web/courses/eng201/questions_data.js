@@ -1,2 +1,2300 @@
-window.ENG201_MCQS = [{"p": 1, "q": "Which of the following proposal section is related to researcher’s investigation?", "o": ["Justification of the study", "Research question", "Definition of terms", "Purpose of the study"], "a": 1, "e": "Correct Answer: Research question. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following messages aim to influence audiences who are inclined to resist, so they depend heavily on strategic planning?", "o": ["Considerate messages", "Courteous messages", "Informative messages", "Persuasive messages"], "a": 3, "e": "Correct Answer: Persuasive messages. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "What type of questions is used in both factual information and underlying feelings?", "o": ["Multiple questions", "Objective questions", "Subjective questions", "Open-ended questions."], "a": 3, "e": "Correct Answer: Open-ended questions.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which type of sequential number is given to pages in a book or document?", "o": ["Number", "Enumeration", "Symbol", "Pagination"], "a": 1, "e": "Correct Answer: Enumeration. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "What is meant by chronology?", "o": ["Investigating a chain of events", "Information about the relevant subject", "Specific goals", "All of the above"], "a": 0, "e": "Correct Answer: Investigating a chain of events. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which report share one essential characteristic and is written to help decision makers choose between two or more courses of action?", "o": ["Long report", "Short report", "Essential report", "Feasibility report"], "a": 3, "e": "Correct Answer: Feasibility report. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "What is the first task in planning a report?", "o": ["Defining purpose", "Identifying the sequence in which tasks should be performed.", "Preparing a work plan", "None of the above"], "a": 0, "e": "Correct Answer: Defining purpose. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "What is Title Fly?", "o": ["Title fly is a page with four blocks of information.", "Title fly is a plain sheet of paper with only the title of the report on it.", "Title fly is a page with the name, title, and address of the person or organization writing the report.", "None of the above"], "a": 1, "e": "Correct Answer: Title fly is a plain sheet of paper with only the title of the report on it.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Use hyphens to connect certain prefixes to nouns. In most scientific and technical styles, the following prefixes are usually followed by a __________.", "o": ["comma", "full stop", "hyphen", "colon"], "a": 2, "e": "Correct Answer: hyphen. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "How can we make visual aids easy to understand?", "o": ["By Informative titles", "By using appropriate objects", "By removing unnecessary details", "All of them"], "a": 3, "e": "Correct Answer: All of them. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following you consider while making the framework of your table?", "o": ["How to order the rows and columns", "How to align entries in the columns", "Where to place special notes", "All of them"], "a": 3, "e": "Correct Answer: All of them. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following aims at gathering specific information?", "o": ["Letter of claim", "Letter of request", "Letter of inquiry", "Letter of information"], "a": 2, "e": "Correct Answer: Letter of inquiry. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following is the main task of a Conventional Résumé?", "o": ["Provide functions and tasks the applicant can perform", "Make your name and professional achievements prominent", "Put the most important information first", "Place the name and professional objectives at the top"], "a": 3, "e": "Correct Answer: Place the name and professional objectives at the top. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Why document objective should be stated at the beginning?", "o": ["To motivate readers to read further", "To gain readers’ attention", "Both i & ii", "To impress readers"], "a": 0, "e": "Correct Answer: To motivate readers to read further. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Where we use proper tone from the beginning in a reasonable and understandable way?", "o": ["Neutral news message", "Bad news message", "Good news message", "Business message"], "a": 1, "e": "Correct Answer: Bad news message. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which one of the following component is not a part of planning written message?", "o": ["Developing the main idea", "Construct an outline", "Estimate the appropriate length", "Handle audience’s questions effectively"], "a": 2, "e": "Correct Answer: Estimate the appropriate length. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Choose the correct sentence.", "o": ["It may not be-the correct part-but I bet that it works.", "It may not be the correct part-but I bet that it works.", "It may not be the correct part; but I bet that it works.", "It may not be the correct part, but I bet that it works."], "a": 3, "e": "Correct Answer: It may not be the correct part, but I bet that it works.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Abstract stands for:", "o": ["Condensation of entire reports", "Focusing on the main issues", "a & b", "Writing problems"], "a": 2, "e": "Correct Answer: a & b. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "How many steps a Planning report has?", "o": ["Three", "Four", "Five", "Six"], "a": 1, "e": "Correct Answer: Four. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "What is the concept of dangling modifiers?", "o": ["Modifies a word not clearly stated in the sentence", "Modifiers a word clearly stated in the sentence", "Modification of complete sentences", "Modification of phrases"], "a": 1, "e": "Correct Answer: Modifiers a word clearly stated in the sentence. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "What is the last thing you need to do before you get ready to distribute your document?", "o": ["Designing", "Revising", "Proofreading", "All of the above"], "a": 2, "e": "Correct Answer: Proofreading. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "A letter or report to a customer from an employer belongs to which kind of communication?", "o": ["official communication", "officer communication", "administrator communication", "manager communication"], "a": 0, "e": "Correct Answer: official communication. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which format should be used if the information is being sent inside an organization?", "o": ["Memorandum", "Report", "Letter", "Proposals"], "a": 0, "e": "Correct Answer: Memorandum. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "What kind of paper can be used for a Conventional Résumé?", "o": ["White paper", "Buff paper", "Gray paper", "All of the above"], "a": 3, "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the following aspect denotes the necessary research and organizing ideas?", "o": ["Informal letter", "Report production", "Manuscript", "None of them"], "a": 1, "e": "Correct Answer: Report production. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "How many elements are present in superstructure for feasibility reports?", "o": ["Four", "Five", "Six", "Seven"], "a": 3, "e": "Correct Answer: Seven. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following factor is discussed in the data analysis section?", "o": ["The budget", "How the data will be collected?", "Results and findings", "All of the above"], "a": 2, "e": "Correct Answer: Results and findings. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "To ensure clarity, place your ---------------carefully.", "o": ["articles", "modifiers", "semicolon", "exclamation marks"], "a": 1, "e": "Correct Answer: modifiers. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "In which of the following bars are replaced by drawings that represent the thing described?", "o": ["Bar graphs", "Line Graphs", "Pictographs", "Photographs"], "a": 2, "e": "Correct Answer: Pictographs. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Biased language that might offend the audience is based on ---------------", "o": ["Cultural bias, gender bias", "Cultural bias, nationality bias", "Unity bias, nationality bias", "None of them"], "a": 0, "e": "Correct Answer: Cultural bias, gender bias. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "What is meant by the term 'Connotative'?", "o": ["It refers to the literal meaning of words.", "It refers to the associations that are connected to a certain word.", "It refers to general meaning of words.", "It refers to cognitive meaning of words."], "a": 1, "e": "Correct Answer: It refers to the associations that are connected to a certain word.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "How can we increase the audience’s ability to absorb and remember information from a purely practical standpoint?", "o": ["Audience attention", "Presentation", "Speech", "The visual aids"], "a": 3, "e": "Correct Answer: The visual aids. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "What is meant by task-facilitating roles?", "o": ["Suggesting decision-making procedures that will move the group towards the goal", "Drawing out other members by showing verbal support", "Offering to yield on a point in the interest of reaching mutually acceptable decision", "Drawing out other members by showing verbal and non verbal support, praise or agreement"], "a": 0, "e": "Correct Answer: Suggesting decision-making procedures that will move the group towards the goal. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "What are the best persuasive messages closely connected to?", "o": ["The indirect approach", "The positive aspects of your message", "The direct approach", "The desires and interests of the audience"], "a": 3, "e": "Correct Answer: The desires and interests of the audience. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the following is unsurpassed in its ability to depict the composition of a whole?", "o": ["Pie Charts", "Flow Charts", "Organizational Charts", "Schedule Charts"], "a": 0, "e": "Correct Answer: Pie Charts. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following accurately convey the actual appearance of things?", "o": ["Graphs", "Diagrams", "Charts", "Tables"], "a": 1, "e": "Correct Answer: Diagrams. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following are functional units that revolve around a single thought?", "o": ["Paragraphs", "Passages", "Fragments", "Documents"], "a": 0, "e": "Correct Answer: Paragraphs. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following composition process is used in general and specific purpose while developing profile?", "o": ["Composing business message", "Defining objectives", "Bad news message", "Planning business message"], "a": 3, "e": "Correct Answer: Planning business message. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "AIDS stands for:", "o": ["Attention Immunodeficiency Syndrome", "Acquired Implement System", "Acquired Immunodeficiency Syndrome", "Attention Implement System"], "a": 2, "e": "Correct Answer: Acquired Immunodeficiency Syndrome. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the following punctuation refers to explain some points within the sentence?", "o": ["Dash", "Colon", "Semicolon", "Ellipsis"], "a": 1, "e": "Correct Answer: Colon. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Software functional specs usually contain:", "o": ["Assumptions, resources", "Cost target, Maintenance", "A & b", "Orientation specs and Functional specs"], "a": 2, "e": "Correct Answer: A & b. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following mechanics are used to shorten phrases in order to save space or to avoid awkward repetition of phrases?", "o": ["Abbreviations", "Capitalizations", "Acronyms", "None of the above"], "a": 2, "e": "Correct Answer: Acronyms. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following mechanics is used to denote a number of things on a list one by one?", "o": ["Symbols", "Equations", "Acronyms", "Enumeration"], "a": 3, "e": "Correct Answer: Enumeration. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "The Introduction of a report answers:", "o": ["Proposal", "Facts of report", "Conclusions and Recommendations", "Reader questions."], "a": 3, "e": "Correct Answer: Reader questions.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the followings are like good mail order forms, although they also provide more room for explaining special needs.", "o": ["Order letters", "Adjustment letters", "Inquiry letters", "Deposit letters"], "a": 0, "e": "Correct Answer: Order letters. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following presents the main idea before the supporting data?", "o": ["Strategic plan", "Indirect plan", "Direct plan", "Business plan"], "a": 1, "e": "Correct Answer: Indirect plan. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "How can you make the following statement Concise?", "o": ["Four rules must be observed.", "There are four rules that must be observed.", "You must follow the rules.", "Follow the rules."], "a": 0, "e": "Correct Answer: Four rules must be observed.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "How can we hold audience’s attention?", "o": ["Plan to devote half of your time on audience’s behavior", "Present every point in light of audience’s needs and values.", "By changing tone of voice", "None of them"], "a": 1, "e": "Correct Answer: Present every point in light of audience’s needs and values.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "What is meant by self-oriented roles?", "o": ["Showing relationship among ideas", "Calling attention to oneself and demanding recognition from others.", "Drawing out other members by showing verbal and non verbal support, praise or agreement", "Suggesting decision-making procedures"], "a": 1, "e": "Correct Answer: Calling attention to oneself and demanding recognition from others.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "discussion.", "o": ["Ellipses", "Exclamation marks", "Parentheses", "Brackets"], "a": 2, "e": "Correct Answer: Parentheses. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "How many types of criteria are used in proposal?", "o": ["Two", "Three", "Four", "Five"], "a": 2, "e": "Correct Answer: Four. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Claim letter is also called:", "o": ["Transmittal letter", "Credit refusing letter", "Adjustment letter", "Complaint letter"], "a": 2, "e": "Correct Answer: Adjustment letter. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following can be defined as follows “It is not merely politeness with mechanical insertion of ‘please’ and ‘thank you’, rather it is politeness that grows out of respect and concern for others.”", "o": ["Clarity", "Courtesy", "Consideration", "Credibility"], "a": 1, "e": "Correct Answer: Courtesy. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following report is often used when sending information to a reader outside the organization?", "o": ["Letter reports", "Business reports", "Formal reports", "Informal reports"], "a": 0, "e": "Correct Answer: Letter reports. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the following reports represent prefatory parts, text and supplementary parts?", "o": ["Formal reports", "Informal reports", "Analysis reports", "Progress reports"], "a": 0, "e": "Correct Answer: Formal reports. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "How many elements are found in general superstructure of reports?", "o": ["Three", "Two", "Six", "Five"], "a": 2, "e": "Correct Answer: Six. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "While practicing your speech you should do all of the following except:", "o": ["Finish your speech without stopping to correct errors or to restart", "Practice in a singular setting", "Keep practice sessions brief", "Practice in various settings"], "a": 0, "e": "Correct Answer: Finish your speech without stopping to correct errors or to restart. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "How many elements are found in conventional superstructure for instructions?", "o": ["Three", "Four", "Five", "Two"], "a": 2, "e": "Correct Answer: Five. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "How many categories of role playing are used in meetings?", "o": ["Three", "Two", "Four", "Five"], "a": 0, "e": "Correct Answer: Three. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "How many elements are found in the conventional superstructure of a progress report?", "o": ["Three", "Four", "Five", "Six"], "a": 2, "e": "Correct Answer: Five. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which one of the following questions that produce specific information, save time, requires less effort to answer, and eliminate bias and prejudice in answers?", "o": ["Open-ended questions", "Close-ended questions", "Subjective questions", "Objective questions"], "a": 1, "e": "Correct Answer: Close-ended questions. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following have both; a denotative meaning and a connotative meaning?", "o": ["Closed words", "Content words", "Structure words", "Strong words"], "a": 1, "e": "Correct Answer: Content words. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following can be defined as “the words one chooses to state one’s message, say much more than their dictionary definitions”?", "o": ["Semantics", "Phonetics", "Synonyms", "Phonemes"], "a": 0, "e": "Correct Answer: Semantics. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following concerns the careful use of language to express meaning?", "o": ["Stylistic accuracy", "Stylistic clarity", "Contextual clarity", "Contextual accuracy"], "a": 0, "e": "Correct Answer: Stylistic accuracy. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "If you are writing a persuasive message, what are the common ways of establishing your credibility?", "o": ["naming your sources when you use information from others", "Demonstrating expertise", "supporting your message with factual evidence", "All of the above"], "a": 3, "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which section of a resume creates most disagreements among experts about its relative advantages and disadvantages?", "o": ["Skills", "Work experience", "Career objective", "Education"], "a": 2, "e": "Correct Answer: Career objective. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following should be done when writing recommendation letters?", "o": ["Include only relevant and factual information.", "Avoid value judgments.", "Balance criticisms with favorable points.", "All of the above"], "a": 0, "e": "Correct Answer: Include only relevant and factual information.. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which one of the following options should be used during business correspondence?", "o": ["Choppy sentences", "Passive sentences", "Bias-free language", "Cliches"], "a": 2, "e": "Correct Answer: Bias-free language. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following suggests ‘Implication of a word or a suggestion separate from the usual definition’?", "o": ["Denotation", "Connotation", "Implementation", "Abstraction"], "a": 1, "e": "Correct Answer: Connotation. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Choose the correct option. To decode a message is to:", "o": ["reject a message", "translate ideas into code", "evaluate a message", "interpret a message"], "a": 3, "e": "Correct Answer: interpret a message. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following is promoted by simple, direct language?", "o": ["Structural clarity", "Stylistic clarity", "Contextual clarity", "Textual clarity"], "a": 1, "e": "Correct Answer: Stylistic clarity. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following is used as brief, informal reports within an organization?", "o": ["Letter", "Memo", "Proposal", "Report"], "a": 1, "e": "Correct Answer: Memo. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Why important observations, suggestions, or objections should be written?", "o": ["To persuade the reader", "To create permanent records", "To make communication more effective", "To establish credibility"], "a": 1, "e": "Correct Answer: To create permanent records. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which Three types of readers usually exist?", "o": ["Phantom Readers, Future Readers, Complicated Readers", "Future Readers, Complex Readers, Complicated Readers", "Future Readers, Complex Readers, Technical Readers", "Phantom Readers, Future Readers, Complex Readers"], "a": 3, "e": "Correct Answer: Phantom Readers, Future Readers, Complex Readers. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "If your message is specific, definite and vivid; which of the following principle has been applied?", "o": ["Completeness", "Correctness", "Conciseness", "Concreteness (Pg 35)"], "a": 1, "e": "Correct Answer: Correctness. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following factors enables you to evaluate the effectiveness of your message?", "o": ["Feedback", "Encoding", "Transmission", "Decoding"], "a": 0, "e": "Correct Answer: Feedback. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Where can we apply seven C’s?", "o": ["To Non verbal communication", "To Oral communication", "To Written communication", "To written and oral communication"], "a": 3, "e": "Correct Answer: To written and oral communication. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "How the credibility of the communicator can be systematically analyzed?", "o": ["Through written communication", "Through communication probe", "Through oral communication", "Through non verbal communication"], "a": 1, "e": "Correct Answer: Through communication probe. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "While writing persuasive messages which four things should be kept in mind about your audience?", "o": ["Main idea, consideration, needs and appeals, logic", "Semantics, emotion and logics, clarity, consideration", "Needs and appeals, emotion and logic, credibility, semantics", "Credibility, logics, main idea, emotion"], "a": 2, "e": "Correct Answer: Needs and appeals, emotion and logic, credibility, semantics. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which type of letter not only conveys information, but also establishes a contractual relationship between you and the organization or person offering you the position?", "o": ["Job application letter", "Acceptance letter", "Inquiry letter", "Transmittal letter"], "a": 1, "e": "Correct Answer: Acceptance letter. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "What is the emphasis of a Functional resume?", "o": ["Place the name and professional objectives at the top", "Provide functions and tasks the applicant can perform", "Put the most important information first", "Make your name and professional achievements prominent"], "a": 1, "e": "Correct Answer: Provide functions and tasks the applicant can perform. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "How many steps are essential for successful oral statement?", "o": ["Five", "Six", "Seven", "Eight"], "a": 2, "e": "Correct Answer: Seven. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following suggests the following statement? \"First group the ideas and then put them in sequence.\"", "o": ["Revising a message", "Editing a message", "Organizing a message", "Planning a message"], "a": 2, "e": "Correct Answer: Organizing a message. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following is best when you want immediate feedback?", "o": ["Oral medium", "Written medium", "Electronic medium", "All of the above"], "a": 0, "e": "Correct Answer: Oral medium. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the followings are included in Functional words?", "o": ["Conjunctions, prepositions, nouns, pronouns", "Conjunctions, prepositions, articles, pronouns", "Conjunctions, prepositions, articles, adjectives", "Conjunctions, interjections, articles, pronouns"], "a": 1, "e": "Correct Answer: Conjunctions, prepositions, articles, pronouns. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the following is achieved through a balance between precise language and familiar language?", "o": ["Clarity", "Correctness", "Concreteness", "Conciseness"], "a": 1, "e": "Correct Answer: Correctness. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Letters are usually just one page and consist of three sections ---------------", "o": ["Salutation, subject matter, references", "Front matter, summary, conclusion", "Body, references, end matter", "Front matter, body, end matter"], "a": 3, "e": "Correct Answer: Front matter, body, end matter. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which of the following is used in a letter to emphasize a point or to include a brief personal message?", "o": ["Foot notes", "Post script", "End notes", "All of the above"], "a": 2, "e": "Correct Answer: End notes. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the followings use Salutations?", "o": ["Memorandums", "Letters", "Informal speech", "Proposals"], "a": 1, "e": "Correct Answer: Letters. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "What strategies should be opted for writing to Technicians?", "o": ["Keep introductions and background information brief", "Make information accessible", "Provide short definitions or explanations of any unfamiliar term", "All of the above"], "a": 3, "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which of the followings are an essential component of employment process?", "o": ["Reflections", "References", "Fractions", "Recommendations"], "a": 1, "e": "Correct Answer: References. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which of the following is the basis of Courtesy?", "o": ["Inclined attitude", "Biased attitude", "You-attitude", "Offensive attitude"], "a": 2, "e": "Correct Answer: You-attitude. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "What is the goal of a Non-conventional resume?", "o": ["Provide functions and tasks the applicant can perform", "Place the name and professional objectives at the top- Correct", "Put the most important information first", "Make your name and professional achievements prominent"], "a": 2, "e": "Correct Answer: Put the most important information first. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Why Comparison is useful for paragraph development?", "o": ["It emphasizes similarities", "It emphasizes differences", "It emphasizes advantages", "It emphasizes disadvantages"], "a": 0, "e": "Correct Answer: It emphasizes similarities. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which of the following complimentary close is accurate in general letter writing?", "o": ["Yours sincerely,", "Sincerely,", "Yours respectfully,", "All of the above"], "a": 3, "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "In which of the following message categories would you place sales and marketing messages?", "o": ["Persuasive", "Positive", "Negative", "Routine"], "a": 0, "e": "Correct Answer: Persuasive. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "When you are writing a routine message, what kind of approach will be used?", "o": ["The direct approach", "The indirect approach", "The long approach", "None of the above"], "a": 0, "e": "Correct Answer: The direct approach. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "What punctuation mark should complete the following sentence? John was angry and shouted at his son, “Go to your room now!", "o": ["Closed words", "Content words", "Structure words", "Strong words"], "a": 1, "e": "Correct Answer: Content words. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following can AL-JUNAID TECH INSTITUTE be defined as follows", "o": ["Clarity", "Courtesy", "Consideration", "Credibility"], "a": 1, "e": "Correct Answer: Courtesy. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Which is the most polite expression?", "o": ["Can I help you?", "Could I help you?", "May I help you? - correct", "Should I help you?"], "a": 2, "e": "Correct Answer: May I help you? - correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which signature is the most formal?", "o": ["Love,", "Yours faithfully, - correct", "Best wishes,", "Best regards,"], "a": 1, "e": "Correct Answer: Yours faithfully, - correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "How many punctuation styles are usually used in business communication?", "o": ["One", "Two", "Three", "Four- correct"], "a": 3, "e": "Correct Answer: Four- correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Feeling nervous leads speakers to:", "o": ["Improperly evaluate themselves", "Forget their speech- correct", "Eliminate their anxiety", "Exaggerate their anxiety."], "a": 1, "e": "Correct Answer: Forget their speech- correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "\"I am currently studying veterinary medicine, and I am working part-time at an animal clinic.\" This statement in the introduction of the speech could best be described as:", "o": ["Gaining attention - correct", "Revealing the topic", "Establishing credibility", "Bragging"], "a": 0, "e": "Correct Answer: Gaining attention - correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "Identify the correct subjects and verbs. The subjects are in bold and the verbs are underlined.", "o": ["The insurance agent gave her sound advice.", "The insurance agent gave her sound advice. - correct", "The insurance agent gave her sound advice.", "The insurance agent gave her sound advice."], "a": 1, "e": "Correct Answer: The insurance agent gave her sound advice. - correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "The act of considering or examining something in order to judge its value shows:", "o": ["Credibility", "Evaluation - correct", "Conciseness", "All of them"], "a": 1, "e": "Correct Answer: Evaluation - correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "The Introduction of a report answers: Prepaid By Najm-Ul-Hassan najmulhassan88@gmail.com Nypster@yahoo.com", "o": ["Proposal", "Facts of report", "Conclusions and Recommendations", "Reader questions- correct"], "a": 3, "e": "Correct Answer: Reader questions- correct. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "speech you should do all of the following except:", "o": ["Finish your speech without stopping to correct errors or to restart", "Practice in a singular setting", "Keep practice sessions brief", "Practice in various settings"], "a": 0, "e": "Correct Answer: Finish your speech without stopping to correct errors or to restart. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "Which of the following significantly improves the interest of a presentation?", "o": ["Illustration", "Visual aids", "Image", "Reflection"], "a": 1, "e": "Correct Answer: Visual aids. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "parts of a compound word or phrase.", "o": ["Dash", "Quotation marks", "Apostrophe", "Hyphen"], "a": 3, "e": "Correct Answer: Hyphen. — Verified from ENG201 (Business & Technical English Writing) official handouts and solved past-paper compilations.", "verified": true}];
-window.ENG201_SUBJS = [{"p": 0, "q": "Which of the following should be avoided while writing business message?", "a": "Pompous language (Page 34) Intimacy Preaching and bragging All of the above", "verified": true}, {"p": 0, "q": "► I am asking if you would like to rollerblade together tomorrow?", "a": "http://www.grammarbook.com/grammar_quiz/punctuation_mastery.asp", "verified": true}, {"p": 0, "q": "Which method is a bottom-up or generative approach to research?", "a": "http://quizlet.com/3955580/introduction-to-research-methods-chapters-1-2-flash-cards/", "verified": true}, {"p": 0, "q": "What is meant by intended reader?", "a": "http://en.wikipedia.org/wiki/Reader_model", "verified": true}, {"p": 0, "q": "Which type of Visual aid is three-dimensional?", "a": "http://www.doctordi.ca/COMS361/visual_aids.htm", "verified": true}, {"p": 0, "q": "► How the data will be collected?", "a": "The writer’s analysis of what the findings mean. These are the answers to the questions that lead to the report.", "verified": true}, {"p": 0, "q": "Which of the following types of interviews will judge interpersonal skills in a better way?", "a": "Group Interviews: In this type of interview interviewees meet several candidates simultaneously. This is", "verified": true}, {"p": 0, "q": "Which of the following should be done when writing recommendation letters?", "a": "http://www.csun.edu/~vcecn006/jobsear.html", "verified": true}, {"p": 0, "q": "How can you make the following statement Concise?", "a": "‘There are only four rules of our company and every employee is bound to follow these rules.’", "verified": true}, {"p": 0, "q": "► May I help you in any way?", "a": "Why style guides are widely used in organizations?", "verified": true}, {"p": 0, "q": "Which word in the following sentence should contain an apostrophe?", "a": "Phillipa cannot go to her friends party because her parents have no cars.", "verified": true}, {"p": 0, "q": "► Jan asked, \"What did Joe mean when he said, 'I will see you later'\"?", "a": "http://www.grammarbook.com/grammar_quiz/punctuation_mastery.asp", "verified": true}, {"p": 0, "q": "In the following sentence, which word is there a missing apostrophe?", "a": "My parents and their friends often visit each others houses.", "verified": true}, {"p": 0, "q": "What punctuation mark should complete the following sentence?", "a": "John was angry and shouted at his son, “Go to your room now!", "verified": true}, {"p": 0, "q": "What can be considered as the heart of a report?", "a": "When your report focuses on analysis as the heart of the report, or you need to emphasize the discussion in order to justify the", "verified": true}, {"p": 0, "q": "► What's your address?", "a": "How can you make the following statement Concise?", "verified": true}, {"p": 0, "q": "► Where are you from?", "a": "How can you make the following statement Concise? ‘There are only four rules of our company and every employee is bound to follow", "verified": true}, {"p": 0, "q": "► Where do you belong to?", "a": "How can you make the following statement Concise? ‘There are only four rules of our company and every employee is bound to follow these rules.’", "verified": true}, {"p": 0, "q": "What is meant by the term 'Denotative'?", "a": "http://www.eng.fju.edu.tw/English_Literature/terms/denotation.htm", "verified": true}, {"p": 0, "q": "► When were you born?", "a": "Which of the following is best when you don’t need immediate feedback, but", "verified": true}, {"p": 0, "q": "Which of the following suggests the following statement?", "a": "\"First group the ideas and then put them in sequence.\"", "verified": true}, {"p": 0, "q": "Which one of these words is not a synonym for \"business\"?", "a": "Ø Capital Ø Enterprise Ø Project Ø Venture", "verified": true}, {"p": 0, "q": "Which of the following is the process of drafting your message?", "a": "Ø Planning Ø Composing (Page 53) Ø Editing Ø Revising", "verified": true}, {"p": 0, "q": "A sentence consists of two parts; one is a subject which is the second one?", "a": "Ø preposition Ø predicate  http://www.onlinemathlearning.com/parts-of-sentence.html Ø adjective Ø adverb", "verified": true}, {"p": 0, "q": "of their personal welfare in mind?", "a": "Ø Abrupt close Ø Polite close Ø Courteous close (Page 72)", "verified": true}, {"p": 0, "q": "Which of the following should NOT be used while answering the phone?", "a": "Ø Ken speaking Ø This is Ken Ø What do you want? Ø Can you hold on?", "verified": true}, {"p": 0, "q": "What is the extremely important implicit goal of a business document?", "a": "Ø To provide information Ø To establish a relationship (Page 18 and 19) Ø To give instructions Ø To persuade the reader", "verified": true}, {"p": 0, "q": "Which one is not an optional part of a letter?", "a": "Ø Attention line Ø Subject Line Ø Enclosure Ø Salutation", "verified": true}, {"p": 0, "q": "Which of the following three steps are involved in planning a sales letter?", "a": "Ø Main idea, needs and appeals, logics Ø Define the audience, emotion and logic, main idea Ø Needs and appeals, chose the format, emotion and logic Ø Determine the main idea, define the audience, chose the format (Page 77)", "verified": true}, {"p": 0, "q": "Where can we apply seven C’s?", "a": "Ø To Non verbal communication Ø To Oral communication Ø To Written communication Ø To written and oral communication (Page 31)", "verified": true}, {"p": 0, "q": "There are how many uses of a question mark?", "a": "Answer: (Page 140) file In 3 ways Question Marks can be used. Use a question mark to end an interrogative sentence. Have past efforts to develop an AIDS vaccine been based on the wrong approach?", "verified": true}, {"p": 0, "q": "based on the wrong approach?", "a": "Use a question mark to change a declarative or imperative sentence into a question. Their testing of the system was exhaustive? [declarative changed to interrogative] Start production on Friday? [imperative", "verified": true}, {"p": 0, "q": "How to develop formal speeches and presentations?", "a": "Answer: (Page 163) file Developing a major speech or presentation is much like writing a formal report, with one important difference: you need to adjust your technique to an oral communication channel. This is both an opportunity and a challenge. The opportunity lies in the interaction that’s possible between you and the audience.", "verified": true}, {"p": 0, "q": "What is a sentence fragment?", "a": "Answer: Page 130 Sentence Fragments: A sentence fragment is missing a subject, a HverbH, or both, but is punctuated as if it were a complete sentence.", "verified": true}, {"p": 0, "q": "What are the important points of instructions for any documents?", "a": "Answer: Page 111 Points to Remember When writing instructions, you should keep in mind three points: instructions shape attitudes, good visual design is essential, and testing is often indispensable. Each of these points is discussed briefly in the following paragraphs.", "verified": true}, {"p": 0, "q": "What the role of persuasive speaking?", "a": "Answer: Page 7 file Persuasive Speaking is used to influence what an audience thinks or does. Some of the goals of persuasive speaking include: • to reinforce the attitudes, beliefs, and values an audience already holds • to inoculate an audience against counter persuasion • to change attitudes", "verified": true}, {"p": 0, "q": "Open ended question?", "a": "11. Narrate difference purpose of conducing interview on a job? 12. Explain · Open ended question? Answer: Page 154 To obtain both factual information and underlying feelings, you’ll probably use various types of questions.", "verified": true}, {"p": 0, "q": "Narrate difference purpose of conducing interview on a job?", "a": "12. Explain · Open ended question? Answer: Page 154 To obtain both factual information and underlying feelings, you’ll probably use various types of questions. Open-ended questions invite the interviewee to offer an opinion, not just a yes, no, or one- word answer You can learn some interesting and unexpected things from open-ended questions, but they may diminish", "verified": true}, {"p": 0, "q": "· Close ended question?", "a": "Answer: Page 155 Closed-ended questions require yes or no answers or call for short responses. For example “Did you make a reservation for the flight?” Questions like these produce specific information, save time, require less effort to answer, and eliminate bias and prejudice in answers. The disadvantage of such questions is that they limit the respondent’s initiative", "verified": true}, {"p": 0, "q": "► What should I do with my plastic bottles?", "a": "Why style guides are widely used in organizations?", "verified": true}, {"p": 0, "q": "What is the typical sequence of interviews?", "a": "FINALTERM  EXAMINATION ENG201- Business and Technical English Writing (Session - 2)", "verified": true}, {"p": 0, "q": "Why Proposals are written?", "a": "Proposals: In a proposal, identify a specific problem and state how you will solve that problem. Most organizations rely on successful proposal writing for their continued existence. You will most likely spend a major part of your professional life writing proposals.", "verified": true}, {"p": 0, "q": "What are the characteristics of a good interviewer?", "a": "Good interviewers are good at collecting information, listening, and probing, so should develop set of interview questions and decide on their sequence.", "verified": true}, {"p": 0, "q": "What is the problem with a double negative in a sentence?", "a": "Use only one negative word to express a negative idea. In English, using two negative words to express one negative idea creates a positive rather than a negative interpretation.", "verified": true}, {"p": 0, "q": "How do Visual Aids support your arguments?", "a": "Almost all presentations can be enhanced by the effective use of visual aids. These can include handouts, overhead transparencies, drawings on the whiteboard, PowerPoint slides, and many other types of props. Visual aids are an important nonverbal aspect of your speech that you can control. Once you have chosen a topic, you need to consider how you are going to show your audience what", "verified": true}, {"p": 0, "q": "What are the general rules for capitalizing letters?", "a": "Capitalization: Although there are many specialized rules for capitalizing letters, the following four are the most common. Capitalize the first words of sentences, including sentences cited in quotations: The QA engineer has been quoted as saying, \"The main source of connector failure found in the analysis", "verified": true}, {"p": 0, "q": "What is coherence and why is it important?", "a": ". What is coherence and why is it important? Look for ways to improve the coherence of your writing. Coherence is the quality of hanging together, m their ideas in specific pattern document strengthen its impact. Coherence can dramatically improve the reader's ability to understand your material by promot", "verified": true}, {"p": 0, "q": "What are Test Specifications?", "a": "Test Specification: • Introduction • Applicable documents: these documents might describe test procedures on similar products designed and developed in the past . • Description of unit to be tested.", "verified": true}, {"p": 0, "q": "Which one of the following is an example of a progress report?", "a": "health care professionals is a viable option.", "verified": true}, {"p": 0, "q": "can visual aids be helpful in oral presentation?", "a": "Visual aids help in delivering the speeches and to accommodate audience’s questions and help audiences in understanding the purpose of the presentation.", "verified": true}, {"p": 0, "q": "What are the Functions and Contents of a Progress Report?", "a": "To report your progress on any specific work or project. To report your progress on all activities whole year and by the end of year.", "verified": true}, {"p": 0, "q": "the following sentence, which word is there a missing apostrophe?", "a": "My parents and their friends often visit each others houses.", "verified": true}, {"p": 0, "q": "resist, so they depend heavily on strategic planning?", "a": "15-Choose the sentence with the correct comma placement.", "verified": true}, {"p": 0, "q": "Corect Hi this is Cyberian, how may i help you?", "a": "Which of the following complimentary close is accurate in general letter writing?", "verified": true}, {"p": 0, "q": "Which type of Visual aid is the most difficult to execute effectively?", "a": "http://www.english-test.net/esl/learn/english/grammar/ai139/esl-answers.php", "verified": true}, {"p": 0, "q": "Which question is used to ask about residential status?", "a": "How can you make the following statement Concise?", "verified": true}, {"p": 0, "q": "Which of the following is promoted by simple, direct language?", "a": "Which of the following is used as brief, informal reports within an", "verified": true}, {"p": 0, "q": "of the following principle hasbeen applied?", "a": "Which guideline should be followed to ensure Courtesy?", "verified": true}, {"p": 0, "q": "Which guideline should be followed to ensure Courtesy?", "a": "Which of the following factors enables you to evaluate", "verified": true}, {"p": 0, "q": "the effectiveness of yourmessage?", "a": "Which of the following can make a meeting unsuccessful?", "verified": true}, {"p": 0, "q": "How many steps are essential for successful oral statement?", "a": "Which of the following is the primary vehicle for", "verified": true}, {"p": 0, "q": "communication within anorganization?", "a": "Which phrase should be used while making a presentation ?", "verified": true}, {"p": 0, "q": "Which phrase is correct?", "a": "Which of the following is best when you don’t", "verified": true}, {"p": 0, "q": "Which of the following aims at gathering specific information?", "a": "Which of the following is best when you want immediate feedback?", "verified": true}, {"p": 0, "q": "during a presentation?", "a": "Which of the followings are included in Functional words?", "verified": true}, {"p": 0, "q": "Which of the followings are included in Functional words?", "a": "Which of the following is achieved through a balance", "verified": true}, {"p": 0, "q": "between precise language andfamiliar language?", "a": "Letters are usually just one page and consist of three sections ------------", "verified": true}, {"p": 0, "q": "Why Comparison is useful for paragraph development?", "a": "Which of the following complimentary close is accurate in general", "verified": true}, {"p": 0, "q": "you place sales and marketingmessages?", "a": "Which plan or model is mostly used in business messages?", "verified": true}, {"p": 0, "q": "Which plan or model is mostly used in business messages?", "a": "When you are writing a routine message, what kind of approach will be", "verified": true}, {"p": 0, "q": "Which of the following you should avoid when writing a claim letter?", "a": "Which one of these words is not a synonym for \"business\"?", "verified": true}, {"p": 0, "q": "message across to a skeptical or hostileaudience?", "a": "◻ Direct approach ◻ Indirect approach (Page 53) ◻ Persuasive approach ◻ Instructive approach", "verified": true}, {"p": 0, "q": "optional part of a letter?", "a": "◻ Attention line ◻ Subject Line ◻ Enclosure ◻ Salutation", "verified": true}, {"p": 0, "q": "Think about what they want from you and why?", "a": "Think about the ways you want to affect them. Think about the ways they will react to what you have to say. • As you write in a professional environment, you need to remember three things:", "verified": true}, {"p": 0, "q": "What is accuracy and why is it important?", "a": "1. Accuracy: Cultivate accuracy in your writing. Accuracy, which is the careful conforming to truth or fact, has three main aspects: Document Accuracy Stylistic Accuracy Technical Accuracy", "verified": true}, {"p": 0, "q": "What is Clarity and why is it important?", "a": "2. Clarity: Strive for clarity in your writing. Clarity, which refers to ease of understanding, is a special problem in technical and professional writing. You can increase the clarity of your material by securing the following: Structural Clarity Stylistic Clarity", "verified": true}, {"p": 0, "q": "What is ‘Conciseness’ and why is it important?", "a": "3. Conciseness: • Conciseness has a special value in technical fields. Writers are often tempted to include everything that could be relevant to their subject. The concise document is a piece of writing that conveys only the needed material. • Preparing a clear introduction and developing a detailed outline are two strategies that give you control over document length and scope.", "verified": true}, {"p": 0, "q": "How do you make your document more concise?", "a": "Conciseness requires careful revising. Become familiar with the strategies for reducing wordiness. Look for ways of cutting useless words, sentences, and sections from the document. What is coherence and why is it important? 4. Coherence: Coherence is the quality of hanging together, of providing the reader an easily followed", "verified": true}, {"p": 0, "q": "Competence: Does the audience perceive the message sender as communicating honestly?", "a": "Character: Does the sender of the message know his or her message? Composure: Does the sender give the impression of being cool, calm, and collected? Sociability: Does the sender come across as a likable individual? Extroversion: Does the source exhibit outgoing tendencies rather than timidity? 2. Conciseness: Conciseness is saying what you want to say in the fewest possible words without sacrificing", "verified": true}, {"p": 0, "q": "sender give the impression of being cool, calm, and collected?", "a": "Sociability: Does the sender come across as a likable individual? Extroversion: Does the source exhibit outgoing tendencies rather than timidity? 2. Conciseness: Conciseness is saying what you want to say in the fewest possible words without sacrificing the other C qualities. To achieve conciseness, observe the following suggestions: a. Eliminate wordy expressions:", "verified": true}, {"p": 0, "q": "Sociability: Does the sender come across as a likable individual?", "a": "Extroversion: Does the source exhibit outgoing tendencies rather than timidity? 2. Conciseness: Conciseness is saying what you want to say in the fewest possible words without sacrificing the other C qualities. To achieve conciseness, observe the following suggestions: a. Eliminate wordy expressions: Use single-word substitutes instead of phrases whenever possible without changing meaning.", "verified": true}, {"p": 0, "q": "Extroversion: Does the source exhibit outgoing tendencies rather than timidity?", "a": "2. Conciseness: Conciseness is saying what you want to say in the fewest possible words without sacrificing the other C qualities. To achieve conciseness, observe the following suggestions: a. Eliminate wordy expressions: Use single-word substitutes instead of phrases whenever possible without changing meaning. Wordy: At this time", "verified": true}, {"p": 0, "q": "• What does good organization mean?", "a": "The subject and purpose are clear. All information is related to the subject and purpose. The ideas are grouped and presented in a logical way. All necessary information is included. Benefits of Well-Organized Message: Helping your audience understand the message Saving your Audience’s Time Simplifying your Communication Tasks", "verified": true}, {"p": 0, "q": "between the generals and the specifics?", "a": "• Review your Style and Readability: Readability depends on word choice, sentence length, sentence structure, and physical appearance. • Access your word choice: The two key aspects of word choice are: Correctness", "verified": true}, {"p": 0, "q": "Q: How do I select courses when the course selection is open?", "a": "A: Follow these steps: 1. Check the credit hours allowed by your university (e.g., 21, 18, or 15 credit hours). 2. Each subject typically has 3 credit hours. 3. Divide the total allowed credit hours by 3 to determine how many subjects you can select. Examples: *21 credit hours = 7 subjects*", "verified": true}, {"p": 0, "q": "Which format one should perceive while writing a report?", "a": "Answer:   Page 78 Responsive format, style and organization: Before you write decide: Whether to use a letter, memo, or manuscript format Whether to group your ideas one way or another. Whether to employ or an informal style.", "verified": true}, {"p": 0, "q": "What are Functional Words and which function they perform?", "a": "Answer: Page 56 Functional words include: Conjunctions Prepositions Articles", "verified": true}, {"p": 0, "q": "What is the difference between Formal and Informal letter?", "a": "Answer:    Page 41 Formal Writing Formal writing is often associated with scholarly writing. Examples", "verified": true}, {"p": 0, "q": "What are the characteristics of a well organized message?", "a": "Answer:    Page 51 The subject and purpose are clear. All information is related to the subject and purpose. The ideas are grouped and presented in a logical way. All necessary information is included. Well organized messages are efficient they only contain relevant information, so the audience does not waste time with", "verified": true}, {"p": 0, "q": "Give the guidelines for ‘Positive Close in a bad news message’?", "a": "Answer:  Page 75 Following are the Guideline for positive Close 1. Don’t refer to or repeat the bad news. 2. Don’t apologize for the decision or reveal any doubt that the reasons will be accepted. 3. Don’t urge additional communication 4. Don’t anticipate problems", "verified": true}];
+window.ENG201_MCQS = [
+  {
+    "p": 1,
+    "q": "favorable reaction?",
+    "o": [
+      "Business message",
+      "Bad news message",
+      "Good news message",
+      "Routine message"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Good news message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "to answer, and eliminate bias and prejudice in answer?",
+    "o": [
+      "Open-ended questions.",
+      "Close-ended questions.",
+      "Subjective questions.",
+      "Objective questions."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Close-ended questions.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which method is a bottom-up or generative approach to research?",
+    "o": [
+      "Pattern method",
+      "Hypothesis method",
+      "Inductive method",
+      "Deductive method"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Inductive method. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "3-Which phrase is used during a presentation?",
+    "o": [
+      "Thanks for giving me a hand.",
+      "Thank you very much for your time today.",
+      "Thank you for your quick response.",
+      "Thank you for your corporation."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Thank you very much for your time today.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "has been applied?",
+    "o": [
+      "Completeness",
+      "Correctness",
+      "Conciseness",
+      "Concreteness"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Concreteness. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "8-What is meant by task-facilitating roles?",
+    "o": [
+      "Suggesting decision-making procedures that will move the",
+      "Drawing out other members by showing verbal support",
+      "Offering to yield on a point in the interest of reaching mutually acceptable",
+      "Drawing out other members by showing verbal and non verbal support,"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Suggesting decision-making procedures that will move the. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "9-How many elements are found in conventional superstructure for instructions?",
+    "o": [
+      "Three",
+      "Four",
+      "Five",
+      "Two"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Five. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "heavily on strategic planning?",
+    "o": [
+      "Considerate messages",
+      "Courteous messages",
+      "Informative messages",
+      "Persuasive messages"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Persuasive messages. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "While delivering an oral presentation to large groups, a person should use ----------------- style.",
+    "o": [
+      "Casual",
+      "Informal",
+      "Formal",
+      "Interpersonal"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Formal. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What type of questions is used in both factual information and underlying feelings?",
+    "o": [
+      "Multiple questions",
+      "Objective questions",
+      "Subjective questions",
+      "Open-ended questions ."
+    ],
+    "a": 3,
+    "e": "Correct Answer: Open-ended questions .. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which type of sequential number is given to pages in a book or document?",
+    "o": [
+      "Number",
+      "Enumeration",
+      "Symbol",
+      "Pagination"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Enumeration. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by intended reader?",
+    "o": [
+      "Simple reader",
+      "Complex reader",
+      "A member of a target audience",
+      "Unplanned reader"
+    ],
+    "a": 2,
+    "e": "Correct Answer: A member of a target audience. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by chronology?",
+    "o": [
+      "Investigating a chain of events",
+      "Information about the relevant subject",
+      "Specific goals",
+      "All of the above"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Investigating a chain of events. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "What is Title Fly?",
+    "o": [
+      "Title fly is a page with four blocks of information.",
+      "Title fly is a plain sheet of paper with only the title of the report on it.",
+      "Title fly is a page with the name, title, and address of the person or organization writing the report.",
+      "None of the above"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Title fly is a plain sheet of paper with only the title of the report on it.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "prefixes are usually followed by a __________.",
+    "o": [
+      "comma",
+      "full stop",
+      "hyphen",
+      "colon"
+    ],
+    "a": 2,
+    "e": "Correct Answer: hyphen. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Which type of Visual aid is three-dimensional?",
+    "o": [
+      "Objects",
+      "Graphs",
+      "Graphics",
+      "Pictures"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Objects. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "How can we make visual aids easy to understand?",
+    "o": [
+      "By Informative titles",
+      "By using appropriate objects",
+      "By removing unnecessary details",
+      "All of them"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of them. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Abstract stands for:",
+    "o": [
+      "Condensation of entire reports",
+      "Focusing on the main issues",
+      "a & b",
+      "Writing problems"
+    ],
+    "a": 2,
+    "e": "Correct Answer: a & b. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How many steps a Planning report has?",
+    "o": [
+      "Three",
+      "Four",
+      "Five",
+      "Six"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Four. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A letter or report to a customer from an employer belongs to which kind of communication?",
+    "o": [
+      "fficial communication",
+      "fficer communication",
+      "administrator communication",
+      "manager communication"
+    ],
+    "a": 0,
+    "e": "Correct Answer: fficial communication. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What kind of paper can be used for a Conventional Résumé?",
+    "o": [
+      "White paper",
+      "Buff paper",
+      "Gray paper",
+      "All of the above"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many elements are present in superstructure for feasibility reports?",
+    "o": [
+      "Four",
+      "Five",
+      "Six",
+      "Seven"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Seven. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "To ensure clarity, place your ---------------carefully.",
+    "o": [
+      "articles",
+      "modifiers",
+      "semicolon",
+      "exclamation marks"
+    ],
+    "a": 1,
+    "e": "Correct Answer: modifiers. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by task-facilitating roles?",
+    "o": [
+      "Suggesting decision-making procedures that will move the group towards the goal",
+      "Drawing out other members by showing verbal support",
+      "Offering to yield on a point in the interest of reaching mutually acceptable decision",
+      "Drawing out other members by showing verbal and non verbal support, praise or agreement"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Suggesting decision-making procedures that will move the group towards the goal. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Feasibility reports are used:",
+    "o": [
+      "To analyze problems and predict practical alternatives",
+      "To control problems, sell products and services",
+      "To monitor and control production, sales, shipping, etc.",
+      "To solve problems and supply facts"
+    ],
+    "a": 0,
+    "e": "Correct Answer: To analyze problems and predict practical alternatives. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "How many punctuation styles are usually used in business communication?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Feeling nervous leads speakers to:",
+    "o": [
+      "Improperly evaluate themselves",
+      "Forget their speech",
+      "Eliminate their anxiety",
+      "Exaggerate their anxiety."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Forget their speech. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "AIDS stands for:",
+    "o": [
+      "Attention Immunodeficiency Syndrome",
+      "Acquired Implement System",
+      "Acquired Immunodeficiency Syndrome",
+      "Attention Implement System"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Acquired Immunodeficiency Syndrome. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Software functional specs usually contain:",
+    "o": [
+      "Assumptions, resources",
+      "Cost target, Maintenance",
+      "A & b",
+      "Orientation specs and Functional specs"
+    ],
+    "a": 2,
+    "e": "Correct Answer: A & b. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "repetition of phrases?",
+    "o": [
+      "Abbreviations",
+      "Capitalizations",
+      "Acronyms",
+      "None of the above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Acronyms. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How will you define building credibility?",
+    "o": [
+      "Try to earn confidence of strangers especially those predisposed to be skeptical or",
+      "Giving your audience a preview what’s ahead add to your authority and more importantly, helps",
+      "Arousing audience’s interest",
+      "The relationship you have with your audience"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Try to earn confidence of strangers especially those predisposed to be skeptical or. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can we hold audience’s attention?",
+    "o": [
+      "Plan to devote half of your time on audience’s behavior",
+      "Present every point in light of audience’s needs and values.",
+      "By changing tone of voice",
+      "None of them"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Present every point in light of audience’s needs and values.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by self-oriented roles?",
+    "o": [
+      "Showing relationship among ideas",
+      "Calling attention to oneself and demanding recognition from others.",
+      "Drawing out other members by showing verbal and non verbal support, praise or agreement",
+      "Suggesting decision-making procedures"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Calling attention to oneself and demanding recognition from others.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "24 ----------------- is a list of source materials on a particular subject.",
+    "o": [
+      "Index",
+      "Bibliography",
+      "Appendixes",
+      "Glossary"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Bibliography. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many types of criteria are used in proposal?",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Four. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which one of these words is not a synonym for \"business\"?",
+    "o": [
+      "capital",
+      "enterprise",
+      "project",
+      "venture"
+    ],
+    "a": 0,
+    "e": "Correct Answer: capital. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which question is used to ask about residential status?",
+    "o": [
+      "What's your address?",
+      "Where are you from?",
+      "Where do you belong to?",
+      "Please sign here."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Where are you from?. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which question asks for advice?",
+    "o": [
+      "What would you like to know?",
+      "What should I do with my plastic bottles?",
+      "I'm afraid I don't know where the entrance is.",
+      "May I help you in any way?"
+    ],
+    "a": 1,
+    "e": "Correct Answer: What should I do with my plastic bottles?. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why style guides are widely used in organizations?",
+    "o": [
+      "To achieve a uniform document",
+      "To achieve consistency of style",
+      "To achieve good results",
+      "Both i & ii"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Both i & ii. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Claim letter is also called:",
+    "o": [
+      "Transmittal letter",
+      "Credit refusing letter",
+      "Adjustment letter",
+      "Complaint letter"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Adjustment letter. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Something that stands for or represents something else, especially an object representing an abstraction is called:",
+    "o": [
+      "Pagination",
+      "Symbol",
+      "Equation",
+      "Acronyms"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Symbol. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many elements are found in general superstructure of reports?",
+    "o": [
+      "Three",
+      "Two",
+      "Six",
+      "Five"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Six. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many elements are found in conventional superstructure for instructions?",
+    "o": [
+      "Three",
+      "Four",
+      "Five",
+      "Two"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Five. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "How many categories of role playing are used in meetings?",
+    "o": [
+      "Three",
+      "Two",
+      "Four",
+      "Five"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Three. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "answer, and eliminate bias and prejudice in answers?",
+    "o": [
+      "Open-ended questions",
+      "Close-ended questions",
+      "Subjective questions",
+      "Objective questions"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Close-ended questions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which form is correct in most situations?",
+    "o": [
+      "Could you help me? (Not sure)",
+      "Help me?",
+      "Excuse me; I was wondering if you could possibly help me?",
+      "I need help."
+    ],
+    "a": 0,
+    "e": "Correct Answer: Could you help me? (Not sure). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which phrase should be used while making a presentation ?",
+    "o": [
+      "Please feel free to interrupt me with questions.",
+      "Don't disturb me while I'm presenting these statistics.",
+      "No, you're wrong. We need more staff.",
+      "Please! No interruptions during the presentation."
+    ],
+    "a": 0,
+    "e": "Correct Answer: Please feel free to interrupt me with questions.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which Three types of readers usually exist?",
+    "o": [
+      "Phantom Readers, Future Readers, Complicated Readers",
+      "Future Readers, Complex Readers, Complicated Readers",
+      "Future Readers, Complex Readers, Technical Readers",
+      "Phantom Readers, Future Readers, Complex Readers"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Phantom Readers, Future Readers, Complex Readers. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by attitudes?",
+    "o": [
+      "Judgments of right and wrong",
+      "Observable actions",
+      "Statements of approval or disapproval",
+      "Statements of truth"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Judgments of right and wrong. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "7-------------- is a nonverbal communication conveyed by posture and movement.",
+    "o": [
+      "expressions",
+      "body language",
+      "nodding of head",
+      "none of the above"
+    ],
+    "a": 0,
+    "e": "Correct Answer: expressions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "9Buffer of a bad news should be Ø explanatory Ø neutral Ø positive Ø negative Question No: 10",
+    "o": [
+      "Oral communication",
+      "Written communication.",
+      "Both of the above.",
+      "None of the above."
+    ],
+    "a": 2,
+    "e": "Correct Answer: Both of the above.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "11Written defamation is called",
+    "o": [
+      "Slander",
+      "Libel",
+      "Written disagreeable opinions.",
+      "None of above."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Libel. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "13Salutations are used in Ø memorandums Ø Letters Ø Informal speech. Ø None of above. Ø",
+    "o": [
+      "Line graph",
+      "Pictogram",
+      "Bar graph",
+      "None of above."
+    ],
+    "a": 2,
+    "e": "Correct Answer: Bar graph. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "more than their dictionary definitions”?",
+    "o": [
+      "Semantics",
+      "Phonetics",
+      "Synonyms",
+      "Phonemes"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Semantics. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How can you make your messages effective?",
+    "o": [
+      "Make them practical and factual but not persuasive.",
+      "Make them practical and factual but include your impression.",
+      "Make them practical, factual, concise, clear, and persuasive.",
+      "Omit key facts"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Make them practical, factual, concise, clear, and persuasive.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which section of a resume creates most disagreements among experts about its relative advantages and disadvantages?",
+    "o": [
+      "Skills",
+      "Work experience",
+      "Career objective",
+      "Education"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Career objective. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many aspects does Accuracy have?",
+    "o": [
+      "6",
+      "5",
+      "4",
+      "3"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 3. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "To decode a message is to:",
+    "o": [
+      "reject a message",
+      "translate ideas into code",
+      "evaluate a message",
+      "interpret a message"
+    ],
+    "a": 3,
+    "e": "Correct Answer: interpret a message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "readability of a document?",
+    "o": [
+      "Short words ()",
+      "Content words",
+      "Structure words",
+      "Practical words"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Short words (). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why important observations, suggestions, or objections should be written?",
+    "o": [
+      "To persuade the reader",
+      "To create permanent records",
+      "To make communication more effective",
+      "To establish credibility"
+    ],
+    "a": 1,
+    "e": "Correct Answer: To create permanent records. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "To whom usually good will letters are written?",
+    "o": [
+      "Customer",
+      "Manager",
+      "Director",
+      "Chairman"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Customer. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which guideline should be followed to ensure Courtesy?",
+    "o": [
+      "Be sincerely tactful, thoughtful and appreciative",
+      "Use expressions that show respect",
+      "Omit irritating expressions",
+      "All of the above ()"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above (). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Where can we apply seven C’s?",
+    "o": [
+      "To Non verbal communication",
+      "To Oral communication",
+      "To Written communication",
+      "To written and oral communication"
+    ],
+    "a": 3,
+    "e": "Correct Answer: To written and oral communication. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "While writing persuasive messages which four things should be kept in mind about your audience?",
+    "o": [
+      "Main idea, consideration, needs and appeals, logic",
+      "Semantics, emotion and logics, clarity, consideration",
+      "Needs and appeals, emotion and logic, credibility, semantics",
+      "Credibility, logics, main idea, emotion"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Needs and appeals, emotion and logic, credibility, semantics. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why do Experts read technical and scientific documents?",
+    "o": [
+      "To maintain and expand their own general expertise",
+      "To obtain specific answers to their own research and writing",
+      "To evaluate a document's technical or scientific content.",
+      "All of the above"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many steps are essential for successful oral statement?",
+    "o": [
+      "Five",
+      "Six",
+      "Seven",
+      "Eight"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Seven. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which phrase is correct?",
+    "o": [
+      "When were you born?",
+      "When you are born?",
+      "When are you born?",
+      "When you born?"
+    ],
+    "a": 0,
+    "e": "Correct Answer: When were you born?. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "you do need speed?",
+    "o": [
+      "Written massage",
+      "Electronic message ()",
+      "Oral massage",
+      "informal massage"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Electronic message (). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which phrase is used during a presentation?",
+    "o": [
+      "Thanks for giving me a hand.",
+      "Thank you very much for your time today.",
+      "Thank you for your quick response.",
+      "Thank you for your corporation."
+    ],
+    "a": 1,
+    "e": "Correct Answer: Thank you very much for your time today.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "familiar language?",
+    "o": [
+      "Clarity",
+      "Correctness",
+      "Concreteness",
+      "Conciseness"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Clarity. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Letters are usually just one page and consist of three sections",
+    "o": [
+      "Salutation, subject matter, references",
+      "Front matter, summary, conclusion",
+      "Body, references, end matter",
+      "Front matter, body, end matter"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Front matter, body, end matter. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "personal message?",
+    "o": [
+      "Foot notes",
+      "Post script",
+      "End notes",
+      "All of the above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: End notes. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What strategies should be opted for writing to Technicians?",
+    "o": [
+      "Keep introductions and background information brief",
+      "Make information accessible",
+      "Provide short definitions or explanations of any unfamiliar term",
+      "All of the above"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why Comparison is useful for paragraph development?",
+    "o": [
+      "It emphasizes similarities",
+      "It emphasizes differences",
+      "It emphasizes advantages",
+      "It emphasizes disadvantages"
+    ],
+    "a": 0,
+    "e": "Correct Answer: It emphasizes similarities. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which plan or model is mostly used in business messages?",
+    "o": [
+      "The logical plan or its variation",
+      "The emotional appeal or its variation",
+      "The AIDA model or its variation",
+      "All of the above ( )"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above ( ). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When you are writing a routine message, what kind of approach will be used?",
+    "o": [
+      "The direct approach",
+      "The indirect approach",
+      "The long approach",
+      "None of the above"
+    ],
+    "a": 0,
+    "e": "Correct Answer: The direct approach. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "developing profile?",
+    "o": [
+      "Composing business message",
+      "Defining objectives",
+      "Bad news message",
+      "Planning business message"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Planning business message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A good business letter is simple and straightforward without being harsh or ----------.",
+    "o": [
+      "patriotic",
+      "paternal",
+      "patronizing",
+      "panoramic"
+    ],
+    "a": 2,
+    "e": "Correct Answer: patronizing. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Which type of Visual aid are three dimensions?",
+    "o": [
+      "Graphics",
+      "Object",
+      "Graph",
+      "Picture"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Graphics. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "practical standpoint?",
+    "o": [
+      "Audience attention",
+      "Presentation",
+      "Speech",
+      "The visual aids"
+    ],
+    "a": 3,
+    "e": "Correct Answer: The visual aids. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "awkward repetition of phrases?",
+    "o": [
+      "Abbreviations",
+      "Capitalizations",
+      "Acronyms",
+      "None of the above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Acronyms. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "effort to answer, and eliminate bias and prejudice in answers?",
+    "o": [
+      "Open-ended questions",
+      "Close-ended questions",
+      "Subjective questions",
+      "Objective questions"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Objective questions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "depend heavily on strategic planning?",
+    "o": [
+      "Considerate messages",
+      "Courteous messages",
+      "Informative messages",
+      "Persuasive messages"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Persuasive messages. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "________________ is a matter of grouping or clustering ideas clearly.",
+    "o": [
+      "Visualization",
+      "Simplification",
+      "Effective organization",
+      "Word choice"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Visualization. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "resist, so they depend heavily on strategic planning?",
+    "o": [
+      "Considerate messages",
+      "Courteous messages",
+      "Informative messages",
+      "Persuasive messages"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Persuasive messages. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "posture and movement?",
+    "o": [
+      "Expressions",
+      "Body language",
+      "Nodding of head",
+      "Smile"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Body language. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many a progress reports in a year is made?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "purely practical standpoint?",
+    "o": [
+      "Audience attention",
+      "Presentation",
+      "Speech",
+      "The visual aids"
+    ],
+    "a": 3,
+    "e": "Correct Answer: The visual aids. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can we overcome common writing problems in business communication? ENG201- Business and Technical English Writing (Session - 2) Time: 120 min",
+    "o": [
+      "capital",
+      "enterprise",
+      "project",
+      "venture"
+    ],
+    "a": 0,
+    "e": "Correct Answer: capital. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "composition process is used in general and specific purpose while developing profile?",
+    "o": [
+      "Composing business message",
+      "Defining objectives",
+      "Bad news message",
+      "Planning business message"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Planning business message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "sentence should contain an apostrophe? Phillipa cannot go to her friends party because her parents have no cars.",
+    "o": [
+      "can’not",
+      "parents’",
+      "friend’s",
+      "car’s"
+    ],
+    "a": 2,
+    "e": "Correct Answer: friend’s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "represent prefatory parts, text and supplementary parts?",
+    "o": [
+      "Formal reports",
+      "Informal reports",
+      "Analysis reports",
+      "Progress reports"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Formal reports. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "section is related to researcher’s investigation?",
+    "o": [
+      "Justification of the study",
+      "Research question",
+      "Definition of terms",
+      "Purpose of the study"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Research question. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "requires less effort to answer, and eliminate bias and prejudice in answers?",
+    "o": [
+      "Open- ended questions",
+      "Close-ended questions",
+      "Subjective questions",
+      "Objective questions"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Objective questions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which phrase should be used while making a presentation ? family.",
+    "o": [
+      "Please feel free to interrupt me with questions.",
+      "Don't disturb me while I'm presenting these statistics.",
+      "No, you're wrong. We need more staff.",
+      "Please! No interruptions during the presentation."
+    ],
+    "a": 0,
+    "e": "Correct Answer: Please feel free to interrupt me with questions.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "said, 'I will see you later'\"? What is meant by attitudes?",
+    "o": [
+      "Judgments of right and wrong",
+      "Observable actions",
+      "Statements of approval or disapproval",
+      "Statements of truth"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Observable actions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "2 - Please choose",
+    "o": [
+      "ne",
+      "Y o u a r e I a m s u r e , t e l l i n g t h e t r u t h . ► Y o u a r e",
+      "Y o u a r e , I a m s u r e , t e l l i n g t h e t r u t h .",
+      "Y o u a r e , I a m s u r e t e l l i n g t h e t r u t h ."
+    ],
+    "a": 2,
+    "e": "Correct Answer: Y o u a r e , I a m s u r e , t e l l i n g t h e t r u t h .. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "I n w h i c h o f t h e f o l l o w i n g b a r s a r e r e p l a c e d b y d r a w i n g s t h a t r e p r e s e n t t h e t h i n g described?",
+    "o": [
+      "B a r g r a p h s",
+      "L i n e G r a p h s",
+      "P i c t o g r a p h s",
+      "P h o t o g r a p h s"
+    ],
+    "a": 2,
+    "e": "Correct Answer: P i c t o g r a p h s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "term 'Denotative'?",
+    "o": [
+      "I t r e f e r s t o t h e l i t e r a l m e a n i n g o f a w o r d . ► I t r e f e r s",
+      "I t r e f e r s t o c o g n i t i v e me a n i n g o f w o r d s .",
+      "I t r e f e r s s i mp l e me a n i n g o f w o r d s . Question No: 19 ( Marks:",
+      "Please choose one"
+    ],
+    "a": 0,
+    "e": "Correct Answer: I t r e f e r s t o t h e l i t e r a l m e a n i n g o f a w o r d . ► I t r e f e r s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "thing described?",
+    "o": [
+      "Bar graphs",
+      "Line Graphs",
+      "Pictographs",
+      "Photographs"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Pictographs. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "information from a purely practical standpoint?",
+    "o": [
+      "Audience attention",
+      "Presentation ►",
+      "The visual aids",
+      "Gaining attention"
+    ],
+    "a": 2,
+    "e": "Correct Answer: The visual aids. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which question asks for advice? ► What would you like to know?",
+    "o": [
+      "What should I do with my plastic bottles?",
+      "I'm afraid I don't know where the entrance is. ►",
+      "To achieve a uniform document",
+      "To achieve consistency of style"
+    ],
+    "a": 0,
+    "e": "Correct Answer: What should I do with my plastic bottles?. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "connotative meaning?",
+    "o": [
+      "Closed words",
+      "Content words",
+      "Structure words",
+      "Strong words"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Content words. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "state one’s message, say muchmore than their dictionary definitions”?",
+    "o": [
+      "Semantics",
+      "Phonetics",
+      "Synonyms",
+      "Phonemes"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Semantics. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "establishing your credibility?",
+    "o": [
+      "naming your sources when you use information from others",
+      "Demonstrating expertise",
+      "supporting your message with factual evidence",
+      "All of the above"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "correspondence?",
+    "o": [
+      "Choppy sentences",
+      "Passive sentences",
+      "Bias-free language",
+      "Cliches"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Bias-free language. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "youthe position?",
+    "o": [
+      "Job application letter",
+      "Acceptance letter",
+      "Inquiry letter",
+      "Transmittal letter"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Acceptance letter. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Functional resume?",
+    "o": [
+      "Place the name and professional objectives at the top",
+      "Provide functions and tasks the applicant can perform",
+      "Put the most important information first",
+      "Make your name and professional achievements prominent"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Provide functions and tasks the applicant can perform. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "communication within anorganization?",
+    "o": [
+      "Letter",
+      "Report",
+      "Memorandum ()",
+      "Proposal"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Memorandum (). — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "between precise language andfamiliar language?",
+    "o": [
+      "Clarity",
+      "Correctness",
+      "Concreteness",
+      "Conciseness"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Clarity. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "a point or to include a briefpersonal message?",
+    "o": [
+      "Foot notes",
+      "Post script",
+      "End notes",
+      "All of the above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: End notes. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "use Salutations?",
+    "o": [
+      "Memorandums",
+      "Letters",
+      "Informal speech",
+      "Proposals"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Letters. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "conventional resume?",
+    "o": [
+      "Provide functions and tasks the applicant can perform",
+      "Place the name and professional objectives at the top- Correct",
+      "Put the most important information first",
+      "Make your name and professional achievements prominent"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Put the most important information first. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "letter writing?",
+    "o": [
+      "Yours sincerely,",
+      "Sincerely,",
+      "Yours respectfully,",
+      "All of the above"
+    ],
+    "a": 3,
+    "e": "Correct Answer: All of the above. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "you place sales and marketingmessages?",
+    "o": [
+      "Persuasive",
+      "Positive",
+      "Negative",
+      "Routine"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Persuasive. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "while developing profile?",
+    "o": [
+      "Composing business message",
+      "Defining objectives",
+      "Bad news message",
+      "Planning business message"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Planning business message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "following sentence should contain an apostrophe? Phillipa cannot go to her friends party because her parents have no cars.",
+    "o": [
+      "can’not",
+      "parents’",
+      "friend’s",
+      "car’s"
+    ],
+    "a": 2,
+    "e": "Correct Answer: friend’s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "following reports represent prefatory parts, text and supplementary parts?",
+    "o": [
+      "Formal reports",
+      "Informal reports",
+      "Analysis reports",
+      "Progress reports"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Formal reports. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "following proposal section is related to researcher’s investigation?",
+    "o": [
+      "Justification of the study",
+      "Research question",
+      "Definition of terms",
+      "Purpose of the study"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Research question. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How many categories",
+    "o": [
+      "f role playing are used in meetings?",
+      "Three",
+      "Two",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Three. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "inclined to resist, so they depend heavily on strategic planning?",
+    "o": [
+      "Considerate messages",
+      "Courteous messages",
+      "Informative messages",
+      "Persuasive messages"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Persuasive messages. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "reader what happened?",
+    "o": [
+      "Description",
+      "Analysis",
+      "Narration",
+      "Improved version"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Narration. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is meant by attitudes? Prepaid By Najm-Ul-Hassan",
+    "o": [
+      "Judgments of right and wrong",
+      "Observable actions",
+      "Statements of approval or disapproval",
+      "Statements of truth"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Observable actions. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "important point?",
+    "o": [
+      "Synopsis",
+      "Executive Summary",
+      "Contents",
+      "Bibliography"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Executive Summary. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How Formal Speeches and Presentations can be developed? What is Conventional Superstructure for Instructions and why is it important in Technical English? poorly organized structure Prepaid By Najm-Ul-Hassan",
+    "o": [
+      "H e i s a h a p p i l y - ma r r i e d ma n .",
+      "H e i s a h a p p i l y m a r r i e d m a n .",
+      "H e i s a h a p p i l y , ma r r i e d ma n .",
+      "H e i s a h a p p i l y ; ma r r i e d ma n"
+    ],
+    "a": 1,
+    "e": "Correct Answer: H e i s a h a p p i l y m a r r i e d m a n .. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Prepaid By Najm-Ul-Hassan How can we hold audience’s attention?",
+    "o": [
+      "P l a n t o d e v o t e h a l f o f y o u r t i me o n a u d i e n c",
+      "P r e s e n t e v e r y p o i n t i n l i g h t o f a u d i e n c e ’ s",
+      "B y c h a n g i n g t o n e o f v o i c e",
+      "None of them"
+    ],
+    "a": 1,
+    "e": "Correct Answer: P r e s e n t e v e r y p o i n t i n l i g h t o f a u d i e n c e ’ s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Prepaid By Najm-Ul-Hassan",
+    "o": [
+      "C a r l w o r r i e d a b o u t t h e h u r r i c a n e ; b u t t r i e d",
+      "C a r l w o r r i e d a b o u t t h e h u r r i c a n e ; b u t t r i e d",
+      "C a r l w o r r i e d a b o u t t h e h u r r i c a n e b u t t r i e d",
+      "C a r l w o r r i e d a b o u t t h e h u r r i c a n e b u t t r i e d"
+    ],
+    "a": 2,
+    "e": "Correct Answer: C a r l w o r r i e d a b o u t t h e h u r r i c a n e b u t t r i e d. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "I f y o u r m e s s a g e i s s p e c i f i c , d e f i n i t e a n d v i v i d ; w h i c h o f t h e f o l l o w i n g p r i n c i p l e h a s been applied? Prepaid By Najm-Ul-Hassan",
+    "o": [
+      "C o mp l e t e n e s s",
+      "C o r r e c t n e s s",
+      "C o n c i s e n e s s",
+      "C o n c r e t e n e s s"
+    ],
+    "a": 3,
+    "e": "Correct Answer: C o n c r e t e n e s s. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” 18",
+    "o": [
+      "It refers to the literal meaning of words.",
+      "It refers to the associations that are connected to a certain",
+      "It refers to general meaning of words.",
+      "It refers to cognitive meaning of words."
+    ],
+    "a": 1,
+    "e": "Correct Answer: It refers to the associations that are connected to a certain. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "incentive to do something?",
+    "o": [
+      "Motivation",
+      "Direction",
+      "Usage",
+      "Subject"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Motivation. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Which report share one essential characteristic and is written to help decision makers choose between two or more courses of action?",
+    "o": [
+      "Long report",
+      "Short report",
+      "Essential report",
+      "Feasibility report"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Feasibility report. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "understandable way?",
+    "o": [
+      "Neutral news message",
+      "Bad news message",
+      "Good news message",
+      "Business message"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Bad news message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "years from now\"?",
+    "o": [
+      "This job is a stopover on my way to something bigger.",
+      "I would like to reach one of the highest positions in the company.",
+      "I would like to work at the position I will be hired.",
+      "I would like to see myself contributing significantly to the company's success."
+    ],
+    "a": 3,
+    "e": "Correct Answer: I would like to see myself contributing significantly to the company's success.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A title page should be designed with visual order in mind.",
+    "o": [
+      "It should be balanced from top to bottom and from left to right.",
+      "It should provide enough information for readers to be able to tell what the context of",
+      "fficial communication",
+      "fficer communication"
+    ],
+    "a": 2,
+    "e": "Correct Answer: fficial communication. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "purpose while developing profile?",
+    "o": [
+      "Composing business message",
+      "Defining objectives",
+      "Bad news message",
+      "Planning business message"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Planning business message. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define retailing? Discuss distribution mix and party involve in distribution. Define communication and how it occurs in management? Discuss product lay out and it process? Paper # 11",
+    "o": [
+      "I wanted a cup of coffee not a glass of milk.",
+      "I wanted a cup of coffee: not a glass of milk.",
+      "I wanted a cup of coffee, not a glass of milk.",
+      "I wanted a cup of coffee; not a glass of milk."
+    ],
+    "a": 2,
+    "e": "Correct Answer: I wanted a cup of coffee, not a glass of milk.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "9 (Application)Letters are usually just one page and consist of three sections",
+    "o": [
+      "Salutation, subject matter, references",
+      "Front matter, summary, conclusion",
+      "Body, references, end matter",
+      "Front matter, body, end matter"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Front matter, body, end matter. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Part of indirect plan, except! Answers",
+    "o": [
+      "A buffer",
+      "Reasons supporting the negative decision",
+      "A clear, diplomatic statement of the negative decision",
+      "Weak speaking"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Weak speaking. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "• Needs and appeals • Emotion and logic • Credibility • Semantics Related to? Answers",
+    "o": [
+      "Audience",
+      "Judges",
+      "Advocates",
+      "Business Man"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Audience. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "a favorable reaction?",
+    "o": [
+      "Business message ► Bad news message",
+      "Good news message",
+      "Routine message",
+      "Business messages"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Business messages. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "communication and job communication?",
+    "o": [
+      "Age of audience",
+      "Behavior of audience",
+      "Size of audience",
+      "None of the above"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Behavior of audience. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "your credibility?",
+    "o": [
+      "Naming your sources when you use information from others",
+      "Demonstrating expertise",
+      "Supporting your message with factual evidence",
+      "All of the above"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Supporting your message with factual evidence. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which section of a résumé creates most disagreements among experts about its relative advantages and disadvantages?",
+    "o": [
+      "Skills",
+      "Work experience",
+      "Career objective",
+      "Education"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Work experience. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Revision of seven C’s of effective communication depends upon",
+    "o": [
+      "Completeness, craftiness, confusion, clarity, courtesy, consideration,",
+      "Completeness, conciseness, consideration, concreteness, clarity,",
+      "Conceptual, confidence, confirm, clarity, courtesy, consideration,",
+      "Completeness, conciseness, consideration, concreteness, clarity, courtesy,"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Completeness, conciseness, consideration, concreteness, clarity,. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Collaboration means",
+    "o": [
+      "It is a skill used only for technical purpose",
+      "It occurs some time when organizations roll back their staff",
+      "In many organizations, the final piece of writing is a team effort, with",
+      "None of them"
+    ],
+    "a": 2,
+    "e": "Correct Answer: In many organizations, the final piece of writing is a team effort, with. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Denotation means",
+    "o": [
+      "A direct specific meaning as distinct from an implied or associated idea",
+      "Indirect meaning",
+      "Some vocabulary items which are used only for common purpose d)",
+      "Transmittal letters can be defined as"
+    ],
+    "a": 0,
+    "e": "Correct Answer: A direct specific meaning as distinct from an implied or associated idea. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In Bad News Message ….",
+    "o": [
+      "Your job is to end the message on a more upbeat note",
+      "A logical outcome of the reasons prepare the audience psychologically",
+      "You admit your willingness to complete requirements",
+      "None of them"
+    ],
+    "a": 1,
+    "e": "Correct Answer: A logical outcome of the reasons prepare the audience psychologically. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "makers in an organization?",
+    "o": [
+      "Advisor",
+      "Customer",
+      "Consultant",
+      "Layman"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Advisor. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "of 10 ( Start time: 06:31:43 PM ) Total Marks: 1 How many punctuation styles are usually used in business communication?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Two. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "of 10 ( Start time: 06:34:32 PM ) Total Marks: 1 I cannot understand my neighbour's accent. I wish she would _____.",
+    "o": [
+      "clearer speak more",
+      "clearly speak speak",
+      "more clearly",
+      "speak clearer"
+    ],
+    "a": 2,
+    "e": "Correct Answer: more clearly. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Readers' responses are sharpened by situation.",
+    "o": [
+      "Readers react on a moment-by-moment basis.",
+      "Instead of receiving the message, people interact with the message to create meaning. While",
+      "Responses to a communication are shaped by a total situation surrounding the message. Such",
+      "On job people react to each part of the memo, report or other business communication as"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Readers react on a moment-by-moment basis.. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Reading language they can understand. 5. Learning something that will make their jobs easier.",
+    "o": [
+      "Responsive format, style and organization:",
+      "Origin",
+      "Subject",
+      "Timing"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Responsive format, style and organization:. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "_____________________",
+    "o": [
+      "_____________________________",
+      "Decimal System:",
+      "0. _________________________________",
+      "1. ____________________________"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Decimal System:. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "111. ___________",
+    "o": [
+      "112. ___________",
+      "12. ____________________",
+      "2. _____________________________",
+      "Preparing a Work Plan:"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Preparing a Work Plan:. — Verified from ENG201 (Business & Technical English Writing) solved past papers.",
+    "verified": true
+  }
+];
+window.ENG201_SUBJS = [
+  {
+    "p": 1,
+    "q": "What type of questions is used in both factual information and underlying feelings?",
+    "a": "Which type of sequential number is given to pages in a book or document?",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "What is meant by chronology?",
+    "a": "Which report share one essential characteristic and is written to help decision makers choose between two or more courses of action?",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "A letter or report to a customer from an employer belongs to which kind of communication?",
+    "a": "How can we make visual aids easy to understand?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which question asks for advice?",
+    "a": "Why style guides are widely used in organizations?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which phrase should be used while making a presentation ?",
+    "a": "Which Three types of readers usually exist?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can you make your messages effective?",
+    "a": "Which section of a resume creates most disagreements among experts about its relative advantages and disadvantages?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why important observations, suggestions, or objections should be written?",
+    "a": "Which Three types of readers usually exist?",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Which Three types of readers usually exist?",
+    "a": "To whom usually good will letters are written?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which plan or model is mostly used in business messages?",
+    "a": "When you are writing a routine message, what kind of approach will be used?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which one of these words is not a synonym for \"business\"?",
+    "a": "Ø Capital Ø Enterprise Ø Project Ø Venture",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Which one is not an optional part of a letter?",
+    "a": "Ø Attention line Ø Subject Line Ø Enclosure Ø Salutation",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Where can we apply seven C’s?",
+    "a": "Ø To Non verbal communication Ø To Oral communication Ø To Written communication Ø To written and oral communication",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Why Proposals are written?",
+    "a": "Proposals: In a proposal, identify a specific problem and state how you will solve that problem. Most organizations rely on successful proposal writing for their continued existence. You will most likely spend a major part of your professional life writing proposals.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What are Analytical assignments?",
+    "a": "These assignments are written to analyze any problems such as why a company is having problems in hiring secretaries, low wage, location of office etc.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can we overcome common writing problems in business communication?",
+    "a": "ENG201- Business and Technical English Writing (Session - 2) Time: 120 min Marks: 75",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Question No: 31 What are Proposals?",
+    "a": "In a proposal, identify a specific problem and state how you will solve that problem. Most organizations rely on successful proposal writing for their continued existence. You will most likely spend a major part of your professional life writing proposals Proposal Structure: • Front matter • Body • Introduction • Technical approach",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "What do you know about Hardware Functional Specifications?",
+    "a": "Why do we use Semicolons? Explain ‘Title fly and Title Page’. How Formal Speeches and Presentations can be developed? What is Conventional Superstructure for Instructions and why is it important in Technical English?",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Why do we use Semicolons?",
+    "a": "Explain ‘Title fly and Title Page’. How Formal Speeches and Presentations can be developed? What is Conventional Superstructure for Instructions and why is it important in Technical English? poorly organized structure",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Why are we having trouble hiring secretaries?",
+    "a": "Salaries are too low. What do we pay our secretaries? What do comparable secretaries pay their secretaries? Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Salaries are too low. What do we pay our secretaries?",
+    "a": "What do comparable secretaries pay their secretaries? Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which question is used to ask about residential status?",
+    "a": "Which question asks for advice? ► What would you like to know?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "May I help you in any way?",
+    "a": "style guides are widely used in organizations?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What are Functional Words and which function they perform?",
+    "a": "Functional words include: Conjunctions Prepositions Articles Pronouns Functional words express relationships among content words.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What do you know about ‘Phantom Readers’?",
+    "a": "Phantom Readers In some situations most important readers may be hidden from you. Written communications addressed to one person are used by others. These real but unnamed readers are called phantom readers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define communication and how it occurs in management?",
+    "a": "Discuss product lay out and it process? ENG201- Business and Technical English Writing (Session - 1) Time: 90 min Marks: 90 Student Info",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Discuss product lay out and it process?",
+    "a": "ENG201- Business and Technical English Writing (Session - 1) Time: 90 min Marks: 90 Student Info StudentID:",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How Formal Speeches and Presentations can be developed?",
+    "a": "What is Conventional Superstructure for Instructions and why is it important in Technical English? poorly organized structure Prepaid By Najm-Ul-Hassan",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What do comparable secretaries pay their secretaries?",
+    "a": "Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Show important is pay in influencing secretaries’ job choices?",
+    "a": "Why are we having trouble hiring secretaries?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What are you know about open-ended question?",
+    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” 16 Repeated",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which method is a bottom-up or generative approach to research?",
+    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous”",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "How can we make visual aids easy to understand?",
+    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous”",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Why Visual Aids should be made easy?",
+    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” 39 Answer:",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many elements are found in general superstructure of reports?",
+    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous”",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "There are ways of making an oral communication?",
+    "a": "1. Extempore. 2. Impromptu. 3. Memorization. 4. Reading. 5. Modes of Diliver 6. Delivery Guideline Q.NO.12",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which is an example of an open ended question?",
+    "a": "Solution Open-ended questions are broad and can be answered in detail (e.g. \"What do you think about this product?\"), while closed-ended questions are narrow in focus and usually answered with a single word or a pick from limited multiple-choice options (e.g. \"Are you satisfied with this product?\" → Yes/No/Mostly/Not quite). Q.NO.17 Write a note on correctness principle of communication?",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How will you organize direct requests?",
+    "a": "ANS For organizing direct requests: VU APEX",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Question 26:What are Proposals?",
+    "a": "In a proposal, identify a specific problem and state how you will solve that problem. Most organizations rely on successful proposal writing for their continued existence. You will most likely spend a major part of your professional life writing proposals Proposal Structure: • Front matter • Body • Introduction • Technical approach • Management requirements • Work plan • End matter",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "How is a relationship stated using letters?",
+    "a": "How are values substituted? How are equations manipulated?",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "What is formal document?",
+    "a": "A document that is written in formal style and uses formal language is called a formal document such as circulars, business letters and CVs etc.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can you make your document error free?",
+    "a": "What are Analytical assignments? These assignments are written to analyze any problems such as why a company is having problems in hiring secretaries, low wage, location of office etc.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Which is good advice when writing a memorandum?",
+    "a": "Use a profit style for your colleagues. You can correct verbs, but do not be too informal. Use a formal register and sign: Your’s faithfully. VU",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which ‘transitional word’ is used to indicate ‘cause or reason’?",
+    "a": "Due to Consequently Thus Accordingly A message is a single that serves as: stimuli for a receiver Noise reduction",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What are you writing?",
+    "a": "projects to most reliable engineers. What prompts you to write?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What prompts you to write?",
+    "a": "credibility. What outcome do you desire?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What is Clarity and why is it important?",
+    "a": "2. Clarity Strive for clarity in your writing. Clarity, which refers to ease of understanding, is a special problem in technical and professional writing. pecialized languages, mathematically detailed analyses, and complex conceptual schemes can hen prepared by skilled writers and read by expert ur material by securing following:",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "How can you promote Structural Clarity?",
+    "a": "Table of contents, problem state © Copyright Virtual University of Pakistan 40 Business and Technical English-ENG201 VU © Copyright Virtual University of Pakistan 41 What is meant by ‘Conciseness’ and why is it important?",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "What makes a good report?",
+    "a": "Good reports have three things in common:",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There are how many uses of a question mark?",
+    "a": "yle In 3 ways Question Marks can be used.  2/18/2021 eng201 final term solved subjective papers by - English tenses past papers web development 7/40",
+    "verified": true
+  }
+];

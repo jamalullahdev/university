@@ -1,42 +1,48 @@
 (function () {
-  const path = location.pathname.split('/').pop() || 'index.html';
+  const rawSeg = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/i, '').toLowerCase();
+  const isDash = rawSeg === 'dashboard';
+  const pathKey = rawSeg || 'phases';
+
   const pageNames = {
-    'dashboard.html': 'Dashboard',
-    'phases.html': 'Curriculum Overview & Mind Map',
-    'phase1.html': 'Foundations & 7-Layer OSI',
-    'phase2.html': 'Signals & Channel Limits',
-    'phase3.html': 'Line Coding, PCM & Modulation',
-    'phase4.html': 'Multiplexing, Media & Switching',
-    'phase5.html': 'Error Control, MAC & Devices',
-    'cheatsheet.html': 'Real-Time Cheat Sheet',
-    'glossary.html': 'Glossary (92 Terms)',
-    'test.html': 'Exam Simulator'
+    dashboard: 'Study Dashboard',
+    phases: 'Curriculum Overview & Mind Map',
+    phase1: 'Foundations & 7-Layer OSI',
+    phase2: 'Signals & Channel Limits',
+    phase3: 'Line Coding, PCM & Modulation',
+    phase4: 'Multiplexing, Media & Switching',
+    phase5: 'Error Control, MAC & Devices',
+    cheatsheet: 'Real-Time Cheat Sheet',
+    glossary: 'Glossary (92 Terms)',
+    test: 'Exam Simulator'
   };
 
   const navGroups = [
     {
-      label: 'Overview',
+      label: 'Platform',
+      static: true,
       items: [
-        { href: 'dashboard.html', text: 'Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }
+        { key: '__home__', href: '/', text: 'Home Page', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+        { key: 'dashboard', href: '/dashboard', text: 'Study Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+        { key: '__catalog__', href: '/catalog', text: '18 Courses Catalog', icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>' }
       ]
     },
     {
-      label: 'Full Detailed Study',
+      label: 'CS601 Detailed Study',
       items: [
-        { href: 'phases.html', text: 'Curriculum & Mind Map', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
-        { href: 'phase1.html', text: '1. Foundations & OSI', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>' },
-        { href: 'phase2.html', text: '2. Signals & Limits', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
-        { href: 'phase3.html', text: '3. Coding & Modulation', icon: '<path d="M3 17h4l3-10 4 10 3-6h4"/>' },
-        { href: 'phase4.html', text: '4. Media & Switching', icon: '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h12"/>' },
-        { href: 'phase5.html', text: '5. Error, MAC & Devices', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' }
+        { key: 'phases', href: '/phases', text: 'Curriculum & Mind Map', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+        { key: 'phase1', href: '/phase1', text: '1. Foundations & OSI', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>' },
+        { key: 'phase2', href: '/phase2', text: '2. Signals & Limits', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
+        { key: 'phase3', href: '/phase3', text: '3. Coding & Modulation', icon: '<path d="M3 17h4l3-10 4 10 3-6h4"/>' },
+        { key: 'phase4', href: '/phase4', text: '4. Media & Switching', icon: '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h12"/>' },
+        { key: 'phase5', href: '/phase5', text: '5. Error, MAC & Devices', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' }
       ]
     },
     {
-      label: 'Revision & Practice',
+      label: 'CS601 Revision & Exam',
       items: [
-        { href: 'cheatsheet.html', text: 'Cheat Sheet', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-        { href: 'glossary.html', text: 'Glossary (92)', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
-        { href: 'test.html', text: 'Exam Simulator', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' }
+        { key: 'cheatsheet', href: '/cheatsheet', text: 'Cheat Sheet', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+        { key: 'glossary', href: '/glossary', text: 'Glossary (92)', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
+        { key: 'test', href: '/test', text: 'Exam Simulator', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' }
       ]
     }
   ];
@@ -55,11 +61,11 @@
     const iconLight = document.createElement('link');
     iconLight.rel = 'icon';
     iconLight.media = '(prefers-color-scheme: light)';
-    iconLight.href = 'assets/logo-light.png';
+    iconLight.href = '/assets/logo-light.png';
     const iconDark = document.createElement('link');
     iconDark.rel = 'icon';
     iconDark.media = '(prefers-color-scheme: dark)';
-    iconDark.href = 'assets/logo-dark.jpg';
+    iconDark.href = '/assets/logo-dark.jpg';
     head.appendChild(iconLight);
     head.appendChild(iconDark);
   }
@@ -67,21 +73,21 @@
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   let sideHTML = `
-    <a class="brand" href="dashboard.html">
-      <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-      <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
+    <a class="brand" href="/">
+      <img class="brand-logo brand-logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
+      <img class="brand-logo brand-logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
       <span class="brand-text">VU <span>PrepHub</span></span>
     </a>`;
+
   navGroups.forEach((g, idx) => {
-    const hasActive = g.items.some(it => path === it.href);
+    const hasActive = g.items.some(it => pathKey === it.key);
     const savedState = localStorage.getItem('vu_nav_group_' + idx);
     const isCollapsed = savedState === '1' && !hasActive;
-    const isOverview = g.label === 'Overview';
 
-    if (isOverview) {
+    if (g.static) {
       sideHTML += `<div class="nav-section-label">${g.label}</div>`;
       g.items.forEach(it => {
-        const isActive = path === it.href;
+        const isActive = pathKey === it.key;
         sideHTML += `
           <a class="side-link ${isActive ? 'active' : ''}" href="${it.href}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
@@ -99,7 +105,7 @@
         </button>
         <div class="nav-group-items">`;
     g.items.forEach(it => {
-      const isActive = path === it.href;
+      const isActive = pathKey === it.key;
       sideHTML += `
         <a class="side-link ${isActive ? 'active' : ''}" href="${it.href}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
@@ -108,7 +114,8 @@
     });
     sideHTML += `</div></div>`;
   });
-  sideHTML += `<div class="sidebar-foot"><span class="sidebar-foot-text">CS601 · Data Communication</span></div>`;
+
+  sideHTML += `<div class="sidebar-foot"><span class="sidebar-foot-text">${isDash ? 'VU PrepHub · All 18 Courses' : 'CS601 · Data Communication'}</span></div>`;
   sidebar.innerHTML = sideHTML;
 
   sidebar.querySelectorAll('.nav-section-toggle').forEach(btn => {
@@ -124,22 +131,27 @@
   const mainArea = document.createElement('div');
   mainArea.className = 'main-area';
 
+  const crumbHtml = isDash
+    ? `VU PrepHub &nbsp;/&nbsp; Platform &nbsp;/&nbsp; <strong>Study Dashboard</strong>`
+    : `VU PrepHub &nbsp;/&nbsp; CS601 &nbsp;/&nbsp; <strong>${pageNames[pathKey] || 'Study'}</strong>`;
+
   const topbar = document.createElement('header');
   topbar.className = 'topbar';
   topbar.innerHTML = `
     <div class="topbar-left">
-      <button class="collapse-btn" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">
+      <button type="button" class="collapse-btn" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
       </button>
-      <div class="breadcrumbs">VU PrepHub &nbsp;/&nbsp; CS601 &nbsp;/&nbsp; <strong>${pageNames[path] || 'Study'}</strong></div>
+      <div class="breadcrumbs">${crumbHtml}</div>
     </div>
     <div class="topbar-right">
-      <div class="topbar-meta">Midterm · 50 Min Exam</div>
-      <div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>CS601</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div><button type="button" class="ai-agent-btn" id="openAiAgentBtn">
+      <div class="topbar-meta">${isDash ? '18 VU Courses' : 'CS601 · Official Syllabus'}</div>
+      <div class="course-sw-wrap" id="courseSwWrap"><button type="button" class="course-sw-btn" id="courseSwBtn"><span>${isDash ? 'Courses' : 'CS601'}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button><div class="course-sw-menu" id="courseSwMenu"></div></div>
+      <button type="button" class="ai-agent-btn" id="openAiAgentBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
         <span>AI Agent</span>
       </button>
-      <a class="auth-btn" href="login.html" id="openAuthBtn" style="text-decoration:none;">Account</a>
+      <button type="button" class="auth-btn" id="openAuthBtn">Sign In</button>
     </div>
   `;
 
@@ -151,7 +163,6 @@
   shell.appendChild(mainArea);
   document.body.prepend(shell);
 
-  // Side AI Agent Coming Soon Drawer
   const aiBackdrop = document.createElement('div');
   aiBackdrop.id = 'vuAiDrawer';
   aiBackdrop.className = 'ai-drawer-backdrop';
@@ -184,14 +195,15 @@
   document.getElementById('aiCloseBtn').addEventListener('click', () => aiBackdrop.classList.remove('open'));
   aiBackdrop.addEventListener('click', e => { if (e.target === aiBackdrop) aiBackdrop.classList.remove('open'); });
 
-  if (!document.querySelector('script[src="firebase-auth.js"]')) {
+  if (!document.querySelector('script[src*="firebase-auth.js"]')) {
     const authScript = document.createElement('script');
     authScript.type = 'module';
-    authScript.src = 'firebase-auth.js';
+    authScript.src = '/firebase-auth.js?v=7';
     document.body.appendChild(authScript);
   }
 
-  document.getElementById('sidebarToggle').addEventListener('click', () => {
+  document.getElementById('sidebarToggle').addEventListener('click', e => {
+    e.stopPropagation();
     if (window.innerWidth <= 900) {
       shell.classList.toggle('mobile-open');
     } else {
@@ -200,13 +212,38 @@
     }
   });
 
-  const swList = [{"c": "CS601", "t": "Data Communication", "h": "phases.html"}, {"c": "CS401", "t": "Computer Architecture", "h": "courses/cs401/phases.html"}, {"c": "CS411", "t": "Visual Programming", "h": "courses/cs411/phases.html"}, {"c": "CS501", "t": "Adv. Computer Arch", "h": "courses/cs501/phases.html"}, {"c": "CS101", "t": "Intro to Computing", "h": "courses/cs101/phases.html"}, {"c": "CS201", "t": "Intro to Programming", "h": "courses/cs201/phases.html"}, {"c": "CS301", "t": "Data Structures", "h": "courses/cs301/phases.html"}, {"c": "CS302", "t": "Digital Logic Design", "h": "courses/cs302/phases.html"}, {"c": "CS304", "t": "Object Oriented Prog", "h": "courses/cs304/phases.html"}, {"c": "CS403", "t": "Database Systems", "h": "courses/cs403/phases.html"}, {"c": "CS604", "t": "Operating Systems", "h": "courses/cs604/phases.html"}, {"c": "CS610", "t": "Computer Networks", "h": "courses/cs610/phases.html"}, {"c": "ENG101", "t": "English Comprehension", "h": "courses/eng101/phases.html"}, {"c": "ENG201", "t": "Tech English Writing", "h": "courses/eng201/phases.html"}, {"c": "MTH101", "t": "Calculus & Analyt. Geom", "h": "courses/mth101/phases.html"}, {"c": "MGT101", "t": "Financial Accounting", "h": "courses/mgt101/phases.html"}, {"c": "PAK301", "t": "Pakistan Studies", "h": "courses/pak301/phases.html"}, {"c": "ISL202", "t": "Islamic Studies", "h": "courses/isl202/phases.html"}];
+  mainArea.addEventListener('click', () => {
+    if (window.innerWidth <= 900 && shell.classList.contains('mobile-open')) {
+      shell.classList.remove('mobile-open');
+    }
+  });
+
+  const swList = [
+    { c: 'CS601', t: 'Data Communication', h: '/phases' },
+    { c: 'CS401', t: 'Computer Architecture', h: '/courses/cs401/phases' },
+    { c: 'CS411', t: 'Visual Programming', h: '/courses/cs411/phases' },
+    { c: 'CS501', t: 'Advanced Computer Arch', h: '/courses/cs501/phases' },
+    { c: 'CS101', t: 'Intro to Computing', h: '/courses/cs101/phases' },
+    { c: 'CS201', t: 'Intro to Programming', h: '/courses/cs201/phases' },
+    { c: 'CS301', t: 'Data Structures', h: '/courses/cs301/phases' },
+    { c: 'CS302', t: 'Digital Logic Design', h: '/courses/cs302/phases' },
+    { c: 'CS304', t: 'Object Oriented Prog', h: '/courses/cs304/phases' },
+    { c: 'CS403', t: 'Database Systems', h: '/courses/cs403/phases' },
+    { c: 'CS604', t: 'Operating Systems', h: '/courses/cs604/phases' },
+    { c: 'CS610', t: 'Computer Networks', h: '/courses/cs610/phases' },
+    { c: 'ENG101', t: 'English Comprehension', h: '/courses/eng101/phases' },
+    { c: 'ENG201', t: 'Tech English Writing', h: '/courses/eng201/phases' },
+    { c: 'MTH101', t: 'Calculus & Analyt. Geom', h: '/courses/mth101/phases' },
+    { c: 'MGT101', t: 'Financial Accounting', h: '/courses/mgt101/phases' },
+    { c: 'PAK301', t: 'Pakistan Studies', h: '/courses/pak301/phases' },
+    { c: 'ISL202', t: 'Islamic Studies', h: '/courses/isl202/phases' }
+  ];
   const swWrap = document.getElementById('courseSwWrap');
   const swMenu = document.getElementById('courseSwMenu');
   if (swWrap && swMenu) {
     swList.forEach(x => {
       const a = document.createElement('a');
-      a.className = 'course-sw-item' + (x.c === 'CS601' ? ' active' : '');
+      a.className = 'course-sw-item' + (!isDash && x.c === 'CS601' ? ' active' : '');
       a.href = x.h;
       a.innerHTML = `<span>${x.c}</span><small>${x.t}</small>`;
       swMenu.appendChild(a);
@@ -217,4 +254,12 @@
     });
     document.addEventListener('click', () => swWrap.classList.remove('open'));
   }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      shell.classList.remove('mobile-open');
+      aiBackdrop.classList.remove('open');
+      if (swWrap) swWrap.classList.remove('open');
+    }
+  });
 })();

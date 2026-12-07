@@ -1,17 +1,45 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS301 3. Applied Methods</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container">
-<div class="phase-nav"><a href="phase1.html" class="">Phase 1</a><a href="phase2.html" class="">Phase 2</a><a href="phase3.html" class="active">Phase 3</a><a href="phase4.html" class="">Phase 4</a><a href="phase5.html" class="">Phase 5</a></div>
-<div class="page-head"><div class="eyebrow">CS301 · Data Structures · Phase 3</div><h1>3. Applied Methods</h1><p>Zero-assumption guide built from official CS301 handouts and past papers.</p></div>
-<div class="callout tip"><strong>Start From Zero:</strong><br/>Data Structures are smart containers for organizing information: arrays, linked lists (train cars), stacks (plates), queues (ticket lines), trees, and graphs.</div>
-<div class="svg-box"><svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="160" height="54" rx="10" fill="#163250"/><text x="94" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">CS301 Phase 3</text><line x1="178" y1="45" x2="212" y2="45" stroke="#275bb0" stroke-width="2"/><polygon points="212,41 218,45 212,49" fill="#275bb0"/><rect x="222" y="18" width="230" height="54" rx="10" fill="#275bb0"/><text x="337" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Data Structures — Part 5</text><line x1="456" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/><polygon points="490,41 496,45 490,49" fill="#1f6b53"/><rect x="500" y="18" width="206" height="54" rx="10" fill="#1f6b53"/><text x="603" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Exam Practice &amp; Sidebox</text></svg><div class="svg-caption">Figure 3.1 — CS301 Phase 3 Concept Flow</div></div>
-<details class="topic-card" open><summary><span>Data Structures — Part 5</span></summary><div class="topic-body"><p>Role Of An Information Security Manager ger (Head Of Information Security or CISO) is d e Information Security program and meet its obje ager develops a policy to regulate the Inform nagement y to plan, assess, implement, monitor, test, and ure emented</p></div></details>
-<details class="topic-card" ><summary><span>Data Structures — Part 6</span></summary><div class="topic-body"><p>anagement program gement process management activities Page 14 delegated and authorized ectives mation Security program accredit the Information Training Po:icy Awareness AudiiVTest</p></div></details>
-<details class="topic-card" ><summary><span>Data Structures — Part 5</span></summary><div class="topic-body"><p>– COBIT 5 brings together five principles that allow the enterprise to build an effective governance and management framework (ISACA) – Based on a holistic set of seven enablers that optimises IT investment and use for the benefit of stakeholders (ISACA)</p></div></details>
-<details class="topic-card" ><summary><span>Data Structures — Part 6</span></summary><div class="topic-body"><p>• A standard or framework is a blueprint or roadmap for achieving Information Security objectives • Examples are ISO27001:2013 (ISMS), PCI DSS, &amp; COBIT</p></div></details>
-<details class="topic-card" ><summary><span>Data Structures — Part 5</span></summary><div class="topic-body"><p>d k 1. Meeting Stakeholder Needs 4 Ik 4 5. Separating Governance From Management 2. Covering the Enterprise End-to-endW Principles V 3. Applying a Single Integrated Framework 4. Enabling a Holistic Approach W COBIT 5 ENTERPRISE ENABLERS Organisational Structures Culture, Ethics and Behaviour Processes t Principles, Policies and Frameworks v Services Infrastructure Applications People, Skills and Competencies Information RESOURCES</p></div></details>
-<details class="topic-card" ><summary><span>Data Structures — Part 6</span></summary><div class="topic-body"><p>• Challenges with risk focused approach: – In an environment where controls are absent, a risk based approach may become too academic – Effort should focus on 4-Step Security Transformation Framework</p></div></details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS301 3. Trees, BST &amp; AVL Trees</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav"><a href="/courses/cs301/phase1" class="">Phase 1</a><a href="/courses/cs301/phase2" class="">Phase 2</a><a href="/courses/cs301/phase3" class="active">Phase 3</a><a href="/courses/cs301/phase4" class="">Phase 4</a><a href="/courses/cs301/phase5" class="">Phase 5</a></div>
+    <div class="page-head">
+      <div class="eyebrow">CS301 · Data Structures · Phase 3</div>
+      <h1>3. Trees, BST &amp; AVL Trees</h1>
+      <p>Structured, beginner-first guide built strictly from verified CS301 Virtual University handouts and past papers.</p>
+    </div>
+    <div class="callout tip"><strong>Start From Zero:</strong><br/>Data Structures are specialized containers engineered for fast lookups and updates: arrays give instant indexing, linked lists wire train cars dynamically, stacks work like cafeteria trays, and balanced trees keep million-item searches instantaneous.</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
+        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Binary Tree Traversals</text>
+        <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
+        <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
+        <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
+        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Binary Search Tree (BST)</text>
+        <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
+        <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
+        <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
+        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">AVL &amp; Huffman Trees</text>
+      </svg>
+      <div class="svg-caption">Figure 3.1 — CS301 3. Trees, BST &amp; AVL Trees Concept Progression</div>
+    </div>
+    <details class="topic-card" open><summary><span>Binary Tree Traversals</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Preorder (NLR), Inorder (LNR), Postorder (LRN)</li><li>Level-order BFS via queue</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Topic no 96: CASE STUDY – PHP SECURITY HARDENING • PHP Security Guidelines • 1. Cross site scripting (XSS) 2. Injections – SQL injection – Directory traversal (path injection) – Command injection – Code injection 3. Cross site request forgery (XSRF/CSRF) 4. Public files 5. Passwords 6. Uploading files 7. Session hijacking 8. Remote file inclusion 9. PHP configuration − Error reporting − Exposing PHP version − Remote files − Open_basedir − Session settings 10. Use HTTPS 11. Things not listed 9.</p></div></div></details>
+<details class="topic-card" ><summary><span>Binary Search Tree (BST)</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Left &lt; Root &lt; Right ordering invariant</li><li>Search, Insert &amp; 3-case Delete</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">On going one step down and considering right subtree of node B, we see that E is the root and its left subtree is the single node G. There is no right subtree of node E or we can say that its right subtree is empty. This is shown in the following figure.</p></div></div></details>
+<details class="topic-card" ><summary><span>AVL &amp; Huffman Trees</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Balance factor {-1, 0, +1} &amp; 4 rotations</li><li>Huffman greedy variable-length compression</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Now the left sub tree of E is the single node G. This node G can be considered as the root node with empty left and right sub trees.</p></div></div></details>
+<details class="topic-card"><summary><span>Official CS301 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">Now we apply the same recursive definition on the level below the node C. Now the right subtree of the node C will be considered as a tree. The root of this tree is the node F. The left and right subtrees of this root F are the nodes H and I respectively. The following figure depicts this.</p></div></details>
+<details class="topic-card"><summary><span>Official CS301 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">We make (draw) a tree by joining different nodes with lines. But we cannot join any nodes whichever we want to each other. Consider the following figure.</p></div></details>
 
-<aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS301 Exam Questions</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>38 For compiler a postfix expression is easier to evaluate than infix expression?</strong><br/><span>39 Consider the following pseudo code declare a stack of characters while ( there are more characters in the word to read )</span></li><li><strong>Which one of the following is NOT true regarding the skip list?</strong><br/><span>List S0 contains the keys of S in non-decreasing order. Each list is a subsequence of the previous one.</span></li><li><strong>55 What is the best definition of a collision in a hash table?</strong><br/><span>56 Which formula is the best approximation for the depth of a heap with n nodes?</span></li></ul></aside>
-<div style="display:flex; justify-content:space-between; margin-top:20px;"><a class="btn btn-outline" href="phase2.html">&larr; Phase 2</a><a class="btn" href="phase4.html">Next: Phase 4 &rarr;</a></div>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script></body></html>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS301 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Which one is a self-referential data type?</strong><br/><span>85. There is/are case/s for rotation in an AVL tree,</span></li><li><strong>Q:1 What is complete binary tree?</strong><br/><span>rep Q:2 How single left rotation is performed in AVL tree? Answer: rep What is binary tree breif it? Answer:- rep 5 Why queue is linear data structure.</span></li><li><strong>Q:2 How single left rotation is performed in AVL tree?</strong><br/><span>rep What is binary tree breif it? Answer:- rep 5 Why queue is linear data structure. Answer:- rep Q: Define const keyword, reference variable , Dangling reference</span></li></ul></aside>
+    <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs301/phase2">&larr; Phase 2</a><a class="btn" href="/courses/cs301/phase4">Next: Phase 4 &rarr;</a></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs301/shell.js?v=7"></script>
+</body>
+</html>

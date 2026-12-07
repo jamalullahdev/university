@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — Curriculum Overview &amp; NotebookLM Mind Map</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
 </head>
 <body>
   <main class="container">
@@ -25,13 +25,19 @@
               <button type="button" class="mm-btn primary" id="mmExpandAll">Expand All (4 Levels)</button>
               <button type="button" class="mm-btn" id="mmLevel2">Expand to Topics</button>
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
-              <a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a>
+              <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
+              <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
+              <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
+              <a class="open-pill" href="/cheatsheet">Cheat Sheet &rarr;</a>
             </div>
           </div>
           <div class="mm-canvas" id="nlmCanvas">
-            <div class="nlm-stage" id="nlmStage">
-              <svg class="nlm-svg" id="nlmSvg"></svg>
-              <div id="nlmTree"></div>
+            <div class="nlm-zoom-outer" id="nlmZoomOuter">
+              <div class="nlm-stage" id="nlmStage">
+                <svg class="nlm-svg" id="nlmSvg"></svg>
+                <div id="nlmTree"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -48,7 +54,7 @@
       <summary><span>1. Foundations, Topologies &amp; 7-Layer OSI</span></summary>
       <div class="topic-body">
         <p style="color:var(--muted); margin-top:0;">Postal-letter analogy from zero, 5 components, S-S-T rules, topologies, 4 levels of addressing, and 7-layer OSI encapsulation.</p>
-        <a class="open-pill" href="phase1.html">Open Phase 1 &rarr;</a>
+        <a class="open-pill" href="/phase1">Open Phase 1 &rarr;</a>
       </div>
     </details>
 
@@ -56,7 +62,7 @@
       <summary><span>2. Signals, Impairments &amp; Channel Limits</span></summary>
       <div class="topic-body">
         <p style="color:var(--muted); margin-top:0;">Data vs. signals, sine waves, wavelength &amp; channel, A-D-N impairments, Nyquist &amp; Shannon limits, latency &amp; impacted bits.</p>
-        <a class="open-pill" href="phase2.html">Open Phase 2 &rarr;</a>
+        <a class="open-pill" href="/phase2">Open Phase 2 &rarr;</a>
       </div>
     </details>
 
@@ -64,7 +70,7 @@
       <summary><span>3. Line Coding, PCM &amp; Carrier Modulation</span></summary>
       <div class="topic-body">
         <p style="color:var(--muted); margin-top:0;">Unipolar/Polar/Bipolar/NRZ decoded from zero, 4B/5B, B8ZS/HDB3, PCM sampling &amp; quantization, RS-232/Null Modem, ASK/FSK/PSK/QAM.</p>
-        <a class="open-pill" href="phase3.html">Open Phase 3 &rarr;</a>
+        <a class="open-pill" href="/phase3">Open Phase 3 &rarr;</a>
       </div>
     </details>
 
@@ -72,7 +78,7 @@
       <summary><span>4. Multiplexing, Media &amp; Network Switching</span></summary>
       <div class="topic-body">
         <p style="color:var(--muted); margin-top:0;">Highway analogy, FDM/WDM/TDM, FHSS/DSSS, Twisted-Pair/Coax/Fiber Snell's Law, Circuit vs. Datagram vs. Virtual-Circuit switching.</p>
-        <a class="open-pill" href="phase4.html">Open Phase 4 &rarr;</a>
+        <a class="open-pill" href="/phase4">Open Phase 4 &rarr;</a>
       </div>
     </details>
 
@@ -80,13 +86,13 @@
       <summary><span>5. Error Control, MAC, Ethernet &amp; Devices</span></summary>
       <div class="topic-body">
         <p style="color:var(--muted); margin-top:0;">Hamming distance, Parity/CRC, 802.3 frame, ALOHA/CSMA persistence, Wi-Fi/SONET/ADSL, Hub/Switch/Router/Gateway &amp; Intra/Inter-LATA.</p>
-        <a class="open-pill" href="phase5.html">Open Phase 5 &rarr;</a>
+        <a class="open-pill" href="/phase5">Open Phase 5 &rarr;</a>
       </div>
     </details>
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="shell.js"></script>
+  <script src="/shell.js?v=7"></script>
   <script>
     (function () {
       const mindData = {
@@ -94,7 +100,7 @@
         open: true,
         children: [
           {
-            label: '1. Foundations & OSI', href: 'phase1.html', open: true,
+            label: '1. Foundations & OSI', href: '/phase1', open: true,
             children: [
               {
                 label: 'Components & Flow', open: true,
@@ -122,7 +128,7 @@
             ]
           },
           {
-            label: '2. Signals & Limits', href: 'phase2.html', open: false,
+            label: '2. Signals & Limits', href: '/phase2', open: false,
             children: [
               {
                 label: 'Data vs Signals', open: false,
@@ -148,7 +154,7 @@
             ]
           },
           {
-            label: '3. Coding & Modulation', href: 'phase3.html', open: false,
+            label: '3. Coding & Modulation', href: '/phase3', open: false,
             children: [
               {
                 label: 'Line Coding', open: false,
@@ -175,7 +181,7 @@
             ]
           },
           {
-            label: '4. MUX, Media & Switch', href: 'phase4.html', open: false,
+            label: '4. MUX, Media & Switch', href: '/phase4', open: false,
             children: [
               {
                 label: 'Multiplexing', open: false,
@@ -202,7 +208,7 @@
             ]
           },
           {
-            label: '5. Error, MAC & Devices', href: 'phase5.html', open: false,
+            label: '5. Error, MAC & Devices', href: '/phase5', open: false,
             children: [
               {
                 label: 'Error & Framing', open: false,
@@ -233,6 +239,10 @@
       const treeEl = document.getElementById('nlmTree');
       const svgEl = document.getElementById('nlmSvg');
       const stageEl = document.getElementById('nlmStage');
+      const canvasEl = document.getElementById('nlmCanvas');
+      const zoomOuter = document.getElementById('nlmZoomOuter');
+      const zoomPctEl = document.getElementById('mmZoomPct');
+      let curZoom = 1;
 
       function buildNode(node, level) {
         const row = document.createElement('div');
@@ -282,7 +292,14 @@
         return row;
       }
 
+      function syncOuterSize() {
+        if (!zoomOuter) return;
+        zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
+        zoomOuter.style.height = curZoom === 1 ? '' : Math.ceil(stageEl.scrollHeight * curZoom) + 'px';
+      }
+
       function drawConnectors() {
+        syncOuterSize();
         svgEl.innerHTML = '';
         const stageRect = stageEl.getBoundingClientRect();
         svgEl.setAttribute('width', stageEl.scrollWidth);
@@ -295,13 +312,13 @@
           if (!parentPill || !childUl) return;
 
           const pRect = parentPill.getBoundingClientRect();
-          const x1 = pRect.right - stageRect.left;
-          const y1 = pRect.top + pRect.height / 2 - stageRect.top;
+          const x1 = (pRect.right - stageRect.left) / curZoom;
+          const y1 = (pRect.top + pRect.height / 2 - stageRect.top) / curZoom;
 
           childUl.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cPill => {
             const cRect = cPill.getBoundingClientRect();
-            const x2 = cRect.left - stageRect.left;
-            const y2 = cRect.top + cRect.height / 2 - stageRect.top;
+            const x2 = (cRect.left - stageRect.left) / curZoom;
+            const y2 = (cRect.top + cRect.height / 2 - stageRect.top) / curZoom;
             const cx = (x1 + x2) / 2;
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
@@ -311,6 +328,13 @@
             svgEl.appendChild(path);
           });
         });
+      }
+
+      function applyZoom(z) {
+        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
+        if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
+        requestAnimationFrame(drawConnectors);
       }
 
       function renderMindMap() {
@@ -328,7 +352,14 @@
 
       document.getElementById('mmExpandAll').addEventListener('click', () => { setDepth(mindData, 0, 5); renderMindMap(); });
       document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
-      document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); renderMindMap(); });
+      document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
+      document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
+      document.getElementById('mmZoomFit').addEventListener('click', () => {
+        const natW = stageEl.scrollWidth;
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
+        applyZoom(natW > availW ? availW / natW : 1);
+      });
       window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
 
       renderMindMap();

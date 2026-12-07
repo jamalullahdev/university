@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS401 Exam Simulator</title>
-  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
   <style>
     .sim-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
     @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
@@ -23,7 +23,7 @@
         <h1>CS401 Exam Simulator</h1>
         <p>Train on 159 verified past-paper MCQs and 120 subjective questions with flexible timer presets or full open practice.</p>
       </div>
-      <div class="panel" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+      <div class="panel sim-timer-card" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
         <div>
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Timer</span>
@@ -104,7 +104,7 @@
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="questions_data.js"></script>
+  <script src="/courses/cs401/questions_data.js?v=7"></script>
   <script>
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.addEventListener('click', () => {
@@ -132,6 +132,12 @@
     document.getElementById('timerReset').addEventListener('click', () => { clearInterval(timerInt); timerInt = null; secs = TOTAL_SECS; tBtn.textContent = TOTAL_SECS === 0 ? 'Untimed' : 'Start'; updateTimerUI(); });
 
     const allMcqs = window.CS401_MCQS || [], allSubjs = window.CS401_SUBJS || [];
+    const introP = document.querySelector('.page-head p');
+    if (introP) introP.textContent = `Train on ${allMcqs.length} verified past-paper MCQs and ${allSubjs.length} subjective questions with flexible timer presets or full open practice.`;
+    document.getElementById('practiceTabBtn').textContent = `Full Practice Bank (${allMcqs.length} MCQs)`;
+    document.getElementById('subjTabBtn').textContent = `Subjective Bank (${allSubjs.length})`;
+    const mcqInp = document.getElementById('mcqSearch');
+    if (mcqInp) mcqInp.placeholder = `Search inside ${allMcqs.length} CS401 MCQs...`;
     function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
     let simPaper = [], simAns = {}, simFlags = {}, simIdx = 0, simSubmitted = false;
@@ -171,6 +177,7 @@
       let score = 0; simPaper.forEach((m, i) => { if (simAns[i] === m.a) score++; });
       simReport.innerHTML = `<div class="card"><h2>Exam Result: ${score} / ${simPaper.length} (${Math.round(score / simPaper.length * 100)}%)</h2></div>`;
       renderSim();
+      simReport.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     document.getElementById('newSim').addEventListener('click', startNewSim);
     startNewSim();
@@ -225,6 +232,6 @@
     subjSearch.addEventListener('input', debounce(renderSubjs, 120));
     renderSubjs();
   </script>
-  <script src="shell.js"></script>
+  <script src="/courses/cs401/shell.js?v=7"></script>
 </body>
 </html>

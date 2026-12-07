@@ -90,6 +90,7 @@ function ensureModal() {
         </div>
         <div class="auth-msg" id="authMsg" style="display:none;"></div>
         <button type="submit" class="btn" id="authSubmitBtn" style="width:100%; justify-content:center; margin-top:6px;">Sign In</button>
+        <a class="btn btn-outline" href="/login" style="width:100%; justify-content:center; margin-top:10px;">3-Step Enrollment &amp; Courses</a>
       </form>
       <div id="authSignedInBox" style="display:none;">
         <p class="auth-user-line">Signed in as <strong id="authUserEmail"></strong></p>
@@ -98,6 +99,7 @@ function ensureModal() {
           <button type="button" class="btn btn-outline" id="authResendBtn" style="display:none;">Resend Verification Email</button>
           <button type="button" class="btn" id="authSignOutBtn">Sign Out</button>
         </div>
+        <a class="btn btn-outline" href="/login" style="width:100%; justify-content:center; margin-top:10px;">3-Step Enrollment &amp; Courses</a>
       </div>
     </div>
   `;
@@ -148,6 +150,7 @@ function ensureModal() {
 
   document.getElementById("authCloseBtn").addEventListener("click", () => wrap.classList.remove("open"));
   wrap.addEventListener("click", e => { if (e.target === wrap) wrap.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") wrap.classList.remove("open"); });
 
   let lastSubmitTs = 0;
   formEl.addEventListener("submit", async e => {

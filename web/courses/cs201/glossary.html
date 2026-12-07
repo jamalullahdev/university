@@ -1,2 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS201 Glossary</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container"><div class="page-head"><div class="eyebrow">CS201 · Concept Dictionary</div><h1>CS201 Glossary</h1><p>Click any term to expand its definition.</p></div><input type="text" id="glSearch" class="search-input" placeholder="Search CS201 term..." /><div id="glList"></div></main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script><script>const terms=[["Introduction, Software Categories / History of C / IDE, Starting to C, Expressions and Operators, Decisions, Repetition Structures, Loops and Operators, Switch Statement, Functions, Arrays, Pointers, Strings, String Manipulation Functions, File Handling, Structures, Bit Manipulation, Pre-processor Directives and Macros, Dynamic Memory Allocation using C, Structured Programming, Classes and Objects, Memory Allocation in C++, Friend Functions, Reference Data Type, Arrays of Objects, Streams, Stream Manipulation, Overloading Insertion and Extraction Operators, User Defined Manipulators, Copy Constructor & Assignment Operator, Template Functions, Template Classes", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 2", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 3", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 4", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 5", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 6", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 7", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 8", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 9", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."], ["Introduction to Programming \u2014 Part 10", "Official CS201 (Introduction to Programming) syllabus concept covered in detail across the CS201 study phases and verified past papers."]];const gl=document.getElementById('glList'),gi=document.getElementById('glSearch');function rg(){const q=gi.value.trim().toLowerCase();gl.innerHTML='';terms.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q)).forEach(([t,d])=>{const det=document.createElement('details');det.className='faq-item';det.innerHTML=`<summary><span>${t}</span></summary><div class="faq-body">${d}</div>`;gl.appendChild(det);});}gi.addEventListener('input',rg);rg();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS201 Glossary (15 Terms)</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS201 · Concept Dictionary</div>
+      <h1>CS201 Collapsible Glossary</h1>
+      <p>Click any term heading below to expand its exact Introduction to Programming definition.</p>
+    </div>
+    <div class="panel" style="margin-bottom:18px;">
+      <input type="text" id="glSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search CS201 terms..." />
+      <small id="glCount" style="color:var(--muted);"></small>
+    </div>
+    <div id="glList"></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs201/shell.js?v=7"></script>
+  <script>
+    const terms = [["Array", "Contiguous fixed-size collection of elements of identical data type indexed from 0."], ["Call by Reference", "Passing an argument's address so changes inside the function modify the caller's original variable."], ["Constructor", "Special class method automatically invoked when an object is created to initialize members."], ["Copy Constructor", "Constructor taking a const reference to an object of the same class (MyClass(const MyClass&)), essential for deep copying."], ["Dereference Operator (*)", "Unary operator accessing the value stored at the memory address held by a pointer."], ["Destructor", "Special method (~ClassName) invoked automatically when an object goes out of scope to release resources."], ["Dynamic Memory Allocation", "Allocating memory on the heap at runtime via new/malloc and freeing it with delete/free."], ["Friend Function", "Non-member function granted access to private and protected members of a class."], ["Null Character ('\\0')", "Terminator byte marking the end of a C-style character string."], ["Operator Overloading", "Giving user-defined meanings to C++ operators (+, <<, ==) when applied to class objects."], ["Pointer", "Variable whose value is the memory address of another variable."], ["Preprocessor Directive", "Instruction starting with # (#include, #define) processed before compilation."], ["Static Variable", "Variable retaining its value between function calls or shared across all class instances."], ["Structure (struct)", "Composite data type grouping variables of possibly different types under one name."], ["Template", "C++ blueprint allowing generic functions and classes to work with any data type <T>."]];
+    const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');
+    function rg() {
+      const q = gi.value.trim().toLowerCase();
+      gl.innerHTML = '';
+      const ls = terms.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+      gc.textContent = `Showing ${ls.length} of ${terms.length} key terms`;
+      ls.forEach(([t, d]) => {
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        const sum = document.createElement('summary');
+        const sp = document.createElement('span'); sp.textContent = t; sum.appendChild(sp);
+        const bd = document.createElement('div'); bd.className = 'faq-body'; bd.textContent = d;
+        det.appendChild(sum); det.appendChild(bd);
+        gl.appendChild(det);
+      });
+    }
+    gi.addEventListener('input', rg);
+    rg();
+  </script>
+</body>
+</html>

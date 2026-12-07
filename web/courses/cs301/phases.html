@@ -1,5 +1,156 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS301 Curriculum &amp; Mind Map</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container"><div class="page-head"><div class="eyebrow">CS301 · Data Structures</div><h1>CS301 Curriculum &amp; Branched Mind Map</h1><p>Click any node to expand or collapse sub-branches, or open any Phase directly.</p></div>
-<details class="topic-card" open><summary><span>Interactive CS301 Branched Mind Map</span></summary><div class="topic-body" style="padding:0;"><div class="mm-panel" style="border:0; box-shadow:none; margin:0;"><div class="mm-panel-head"><h2>CS301 Concept Tree</h2><div class="mm-toolbar"><button type="button" class="mm-btn primary" id="mmExpandAll">Expand All</button><button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button><a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a></div></div><div class="mm-canvas"><div class="nlm-stage" id="nlmStage"><svg class="nlm-svg" id="nlmSvg"></svg><div id="nlmTree"></div></div></div></div></div></details>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script>
-<script>(function(){const d={"label": "CS301 \u00b7 Data Structures", "open": true, "children": [{"label": "1. Core Foundations", "href": "phase1.html", "open": true, "children": [{"label": "Introduction, the Array data type,", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}, {"label": "Data Structures \u2014 Part 2", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}]}, {"label": "2. Core Mechanics", "href": "phase2.html", "open": false, "children": [{"label": "Data Structures \u2014 Part 3", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}, {"label": "Data Structures \u2014 Part 4", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}]}, {"label": "3. Applied Methods", "href": "phase3.html", "open": false, "children": [{"label": "Data Structures \u2014 Part 5", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}, {"label": "Data Structures \u2014 Part 6", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}]}, {"label": "4. Deep Architecture", "href": "phase4.html", "open": false, "children": [{"label": "Data Structures \u2014 Part 7", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}, {"label": "Data Structures \u2014 Part 8", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}]}, {"label": "5. Exam Mastery", "href": "phase5.html", "open": false, "children": [{"label": "Data Structures \u2014 Part 9", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}, {"label": "Data Structures \u2014 Part 10", "open": false, "children": [{"label": "Handout & Past-Paper Concept"}]}]}]};const t=document.getElementById('nlmTree'),s=document.getElementById('nlmSvg'),st=document.getElementById('nlmStage');function bn(n,l){const r=document.createElement('div');r.className='nlm-node-row';const p=document.createElement('div');p.className='nlm-pill lvl-'+l;const lb=document.createElement('span');lb.textContent=n.label;p.appendChild(lb);if(n.href){const a=document.createElement('a');a.className='nlm-link';a.href=n.href;a.textContent='Open';a.addEventListener('click',e=>e.stopPropagation());p.appendChild(a);}const hk=n.children&&n.children.length;if(hk){const tg=document.createElement('span');tg.className='nlm-toggle';tg.textContent=n.open?'−':'+';p.appendChild(tg);p.addEventListener('click',()=>{n.open=!n.open;rm();});}r.appendChild(p);if(hk&&n.open){const ul=document.createElement('ul');ul.className='nlm-tree-ul';n.children.forEach(c=>{const li=document.createElement('li');li.appendChild(bn(c,Math.min(4,l+1)));ul.appendChild(li);});r.appendChild(ul);}return r;}function dc(){s.innerHTML='';const sr=st.getBoundingClientRect();s.setAttribute('width',st.scrollWidth);s.setAttribute('height',st.scrollHeight);t.querySelectorAll('.nlm-node-row').forEach(r=>{const p=r.querySelector(':scope > .nlm-pill'),ul=r.querySelector(':scope > .nlm-tree-ul');if(!p||!ul)return;const pr=p.getBoundingClientRect(),x1=pr.right-sr.left,y1=pr.top+pr.height/2-sr.top;ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp=>{const cr=cp.getBoundingClientRect(),x2=cr.left-sr.left,y2=cr.top+cr.height/2-sr.top,cx=(x1+x2)/2,pt=document.createElementNS('http://www.w3.org/2000/svg','path');pt.setAttribute('d',`M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);pt.setAttribute('fill','none');pt.setAttribute('stroke','#94a3b8');pt.setAttribute('stroke-width','1.8');s.appendChild(pt);});});}function rm(){t.innerHTML='';t.appendChild(bn(d,0));requestAnimationFrame(dc);}function sd(n,l,m){if(n.children){n.open=l<m;n.children.forEach(c=>sd(c,l+1,m));}}document.getElementById('mmExpandAll').addEventListener('click',()=>{sd(d,0,5);rm();});document.getElementById('mmCollapseAll').addEventListener('click',()=>{sd(d,0,1);rm();});window.addEventListener('resize',()=>requestAnimationFrame(dc));rm();})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS301 Curriculum &amp; Mind Map</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS301 · Data Structures</div>
+      <h1>CS301 Curriculum &amp; 4-Level Branched Mind Map</h1>
+      <p>Click any node in the concept tree to expand or collapse sub-branches (up to 4 levels), use Fit / Zoom controls, or open any Phase directly.</p>
+    </div>
+    <details class="topic-card" open>
+      <summary><span>Interactive CS301 Branched Mind Map (4 Levels)</span></summary>
+      <div class="topic-body" style="padding:0;">
+        <div class="mm-panel" style="border:0; box-shadow:none; margin:0; border-radius:0;">
+          <div class="mm-panel-head">
+            <h2>CS301 Interactive Concept Tree</h2>
+            <div class="mm-toolbar">
+              <button type="button" class="mm-btn primary" id="mmExpandAll">Expand All (4 Levels)</button>
+              <button type="button" class="mm-btn" id="mmLevel2">Expand to Topics</button>
+              <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
+              <button type="button" class="mm-btn" id="mmZoomOut" title="Zoom out">&minus;</button>
+              <span class="mm-zoom-label" id="mmZoomPct">100%</span>
+              <button type="button" class="mm-btn" id="mmZoomFit" title="Fit map to canvas">Fit</button>
+              <button type="button" class="mm-btn" id="mmZoomReset" title="Reset zoom">100%</button>
+              <a class="open-pill" href="/courses/cs301/cheatsheet">Cheat Sheet &rarr;</a>
+            </div>
+          </div>
+          <div class="mm-canvas" id="nlmCanvas">
+            <div class="nlm-zoom-outer" id="nlmZoomOuter">
+              <div class="nlm-stage" id="nlmStage">
+                <svg class="nlm-svg" id="nlmSvg"></svg>
+                <div id="nlmTree"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+    <div class="page-head" style="margin-top:26px; margin-bottom:14px;">
+      <div class="eyebrow">Phase-by-Phase Syllabus</div>
+      <h2 style="margin:4px 0 0; font-size:1.25rem; color:var(--ink);">Collapsible Phase Summaries</h2>
+    </div>
+    <details class="topic-card" open><summary><span>1. Lists &amp; Linked Lists</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">List ADT &amp; Arrays · Singly &amp; Doubly Linked Lists · Circular Lists</p><a class="open-pill" href="/courses/cs301/phase1">Open Phase 1 &rarr;</a></div></details>
+<details class="topic-card" ><summary><span>2. Stacks &amp; Queues</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Stack ADT (LIFO) · Expression Evaluation · Queue ADT (FIFO)</p><a class="open-pill" href="/courses/cs301/phase2">Open Phase 2 &rarr;</a></div></details>
+<details class="topic-card" ><summary><span>3. Trees, BST &amp; AVL Trees</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Binary Tree Traversals · Binary Search Tree (BST) · AVL &amp; Huffman Trees</p><a class="open-pill" href="/courses/cs301/phase3">Open Phase 3 &rarr;</a></div></details>
+<details class="topic-card" ><summary><span>4. Heaps, Sets &amp; Hashing</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Binary Heaps · Disjoint Sets &amp; Skip Lists · Hashing &amp; Collisions</p><a class="open-pill" href="/courses/cs301/phase4">Open Phase 4 &rarr;</a></div></details>
+<details class="topic-card" ><summary><span>5. Sorting &amp; Complexity</span></summary><div class="topic-body"><p style="color:var(--muted); margin-top:0;">Elementary O(n^2) Sorts · Merge Sort · Quick Sort</p><a class="open-pill" href="/courses/cs301/phase5">Open Phase 5 &rarr;</a></div></details>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs301/shell.js?v=7"></script>
+  <script>
+    (function () {
+      const mindData = {"label": "CS301 · Data Structures", "open": true, "children": [{"label": "1. Lists & Linked Lists", "href": "/courses/cs301/phase1", "open": true, "children": [{"label": "List ADT & Arrays", "open": true, "children": [{"label": "Contiguous array insert/delete O(n)"}, {"label": "Static allocation vs pointer overhead"}]}, {"label": "Singly & Doubly Linked Lists", "open": false, "children": [{"label": "Head/Tail pointers & O(1) front insertion"}, {"label": "Doubly-linked prev/next traversal"}]}, {"label": "Circular Lists", "open": false, "children": [{"label": "Last node wraps to head"}, {"label": "Josephus problem simulation"}]}]}, {"label": "2. Stacks & Queues", "href": "/courses/cs301/phase2", "open": false, "children": [{"label": "Stack ADT (LIFO)", "open": false, "children": [{"label": "push, pop, top in O(1)"}, {"label": "Balancing symbols & function call frames"}]}, {"label": "Expression Evaluation", "open": false, "children": [{"label": "Infix -> Postfix (operator precedence)"}, {"label": "Evaluating Postfix via operand stack"}]}, {"label": "Queue ADT (FIFO)", "open": false, "children": [{"label": "enqueue & dequeue operations"}, {"label": "Circular array wrap-around (front/rear)"}]}]}, {"label": "3. Trees, BST & AVL Trees", "href": "/courses/cs301/phase3", "open": false, "children": [{"label": "Binary Tree Traversals", "open": false, "children": [{"label": "Preorder (NLR), Inorder (LNR), Postorder (LRN)"}, {"label": "Level-order BFS via queue"}]}, {"label": "Binary Search Tree (BST)", "open": false, "children": [{"label": "Left < Root < Right ordering invariant"}, {"label": "Search, Insert & 3-case Delete"}]}, {"label": "AVL & Huffman Trees", "open": false, "children": [{"label": "Balance factor {-1, 0, +1} & 4 rotations"}, {"label": "Huffman greedy variable-length compression"}]}]}, {"label": "4. Heaps, Sets & Hashing", "href": "/courses/cs301/phase4", "open": false, "children": [{"label": "Binary Heaps", "open": false, "children": [{"label": "Complete tree stored in array (2i, 2i+1)"}, {"label": "Min/Max heapify O(log n) & Priority Queue"}]}, {"label": "Disjoint Sets & Skip Lists", "open": false, "children": [{"label": "Union-by-size & Path Compression"}, {"label": "Probabilistic Skip Lists O(log n) avg"}]}, {"label": "Hashing & Collisions", "open": false, "children": [{"label": "Separate Chaining vs Open Addressing"}, {"label": "Linear/Quadratic Probing & Double Hashing"}]}]}, {"label": "5. Sorting & Complexity", "href": "/courses/cs301/phase5", "open": false, "children": [{"label": "Elementary O(n^2) Sorts", "open": false, "children": [{"label": "Selection, Insertion (adaptive) & Bubble Sort"}, {"label": "Best/average/worst comparison"}]}, {"label": "Merge Sort", "open": false, "children": [{"label": "Divide, recursively sort, linear merge"}, {"label": "Guaranteed O(n log n) & stable"}]}, {"label": "Quick Sort", "open": false, "children": [{"label": "Partition around pivot in-place"}, {"label": "O(n log n) avg vs O(n^2) bad pivot"}]}]}]};
+      const treeEl = document.getElementById('nlmTree');
+      const svgEl = document.getElementById('nlmSvg');
+      const stageEl = document.getElementById('nlmStage');
+      const canvasEl = document.getElementById('nlmCanvas');
+      const zoomOuter = document.getElementById('nlmZoomOuter');
+      const zoomPctEl = document.getElementById('mmZoomPct');
+      let curZoom = 1;
+
+      function buildNode(node, level) {
+        const row = document.createElement('div');
+        row.className = 'nlm-node-row';
+        const pill = document.createElement('div');
+        pill.className = 'nlm-pill lvl-' + level;
+        const lbl = document.createElement('span');
+        lbl.textContent = node.label;
+        pill.appendChild(lbl);
+        if (node.href) {
+          const a = document.createElement('a');
+          a.className = 'nlm-link'; a.href = node.href; a.textContent = 'Open';
+          a.addEventListener('click', e => e.stopPropagation());
+          pill.appendChild(a);
+        }
+        const hasKids = Array.isArray(node.children) && node.children.length > 0;
+        if (hasKids) {
+          const tog = document.createElement('span');
+          tog.className = 'nlm-toggle'; tog.textContent = node.open ? '−' : '+';
+          pill.appendChild(tog);
+          pill.addEventListener('click', () => { node.open = !node.open; renderMindMap(); });
+        }
+        row.appendChild(pill);
+        if (hasKids && node.open) {
+          const ul = document.createElement('ul');
+          ul.className = 'nlm-tree-ul';
+          node.children.forEach(ch => {
+            const li = document.createElement('li');
+            li.appendChild(buildNode(ch, Math.min(4, level + 1)));
+            ul.appendChild(li);
+          });
+          row.appendChild(ul);
+        }
+        return row;
+      }
+
+      function syncOuterSize() {
+        if (!zoomOuter) return;
+        zoomOuter.style.width = curZoom === 1 ? '' : Math.ceil(stageEl.scrollWidth * curZoom) + 'px';
+        zoomOuter.style.height = curZoom === 1 ? '' : Math.ceil(stageEl.scrollHeight * curZoom) + 'px';
+      }
+
+      function drawConnectors() {
+        syncOuterSize();
+        svgEl.innerHTML = '';
+        const sr = stageEl.getBoundingClientRect();
+        svgEl.setAttribute('width', stageEl.scrollWidth);
+        svgEl.setAttribute('height', stageEl.scrollHeight);
+        treeEl.querySelectorAll('.nlm-node-row').forEach(r => {
+          const p = r.querySelector(':scope > .nlm-pill');
+          const ul = r.querySelector(':scope > .nlm-tree-ul');
+          if (!p || !ul) return;
+          const pr = p.getBoundingClientRect();
+          const x1 = (pr.right - sr.left) / curZoom, y1 = (pr.top + pr.height / 2 - sr.top) / curZoom;
+          ul.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cp => {
+            const cr = cp.getBoundingClientRect();
+            const x2 = (cr.left - sr.left) / curZoom, y2 = (cr.top + cr.height / 2 - sr.top) / curZoom;
+            const cx = (x1 + x2) / 2;
+            const pt = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            pt.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+            pt.setAttribute('fill', 'none'); pt.setAttribute('stroke', '#94a3b8'); pt.setAttribute('stroke-width', '1.8');
+            svgEl.appendChild(pt);
+          });
+        });
+      }
+
+      function applyZoom(z) {
+        curZoom = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+        stageEl.style.transform = curZoom === 1 ? '' : 'scale(' + curZoom + ')';
+        if (zoomPctEl) zoomPctEl.textContent = Math.round(curZoom * 100) + '%';
+        requestAnimationFrame(drawConnectors);
+      }
+
+      function renderMindMap() { treeEl.innerHTML = ''; treeEl.appendChild(buildNode(mindData, 0)); requestAnimationFrame(drawConnectors); }
+      function setDepth(n, l, m) { if (n.children) { n.open = l < m; n.children.forEach(c => setDepth(c, l + 1, m)); } }
+      document.getElementById('mmExpandAll').addEventListener('click', () => { setDepth(mindData, 0, 5); renderMindMap(); });
+      document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
+      document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); applyZoom(1); renderMindMap(); });
+      document.getElementById('mmZoomOut').addEventListener('click', () => applyZoom(curZoom - 0.15));
+      document.getElementById('mmZoomReset').addEventListener('click', () => applyZoom(1));
+      document.getElementById('mmZoomFit').addEventListener('click', () => {
+        const natW = stageEl.scrollWidth;
+        const availW = Math.max(260, (canvasEl ? canvasEl.clientWidth : 700) - 32);
+        applyZoom(natW > availW ? availW / natW : 1);
+      });
+      window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
+      renderMindMap();
+    })();
+  </script>
+</body>
+</html>

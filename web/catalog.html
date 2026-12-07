@@ -3,75 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all 18 Virtual University courses on VU PrepHub — CS601, CS401, CS411, CS501, CS101–CS610, ENG101, ENG201, MTH101, MGT101, PAK301, ISL202." />
+  <link rel="canonical" href="https://vu-prephub.web.app/catalog" />
   <title>VU PrepHub — 18 VU Courses Catalog</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/public.css?v=7" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
 <body>
-  <header class="pub-nav">
-    <div class="pub-nav-inner">
-      <a class="brand" href="index.html" style="padding:0;">
-        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
-        <span class="brand-text">VU <span>PrepHub</span></span>
-      </a>
-      <nav class="pub-links">
-        <a href="index.html">Home</a>
-        <a href="catalog.html" class="active">Courses (18)</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="dashboard.html">CS601 Workspace</a>
-        <a class="btn" href="login.html" style="padding:7px 16px; color:#fff;">Get Started &rarr;</a>
-      </nav>
-    </div>
-  </header>
+  <div id="lpHeaderHost"></div>
 
-  <main class="container" style="max-width:1120px;">
-    <div class="page-head">
-      <div class="eyebrow">Official Handouts &amp; Past-Paper Repository</div>
+  <main class="lp-page-wrap">
+    <div class="lp-page-head">
+      <div class="lp-overline">Official Handouts &amp; Past-Paper Repository</div>
       <h1>18 Virtual University Courses</h1>
-      <p>Every course below is backed by official VU OpenCourseWare outlines, updated/highlighted handouts, and verified midterm/final past papers.</p>
+      <p>Every course is backed by official VU OpenCourseWare outlines, updated handouts, 4-level Mind Maps, and verified midterm/final past papers.</p>
     </div>
 
-    <input type="text" id="catSearch" class="search-input" placeholder="Search course code or title (e.g., CS601, Visual, Architecture, Accounting)..." />
-    <div class="grid grid-2" id="catGrid"></div>
+    <div class="lp-filter-tabs" id="catTabs">
+      <button type="button" class="lp-filter-btn active" data-track="all">All (18)</button>
+      <button type="button" class="lp-filter-btn" data-track="arch">Systems &amp; Networks</button>
+      <button type="button" class="lp-filter-btn" data-track="prog">Programming &amp; Data</button>
+      <button type="button" class="lp-filter-btn" data-track="allied">Math, Mgmt &amp; English</button>
+    </div>
+
+    <input type="text" id="catSearch" class="lp-search" placeholder="Search course code or title (e.g., CS601, Visual, Architecture, Accounting)..." />
+    <div class="lp-grid-2" id="catGrid"></div>
   </main>
 
-  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <div id="lpFooterHost"></div>
+
+  <script src="/public-chrome.js?v=7"></script>
+  <script src="/courses-meta.js?v=7"></script>
   <script>
-    const courses = [
-      { c: 'CS601', t: 'Data Communication', s: '5 Phases · 15 SVGs · 296 Qs', href: 'dashboard.html' },
-      { c: 'CS401', t: 'Computer Architecture & Assembly Language', s: '5 Phases · 159 MCQs · 120 Subjectives', href: 'courses/cs401/phases.html' },
-      { c: 'CS411', t: 'Visual Programming', s: '5 Phases · Mind Map · 90 Subjectives', href: 'courses/cs411/phases.html' },
-      { c: 'CS501', t: 'Advance Computer Architecture', s: '5 Phases · Mind Map · 99 Qs', href: 'courses/cs501/phases.html' },
-      { c: 'CS101', t: 'Introduction to Computing', s: '5 Phases · Mind Map · 92 Qs', href: 'courses/cs101/phases.html' },
-      { c: 'CS201', t: 'Introduction to Programming', s: '5 Phases · Mind Map · 194 Qs', href: 'courses/cs201/phases.html' },
-      { c: 'CS301', t: 'Data Structures', s: '5 Phases · Mind Map · 203 Qs', href: 'courses/cs301/phases.html' },
-      { c: 'CS302', t: 'Digital Logic Design', s: '5 Phases · Mind Map · 242 Qs', href: 'courses/cs302/phases.html' },
-      { c: 'CS304', t: 'Object Oriented Programming', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/cs304/phases.html' },
-      { c: 'CS403', t: 'Database Management Systems', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/cs403/phases.html' },
-      { c: 'CS604', t: 'Operating Systems', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/cs604/phases.html' },
-      { c: 'CS610', t: 'Computer Networks', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/cs610/phases.html' },
-      { c: 'ENG101', t: 'English Comprehension', s: '5 Phases · Mind Map · 92 Qs', href: 'courses/eng101/phases.html' },
-      { c: 'ENG201', t: 'Business & Technical English Writing', s: '5 Phases · Mind Map · 200 Qs', href: 'courses/eng201/phases.html' },
-      { c: 'MTH101', t: 'Calculus & Analytical Geometry', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/mth101/phases.html' },
-      { c: 'MGT101', t: 'Financial Accounting', s: '5 Phases · Mind Map · 121 Qs', href: 'courses/mgt101/phases.html' },
-      { c: 'PAK301', t: 'Pakistan Studies', s: '5 Phases · Mind Map · 90 Qs', href: 'courses/pak301/phases.html' },
-      { c: 'ISL202', t: 'Islamic Studies', s: '5 Phases · Mind Map · Exam Portal', href: 'courses/isl202/phases.html' }
-    ];
+    let activeTrack = 'all';
     const grid = document.getElementById('catGrid');
     const inp = document.getElementById('catSearch');
+
     function render() {
       const q = inp.value.trim().toLowerCase();
       grid.innerHTML = '';
-      courses.filter(x => !q || x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)).forEach(x => {
-        const card = document.createElement('div');
-        card.className = 'panel';
-        card.style.padding = '18px 20px';
-        card.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px;"><div><strong style="color:var(--navy);">${x.c} — ${x.t}</strong><br/><small style="color:var(--muted);">${x.s}</small></div><a class="open-pill" href="${x.href}">Open &rarr;</a></div>`;
-        grid.appendChild(card);
-      });
+      (window.VU_COURSES || [])
+        .filter(x => (activeTrack === 'all' || x.tr === activeTrack) && (!q || x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)))
+        .forEach(x => {
+          const card = document.createElement('div');
+          card.className = 'lp-card';
+          card.style.padding = '18px 20px';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <div class="lp-overline" style="color:var(--accent);">${x.c}</div>
+                <strong style="font-size:1rem;">${x.t}</strong>
+                <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${x.s}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a class="lp-open-pill" href="${x.phases}">Mind Map &rarr;</a>
+                <a class="lp-open-pill" href="${x.exam}">Exam Bank</a>
+              </div>
+            </div>`;
+          grid.appendChild(card);
+        });
     }
+
+    document.querySelectorAll('#catTabs .lp-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTrack = btn.dataset.track;
+        document.querySelectorAll('#catTabs .lp-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+    });
     inp.addEventListener('input', render);
     render();
   </script>

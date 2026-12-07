@@ -4,33 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="VU PrepHub Privacy Policy — how we protect your email account, study progress, and session security." />
+  <link rel="canonical" href="https://vu-prephub.web.app/privacy" />
   <title>VU PrepHub — Privacy Policy</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/public.css?v=7" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
 <body>
-  <header class="pub-nav">
-    <div class="pub-nav-inner">
-      <a class="brand" href="index.html" style="padding:0;">
-        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
-        <span class="brand-text">VU <span>PrepHub</span></span>
-      </a>
-      <nav class="pub-links">
-        <a href="index.html">Home</a>
-        <a href="catalog">Courses</a>
-        <a href="pricing">Pricing</a>
-        <a href="terms">Terms</a>
-        <a href="account-deletion">Account Deletion</a>
-      </nav>
-    </div>
-  </header>
-  <main class="container" style="max-width:860px;">
-    <section class="panel">
-      <div class="eyebrow">Legal &amp; Compliance</div>
-      <h1>Privacy Policy</h1>
-      <p style="color:var(--muted);">Effective Date: December 2026</p>
+  <div id="lpHeaderHost"></div>
+
+  <main class="lp-page-wrap narrow">
+    <section class="lp-card lp-prose">
+      <div class="lp-overline">Legal &amp; Compliance</div>
+      <h1 style="margin:6px 0 8px;">Privacy Policy</h1>
+      <p>Effective Date: December 2026</p>
       <h3>1. Information We Collect</h3>
       <p>We collect only the email address and display name you provide when creating a VU PrepHub account via Firebase Authentication, plus your selected course preferences and study progress stored locally in your browser.</p>
       <h3>2. How We Use Your Data</h3>
@@ -38,9 +27,11 @@
       <h3>3. Security &amp; Session Protection</h3>
       <p>Authentication is secured by Google Firebase Authentication over HTTPS with single-session enforcement and strict security headers.</p>
       <h3>4. Your Rights &amp; Account Deletion</h3>
-      <p>You may permanently delete your account and associated authentication record anytime via our <a href="account-deletion">Account Deletion</a> page.</p>
+      <p>You may permanently delete your account and associated authentication record anytime via our <a href="/account-deletion">Account Deletion</a> page.</p>
     </section>
   </main>
-  <footer>VU PrepHub · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms</a> · <a href="account-deletion">Delete Account</a></footer>
+
+  <div id="lpFooterHost"></div>
+  <script src="/public-chrome.js?v=7"></script>
 </body>
 </html>

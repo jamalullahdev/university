@@ -1,2 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS101 Glossary</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container"><div class="page-head"><div class="eyebrow">CS101 · Concept Dictionary</div><h1>CS101 Glossary</h1><p>Click any term to expand its definition.</p></div><input type="text" id="glSearch" class="search-input" placeholder="Search CS101 term..." /><div id="glList"></div></main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script><script>const terms=[["Introduction to Computing,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Searching Techniques,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["History of Computing,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Storage,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Boolean Operation,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Hexadecimal Notation,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Main Memory,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Mass Storage,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Flash Drives,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Storage,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Storage: Storing Integers,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Storage: Storing Fractions,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Storage: Data Compression,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Data Manipulation,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["History of OS,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["OS Basic Concepts,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Software Classification,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Components of OS,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Process of Booting,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Process and its Administration,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Handling Competition between Processes,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Semaphores,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Deadlocks,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Security Attacks from Outside,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Security Attacks from Outside,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Network Classification,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Protocols,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Combining Networks,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Methods of Process Communication,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."], ["Distributed Systems,", "Official CS101 (Introduction to Computing) syllabus concept covered in detail across the CS101 study phases and verified past papers."]];const gl=document.getElementById('glList'),gi=document.getElementById('glSearch');function rg(){const q=gi.value.trim().toLowerCase();gl.innerHTML='';terms.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q)).forEach(([t,d])=>{const det=document.createElement('details');det.className='faq-item';det.innerHTML=`<summary><span>${t}</span></summary><div class="faq-body">${d}</div>`;gl.appendChild(det);});}gi.addEventListener('input',rg);rg();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS101 Glossary (15 Terms)</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS101 · Concept Dictionary</div>
+      <h1>CS101 Collapsible Glossary</h1>
+      <p>Click any term heading below to expand its exact Introduction to Computing definition.</p>
+    </div>
+    <div class="panel" style="margin-bottom:18px;">
+      <input type="text" id="glSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search CS101 terms..." />
+      <small id="glCount" style="color:var(--muted);"></small>
+    </div>
+    <div id="glList"></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs101/shell.js?v=7"></script>
+  <script>
+    const terms = [["Algorithm", "An ordered sequence of unambiguous, executable steps that defines a terminating process."], ["ALU (Arithmetic Logic Unit)", "Part of the CPU that executes arithmetic and Boolean logic operations."], ["Binary Search", "Divide-and-conquer search on a sorted list cutting the search space in half each step (O(log n))."], ["Bootstrap", "Initial startup program stored in ROM/flash that loads the OS from mass storage into RAM."], ["Compiler vs Interpreter", "Compiler translates the whole source program to machine code beforehand; interpreter executes line by line."], ["Deadlock", "State where processes wait indefinitely for resources held by each other."], ["DNS (Domain Name System)", "Hierarchical naming system converting human-readable domains (vu.edu.pk) into IP addresses."], ["Machine Cycle", "Three-step CPU loop: Fetch instruction from RAM, Decode opcode, and Execute operation."], ["Operating System", "Software managing hardware resources, processes, memory, and user interface."], ["Primary Key", "Attribute or set of attributes uniquely identifying each row in a relational database table."], ["Public-Key Encryption", "Cryptography using separate public (encrypt) and private (decrypt) keys."], ["Two's Complement", "Standard binary representation for signed integers (invert bits and add 1 to negate)."], ["Turing Test", "Benchmark proposed by Alan Turing to judge whether a machine exhibits intelligent behavior."], ["Unicode", "International 16/32-bit character encoding supporting all world writing systems."], ["Virtual Memory", "Technique using secondary storage to extend apparent RAM beyond physical chips via paging."]];
+    const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');
+    function rg() {
+      const q = gi.value.trim().toLowerCase();
+      gl.innerHTML = '';
+      const ls = terms.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+      gc.textContent = `Showing ${ls.length} of ${terms.length} key terms`;
+      ls.forEach(([t, d]) => {
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        const sum = document.createElement('summary');
+        const sp = document.createElement('span'); sp.textContent = t; sum.appendChild(sp);
+        const bd = document.createElement('div'); bd.className = 'faq-body'; bd.textContent = d;
+        det.appendChild(sum); det.appendChild(bd);
+        gl.appendChild(det);
+      });
+    }
+    gi.addEventListener('input', rg);
+    rg();
+  </script>
+</body>
+</html>

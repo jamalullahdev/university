@@ -1,0 +1,20 @@
+window.VU_COURSES = [
+  { c: 'CS601', t: 'Data Communication', tr: 'arch', s: '5 Phases · 15 SVGs · 182 MCQs · 56 Subjectives', phases: '/phases', exam: '/test', dash: '/dashboard' },
+  { c: 'CS401', t: 'Computer Architecture & Assembly Language', tr: 'arch', s: '5 Phases · 152 MCQs · 73 Subjectives', phases: '/courses/cs401/phases', exam: '/courses/cs401/test', dash: '/courses/cs401/phases' },
+  { c: 'CS501', t: 'Advanced Computer Architecture', tr: 'arch', s: '5 Phases · 79 MCQs · 16 Subjectives', phases: '/courses/cs501/phases', exam: '/courses/cs501/test', dash: '/courses/cs501/phases' },
+  { c: 'CS302', t: 'Digital Logic Design', tr: 'arch', s: '5 Phases · 151 MCQs · 21 Subjectives', phases: '/courses/cs302/phases', exam: '/courses/cs302/test', dash: '/courses/cs302/phases' },
+  { c: 'CS604', t: 'Operating Systems', tr: 'arch', s: '5 Phases · 160 MCQs · 21 Subjectives', phases: '/courses/cs604/phases', exam: '/courses/cs604/test', dash: '/courses/cs604/phases' },
+  { c: 'CS610', t: 'Computer Networks', tr: 'arch', s: '5 Phases · 160 MCQs · 27 Subjectives', phases: '/courses/cs610/phases', exam: '/courses/cs610/test', dash: '/courses/cs610/phases' },
+  { c: 'CS411', t: 'Visual Programming', tr: 'prog', s: '5 Phases · 160 MCQs · 79 Subjectives', phases: '/courses/cs411/phases', exam: '/courses/cs411/test', dash: '/courses/cs411/phases' },
+  { c: 'CS101', t: 'Introduction to Computing', tr: 'prog', s: '5 Phases · 160 MCQs · 64 Subjectives', phases: '/courses/cs101/phases', exam: '/courses/cs101/test', dash: '/courses/cs101/phases' },
+  { c: 'CS201', t: 'Introduction to Programming', tr: 'prog', s: '5 Phases · 127 MCQs · 41 Subjectives', phases: '/courses/cs201/phases', exam: '/courses/cs201/test', dash: '/courses/cs201/phases' },
+  { c: 'CS301', t: 'Data Structures', tr: 'prog', s: '5 Phases · 160 MCQs · 47 Subjectives', phases: '/courses/cs301/phases', exam: '/courses/cs301/test', dash: '/courses/cs301/phases' },
+  { c: 'CS304', t: 'Object Oriented Programming', tr: 'prog', s: '5 Phases · 135 MCQs · 28 Subjectives', phases: '/courses/cs304/phases', exam: '/courses/cs304/test', dash: '/courses/cs304/phases' },
+  { c: 'CS403', t: 'Database Management Systems', tr: 'prog', s: '5 Phases · 160 MCQs · 30 Subjectives', phases: '/courses/cs403/phases', exam: '/courses/cs403/test', dash: '/courses/cs403/phases' },
+  { c: 'ENG101', t: 'English Comprehension', tr: 'allied', s: '5 Phases · 87 MCQs · 27 Subjectives', phases: '/courses/eng101/phases', exam: '/courses/eng101/test', dash: '/courses/eng101/phases' },
+  { c: 'ENG201', t: 'Business & Technical English Writing', tr: 'allied', s: '5 Phases · 154 MCQs · 49 Subjectives', phases: '/courses/eng201/phases', exam: '/courses/eng201/test', dash: '/courses/eng201/phases' },
+  { c: 'MTH101', t: 'Calculus & Analytical Geometry', tr: 'allied', s: '5 Phases · 25 MCQs · 15 Subjectives', phases: '/courses/mth101/phases', exam: '/courses/mth101/test', dash: '/courses/mth101/phases' },
+  { c: 'MGT101', t: 'Financial Accounting', tr: 'allied', s: '5 Phases · 160 MCQs · 32 Subjectives', phases: '/courses/mgt101/phases', exam: '/courses/mgt101/test', dash: '/courses/mgt101/phases' },
+  { c: 'PAK301', t: 'Pakistan Studies', tr: 'allied', s: '5 Phases · 87 MCQs · 19 Subjectives', phases: '/courses/pak301/phases', exam: '/courses/pak301/test', dash: '/courses/pak301/phases' },
+  { c: 'ISL202', t: 'Islamic Studies', tr: 'allied', s: '5 Phases · 26 MCQs · 15 Subjectives', phases: '/courses/isl202/phases', exam: '/courses/isl202/test', dash: '/courses/isl202/phases' }
+];

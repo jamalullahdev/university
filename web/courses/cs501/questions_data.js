@@ -1,2 +1,1127 @@
-window.CS501_MCQS = [{"p": 1, "q": "The external interface of FALCON-A consists of a ______address bus and ______a data bus. 8-bit. 8-bit 16-bit. 16-bit Click here for detail", "o": ["8 bits", "16 bits", "32 bits", "64 bits"], "a": 2, "e": "Correct Answer: 32 bits. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "Which one of the following register holds the instruction that is being executed?", "o": ["Accumulator", "Address Mask", "Instruction Register", "Program Counter"], "a": 2, "e": "Correct Answer: Instruction Register. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "The code size of 2-address instruction is ________________.", "o": ["5 bytes", "7 bytes", "3 bytes", "2 bytes"], "a": 1, "e": "Correct Answer: 7 bytes. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "An “assembler” that runs on one processor and translates an assembly language program written for another processor into the machine language of the other processor is called a ----------------", "o": ["compiler", "cross assembler", "debugger", "linker"], "a": 1, "e": "Correct Answer: cross assembler. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 5, "q": "What functionality is performed by the instruction “lar R3, 36” of SRC? CS501_Current Mid term whole paper Solved with references by MASOOM FAIRY", "o": ["It will load the register R3 with the contents of the memory location M [PC+36]", "It will load the register R3 with the relative address itself (PC+36).", "It will store the register R3 contents to the memory location M [PC+36]", "No operation"], "a": 1, "e": "Correct Answer: It will load the register R3 with the relative address itself (PC+36).. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 1, "q": "Which operator is used to „name‟ registers, or part of registers, in the Register Transfer Language? Select correct option:", "o": [":=", "&", "%", "©"], "a": 0, "e": "Correct Answer: :=. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 2, "q": "In which of the following instructions the data move between a register in the processor and a memory location (or another register) and are also called data movement?", "o": ["Arithmetic/logic", "Load/store", "Test/branch", "None of the given"], "a": 1, "e": "Correct Answer: Load/store. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 3, "q": "Which one of the following is a binary cell capable of storing one bit of information?", "o": ["Decoder", "Flip-flop", "Multiplexer", "Diplexer"], "a": 1, "e": "Correct Answer: Flip-flop. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}, {"p": 4, "q": "When is the “Divide error interrupt‖ generated?", "o": ["When an attempt is made to divide by decimal number", "When an attempt is made to multiply by zero", "When an attempt is made to divide by zero", "When negative number is stored in a register"], "a": 2, "e": "Correct Answer: When an attempt is made to divide by zero. — Verified from CS501 (Advance Computer Architecture) official handouts and solved past-paper compilations.", "verified": true}];
-window.CS501_SUBJS = [{"p": 0, "q": "e. Why computer logic design is different from classical logic design?", "a": "Solution:- Classical logic design versus computer logic design: The traditional sequential circuit design techniques for a finite state machine are not very practical when it comes to the design of a computer, in spite of the fact that a computer is a finite state machine. The reason is that employing these techniques is much too complex as the computer can assume hundreds of states.", "verified": true}, {"p": 0, "q": "Which one of the following is NOT a technique used when the CPU wants to exchange data with a peripheral device?", "a": "Virtual Memory . 5. Identify the following type of serial communication error condition: “The prior character that was received was not", "verified": true}, {"p": 0, "q": "interrupt service routine on detecting an interrupt?", "a": "Software Poll. (http://www.vuzs.info/) 7. An interface that can be used to connect the microcomputer bus to ________is called an I/O Port.", "verified": true}, {"p": 0, "q": "How can you define an interrupt?", "a": "A process where an external device can get the attention of the microprocessor. (http://www.vuzs.info/)", "verified": true}, {"p": 0, "q": "What is the instruction length of the SRC processor?", "a": "Which one of the following is the memory organization of FALCON-E processor?", "verified": true}, {"p": 0, "q": "two operations occur simultaneously?", "a": "Prefetching can be considered a primitive form of-------------", "verified": true}, {"p": 0, "q": "Which one of the following register holds the instruction that is being executed?", "a": "Write the following statement of an Arithmetic Instruction  using RTL.", "verified": true}, {"p": 0, "q": "What is the role of timing step generator in a processor?", "a": "What is the utility of reset operation and when it is required?", "verified": true}, {"p": 0, "q": "What is the utility of reset operation and when it is required?", "a": "Write the Structural RTL description for un-conditional jump instruction for uni-bus data path implementation.", "verified": true}, {"p": 0, "q": "Q : What information is provided by the addressing modes of some processors?", "a": "Q : eLEBORATE PRE-FATCHING CONCEPT? Q : Write RTL functions and there was a rb +rc instruction. Q : how we speed-up a computer? Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field?", "verified": true}, {"p": 0, "q": "Q : eLEBORATE PRE-FATCHING CONCEPT?", "a": "Q : Write RTL functions and there was a rb +rc instruction. Q : how we speed-up a computer? Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field?", "verified": true}, {"p": 0, "q": "Q : how we speed-up a computer?", "a": "Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field?", "verified": true}, {"p": 0, "q": "Which instruction is used to store register to memory using relative address?", "a": "ld instruction ldr instruction lar instruction str instruction", "verified": true}, {"p": 0, "q": "Which field of the machine language instruction is the “type of operation” that is to be performed?", "a": "Op-code (or the operation code) CPU registers Momory cells I/O locations", "verified": true}, {"p": 0, "q": "which type of instructions help in changing the flow of the program as and when required?", "a": "Arithmetic Control Data transfer Floating point", "verified": true}, {"p": 0, "q": "Which one of the following registers holds the address of the next instruction to be executed?", "a": "Accumulator Address Mask Instruction Register Program Counter Which one of the following is the memory organization of EAGLE processor? 8-bits", "verified": true}, {"p": 0, "q": "What functionality is performed by the instruction “lar R3, 36” of SRC?", "a": "CS501_Current Mid term whole paper Solved with references by MASOOM FAIRY", "verified": true}, {"p": 0, "q": "2- What is micro program?", "a": "Answer:- (Page 222) A collection of microinstructions is called a microprogram. These microprograms generate the sequence of necessary control signals required to process an instruction. These microprograms are stored in a memory called the control store.", "verified": true}, {"p": 0, "q": "How exception may be generated write the difference between external and internal exceptions?", "a": "(3marks) Answer:- (Page 197) External exceptions or interrupts are generally asynchronous (do not depend on the system clock) while internal exceptions are synchronous (paced by internal clock)", "verified": true}, {"p": 0, "q": "Which of the given RTL description is used to represent “load instruction register” (ldr) instruction?", "a": "• (op<4..0>=6): R[ra] rel • (op<4..0>=2): R[ra] M [rel]", "verified": true}, {"p": 0, "q": "What functionality is performed by the instruction “str R8, 34” of SRC?", "a": "• It will load the register R8 with the contents of the memory location M[PC+34] • It will load the register R8 with the contents of the memory location M[34] • It will store the register R8 contents to the memory location M[PC+34]", "verified": true}, {"p": 0, "q": "What is the working of Processor Status Word (PSW)?", "a": "• To hold the current status of the processor • To hold the current address of the process • To hold the instruction that the computer is currently processing", "verified": true}, {"p": 0, "q": "What does the instruction”ldr R3, 58” of SRC do?", "a": "• It will load the register R3 with the contents of the memory location M[PC+58] • It will load the register R3 with the relative address itself(PC+58) • It will store register R3 contents to the memory location M[PC+58]", "verified": true}, {"p": 0, "q": "Which of the instruction is used to load register from memory using relative address?", "a": "• ld instruction • ldr instruction • lar instruction", "verified": true}, {"p": 0, "q": "Which of the following operations is NOT performed by using miscellaneous instruction?", "a": "• Clearing all registers • Stopping the processor • NOP", "verified": true}, {"p": 0, "q": "Which of the following is NOT related to the architecture of the computer?", "a": "• Instruction set • Control signal • I/O mechanism", "verified": true}, {"p": 0, "q": "What is the size of the memory space that is available to FALCON-A processor?", "a": "•  2^8 bytes •  2^16 bytes •  2^32 bytes •  2^64 bytes 49) How can we refer to an instruction register (IR), of 16 bits (numbered 0 to 15) using RTL. •  IR<16..0>", "verified": true}, {"p": 0, "q": "What is the instruction length of the FALCON-E processor?", "a": "•  8 bits •  16 bits •  32 bits •  64 bits 53) Which one of the following portions of an instruction represents the operation to be performed? •  Address", "verified": true}, {"p": 0, "q": "Which one of the following portions of an instruction represents the operation to be performed?", "a": "•  Address •  Instruction code •  Opcode •  Operand 54) Which one of the following is the highest level of abstraction in digital design in which the computer architect views the system for the description of system components and their interconnections?", "verified": true}, {"p": 0, "q": "views the system for the description of system components and their interconnections?", "a": "• Processor-Memory-Switch level (PMS level) • Instruction Set Level • Register Transfer Level", "verified": true}, {"p": 0, "q": "Which one of the following circuit design levels is called the gate level?", "a": "• Logic Design Level • Circuit Level • Mask Level", "verified": true}, {"p": 0, "q": "representations. Which one of the instructions requires two source registers?", "a": "• Jump and branch format instructions • Immediate format instructions • Register format instructions", "verified": true}, {"p": 0, "q": "location (or another register) and are also called data movement?", "a": "• Arithmetic/logic • Load/store • Test/branch", "verified": true}, {"p": 0, "q": "target address in a branch type instruction?", "a": "AL-JUNAID INSTITUTE GROUP • Base address • Binary address", "verified": true}, {"p": 0, "q": "architect views the system for the description of system components and their interconnections?", "a": "• Processor-Memory-Switch level (PMS level) • Instruction Set Level • Register Transfer Level", "verified": true}, {"p": 0, "q": "Which one of the following registers holds the instruction that is being executed?", "a": "• Accumulator • Address Mask • Instruction Register", "verified": true}, {"p": 0, "q": "operand or result value while the bus is busy transmitting some other value?", "a": "• Instruction Register • Memory address register • Memory Buffer Register", "verified": true}, {"p": 0, "q": "the main memory and is/are directly connected to the RAM chips on the motherboard?", "a": "• Instruction Register • Memory address register • Memory Buffer Register", "verified": true}, {"p": 0, "q": "Which one of the following operations is NOT performed by using miscellaneous instructions?", "a": "• Clearing all registers • Stopping the processor • NOP", "verified": true}, {"p": 0, "q": "RISC stands for?", "a": "• Registers internal system cache • Reduced instruction set computer • Registers instruction set computer", "verified": true}, {"p": 0, "q": "What does the instruction “idr R3, 58” of SRC do?", "a": "• It will load register R3 with the contents of the memory location M[PC+58] • It will load register R3 with the relative address itself (PC+58) • It will store register R3 contents to the memory location M[PC+58]", "verified": true}, {"p": 0, "q": "value while the bus is busy transmitting some other value?", "a": "• Instruction register • Memory address register • Memory Buffer Register", "verified": true}, {"p": 0, "q": "A computer belongs to which of the following subset of the systems?", "a": "• Mechanical system • Electrical system • Optical system", "verified": true}, {"p": 0, "q": "Type A of SRC has which of the following instruction?", "a": "a) andi, instruction b) No operation or nop instruction c) lar instruction d) ldr instruction e) Stop operation or stop instruction •", "verified": true}, {"p": 0, "q": "from memory is minimized?", "a": "• Perfecting • Pipelining • Super-scalar operation", "verified": true}, {"p": 0, "q": "Which of the following register stores a previously calculated value or a value loaded from the main memory?", "a": "• Accumulator • Address Mask • Program counter", "verified": true}, {"p": 0, "q": "Which one of the following is a bi-stable device, capable of storing one bit of information?", "a": "o Decoder o Flip-Flop PG # 76 o Multiplexer o Diplexer", "verified": true}, {"p": 0, "q": "FALCON stands for ______________?", "a": "o First Architecture for Learning Computer Organization and Networks PG # 90", "verified": true}, {"p": 0, "q": "When exceptions must be disabled?", "a": "2. How machine check exceptions are generated?", "verified": true}, {"p": 0, "q": "a) How many sets are there in the cache?", "a": "b) How many bits of address are required to select a set in cache?", "verified": true}, {"p": 0, "q": "b) How many bits of address are required to select a set in cache?", "a": "Answer:- (a) 256 × 1024 ÷ 32 = 8192 lines of data 8192 / 4 = 2048 sets in the cache A 256KB cache with 32 byte lines contains 8192 lines of data. In a 4-way set associative cache, each set", "verified": true}, {"p": 0, "q": "Which name convention will you use to name each of these eight general purpose registers?", "a": "What is the available memory space size knowing that memory word is 16 bits?   5 marks", "verified": true}, {"p": 0, "q": "Why Transaction Lockaside Buffer is used? How it is implemented inside CPU?", "a": "Answer:- (Page 368) Identifying a particular page in the virtual memory requires page tables (might be very large) resulting in large memory space to implement these page tables. To speed up the process of virtual address translation, translation Lookaside buffer (TLB) is implemented as a small cache inside the CPU, which stores the most recent page table entry reference made in the MMU. It contents include • A mapping from virtual to physical address", "verified": true}, {"p": 0, "q": "What is sender overhead and receiver overhead in computer networks?", "a": "Answer:- (Page 388) Sender overhead It is the time for the processor to inject message in to the network. Receiver overhead It is the time for the processor to pull the message from the network.", "verified": true}, {"p": 0, "q": "What are the advantages of RAID ?", "a": "Answer:- (Page 329) The main advantage of having an array of disks is that we could have a simultaneous I/O request. Latency could also be reduced..", "verified": true}, {"p": 0, "q": "service an IO request is 6ms. What is utilization of the IO system?", "a": "(5) Answer:- (Page 382) Time for an I/O request = 6ms =0.006sec Server utilization = 100 x 0.006", "verified": true}, {"p": 0, "q": "What are functions of valid bit in Associative mapping strategy for cache?", "a": "(3) Answer:- (Page 359) A given block in cache is identified uniquely by its main memory block number, referred to as a tag, which is stored inside a separate tag memory in the cache. To check the validity of the cache blocks, a valid bit is stored for each cache entry, to verify whether the information in the corresponding block is valid or not.", "verified": true}, {"p": 0, "q": "Define different level of RAID and What are the similarities at Level 2 and Level 3 of the RAID?", "a": "Answer:- (Page 329) RAID Level 0 • Not a true member of the RAID family. • Does not include redundancy to improve performance. • In few applications, capacity and performance are primary concerns than improved reliability. So RAID level 0 is used in such applications.", "verified": true}, {"p": 0, "q": "read/write independently of the main CPU?", "a": "Answer:-  click here for detail Direct Memory Access. Allows certain hardware subsystems within a computer to access system memory for reading and/or writing independently of the main CPU. Examples of systems that use DMA: Hard Disk Controller, Disk Drive Controller, Graphics Card, Sound Card.", "verified": true}, {"p": 0, "q": "Differentiate between throughput and latency?", "a": "Answer:- (Page 203) Latency is defined as the time required to process a single instruction, while throughput is defined as the number of instructions processed per second. Pipelining cannot lower the latency of a single instruction; however, it does increase the throughput. With respect to the example discussed earlier, in a non-pipelined machine there would be one instruction processed after an average of 5 cycles, while in a pipelined machine, instructions are completed after each and every cycle (in the steady-state, of course!!!). Hence, the overall time", "verified": true}, {"p": 0, "q": "Describe six attributes of SRC Processor?", "a": "Answer:- (Page 46) • The SRC contains 32 General Purpose Registers: R0, R1, …, R31; each register is of size 32-bits. • Two special purpose registers are included: Program Counter (PC) and Instruction Register (IR) • Memory word size is 32 bits • Memory space size is 232 bytes • Memory organization is 232 x 8 bits, this means that the memory is byte aligned", "verified": true}, {"p": 0, "q": "Briefly Describe Classification of Networks?", "a": "Answer:- (Page 387) Classification of Networks We can classify a network based on the following two parameters: • The number and type of machines to be interconnected • The distance between these machines Based on these two parameters, we have the following type of networks:", "verified": true}, {"p": 0, "q": "How does work Associative Mapping?", "a": "Answer:- (Page 359) In this technique, block of data from main memory can be placed at any location in the cache memory. A given block in cache is identified uniquely by its main memory block number, referred to as a tag, which is stored inside a separate tag memory in the cache. To check the validity of the cache blocks, a valid bit is stored for each cache entry, to verify whether the information in the corresponding block is valid or not. Main memory address references have two fields. • The word field becomes a “cache address” which specifies where to find", "verified": true}, {"p": 0, "q": "How overflow is represented in case of floating point?", "a": "Answer:- (Page 348) e^= 255, denotes numbers with no numeric value including + ∞ and - ∞ and called Not-a-Number or NaN. In computers, a floating-point number ranges from 1.2 × 10-38 ≤ x ≤ 3.4 × 1038 can be represented. If a number does not lie in this range, then overflow can occur. Overflow occurs when the exponent is too large and can not be represented in the exponent field.", "verified": true}, {"p": 0, "q": "Question:  what is nested interrupt?", "a": "Answer:  A system of interrupts that allows an interrupt handler to be interrupted is known as nested interrupts.", "verified": true}, {"p": 0, "q": "Question:  What is an interrupt mask?", "a": "Answer:  A collection of all I/O device interrupt enable bits is known as as a bit vector or Interrupt Mask.", "verified": true}, {"p": 0, "q": "Question:  What is memory mapped I/O ?", "a": "Answer:  In memory mapped I/O a single bus is used for both I/O and memory. Memory mapped I/O is common is common in modern processors. It has two primary motivations: Data transfer to and from the processor is standardized, and the number of connections to the processor chip or board is reduced.", "verified": true}, {"p": 0, "q": "Question:  What is Programmed I/O?", "a": "Answer:  Programmed I/O is used with devices that preform operations that take many instruction execution times and do not deliver or demand quantities of data larger than 1 word in a high-speed burst. Printers would fall into this category.", "verified": true}, {"p": 0, "q": "Question:  What is Virtual Memory?", "a": "Answer:  Virtual memory is a technique of using secondary storage such as disks, to extend the apparent size of physical memory. It permits each process to use the main memory as if it were the only user, and to extend the apparent size of accessible memory beyond its actual physical size. Question:  Difference between Little Endian and Big Endian? Answer:", "verified": true}, {"p": 0, "q": "Question:  Difference between Little Endian and Big Endian?", "a": "Answer: Little Endian: \"Little Endian\" means that the low-order byte of the number is stored in memory at the lowest address, and the high-order byte at the highest address. (The little end comes first.) For example, a 4 byte LongInt Byte3 Byte2 Byte1 Byte0will be arranged in memory as follows:", "verified": true}, {"p": 0, "q": "Question:  How we identify the Address Mode of the Instructions ?", "a": "Answer:  It is extremely easy to identify the addressing mode of the instruction. Just a little concentration is required to understand the concept. I shall use SRC ld (load) instruction to discuss the addressing modes. This instruction is also used in lectures. ld instruction is used to load accumulator (register). Now one can load accumulator 1.     by directly moving the data 2.     by giving the address of memory location using [] (address operator)", "verified": true}, {"p": 0, "q": "Question:  Explain the bench mark programming ?", "a": "Answer:  Benchmark program is used to measure the performance of hardware or software. Benchmark is termed as a test used to measure hardware or software performance. Benchmarks for hardware use programs that test the capabilities of the equipment, for example, the speed at which a CPU can execute instructions or handle floating-point numbers. Benchmarks for software determine the efficiency, accuracy, or speed of a program in performing a particular task, such as recalculating data in a", "verified": true}, {"p": 0, "q": "Question:  How a debugger disassemble the machine language?", "a": "Answer:  Debuggers offer more sophisticated functions such as running a program step by step ('single-stepping'), stopping ('breaking') (pausing the program to examine the current state) at some kind of event, and tracking the values of some variables. Debuggers have the ability to modify the state of the program while it is running, rather than merely to observe it.", "verified": true}, {"p": 0, "q": "Question:  Why Data Dependence Distance is required for the Branch delays?", "a": "Answer:  Designing a data forwarding unit requires the study of dependence distances. Without forwarding, the minimum spacing required between two data dependent instructions to avoid hazard is four. The load instruction has a minimum distance of two from all other instructions except branch. Branch delays cannot be removed even with forwarding.", "verified": true}, {"p": 0, "q": "Question:  How are shift instructions useful? When do we use them?", "a": "Answer:  SHIFT instructions move a bit string (or operand treated as a bit string) to the right or left, with excess bits discarded (although one or more bits might be preserved in flags). SHIFT instructions are useful in many ways. e.g., if you multiply two 16 bit numbers the result will be of 32 bit number, so shift is used to adjust the result in the two 16 bit registers. Also, as to multiply or divide by 2, SHIFT Left or SHIFT Right instructions are used.", "verified": true}, {"p": 0, "q": "interrelated with MAR and MBR with each other. please explain with diagram ?", "a": "Answer:  A bus is essentially a shared highway that connects different parts of the system—including the microprocessor, disk-drive controller, memory, and input/output ports; and enables them to transfer information. The bus consists of specialized groups of lines that carry different types of information. One group of lines carries data; another carries memory addresses (locations) where data items are to be found; yet another carries control signals. Buses are characterized by the number of bits they can transfer", "verified": true}, {"p": 0, "q": "Question:  What is the difference between compiler and assembler?", "a": "Answer:  Compiler is a program that translates another program written in a high-level language into machine language so that it can be executed. Assembler is a program operating on symbolic input data to produce the equivalent executable machine code.", "verified": true}, {"p": 0, "q": "are lot of disadvantages of CISC)?", "a": "Answer:  There are many advantages of RISC also: RISC supporters argue that it the way of the future, producing faster and cheaper processors - an Apple Mac G3 offers a significant performance advantage over its Intel equivalent. Instructions are executed over 4x faster providing a significant performance boost! However, RISC chips require more lines of code to produce the same results and are", "verified": true}, {"p": 0, "q": "Question:  Which one is better CISC or RISC?", "a": "Answer:  RISC is comparatively better than CISC as it has reduced instruction sets. That is why it is used more now a days in computer systems.", "verified": true}, {"p": 0, "q": "Question:  What is vex machine?", "a": "Answer:  The Machine is a dual frequency-tripler circuit that uses crossover distortion. It generates the distortion of the wave in the sloped part of the cycle, instead of the peaks and valleys.", "verified": true}, {"p": 0, "q": "Question:  Tell me about Behavioral RTL ? What are its functions ?", "a": "Answer:  Register Transfer Level (RTL) is by far the most commonly used style of VHDL (Very High Speed Integrated Circuit Hardware Description Language) description. At this level, systems are described in terms of combinational and sequential functions at the behavioral level. The functions are often described using individual processes and interconnected using signals to form a dataflow. Typical functions included in an RTL description are Registers, Counters and State Machines along with combinational", "verified": true}, {"p": 0, "q": "Question:  How can we utilize the functional parallelism ?", "a": "Answer:  This kind of parallelism is based on different functional blocks in your application. The idea is simple: The application is split into separate processing units, that communicate with a fixed number other units in such a way that the output of one part serves as the input of another part. Thus we can visualize such a system as a set of nodes that are connected by pipes in which data only flow in one direction. A good example is a compiler. Such a compiler may consist of a scanner, a parser and a", "verified": true}, {"p": 0, "q": "Question:  What is Process - Level Concurrent Execution ?", "a": "Answer:  Modern operating systems allow several processes to execute concurrently. It is not difficult to imagine several independent processes each being concurrently executed statement-by-statement on a different machine.", "verified": true}, {"p": 0, "q": "Question:  What is difference between hardware debugger & software debugger?", "a": "Answer:  Hardware Debugger is a graphical tool for detection, diagnostics and testing of custom hardware, designed to meet the needs of the hardware developer by enabling quick and easy testing of hardware without writing any code. Hardware Debugger runs under Linux, Solaris, Windows 98, Me, NT, 2000 and Windows CE.", "verified": true}, {"p": 0, "q": "Question:  What is difference between concurrent and sequential statements?", "a": "FAQ updated version. || feedback at pak.nchd@gmail.com || Back to TOP||    Master File v 3.2.0  for Final Term CS501 Advanc. Comp. Archi._ Muhammad Ishfaq Page No.18 Answer:  Concurrent is the characteristic of a computer operation in which two or more", "verified": true}, {"p": 0, "q": "Question:  What is FALCON-A ?", "a": "Answer:  FALCON-A is an acronym for First Architecture for Learning Computer Organization and Networks (version A). The term Organization is intended to include Architecture and Design in this acronym.", "verified": true}, {"p": 0, "q": "Question:  What is CPU register and processor register?", "a": "Answer:  CPU registers are memory slots on the actual processor, storing data there gets rid of the overhead of retrieving the data from normal memory. This memory is quite small compared to normal memory though so only a few variables can be stored there. There is no such term as processor register. All registers are the part of processor.", "verified": true}, {"p": 0, "q": "Question:  Define MIPS computer?", "a": "Answer:  MIPS is an acronym for millions of instructions per second. A common measure of processor speed. It is an old measure of a computer's speed and power, MIPS measures roughly the number of machine instructions that a computer can execute in one second. However, different instructions require more or less time than others, and there is no standard method for measuring MIPS. In addition, MIPS refers only to the CPU speed, whereas real applications are generally limited by other factors, such as I/O", "verified": true}, {"p": 0, "q": "Question:  What difference between the logical address and effective address ?", "a": "Answer:  Logical address is a virtual address which is a memory location accessed by an application program in a system with virtual memory such that intervening hardware", "verified": true}, {"p": 0, "q": "Question:  What is the meaning of ISA ?", "a": "Answer:  This set of instructions or operations and the resources together form the instruction set architecture (ISA). It is the ISA, which serves as an interface between the program and the functional units of a computer, i.e., through which, the computer‘s resources, are accessed and controlled.", "verified": true}];
+window.CS501_MCQS = [
+  {
+    "p": 1,
+    "q": "Instruction Fetch",
+    "o": [
+      "Instruction decode/operand fetch",
+      "ALU operation",
+      "Memory access",
+      "Write the structure RTL description for out instruction i.e out ra, c2. 3 Marks"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Write the structure RTL description for out instruction i.e out ra, c2. 3 Marks. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "and a memory location (or another register) and are also called data movement?",
+    "o": [
+      "Arithmetic/logic",
+      "Load/store",
+      "Test/branch",
+      "None of the given"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Load/store. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Type A of SRC instruction format include.",
+    "o": [
+      "ALU registers",
+      "ALU registers",
+      "ALU registers",
+      "ALU registers"
+    ],
+    "a": 3,
+    "e": "Correct Answer: ALU registers. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Almost every commercial computer has its own particular ____________ language.",
+    "o": [
+      "assembly language",
+      "English language",
+      "Higher level language",
+      "3GL"
+    ],
+    "a": 0,
+    "e": "Correct Answer: assembly language. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A ____________ is a computer program that is used to test and debug other programs.",
+    "o": [
+      "Linker",
+      "Loader",
+      "Debugger",
+      "Compiler"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Debugger. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Motorola MC68000 is an example of _______________ microprocessor.",
+    "o": [
+      "CISC",
+      "RISC",
+      "SRC",
+      "FALCON"
+    ],
+    "a": 0,
+    "e": "Correct Answer: CISC. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which type of instructions load data from memory into registers, or store data from registers into memory and transfer data between different kinds of special-purpose registers?",
+    "o": [
+      "Arithmetic",
+      "Control",
+      "Data transfer",
+      "Floating point"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Data transfer. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Type A format of SRC uses ____________ instructions",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Two. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "FALCON-A processor bus has 16 lines or is 16-bits wide while that of SRC is ____________ wide.",
+    "o": [
+      "8-bits",
+      "24-bits",
+      "32-bits",
+      "64-bits"
+    ],
+    "a": 2,
+    "e": "Correct Answer: 32-bits. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Type B format of SRC uses _____________ instructions",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Three. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "PowerPC 601 is an example of____________",
+    "o": [
+      "FALCON-A",
+      "EAGLE",
+      "Superscalar processor",
+      "SRC"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Superscalar processor. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "______________ are faster than cache memory",
+    "o": [
+      "RAM",
+      "Registers",
+      "Hard disk",
+      "ROM"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Registers. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "FALCON stands for ______________?",
+    "o": [
+      "First Architecture for Learning Computer Organization and Networks",
+      "Final Architecture for Learning Computer Organization and Networks",
+      "Final Analysis for Learning Computer Organization and Networks",
+      "First Analysis for Learning Computer Organization and Networks"
+    ],
+    "a": 0,
+    "e": "Correct Answer: First Architecture for Learning Computer Organization and Networks. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "______________________________ Student Name: ______________________________ Center Name/Code: ______________________________ Exam Date: Friday, August 25, 2006",
+    "o": [
+      "f the questions:",
+      "Attempt all questions. Marks are written adjacent to each question.",
+      "Do not ask any question about the contents of this examination from",
+      "If you think that there is something wrong with any of the"
+    ],
+    "a": 0,
+    "e": "Correct Answer: f the questions:. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "of 10 ( Start time: 12:43:40 AM ) FALCON-A processor bus has 16 lines or is 16-bits wide while that of SRC ____ wide.",
+    "o": [
+      " 8-bits",
+      " 16-bits",
+      " 32-bits",
+      " 64-bits"
+    ],
+    "a": 2,
+    "e": "Correct Answer:  32-bits. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Motorola MC68000 is an example of ---------microprocessor.",
+    "o": [
+      " CISC",
+      " RISC",
+      " SRC",
+      " FALCON"
+    ],
+    "a": 0,
+    "e": "Correct Answer:  CISC. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "_________ data bus.",
+    "o": [
+      "8-bit , 8-bit",
+      "16-bit , 16-bit",
+      "16-bit , 24-bit",
+      "16-bit , 32-bit"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 16-bit , 16-bit. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which type of instructions enables mathematical computations?",
+    "o": [
+      "Arithmetic",
+      "Arithmetic",
+      "Control",
+      "Data transfer"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Arithmetic. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Transfer Language?",
+    "o": [
+      ":=",
+      "&",
+      "%",
+      "©"
+    ],
+    "a": 0,
+    "e": "Correct Answer: :=. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "to be performed?",
+    "o": [
+      "Op-code (or the operation code)_____page 31",
+      "CPU registers",
+      "Memory cells",
+      "I/O locations"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Op-code (or the operation code)_____page 31. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Almost every commercial computer has its own particular ---------- language",
+    "o": [
+      "3GL",
+      "English language",
+      "Higher level language",
+      "assembly language"
+    ],
+    "a": 3,
+    "e": "Correct Answer: assembly language. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "components and their interconnections?",
+    "o": [
+      "Processor-Memory-Switch level (PMS level)",
+      "Instruction Set Level",
+      "Register Transfer Level",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Processor-Memory-Switch level (PMS level). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "their interconnections?",
+    "o": [
+      "Processor-Memory-Switch level (PMS level)",
+      "Instruction Set Level",
+      "Register Transfer Level",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Processor-Memory-Switch level (PMS level). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "respectively for a 3-address instruction?",
+    "o": [
+      "0 bytes, 10 bytes",
+      "4 bytes, 7 bytes =1-address instruction",
+      "7 bytes, 16 bytes =2-address instruction",
+      "10 bytes, 19 bytes =3-address instruction"
+    ],
+    "a": 3,
+    "e": "Correct Answer: 10 bytes, 19 bytes =3-address instruction. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which instruction is used to store register to memory using relative address?",
+    "o": [
+      "ld instruction",
+      "ldr instruction",
+      "lar instruction",
+      "str instruction"
+    ],
+    "a": 1,
+    "e": "Correct Answer: ldr instruction. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "within a CPU to carry out higher level (user programmable) instructions? Papers Number 01 || feedback at || Back to TOP|| Master File v 3.2.0 for Final Term CS501 Advanc. Comp. Archi._ Muhammad Ishfaq Page No.87",
+    "o": [
+      "Assembly Language",
+      "OOP(Object Oriented Language)",
+      "RTL (Register Transfer Language)",
+      "UML(Unified Modeling language)"
+    ],
+    "a": 1,
+    "e": "Correct Answer: OOP(Object Oriented Language). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "relative address?",
+    "o": [
+      "la",
+      "lar",
+      "ldr",
+      "str"
+    ],
+    "a": 2,
+    "e": "Correct Answer: ldr. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "bytes respectively for a 3-address instruction?",
+    "o": [
+      "Papers Number 01 || feedback at || Back to TOP|| Master File v 3.2.0 for Final Term",
+      "CS501 Advanc. Comp. Archi._ Muhammad Ishfaq",
+      "Page No.88",
+      "0 bytes, 10 bytes"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Papers Number 01 || feedback at || Back to TOP|| Master File v 3.2.0 for Final Term. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "respectively for a 2-address instruction?",
+    "o": [
+      "4 bytes, 7 bytes",
+      "7 bytes, 16 bytes",
+      "10 bytes, 19 bytes",
+      "13 bytes, 22 bytes"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 7 bytes, 16 bytes. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "5 ( M a r k s: 1 ) ----------are faster than cache memory",
+    "o": [
+      "Accumulator register",
+      "CPU registers",
+      "I/O devices",
+      "ROM"
+    ],
+    "a": 1,
+    "e": "Correct Answer: CPU registers. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "6 ( M a r k s: 1 ) Papers Number 01 || feedback at || Back to TOP|| Master File v 3.2.0 for Final Term CS501 Advanc. Comp. Archi._ Muhammad Ishfaq Page No.91 P: R3 ¬ R5 MAR ¬ IR These two are instructions written using RTL .If these two operations is to occur",
+    "o": [
+      "Arrow ¬",
+      "Colon :",
+      "Comma ,",
+      "Parentheses ()"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Comma ,. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Keyboard Interrupt (INT 9) is an example of ----- interrupt.",
+    "o": [
+      "Hardware TRUE",
+      "Software",
+      "Shifting of the radix point towards left or right is called ________",
+      "Select correct option:"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Hardware TRUE. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "For ________ of an error we just need to know that there exists an error.",
+    "o": [
+      "Detection TRUE",
+      "Correction",
+      "Both Correction and Detection",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Detection TRUE. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "All ----------interrupts have priority over all ---------interrupts",
+    "o": [
+      "internal, external TRUE",
+      "external,internal",
+      "sec(s)",
+      "Given an m-digit base b number x, the ________ of x is xc = ( bm– x) mod bm"
+    ],
+    "a": 0,
+    "e": "Correct Answer: internal, external TRUE. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "correction techniques?",
+    "o": [
+      "Interrupt handling",
+      "Programmed I/O",
+      "Polling",
+      "RAID"
+    ],
+    "a": 3,
+    "e": "Correct Answer: RAID. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "An entire _____ memory can be erased in one or a few seconds which is much faster than EPROM.",
+    "o": [
+      "PROM",
+      "Cache",
+      "EEPROM",
+      "Flash Memory"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Flash Memory. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A combination of parallel and sequential hardware used to build a multiplier is known as _______",
+    "o": [
+      "Parallel Array Multiplier",
+      "Booth Recording",
+      "Series Parallel Multiplier",
+      "None of the given"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Series Parallel Multiplier. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "In machines where instructions can be executed in parallel or out of order, two additional hazards can occur: WAW and",
+    "o": [
+      "None fo the given",
+      "WAR",
+      "RAW",
+      "RAR"
+    ],
+    "a": 2,
+    "e": "Correct Answer: RAW. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Why DMA is faster than Programmer I/O technique ? ",
+    "o": [
+      "DMA transfers data directly using CPU.",
+      "DMA transfers data directly without using CPU",
+      "DMA uses buffers with CPU",
+      "DMA uses interrupted driven I/O"
+    ],
+    "a": 1,
+    "e": "Correct Answer: DMA transfers data directly without using CPU. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In ______ recording ,bits are encoded in pairs so there are only ' n/2' additions instead",
+    "o": [
+      "f 'n'.",
+      "Booth Recording",
+      "Bit Pair Recording",
+      "Integer division"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Bit Pair Recording. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "In floating point representations ______ is also called mantissa.",
+    "o": [
+      "Sign",
+      "Base",
+      "Significand",
+      "Exponent"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Significand. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "instead of a stop bit (which is always a 1)?",
+    "o": [
+      "Framing error",
+      "Parity error",
+      "Overrun error",
+      "Under-run error"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Framing error. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "5 ----------are faster than cache memory Accumulator register CPU registers I/O devices ROM Question No: 6",
+    "o": [
+      "Arrow ¬",
+      "Colon :",
+      "Comma ,",
+      "Parentheses ()"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Comma ,. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "There are _________ types of reset operations in SRC",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Two. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "within a CPU to carry out higher level (user programmable) instructions?",
+    "o": [
+      "Assembly Language",
+      "OOP(Object Oriented Language)",
+      "RTL (Register Transfer Language)",
+      "UML(Unified Modeling language)"
+    ],
+    "a": 1,
+    "e": "Correct Answer: OOP(Object Oriented Language). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "module and branches to an interrupt service routine on detecting aninterrupt?",
+    "o": [
+      "Daisy chain",
+      "Software poll",
+      "Multiple interrupt lines",
+      "All of given option"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Software poll. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "is said to occur when a 0 is received instead of a stop bit",
+    "o": [
+      "Framing error",
+      "Party error",
+      "Block error",
+      "Over-run error"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Framing error. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Every interrupt handler has an interrupt return (IRET) instruction, this instruction is an example of return",
+    "o": [
+      "NEAR",
+      "FAR",
+      "SHORT",
+      "RELATIVE"
+    ],
+    "a": 1,
+    "e": "Correct Answer: FAR. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "bits of a priority encoder?",
+    "o": [
+      "Daisy-Chaining Priority",
+      "Asynchronous Priority",
+      "Parallel Priority",
+      "Semi-synchronous Priority"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Parallel Priority. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Tri-state buffers are used for removing .",
+    "o": [
+      "Instruction collision",
+      "bus collision",
+      "Instruction contention",
+      "bus contention"
+    ],
+    "a": 3,
+    "e": "Correct Answer: bus contention. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Interrupt driven I/O is better than .",
+    "o": [
+      "Polling",
+      "Data forwarding",
+      "Stall",
+      "First In First Out"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Polling. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "independent of CPU?",
+    "o": [
+      "Direct Memory Access (DMA)",
+      "Programmed I/O",
+      "Interrupt driven I/O",
+      "Polling"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Direct Memory Access (DMA). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Most parallel I/O ports used with peripheral devices are mapped on a range of .",
+    "o": [
+      "Bus addresses",
+      "Direct memory access",
+      "Contiguous addresses",
+      "Cache"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Contiguous addresses. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "signal is used in printer with DB-25 interface to reset its controller.",
+    "o": [
+      "#PE",
+      "#STROB",
+      "#INIT",
+      "#SLCT"
+    ],
+    "a": 2,
+    "e": "Correct Answer: #INIT. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Why DMA is faster than Programmer I/O technique because?",
+    "o": [
+      "DMA transfers data directly using CPU",
+      "DMA transfers data directly without using CPU CONCEPTUAL",
+      "DMA uses buffers with CPU",
+      "DMA uses interrupted driven I/O"
+    ],
+    "a": 1,
+    "e": "Correct Answer: DMA transfers data directly without using CPU CONCEPTUAL. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How does DMA saves CPU time?",
+    "o": [
+      "By controlling transfer between I/O devices and memory directly",
+      "By storing all data in a buffer to be later transferred to the CPU",
+      "By periodically polling",
+      "By issuing a interrupt request to the CPU to request attention 45.Connection to a"
+    ],
+    "a": 0,
+    "e": "Correct Answer: By controlling transfer between I/O devices and memory directly. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "data with a peripheral device?",
+    "o": [
+      "Direct Memory Access (DMA)",
+      "Interrupt driven I/O",
+      "Programmed I/O",
+      "Virtual Memory"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Virtual Memory. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In a printer with DB-25 interface, signal is better for edgetriggered systems.",
+    "o": [
+      "BUSY#",
+      "PE#",
+      "ACKNLG#",
+      "STROB#"
+    ],
+    "a": 2,
+    "e": "Correct Answer: ACKNLG#. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "signal has input direction with respect to printer",
+    "o": [
+      "BUSY",
+      "STROBE#",
+      "PE#",
+      "ACKNLG#"
+    ],
+    "a": 1,
+    "e": "Correct Answer: STROBE#. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "A parallel port can be considered to be a big gate.",
+    "o": [
+      "OR",
+      "AND",
+      "NOR",
+      "NOR"
+    ],
+    "a": 1,
+    "e": "Correct Answer: AND. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Every time you press a key, an interrupt is generated. This is an example of",
+    "o": [
+      "Hardware interrupt",
+      "Software interrupt",
+      "All of the given",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Hardware interrupt. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How Interrupt driven I/O is better than polling because?",
+    "o": [
+      "Interrupt driver I/O is easy to design",
+      "Interrupt driver I/O is enhanced version of polling",
+      "Interrupt driver I/O does not waste time on checking which device isavailable",
+      "Interrupt driven I/O is easy to program62.How"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Interrupt driver I/O does not waste time on checking which device isavailable. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "can you define an interrupt?",
+    "o": [
+      "A process where an external device can speedup the working of the",
+      "A process where memory can speed up programs execution speed",
+      "A process where an external device can get the attention of the",
+      "A process where input devices can takeover the working of the"
+    ],
+    "a": 2,
+    "e": "Correct Answer: A process where an external device can get the attention of the. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "is/are example(s) of synchronous communication.",
+    "o": [
+      "Register to Register",
+      "Register to Memory",
+      "Memory to Memory",
+      "All of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Register to Register. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "A provides four functions: Select, DataIn, DataOut and Read/Write.",
+    "o": [
+      "ALU",
+      "Bus",
+      "Register",
+      "Memory Cell"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Memory Cell. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "_ Operations refers to a processor that can issue more than one instruction simultaneously.",
+    "o": [
+      "Macro",
+      "Micro",
+      "Scalar",
+      "Superscalar"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Superscalar. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "1-bit sign, 8-bit exponent, 23-bit fraction and a bias of 127 is used for Binary Floating Point Representation",
+    "o": [
+      "Double precision",
+      "Single Precision",
+      "All of above",
+      "Half Precision"
+    ],
+    "a": 1,
+    "e": "Correct Answer: Single Precision. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "In computers, floating-point representation uses to encode significand, exponent and their sign in a single word • Decimal Numbers • Binary Numbers • Octal Numbers",
+    "o": [
+      "Accumulator",
+      "Address Mask",
+      "Instruction Register",
+      "Program Counter"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Accumulator. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which type of instructions enables mathematical computations? INSTITUE",
+    "o": [
+      "Arithmetic",
+      "Control",
+      "Data transfer",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Arithmetic. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "An instruction that specifies one operand in memory and one operand in a register would be known as a address instruction.",
+    "o": [
+      "2-1/2",
+      "1-1/2",
+      "0",
+      "2"
+    ],
+    "a": 1,
+    "e": "Correct Answer: 1-1/2. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "In floating point representations is also called mantissa.",
+    "o": [
+      "Sign",
+      "Base",
+      "Significant",
+      "Exponent"
+    ],
+    "a": 2,
+    "e": "Correct Answer: Significant. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "a CPU to carry out higher level (user programmable) instructions? INSTITUE",
+    "o": [
+      "Assembly Language",
+      "OOP(Object Oriented Language)",
+      "RTL (Register Transfer Language)",
+      "UML(Unified Modeling language)"
+    ],
+    "a": 2,
+    "e": "Correct Answer: RTL (Register Transfer Language). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "received instead of a stop bit (which is always a 1)?",
+    "o": [
+      "Framing error",
+      "Parity error",
+      "Overrun error",
+      "Under-run error"
+    ],
+    "a": 0,
+    "e": "Correct Answer: Framing error. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Dirty bit is a status bit which is used to indicate whether .",
+    "o": [
+      "The block is accessible or not",
+      "The block has been modified or not",
+      "The block is valid or not",
+      "2"
+    ],
+    "a": 1,
+    "e": "Correct Answer: The block has been modified or not. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "very large page size results in increased .",
+    "o": [
+      "Through put",
+      "Delay",
+      "Execution time",
+      "Write Stalls"
+    ],
+    "a": 3,
+    "e": "Correct Answer: Write Stalls. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "combination of parallel and sequential hardware used to build a multiplieris known as i. Parallel Array Multiplier ii. Both Recording iii. Series Parallel Multiplier",
+    "o": [
+      "R/W",
+      "COMPLETE",
+      "REQUEST",
+      "None of the given"
+    ],
+    "a": 0,
+    "e": "Correct Answer: R/W. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "In , bits are encoded in pairs so there are only ‘n/2’ additions instead of ‘n’.",
+    "o": [
+      "Booth Recording",
+      "Integer division",
+      "None of the given",
+      "ALU"
+    ],
+    "a": 3,
+    "e": "Correct Answer: ALU. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "programmable) instructions?",
+    "o": [
+      "Assembly Language",
+      "OOP(Object Oriented Language)",
+      "RTL (Register Transfer Language)",
+      "UML(Unified Modeling language)"
+    ],
+    "a": 2,
+    "e": "Correct Answer: RTL (Register Transfer Language). — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "All ----------interrupts have priority over all ---------interrupt",
+    "o": [
+      "internal, external",
+      "external, internal",
+      ".end directive",
+      ".start directive"
+    ],
+    "a": 0,
+    "e": "Correct Answer: internal, external. — Verified from CS501 (Advanced Computer Architecture) solved past papers.",
+    "verified": true
+  }
+];
+window.CS501_SUBJS = [
+  {
+    "p": 1,
+    "q": "Q : eLEBORATE PRE-FATCHING CONCEPT?",
+    "a": "Q : Write RTL functions and there was a rb +rc instruction. Q : how we speed-up a computer? Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field? nd",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Q : how we speed-up a computer?",
+    "a": "Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field? nd",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Which instruction is used to store register to memory using relative address?",
+    "a": "ld instruction ldr instruction lar instruction str instruction",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "When exceptions must be disabled?",
+    "a": "2. How machine check exceptions are generated?",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What attributes should a device have in order to be qualified as a master device?",
+    "a": "(2) Answer:- Rep 11. What functions are provided by a typical memory cell? (2) Answer:- Rep 12.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "What functions are provided by a typical memory cell?",
+    "a": "(2) Answer:- Rep 12. What is format of 2-address instruction set? (2) Answer:- CS501- Advanced Computer Architecture",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "What is format of 2-address instruction set?",
+    "a": "(2) Answer:- CS501- Advanced Computer Architecture Final term Spring 2011 1. Where is TCP/IP is used. Answer:- Rep 2. Usage of DMA",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define an I/O port. Which functions are performed by it?",
+    "a": "Marks : 15 Write a note on complications related to pipelining.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Question: what is nested interrupt?",
+    "a": "A system of interrupts that allows an interrupt handler to be interrupted is known as nested interrupts.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Question: What is an interrupt mask?",
+    "a": "A collection of all I/O device interrupt enable bits is known as as a bit vector or Interrupt Mask.",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Question: What is Programmed I/O?",
+    "a": "Programmed I/O is used with devices that preform operations that take many instruction execution times and do not deliver or demand quantities of data larger than 1 word in a high-speed burst. Printers would fall into this category.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Question: Which one is better CISC or RISC?",
+    "a": "RISC is comparatively better than CISC as it has reduced instruction sets. That is why it is used more now a days in computer systems.",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Question: Why CISC processors are faster in execution as compared to RISC?",
+    "a": "RISC architecture optimizes each of these instructions so that it can be carried out very rapidly, usually within a single clock cycle. CISC architecture can be very powerful, allowing for complicated and flexible ways of calculating such elements as memory addresses. All this complexity, however, usually requires many clock cycles to execute each instruction. So, RISC architecture is faster in execution.",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Which type of instructions enables mathematical computations?",
+    "a": "Arithmetic Control Data transfer Floating point",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define 64K x 1 static RAM chip?",
+    "a": "Answer 50. Differentiate b/w RISC n CISC according to their instruction size and hardware, software? 5 marks. Answer CISC RISC Emphasis on hardware",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "How many drives do you need a minimum to form RAID 0?",
+    "a": "Only 1 Minimum 2 Maximum 2 M. Answer Minimum 2",
+    "verified": true
+  }
+];

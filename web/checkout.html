@@ -3,68 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Review your VU PrepHub course bundle and proceed cleanly to payment integration." />
+  <link rel="canonical" href="https://vu-prephub.web.app/checkout" />
   <title>VU PrepHub — Order Summary &amp; Checkout</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/public.css?v=7" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
 <body>
-  <header class="pub-nav">
-    <div class="pub-nav-inner">
-      <a class="brand" href="index.html" style="padding:0;">
-        <img class="brand-logo brand-logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-        <img class="brand-logo brand-logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
-        <span class="brand-text">VU <span>PrepHub</span></span>
-      </a>
-      <nav class="pub-links">
-        <a href="index.html">Home</a>
-        <a href="catalog.html">Courses (18)</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="dashboard.html">Workspace</a>
-      </nav>
-    </div>
-  </header>
+  <div id="lpHeaderHost"></div>
 
-  <main class="container" style="max-width:720px;">
-    <section class="pricing-card">
-      <div class="eyebrow">Checkout · Payment-Integration Ready</div>
-      <h1 style="margin:4px 0 8px; font-size:1.55rem; color:var(--ink);">Order &amp; Enrollment Summary</h1>
-      <p style="margin:0 0 18px; color:var(--muted); font-size:0.9rem;">Review your selected subjects and total in PKR. Payment gateway hooks (JazzCash / Easypaisa / Safepay / Card) connect cleanly via <code>window.VUPrepCheckoutPayload</code>.</p>
+  <main class="lp-page-wrap narrow">
+    <section class="lp-card">
+      <div class="lp-overline" style="color:var(--accent);">Checkout · Order Summary</div>
+      <h1 style="margin:6px 0 8px; font-size:1.7rem;">Order &amp; Enrollment Summary</h1>
+      <p style="margin:0 0 18px; color:var(--muted); font-size:0.92rem;">Review your selected Virtual University courses and semester bundle in PKR. Generate your order reference below to continue via JazzCash, Easypaisa, or card checkout.</p>
 
-      <div class="clean-subcard" style="margin:0 0 16px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+      <div class="lp-subcard">
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; flex-wrap:wrap;">
           <span style="color:var(--muted); font-size:0.86rem;">Selected Subjects</span>
-          <strong id="coCourses" style="color:var(--ink);">CS601, CS401, CS411, CS201</strong>
+          <strong id="coCourses">CS601, CS401, CS411, CS201</strong>
         </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; flex-wrap:wrap;">
           <span style="color:var(--muted); font-size:0.86rem;">Plan Applied</span>
           <strong id="coPlan" style="color:var(--mint);">4-Subject End-of-Session Offer</strong>
         </div>
-        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-soft); padding-top:10px; margin-top:8px;">
-          <span style="font-weight:700; color:var(--ink);">Total Payable</span>
-          <strong id="coTotal" style="font-size:1.3rem; color:var(--navy);">PKR 500</strong>
+        <div style="display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding-top:10px; margin-top:8px;">
+          <span style="font-weight:700;">Total Payable</span>
+          <strong id="coTotal" style="font-size:1.35rem;">PKR 500</strong>
         </div>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn btn-outline" href="login.html">&larr; Modify Selection</a>
-        <button type="button" class="btn" id="confirmOrderBtn">Proceed to Payment Gateway &rarr;</button>
-        <a class="btn btn-outline" href="index.html">Enter Study Workspace</a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <a class="lp-quiet-btn" href="/login">&larr; Modify Selection</a>
+        <button type="button" class="lp-cta-btn" id="confirmOrderBtn">Confirm Order &amp; Generate Reference &rarr;</button>
+        <a class="lp-quiet-btn" href="/dashboard">Study Workspace</a>
       </div>
-      <div id="coStatus" class="auth-msg ok" style="display:none; margin-top:14px;"></div>
+      <div id="coStatus" class="lp-auth-msg ok" style="display:none; margin-top:14px;"></div>
     </section>
   </main>
 
+  <div id="lpFooterHost"></div>
+  <script src="/public-chrome.js?v=7"></script>
   <script>
-    const order = JSON.parse(localStorage.getItem('vu_checkout_order') || '{"courses":["CS601","CS401","CS411","CS201"],"total":500,"plan":"4-Subject End-of-Session Offer"}');
+    let order = { courses: ['CS601', 'CS401', 'CS411', 'CS201'], total: 500, plan: '4-Subject End-of-Session Offer' };
+    try {
+      const parsed = JSON.parse(localStorage.getItem('vu_checkout_order') || 'null');
+      if (parsed && Array.isArray(parsed.courses) && parsed.courses.length) order = parsed;
+    } catch (_) {}
     window.VUPrepCheckoutPayload = { ...order, currency: 'PKR', timestamp: new Date().toISOString() };
-    document.getElementById('coCourses').textContent = (order.courses || []).join(', ');
+    document.getElementById('coCourses').textContent = order.courses.join(', ');
     document.getElementById('coPlan').textContent = order.plan || 'Semester Bundle';
     document.getElementById('coTotal').textContent = 'PKR ' + Number(order.total || 500).toLocaleString();
     document.getElementById('confirmOrderBtn').addEventListener('click', () => {
       const st = document.getElementById('coStatus');
+      const refId = 'VUP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      window.VUPrepCheckoutPayload.referenceId = refId;
       st.style.display = 'block';
-      st.textContent = 'Order payload ready (' + order.courses.length + ' courses · PKR ' + order.total + '). Connect your live JazzCash / Easypaisa / Safepay / Stripe merchant webhook to complete payment.';
+      st.textContent = 'Order reference ' + refId + ' reserved for ' + order.courses.length + ' subject(s) · Total PKR ' + Number(order.total || 500).toLocaleString() + '. Complete payment with your student email upon activation.';
     });
   </script>
 </body>

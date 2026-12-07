@@ -1,17 +1,45 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS201 5. Exam Mastery</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container">
-<div class="phase-nav"><a href="phase1.html" class="">Phase 1</a><a href="phase2.html" class="">Phase 2</a><a href="phase3.html" class="">Phase 3</a><a href="phase4.html" class="">Phase 4</a><a href="phase5.html" class="active">Phase 5</a></div>
-<div class="page-head"><div class="eyebrow">CS201 · Introduction to Programming · Phase 5</div><h1>5. Exam Mastery</h1><p>Zero-assumption guide built from official CS201 handouts and past papers.</p></div>
-<div class="callout tip"><strong>Start From Zero:</strong><br/>Programming is writing crystal-clear step-by-step recipes in C/C++: variables (boxes), loops (repeating chores), functions (reusable tools), and pointers (memory addresses).</div>
-<div class="svg-box"><svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="160" height="54" rx="10" fill="#163250"/><text x="94" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">CS201 Phase 5</text><line x1="178" y1="45" x2="212" y2="45" stroke="#275bb0" stroke-width="2"/><polygon points="212,41 218,45 212,49" fill="#275bb0"/><rect x="222" y="18" width="230" height="54" rx="10" fill="#275bb0"/><text x="337" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Introduction to Programming — </text><line x1="456" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/><polygon points="490,41 496,45 490,49" fill="#1f6b53"/><rect x="500" y="18" width="206" height="54" rx="10" fill="#1f6b53"/><text x="603" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Exam Practice &amp; Sidebox</text></svg><div class="svg-caption">Figure 5.1 — CS201 Phase 5 Concept Flow</div></div>
-<details class="topic-card" open><summary><span>Introduction to Programming — Part 9</span></summary><div class="topic-body"><p>Line 7: Do not forget to add the closing curly bracket } to actually end the main function.</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 10</span></summary><div class="topic-body"><p>You can add as many cout objects as you want. However, note that it does not insert a new line at the end of the output:</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 9</span></summary><div class="topic-body"><p>int main() { cout &lt;&lt; &quot;Hello World!&quot;; cout &lt;&lt; &quot;I am learning C++&quot;; return 0; } Example namespace std You might see some C++ programs that runs without the standard namespace library. The using line can be omitted and replaced with the std keyword, followed by the :: operator for some objects: Example #include &lt;iostream&gt;</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 10</span></summary><div class="topic-body"><p>C++ Output (Print Text) The cout object, together with the &lt;&lt; operator, is used to output values/print text: Run example »</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 9</span></summary><div class="topic-body"><p>C++ Comments Comments can be used to explain C++ code, and to make it more readable. It can also be used to prevent execution when testing alternative code. Comments can be singled-lined or multi- lined.</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 10</span></summary><div class="topic-body"><p>Any text between // and the end of the line is ignored by the compiler (will not be executed).</p></div></details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS201 5. Friends, Overloading &amp; Templates</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav"><a href="/courses/cs201/phase1" class="">Phase 1</a><a href="/courses/cs201/phase2" class="">Phase 2</a><a href="/courses/cs201/phase3" class="">Phase 3</a><a href="/courses/cs201/phase4" class="">Phase 4</a><a href="/courses/cs201/phase5" class="active">Phase 5</a></div>
+    <div class="page-head">
+      <div class="eyebrow">CS201 · Introduction to Programming · Phase 5</div>
+      <h1>5. Friends, Overloading &amp; Templates</h1>
+      <p>Structured, beginner-first guide built strictly from verified CS201 Virtual University handouts and past papers.</p>
+    </div>
+    <div class="callout tip"><strong>Start From Zero:</strong><br/>Programming is writing exact step-by-step recipes in C/C++: variables act as labeled storage boxes, loops repeat chores cleanly, functions package reusable tools, and pointers hold raw memory addresses.</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
+        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Friend &amp; this Pointer</text>
+        <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
+        <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
+        <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
+        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Operator Overloading</text>
+        <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
+        <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
+        <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
+        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Copy Ctor &amp; Templates</text>
+      </svg>
+      <div class="svg-caption">Figure 5.1 — CS201 5. Friends, Overloading &amp; Templates Concept Progression</div>
+    </div>
+    <details class="topic-card" open><summary><span>Friend &amp; this Pointer</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>friend functions &amp; friend classes</li><li>this pointer returning *this for chaining</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">In Codeblocks, it should look like this: An IDE (Integrated Development Environment) is used to edit AND compile the code.</p></div></div></details>
+<details class="topic-card" ><summary><span>Operator Overloading</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Member vs global operator functions</li><li>Overloading &lt;&lt; (ostream&amp;) and &gt;&gt; (istream&amp;)</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Line 1: #include &lt;iostream&gt; is a header file library that lets us work with input and output objects, such as cout (used in line 5). Header files add functionality to C++ programs.</p></div></div></details>
+<details class="topic-card" ><summary><span>Copy Ctor &amp; Templates</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Deep copy in Copy Constructor &amp; operator=</li><li>Function templates &amp; class templates&lt;T&gt;</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Line 4: Another thing that always appear in a C++ program, is int main(). This is called a function. Any code inside its curly brackets {} will be executed.</p></div></div></details>
+<details class="topic-card"><summary><span>Official CS201 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">Line 5: cout (pronounced &quot;see-out&quot;) is an object used together with the insertion operator (&lt;&lt;) to output/print text. In our example it will output &quot;Hello World&quot;.</p></div></details>
+<details class="topic-card"><summary><span>Official CS201 Handout Notes (5)</span></summary><div class="topic-body"><p style="margin:0;">Don&#x27;t worry if you don&#x27;t understand how #include &lt;iostream&gt; and using namespace std works. Just think of it as something that (almost) always appears in your program.</p></div></details>
 
-<aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Questions</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Which of the following array is the most suitable for storing a matrix structure?</strong><br/><span>How many bytes are occupied by declaring following array of characters? char str[] = “programming”;</span></li><li><strong>1st...what is the function of flush commond?</strong><br/><span>1):  when we specify the buffer size, normally the operating system or compiler does this for us. A typical size of buffer is 512 bytes. When the information is of 512 byte size, output will take place. But in the program, we may want at so</span></li><li><strong>2nd...what are the types of tamplates?</strong><br/><span>a template is a sketch to draw some shape or figure. There are two different types of templates in C++ language i.e.’ function templates and class templates.                                                       Lec 41</span></li></ul></aside>
-<div style="display:flex; justify-content:space-between; margin-top:20px;"><a class="btn btn-outline" href="phase4.html">&larr; Phase 4</a><a class="btn" href="test.html">Launch Exam Simulator &rarr;</a></div>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script></body></html>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What does (*this) represents?</strong><br/><span>Friend function of a class is ______________ .</span></li><li><strong>When we use manipulators in our program then which header file should be included?</strong><br/><span>Ø iostream.h Ø stdlib.h Ø stdio.h Ø iomanip.h</span></li><li><strong>Which arithmetic operators cannot have a floating point operand?</strong><br/><span>Modulus operator This operator can only be used with integer operands ONLY</span></li></ul></aside>
+    <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs201/phase4">&larr; Phase 4</a><a class="btn" href="/courses/cs201/test">Launch Exam Simulator &rarr;</a></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs201/shell.js?v=7"></script>
+</body>
+</html>

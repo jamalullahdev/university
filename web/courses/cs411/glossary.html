@@ -1,2 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS411 Glossary</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container"><div class="page-head"><div class="eyebrow">CS411 · Concept Dictionary</div><h1>CS411 Glossary</h1><p>Click any term to expand its definition.</p></div><input type="text" id="glSearch" class="search-input" placeholder="Search CS411 term..." /><div id="glList"></div></main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script><script>const terms=[["1 Introduction & Administrivia 2 Introduction to Events 3 Event-Driven Programming 4 Introduction to C# 5 Basic C# Language Constructs 6 Object Oriented Programming in C# 7 Properties, Interfaces, and Indexers 8 Delegates, C# Events, Exception Handling 9 Attributes, Enums, Operator Overloading 10 Reading and Writing XML 11 Working with Files and Directories 12 Introduction to WPF and XAML 13 Property Elements, Type Converters, Markup Extensions 14 XAML and Procedural Code 15 Logical and Visual Tree 16 Dependency Properties 17 Attached Properties and Element Display 18 Transforms and Panels 19 Grid Panel 20 Content Overflow 21 Panel Composition 22 Input Events 23 Touch Manipulation Events 24 WPF Commands 25 Deploying & Installing 26 Navigation-Base Apps 27 XAML Browser Apps 28 Resources 29 Data Binding 30 Collection View 31 Hierarchical Data Template 32 Introduction to Threads 33 Tasks & Continuations 34 Asynchronous Functions 35 Parallel Programs 36 Concurrent Collections 37 Introduction to HTML, CSS, and JavaScript 38 DOM and The jQuery Library 39 jQuery Events 40 AJAX Programming in JavaScript 41 Introduction to Objective-C 42 iOS mobile Programming 43 Delegates and CoreLocation Framework 44 Touch Events 45 Blocks and Grand Central Dispatch 46 Pre-assessment", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 2", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 3", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 4", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 5", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 6", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 7", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 8", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 9", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."], ["Visual Programming \u2014 Part 10", "Official CS411 (Visual Programming) syllabus concept covered in detail across the CS411 study phases and verified past papers."]];const gl=document.getElementById('glList'),gi=document.getElementById('glSearch');function rg(){const q=gi.value.trim().toLowerCase();gl.innerHTML='';terms.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q)).forEach(([t,d])=>{const det=document.createElement('details');det.className='faq-item';det.innerHTML=`<summary><span>${t}</span></summary><div class="faq-body">${d}</div>`;gl.appendChild(det);});}gi.addEventListener('input',rg);rg();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS411 Glossary (15 Terms)</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">CS411 · Concept Dictionary</div>
+      <h1>CS411 Collapsible Glossary</h1>
+      <p>Click any term heading below to expand its exact Visual Programming definition.</p>
+    </div>
+    <div class="panel" style="margin-bottom:18px;">
+      <input type="text" id="glSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search CS411 terms..." />
+      <small id="glCount" style="color:var(--muted);"></small>
+    </div>
+    <div id="glList"></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs411/shell.js?v=7"></script>
+  <script>
+    const terms = [["Attached Property", "XAML/WPF dependency property defined on one class (like Grid.Row) that child elements set for layout."], ["CanExecute", "Method/event on ICommand determining whether a bound control (like a Button) is currently enabled."], ["Data Binding", "Declarative connection syncing UI target properties with CLR/data source properties."], ["Delegate", "Type-safe C# function pointer object holding references to matching-signature methods."], ["Dependency Property", "WPF property system supporting styling, data binding, animation, inheritance, and change callbacks."], ["Dispatcher", "WPF message-pump object managing UI-thread ownership and marshaling background updates via Invoke/BeginInvoke."], ["Grand Central Dispatch (GCD)", "Apple concurrency runtime executing blocks across managed serial and concurrent queues."], ["INotifyPropertyChanged", "Interface raising PropertyChanged events so WPF UI controls refresh automatically on model updates."], ["Indexer", "C# class member allowing an object instance to be accessed using array brackets obj[index]."], ["jQuery", "Cross-browser JavaScript library simplifying DOM queries, event binding, and AJAX requests."], ["Logical vs Visual Tree", "Logical tree reflects XAML element structure; Visual tree expands control templates down to rendered shapes."], ["Markup Extension", "Braced XAML expression ({Binding ...}, {StaticResource ...}) evaluating values dynamically at parse/runtime."], ["Routed Event", "WPF event traveling down (Tunneling/Preview) or up (Bubbling) the element tree."], ["Task vs Thread", "Task represents a higher-level async operation scheduled on the ThreadPool supporting await and continuations."], ["XBAP (XAML Browser App)", "Sandboxed WPF application hosted inside a browser with restricted isolated storage."]];
+    const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');
+    function rg() {
+      const q = gi.value.trim().toLowerCase();
+      gl.innerHTML = '';
+      const ls = terms.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+      gc.textContent = `Showing ${ls.length} of ${terms.length} key terms`;
+      ls.forEach(([t, d]) => {
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        const sum = document.createElement('summary');
+        const sp = document.createElement('span'); sp.textContent = t; sum.appendChild(sp);
+        const bd = document.createElement('div'); bd.className = 'faq-body'; bd.textContent = d;
+        det.appendChild(sum); det.appendChild(bd);
+        gl.appendChild(det);
+      });
+    }
+    gi.addEventListener('input', rg);
+    rg();
+  </script>
+</body>
+</html>

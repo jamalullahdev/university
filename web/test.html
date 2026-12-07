@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — Interactive Exam Simulator</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
   <style>
     .sim-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
     @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
@@ -24,7 +24,7 @@
         <h1>CS601 Exam Simulator</h1>
         <p>Train on 206 past-paper MCQs and 90 subjective questions with a VULMS-style exam navigator or instant-feedback practice mode.</p>
       </div>
-      <div class="panel" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+      <div class="panel sim-timer-card" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
         <div>
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Timer</span>
@@ -113,7 +113,7 @@
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
 
-  <script src="questions_data.js"></script>
+  <script src="/questions_data.js?v=7"></script>
   <script>
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(b => {
@@ -175,8 +175,12 @@
 
     const allMcqs = window.CS601_MCQS || [];
     const allSubjs = window.CS601_SUBJS || [];
+    const introP = document.querySelector('.page-head p');
+    if (introP) introP.textContent = `Train on ${allMcqs.length} past-paper MCQs and ${allSubjs.length} subjective questions with a VULMS-style exam navigator or instant-feedback practice mode.`;
     document.getElementById('practiceTabBtn').textContent = `Full Practice Bank (${allMcqs.length} MCQs)`;
     document.getElementById('subjTabBtn').textContent = `Subjective & Numericals (${allSubjs.length})`;
+    const mcqInp = document.getElementById('mcqSearch');
+    if (mcqInp) mcqInp.placeholder = `Search inside ${allMcqs.length} MCQs (e.g., Manchester, Shannon, Mesh, Jitter, Fiber)...`;
 
     function shuffle(arr) {
       const a = arr.slice();
@@ -254,7 +258,7 @@
       simSubmitted = true;
       clearInterval(timerInt); timerInt = null;
       let score = 0;
-      const byPhase = { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] };
+      const byPhase = { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0], 5: [0,0] };
       const wrong = [];
       simPaper.forEach((m, i) => {
         const ph = byPhase[m.p] ? m.p : 1;
@@ -268,11 +272,12 @@
           <h2>Exam Result: ${score} / ${simPaper.length} (${pct}%)</h2>
           <table>
             <tr><th>Phase</th><th>Score</th></tr>
-            ${[1,2,3,4].map(p => `<tr><td>Phase ${p}</td><td>${byPhase[p][0]} / ${byPhase[p][1]}</td></tr>`).join('')}
+            ${[1,2,3,4,5].map(p => `<tr><td>Phase ${p}</td><td>${byPhase[p][0]} / ${byPhase[p][1]}</td></tr>`).join('')}
           </table>
           ${wrong.length ? '<h3>Review Missed Questions</h3>' + wrong.map(w => `<div class="callout imp"><strong>Q${w.num}. ${w.q}</strong><br/>Your answer: <em>${w.yours}</em> &nbsp;|&nbsp; Correct: <strong>${w.right}</strong></div>`).join('') : '<div class="callout tip">Perfect score! Zero missed questions.</div>'}
         </div>`;
       renderSim();
+      simReport.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     document.getElementById('newSim').addEventListener('click', startNewSim);
     startNewSim();
@@ -383,6 +388,6 @@
     subjSearch.addEventListener('input', debounce(renderSubjs, 120));
     renderSubjs();
   </script>
-  <script src="shell.js"></script>
+  <script src="/shell.js?v=7"></script>
 </body>
 </html>

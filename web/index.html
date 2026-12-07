@@ -9,196 +9,50 @@
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://vu-prephub.web.app/" />
   <title>VU PrepHub — Virtual University Exam &amp; Concept Mastery</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="icon" media="(prefers-color-scheme: light)" href="assets/logo-light.png" />
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="assets/logo-dark.jpg" />
-  <style>
-    :root {
-      --bg: #f7f7f4;
-      --surface: #ffffff;
-      --surface-raised: #eeeee9;
-      --fg: #17171b;
-      --muted: #65656d;
-      --line: #d8d8d3;
-      --accent: #275bb0;
-      --wash: #e9f0fa;
-      --button: #17171b;
-      --button-text: #ffffff;
-      --shadow: rgba(22, 50, 80, 0.09);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    html[data-theme="dark"] {
-      --bg: #101012;
-      --surface: #17171b;
-      --surface-raised: #222227;
-      --fg: #f2f1f4;
-      --muted: #a4a2ad;
-      --line: #303036;
-      --accent: #8fb4ea;
-      --wash: #1d2229;
-      --button: #f2f1f4;
-      --button-text: #15181c;
-      --shadow: rgba(0, 0, 0, 0.4);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; overflow-x: hidden; transition: background-color 0.2s, color 0.2s; }
-    a { color: inherit; text-decoration: none; }
-    h1, h2, h3, .lp-brand, .lp-mini-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-
-    /* Calm Editorial Header */
-    .lp-header {
-      max-width: 1320px; height: 84px; margin: 0 auto; padding: 0 5%;
-      display: flex; align-items: center; justify-content: space-between; gap: 22px;
-      border-bottom: 1px solid var(--line); position: relative; z-index: 30;
-    }
-    .lp-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.05em; }
-    .lp-brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 7px; }
-    .logo-light { display: block; mix-blend-mode: multiply; }
-    .logo-dark { display: none; }
-    html[data-theme="dark"] .logo-light { display: none; }
-    html[data-theme="dark"] .logo-dark { display: block; mix-blend-mode: screen; }
-    .lp-brand > span > span { color: var(--accent); }
-
-    .lp-nav { display: flex; align-items: center; gap: 28px; font-size: 0.88rem; font-weight: 500; }
-    .lp-nav a { color: var(--muted); transition: color 0.15s; }
-    .lp-nav a:hover { color: var(--fg); }
-    .lp-products-menu { position: relative; }
-    .lp-products-menu summary { list-style: none; cursor: pointer; color: var(--muted); font-size: 0.88rem; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
-    .lp-products-menu summary:hover { color: var(--fg); }
-    .lp-products-menu summary::-webkit-details-marker { display: none; }
-    .lp-products-panel {
-      position: absolute; top: calc(100% + 14px); left: 0; width: 310px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      box-shadow: 0 18px 42px var(--shadow); padding: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 50;
-    }
-    .lp-products-panel a { display: block; padding: 10px 12px; border-radius: 9px; color: var(--fg); }
-    .lp-products-panel a:hover { background: var(--wash); }
-    .lp-products-panel strong { display: block; font-size: 0.84rem; }
-    .lp-products-panel small { display: block; font-size: 0.74rem; color: var(--muted); }
-
-    .lp-header-right { display: flex; align-items: center; gap: 12px; }
-    .lp-theme-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
-      background: var(--surface); color: var(--fg); cursor: pointer; display: grid; place-items: center; font-size: 1rem;
-    }
-    .lp-cta-btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px;
-      border-radius: 8px; background: var(--button); color: var(--button-text);
-      font-size: 0.86rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .lp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--shadow); }
-    .lp-quiet-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
-      border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
-      color: var(--fg); font-size: 0.86rem; font-weight: 600;
-    }
-    @media (max-width: 820px) { .lp-nav { display: none; } }
-
-    /* Hero + Architectural Grid */
-    .lp-hero {
-      position: relative; isolation: isolate; max-width: 1320px; margin: 0 auto; padding: 72px 5% 48px; text-align: center;
-    }
-    .lp-hero::before {
-      content: ''; position: absolute; inset: 0 5%; z-index: -1; pointer-events: none; opacity: 0.22;
-      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: linear-gradient(transparent 5%, #000 45%, transparent 92%);
-    }
-    .lp-overline { font: 500 11px/1.6 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .lp-hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.05em; margin: 18px auto 20px; max-width: 960px; }
-    .lp-hero h1 span { display: block; color: var(--muted); }
-    .lp-hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; line-height: 1.7; }
-    .lp-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-    .lp-pilot-note { font: 400 11px/1.6 'IBM Plex Mono', monospace; color: var(--muted); }
-
-    /* Framed Interactive Workspace Window */
-    .lp-product {
-      max-width: 1080px; margin: 44px auto 0; text-align: left;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      overflow: hidden; box-shadow: 0 28px 65px -24px var(--shadow);
-    }
-    .lp-product-top {
-      display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line);
-    }
-    .lp-dots { display: inline-flex; gap: 6px; }
-    .lp-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
-    .lp-mini-brand { font-size: 1rem; font-weight: 700; letter-spacing: -0.03em; }
-    .lp-demo-label { margin-left: auto; font: 400 10px 'IBM Plex Mono', monospace; color: var(--muted); }
-    .lp-product-body { display: grid; grid-template-columns: 210px 1fr; min-height: 310px; }
-    @media (max-width: 780px) { .lp-product-body { grid-template-columns: 1fr; } .lp-preview-nav { display: none; } }
-    .lp-preview-nav { border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
-    .lp-preview-nav button {
-      border: 0; background: none; color: var(--muted); text-align: left; padding: 10px 12px;
-      border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
-    }
-    .lp-preview-nav button.active { background: var(--wash); color: var(--accent); }
-    .lp-preview-main { padding: 24px 26px; }
-    .lp-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-    @media (max-width: 720px) { .lp-board { grid-template-columns: 1fr; } }
-    .lp-ex-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
-    .lp-ex-card small { font: 500 10px 'IBM Plex Mono', monospace; color: var(--accent); text-transform: uppercase; }
-    .lp-ex-card h4 { margin: 8px 0 6px; font-size: 0.96rem; }
-    .lp-ex-card p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-
-    /* Sections */
-    .lp-section { max-width: 1220px; margin: 0 auto; padding: 72px 5%; border-top: 1px solid var(--line); }
-    .lp-section h2 { font-size: clamp(1.85rem, 3.2vw, 2.75rem); letter-spacing: -0.045em; line-height: 1.1; margin: 10px 0 0; }
-    .lp-section h2 span { color: var(--muted); }
-    .lp-3flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 32px; }
-    @media (max-width: 820px) { .lp-3flow { grid-template-columns: 1fr; } }
-    .lp-3flow article { padding: 28px; background: var(--surface); border-right: 1px solid var(--line); }
-    .lp-3flow article:last-child { border-right: 0; }
-    .lp-3flow h3 { font-size: 1.25rem; margin: 18px 0 10px; letter-spacing: -0.03em; }
-    .lp-3flow p { font-size: 0.88rem; color: var(--muted); margin: 0; }
-
-    .lp-faq { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
-    @media (max-width: 820px) { .lp-faq { grid-template-columns: 1fr; gap: 20px; } }
-    .lp-faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-    .lp-faq summary { cursor: pointer; font-weight: 600; font-size: 0.96rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    .lp-faq summary::-webkit-details-marker { display: none; }
-    .lp-faq p { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
-
-    .lp-final {
-      max-width: 1220px; margin: 0 auto 36px; text-align: center;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 72px 24px;
-    }
-    .lp-final h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -0.05em; margin: 16px 0; }
-    .lp-footer {
-      max-width: 1320px; margin: 0 auto; padding: 34px 5%; border-top: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      font-size: 0.8rem; color: var(--muted);
-    }
-    .lp-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .lp-footer-links a:hover { color: var(--fg); }
-  </style>
+  <link rel="stylesheet" href="/public.css?v=7" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
 <body>
   <header class="lp-header">
-    <a class="lp-brand" href="index.html">
-      <img class="logo-light" src="assets/logo-light.png" alt="VU PrepHub" />
-      <img class="logo-dark" src="assets/logo-dark.jpg" alt="VU PrepHub" />
+    <a class="lp-brand" href="/">
+      <img class="logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
+      <img class="logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
       <span>vuprephub<span>.</span></span>
     </a>
     <nav class="lp-nav" aria-label="Main navigation">
-      <details class="lp-products-menu">
+      <details class="lp-products-menu" id="lpPlatformMenu">
         <summary>Platform &#9662;</summary>
         <div class="lp-products-panel">
-          <a href="catalog"><strong>18 VU Courses</strong><small>CS601, CS401, CS411, CS501, CS101–MGT101 &amp; Allied</small></a>
-          <a href="phases"><strong>4-Level Mind Maps</strong><small>NotebookLM-style interactive concept branches</small></a>
-          <a href="cheatsheet"><strong>Real-Time Cheat Sheets</strong><small>Live-searchable equations &amp; comparison tables</small></a>
-          <a href="test"><strong>Flexible Exam Simulator</strong><small>25/50/90 min or untimed practice + full bank</small></a>
+          <a href="/catalog"><strong>18 VU Courses</strong><small>CS601, CS401, CS411, CS501, CS101–MGT101 &amp; Allied</small></a>
+          <a href="/dashboard"><strong>Study Workspace</strong><small>Sequenced phase tracker &amp; switched course view</small></a>
+          <a href="/phases"><strong>4-Level Mind Maps</strong><small>NotebookLM-style interactive concept branches</small></a>
+          <a href="/cheatsheet"><strong>Real-Time Cheat Sheets</strong><small>Live-searchable equations &amp; comparison tables</small></a>
+          <a href="/test"><strong>Flexible Exam Simulator</strong><small>25/50/90 min or untimed practice + full bank</small></a>
         </div>
       </details>
-      <a href="catalog">Courses (18)</a>
-      <a href="pricing">Pricing</a>
-      <a href="login">Sign In</a>
+      <a href="/catalog">Courses (18)</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/dashboard">Workspace</a>
+      <a href="/login">Sign In</a>
     </nav>
     <div class="lp-header-right">
       <button type="button" class="lp-theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">&#9790;</button>
-      <a class="lp-cta-btn" href="login">Get Started &rarr;</a>
+      <button type="button" class="lp-mobile-btn" id="lpMobileBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <a class="lp-cta-btn" href="/login">Get Started &rarr;</a>
     </div>
   </header>
+  <nav class="lp-mobile-drawer" id="lpMobileDrawer" aria-label="Mobile navigation">
+    <a href="/">Home</a>
+    <a href="/catalog">Courses (18)</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/dashboard">Study Workspace</a>
+    <a href="/phases">Mind Maps</a>
+    <a href="/test">Exam Simulator</a>
+    <a href="/login">3-Step Enrollment / Sign In</a>
+  </nav>
 
   <main>
     <section class="lp-hero">
@@ -206,20 +60,20 @@
       <h1>Understand every VU course.<span>Pass without guesswork.</span></h1>
       <p class="lp-hero-sub">Replace scattered 400-page PDFs and typo-filled past papers with beginner-first phases, architectural SVG diagrams, interactive 4-level Mind Maps, and flexible exam simulators.</p>
       <div class="lp-actions">
-        <a class="lp-cta-btn" href="login">Start 3-Step Enrollment &rarr;</a>
-        <a class="lp-quiet-btn" href="catalog">Explore 18 Courses</a>
+        <a class="lp-cta-btn" href="/login">Start 3-Step Enrollment &rarr;</a>
+        <a class="lp-quiet-btn" href="/catalog">Explore 18 Courses</a>
       </div>
-      <div class="lp-pilot-note">PKR 400 (1–3 subjects) · PKR 500 (4-subject bundle, 50% off) · +PKR 200 per extra</div>
+      <div class="lp-pilot-note">PKR 400 (1–3 subjects) · PKR 500 (4-subject bundle, 50% off PKR 1,000) · +PKR 200 per extra</div>
 
       <div class="lp-product">
         <div class="lp-product-top">
           <span class="lp-dots"><i></i><i></i><i></i></span>
           <span class="lp-mini-brand">vuprephub workspace preview</span>
-          <span class="lp-demo-label">Interactive preview · Click views on the left</span>
+          <span class="lp-demo-label">Interactive preview · Click study modes</span>
         </div>
         <div class="lp-product-body">
           <div class="lp-preview-nav">
-            <span class="lp-overline" style="margin-bottom:6px;">Study Modes</span>
+            <span class="lp-overline" style="margin-bottom:4px;">Study Modes</span>
             <button type="button" class="active" data-view="phases">5 Sequenced Phases</button>
             <button type="button" data-view="mindmap">4-Level Mind Map</button>
             <button type="button" data-view="exam">Flexible Exam Portal</button>
@@ -246,7 +100,7 @@
         <article>
           <span class="lp-overline">03 · 100% Exam Audited</span>
           <h3>Past-Paper Sideboxes</h3>
-          <p>Every past-paper question is audited against official handouts, explained in full, and available in 25/50/90 min or untimed sims.</p>
+          <p>Every past-paper question is verified against official handouts, explained in full, and available in 25/50/90 min or untimed sims.</p>
         </article>
       </div>
     </section>
@@ -280,8 +134,8 @@
         <h2>Start your calm VU prep today.</h2>
         <p class="lp-hero-sub" style="margin-bottom:24px;">Create your email account, select your courses, and jump straight into structured phases and verified past-paper banks.</p>
         <div class="lp-actions">
-          <a class="lp-cta-btn" href="login">Start 3-Step Enrollment &rarr;</a>
-          <a class="lp-quiet-btn" href="dashboard">Open Workspace Demo</a>
+          <a class="lp-cta-btn" href="/login">Start 3-Step Enrollment &rarr;</a>
+          <a class="lp-quiet-btn" href="/dashboard">Open Study Workspace</a>
         </div>
       </div>
     </section>
@@ -290,25 +144,17 @@
   <footer class="lp-footer">
     <span>&copy; 2026 VU PrepHub · Built for Virtual University Students</span>
     <div class="lp-footer-links">
-      <a href="catalog">Courses (18)</a>
-      <a href="pricing">Pricing</a>
-      <a href="dashboard">Workspace</a>
-      <a href="privacy">Privacy Policy</a>
-      <a href="terms">Terms</a>
-      <a href="account-deletion">Account Deletion</a>
+      <a href="/catalog">Courses (18)</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/dashboard">Workspace</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+      <a href="/account-deletion">Account Deletion</a>
     </div>
   </footer>
 
+  <script src="/public-chrome.js?v=7"></script>
   <script>
-    const toggle = document.getElementById('themeToggle');
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('vu_lp_theme', t);
-      toggle.innerHTML = t === 'dark' ? '&#9728;' : '&#9790;';
-    }
-    applyTheme(localStorage.getItem('vu_lp_theme') || 'light');
-    toggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-
     const views = {
       phases: `
         <div class="lp-overline">CS601 · Data Communication</div>
@@ -327,7 +173,7 @@
           <div class="lp-ex-card"><small>Level 4</small><h4>Formulas &amp; Exam Keys</h4><p>Every leaf summarizes exact formulas and jumps straight into its phase.</p></div>
         </div>`,
       exam: `
-        <div class="lp-overline">296+ Verified Questions Exposed</div>
+        <div class="lp-overline">Verified Question Banks Exposed</div>
         <h3 style="margin:6px 0 4px;">Flexible Exam &amp; Open Practice Portal</h3>
         <div class="lp-board">
           <div class="lp-ex-card"><small>Flexible Timer</small><h4>25 / 50 / 90 Min</h4><p>Pick sprint, VU midterm, extended mode, or untimed practice anytime.</p></div>

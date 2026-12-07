@@ -1,2 +1,41 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS604 Cheat Sheet</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container"><div class="page-head"><div class="eyebrow">CS604 · Real-Time Revision</div><h1>CS604 Real-Time Cheat Sheet</h1><p>Filter key topics and definitions across all 5 Phases.</p></div><input type="text" id="csSearch" class="search-input" placeholder="Filter CS604 cheat sheet..." /><div id="csCards"><details class="topic-card" open><summary><span>Phase 1: Introduction to Operating System, Types of Operating System, Components, Services and Structures of Operating System</span></summary><div class="topic-body"><p>CS605 Software Engineering-II VU © Copy Right Virtual University of Pakistan Join VU Group: https://chat.whatsapp.com/K0xJG9xvDuSByHKTqyndvX</p></div></details><details class="topic-card" open><summary><span>Phase 2: Unix / Linux Inter Process Communication Tools, Input, Output in UNIX / Linux</span></summary><div class="topic-body"><p>CS605 Software Engineering-II VU © Copy Right Virtual University of Pakistan Join VU Group: https://chat.whatsapp.com/K0xJG9xvDuSByHKTqyndvX</p></div></details><details class="topic-card" open><summary><span>Phase 3: UNIX Process Management &amp; Scheduling, Algorithm Evaluation, Process Synchronization</span></summary><div class="topic-body"><p>CS605 Software Engineering-II VU © Copy Right Virtual University of Pakistan Join VU Group: https://chat.whatsapp.com/K0xJG9xvDuSByHKTqyndvX</p></div></details><details class="topic-card" open><summary><span>Phase 4: High-Level Synchronization, Deadlock Characterization, Deadlock Techniques</span></summary><div class="topic-body"><p>Some of you might have thought that how programming language design could be related to software engineering. If you look more closely at the software engineering definitions described above then you will definitely see that software engineering is related to all those things that are helpful in software development. So is the case with programming language design. Programming language design is one of the major successes in last fifty years. T</p></div></details><details class="topic-card" open><summary><span>Phase 5: Hardware Support in Paging, Segmentation, Virtual Memory</span></summary><div class="topic-body"><p>These days object-oriented programming is widely being used. If programming languages will not support object-orientation then it will be very difficult to implement object- oriented design using object-oriented principles. All these efforts made the basis of software engineering.</p></div></details></div></main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script><script>document.getElementById('csSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#csCards details').forEach(d=>{d.style.display=!q||d.textContent.toLowerCase().includes(q)?'block':'none';});});</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS604 Real-Time Cheat Sheet</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+      <div>
+        <div class="eyebrow">CS604 · Real-Time Revision</div>
+        <h1>CS604 Real-Time Cheat Sheet</h1>
+        <p>Filter any topic, formula, or revision rule across all 5 Phases of Operating Systems—or print as a study sheet.</p>
+      </div>
+      <button type="button" class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <div class="card no-print" style="margin-bottom:18px; padding:16px 20px;">
+      <input type="text" id="csSearch" class="search-input" style="margin-bottom:8px;" placeholder="Type to filter CS604 cheat sheet..." />
+      <small id="csStatus" style="color:var(--muted);">Showing all 5 revision sections</small>
+    </div>
+    <div id="csCards"><details class="topic-card" open data-sec><summary><span>1. OS Structure, IPC &amp; Threads</span></summary><div class="topic-body"><table><tr><th style="width:32%">Topic</th><th>Core Exam Points</th></tr><tr><td><strong>OS Services &amp; System Calls</strong></td><td>Kernel mode vs User mode &amp; System calls · UNIX commands, fork(), exec() &amp; wait()</td></tr><tr><td><strong>Process States &amp; IPC</strong></td><td>PCB, Ready/Running/Waiting states · Pipes, Named FIFOs &amp; Shared Memory IPC</td></tr><tr><td><strong>Threads &amp; Multithreading</strong></td><td>User vs Kernel threads (Many-1, 1-1, Many-Many) · Shared code/heap vs private stack/registers</td></tr></table></div></details><details class="topic-card" open data-sec><summary><span>2. CPU Scheduling Algorithms</span></summary><div class="topic-body"><table><tr><th style="width:32%">Topic</th><th>Core Exam Points</th></tr><tr><td><strong>Schedulers &amp; Dispatcher</strong></td><td>Long/Medium/Short-term schedulers &amp; Dispatch latency · Preemptive vs Non-preemptive scheduling</td></tr><tr><td><strong>Scheduling Criteria &amp; Formulas</strong></td><td>CPU Utilization, Throughput, Turnaround &amp; Waiting · Convoy effect in FCFS &amp; SJF optimality</td></tr><tr><td><strong>Priority, RR &amp; Multilevel</strong></td><td>Round-Robin time quantum tradeoff · Aging to cure starvation &amp; Multilevel Feedback Queue</td></tr></table></div></details><details class="topic-card" open data-sec><summary><span>3. Process Synchronization</span></summary><div class="topic-body"><table><tr><th style="width:32%">Topic</th><th>Core Exam Points</th></tr><tr><td><strong>Critical Section Requirements</strong></td><td>Mutual Exclusion, Progress &amp; Bounded Waiting · Race conditions on shared data</td></tr><tr><td><strong>Software &amp; Hardware Locks</strong></td><td>Peterson&#x27;s 2-process solution · TestAndSet / Swap atomic hardware ops</td></tr><tr><td><strong>Semaphores &amp; Monitors</strong></td><td>Counting vs Binary semaphores (wait/signal) · Producer-Consumer, Readers-Writers &amp; Dining Philosophers</td></tr></table></div></details><details class="topic-card" open data-sec><summary><span>4. Deadlocks &amp; Avoidance</span></summary><div class="topic-body"><table><tr><th style="width:32%">Topic</th><th>Core Exam Points</th></tr><tr><td><strong>4 Necessary Conditions</strong></td><td>Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait · Resource-Allocation Graph cycles</td></tr><tr><td><strong>Deadlock Prevention &amp; Avoidance</strong></td><td>Breaking one of the 4 conditions · Banker&#x27;s Algorithm (Need = Max - Allocation) &amp; Safe sequence</td></tr><tr><td><strong>Detection &amp; Recovery</strong></td><td>Wait-for graph &amp; periodic cycle check · Process termination vs Resource rollback</td></tr></table></div></details><details class="topic-card" open data-sec><summary><span>5. Memory, Paging &amp; File Systems</span></summary><div class="topic-body"><table><tr><th style="width:32%">Topic</th><th>Core Exam Points</th></tr><tr><td><strong>Contiguous &amp; Paging Memory</strong></td><td>Internal vs External fragmentation (First/Best/Worst Fit) · Frame/Page translation, Effective Access Time &amp; TLB</td></tr><tr><td><strong>Virtual Memory &amp; Replacement</strong></td><td>Demand Paging, Page Faults &amp; Belady&#x27;s Anomaly · FIFO, Optimal &amp; LRU page replacement + Thrashing</td></tr><tr><td><strong>File Systems &amp; Disk Space</strong></td><td>Contiguous, Linked &amp; Indexed (UNIX Inode) allocation · Free-space bitmap &amp; Disk scheduling (SSTF/SCAN)</td></tr></table></div></details></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs604/shell.js?v=7"></script>
+  <script>
+    const csInp = document.getElementById('csSearch'), csSt = document.getElementById('csStatus');
+    csInp.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('#csCards details').forEach(d => {
+        const ok = !q || d.textContent.toLowerCase().includes(q);
+        d.style.display = ok ? 'block' : 'none';
+        if (ok) shown++;
+      });
+      csSt.textContent = q ? ('Matching sections: ' + shown + ' of 5') : 'Showing all 5 revision sections';
+    });
+  </script>
+</body>
+</html>

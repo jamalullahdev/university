@@ -1,17 +1,44 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS201 3. Applied Methods</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container">
-<div class="phase-nav"><a href="phase1.html" class="">Phase 1</a><a href="phase2.html" class="">Phase 2</a><a href="phase3.html" class="active">Phase 3</a><a href="phase4.html" class="">Phase 4</a><a href="phase5.html" class="">Phase 5</a></div>
-<div class="page-head"><div class="eyebrow">CS201 · Introduction to Programming · Phase 3</div><h1>3. Applied Methods</h1><p>Zero-assumption guide built from official CS201 handouts and past papers.</p></div>
-<div class="callout tip"><strong>Start From Zero:</strong><br/>Programming is writing crystal-clear step-by-step recipes in C/C++: variables (boxes), loops (repeating chores), functions (reusable tools), and pointers (memory addresses).</div>
-<div class="svg-box"><svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="160" height="54" rx="10" fill="#163250"/><text x="94" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">CS201 Phase 3</text><line x1="178" y1="45" x2="212" y2="45" stroke="#275bb0" stroke-width="2"/><polygon points="212,41 218,45 212,49" fill="#275bb0"/><rect x="222" y="18" width="230" height="54" rx="10" fill="#275bb0"/><text x="337" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Introduction to Programming — </text><line x1="456" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/><polygon points="490,41 496,45 490,49" fill="#1f6b53"/><rect x="500" y="18" width="206" height="54" rx="10" fill="#1f6b53"/><text x="603" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Exam Practice &amp; Sidebox</text></svg><div class="svg-caption">Figure 3.1 — CS201 Phase 3 Concept Flow</div></div>
-<details class="topic-card" open><summary><span>Introduction to Programming — Part 5</span></summary><div class="topic-body"><p>You can find the latest version of Codeblocks at http://www.codeblocks.org/downloads/26. Download the mingw-setup.exe file, which will install the text editor with a compiler. myfirstprogram.cpp</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 6</span></summary><div class="topic-body"><p>Then, go to Build &gt; Build and Run to run (execute) the program. The result will look something to this:</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 5</span></summary><div class="topic-body"><p>When learning C++ at W3Schools.com, you can use our &quot;Run Example&quot; tool, which shows both the code and the result. This will make it easier for you to understand every part as we move forward:</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 6</span></summary><div class="topic-body"><p>int main() { cout &lt;&lt; &quot;Hello World!&quot;; return 0; } Hello World! Process returned 0 (0x0) execution time : 0.011 s Press any key to continue. myfirstprogram.cpp Code:</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 5</span></summary><div class="topic-body"><p>Line 1: #include &lt;iostream&gt; is a header file library that lets us work with input and output objects, such as cout (used in line 5). Header files add functionality to C++ programs.</p></div></details>
-<details class="topic-card" ><summary><span>Introduction to Programming — Part 6</span></summary><div class="topic-body"><p>Line 2: using namespace std means that we can use names for objects and variables from the standard library.</p></div></details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS201 3. Strings, Structs &amp; Files</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav"><a href="/courses/cs201/phase1" class="">Phase 1</a><a href="/courses/cs201/phase2" class="">Phase 2</a><a href="/courses/cs201/phase3" class="active">Phase 3</a><a href="/courses/cs201/phase4" class="">Phase 4</a><a href="/courses/cs201/phase5" class="">Phase 5</a></div>
+    <div class="page-head">
+      <div class="eyebrow">CS201 · Introduction to Programming · Phase 3</div>
+      <h1>3. Strings, Structs &amp; Files</h1>
+      <p>Structured, beginner-first guide built strictly from verified CS201 Virtual University handouts and past papers.</p>
+    </div>
+    <div class="callout tip"><strong>Start From Zero:</strong><br/>Programming is writing exact step-by-step recipes in C/C++: variables act as labeled storage boxes, loops repeat chores cleanly, functions package reusable tools, and pointers hold raw memory addresses.</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
+        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">C-Strings &amp; cstring</text>
+        <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
+        <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
+        <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
+        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Structures &amp; Bitwise</text>
+        <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
+        <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
+        <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
+        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">File Handling (I/O)</text>
+      </svg>
+      <div class="svg-caption">Figure 3.1 — CS201 3. Strings, Structs &amp; Files Concept Progression</div>
+    </div>
+    <details class="topic-card" open><summary><span>C-Strings &amp; cstring</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Null-terminated char arrays (&#x27;\0&#x27;)</li><li>strlen, strcpy, strcat, strcmp, atoi</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">You can find the latest version of Codeblocks at Download the mingw-setup.exe file, which will install the text editor with a compiler. myfirstprogram.</p></div></div></details>
+<details class="topic-card" ><summary><span>Structures &amp; Bitwise</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>struct / union member access (. and -&gt;)</li><li>Bitwise &amp;, |, ^, ~, &lt;&lt;, &gt;&gt; masking</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;"> int - stores integers (whole numbers), without decimals, such as 123 or -123  double - stores floating point numbers, with decimals, such as 19.99 or -19.99  char - stores single characters, such as &#x27;a&#x27; or &#x27;B&#x27;. Char values are surrounded by single quotes  string - stores text, such as &quot;Hello World&quot;.</p></div></div></details>
+<details class="topic-card" ><summary><span>File Handling (I/O)</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>ifstream / ofstream &amp; file open modes</li><li>Sequential vs seekg/seekp random access</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">Create a pointer variable with the name ptr, that points to a string variable, by using the asterisk sign * (string* ptr). Note that the type of the pointer has to match the type of the variable you&#x27;re working with.</p></div></div></details>
+<details class="topic-card"><summary><span>Official CS201 Handout Notes (4)</span></summary><div class="topic-body"><p style="margin:0;">Copying a File in the Reverse Order means the last byte of the input file will be the first byte of the output file, second last byte of the input file will be the second byte of the output file until the first byte of the input file becomes the last byte of the output file.</p></div></details>
 
-<aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Questions</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What do you understand by keyword ‘this’ and what are the uses of ‘this ’ pointer?</strong><br/><span>The keyword of ‘this’ we can using the pointer of the object or class. There was trement of this operator easy can understand of keyword? 7.   Write a program which defines two variables var1 and var2 of type int and stores two different va</span></li><li><strong>easy can understand of keyword?</strong><br/><span>7.   Write a program which defines two variables var1 and var2 of type int and stores two different values in th ese variables. Print the values of these variable in three different number systems using manipulators dec, hex, oct. 8.   Writ</span></li><li><strong>and it is of float data type?</strong><br/><span>float [5] name; name[5] float; float name[5]; None of the given options</span></li></ul></aside>
-<div style="display:flex; justify-content:space-between; margin-top:20px;"><a class="btn btn-outline" href="phase2.html">&larr; Phase 2</a><a class="btn" href="phase4.html">Next: Phase 4 &rarr;</a></div>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script></body></html>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS201 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Why we close a file after use?</strong><br/><span>(2) To save our data stored on file. Also this process makes our program fast and reliable. ANS ANS</span></li><li><strong>What is random access file and how data can be read and write into random access file?</strong><br/><span>CS201 - Introduction to Programming Midterm Paper(5) 2010</span></li></ul></aside>
+    <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs201/phase2">&larr; Phase 2</a><a class="btn" href="/courses/cs201/phase4">Next: Phase 4 &rarr;</a></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs201/shell.js?v=7"></script>
+</body>
+</html>

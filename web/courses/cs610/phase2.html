@@ -1,17 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS610 2. Core Mechanics</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container">
-<div class="phase-nav"><a href="phase1.html" class="">Phase 1</a><a href="phase2.html" class="active">Phase 2</a><a href="phase3.html" class="">Phase 3</a><a href="phase4.html" class="">Phase 4</a><a href="phase5.html" class="">Phase 5</a></div>
-<div class="page-head"><div class="eyebrow">CS610 · Computer Networks · Phase 2</div><h1>2. Core Mechanics</h1><p>Zero-assumption guide built from official CS610 handouts and past papers.</p></div>
-<div class="callout tip"><strong>Start From Zero:</strong><br/>Computer Networks connects machines across the globe: Ethernet/ARP, IP routing, TCP reliability, congestion control, and client-server applications.</div>
-<div class="svg-box"><svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="160" height="54" rx="10" fill="#163250"/><text x="94" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">CS610 Phase 2</text><line x1="178" y1="45" x2="212" y2="45" stroke="#275bb0" stroke-width="2"/><polygon points="212,41 218,45 212,49" fill="#275bb0"/><rect x="222" y="18" width="230" height="54" rx="10" fill="#275bb0"/><text x="337" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Hardware Addressing</text><line x1="456" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/><polygon points="490,41 496,45 490,49" fill="#1f6b53"/><rect x="500" y="18" width="206" height="54" rx="10" fill="#1f6b53"/><text x="603" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Exam Practice &amp; Sidebox</text></svg><div class="svg-caption">Figure 2.1 — CS610 Phase 2 Concept Flow</div></div>
-<details class="topic-card" open><summary><span>Hardware Addressing</span></summary><div class="topic-body"><p>Operating systems Systems programming is not just the study of programmable hardware devices. To develop effective system software one needs to the internals of the operating system as well. Operating systems make use of some data structures or tables for management of computer resources. We will take up different functions of the operating systems and discuss how they are performed and how can the data structures used for these operations be accessed.</p></div></details>
-<details class="topic-card" ><summary><span>Frame Type Identification</span></summary><div class="topic-body"><p> Real Mode  Protected Mode structures called  FCB (File control block )  Global Descriptor Table  Interrupt Descriptor Table</p></div></details>
-<details class="topic-card" ><summary><span>Interface Hardware</span></summary><div class="topic-body"><p>In real mode the processor can access only first one MB of memory to control the memory within this range the DOS operating system makes use of some data</p></div></details>
-<details class="topic-card" ><summary><span>LAN Wiring and Physical Topology</span></summary><div class="topic-body"><p>We will discuss the significance these data structures and the information stored in them. Also we will see how the logical addresses can be translated into physical addresses using the information these tables</p></div></details>
-<details class="topic-card" ><summary><span>Fiber Modems and Repeaters</span></summary><div class="topic-body"><p>Once an understanding of the file system and the memory Management is developed it is possible to understand the working of viruses. Virus is a simple program which can embed itself within the computer resources and propagate itself. Mostly viruses when activated would perform something hazardous.  PSP (Program segment prefix)</p></div></details>
-<details class="topic-card" ><summary><span>Bridges</span></summary><div class="topic-body"><p>We will see where do they embed themselves and how can they be detected. Moreover we will discuss techniques of how they can be removed and mostly importantly prevented to perform any infections. There are various types of viruses but we will discuss those which embed themselves within the program or executable code which are</p></div></details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS610 2. Bridges, Routing &amp; ATM WANs</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav"><a href="/courses/cs610/phase1" class="">Phase 1</a><a href="/courses/cs610/phase2" class="active">Phase 2</a><a href="/courses/cs610/phase3" class="">Phase 3</a><a href="/courses/cs610/phase4" class="">Phase 4</a><a href="/courses/cs610/phase5" class="">Phase 5</a></div>
+    <div class="page-head">
+      <div class="eyebrow">CS610 · Computer Networks · Phase 2</div>
+      <h1>2. Bridges, Routing &amp; ATM WANs</h1>
+      <p>Structured, beginner-first guide built strictly from verified CS610 Virtual University handouts and past papers.</p>
+    </div>
+    <div class="callout tip"><strong>Start From Zero:</strong><br/>Computer Networks scales communication from two wired hosts up to the planetary Internet: framing and CSMA manage local cables, bridges segment traffic, IP addresses route across autonomous systems, and TCP delivers packets reliably.</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
+        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Bridges &amp; Learning</text>
+        <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
+        <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
+        <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
+        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">WAN Graph Routing</text>
+        <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
+        <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
+        <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
+        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">ATM &amp; Performance Metrics</text>
+      </svg>
+      <div class="svg-caption">Figure 2.1 — CS610 2. Bridges, Routing &amp; ATM WANs Concept Progression</div>
+    </div>
+    <details class="topic-card" open><summary><span>Bridges &amp; Learning Switches</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Promiscuous frame learning &amp; filtering table</li><li>Broadcast storm loops &amp; Spanning Tree Algorithm</li></ul></div></details>
+<details class="topic-card" ><summary><span>WAN Graph Routing</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Next-hop forwarding tables &amp; default routes</li><li>Shortest-path routing algorithms</li></ul></div></details>
+<details class="topic-card" ><summary><span>ATM &amp; Performance Metrics</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Connection-oriented 53-byte ATM cells &amp; VPI/VCI</li><li>Propagation delay, throughput &amp; jitter</li></ul></div></details>
 
-<aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS610 Exam Questions</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Which of the following is not a guided medium?</strong><br/><span>a. Twisted-pair cable b. Fiber-optic cable</span></li><li><strong>In the early resource sharing era, which resources were shared among users?</strong><br/><span>a. Computation page 9 b. Floppy Drives c. Hard Disk d. Printers</span></li><li><strong>Which of the following is the correct function of bridge?</strong><br/><span>a. MTU path discovery b. Byte stuffing c. Routing information</span></li></ul></aside>
-<div style="display:flex; justify-content:space-between; margin-top:20px;"><a class="btn btn-outline" href="phase1.html">&larr; Phase 1</a><a class="btn" href="phase3.html">Next: Phase 3 &rarr;</a></div>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script></body></html>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS610 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>How can Switched Virtual Network be established?</strong><br/><span>How can a bridge know whether to forward frames?</span></li><li><strong>Define and explain Autonomous System (AS) in CS610 (Computer Networks).</strong><br/><span>Collection of IP networks under single administrative control running a common exterior routing policy. (Official CS610 syllabus concept).</span></li><li><strong>Define and explain CSMA/CD in CS610 (Computer Networks).</strong><br/><span>Wired Ethernet MAC protocol: listen before sending, transmit, and back off randomly if collision occurs. (Official CS610 syllabus concept).</span></li></ul></aside>
+    <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs610/phase1">&larr; Phase 1</a><a class="btn" href="/courses/cs610/phase3">Next: Phase 3 &rarr;</a></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs610/shell.js?v=7"></script>
+</body>
+</html>

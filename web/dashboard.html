@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — Student Study Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
 </head>
 <body>
   <main class="container">
@@ -15,28 +15,28 @@
         <p>Switch between any of your 18 Virtual University courses, track your phase progress, and jump straight into Mind Maps, Cheat Sheets, or Exam Simulators.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn" href="phase1.html">Continue CS601 Phase 1 &rarr;</a>
-        <a class="btn btn-outline" href="test.html">CS601 Exam Portal</a>
+        <a class="btn" href="/phase1">Continue CS601 Phase 1 &rarr;</a>
+        <a class="btn btn-outline" href="/test">CS601 Exam Portal</a>
       </div>
     </div>
 
     <section class="dashboard-summary">
-      <a class="stat-card" href="phases.html">
+      <a class="stat-card" href="/phases">
         <span>Active Course</span>
         <strong>CS601</strong>
-        <small>5 Phases · 15 SVGs · 296 Qs</small>
+        <small id="cs601StatMeta">5 Phases · 15 SVGs · Audited Bank</small>
       </a>
-      <a class="stat-card" href="courses/cs401/phases.html">
+      <a class="stat-card" href="/courses/cs401/phases">
         <span>Systems &amp; Arch</span>
         <strong>CS401 / 501</strong>
-        <small>Assembly &amp; Adv. Architecture</small>
+        <small>Assembly &amp; Advanced Architecture</small>
       </a>
-      <a class="stat-card" href="courses/cs411/phases.html">
-        <span>Visual &amp; Core CS</span>
+      <a class="stat-card" href="/catalog">
+        <span>Full Library</span>
         <strong>18 Courses</strong>
-        <small>CS411, CS101–CS610 &amp; Allied</small>
+        <small>CS601, CS401–411, CS101–610 &amp; Allied</small>
       </a>
-      <a class="stat-card" href="login.html">
+      <a class="stat-card" href="/login">
         <span>Semester Plan</span>
         <strong>PKR 400–500</strong>
         <small>Manage courses &amp; account</small>
@@ -51,7 +51,7 @@
             <h2>CS601 Sequenced Learning Path</h2>
             <small id="progressLabel" style="color:var(--muted);">0 of 5 phases completed</small>
           </div>
-          <a class="open-pill" href="phases.html">Mind Map &rarr;</a>
+          <a class="open-pill" href="/phases">Mind Map &rarr;</a>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
         <div id="phaseList" style="margin-top:10px;"></div>
@@ -61,15 +61,15 @@
       <section class="panel">
         <div class="panel-head">
           <h2>3-Step Study Workflow</h2>
-          <a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a>
+          <a class="open-pill" href="/cheatsheet">Cheat Sheet &rarr;</a>
         </div>
-        <div class="module-row"><div><strong>1. Build Your Base</strong><br/><small style="color:var(--muted);">Read beginner-first Phase notes, analogies &amp; SVG diagrams.</small></div><a class="open-pill" href="phase1.html">Phase 1 &rarr;</a></div>
-        <div class="module-row"><div><strong>2. Connect &amp; Revise</strong><br/><small style="color:var(--muted);">Use the 4-level Mind Map, Real-Time Cheat Sheet &amp; Glossary.</small></div><a class="open-pill" href="phases.html">Mind Map &rarr;</a></div>
-        <div class="module-row"><div><strong>3. Simulate &amp; Verify</strong><br/><small style="color:var(--muted);">Flexible timer (25/50/90 min or untimed) + full exposed bank.</small></div><a class="open-pill" href="test.html">Exam &rarr;</a></div>
+        <div class="module-row"><div><strong>1. Build Your Base</strong><br/><small style="color:var(--muted);">Read beginner-first Phase notes, analogies &amp; SVG diagrams.</small></div><a class="open-pill" href="/phase1">Phase 1 &rarr;</a></div>
+        <div class="module-row"><div><strong>2. Connect &amp; Revise</strong><br/><small style="color:var(--muted);">Use the 4-level Mind Map, Real-Time Cheat Sheet &amp; Glossary.</small></div><a class="open-pill" href="/phases">Mind Map &rarr;</a></div>
+        <div class="module-row"><div><strong>3. Simulate &amp; Verify</strong><br/><small style="color:var(--muted);">Flexible timer (25/50/90 min or untimed) + full practice bank.</small></div><a class="open-pill" href="/test">Exam &rarr;</a></div>
       </section>
     </div>
 
-    <!-- Professional Mapped Course Directory -->
+    <!-- Mapped Course Directory -->
     <section class="panel">
       <div class="panel-head" style="flex-wrap:wrap; gap:12px;">
         <div>
@@ -89,14 +89,15 @@
   </main>
 
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="shell.js"></script>
+  <script src="/courses-meta.js?v=7"></script>
+  <script src="/shell.js?v=7"></script>
   <script>
     const phases = [
-      { id: 'p1', title: '1. Foundations, Topologies & 7-Layer OSI', link: 'phase1.html' },
-      { id: 'p2', title: '2. Signals, Impairments & Channel Limits', link: 'phase2.html' },
-      { id: 'p3', title: '3. Line Coding, PCM & Carrier Modulation', link: 'phase3.html' },
-      { id: 'p4', title: '4. Multiplexing, Media & Switching', link: 'phase4.html' },
-      { id: 'p5', title: '5. Error Control, MAC, Ethernet & Devices', link: 'phase5.html' }
+      { id: 'p1', title: '1. Foundations, Topologies & 7-Layer OSI', link: '/phase1' },
+      { id: 'p2', title: '2. Signals, Impairments & Channel Limits', link: '/phase2' },
+      { id: 'p3', title: '3. Line Coding, PCM & Carrier Modulation', link: '/phase3' },
+      { id: 'p4', title: '4. Multiplexing, Media & Switching', link: '/phase4' },
+      { id: 'p5', title: '5. Error Control, MAC, Ethernet & Devices', link: '/phase5' }
     ];
     const saved = JSON.parse(localStorage.getItem('vu_prephub_phases') || '{}');
     const container = document.getElementById('phaseList');
@@ -121,26 +122,9 @@
     }
     renderPhases();
 
-    const mappedCourses = [
-      { c: 'CS601', t: 'Data Communication', tr: 'arch', meta: '5 Phases · 15 SVGs · 296 Qs', mm: 'phases.html', ex: 'test.html' },
-      { c: 'CS401', t: 'Computer Architecture & Assembly', tr: 'arch', meta: '5 Phases · 279 Qs', mm: 'courses/cs401/phases.html', ex: 'courses/cs401/test.html' },
-      { c: 'CS501', t: 'Advance Computer Architecture', tr: 'arch', meta: '5 Phases · 99 Qs', mm: 'courses/cs501/phases.html', ex: 'courses/cs501/test.html' },
-      { c: 'CS302', t: 'Digital Logic Design', tr: 'arch', meta: '5 Phases · 242 Qs', mm: 'courses/cs302/phases.html', ex: 'courses/cs302/test.html' },
-      { c: 'CS604', t: 'Operating Systems', tr: 'arch', meta: '5 Phases · Handout + Papers', mm: 'courses/cs604/phases.html', ex: 'courses/cs604/test.html' },
-      { c: 'CS610', t: 'Computer Networks', tr: 'arch', meta: '5 Phases · Handout + Papers', mm: 'courses/cs610/phases.html', ex: 'courses/cs610/test.html' },
-      { c: 'CS411', t: 'Visual Programming', tr: 'prog', meta: '5 Phases · 90 Subjectives', mm: 'courses/cs411/phases.html', ex: 'courses/cs411/test.html' },
-      { c: 'CS101', t: 'Introduction to Computing', tr: 'prog', meta: '5 Phases · 92 Qs', mm: 'courses/cs101/phases.html', ex: 'courses/cs101/test.html' },
-      { c: 'CS201', t: 'Introduction to Programming', tr: 'prog', meta: '5 Phases · 194 Qs', mm: 'courses/cs201/phases.html', ex: 'courses/cs201/test.html' },
-      { c: 'CS301', t: 'Data Structures', tr: 'prog', meta: '5 Phases · 203 Qs', mm: 'courses/cs301/phases.html', ex: 'courses/cs301/test.html' },
-      { c: 'CS304', t: 'Object Oriented Programming', tr: 'prog', meta: '5 Phases · Handout + Papers', mm: 'courses/cs304/phases.html', ex: 'courses/cs304/test.html' },
-      { c: 'CS403', t: 'Database Management Systems', tr: 'prog', meta: '5 Phases · Handout + Papers', mm: 'courses/cs403/phases.html', ex: 'courses/cs403/test.html' },
-      { c: 'ENG101', t: 'English Comprehension', tr: 'allied', meta: '5 Phases · 92 Qs', mm: 'courses/eng101/phases.html', ex: 'courses/eng101/test.html' },
-      { c: 'ENG201', t: 'Business & Technical English', tr: 'allied', meta: '5 Phases · 200 Qs', mm: 'courses/eng201/phases.html', ex: 'courses/eng201/test.html' },
-      { c: 'MTH101', t: 'Calculus & Analytical Geometry', tr: 'allied', meta: '5 Phases · Handout + Papers', mm: 'courses/mth101/phases.html', ex: 'courses/mth101/test.html' },
-      { c: 'MGT101', t: 'Financial Accounting', tr: 'allied', meta: '5 Phases · 121 Qs', mm: 'courses/mgt101/phases.html', ex: 'courses/mgt101/test.html' },
-      { c: 'PAK301', t: 'Pakistan Studies', tr: 'allied', meta: '5 Phases · 90 Subjectives', mm: 'courses/pak301/phases.html', ex: 'courses/pak301/test.html' },
-      { c: 'ISL202', t: 'Islamic Studies', tr: 'allied', meta: '5 Phases · Handout + Papers', mm: 'courses/isl202/phases.html', ex: 'courses/isl202/test.html' }
-    ];
+    const mappedCourses = window.VU_COURSES || [];
+    const cs601 = mappedCourses.find(x => x.c === 'CS601');
+    if (cs601) document.getElementById('cs601StatMeta').textContent = cs601.s;
 
     let activeTrack = 'all';
     const grid = document.getElementById('mappedCoursesGrid');
@@ -160,12 +144,12 @@
               <div>
                 <div class="eyebrow" style="margin-bottom:2px;">${x.c}</div>
                 <strong>${x.t}</strong>
-                <p style="margin:3px 0 10px; font-size:0.8rem;">${x.meta}</p>
+                <p style="margin:3px 0 10px; font-size:0.8rem;">${x.s}</p>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a class="open-pill" href="${x.mm}">Mind Map &amp; Notes &rarr;</a>
-              <a class="open-pill" href="${x.ex}" style="background:var(--mint-bg); color:var(--mint); border-color:#b7dccd;">Exam Bank</a>
+              <a class="open-pill" href="${x.phases}">Mind Map &amp; Notes &rarr;</a>
+              <a class="open-pill" href="${x.exam}" style="background:var(--mint-bg); color:var(--mint); border-color:#b7dccd;">Exam Bank</a>
             </div>`;
           grid.appendChild(card);
         });

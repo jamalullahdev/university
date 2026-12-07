@@ -1,17 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — CS411 5. Exam Mastery</title><link rel="stylesheet" href="../../styles.css" /></head>
-<body><main class="container">
-<div class="phase-nav"><a href="phase1.html" class="">Phase 1</a><a href="phase2.html" class="">Phase 2</a><a href="phase3.html" class="">Phase 3</a><a href="phase4.html" class="">Phase 4</a><a href="phase5.html" class="active">Phase 5</a></div>
-<div class="page-head"><div class="eyebrow">CS411 · Visual Programming · Phase 5</div><h1>5. Exam Mastery</h1><p>Zero-assumption guide built from official CS411 handouts and past papers.</p></div>
-<div class="callout tip"><strong>Start From Zero:</strong><br/>Think of Visual Programming like building with interactive Lego blocks: events (clicks, keys) trigger handlers on UI controls, backed by C#/WPF, XAML, and async threads.</div>
-<div class="svg-box"><svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="160" height="54" rx="10" fill="#163250"/><text x="94" y="49" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">CS411 Phase 5</text><line x1="178" y1="45" x2="212" y2="45" stroke="#275bb0" stroke-width="2"/><polygon points="212,41 218,45 212,49" fill="#275bb0"/><rect x="222" y="18" width="230" height="54" rx="10" fill="#275bb0"/><text x="337" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Visual Programming — Part 9</text><line x1="456" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/><polygon points="490,41 496,45 490,49" fill="#1f6b53"/><rect x="500" y="18" width="206" height="54" rx="10" fill="#1f6b53"/><text x="603" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Exam Practice &amp; Sidebox</text></svg><div class="svg-caption">Figure 5.1 — CS411 Phase 5 Concept Flow</div></div>
-<details class="topic-card" open><summary><span>Visual Programming — Part 9</span></summary><div class="topic-body"><p>12 Xml Document xmlDoc = new Xml Document (); 13 xmlDoc . Load (&quot; test - doc. xml &quot;); 14 Xml Node List userNodes = xmlDoc. SelectNodes (&quot;// users/ user &quot;); 15 foreach ( XmlNode userNode in userNodes) 16 { 17 int age = int. Parse ( userNode . Attributes [&quot; age &quot;]. Value ); 18 userNode . Attributes [&quot; age &quot;]. Value = ( age + 1). ToString (); 19 } 20 xmlDoc . Save (&quot; test - doc. xml &quot;); 21 } 22 } 23 }</p></div></details>
-<details class="topic-card" ><summary><span>Visual Programming — Part 10</span></summary><div class="topic-body"><p>1 if ( File . Exists (&quot; test. txt &quot;)) 2 { 3 Console. Write Line (&quot; Please enter a new name for this file :&quot;); 4 string new Filename = Console . Read Line (); 5 if ( new Filename != String . Empty) 6 { 7 File. Move (&quot; test. txt&quot;, new Filename ); 8 if ( File . Exists( new Filename )) 9 { 10 Console. Write Line (&quot; The file was renamed to &quot; + new Filename ); 11 Console. ReadKey (); 12 } 13 } 14 } We can rename a directory like this.</p></div></details>
-<details class="topic-card" ><summary><span>Visual Programming — Part 9</span></summary><div class="topic-body"><p>1 using System ; 2 using System . Collections. Generic; 3 using System . Text; 4 using System . Reflection ; 5 6 namespace Reflection Test 7 { 8 class Program 9 { 10 static void Main ( string [] args) 11 { 12 string test = &quot; test &quot;; 13 Console. Write Line ( test. GetType (). FullName ); 14 Console. Write Line ( typeof( Int32 ). FullName ); 15 Console. ReadKey (); 16 } 17 } 18 }</p></div></details>
-<details class="topic-card" ><summary><span>Visual Programming — Part 10</span></summary><div class="topic-body"><p>1 using System ; 2 using System . IO; 3 using System . Reflection ; 4 5 6 class Program 7 { 8 public class Person 9 { 10 public void Load () 11 { 12 if ( File . Exists (&quot; settings. dat &quot;)) 13 { 14 Type type = this. GetType (); 15 16 string propertyName , value ; 17 string [] temp ; 18 char [] splitChars = new char [] { ’|’ }; 19 PropertyInfo propertyInfo; 20</p></div></details>
-<details class="topic-card" ><summary><span>Visual Programming — Part 9</span></summary><div class="topic-body"><p>80 person . SetProperty ( propertyInfo , Console . Read Line ()); 81 } 82 person . Save (); 83 Console. Write Line (&quot; Thank you ! I have saved your information for next time .&quot;); 84 } 85 Console. ReadKey (); 86 } 87 }</p></div></details>
-<details class="topic-card" ><summary><span>Visual Programming — Part 10</span></summary><div class="topic-body"><p>71 Lets discuss namespaces. Mapping to the namespace used above and other WPF namespaces is hard-coded in- side the WPF assemblies. Its just an arbitrary string like any namespace. The root object element in XAML</p></div></details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — CS411 5. Web DOM, jQuery &amp; iOS UI</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav"><a href="/courses/cs411/phase1" class="">Phase 1</a><a href="/courses/cs411/phase2" class="">Phase 2</a><a href="/courses/cs411/phase3" class="">Phase 3</a><a href="/courses/cs411/phase4" class="">Phase 4</a><a href="/courses/cs411/phase5" class="active">Phase 5</a></div>
+    <div class="page-head">
+      <div class="eyebrow">CS411 · Visual Programming · Phase 5</div>
+      <h1>5. Web DOM, jQuery &amp; iOS UI</h1>
+      <p>Structured, beginner-first guide built strictly from verified CS411 Virtual University handouts and past papers.</p>
+    </div>
+    <div class="callout tip"><strong>Start From Zero:</strong><br/>Think of Visual Programming like wiring interactive Lego blocks: user clicks, touches, and network replies raise Events that flow through delegates, C# properties, XAML trees, and async tasks to keep the UI smooth.</div>
+    <div class="svg-box">
+      <svg viewBox="0 0 720 95" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="206" height="54" rx="10" fill="#163250"/>
+        <text x="117" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">HTML, CSS &amp; jQuery DOM</text>
+        <line x1="224" y1="45" x2="248" y2="45" stroke="#275bb0" stroke-width="2"/>
+        <polygon points="248,41 254,45 248,49" fill="#275bb0"/>
+        <rect x="256" y="18" width="206" height="54" rx="10" fill="#275bb0"/>
+        <text x="359" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Objective-C &amp; iOS Cocoa</text>
+        <line x1="466" y1="45" x2="490" y2="45" stroke="#1f6b53" stroke-width="2"/>
+        <polygon points="490,41 496,45 490,49" fill="#1f6b53"/>
+        <rect x="498" y="18" width="208" height="54" rx="10" fill="#1f6b53"/>
+        <text x="602" y="49" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Mobile Touch &amp; GCD Blocks</text>
+      </svg>
+      <div class="svg-caption">Figure 5.1 — CS411 5. Web DOM, jQuery &amp; iOS UI Concept Progression</div>
+    </div>
+    <details class="topic-card" open><summary><span>HTML, CSS &amp; jQuery DOM</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>DOM selection, .hover() vs .toggle()</li><li>AJAX asynchronous requests &amp; callbacks</li></ul><div class="callout" style="margin:10px 0 0; background:#f8fafd;"><strong style="font-size:0.84rem; color:var(--navy);">Handout Excerpt:</strong><p style="margin:4px 0 0; font-size:0.9rem;">1 &lt;TextBlock &gt; 2 Click 3 &lt;Hyperlink Navigate Uri =&quot; Photo Page . xaml&quot; &gt;here &lt;/ Hyperlink &gt; to view the photo .</p></div></div></details>
+<details class="topic-card" ><summary><span>Objective-C &amp; iOS Cocoa</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Header/implementation syntax &amp; [obj msg]</li><li>Delegates, Protocols &amp; CoreLocation GPS</li></ul></div></details>
+<details class="topic-card" ><summary><span>Mobile Touch &amp; GCD Blocks</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>UIResponder touch phases &amp; gestures</li><li>Objective-C Blocks &amp; Grand Central Dispatch queues</li></ul></div></details>
 
-<aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Questions</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>If we want to place a component at top in &quot;dockpanel&quot; then which one is correct syntax?</strong><br/><span>PanelDock=&quot;Top&quot; Dock=&quot;Top&quot; DockPanel.Dock=&quot;Top&quot; (Page 93) DockPanel=&quot;Top&quot;</span></li><li><strong>Which statement is True about interfaces?</strong><br/><span>An interface can contain only methods, variables, events, and indexers.</span></li><li><strong>Which of the following is not a feature of &quot;C#&quot;?</strong><br/><span>Operator overloading is not allowed. Page 17</span></li></ul></aside>
-<div style="display:flex; justify-content:space-between; margin-top:20px;"><a class="btn btn-outline" href="phase4.html">&larr; Phase 4</a><a class="btn" href="test.html">Launch Exam Simulator &rarr;</a></div>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="shell.js"></script></body></html>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Write syntax to create instance of XMLHttpRequest?</strong><br/><span>Xmlhttp = new XMLHttpRequest(); xmlhttp.open(&quot;GET&quot;,&quot;ajax_info.tx t&quot;,true); xmlhttp</span></li><li><strong>JavaScript andJQuery?</strong><br/><span>var element = document.getElementsByTagName(&quot;p&quot;); for (index = element.length - 1; index &gt;= 0; index--) { element[index].parentNode.removeChild(element [index]);</span></li><li><strong>What is Difference between Navigation Window and Frame?</strong><br/><span>Navigation window gives you a navigation Bar by default while Frame does not. Navigation Window is more like a top-level window while Frame more like an HTML frame or iframe.</span></li></ul></aside>
+    <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phase4">&larr; Phase 4</a><a class="btn" href="/courses/cs411/test">Launch Exam Simulator &rarr;</a></div>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/cs411/shell.js?v=7"></script>
+</body>
+</html>

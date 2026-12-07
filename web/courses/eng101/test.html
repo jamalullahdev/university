@@ -1,26 +1,226 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>VU PrepHub — ENG101 Exam Simulator</title><link rel="stylesheet" href="../../styles.css" /><style>.sim-grid{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:start}@media(max-width:820px){.sim-grid{grid-template-columns:1fr}}.q-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.q-num{padding:7px 0;text-align:center;border:1px solid var(--border);border-radius:5px;font-size:.82rem;font-weight:600;cursor:pointer;background:#fff}.q-num.current{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.q-num.answered{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dark)}.q-num.flagged{background:#fef9c3;border-color:#d97706;color:#92400e}</style></head>
-<body><main class="container"><div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;"><div><div class="eyebrow">ENG101 Exam Practice</div><h1>ENG101 Exam Simulator</h1><p>Practice 2 MCQs and 90 subjective questions with flexible timing.</p></div><div class="panel" style="padding:14px 18px;min-width:280px;display:flex;align-items:center;justify-content:space-between;gap:14px;"><div><select id="timerPreset" style="font-size:0.74rem;padding:2px 6px;border:1px solid var(--border);border-radius:6px;background:#fff;"><option value="1500">25 Min</option><option value="3000" selected>50 Min</option><option value="5400">90 Min</option><option value="0">Untimed</option></select><div id="timerDisplay" style="font-family:monospace;font-size:1.45rem;font-weight:700;color:var(--navy);">50:00</div></div><div style="display:flex;flex-direction:column;gap:5px;"><button class="btn" id="timerBtn" style="padding:5px 11px;font-size:0.78rem;">Start</button><button class="btn btn-outline" id="timerReset" style="padding:5px 11px;font-size:0.78rem;">Reset</button></div></div></div>
-<div class="tabs"><button class="tab-btn active" data-tab="simTab">Timed Exam Sim</button><button class="tab-btn" data-tab="practiceTab">Full Practice Bank (2 MCQs)</button><button class="tab-btn" data-tab="subjTab">Subjective (90)</button></div>
-<section id="simTab" class="tab-panel active"><div class="sim-grid"><div class="card" id="simMain"></div><div class="card"><strong>Navigator</strong><div class="q-palette" id="simPalette"></div><div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;"><button class="btn" id="submitExam">Submit Exam</button><button class="btn btn-outline" id="newSim">New Random Paper</button></div></div></div><div id="simReport" style="margin-top:16px;"></div></section>
-<section id="practiceTab" class="tab-panel"><div class="card" style="margin-bottom:16px;"><strong>Score: <span id="scoreText">0 / 0</span></strong> <span id="countLabel" style="color:var(--muted);margin-left:10px;"></span><input type="text" id="mcqSearch" class="search-input" style="margin-top:10px;margin-bottom:0;" placeholder="Search ENG101 MCQs..." /></div><div id="mcqContainer"></div></section>
-<section id="subjTab" class="tab-panel"><div class="card" style="margin-bottom:16px;"><input type="text" id="subjSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search ENG101 subjective questions..." /><small id="subjCount" style="color:var(--muted);"></small></div><div id="subjContainer"></div></section>
-</main><footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer><script src="questions_data.js"></script><script>
-document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}));
-let TS=3000,sc=3000,ti=null;const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBtn'),tp=document.getElementById('timerPreset');
-function ut(){if(TS===0){td.textContent='Untimed';tb.disabled=true;return;}tb.disabled=false;td.textContent=String(Math.floor(sc/60)).padStart(2,'0')+':'+String(sc%60).padStart(2,'0');}
-tp.addEventListener('change',()=>{clearInterval(ti);ti=null;TS=parseInt(tp.value,10);sc=TS;tb.textContent=TS===0?'Untimed':'Start';ut();});
-tb.addEventListener('click',()=>{if(TS===0)return;if(ti){clearInterval(ti);ti=null;tb.textContent='Resume';}else{tb.textContent='Pause';ti=setInterval(()=>{if(sc<=0){clearInterval(ti);ti=null;tb.textContent='Time Up';return;}sc--;ut();},1000);}});
-document.getElementById('timerReset').addEventListener('click',()=>{clearInterval(ti);ti=null;sc=TS;tb.textContent=TS===0?'Untimed':'Start';ut();});
-const allM=window.ENG101_MCQS||[],allS=window.ENG101_SUBJS||[];function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let sp=[],sa={},sf={},si=0,ss=false;const sm=document.getElementById('simMain'),spl=document.getElementById('simPalette'),sr=document.getElementById('simReport');
-function ns(){sp=sh(allM).slice(0,Math.min(20,allM.length));sa={};sf={};si=0;ss=false;sr.innerHTML='';rs();}
-function rs(){if(!sp.length){sm.innerHTML='<p>No MCQs loaded yet.</p>';return;}const it=sp[si];sm.innerHTML=`<h3 id="sqt"></h3><div id="sopts"></div><div style="display:flex;justify-content:space-between;margin-top:16px;"><button class="btn btn-outline" id="pq" ${si===0?'disabled':''}>&larr; Prev</button><button class="btn" id="nq" ${si===sp.length-1?'disabled':''}>Next &rarr;</button></div>`;document.getElementById('sqt').textContent=it.q;const ob=document.getElementById('sopts');it.o.forEach((o,oi)=>{const b=document.createElement('button');b.className='mcq-opt'+(ss?(oi===it.a?' correct':(sa[si]===oi?' wrong':'')):(sa[si]===oi?' selected':''));b.textContent=o;b.addEventListener('click',()=>{if(!ss){sa[si]=oi;rs();}});ob.appendChild(b);});document.getElementById('pq').addEventListener('click',()=>{if(si>0){si--;rs();}});document.getElementById('nq').addEventListener('click',()=>{if(si<sp.length-1){si++;rs();}});spl.innerHTML='';sp.forEach((_,i)=>{const c=document.createElement('div');c.className='q-num'+(i===si?' current':'')+(sa[i]!==undefined?' answered':'');c.textContent=i+1;c.addEventListener('click',()=>{si=i;rs();});spl.appendChild(c);});}
-document.getElementById('submitExam').addEventListener('click',()=>{ss=true;clearInterval(ti);let c=0;sp.forEach((m,i)=>{if(sa[i]===m.a)c++;});sr.innerHTML=`<div class="card"><h2>Score: ${c} / ${sp.length}</h2></div>`;rs();});
-document.getElementById('newSim').addEventListener('click',ns);ns();
-let ansC=0,corC=0;const mb=document.getElementById('mcqContainer'),ms=document.getElementById('mcqSearch');
-function rm(){const q=ms.value.trim().toLowerCase();ansC=0;corC=0;document.getElementById('scoreText').textContent='0 / 0';mb.innerHTML='';const ls=allM.filter(m=>!q||m.q.toLowerCase().includes(q));document.getElementById('countLabel').textContent=`Showing ${ls.length} MCQs`;ls.forEach((m,i)=>{const c=document.createElement('div');c.className='card';c.style.marginBottom='12px';const t=document.createElement('strong');t.style.cssText='display:block;margin-bottom:8px;';t.textContent=`Q${i+1}. ${m.q}`;c.appendChild(t);const ex=document.createElement('div');ex.className='callout tip';ex.style.display='none';ex.textContent=m.e;let d=false;m.o.forEach((o,oi)=>{const b=document.createElement('button');b.className='mcq-opt';b.textContent=o;b.addEventListener('click',()=>{if(d)return;d=true;ansC++;if(oi===m.a){b.classList.add('correct');corC++;}else{b.classList.add('wrong');c.querySelectorAll('.mcq-opt')[m.a].classList.add('correct');}ex.style.display='block';document.getElementById('scoreText').textContent=corC+' / '+ansC;});c.appendChild(b);});c.appendChild(ex);mb.appendChild(c);});}
-ms.addEventListener('input',rm);rm();
-const sb=document.getElementById('subjContainer'),ssInp=document.getElementById('subjSearch');
-function rsub(){const q=ssInp.value.trim().toLowerCase();sb.innerHTML='';const ls=allS.filter(s=>!q||s.q.toLowerCase().includes(q)||s.a.toLowerCase().includes(q));document.getElementById('subjCount').textContent=`Showing ${ls.length} of ${allS.length}`;ls.forEach((s,i)=>{const c=document.createElement('div');c.className='card';c.style.marginBottom='12px';const h=document.createElement('div');h.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';const t=document.createElement('strong');t.textContent=`Q${i+1}. ${s.q}`;const b=document.createElement('button');b.className='btn btn-outline';b.style.cssText='padding:5px 10px;font-size:0.82rem;';b.textContent='Show Answer';h.appendChild(t);h.appendChild(b);const a=document.createElement('div');a.className='callout';a.style.cssText='display:none;margin-top:10px;';a.textContent=s.a;b.addEventListener('click',()=>{const op=a.style.display==='block';a.style.display=op?'none':'block';b.textContent=op?'Show Answer':'Hide Answer';});c.appendChild(h);c.appendChild(a);sb.appendChild(c);});}
-ssInp.addEventListener('input',rsub);rsub();
-</script><script src="shell.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — ENG101 Exam Simulator</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+  <style>
+    .sim-grid { display:grid; grid-template-columns:1fr 260px; gap:18px; align-items:start; }
+    @media(max-width:820px){ .sim-grid { grid-template-columns:1fr; } }
+    .q-palette { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:10px; }
+    .q-num { padding:7px 0; text-align:center; border:1px solid var(--border); border-radius:5px; font-size:.82rem; font-weight:600; cursor:pointer; background:#fff; }
+    .q-num.current { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+    .q-num.answered { background:var(--blue-soft); border-color:var(--blue); color:var(--blue-dark); }
+    .q-num.flagged { background:#fef9c3; border-color:#d97706; color:#92400e; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:18px;">
+      <div style="flex:1; min-width:260px;">
+        <div class="eyebrow">ENG101 Exam Practice &amp; Timed Simulation</div>
+        <h1>ENG101 Exam Simulator</h1>
+        <p id="examIntro">Practice 87 MCQs and 27 subjective questions with flexible timer presets.</p>
+      </div>
+      <div class="panel sim-timer-card" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <select id="timerPreset" style="font-size:0.74rem; padding:2px 6px; border:1px solid var(--border); border-radius:6px; background:#fff;">
+            <option value="1500">25 Min (Quick)</option>
+            <option value="3000" selected>50 Min (Midterm)</option>
+            <option value="5400">90 Min (Extended)</option>
+            <option value="0">Untimed Practice</option>
+          </select>
+          <div id="timerDisplay" style="font-family:monospace; font-size:1.45rem; font-weight:700; color:var(--navy); margin-top:4px;">50:00</div>
+          <div class="progress-bar" style="margin:4px 0 0; width:120px;"><div class="progress-fill" id="timerBar" style="width:100%;"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <button type="button" class="btn" id="timerBtn" style="padding:5px 11px; font-size:0.78rem;">Start</button>
+          <button type="button" class="btn btn-outline" id="timerReset" style="padding:5px 11px; font-size:0.78rem;">Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="simTab" id="simTabBtn">Timed Exam Sim</button>
+      <button type="button" class="tab-btn" data-tab="practiceTab" id="practiceTabBtn">Full Practice Bank (87 MCQs)</button>
+      <button type="button" class="tab-btn" data-tab="subjTab" id="subjTabBtn">Subjective Bank (27)</button>
+    </div>
+    <section id="simTab" class="tab-panel active">
+      <div class="sim-grid">
+        <div class="card" id="simMain"></div>
+        <div class="card">
+          <strong style="font-size:0.9rem;">Question Navigator</strong>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Blue = Answered · Amber = Flagged</div>
+          <div style="margin-top:8px; display:flex; align-items:center; gap:6px; font-size:0.78rem;">
+            <label for="simSizeSel" style="color:var(--muted); font-weight:600;">Questions:</label>
+            <select id="simSizeSel" style="padding:3px 8px; border:1px solid var(--border); border-radius:6px; background:#fff; font-size:0.78rem;">
+              <option value="10">10 MCQs</option>
+              <option value="20" selected>20 MCQs</option>
+              <option value="40">40 MCQs</option>
+            </select>
+          </div>
+          <div class="q-palette" id="simPalette"></div>
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+            <button type="button" class="btn" id="submitExam">Submit Exam</button>
+            <button type="button" class="btn btn-outline" id="newSim">New Random Paper</button>
+          </div>
+        </div>
+      </div>
+      <div id="simReport" style="margin-top:16px;"></div>
+    </section>
+    <section id="practiceTab" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div><strong>Practice Score: <span id="scoreText">0 / 0</span></strong> <span id="countLabel" style="color:var(--muted); margin-left:10px;"></span></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <select id="phaseFilter" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border);"><option value="all">All Phases</option><option value="1">1. Dictionary, Main Idea &amp; Scanning</option><option value="2">2. Vocabulary, Inferences &amp; Tone</option><option value="3">3. Effective Sentences &amp; Grammar</option><option value="4">4. Paragraphs &amp; Essay Organization</option><option value="5">5. Summary Writing, Tenses &amp; Usage</option></select>
+            <button type="button" class="btn btn-outline" id="resetQuiz">Reset</button>
+          </div>
+        </div>
+        <input type="text" id="mcqSearch" class="search-input" style="margin-bottom:0;" placeholder="Search ENG101 MCQs..." />
+      </div>
+      <div id="mcqContainer"></div>
+    </section>
+    <section id="subjTab" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <input type="text" id="subjSearch" class="search-input" style="margin-bottom:8px;" placeholder="Search ENG101 subjective questions..." />
+        <small id="subjCount" style="color:var(--muted);"></small>
+      </div>
+      <div id="subjContainer"></div>
+    </section>
+  </main>
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses/eng101/questions_data.js?v=7"></script>
+  <script>
+    function activateTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+
+    let TS = 3000, sc = 3000, ti = null;
+    const td = document.getElementById('timerDisplay'), tBar = document.getElementById('timerBar'), tb = document.getElementById('timerBtn'), tp = document.getElementById('timerPreset');
+    function ut() {
+      if (TS === 0) { td.textContent = 'Untimed'; tBar.style.width = '100%'; tb.disabled = true; return; }
+      tb.disabled = false;
+      td.textContent = String(Math.floor(sc / 60)).padStart(2, '0') + ':' + String(sc % 60).padStart(2, '0');
+      tBar.style.width = Math.round((sc / TS) * 100) + '%';
+    }
+    tp.addEventListener('change', () => { clearInterval(ti); ti = null; TS = parseInt(tp.value, 10); sc = TS; tb.textContent = TS === 0 ? 'Untimed' : 'Start'; ut(); });
+    tb.addEventListener('click', () => {
+      if (TS === 0) return;
+      if (ti) { clearInterval(ti); ti = null; tb.textContent = 'Resume'; }
+      else { tb.textContent = 'Pause'; ti = setInterval(() => { if (sc <= 0) { clearInterval(ti); ti = null; tb.textContent = 'Time Up'; return; } sc--; ut(); }, 1000); }
+    });
+    document.getElementById('timerReset').addEventListener('click', () => { clearInterval(ti); ti = null; sc = TS; tb.textContent = TS === 0 ? 'Untimed' : 'Start'; ut(); });
+
+    const allM = window.ENG101_MCQS || [], allS = window.ENG101_SUBJS || [];
+    document.getElementById('examIntro').textContent = `Practice ${allM.length} MCQs and ${allS.length} subjective questions with flexible timer presets.`;
+    document.getElementById('practiceTabBtn').textContent = `Full Practice Bank (${allM.length} MCQs)`;
+    document.getElementById('subjTabBtn').textContent = `Subjective Bank (${allS.length})`;
+    if (allM.length === 0) activateTab('subjTab');
+
+    function sh(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    let sp = [], sa = {}, sf = {}, si = 0, ss = false;
+    const sm = document.getElementById('simMain'), spl = document.getElementById('simPalette'), sr = document.getElementById('simReport');
+
+    function ns() {
+      const sz = parseInt(document.getElementById('simSizeSel').value, 10) || 20;
+      sp = sh(allM).slice(0, Math.min(sz, allM.length));
+      sa = {}; sf = {}; si = 0; ss = false; sr.innerHTML = ''; rs();
+    }
+    document.getElementById('simSizeSel').addEventListener('change', ns);
+
+    function rs() {
+      if (!sp.length) {
+        sm.innerHTML = '<div class="callout">No MCQs available in timed simulation for this course; switch to Subjective Bank above.</div>';
+        spl.innerHTML = '';
+        return;
+      }
+      const it = sp[si];
+      sm.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:10px;"><button type="button" class="btn btn-outline" id="flagBtn" style="padding:4px 10px; font-size:0.78rem;">${sf[si] ? 'Unflag' : 'Flag for Review'}</button></div><h3 id="sqt" style="margin-top:0;"></h3><div id="sopts"></div><div style="display:flex; justify-content:space-between; margin-top:16px;"><button type="button" class="btn btn-outline" id="pq" ${si===0?'disabled':''}>&larr; Prev</button><button type="button" class="btn" id="nq" ${si===sp.length-1?'disabled':''}>Next &rarr;</button></div>`;
+      document.getElementById('sqt').textContent = it.q;
+      const ob = document.getElementById('sopts');
+      it.o.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mcq-opt' + (ss ? (oi === it.a ? ' correct' : (sa[si] === oi ? ' wrong' : '')) : (sa[si] === oi ? ' selected' : ''));
+        b.textContent = o;
+        b.addEventListener('click', () => { if (!ss) { sa[si] = oi; rs(); } });
+        ob.appendChild(b);
+      });
+      document.getElementById('flagBtn').addEventListener('click', () => { sf[si] = !sf[si]; rs(); });
+      document.getElementById('pq').addEventListener('click', () => { if (si > 0) { si--; rs(); } });
+      document.getElementById('nq').addEventListener('click', () => { if (si < sp.length - 1) { si++; rs(); } });
+      spl.innerHTML = '';
+      sp.forEach((_, i) => {
+        const c = document.createElement('div');
+        c.className = 'q-num' + (i === si ? ' current' : '') + (sf[i] ? ' flagged' : (sa[i] !== undefined ? ' answered' : ''));
+        c.textContent = i + 1;
+        c.addEventListener('click', () => { si = i; rs(); });
+        spl.appendChild(c);
+      });
+    }
+    document.getElementById('submitExam').addEventListener('click', () => {
+      if (!sp.length) return;
+      ss = true; clearInterval(ti); ti = null;
+      let c = 0; sp.forEach((m, i) => { if (sa[i] === m.a) c++; });
+      sr.innerHTML = `<div class="card"><h2>Exam Result: ${c} / ${sp.length} (${Math.round(c / sp.length * 100)}%)</h2></div>`;
+      rs();
+      sr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.getElementById('newSim').addEventListener('click', ns);
+    ns();
+
+    let ansC = 0, corC = 0;
+    const mb = document.getElementById('mcqContainer'), ms = document.getElementById('mcqSearch'), pf = document.getElementById('phaseFilter');
+    function rm() {
+      const q = ms.value.trim().toLowerCase(), f = pf.value;
+      ansC = 0; corC = 0; document.getElementById('scoreText').textContent = '0 / 0'; mb.innerHTML = '';
+      const ls = allM.filter(m => (f === 'all' || String(m.p) === f) && (!q || m.q.toLowerCase().includes(q) || m.o.some(o => o.toLowerCase().includes(q))));
+      document.getElementById('countLabel').textContent = `Showing ${ls.length} MCQs`;
+      ls.forEach((m, i) => {
+        const c = document.createElement('div'); c.className = 'card'; c.style.marginBottom = '12px';
+        const t = document.createElement('strong'); t.style.cssText = 'display:block; margin-bottom:8px;'; t.textContent = `Q${i+1}. ${m.q}`; c.appendChild(t);
+        const ex = document.createElement('div'); ex.className = 'callout tip'; ex.style.display = 'none'; ex.textContent = m.e;
+        let d = false;
+        m.o.forEach((o, oi) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'mcq-opt'; b.textContent = o;
+          b.addEventListener('click', () => {
+            if (d) return; d = true; ansC++;
+            if (oi === m.a) { b.classList.add('correct'); corC++; }
+            else { b.classList.add('wrong'); c.querySelectorAll('.mcq-opt')[m.a].classList.add('correct'); }
+            ex.style.display = 'block'; document.getElementById('scoreText').textContent = corC + ' / ' + ansC;
+          });
+          c.appendChild(b);
+        });
+        c.appendChild(ex); mb.appendChild(c);
+      });
+    }
+    pf.addEventListener('change', rm);
+    ms.addEventListener('input', rm);
+    document.getElementById('resetQuiz').addEventListener('click', rm);
+    rm();
+
+    const sb = document.getElementById('subjContainer'), ssInp = document.getElementById('subjSearch');
+    function rsub() {
+      const q = ssInp.value.trim().toLowerCase(); sb.innerHTML = '';
+      const ls = allS.filter(s => !q || s.q.toLowerCase().includes(q) || s.a.toLowerCase().includes(q));
+      document.getElementById('subjCount').textContent = `Showing ${ls.length} of ${allS.length}`;
+      ls.forEach((s, i) => {
+        const c = document.createElement('div'); c.className = 'card'; c.style.marginBottom = '12px';
+        const h = document.createElement('div'); h.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;';
+        const t = document.createElement('strong'); t.textContent = `Q${i+1}. ${s.q}`;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-outline'; b.style.cssText = 'padding:5px 10px; font-size:0.82rem;'; b.textContent = 'Show Answer';
+        h.appendChild(t); h.appendChild(b);
+        const a = document.createElement('div'); a.className = 'callout'; a.style.cssText = 'display:none; margin-top:10px;'; a.textContent = s.a;
+        b.addEventListener('click', () => { const op = a.style.display === 'block'; a.style.display = op ? 'none' : 'block'; b.textContent = op ? 'Show Answer' : 'Hide Answer'; });
+        c.appendChild(h); c.appendChild(a); sb.appendChild(c);
+      });
+    }
+    ssInp.addEventListener('input', rsub);
+    rsub();
+  </script>
+  <script src="/courses/eng101/shell.js?v=7"></script>
+</body>
+</html>
