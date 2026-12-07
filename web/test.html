@@ -24,11 +24,19 @@
         <h1>CS601 Exam Simulator</h1>
         <p>Train on 206 past-paper MCQs and 90 subjective questions with a VULMS-style exam navigator or instant-feedback practice mode.</p>
       </div>
-      <div class="panel" style="padding:14px 18px; min-width:220px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+      <div class="panel" style="padding:14px 18px; min-width:290px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
         <div>
-          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Exam Timer</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+            <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Timer</span>
+            <select id="timerPreset" style="font-size:0.74rem; padding:2px 6px; border:1px solid var(--border); border-radius:6px; background:#fff;">
+              <option value="1500">25 Min (Quick)</option>
+              <option value="3000" selected>50 Min (Midterm)</option>
+              <option value="5400">90 Min (Extended)</option>
+              <option value="0">Untimed Practice</option>
+            </select>
+          </div>
           <div id="timerDisplay" style="font-family:monospace; font-size:1.45rem; font-weight:700; color:var(--navy);">50:00</div>
-          <div class="progress-bar" style="margin:4px 0 0; width:100px;"><div class="progress-fill" id="timerBar" style="width:100%;"></div></div>
+          <div class="progress-bar" style="margin:4px 0 0; width:120px;"><div class="progress-fill" id="timerBar" style="width:100%;"></div></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:5px;">
           <button class="btn" id="timerBtn" style="padding:5px 11px; font-size:0.78rem;">Start</button>
@@ -49,7 +57,15 @@
         <div class="card" id="simMain"></div>
         <div class="card">
           <strong style="font-size:0.9rem;">Question Navigator</strong>
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Teal = Answered · Amber = Flagged</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Blue = Answered · Amber = Flagged</div>
+          <div style="margin-top:8px; display:flex; align-items:center; gap:6px; font-size:0.78rem;">
+            <label for="simSizeSel" style="color:var(--muted); font-weight:600;">Questions:</label>
+            <select id="simSizeSel" style="padding:3px 8px; border:1px solid var(--border); border-radius:6px; background:#fff; font-size:0.78rem;">
+              <option value="10">10 MCQs</option>
+              <option value="20" selected>20 MCQs</option>
+              <option value="40">40 MCQs</option>
+            </select>
+          </div>
           <div class="q-palette" id="simPalette"></div>
           <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
             <button class="btn" id="submitExam">Submit Exam</button>
@@ -75,6 +91,7 @@
               <option value="2">Phase 2: Signals &amp; Limits</option>
               <option value="3">Phase 3: Coding &amp; Mod.</option>
               <option value="4">Phase 4: MUX, Media &amp; Switch</option>
+              <option value="5">Phase 5: Error, MAC &amp; Devices</option>
             </select>
             <button class="btn btn-outline" id="resetQuiz">Reset</button>
           </div>
@@ -108,20 +125,37 @@
       });
     });
 
-    // Enhanced Timer
-    const TOTAL_SECS = 3000;
+    // Flexible Configurable Timer
+    let TOTAL_SECS = 3000;
     let secs = TOTAL_SECS, timerInt = null;
     const tDisp = document.getElementById('timerDisplay');
     const tBar = document.getElementById('timerBar');
     const tBtn = document.getElementById('timerBtn');
+    const tPreset = document.getElementById('timerPreset');
     function updateTimerUI() {
+      if (TOTAL_SECS === 0) {
+        tDisp.textContent = 'Untimed';
+        tBar.style.width = '100%';
+        tDisp.classList.remove('timer-warn');
+        tBtn.disabled = true;
+        return;
+      }
+      tBtn.disabled = false;
       const m = String(Math.floor(secs / 60)).padStart(2, '0');
       const s = String(secs % 60).padStart(2, '0');
       tDisp.textContent = m + ':' + s;
       tBar.style.width = Math.round((secs / TOTAL_SECS) * 100) + '%';
       tDisp.classList.toggle('timer-warn', secs <= 300);
     }
+    tPreset.addEventListener('change', () => {
+      clearInterval(timerInt); timerInt = null;
+      TOTAL_SECS = parseInt(tPreset.value, 10);
+      secs = TOTAL_SECS;
+      tBtn.textContent = TOTAL_SECS === 0 ? 'Untimed' : 'Start';
+      updateTimerUI();
+    });
     tBtn.addEventListener('click', () => {
+      if (TOTAL_SECS === 0) return;
       if (timerInt) {
         clearInterval(timerInt); timerInt = null; tBtn.textContent = 'Resume';
       } else {
@@ -134,7 +168,9 @@
       }
     });
     document.getElementById('timerReset').addEventListener('click', () => {
-      clearInterval(timerInt); timerInt = null; secs = TOTAL_SECS; tBtn.textContent = 'Start Timer'; updateTimerUI();
+      clearInterval(timerInt); timerInt = null; secs = TOTAL_SECS;
+      tBtn.textContent = TOTAL_SECS === 0 ? 'Untimed' : 'Start';
+      updateTimerUI();
     });
 
     const allMcqs = window.CS601_MCQS || [];
@@ -158,11 +194,13 @@
     const simReport = document.getElementById('simReport');
 
     function startNewSim() {
-      simPaper = shuffle(allMcqs).slice(0, 20);
+      const sz = parseInt(document.getElementById('simSizeSel').value, 10) || 20;
+      simPaper = shuffle(allMcqs).slice(0, sz);
       simAns = {}; simFlags = {}; simIdx = 0; simSubmitted = false;
       simReport.innerHTML = '';
       renderSim();
     }
+    document.getElementById('simSizeSel').addEventListener('change', startNewSim);
 
     function renderSim() {
       if (!simPaper.length) return;
@@ -269,7 +307,7 @@
         const exp = document.createElement('div');
         exp.className = 'callout tip';
         exp.style.display = 'none';
-        exp.textContent = m.e;
+        exp.textContent = m.e + (m.verified ? '  [Verified Key]' : '');
 
         let done = false;
         m.o.forEach((opt, oi) => {
@@ -293,8 +331,11 @@
         mcqBox.appendChild(card);
       });
     }
+    function debounce(fn, ms) {
+      let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+    }
     filterSel.addEventListener('change', renderMCQs);
-    mcqSearch.addEventListener('input', renderMCQs);
+    mcqSearch.addEventListener('input', debounce(renderMCQs, 120));
     document.getElementById('resetQuiz').addEventListener('click', renderMCQs);
     renderMCQs();
 
@@ -312,23 +353,34 @@
         const card = document.createElement('div');
         card.className = 'card';
         card.style.marginBottom = '12px';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div> <strong>Q${i + 1}. ${s.q}</strong></div>
-            <button class="btn btn-outline" style="padding:5px 10px; font-size:0.82rem;">Show Answer</button>
-          </div>
-          <div class="callout" style="display:none; margin-top:10px;">${s.a}</div>`;
-        const btn = card.querySelector('button');
-        const ans = card.querySelector('.callout');
+
+        const hdr = document.createElement('div');
+        hdr.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;';
+        const title = document.createElement('strong');
+        title.textContent = `Q${i + 1}. ${s.q}`;
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline';
+        btn.style.cssText = 'padding:5px 10px; font-size:0.82rem;';
+        btn.textContent = 'Show Answer';
+        hdr.appendChild(title);
+        hdr.appendChild(btn);
+
+        const ans = document.createElement('div');
+        ans.className = 'callout';
+        ans.style.cssText = 'display:none; margin-top:10px;';
+        ans.textContent = s.a + (s.verified ? '  [Verified Key]' : '');
+
         btn.addEventListener('click', () => {
           const open = ans.style.display === 'block';
           ans.style.display = open ? 'none' : 'block';
           btn.textContent = open ? 'Show Answer' : 'Hide Answer';
         });
+        card.appendChild(hdr);
+        card.appendChild(ans);
         subjBox.appendChild(card);
       });
     }
-    subjSearch.addEventListener('input', renderSubjs);
+    subjSearch.addEventListener('input', debounce(renderSubjs, 120));
     renderSubjs();
   </script>
   <script src="shell.js"></script>

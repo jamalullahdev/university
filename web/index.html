@@ -3,78 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — CS601 Exam Dashboard</title>
+  <title>VU PrepHub — Student Exam &amp; Concept Workspace</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
-    <div class="page-head">
-      <div class="eyebrow">CS601 · Data Communication · Midterm Workspace</div>
-      <h1>Study Dashboard</h1>
-      <p>Follow the sequenced 5-phase curriculum for deep understanding, use the Real-Time Cheat Sheet for fast exam revision, or test yourself on past papers.</p>
+    <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div class="eyebrow">Virtual University Exam &amp; Concept Mastery</div>
+        <h1>VU PrepHub Workspace</h1>
+        <p>Built for complete beginners and busy students: learn every concept from zero with architectural diagrams, revise on the Real-Time Cheat Sheet, and practice the entire verified past-paper bank.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="phase1.html">Start CS601 Phase 1 &rarr;</a>
+        <a class="btn btn-outline" href="test.html">Open Exam Portal</a>
+      </div>
     </div>
 
+    <!-- Top CRM-style Stat Cards -->
     <section class="dashboard-summary">
       <a class="stat-card" href="phases.html">
-        <span>Full Detailed Track</span>
+        <span>Detailed Study</span>
         <strong>5 Phases</strong>
-        <small>Curriculum &amp; Visual Mind Map</small>
+        <small>Beginner-first notes &amp; 15 SVGs</small>
       </a>
-      <a class="stat-card" href="cheatsheet.html">
-        <span>Real-Time Cheat Sheet</span>
-        <strong>All-in-1</strong>
-        <small>Searchable notes, formulas &amp; tables</small>
+      <a class="stat-card" href="phases.html">
+        <span>Branched Mind Map</span>
+        <strong>4 Levels</strong>
+        <small>Interactive NotebookLM-style tree</small>
       </a>
       <a class="stat-card" href="test.html">
-        <span>Past-Paper Bank</span>
+        <span>Verified Question Bank</span>
         <strong>296 Qs</strong>
-        <small>206 MCQs · 90 Subjectives</small>
+        <small>206 MCQs · 90 Subjectives exposed</small>
       </a>
       <a class="stat-card" href="glossary.html">
-        <span>Concept Dictionary</span>
-        <strong>92 Terms</strong>
-        <small>Expandable Q&amp;A glossary</small>
+        <span>Glossary &amp; Cheat Sheet</span>
+        <strong>92+ Terms</strong>
+        <small>All formulas &amp; abbreviations</small>
       </a>
     </section>
 
+    <!-- Clear 3-Step Student Workflow -->
+    <section class="panel" style="margin-bottom:20px;">
+      <div class="panel-head">
+        <h2>How Your Study Workflow Works</h2>
+        <a class="open-pill" href="cheatsheet.html">Real-Time Cheat Sheet &rarr;</a>
+      </div>
+      <div class="svg-box" style="margin:0; padding:12px;">
+        <svg viewBox="0 0 720 112" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="24" y="34" font-size="10.5" font-weight="700" fill="#275bb0">STEP 1 · BUILD THE BASE</text>
+          <text x="24" y="54" font-size="12" font-weight="700" fill="#163250">Phases 1–5 + Diagrams</text>
+          <text x="24" y="73" font-size="10" fill="#475569">Start from zero with analogies,</text>
+          <text x="24" y="87" font-size="10" fill="#475569">SVGs &amp; Past-Paper Sideboxes.</text>
+
+          <line x1="224" y1="56" x2="246" y2="56" stroke="#275bb0" stroke-width="2"/><polygon points="246,52 253,56 246,60" fill="#275bb0"/>
+
+          <rect x="256" y="12" width="208" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="272" y="34" font-size="10.5" font-weight="700" fill="#1f6b53">STEP 2 · CONNECT &amp; REVISE</text>
+          <text x="272" y="54" font-size="12" font-weight="700" fill="#163250">Mind Map &amp; Cheat Sheet</text>
+          <text x="272" y="73" font-size="10" fill="#475569">Explore 4-level branches, 92+</text>
+          <text x="272" y="87" font-size="10" fill="#475569">glossary Q&amp;As &amp; every formula.</text>
+
+          <line x1="468" y1="56" x2="490" y2="56" stroke="#1f6b53" stroke-width="2"/><polygon points="490,52 497,56 490,60" fill="#1f6b53"/>
+
+          <rect x="500" y="12" width="212" height="88" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="516" y="34" font-size="10.5" font-weight="700" fill="#163250">STEP 3 · TEST &amp; MASTER</text>
+          <text x="516" y="54" font-size="12" font-weight="700" fill="#163250">Exam Simulator &amp; Full Bank</text>
+          <text x="516" y="73" font-size="10" fill="#475569">Flexible timer (25/50/90 min or</text>
+          <text x="516" y="87" font-size="10" fill="#475569">untimed) + tagged verified keys.</text>
+        </svg>
+      </div>
+    </section>
+
     <div class="grid grid-2">
+      <!-- Left: Sequenced Learning Path -->
       <section class="panel">
         <div class="panel-head">
           <div>
-            <h2>Sequenced Learning Path</h2>
+            <h2>CS601 Sequenced Learning Path</h2>
             <small id="progressLabel" style="color:var(--muted);">0 of 5 phases completed</small>
           </div>
-          <a class="open-pill" href="phases.html">Curriculum &rarr;</a>
+          <a class="open-pill" href="phases.html">Mind Map &rarr;</a>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="planProgress"></div></div>
         <div id="phaseList" style="margin-top:10px;"></div>
-      </section>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Study Modes</h2>
-        </div>
-        <div class="clean-subcard" style="margin-top:0;">
-          <strong>1. Full Detailed Study</strong>
-          <p>Start here if you are learning from zero. Every topic is organized into collapsible sections with diagrams and worked numericals.</p>
-          <a class="btn" href="phase1.html">Start Phase 1 &rarr;</a>
-        </div>
-        <div class="clean-subcard">
-          <strong>2. Real-Time Cheat Sheet</strong>
-          <p>Search any topic, equation, mnemonic, or comparison across all 5 phases instantly for fast, structured exam revision.</p>
-          <a class="btn btn-outline" href="cheatsheet.html">Open Cheat Sheet &rarr;</a>
-        </div>
-
-        <details class="deep-box">
-          <summary>VU Midterm Exam Pattern (30 Marks · 50 Minutes)</summary>
+        <details class="deep-box" style="margin-top:16px;">
+          <summary>VU Midterm Exam Pattern (30 Marks · Configurable Timer)</summary>
           <div class="deep-body">
             <table style="margin:0;">
-              <tr><td><strong>Objective MCQs</strong></td><td>18–22 MCQs (1 mark each) — heavily repeated from past papers</td></tr>
-              <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — definitions &amp; quick math</td></tr>
-              <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, Shannon/Nyquist</td></tr>
+              <tr><td><strong>Objective MCQs</strong></td><td>18–22 MCQs (1 mark each) — verified &amp; tagged past-paper bank</td></tr>
+              <tr><td><strong>Short Questions</strong></td><td>2–3 questions (2–3 marks each) — definitions &amp; quick numericals</td></tr>
+              <tr><td><strong>Long Questions</strong></td><td>2 questions (5 marks each) — line coding, OSI, Shannon/Nyquist, CRC</td></tr>
             </table>
           </div>
         </details>
+      </section>
+
+      <!-- Right: End-of-Session Enrollment Plan -->
+      <section class="pricing-card">
+        <div class="eyebrow">End-of-Session Offer · Spring / Fall</div>
+        <h2 style="margin:2px 0 4px; font-size:1.22rem; color:var(--ink);">4-Course Semester Bundle</h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">Full access to detailed notes, SVG diagrams, branched mind maps, cheat sheets, glossaries, and verified past-paper banks.</p>
+
+        <div class="price-row">
+          <span class="price-strike">PKR 1,000</span>
+          <span class="price-now" id="bundleTotal">PKR 500</span>
+          <span class="price-sub" id="bundleDesc">4 Subjects Included · +PKR 200 per extra subject</span>
+        </div>
+
+        <div style="font-size:0.8rem; font-weight:700; color:var(--ink-body);">Select Your Subjects (<span id="selectedCount">4</span> selected):</div>
+        <div class="course-chip-grid" id="coursePicker">
+          <button type="button" class="course-chip selected" data-code="CS601">CS601 · Data Comm</button>
+          <button type="button" class="course-chip selected" data-code="CS401">CS401 · Comp Arch</button>
+          <button type="button" class="course-chip selected" data-code="CS201">CS201 · Intro Prog</button>
+          <button type="button" class="course-chip selected" data-code="CS101">CS101 · Computing</button>
+          <button type="button" class="course-chip" data-code="CS411">CS411 · Visual Prog</button>
+          <button type="button" class="course-chip" data-code="CS301">CS301 · Data Struct</button>
+          <button type="button" class="course-chip" data-code="CS304">CS304 · OOP</button>
+          <button type="button" class="course-chip" data-code="CS403">CS403 · DBMS</button>
+          <button type="button" class="course-chip" data-code="MGT101">MGT101 · Accounting</button>
+          <button type="button" class="course-chip" data-code="ENG101">ENG101 · English</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="btn" id="enrollBtn">Create Email Account to Enroll &rarr;</button>
+          <a class="btn btn-outline" href="phase1.html">Preview CS601 Free</a>
+        </div>
       </section>
     </div>
   </main>
@@ -120,6 +177,34 @@
       });
     }
     render();
+
+    // Course Bundle Calculator: PKR 500 for up to 4 subjects + PKR 200 per extra
+    function updatePricing() {
+      const count = document.querySelectorAll('#coursePicker .course-chip.selected').length;
+      const extra = Math.max(0, count - 4);
+      const total = count === 0 ? 0 : 500 + extra * 200;
+      document.getElementById('selectedCount').textContent = count;
+      document.getElementById('bundleTotal').textContent = 'PKR ' + total.toLocaleString();
+      document.getElementById('bundleDesc').textContent = count <= 4
+        ? '4-Subject End-of-Session Offer (50% Off PKR 1,000)'
+        : `PKR 500 (4 subjects) + PKR ${extra * 200} (${extra} extra @ 200/subject)`;
+    }
+    document.querySelectorAll('#coursePicker .course-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('selected');
+        updatePricing();
+      });
+    });
+    updatePricing();
+
+    document.getElementById('enrollBtn').addEventListener('click', () => {
+      const modal = document.getElementById('vuAuthModal');
+      if (modal) {
+        modal.classList.add('open');
+        const signupTab = modal.querySelector('.auth-tab[data-mode="signup"]');
+        if (signupTab) signupTab.click();
+      }
+    });
   </script>
 </body>
 </html>

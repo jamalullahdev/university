@@ -23,6 +23,39 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+// Single-Session / Anti-Multiple-Login Guard
+const TAB_ID = sessionStorage.getItem("vu_tab_id") || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+sessionStorage.setItem("vu_tab_id", TAB_ID);
+const SESSION_KEY = "vu_active_session";
+const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("vu_prephub_session") : null;
+
+function claimSingleSession(uid) {
+  const payload = { uid, tabId: TAB_ID, ts: Date.now() };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+  if (bc) bc.postMessage({ type: "SESSION_CLAIMED", ...payload });
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 120;
+}
+
+function validatePassword(pw, isSignup) {
+  if (!pw || pw.length < (isSignup ? 8 : 6)) {
+    return isSignup ? "Password must be at least 8 characters." : "Password must be at least 6 characters.";
+  }
+  if (isSignup && (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw))) {
+    return "Password must include at least 1 letter and 1 number.";
+  }
+  return null;
+}
+
+function validateName(name) {
+  if (!name || name.length < 2 || name.length > 50 || /[<>]/.test(name)) {
+    return "Enter a valid full name (2–50 characters, no < or >).";
+  }
+  return null;
+}
+
 function ensureModal() {
   if (document.getElementById("vuAuthModal")) return;
   const wrap = document.createElement("div");
@@ -116,20 +149,55 @@ function ensureModal() {
   document.getElementById("authCloseBtn").addEventListener("click", () => wrap.classList.remove("open"));
   wrap.addEventListener("click", e => { if (e.target === wrap) wrap.classList.remove("open"); });
 
+  let lastSubmitTs = 0;
   formEl.addEventListener("submit", async e => {
     e.preventDefault();
+    const now = Date.now();
+    if (now - lastSubmitTs < 1500) {
+      showMsg("Please wait a moment before retrying.", false);
+      return;
+    }
+    lastSubmitTs = now;
+
     const email = document.getElementById("authEmail").value.trim();
     const password = passInput.value;
     const name = document.getElementById("authName").value.trim();
+
+    if (!validateEmail(email)) {
+      showMsg("Please enter a valid email address.", false);
+      return;
+    }
+    if (mode === "signup") {
+      const nameErr = validateName(name);
+      if (nameErr) { showMsg(nameErr, false); return; }
+    }
+    if (mode !== "reset") {
+      const pwErr = validatePassword(password, mode === "signup");
+      if (pwErr) { showMsg(pwErr, false); return; }
+    }
+
+    // Prevent concurrent login if another active session is open
+    if (mode === "signin" || mode === "signup") {
+      try {
+        const curSess = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (curSess && curSess.tabId !== TAB_ID && (Date.now() - curSess.ts) < 300000 && auth.currentUser) {
+          showMsg("Another active session is already open in another tab. Sign out there first.", false);
+          return;
+        }
+      } catch (_) {}
+    }
+
     submitBtn.disabled = true;
     try {
       if (mode === "signup") {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         if (name) await updateProfile(cred.user, { displayName: name });
+        claimSingleSession(cred.user.uid);
         await sendEmailVerification(cred.user);
         showMsg("Account created! Verification email sent to " + email + ".", true);
       } else if (mode === "signin") {
-        await signInWithEmailAndPassword(auth, email, password);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        claimSingleSession(cred.user.uid);
         showMsg("Signed in successfully.", true);
         setTimeout(() => wrap.classList.remove("open"), 700);
       } else {
@@ -154,8 +222,25 @@ function ensureModal() {
   });
 
   document.getElementById("authSignOutBtn").addEventListener("click", async () => {
+    localStorage.removeItem(SESSION_KEY);
     await signOut(auth);
     wrap.classList.remove("open");
+  });
+
+  if (bc) {
+    bc.addEventListener("message", async ev => {
+      if (ev.data && ev.data.type === "SESSION_CLAIMED" && ev.data.tabId !== TAB_ID && auth.currentUser) {
+        await signOut(auth);
+      }
+    });
+  }
+  window.addEventListener("storage", async ev => {
+    if (ev.key === SESSION_KEY && ev.newValue && auth.currentUser) {
+      try {
+        const data = JSON.parse(ev.newValue);
+        if (data.tabId !== TAB_ID) await signOut(auth);
+      } catch (_) {}
+    }
   });
 }
 

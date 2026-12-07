@@ -135,6 +135,10 @@
     </div>
     <div class="topbar-right">
       <div class="topbar-meta">Midterm · 50 Min Exam</div>
+      <button type="button" class="ai-agent-btn" id="openAiAgentBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+        <span>AI Agent</span>
+      </button>
       <button type="button" class="auth-btn" id="openAuthBtn">Sign In</button>
     </div>
   `;
@@ -146,6 +150,39 @@
   shell.appendChild(sidebar);
   shell.appendChild(mainArea);
   document.body.prepend(shell);
+
+  // Side AI Agent Coming Soon Drawer
+  const aiBackdrop = document.createElement('div');
+  aiBackdrop.id = 'vuAiDrawer';
+  aiBackdrop.className = 'ai-drawer-backdrop';
+  aiBackdrop.innerHTML = `
+    <aside class="ai-drawer" role="dialog" aria-modal="true" aria-label="VU PrepHub AI Agent">
+      <div class="ai-drawer-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Context-Specific Tutor</div>
+          <h2>VU PrepHub AI Agent</h2>
+        </div>
+        <button type="button" class="auth-close" id="aiCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="ai-coming-box">
+        <span class="ai-coming-badge">Coming Soon</span>
+        <h3 style="margin:4px 0 8px; color:var(--ink);">Handout &amp; Past-Paper RAG Assistant</h3>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">Ask any question about CS601, CS401, CS411, CS201, or MGT101 and get instant step-by-step explanations grounded directly in official VU handouts and verified past papers.</p>
+      </div>
+      <div class="clean-subcard" style="margin:0;">
+        <strong>Planned Capabilities</strong>
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:0.84rem; color:var(--ink-body);">
+          <li>Step-by-step Nyquist, Shannon &amp; CRC numerical solver</li>
+          <li>Instant past-paper reference lookup</li>
+          <li>Beginner-friendly concept breakdowns from zero</li>
+        </ul>
+      </div>
+    </aside>
+  `;
+  document.body.appendChild(aiBackdrop);
+  document.getElementById('openAiAgentBtn').addEventListener('click', () => aiBackdrop.classList.add('open'));
+  document.getElementById('aiCloseBtn').addEventListener('click', () => aiBackdrop.classList.remove('open'));
+  aiBackdrop.addEventListener('click', e => { if (e.target === aiBackdrop) aiBackdrop.classList.remove('open'); });
 
   if (!document.querySelector('script[src="firebase-auth.js"]')) {
     const authScript = document.createElement('script');

@@ -3,39 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VU PrepHub — Curriculum Overview &amp; Mind Map</title>
+  <title>VU PrepHub — Curriculum Overview &amp; NotebookLM Mind Map</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
     <div class="page-head">
       <div class="eyebrow">Full Detailed Study · Sequenced Overview</div>
-      <h1>Curriculum Overview &amp; Branched Mind Map</h1>
-      <p>Explore the multi-level CS601 Mind Map below — click any Phase or Topic branch to expand or collapse deeper concepts, or jump straight to a phase.</p>
+      <h1>Curriculum Overview &amp; 4-Level Branched Mind Map</h1>
+      <p>Click any node in the interactive Mind Map below to expand or collapse sub-branches (up to 4 levels deep), or click <strong>Open</strong> on any Phase to study it in full detail.</p>
     </div>
 
-    <!-- Collapsible & Deeply Branched Visual Mind Map -->
+    <!-- Collapsible NotebookLM-Style 4-Level Branched Visual Mind Map -->
     <details class="topic-card" open>
-      <summary><span>Interactive CS601 Branched Mind Map (5 Phases &rarr; Topics &rarr; Exam Concepts)</span></summary>
+      <summary><span>Interactive CS601 Branched Mind Map (4 Levels: Course &rarr; Phase &rarr; Topic &rarr; Sub-Topic &rarr; Exam Detail)</span></summary>
       <div class="topic-body" style="padding:0;">
         <div class="mm-panel" style="border:0; box-shadow:none; margin:0; border-radius:0;">
           <div class="mm-panel-head">
-            <h2>CS601 Concept Tree</h2>
+            <h2>CS601 Interactive Concept Tree</h2>
             <div class="mm-toolbar">
-              <button type="button" class="mm-btn primary" id="mmExpandAll">Expand All</button>
-              <button type="button" class="mm-btn" id="mmLevel2">Topics Only</button>
+              <button type="button" class="mm-btn primary" id="mmExpandAll">Expand All (4 Levels)</button>
+              <button type="button" class="mm-btn" id="mmLevel2">Expand to Topics</button>
               <button type="button" class="mm-btn" id="mmCollapseAll">Phases Only</button>
               <a class="open-pill" href="cheatsheet.html">Cheat Sheet &rarr;</a>
             </div>
           </div>
-          <div class="mm-canvas">
-            <div class="mm-root-wrap" id="mmRootWrap">
-              <div class="mm-root-node">
-                <strong>CS601</strong>
-                <span>Data Communication</span>
-                <small>5 Phases · 18 Topics</small>
-              </div>
-              <div class="mm-phases" id="mmPhasesContainer"></div>
+          <div class="mm-canvas" id="nlmCanvas">
+            <div class="nlm-stage" id="nlmStage">
+              <svg class="nlm-svg" id="nlmSvg"></svg>
+              <div id="nlmTree"></div>
             </div>
           </div>
         </div>
@@ -51,13 +47,7 @@
     <details class="topic-card" open>
       <summary><span>1. Foundations, Topologies &amp; 7-Layer OSI</span></summary>
       <div class="topic-body">
-        <p style="color:var(--muted); margin-top:0;">How two devices establish rules, wire together, and wrap/unwrap data across 7 layers.</p>
-        <ul>
-          <li>5 Components (Message, Sender, Receiver, Medium, Protocol) &amp; S-S-T</li>
-          <li>Simplex, Half-Duplex, Full-Duplex &amp; Distributed Processing</li>
-          <li>Mesh, Star, Bus, Ring Topologies + <em>De facto</em> / <em>De jure</em> Standards</li>
-          <li>7-Layer OSI Model &amp; Step-by-Step Encapsulation / Decapsulation</li>
-        </ul>
+        <p style="color:var(--muted); margin-top:0;">Postal-letter analogy from zero, 5 components, S-S-T rules, topologies, 4 levels of addressing, and 7-layer OSI encapsulation.</p>
         <a class="open-pill" href="phase1.html">Open Phase 1 &rarr;</a>
       </div>
     </details>
@@ -65,13 +55,7 @@
     <details class="topic-card">
       <summary><span>2. Signals, Impairments &amp; Channel Limits</span></summary>
       <div class="topic-body">
-        <p style="color:var(--muted); margin-top:0;">The physical behavior of analog &amp; digital waves and mathematical speed limits.</p>
-        <ul>
-          <li>Sine Wave Anatomy (Amplitude, Period, Frequency, Phase, Wavelength)</li>
-          <li>Bit Interval vs. Bit Rate, Time vs. Frequency Domain, Baseband vs. Broadband</li>
-          <li>Impairments: Attenuation (dB), Distortion, and 4 Noise Types</li>
-          <li>Nyquist Bit Rate, Shannon Capacity, Latency &amp; Bandwidth-Delay Product</li>
-        </ul>
+        <p style="color:var(--muted); margin-top:0;">Data vs. signals, sine waves, wavelength &amp; channel, A-D-N impairments, Nyquist &amp; Shannon limits, latency &amp; impacted bits.</p>
         <a class="open-pill" href="phase2.html">Open Phase 2 &rarr;</a>
       </div>
     </details>
@@ -79,13 +63,7 @@
     <details class="topic-card">
       <summary><span>3. Line Coding, PCM &amp; Carrier Modulation</span></summary>
       <div class="topic-body">
-        <p style="color:var(--muted); margin-top:0;">Converting binary data to wire voltages, voice to bits, and bits to radio carriers.</p>
-        <ul>
-          <li>NRZ-L/I, RZ, Manchester, Diff. Manchester, AMI, 2B1Q, MLT-3</li>
-          <li>4B/5B Block Coding + B8ZS &amp; HDB3 Scrambling</li>
-          <li>PCM (Sampling, Quantization, Encoding), Delta Modulation &amp; Serial/Parallel</li>
-          <li>DTE/DCE, ASK, FSK, PSK, QAM (Constellation Math) &amp; AM/FM/PM</li>
-        </ul>
+        <p style="color:var(--muted); margin-top:0;">Unipolar/Polar/Bipolar/NRZ decoded from zero, 4B/5B, B8ZS/HDB3, PCM sampling &amp; quantization, RS-232/Null Modem, ASK/FSK/PSK/QAM.</p>
         <a class="open-pill" href="phase3.html">Open Phase 3 &rarr;</a>
       </div>
     </details>
@@ -93,13 +71,7 @@
     <details class="topic-card">
       <summary><span>4. Multiplexing, Media &amp; Network Switching</span></summary>
       <div class="topic-body">
-        <p style="color:var(--muted); margin-top:0;">Sharing high-bandwidth links, wired/wireless media, and packet/circuit switching.</p>
-        <ul>
-          <li>FDM (Group/Super/Master/Jumbo), WDM, Sync vs. Statistical TDM</li>
-          <li>Spread Spectrum (FHSS &amp; DSSS)</li>
-          <li>Guided (UTP/STP, Coax RG-59/58/11, Fiber Snell's Law) &amp; Unguided Media</li>
-          <li>Circuit, Datagram &amp; Virtual-Circuit Switching + Space/TSI Switches</li>
-        </ul>
+        <p style="color:var(--muted); margin-top:0;">Highway analogy, FDM/WDM/TDM, FHSS/DSSS, Twisted-Pair/Coax/Fiber Snell's Law, Circuit vs. Datagram vs. Virtual-Circuit switching.</p>
         <a class="open-pill" href="phase4.html">Open Phase 4 &rarr;</a>
       </div>
     </details>
@@ -107,13 +79,7 @@
     <details class="topic-card">
       <summary><span>5. Error Control, MAC, Ethernet &amp; Devices</span></summary>
       <div class="topic-body">
-        <p style="color:var(--muted); margin-top:0;">Data-link reliability, collision control, LAN standards, SONET, and connecting hardware.</p>
-        <ul>
-          <li>Error Detection vs. Correction, Parity, CRC, Framing &amp; HDLC</li>
-          <li>ALOHA, CSMA/CD, CSMA/CA, Polling, Reservation &amp; Token Passing</li>
-          <li>Ethernet (10Base5/2/T, Fast, Gigabit), 802.11 Wi-Fi, SONET &amp; Cable HFC</li>
-          <li>Hub (L1), Switch (L1+2, Spanning Tree), Router (L1+2+3) &amp; VLANs</li>
-        </ul>
+        <p style="color:var(--muted); margin-top:0;">Hamming distance, Parity/CRC, 802.3 frame, ALOHA/CSMA persistence, Wi-Fi/SONET/ADSL, Hub/Switch/Router/Gateway &amp; Intra/Inter-LATA.</p>
         <a class="open-pill" href="phase5.html">Open Phase 5 &rarr;</a>
       </div>
     </details>
@@ -123,279 +89,249 @@
   <script src="shell.js"></script>
   <script>
     (function () {
-      const treeData = [
-        {
-          id: 'p1', title: '1. Foundations & OSI', href: 'phase1.html', tone: 'navy',
-          topics: [
-            {
-              title: 'Components, Flow & Rules',
-              leaves: [
-                { t: '5 Components', s: 'Msg, Sender, Receiver, Medium, Protocol' },
-                { t: 'S-S-T Protocol', s: 'Syntax, Semantics, Timing' },
-                { t: 'DAT-J Criteria', s: 'Delivery, Accuracy, Timeliness, Jitter' },
-                { t: 'Transmission Modes', s: 'Simplex · Half-Duplex · Full-Duplex' }
-              ]
-            },
-            {
-              title: 'Topologies & Standards',
-              leaves: [
-                { t: 'Mesh Topology', s: 'n(n-1)/2 links · Dedicated' },
-                { t: 'Star Topology', s: 'Central Hub/Switch · Easy fault' },
-                { t: 'Bus & Ring', s: 'Backbone tap vs Token loop' },
-                { t: 'Standards Bodies', s: 'De facto vs De jure (ISO, ITU, IEEE)' }
-              ]
-            },
-            {
-              title: '7-Layer OSI Model',
-              leaves: [
-                { t: 'L7–L5 Upper', s: 'Application · Presentation · Session' },
-                { t: 'L4 Transport', s: 'Process-to-process · Ports · Segments' },
-                { t: 'L3 Network', s: 'Logical IP · Routing · Packets' },
-                { t: 'L2 & L1 Lower', s: 'Frames/MAC/CRC · Bits/Voltages' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'p2', title: '2. Signals & Channel Limits', href: 'phase2.html', tone: 'blue',
-          topics: [
-            {
-              title: 'Wave Anatomy & Domains',
-              leaves: [
-                { t: 'Sine Wave Params', s: 'Peak Amp (A) · Period (T) · Freq (f=1/T)' },
-                { t: 'Phase & Wavelength', s: 'Phase shift (deg) · Lambda = c / f' },
-                { t: 'Time vs Freq Domain', s: 'Oscilloscope vs Spectrum Analyzer' },
-                { t: 'Digital Signals', s: 'Bit Interval (Tb) · Bit Rate (bps)' }
-              ]
-            },
-            {
-              title: 'Transmission Impairments',
-              leaves: [
-                { t: 'Attenuation (dB)', s: 'dB = 10 log10(P2/P1) · Repeaters' },
-                { t: 'Distortion', s: 'Phase delay differences in composite' },
-                { t: 'T-I-C-I Noise', s: 'Thermal · Induced · Crosstalk · Impulse' }
-              ]
-            },
-            {
-              title: 'Capacity & Performance',
-              leaves: [
-                { t: 'Nyquist (Noiseless)', s: 'BitRate = 2B log2(L)' },
-                { t: 'Shannon (Noisy)', s: 'C = B log2(1 + SNR)' },
-                { t: 'Latency Breakdown', s: 'Prop + Trans + Queue + Processing' },
-                { t: 'Bandwidth-Delay', s: 'BDP = Bandwidth x Delay (bits in flight)' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'p3', title: '3. Line Coding, PCM & Modulation', href: 'phase3.html', tone: 'mint',
-          topics: [
-            {
-              title: 'Line Coding Schemes',
-              leaves: [
-                { t: 'Unipolar & NRZ', s: 'NRZ-L (level) · NRZ-I (inversion)' },
-                { t: 'Biphase', s: 'Manchester & Diff. Manchester (self-sync)' },
-                { t: 'Bipolar', s: 'AMI (0=0V, 1=+-V) · Pseudoternary' },
-                { t: 'Multilevel', s: '2B1Q (2 bits/baud) · MLT-3 (3 levels)' }
-              ]
-            },
-            {
-              title: 'Block Coding & Scrambling',
-              leaves: [
-                { t: '4B/5B Block Coding', s: '20% overhead · Max 3 zeros' },
-                { t: 'B8ZS Scrambling', s: '8 zeros -> 000VB0VB (North America)' },
-                { t: 'HDB3 Scrambling', s: '4 zeros -> 000V or B00V (Europe)' }
-              ]
-            },
-            {
-              title: 'Analog-to-Digital (PCM)',
-              leaves: [
-                { t: 'Sampling Theorem', s: 'fs >= 2 x fmax (Nyquist rate)' },
-                { t: 'Quantization SNR', s: 'SNRdb = 6.02n + 1.76 dB' },
-                { t: 'Delta Modulation', s: '1-bit staircase · Slope overload' },
-                { t: 'Serial vs Parallel', s: 'Sync vs Async (start/stop bits)' }
-              ]
-            },
-            {
-              title: 'Digital & Analog Modulation',
-              leaves: [
-                { t: 'DTE / DCE Interface', s: 'RS-232 · Modems · Null-modem' },
-                { t: 'ASK / FSK / PSK', s: 'Amp, Freq, Phase shift keying' },
-                { t: 'QAM Constellation', s: 'Amplitude + Phase · r = log2(M)' },
-                { t: 'AM / FM / PM', s: 'Analog-to-analog carrier modulation' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'p4', title: '4. Multiplexing, Media & Switching', href: 'phase4.html', tone: 'blue',
-          topics: [
-            {
-              title: 'Multiplexing & Spread Spectrum',
-              leaves: [
-                { t: 'FDM Hierarchy', s: 'Group(12) -> Super(60) -> Master -> Jumbo' },
-                { t: 'WDM (Optical)', s: 'Prism combines light wavelengths' },
-                { t: 'Sync vs Stat TDM', s: 'Fixed time slots vs dynamic demand' },
-                { t: 'FHSS & DSSS', s: 'Freq hopping vs Barker chipping code' }
-              ]
-            },
-            {
-              title: 'Guided & Unguided Media',
-              leaves: [
-                { t: 'Twisted Pair', s: 'UTP vs STP · Cat5e/Cat6 · RJ-45' },
-                { t: 'Coaxial Cable', s: 'RG-59 (TV) · RG-58 (Thin) · RG-11 (Thick)' },
-                { t: 'Optical Fiber', s: "Snell's Law · Single-mode vs Multimode" },
-                { t: 'Wireless Bands', s: 'Radio (omni) · Microwave (LOS) · IR' }
-              ]
-            },
-            {
-              title: 'Network Switching',
-              leaves: [
-                { t: 'Circuit Switching', s: 'Setup -> Transfer -> Teardown' },
-                { t: 'Datagram Packet', s: 'Independent routing · Out-of-order' },
-                { t: 'Virtual Circuit', s: 'VCI labels · SVC & PVC' },
-                { t: 'Switch Fabrics', s: 'Crossbar Space vs TSI Time-Slot' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'p5', title: '5. Error Control, MAC & Devices', href: 'phase5.html', tone: 'navy',
-          topics: [
-            {
-              title: 'Error Control & Framing',
-              leaves: [
-                { t: 'Error Types & Parity', s: 'Single-bit vs Burst · Even/Odd parity' },
-                { t: 'CRC Polynomial', s: 'Modulo-2 XOR division · Frame Check' },
-                { t: 'Framing & Stuffing', s: 'Byte stuffing (ESC) · Bit stuffing (01111110)' },
-                { t: 'HDLC Modes', s: 'NRM · ABM · I/S/U frame types' }
-              ]
-            },
-            {
-              title: 'Multiple Access (MAC)',
-              leaves: [
-                { t: 'ALOHA Efficiency', s: 'Pure (18.4%) vs Slotted (36.8%)' },
-                { t: 'CSMA/CD (Wired)', s: '1-p, non-p, p-p · Collision jam' },
-                { t: 'CSMA/CA (Wi-Fi)', s: 'IFS · Contention window · RTS/CTS' },
-                { t: 'Controlled Access', s: 'Reservation · Polling · Token Passing' }
-              ]
-            },
-            {
-              title: 'LAN, Wi-Fi & Broadband',
-              leaves: [
-                { t: 'Ethernet Evolution', s: '10Base5/2/T -> Fast (100M) -> GigE' },
-                { t: 'IEEE 802.11 Wi-Fi', s: 'BSS (AP) · ESS · Hidden station' },
-                { t: 'SONET & Cable HFC', s: 'OC-1 (51.84 Mbps) · Fiber + Coax' }
-              ]
-            },
-            {
-              title: 'Connecting Devices',
-              leaves: [
-                { t: 'Repeater & Hub', s: 'Layer 1 · Regenerates bits · Shared domain' },
-                { t: 'Bridge & Switch', s: 'Layer 2 · MAC table · Spanning Tree' },
-                { t: 'Router & Gateway', s: 'Layer 3 IP routing · Protocol translator' },
-                { t: 'VLANs', s: 'Logical broadcast domains via switches' }
-              ]
-            }
-          ]
+      const mindData = {
+        label: 'CS601 · Data Communication',
+        open: true,
+        children: [
+          {
+            label: '1. Foundations & OSI', href: 'phase1.html', open: true,
+            children: [
+              {
+                label: 'Components & Flow', open: true,
+                children: [
+                  { label: '5 Components', open: false, children: [{ label: 'Message, Sender, Receiver, Medium, Protocol' }] },
+                  { label: 'Protocol Rules (S-S-T)', open: false, children: [{ label: 'Syntax (Format) · Semantics (Meaning) · Timing' }] },
+                  { label: 'Data Flow Modes', open: false, children: [{ label: 'Simplex (1-way)' }, { label: 'Half-Duplex (turn)' }, { label: 'Full-Duplex (both)' }] }
+                ]
+              },
+              {
+                label: 'Topologies & Standards', open: false,
+                children: [
+                  { label: 'Mesh Topology', children: [{ label: 'n(n-1)/2 links · Dedicated' }] },
+                  { label: 'Star / Bus / Ring', children: [{ label: 'Hub SPOF · Terminators · Token loop' }] },
+                  { label: 'De facto vs De jure', children: [{ label: 'By fact (adoption) vs By law (ISO/IEEE)' }] }
+                ]
+              },
+              {
+                label: 'OSI vs TCP/IP & Addressing', open: false,
+                children: [
+                  { label: '7-Layer Encapsulation', children: [{ label: 'App -> Transport -> Network -> Frame -> Bits' }] },
+                  { label: '4 Addressing Levels', children: [{ label: 'MAC (L2) · IP (L3) · Port (L4) · Specific (L7)' }] }
+                ]
+              }
+            ]
+          },
+          {
+            label: '2. Signals & Limits', href: 'phase2.html', open: false,
+            children: [
+              {
+                label: 'Data vs Signals', open: false,
+                children: [
+                  { label: 'Analog vs Digital', children: [{ label: 'Smooth continuous wave vs Discrete steps' }] },
+                  { label: 'Sine Wave & Wavelength', children: [{ label: 'A, T=1/f, Phase, lambda = c/f' }] }
+                ]
+              },
+              {
+                label: 'Impairments (A-D-N)', open: false,
+                children: [
+                  { label: 'Attenuation (dB)', children: [{ label: '10 log10(P2/P1) · Amplifiers' }] },
+                  { label: 'Noise (T-I-C-I)', children: [{ label: 'Thermal · Induced · Crosstalk · Impulse' }] }
+                ]
+              },
+              {
+                label: 'Capacity & Numericals', open: false,
+                children: [
+                  { label: 'Nyquist & Shannon', children: [{ label: '2B log2(L) vs B log2(1+SNR)' }] },
+                  { label: 'Impacted Bits & BDP', children: [{ label: 'Rate x Noise Time · BDP = BW x Delay' }] }
+                ]
+              }
+            ]
+          },
+          {
+            label: '3. Coding & Modulation', href: 'phase3.html', open: false,
+            children: [
+              {
+                label: 'Line Coding', open: false,
+                children: [
+                  { label: 'Unipolar & Polar', children: [{ label: 'NRZ-L (Level) · NRZ-I (Invert) · RZ' }] },
+                  { label: 'Manchester & AMI', children: [{ label: 'Mid-bit self-sync · Bipolar alternating 1s' }] }
+                ]
+              },
+              {
+                label: 'Block & Scrambling', open: false,
+                children: [
+                  { label: '4B/5B Block Code', children: [{ label: '20% overhead · Max 3 zeros' }] },
+                  { label: 'B8ZS & HDB3', children: [{ label: '8 zeros -> 000VB0VB · 4 zeros -> 000V/B00V' }] }
+                ]
+              },
+              {
+                label: 'PCM & Modulation', open: false,
+                children: [
+                  { label: 'PCM Pipeline', children: [{ label: 'Sample (fs>=2fmax) -> Quantize -> Encode' }] },
+                  { label: 'RS-232 & Null Modem', children: [{ label: 'DTE-DCE interface · TXD/RXD crossover' }] },
+                  { label: 'ASK / FSK / PSK / QAM', children: [{ label: 'Constellation I-Q · r = log2(M)' }] }
+                ]
+              }
+            ]
+          },
+          {
+            label: '4. MUX, Media & Switch', href: 'phase4.html', open: false,
+            children: [
+              {
+                label: 'Multiplexing', open: false,
+                children: [
+                  { label: 'FDM & WDM', children: [{ label: 'Group(12)->Jumbo(3600) · Optical Prism' }] },
+                  { label: 'Sync vs Stat TDM', children: [{ label: 'Fixed slots vs On-demand addressed slots' }] },
+                  { label: 'Spread Spectrum', children: [{ label: 'FHSS hopping vs DSSS Barker chipping' }] }
+                ]
+              },
+              {
+                label: 'Transmission Media', open: false,
+                children: [
+                  { label: 'Twisted Pair & Coax', children: [{ label: 'UTP/STP RJ-45 · RG-59/58/11 BNC' }] },
+                  { label: 'Optical Fiber', children: [{ label: "Snell's Law (n1>n2) · Step/Graded/Single" }] }
+                ]
+              },
+              {
+                label: 'Switching', open: false,
+                children: [
+                  { label: 'Circuit / Datagram / VC', children: [{ label: 'Setup-Transfer-Teardown vs VCI labels' }] },
+                  { label: 'Switch Fabrics', children: [{ label: 'Crossbar Space vs TSI Time-Slot' }] }
+                ]
+              }
+            ]
+          },
+          {
+            label: '5. Error, MAC & Devices', href: 'phase5.html', open: false,
+            children: [
+              {
+                label: 'Error & Framing', open: false,
+                children: [
+                  { label: 'Hamming Distance', children: [{ label: 'Detect: s+1 · Correct: 2t+1 · Parity' }] },
+                  { label: 'CRC & HDLC', children: [{ label: 'Modulo-2 XOR · Bit stuffing 01111110' }] }
+                ]
+              },
+              {
+                label: 'MAC & Persistence', open: false,
+                children: [
+                  { label: 'ALOHA & CSMA/CD/CA', children: [{ label: 'Pure 18.4% · Slotted 36.8% · IFS/RTS/CTS' }] },
+                  { label: 'CSMA Persistence', children: [{ label: '1-Persistent · Non-Persistent · p-Persistent' }] }
+                ]
+              },
+              {
+                label: 'LAN, ADSL & Devices', open: false,
+                children: [
+                  { label: 'Ethernet & ADSL/SONET', children: [{ label: '802.3 Frame · DMT · OC-1 51.84M · LATA' }] },
+                  { label: 'Devices by OSI Layer', children: [{ label: 'Hub L1 · Switch L2(STA) · Router L3' }] }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+
+      const treeEl = document.getElementById('nlmTree');
+      const svgEl = document.getElementById('nlmSvg');
+      const stageEl = document.getElementById('nlmStage');
+
+      function buildNode(node, level) {
+        const row = document.createElement('div');
+        row.className = 'nlm-node-row';
+
+        const pill = document.createElement('div');
+        pill.className = 'nlm-pill lvl-' + level;
+        pill.dataset.nodeId = Math.random().toString(36).slice(2, 9);
+
+        const lbl = document.createElement('span');
+        lbl.textContent = node.label;
+        pill.appendChild(lbl);
+
+        if (node.href) {
+          const a = document.createElement('a');
+          a.className = 'nlm-link';
+          a.href = node.href;
+          a.textContent = 'Open';
+          a.addEventListener('click', e => e.stopPropagation());
+          pill.appendChild(a);
         }
-      ];
 
-      const container = document.getElementById('mmPhasesContainer');
-
-      function renderTree() {
-        container.innerHTML = '';
-        treeData.forEach((phase, pIdx) => {
-          const phaseEl = document.createElement('div');
-          phaseEl.className = 'mm-phase' + (pIdx > 1 ? ' collapsed' : '');
-          phaseEl.setAttribute('data-tone', phase.tone);
-
-          const pHead = document.createElement('div');
-          pHead.className = 'mm-phase-head';
-          pHead.innerHTML = `
-            <div class="mm-phase-title">
-              <span class="mm-dot"></span>
-              <span>${phase.title}</span>
-            </div>
-            <div class="mm-phase-actions">
-              <span class="mm-count">${phase.topics.length} topics</span>
-              <a class="open-pill" href="${phase.href}" onclick="event.stopPropagation()" style="padding:4px 10px; font-size:0.74rem;">Open &rarr;</a>
-              <span class="mm-chevron">${pIdx > 1 ? '+' : '−'}</span>
-            </div>
-          `;
-          pHead.addEventListener('click', () => {
-            const c = phaseEl.classList.toggle('collapsed');
-            pHead.querySelector('.mm-chevron').textContent = c ? '+' : '−';
+        const hasKids = Array.isArray(node.children) && node.children.length > 0;
+        if (hasKids) {
+          const tog = document.createElement('span');
+          tog.className = 'nlm-toggle';
+          tog.textContent = node.open ? '−' : '+';
+          pill.appendChild(tog);
+          pill.addEventListener('click', () => {
+            node.open = !node.open;
+            renderMindMap();
           });
-          phaseEl.appendChild(pHead);
+        }
 
-          const topicsWrap = document.createElement('div');
-          topicsWrap.className = 'mm-topics';
+        row.appendChild(pill);
 
-          phase.topics.forEach((topic, tIdx) => {
-            const topicEl = document.createElement('div');
-            topicEl.className = 'mm-topic' + (pIdx === 0 && tIdx === 0 ? '' : '');
-
-            const tHead = document.createElement('div');
-            tHead.className = 'mm-topic-head';
-            tHead.innerHTML = `
-              <span class="mm-topic-title">${topic.title}</span>
-              <span class="mm-chevron" style="width:19px; height:19px; font-size:0.85rem;">−</span>
-            `;
-            tHead.addEventListener('click', () => {
-              const c = topicEl.classList.toggle('collapsed');
-              tHead.querySelector('.mm-chevron').textContent = c ? '+' : '−';
-            });
-            topicEl.appendChild(tHead);
-
-            const leavesWrap = document.createElement('div');
-            leavesWrap.className = 'mm-leaves';
-            topic.leaves.forEach(leaf => {
-              const a = document.createElement('a');
-              a.className = 'mm-leaf';
-              a.href = phase.href;
-              a.innerHTML = `<strong>${leaf.t}</strong><span>${leaf.s}</span>`;
-              leavesWrap.appendChild(a);
-            });
-            topicEl.appendChild(leavesWrap);
-            topicsWrap.appendChild(topicEl);
+        if (hasKids && node.open) {
+          const ul = document.createElement('ul');
+          ul.className = 'nlm-tree-ul';
+          node.children.forEach(ch => {
+            const li = document.createElement('li');
+            li.appendChild(buildNode(ch, Math.min(4, level + 1)));
+            ul.appendChild(li);
           });
+          row.appendChild(ul);
+        }
+        return row;
+      }
 
-          phaseEl.appendChild(topicsWrap);
-          container.appendChild(phaseEl);
+      function drawConnectors() {
+        svgEl.innerHTML = '';
+        const stageRect = stageEl.getBoundingClientRect();
+        svgEl.setAttribute('width', stageEl.scrollWidth);
+        svgEl.setAttribute('height', stageEl.scrollHeight);
+
+        const rows = treeEl.querySelectorAll('.nlm-node-row');
+        rows.forEach(row => {
+          const parentPill = row.querySelector(':scope > .nlm-pill');
+          const childUl = row.querySelector(':scope > .nlm-tree-ul');
+          if (!parentPill || !childUl) return;
+
+          const pRect = parentPill.getBoundingClientRect();
+          const x1 = pRect.right - stageRect.left;
+          const y1 = pRect.top + pRect.height / 2 - stageRect.top;
+
+          childUl.querySelectorAll(':scope > li > .nlm-node-row > .nlm-pill').forEach(cPill => {
+            const cRect = cPill.getBoundingClientRect();
+            const x2 = cRect.left - stageRect.left;
+            const y2 = cRect.top + cRect.height / 2 - stageRect.top;
+            const cx = (x1 + x2) / 2;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#94a3b8');
+            path.setAttribute('stroke-width', '1.8');
+            svgEl.appendChild(path);
+          });
         });
       }
 
-      renderTree();
+      function renderMindMap() {
+        treeEl.innerHTML = '';
+        treeEl.appendChild(buildNode(mindData, 0));
+        requestAnimationFrame(drawConnectors);
+      }
 
-      document.getElementById('mmExpandAll').addEventListener('click', () => {
-        container.querySelectorAll('.mm-phase, .mm-topic').forEach(el => {
-          el.classList.remove('collapsed');
-          const ch = el.querySelector(':scope > div > .mm-chevron, :scope > .mm-phase-head .mm-chevron');
-          if (ch) ch.textContent = '−';
-        });
-      });
+      function setDepth(node, level, maxOpenLevel) {
+        if (node.children) {
+          node.open = level < maxOpenLevel;
+          node.children.forEach(c => setDepth(c, level + 1, maxOpenLevel));
+        }
+      }
 
-      document.getElementById('mmLevel2').addEventListener('click', () => {
-        container.querySelectorAll('.mm-phase').forEach(el => {
-          el.classList.remove('collapsed');
-          const ch = el.querySelector(':scope > .mm-phase-head .mm-chevron');
-          if (ch) ch.textContent = '−';
-        });
-        container.querySelectorAll('.mm-topic').forEach(el => {
-          el.classList.add('collapsed');
-          const ch = el.querySelector(':scope > .mm-topic-head .mm-chevron');
-          if (ch) ch.textContent = '+';
-        });
-      });
+      document.getElementById('mmExpandAll').addEventListener('click', () => { setDepth(mindData, 0, 5); renderMindMap(); });
+      document.getElementById('mmLevel2').addEventListener('click', () => { setDepth(mindData, 0, 2); renderMindMap(); });
+      document.getElementById('mmCollapseAll').addEventListener('click', () => { setDepth(mindData, 0, 1); renderMindMap(); });
+      window.addEventListener('resize', () => requestAnimationFrame(drawConnectors));
 
-      document.getElementById('mmCollapseAll').addEventListener('click', () => {
-        container.querySelectorAll('.mm-phase').forEach(el => {
-          el.classList.add('collapsed');
-          const ch = el.querySelector(':scope > .mm-phase-head .mm-chevron');
-          if (ch) ch.textContent = '+';
-        });
-      });
+      renderMindMap();
     })();
   </script>
 </body>
