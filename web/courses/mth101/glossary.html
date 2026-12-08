@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — MTH101 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,7 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/mth101/shell.js?v=8"></script>
+  <script src="/courses/mth101/shell.js?v=9"></script>
   <script>
     const terms = [["Chain Rule", "Derivative of composite functions: d/dx[f(g(x))] = f'(g(x)) * g'(x)."], ["Concavity & Inflection Point", "Graph is concave up where f'' > 0; an inflection point is where concavity changes sign."], ["Continuity at x = c", "Requires three conditions: f(c) exists, lim_{x->c} f(x) exists, and both equal f(c)."], ["Critical Point", "Interior domain point c where f'(c) = 0 or f'(c) does not exist."], ["Definite Integral", "Limit of Riemann sums representing signed net area between y = f(x) and the x-axis on [a, b]."], ["Domain vs Range", "Domain is the valid set of input x values; Range is the resulting set of output f(x) values."], ["Fundamental Theorem of Calculus", "Links integration and differentiation: int_a^b f(x)dx = F(b) - F(a) where F' = f."], ["Geometric Series", "Sum sum_{n=0}^inf a*r^n, converging to a/(1-r) if and only if |r| < 1."], ["L'Hopital's Rule", "For 0/0 or inf/inf limits, lim f(x)/g(x) equals lim f'(x)/g'(x) if the latter limit exists."], ["Mean Value Theorem (MVT)", "If f is continuous on [a,b] and differentiable on (a,b), some point c has instantaneous slope f'(c) equal to average slope."], ["Newton's Method", "Iterative numerical root finder using tangent lines: x_{n+1} = x_n - f(x_n)/f'(x_n)."], ["One-Sided Limit", "Value approached by f(x) specifically from x > c (right-hand) or x < c (left-hand)."], ["p-Series", "Series sum 1/n^p, which converges iff p > 1 and diverges for p <= 1 (Harmonic p = 1 diverges)."], ["Rolle's Theorem", "Special case of MVT: when f(a) = f(b), at least one c in (a,b) satisfies f'(c) = 0."], ["Squeeze Theorem", "If g(x) <= f(x) <= h(x) near c and limits of g and h both equal L, then lim f(x) = L."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

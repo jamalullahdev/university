@@ -228,6 +228,9 @@ function ensureModal() {
     localStorage.removeItem(SESSION_KEY);
     await signOut(auth);
     wrap.classList.remove("open");
+    if (window.__VU_REQUIRES_AUTH__) {
+      window.location.replace("/login");
+    }
   });
 
   if (bc) {
@@ -260,7 +263,11 @@ function bindTopbar() {
     const boxEl = document.getElementById("authSignedInBox");
     const resendBtn = document.getElementById("authResendBtn");
     const verifyNote = document.getElementById("authVerifyNote");
+    const gateEl = document.getElementById("vuAuthGate");
+    const shellEl = document.querySelector(".shell");
     if (user) {
+      if (gateEl) gateEl.remove();
+      if (shellEl) shellEl.style.display = "";
       if (btn) btn.textContent = user.displayName || user.email.split("@")[0];
       formEl.style.display = "none";
       tabsEl.style.display = "none";
@@ -278,6 +285,14 @@ function bindTopbar() {
       formEl.style.display = "block";
       tabsEl.style.display = "flex";
       boxEl.style.display = "none";
+      if (window.__VU_REQUIRES_AUTH__) {
+        if (shellEl) shellEl.style.display = "none";
+        const loginUrl = "/login?next=" + encodeURIComponent(location.pathname + location.search);
+        if (gateEl) {
+          gateEl.innerHTML = `<div class="vu-auth-gate-card"><div class="eyebrow">Student Access Required</div><h2>Sign In to Access This Course</h2><p>Create your account or sign in with your registered email to open study phases, mind maps, and exam simulators.</p><a class="btn" href="${loginUrl}" style="justify-content:center; width:100%;">Go to Sign In &rarr;</a></div>`;
+        }
+        window.location.replace(loginUrl);
+      }
     }
   });
 }

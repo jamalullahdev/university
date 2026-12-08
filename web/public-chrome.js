@@ -16,15 +16,12 @@
               <summary>Platform &#9662;</summary>
               <div class="lp-products-panel">
                 <a href="/catalog"><strong>18 VU Courses</strong><small>CS601, CS401, CS411, CS501, CS101–MGT101 &amp; Allied</small></a>
-                <a href="/dashboard"><strong>Study Workspace</strong><small>Sequenced phase tracker &amp; switched course view</small></a>
-                <a href="/phases"><strong>4-Level Mind Maps</strong><small>NotebookLM-style interactive concept branches</small></a>
-                <a href="/cheatsheet"><strong>Real-Time Cheat Sheets</strong><small>Live-searchable equations &amp; comparison tables</small></a>
-                <a href="/test"><strong>Flexible Exam Simulator</strong><small>25/50/90 min or untimed practice + full bank</small></a>
+                <a href="/pricing"><strong>Semester Pricing</strong><small>PKR 400 starter plan · PKR 500 for 4-subject bundle</small></a>
+                <a href="/login"><strong>3-Step Student Enrollment</strong><small>Create account, choose subjects, unlock study workspace</small></a>
               </div>
             </details>
             <a href="/catalog" data-match="/catalog">Courses (18)</a>
             <a href="/pricing" data-match="/pricing">Pricing</a>
-            <a href="/dashboard" data-match="/dashboard">Workspace</a>
             <a href="/login" data-match="/login">Sign In</a>
           </nav>
           <div class="lp-header-right">
@@ -37,10 +34,7 @@
           <a href="/">Home</a>
           <a href="/catalog">Courses (18)</a>
           <a href="/pricing">Pricing</a>
-          <a href="/dashboard">Study Workspace</a>
-          <a href="/phases">Mind Maps</a>
-          <a href="/test">Exam Simulator</a>
-          <a href="/login">3-Step Enrollment / Sign In</a>
+          <a href="/login">Sign In / 3-Step Enrollment</a>
         </nav>`;
     }
 
@@ -52,7 +46,7 @@
           <div class="lp-footer-links">
             <a href="/catalog">Courses (18)</a>
             <a href="/pricing">Pricing</a>
-            <a href="/dashboard">Workspace</a>
+            <a href="/login">Sign In</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms</a>
             <a href="/account-deletion">Account Deletion</a>

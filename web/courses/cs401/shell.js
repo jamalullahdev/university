@@ -1,4 +1,5 @@
 (function () {
+  window.__VU_REQUIRES_AUTH__ = true;
   const rawSeg = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/i, '').toLowerCase();
   const pathKey = rawSeg || 'phases';
 
@@ -20,7 +21,6 @@
       static: true,
       items: [
         { key: '__home__', href: '/', text: 'Home Page', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
-        { key: 'dashboard', href: '/dashboard', text: 'Study Dashboard', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
         { key: '__catalog__', href: '/catalog', text: '18 Courses Catalog', icon: '<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>' }
       ]
     },
@@ -136,10 +136,16 @@
   if (footerEl) mainArea.appendChild(footerEl);
   const sideBackdrop = document.createElement('div');
   sideBackdrop.className = 'sidebar-backdrop';
+  shell.style.display = 'none';
   shell.appendChild(sideBackdrop);
   shell.appendChild(sidebar);
   shell.appendChild(mainArea);
   document.body.prepend(shell);
+  const authGate = document.createElement('div');
+  authGate.id = 'vuAuthGate';
+  authGate.className = 'vu-auth-gate';
+  authGate.innerHTML = `<div class="vu-auth-gate-card"><div class="eyebrow">VU PrepHub Access Control</div><h2>Checking Student Session...</h2><p>Verifying your sign-in status before opening course materials.</p></div>`;
+  document.body.prepend(authGate);
   document.getElementById('sidebarCloseBtn')?.addEventListener('click', () => shell.classList.remove('mobile-open'));
   sideBackdrop.addEventListener('click', () => shell.classList.remove('mobile-open'));
 
@@ -170,7 +176,7 @@
   if (!document.querySelector('script[src*="firebase-auth.js"]')) {
     const authScript = document.createElement('script');
     authScript.type = 'module';
-    authScript.src = '/firebase-auth.js?v=8';
+    authScript.src = '/firebase-auth.js?v=9';
     document.body.appendChild(authScript);
   }
 
@@ -212,18 +218,29 @@
   const swWrap = document.getElementById('courseSwWrap');
   const swMenu = document.getElementById('courseSwMenu');
   if (swWrap && swMenu) {
+    const validPages = ['phases', 'phase1', 'phase2', 'phase3', 'phase4', 'phase5', 'cheatsheet', 'glossary', 'test'];
+    const targetSeg = validPages.includes(pathKey) ? pathKey : 'phases';
     swList.forEach(x => {
       const a = document.createElement('a');
       a.className = 'course-sw-item' + (x.c === 'CS401' ? ' active' : '');
-      a.href = x.h;
+      a.href = x.c === 'CS601' ? '/' + targetSeg : '/courses/' + x.c.toLowerCase() + '/' + targetSeg;
       a.innerHTML = `<span>${x.c}</span><small>${x.t}</small>`;
       swMenu.appendChild(a);
     });
-    document.getElementById('courseSwBtn').addEventListener('click', e => {
+    const swBtn = document.getElementById('courseSwBtn');
+    swBtn.setAttribute('aria-haspopup', 'true');
+    swBtn.setAttribute('aria-expanded', 'false');
+    swBtn.addEventListener('click', e => {
+      e.preventDefault();
       e.stopPropagation();
-      swWrap.classList.toggle('open');
+      const open = swWrap.classList.toggle('open');
+      swBtn.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('click', () => swWrap.classList.remove('open'));
+    swMenu.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => {
+      swWrap.classList.remove('open');
+      swBtn.setAttribute('aria-expanded', 'false');
+    });
   }
 
   document.addEventListener('keydown', e => {

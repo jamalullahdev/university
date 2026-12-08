@@ -201,7 +201,7 @@ html[data-theme="dark"] .brand-logo-dark { display: block; mix-blend-mode: scree
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 120;
   height: 60px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
@@ -893,6 +893,7 @@ tr:hover td { background: #f9fbfe; }
   top: calc(100% + 8px);
   right: 0;
   width: 290px;
+  max-width: calc(100vw - 24px);
   max-height: 360px;
   overflow-y: auto;
   background: #ffffff;
@@ -901,7 +902,7 @@ tr:hover td { background: #f9fbfe; }
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
   padding: 8px;
   display: none;
-  z-index: 150;
+  z-index: 220;
 }
 .course-sw-wrap.open .course-sw-menu { display: block; }
 .course-sw-item {
@@ -1098,6 +1099,28 @@ tr:hover td { background: #f9fbfe; }
 .auth-msg.ok { background: var(--mint-bg); color: var(--mint); border: 1px solid #b7dccd; }
 .auth-msg.warn { background: #fef9c3; color: #92400e; border: 1px solid #fde68a; }
 .auth-user-line { margin: 0; font-size: 0.94rem; color: var(--ink); }
+.vu-auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--canvas, #eef3f9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.vu-auth-gate-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper, #ffffff);
+  border: 1px solid var(--border, #d8e2ef);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 28px 26px;
+  text-align: center;
+}
+.vu-auth-gate-card h2 { margin: 6px 0 8px; font-size: 1.25rem; color: var(--ink); }
+.vu-auth-gate-card p { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
 
 footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px 20px; border-top: 1px solid var(--border-soft); margin-top: 40px; }
 
@@ -1107,7 +1130,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
   .shell.mobile-open .sidebar { transform: translateX(0); visibility: visible; pointer-events: auto; box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18); }
   .shell.mobile-open .sidebar-backdrop { display: block; }
   .sidebar-close-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .topbar { width: 100%; max-width: 100%; overflow: hidden; padding: 0 10px; gap: 6px; }
+  .topbar { width: 100%; max-width: 100%; overflow: visible; padding: 0 10px; gap: 6px; z-index: 120; }
   .topbar-left { flex: 1; min-width: 0; overflow: hidden; gap: 8px; }
   .topbar-right { gap: 5px; flex-shrink: 0; }
   .topbar-meta { display: none; }
