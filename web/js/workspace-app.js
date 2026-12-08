@@ -1098,12 +1098,22 @@ async function bootstrapWorkspace() {
 
   // Wait briefly for Firebase auth state on live hosting; loopback mirror falls back directly
   if (!isLoopbackHost()) {
-    await new Promise((resolve) => {
-      const unsub = subscribeAuth(() => {
+    const signedUser = await new Promise((resolve) => {
+      const unsub = subscribeAuth((user) => {
         unsub();
-        resolve();
+        resolve(user);
       });
     });
+    if (!signedUser) {
+      if (courseSelectEl) courseSelectEl.innerHTML = `<option value="">Sign in required</option>`;
+      renderGateMessage(
+        "Sign In to Open Workspace",
+        "Please sign in with your enrolled VU student account or owner credentials (Jamalullah830).",
+        "/login",
+        "Go to Sign In"
+      );
+      return;
+    }
   }
 
   try {
