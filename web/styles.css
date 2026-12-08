@@ -160,7 +160,7 @@ html[data-theme="dark"] select { background: #0f182a; color: var(--ink); border-
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.35);
-  z-index: 55;
+  z-index: 140;
 }
 .brand {
   display: flex;
@@ -1198,7 +1198,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
 
 @media (max-width: 900px) {
   .dashboard-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); visibility: hidden; pointer-events: none; transition: transform 0.2s ease, visibility 0.2s ease; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: 150; transform: translateX(-100%); visibility: hidden; pointer-events: none; transition: transform 0.2s ease, visibility 0.2s ease; }
   .shell.mobile-open .sidebar { transform: translateX(0); visibility: visible; pointer-events: auto; box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18); }
   .shell.mobile-open .sidebar-backdrop { display: block; }
   .sidebar-close-btn { display: inline-flex; align-items: center; justify-content: center; }

@@ -2108,7 +2108,7 @@ window.CS101_SUBJS = [
   {
     "p": 1,
     "q": "Question 9: What is parallel communication in computing?",
-    "a": "C) It involves several signals transferred simultaneously on separate lines. Question 10: What is serial communication in computing? VU",
+    "a": "C) It involves several signals transferred simultaneously on separate lines.",
     "verified": true
   },
   {
