@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Real-Time Detailed Cheat Sheet</title>
+  <link rel="stylesheet" href="/styles.css?v=11" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+      <div>
+        <div class="eyebrow">Category 2 · Real-Time Exam Cheat Sheet</div>
+        <h1>CS601 Real-Time Cheat Sheet</h1>
+        <p>Filter any topic, equation, mnemonic, or comparison row in real time—or print as a clean study sheet.</p>
+      </div>
+      <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="card no-print" style="margin-bottom:18px; padding:16px 20px;">
+      <input type="text" id="cheatSearch" class="search-input" style="margin-bottom:8px;" placeholder="Type to filter in real time (e.g., Shannon, OSI, Manchester, B8ZS, Fiber, ALOHA, SONET)..." />
+      <small id="cheatStatus" style="color:var(--muted);">Showing all cheat sheet sections</small>
+    </div>
+
+    <details class="topic-card" open data-sec>
+      <summary>All Equations &amp; Unit Conversions</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th>Topic</th><th>Equation</th><th>Exam Trap / Note</th></tr>
+          <tr><td><strong>Mesh Links &amp; Ports</strong></td><td class="formula">Links = <span class="frac"><span class="num"><i>n</i>(<i>n</i> &minus; 1)</span><span class="den">2</span></span> &nbsp;|&nbsp; Ports = <i>n</i> &minus; 1</td><td>Full-duplex links (Simplex = <i>n</i>(<i>n</i> &minus; 1))</td></tr>
+          <tr><td><strong>Period &amp; Frequency</strong></td><td class="formula"><i>T</i> = <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span> &nbsp;|&nbsp; <i>f</i> = <span class="frac"><span class="num">1</span><span class="den"><i>T</i></span></span></td><td><i>T</i> in sec, <i>f</i> in Hz; 1 ms = 10<sup>&minus;3</sup> s, 1 &mu;s = 10<sup>&minus;6</sup> s</td></tr>
+          <tr><td><strong>Wavelength</strong></td><td class="formula">&lambda; = <i>c</i> &times; <i>T</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>f</i></span></span></td><td><i>c</i> = 3 &times; 10<sup>8</sup> m/s (vacuum)</td></tr>
+          <tr><td><strong>Bandwidth</strong></td><td class="formula"><i>B</i> = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub></td><td>Hz (analog) or bps (modem/digital)</td></tr>
+          <tr><td><strong>Decibel (dB)</strong></td><td class="formula">dB = 10 log<sub>10</sub>(<span class="frac"><span class="num"><i>P</i><sub>2</sub></span><span class="den"><i>P</i><sub>1</sub></span></span>)</td><td>&minus;3 dB = half power; +3 dB = double power</td></tr>
+          <tr><td><strong>SNR &amp; SNR<sub>dB</sub></strong></td><td class="formula">SNR = <span class="frac"><span class="num"><i>P</i><sub>sig</sub></span><span class="den"><i>P</i><sub>noise</sub></span></span> &nbsp;|&nbsp; SNR = 10<sup>SNR<sub>dB</sub> / 10</sup></td><td>Always convert dB to ratio before Shannon!</td></tr>
+          <tr><td><strong>Nyquist (Noiseless)</strong></td><td class="formula">BitRate = 2 &times; <i>B</i> &times; log<sub>2</sub>(<i>L</i>)</td><td><i>L</i> = signal levels</td></tr>
+          <tr><td><strong>Shannon (Noisy)</strong></td><td class="formula"><i>C</i> = <i>B</i> &times; log<sub>2</sub>(1 + SNR)</td><td>Theoretical max capacity (bps)</td></tr>
+          <tr><td><strong>Latency &amp; BDP</strong></td><td class="formula"><i>t<sub>p</sub></i> = <span class="frac"><span class="num">Dist</span><span class="den">Speed</span></span> &nbsp;|&nbsp; <i>t<sub>t</sub></i> = <span class="frac"><span class="num">Size</span><span class="den">BW</span></span> &nbsp;|&nbsp; BDP = BW &times; Delay</td><td>BDP = max bits filling link</td></tr>
+          <tr><td><strong>Baud Rate</strong></td><td class="formula"><i>S</i> = <i>c</i> &times; <i>N</i> &times; <span class="frac"><span class="num">1</span><span class="den"><i>r</i></span></span>, &nbsp; <i>r</i> = log<sub>2</sub>(<i>L</i>)</td><td>avg <i>c</i> = 1/2; ASK: baud = bit rate</td></tr>
+          <tr><td><strong>PCM Sampling</strong></td><td class="formula"><i>f<sub>s</sub></i> &ge; 2 &times; <i>f</i><sub>max</sub> &nbsp;|&nbsp; BitRate = <i>f<sub>s</sub></i> &times; <i>n<sub>b</sub></i></td><td><i>n<sub>b</sub></i> = log<sub>2</sub>(<i>L</i>) bits/sample; Voice = 64 kbps</td></tr>
+          <tr><td><strong>Ethernet Efficiency</strong></td><td class="formula">Efficiency = <span class="frac"><span class="num">1</span><span class="den">1 + 6.4<i>a</i></span></span></td><td><i>a</i> = Propagation delay / Transmission delay</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" open data-sec>
+      <summary>8 Quick Memory Mnemonics</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th>Concept</th><th>Mnemonic</th><th>Breakdown</th></tr>
+          <tr><td><strong>5 Components</strong></td><td><strong>My Sister Reads Many Pages</strong></td><td>Message, Sender, Receiver, Medium, Protocol</td></tr>
+          <tr><td><strong>4 Effectiveness</strong></td><td><strong>DAT-J</strong></td><td>Delivery, Accuracy, Timeliness, Jitter</td></tr>
+          <tr><td><strong>3 Protocol Elements</strong></td><td><strong>S-S-T</strong></td><td>Syntax, Semantics, Timing</td></tr>
+          <tr><td><strong>3 Network Criteria</strong></td><td><strong>P-R-S</strong></td><td>Performance, Reliability, Security</td></tr>
+          <tr><td><strong>OSI 7 Layers (1&rarr;7)</strong></td><td><strong>Please Do Not Throw Sausage Pizza Away</strong></td><td>Physical, Data Link, Network, Transport, Session, Presentation, Application</td></tr>
+          <tr><td><strong>3 Impairments</strong></td><td><strong>A-D-N</strong></td><td>Attenuation, Distortion, Noise</td></tr>
+          <tr><td><strong>4 Noise Types</strong></td><td><strong>T-I-C-I</strong></td><td>Thermal, Induced, Crosstalk, Impulse</td></tr>
+          <tr><td><strong>FDM Hierarchy</strong></td><td><strong>G-S-M-J</strong></td><td>Group (12), Supergroup (60), Mastergroup (600), Jumbogroup (3600)</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" open data-sec>
+      <summary>Phase 1 · Foundations, Topologies &amp; 7-Layer OSI</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th style="width:26%">Topic</th><th>Detailed Exam Facts</th></tr>
+          <tr><td><strong>Distributed Processing</strong></td><td>Splits tasks across networked computers for better security, distributed databases, and faster problem solving.</td></tr>
+          <tr><td><strong>Data Representation</strong></td><td>Text = Unicode (32-bit) / ASCII (first 127 chars); Numbers = direct binary; Images = pixels (RGB / YCM).</td></tr>
+          <tr><td><strong>Flow Modes</strong></td><td>Simplex (1-way: keyboard&rarr;monitor), Half-Duplex (1 at a time), Full-Duplex (simultaneous).</td></tr>
+          <tr><td><strong>Topologies</strong></td><td>Mesh = <i>n</i>(<i>n</i>&minus;1)/2 duplex links, <i>n</i>&minus;1 ports; Star = central Hub (single point of failure), 1 port; Bus = backbone + drop lines + taps + terminators; Ring = repeaters, 2 ports.</td></tr>
+          <tr><td><strong>Standards</strong></td><td><em>De facto</em> (widespread use, e.g., QWERTY) vs. <em>De jure</em> (official body: IETF RFCs, IEEE, ISO, ICANN).</td></tr>
+          <tr><td><strong>OSI 7 Layers (1&rarr;7)</strong></td><td>1 Physical (bits, <strong>no address</strong>) &rarr; 2 Data Link (Frame, MAC, <strong>ONLY layer adding Header + Trailer</strong>) &rarr; 3 Network (Packet, IP, routing) &rarr; 4 Transport (Segment, Ports, process-to-process) &rarr; 5 Session (dialog/checkpoints) &rarr; 6 Presentation (translate/encrypt/compress) &rarr; 7 Application.</td></tr>
+          <tr><td><strong>TCP/IP vs. OSI</strong></td><td>TCP/IP has 5 layers (presented 1973, adopted 1983). OSI failed to replace TCP/IP because TCP/IP was already deployed, some OSI layers were incomplete, and TCP/IP performed better.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" data-sec>
+      <summary>Phase 2 · Signals, Impairments &amp; Channel Limits</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th style="width:26%">Topic</th><th>Detailed Exam Facts</th></tr>
+          <tr><td><strong>Analog vs. Digital</strong></td><td>Analog = infinite intensity levels (periodic sine waves); Digital = discrete levels (nonperiodic, infinite bandwidth conceptually).</td></tr>
+          <tr><td><strong>Bit Interval vs. Bit Rate</strong></td><td>Bit Interval = time for 1 bit (1 / BitRate); Bit Rate = bits per second (bps).</td></tr>
+          <tr><td><strong>Spectrum vs. Bandwidth</strong></td><td>Frequency Spectrum = collection of all component frequencies in a signal; Bandwidth = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub>. Pure sine wave = single vertical spike in frequency domain.</td></tr>
+          <tr><td><strong>Baseband vs. Broadband</strong></td><td>Baseband = low-pass channel, no modulation; Broadband = band-pass channel, modulation required.</td></tr>
+          <tr><td><strong>Impairments (A-D-N)</strong></td><td>Attenuation (dB, fixed by amplifiers), Distortion (frequencies arrive at different speeds), Noise (Thermal, Induced, Crosstalk, Impulse — corrupts bursts of digital bits).</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" data-sec>
+      <summary>Phase 3 · Line Coding, PCM &amp; Carrier Modulation</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th style="width:26%">Topic</th><th>Detailed Exam Facts</th></tr>
+          <tr><td><strong>Line Coding Schemes</strong></td><td>NRZ-L (level = bit); NRZ-I (invert on 1); RZ (3 levels, returns to 0 mid-bit, double BW); Manchester (0=H&rarr;L, 1=L&rarr;H, IEEE 802.3); Diff. Manchester (0=flip at start, IEEE 802.5); AMI (0=0V, 1=alt &plusmn;V, zero DC); 2B1Q (DSL); MLT-3 (100BASE-TX).</td></tr>
+          <tr><td><strong>Block Coding &amp; Scrambling</strong></td><td>4B/5B (20% overhead, max 3 zeros); B8ZS (8 zeros &rarr; <code>000VB0VB</code>); HDB3 (4 zeros &rarr; <code>000V</code> odd or <code>B00V</code> even).</td></tr>
+          <tr><td><strong>PCM &amp; DM</strong></td><td>PCM = Sampling (<i>f<sub>s</sub></i> &ge; 2<i>f</i><sub>max</sub>) + Quantization + Encoding (voice = 64 kbps). DM = 1 bit/sample.</td></tr>
+          <tr><td><strong>DTE / DCE &amp; Modes</strong></td><td>DTE generates data; DCE converts to/from signals. Parallel (<i>n</i> wires) vs. Serial (Async = Start 0 + Stop 1; Sync = continuous; Isochronous = fixed real-time).</td></tr>
+          <tr><td><strong>D-to-A &amp; A-to-A</strong></td><td>ASK (amplitude, OOK, baud = bit rate), FSK (frequency), PSK (BPSK, QPSK), QAM (amplitude + phase, constellation I-Q; 4-QAM &amp; 8-QAM). AM (530–1700 kHz, <i>B</i>=2<i>B</i><sub>sig</sub>), FM (88–108 MHz), PM.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" data-sec>
+      <summary>Phase 4 · Multiplexing, Media &amp; Switching</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th style="width:26%">Topic</th><th>Detailed Exam Facts</th></tr>
+          <tr><td><strong>Multiplexing</strong></td><td>FDM (analog, guard bands, Group 12 / Super 60 / Master 600 / Jumbo 3600); WDM (optical prisms); Sync TDM (fixed slots, wastes idle); Statistical TDM (dynamic slots + address).</td></tr>
+          <tr><td><strong>Spread Spectrum</strong></td><td>FHSS (frequency hopping) &amp; DSSS (chipping codes / Barker sequence).</td></tr>
+          <tr><td><strong>Guided Media</strong></td><td>Twisted-Pair (UTP/STP, RJ-45); Coax (RG-59 75&Omega;, RG-58/RG-11 50&Omega;, BNC); Fiber-Optic (core <i>n</i><sub>1</sub> &gt; cladding <i>n</i><sub>2</sub>, Snell's Law, SC/ST/MT-RJ, immune to EMI).</td></tr>
+          <tr><td><strong>Unguided Media</strong></td><td>Radio (3 kHz–1 GHz, omnidirectional, penetrates walls); Microwaves (1–300 GHz, LOS); Infrared (300 GHz–400 THz, cannot pass walls).</td></tr>
+          <tr><td><strong>Switching</strong></td><td>Circuit (Physical, Setup/Transfer/Teardown); Datagram (Network, out-of-order); Virtual-Circuit (Data-Link, VCI, in-order). Switch hardware: Space-division vs. Time-division (TSI).</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="topic-card" data-sec>
+      <summary>Phase 5 · Error Control, MAC, Ethernet &amp; Devices</summary>
+      <div class="topic-body">
+        <table>
+          <tr><th style="width:26%">Topic</th><th>Detailed Exam Facts</th></tr>
+          <tr><td><strong>Error Control &amp; Framing</strong></td><td>Detection = Yes/No; Correction = exact count + location. Parity, CRC, Checksum. Framing = Byte stuffing (ESC) &amp; Bit stuffing (0 after five 1s). HDLC = I, S, U frames.</td></tr>
+          <tr><td><strong>MAC Protocols</strong></td><td>Random: Pure ALOHA (2<i>T<sub>fr</sub></i>), Slotted ALOHA (<i>T<sub>fr</sub></i>), CSMA/CD (Ethernet), CSMA/CA (Wi-Fi: IFS, Contention Window, ACK). Controlled: Reservation, Polling (Primary/Secondary), Token Passing.</td></tr>
+          <tr><td><strong>Ethernet &amp; 802.11</strong></td><td>802 sublayers = LLC + MAC. 10Base5 (RG-11), 10Base2 (RG-58), 10Base-T (Star), Fast (100M), Gigabit (1G). 802.11 Wi-Fi = BSS/ESS, DCF/PCF, Management/Control/Data frames.</td></tr>
+          <tr><td><strong>Broadband &amp; SONET</strong></td><td>LATA carriers = LEC &amp; IXC; Cable HFC = CM &amp; CMTS; SONET = Path, Line, Section layers (STS / OC / STM).</td></tr>
+          <tr><td><strong>Connecting Devices</strong></td><td>Repeater/Hub = Layer 1; Switch/Bridge = Layer 1+2 (Spanning Tree prevents loops); Router = Layer 1+2+3; VLAN = software-defined LAN.</td></tr>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
+  <script>
+    const input = document.getElementById('cheatSearch');
+    const status = document.getElementById('cheatStatus');
+    const sections = document.querySelectorAll('[data-sec]');
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let matchedRows = 0;
+      sections.forEach(sec => {
+        const rows = sec.querySelectorAll('tr');
+        let secHits = 0;
+        rows.forEach((tr, idx) => {
+          if (idx === 0) return; // header
+          const hit = !q || tr.textContent.toLowerCase().includes(q);
+          tr.style.display = hit ? '' : 'none';
+          if (hit) { secHits++; matchedRows++; }
+        });
+        sec.style.display = (!q || secHits > 0) ? '' : 'none';
+        if (q && secHits > 0) sec.open = true;
+      });
+      status.textContent = q ? `Found ${matchedRows} matching entries for "${input.value.trim()}"` : 'Showing all cheat sheet sections';
+    });
+  </script>
+</body>
+</html>

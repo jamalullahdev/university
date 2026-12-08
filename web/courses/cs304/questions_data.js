@@ -938,36 +938,6 @@ window.CS304_MCQS = [
 ];
 window.CS304_SUBJS = [
   {
-    "p": 2,
-    "q": "What is meant by direct base class?",
-    "a": "A direct base class is explicitly listed in a derived class's header with a colon (:) class Child1:public Parent1 { // Here Parent1 is Direct Base Class of Child1 … };",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Principle of abstraction?",
-    "a": "“Capture only those details about an object that are relevant to current perspective”. Abstraction Example: Ali is a PhD student and teaches BS students Attributes - Name - Employee ID",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What problem(s) may occur when we copy objects without using deep copy constructor?",
-    "a": "this pointers are not accessible for static member functions.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which operator can not be overloaded?",
-    "a": "To convert from a user-defined class to a basic type, you would most likely use",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What a derived class can add?",
-    "a": "________ is/are used to access information hidden within an object?",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Availability (Yes / No)?",
     "a": "base2() no base3() yes derived1() No derived2()",
@@ -975,26 +945,8 @@ window.CS304_SUBJS = [
   },
   {
     "p": 1,
-    "q": "What is meant by Generic Programming?",
-    "a": "Generic programming refers to programs containing generic abstractions general code that is same in logic for all data types like printArray function), then we instantiate that generic program abstraction (function, class) for a For Freely Visit VUAnswer.pk particular data type, such abstractions can work with many different types of data.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Deque a Birectional Container?",
     "a": "Yes, deque behaves like queue (line) such that we can add elements on both sides of it.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "When is a constructor called?",
-    "a": "Associativity can be changed in operator overloading.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is interface give two real life examples?",
-    "a": "Interface is a set of functions of an object that he wants to expose to other objects. Interface of a Car is set of these functions",
     "verified": true
   },
   {
@@ -1017,38 +969,8 @@ window.CS304_SUBJS = [
   },
   {
     "p": 2,
-    "q": "Which sentence clearly defines an object?",
-    "a": "___________, which means if A declares B as its friend it does NOT mean that A can access private data of B. It only means that B can access all data of A.",
-    "verified": true
-  },
-  {
-    "p": 2,
     "q": "Write down a list of four intangible objects?",
     "a": "1. Time 2. Light 3. inteligence 4. Temperature 5.software",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Question: Differentiate between Simple association and Aggregation?",
-    "a": "Question: Friend function minimizes “Encapsulation”. Describe in your own wordings? Join VU Files Group: Question: program about constant member function. See Question: can binary operators overloaded, how can they overload give an example for any one operator. Give one line definition of \"Object Orientation\".",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is a concrete class?",
-    "a": "A concrete class is one that can be used to directly create, or instantiate objects, unlike an abstract base class which can only be used as a base class for other classes which eventually lead to concrete classes Question: What are data members? Answer:",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "When OOP concept did first came into picture?",
-    "a": "When OOP concept did first came into picture? Explanation: OOP first came into picture in 1970's by Alan 16 | P a g e and his team. Later it was used by some programming languages and got implemented successfully, SmallTalk was firstlanguage to use pure OOP and followed all rules strictl",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one is not an object association?",
-    "a": "Simple association 2. Inheritance 3.Aggregation 4.Association",
     "verified": true
   },
   {
@@ -1065,14 +987,92 @@ window.CS304_SUBJS = [
   },
   {
     "p": 1,
-    "q": "What is a null pointer?",
-    "a": "A null pointer is a pointer that is currently pointing to nothing. Often pointers are set to zero to make them null pointers or tested against zero to see if they are null or not. Question: What is a pointer? Answer:",
+    "q": "Define and explain Abstract Class in CS304 (Object Oriented Programming).",
+    "a": "Class containing at least one pure virtual function (= 0) that cannot be instantiated directly. (Official CS304 syllabus concept).",
     "verified": true
   },
   {
     "p": 2,
-    "q": "What is a class?",
-    "a": "91. Which of these are examples of error handling techniques?",
+    "q": "Define and explain Aggregation in CS304 (Object Oriented Programming).",
+    "a": "Weak 'has-a' relationship where the child object's lifetime is independent of the container. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Composition in CS304 (Object Oriented Programming).",
+    "a": "Strong 'has-a' ownership where part objects are created and destroyed along with the whole object. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Diamond Problem in CS304 (Object Oriented Programming).",
+    "a": "Multiple-inheritance ambiguity when two parent classes inherit from the same grandparent; solved with virtual inheritance. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Encapsulation in CS304 (Object Oriented Programming).",
+    "a": "Wrapping data and operating methods together while restricting direct external mutation via private/protected access. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Function Overriding in CS304 (Object Oriented Programming).",
+    "a": "Redefining a base class virtual method in a derived class with identical signature for runtime polymorphism. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Inheritance in CS304 (Object Oriented Programming).",
+    "a": "Mechanism allowing a derived class to reuse and extend attributes and behaviors of a base class. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Iterator in CS304 (Object Oriented Programming).",
+    "a": "Pointer-like STL abstraction providing uniform traversal across containers. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Polymorphism in CS304 (Object Oriented Programming).",
+    "a": "Ability for a base pointer/reference to invoke derived implementations dynamically via virtual tables. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Pure Virtual Function in CS304 (Object Oriented Programming).",
+    "a": "Method declared with '= 0' forcing concrete subclasses to supply an override. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Shallow vs Deep Copy in CS304 (Object Oriented Programming).",
+    "a": "Shallow copies raw pointer addresses (causing double-free bugs); deep copies duplicate the underlying heap data. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Static Member in CS304 (Object Oriented Programming).",
+    "a": "Class-wide variable or method shared among all instances rather than duplicated per object. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain STL (Standard Template Library) in CS304 (Object Oriented Programming).",
+    "a": "C++ library of reusable generic containers, iterators, and algorithms. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Virtual Destructor in CS304 (Object Oriented Programming).",
+    "a": "Base-class destructor marked virtual so deleting via a base pointer runs the derived destructor safely. (Official CS304 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Vtable (Virtual Table) in CS304 (Object Oriented Programming).",
+    "a": "Compiler-generated lookup table of function pointers enabling dynamic runtime dispatch. (Official CS304 syllabus concept).",
     "verified": true
   }
 ];

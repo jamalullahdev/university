@@ -614,138 +614,6 @@ window.ENG201_MCQS = [
 window.ENG201_SUBJS = [
   {
     "p": 1,
-    "q": "What type of questions is used in both factual information and underlying feelings?",
-    "a": "Which type of sequential number is given to pages in a book or document?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is meant by chronology?",
-    "a": "Which report share one essential characteristic and is written to help decision makers choose between two or more courses of action?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which question asks for advice?",
-    "a": "Why style guides are widely used in organizations?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which phrase should be used while making a presentation ?",
-    "a": "Which Three types of readers usually exist?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can you make your messages effective?",
-    "a": "Which section of a resume creates most disagreements among experts about its relative advantages and disadvantages?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Why important observations, suggestions, or objections should be written?",
-    "a": "Which Three types of readers usually exist?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which Three types of readers usually exist?",
-    "a": "To whom usually good will letters are written?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which plan or model is mostly used in business messages?",
-    "a": "When you are writing a routine message, what kind of approach will be used?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one of these words is not a synonym for \"business\"?",
-    "a": "Ø Capital Ø Enterprise Ø Project Ø Venture",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which one is not an optional part of a letter?",
-    "a": "Ø Attention line Ø Subject Line Ø Enclosure Ø Salutation",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Where can we apply seven C’s?",
-    "a": "Ø To Non verbal communication Ø To Oral communication Ø To Written communication Ø To written and oral communication",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why Proposals are written?",
-    "a": "Proposals: In a proposal, identify a specific problem and state how you will solve that problem. Most organizations rely on successful proposal writing for their continued existence. You will most likely spend a major part of your professional life writing proposals.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are Analytical assignments?",
-    "a": "These assignments are written to analyze any problems such as why a company is having problems in hiring secretaries, low wage, location of office etc.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can we overcome common writing problems in business communication?",
-    "a": "ENG201- Business and Technical English Writing (Session - 2) Time: 120 min Marks: 75",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What do you know about Hardware Functional Specifications?",
-    "a": "Why do we use Semicolons? Explain ‘Title fly and Title Page’. How Formal Speeches and Presentations can be developed? What is Conventional Superstructure for Instructions and why is it important in Technical English?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why do we use Semicolons?",
-    "a": "Explain ‘Title fly and Title Page’. How Formal Speeches and Presentations can be developed? What is Conventional Superstructure for Instructions and why is it important in Technical English? poorly organized structure",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Why are we having trouble hiring secretaries?",
-    "a": "Salaries are too low. What do we pay our secretaries? What do comparable secretaries pay their secretaries? Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Salaries are too low. What do we pay our secretaries?",
-    "a": "What do comparable secretaries pay their secretaries? Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which question is used to ask about residential status?",
-    "a": "Which question asks for advice? ► What would you like to know?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "May I help you in any way?",
-    "a": "style guides are widely used in organizations?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are Functional Words and which function they perform?",
-    "a": "Functional words include: Conjunctions Prepositions Articles Pronouns Functional words express relationships among content words.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What do you know about ‘Phantom Readers’?",
-    "a": "Phantom Readers In some situations most important readers may be hidden from you. Written communications addressed to one person are used by others. These real but unnamed readers are called phantom readers.",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "Define communication and how it occurs in management?",
     "a": "Discuss product lay out and it process? ENG201- Business and Technical English Writing (Session - 1) Time: 90 min Marks: 90 Student Info",
     "verified": true
@@ -757,69 +625,9 @@ window.ENG201_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "How Formal Speeches and Presentations can be developed?",
-    "a": "What is Conventional Superstructure for Instructions and why is it important in Technical English? poorly organized structure Prepaid By Najm-Ul-Hassan",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What do comparable secretaries pay their secretaries?",
-    "a": "Show important is pay in influencing secretaries’ job choices? Why are we having trouble hiring secretaries?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Show important is pay in influencing secretaries’ job choices?",
-    "a": "Why are we having trouble hiring secretaries?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are you know about open-ended question?",
-    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” 16 Repeated",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which method is a bottom-up or generative approach to research?",
-    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous”",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How can we make visual aids easy to understand?",
-    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous”",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Why Visual Aids should be made easy?",
-    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” Collected By “Anonymous” 39 Answer:",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How many elements are found in general superstructure of reports?",
-    "a": "January 6,2013 Collected By “Anonymous” Collected By “Anonymous”",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "There are ways of making an oral communication?",
     "a": "Extempore. 2. Impromptu. 3. Memorization. 4. Reading. 5. Modes of Diliver 6. Delivery Guideline Q.NO.12",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which is an example of an open ended question?",
-    "a": "Solution Open-ended questions are broad and can be answered in detail (e.g. \"What do you think about this product?\"), while closed-ended questions are narrow in focus and usually answered with a single word or a pick from limited multiple-choice options (e.g. \"Are you satisfied with this product?\" → Yes/No/Mostly/Not quite). Q.NO.17 Write a note on correctness principle of communication?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How will you organize direct requests?",
-    "a": "ANS For organizing direct requests: VU APEX",
     "verified": true
   },
   {
@@ -829,69 +637,99 @@ window.ENG201_SUBJS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "How is a relationship stated using letters?",
-    "a": "How are values substituted? How are equations manipulated?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is formal document?",
-    "a": "A document that is written in formal style and uses formal language is called a formal document such as circulars, business letters and CVs etc.",
+    "p": 1,
+    "q": "There are how many uses of a question mark?",
+    "a": "yle In 3 ways Question Marks can be used. 2/18/2021 eng201 final term solved subjective papers by - English tenses past papers web development 7/40",
     "verified": true
   },
   {
     "p": 1,
-    "q": "How can you make your document error free?",
-    "a": "What are Analytical assignments? These assignments are written to analyze any problems such as why a company is having problems in hiring secretaries, low wage, location of office etc.",
+    "q": "Define and explain 7 C's of Communication in ENG201 (Business & Technical English Writing).",
+    "a": "Checklist for effective prose: Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness. (Official ENG201 syllabus concept).",
     "verified": true
   },
   {
     "p": 2,
-    "q": "Which is good advice when writing a memorandum?",
-    "a": "Use a profit style for your colleagues. You can correct verbs, but do not be too informal. Use a formal register and sign: Your’s faithfully. VU",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which ‘transitional word’ is used to indicate ‘cause or reason’?",
-    "a": "Due to Consequently Thus Accordingly A message is a single that serves as: stimuli for a receiver Noise reduction",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are you writing?",
-    "a": "projects to most reliable engineers. What prompts you to write?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What prompts you to write?",
-    "a": "credibility. What outcome do you desire?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Clarity and why is it important?",
-    "a": "Clarity Strive for clarity in your writing. Clarity, which refers to ease of understanding, is a special problem in technical and professional writing. pecialized languages, mathematically detailed analyses, and complex conceptual schemes can hen prepared by skilled writers and read by expert ur material by securing following:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can you promote Structural Clarity?",
-    "a": "Table of contents, problem state © Copyright Virtual University of Pakistan 40 Business and Technical English-ENG201 VU © Copyright Virtual University of Pakistan 41 What is meant by ‘Conciseness’ and why is it important?",
+    "q": "Define and explain AIDA Model in ENG201 (Business & Technical English Writing).",
+    "a": "Persuasive writing sequence: grab Attention, build Interest, stimulate Desire, prompt Action. (Official ENG201 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "What makes a good report?",
-    "a": "Good reports have three things in common:",
+    "q": "Define and explain Audience Analysis in ENG201 (Business & Technical English Writing).",
+    "a": "Profiling readers' technical background, decision authority, and attitude before writing. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Bad-News Buffer in ENG201 (Business & Technical English Writing).",
+    "a": "Neutral, empathetic opening statement that cushions an unfavorable message without creating false hope. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Direct vs Indirect Approach in ENG201 (Business & Technical English Writing).",
+    "a": "Direct puts the main idea first (good news/routine); indirect places reasoning before the bad news or refusal. (Official ENG201 syllabus concept).",
     "verified": true
   },
   {
     "p": 1,
-    "q": "There are how many uses of a question mark?",
-    "a": "yle In 3 ways Question Marks can be used. 2/18/2021 eng201 final term solved subjective papers by - English tenses past papers web development 7/40",
+    "q": "Define and explain Executive Summary in ENG201 (Business & Technical English Writing).",
+    "a": "Stand-alone condensed overview presenting findings, conclusions, and recommendations for busy decision-makers. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Feasibility Report in ENG201 (Business & Technical English Writing).",
+    "a": "Analytical document evaluating competing options against criteria to determine practicality and recommend one choice. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Letter of Transmittal in ENG201 (Business & Technical English Writing).",
+    "a": "Covering letter introducing a formal report to its recipient and highlighting key findings. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Memorandum (Memo) in ENG201 (Business & Technical English Writing).",
+    "a": "Internal organizational message using To/From/Date/Subject headers without salutation or signature block. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Parallelism in ENG201 (Business & Technical English Writing).",
+    "a": "Matching grammatical forms across coordinate items in headings, bulleted lists, and paired clauses. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Progress Report in ENG201 (Business & Technical English Writing).",
+    "a": "Periodic report tracking work completed, ongoing tasks, schedule changes, and upcoming milestones. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Reader-Centered Writing in ENG201 (Business & Technical English Writing).",
+    "a": "Structuring documents around what readers need to know and decide rather than the writer's chronology. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Unsolicited Proposal in ENG201 (Business & Technical English Writing).",
+    "a": "Initiative proposal submitted without an RFP, requiring strong persuasion to prove a problem exists. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Visual Aid Captioning in ENG201 (Business & Technical English Writing).",
+    "a": "Numbering and labeling charts/tables meaningfully while explaining their takeaway directly in body text. (Official ENG201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain You-Attitude in ENG201 (Business & Technical English Writing).",
+    "a": "Writing style emphasizing benefits and impacts from the audience's perspective instead of 'I' or 'We'. (Official ENG201 syllabus concept).",
     "verified": true
   }
 ];

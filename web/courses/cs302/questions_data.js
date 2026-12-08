@@ -1971,36 +1971,6 @@ window.CS302_SUBJS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "How many bytes will be there in 32 K x 8 memory?",
-    "a": "A 32 K x 4 memory stores 32K nibbles or 32 x 1024 = 32768 nibbles",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Which one flip-flop has an invalid output state?",
-    "a": "T 2. JK 3. SR 4. D 1. Zero 2. One 3. Available",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is meant by ABEL?",
-    "a": "(2 marks) Answer: Lec20 ABEL which is an acronym for Advanced Boolean Expression Language is hardware description language used for implementing logic designs using PLDs. Q-22 Why preferable to use another method than 5-variable K-Map? (2 marks)",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "How many bytes will be there in 16K x 8 memory?",
-    "a": "A 16 K x 8 memory, stores 16K bytes or 16 x 1024 = 16384 bytes or 131072 bits.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which gate is best used as a basic comparator?",
-    "a": "NOR 2. OR 3. exclusive-OR / 19 4. AND Correct Choice : 3 From Lectuer # 13",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "For a 3-to-8 decoder how many 2-to-4 decoders will be required?",
     "a": "4 2. 3 / 19 3. 2 4. 1 Correct Choice : 3 From Lectuer # 17",

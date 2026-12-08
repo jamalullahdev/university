@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Phase 2: Signals, Noise &amp; Limits</title>
+  <link rel="stylesheet" href="/styles.css?v=11" />
+  <style>
+    .lesson { margin-bottom: 24px; }
+    .qa-block { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 16px; margin:12px 0; }
+    .qa-block h4 { margin:0 0 6px; color:var(--accent); font-size:0.96rem; }
+    .qa-block p { margin:0; font-size:0.93rem; }
+    .phase-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .phase-nav a { text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--muted); font-weight:600; font-size:0.88rem; }
+    .phase-nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .step-box { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:12px 0; }
+    .step-item { background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px; }
+    .step-item strong { display:block; margin-bottom:4px; color:var(--text); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="phase-nav">
+      <a href="/courses/cs601/phase1">Phase 1: Intro, Topologies &amp; OSI</a>
+      <a href="/courses/cs601/phase2" class="active">Phase 2: Signals, Noise &amp; Limits</a>
+      <a href="/courses/cs601/phase3">Phase 3: Line Coding, PCM &amp; Mod</a>
+      <a href="/courses/cs601/phase4">Phase 4: MUX, Media &amp; Switch</a>
+      <a href="/courses/cs601/phase5">Phase 5: Error, MAC &amp; Devices</a>
+    </div>
+
+    <div class="page-head"><div class="eyebrow">Phase 2 · Full Textbook Depth</div>
+      <h1>The Physics of Signals, Impairments &amp; Speed Limits</h1>
+      <p>Learn every Physical-Layer formula, wave concept, impairment, and numerical problem with clean step-by-step equations (no prior physics needed).</p>
+    </div>
+
+    <!-- LESSON 1 -->
+    <details class="topic-card" open>
+      <summary>Analog &amp; Digital Signals + Sine Wave Anatomy</summary>
+      <div class="topic-body">
+        <div class="qa-block">
+        <h4>Start From Zero: Data vs. Signals (Plain-English Foundation)</h4>
+        <p>Think of <strong>Data</strong> as the <em>meaningful information</em> you want to share (your voice, a text message, a photo), and a <strong>Signal</strong> as the <em>vehicle</em> (electricity, light, or radio wave) that actually carries it through a wire or air. Your voice cannot fly through a copper cable as sound—it must first become an electrical or light signal!<br/><br/>
+        • <strong>Analog Data:</strong> Smooth, continuous information (like human voice, room temperature, or a clock with sweeping hands).<br/>
+        • <strong>Digital Data:</strong> Discrete values stored as exact numbers (like <code>0</code>s and <code>1</code>s inside computer memory or a digital watch).<br/>
+        • <strong>Analog Signal:</strong> A smooth wave with <em>infinitely many voltage levels</em> over time.<br/>
+        • <strong>Digital Signal:</strong> A stepped square wave with only a <em>few fixed voltage levels</em> (often just <code>+V</code> and <code>0V</code>).<br/>
+        • <strong>Periodic vs. Nonperiodic:</strong> A <strong>Periodic Signal</strong> repeats the exact same pattern over and over (like a steady musical note); a <strong>Nonperiodic Signal</strong> keeps changing without repeating (like live speech or data).</p>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="114" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Analog Signal (Continuous Smooth Wave)</text>
+          <path d="M 30 74 Q 70 28, 110 74 T 190 74 T 270 74 T 330 74" fill="none" stroke="#275bb0" stroke-width="2.5"/>
+          <text x="180" y="109" text-anchor="middle" font-size="9.5" fill="#475569">Infinite values between +A and -A (voice, radio)</text>
+
+          <rect x="368" y="8" width="344" height="114" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Digital Signal (Discrete Fixed Levels)</text>
+          <polyline points="392,88 442,88 442,46 492,46 492,88 542,88 542,46 642,46 642,88 692,88" fill="none" stroke="#1f6b53" stroke-width="2.5"/>
+          <text x="540" y="109" text-anchor="middle" font-size="9.5" fill="#475569">Only fixed steps: 1 (+V) and 0 (0V)</text>
+        </svg>
+        <div class="svg-caption">Figure 2.0 — Analog Signal (Smooth) vs. Digital Signal (Discrete Steps)</div>
+      </div>
+
+      <h3>Understanding a Sine Wave (The Ferris Wheel Analogy)</h3>
+      <p>Imagine watching one seat on a spinning Ferris wheel from the side. Over time, its height traces a smooth <strong>Sine Wave</strong>:</p>
+      <div class="eq-box">
+        <span class="eq"><i>s</i>(<i>t</i>) = <i>A</i> sin(2&pi;<i>ft</i> + &phi;)</span>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 600 130" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="65" x2="570" y2="65" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="15" x2="40" y2="115" stroke="#94a3b8" stroke-width="1"/>
+          <path d="M 40 65 Q 90 5, 140 65 T 240 65 T 340 65 T 440 65 T 540 65" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="90" y1="65" x2="90" y2="35" stroke="#255ea8" stroke-dasharray="3,3"/>
+          <text x="95" y="45" font-size="11" fill="#255ea8" font-weight="700">Peak Amplitude (A)</text>
+          <line x1="40" y1="108" x2="240" y2="108" stroke="#047857" stroke-width="1.5"/>
+          <text x="140" y="122" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">Period T = 1/f (1 full cycle)</text>
+        </svg>
+      </div>
+
+      <div class="step-box">
+        <div class="step-item">
+          <strong>Peak Amplitude (<i>A</i>)</strong>
+          Absolute value of the signal's highest intensity (signal strength in Volts).
+        </div>
+        <div class="step-item">
+          <strong>Period (<i>T</i>) &amp; Frequency (<i>f</i>)</strong>
+          <i>T</i> = seconds for 1 cycle. <i>f</i> = cycles per second (Hertz, Hz).<br/>
+          <span class="formula"><i>T</i> = <span class="frac"><span class="num">1</span><span class="den"><i>f</i></span></span></span> &nbsp; and &nbsp; <span class="formula"><i>f</i> = <span class="frac"><span class="num">1</span><span class="den"><i>T</i></span></span></span><br/>
+          <em>Example:</em> If <i>f</i> = 6 Hz, then <i>T</i> = 1/6 &approx; 0.167 s. If <i>T</i> = 0.001 s (1 ms), then <i>f</i> = 1/0.001 = 1000 Hz = 1 kHz!
+        </div>
+        <div class="step-item">
+          <strong>Phase (&phi;)</strong>
+          Position of the waveform relative to time 0 (in degrees or radians):<br/>
+          • 0&deg; (0 rad): starts at 0 going up<br/>
+          • 90&deg; (&pi;/2 rad): starts at +<i>A</i><br/>
+          • 180&deg; (&pi; rad): starts at 0 going down<br/>
+          • 270&deg; (3&pi;/2 rad): starts at &minus;<i>A</i><br/>
+          • 360&deg; (2&pi; rad): full cycle
+        </div>
+        <div class="step-item">
+          <strong>Wavelength (&lambda;) &amp; Channel</strong>
+          <strong>What is Wavelength?</strong> Imagine ocean waves hitting a beach: the physical distance from one wave crest to the next crest is <strong>Wavelength (&lambda;)</strong>:<br/>
+          <span class="formula">&lambda; = <i>c</i> &times; <i>T</i> = <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>f</i></span></span></span> (light speed <i>c</i> = 3 &times; 10<sup>8</sup> m/s).<br/>
+          <strong>What is a Channel?</strong> The communication path (wire, fiber, or air) carrying the signal. A channel's <strong>Bandwidth</strong> is like highway lanes—wider bandwidth carries faster data!
+        </div>
+      </div>
+
+      <h3>Unit Conversion Ladder (Very Frequent in MCQs!)</h3>
+      <table>
+        <tr><th>Time Units</th><th>Frequency Units</th></tr>
+        <tr><td>1 millisecond (ms) = 10<sup>&minus;3</sup> s</td><td>1 kilohertz (kHz) = 10<sup>3</sup> Hz</td></tr>
+        <tr><td>1 microsecond (&mu;s) = 10<sup>&minus;6</sup> s</td><td>1 megahertz (MHz) = 10<sup>6</sup> Hz</td></tr>
+        <tr><td>1 nanosecond (ns) = 10<sup>&minus;9</sup> s</td><td>1 gigahertz (GHz) = 10<sup>9</sup> Hz</td></tr>
+        <tr><td>1 picosecond (ps) = 10<sup>&minus;12</sup> s</td><td>1 terahertz (THz) = 10<sup>12</sup> Hz</td></tr>
+      </table>
+      </div>
+    </details>
+
+    <!-- LESSON 2 -->
+    <details class="topic-card">
+      <summary>Time/Frequency Domains, Bandwidth &amp; Baseband vs. Broadband</summary>
+      <div class="topic-body">
+        <ul>
+        <li><strong>Time-Domain Plot:</strong> Shows instantaneous amplitude with respect to time (phase is visible, frequency is inferred).</li>
+        <li><strong>Frequency-Domain Plot:</strong> Horizontal axis is <strong>Frequency</strong>; vertical axis is <strong>Peak Amplitude</strong>. A complete pure sine wave is drawn as a <strong>single vertical spike</strong> at its frequency <i>f</i>!</li>
+        <li><strong>Zero &amp; Infinite Frequency:</strong> When a signal never changes (constant DC voltage), its frequency is <strong>0 Hz</strong> (if a component has <i>f</i> = 0, average amplitude &gt; 0). When a signal changes instantaneously (vertical jump), its frequency is <strong>infinite (&infin;)</strong>.</li>
+        <li><strong>Composite Signals &amp; Fourier Analysis:</strong> Any composite signal is a sum of simple sine waves. A <em>periodic</em> composite signal decomposes into <strong>discrete</strong> frequencies; a <em>nonperiodic</em> composite signal decomposes into a <strong>continuous</strong> spectrum.</li>
+        <li><strong>Frequency Spectrum:</strong> The collection of all component frequencies a signal contains.</li>
+        <li><strong>Bandwidth (<i>B</i>):</strong> The difference between the highest and lowest frequencies in a composite signal: <span class="formula"><i>B</i> = <i>f</i><sub>high</sub> &minus; <i>f</i><sub>low</sub></span>.</li>
+        <li><strong>Digital Signal as Composite Analog Signal:</strong> A digital signal is a composite analog signal with an <strong>infinite bandwidth</strong> (built from infinite odd harmonics). Higher available bandwidth produces sharper, more accurate digital pulses.</li>
+        <li><strong>Bit Interval vs. Bit Rate:</strong> <strong>Bit Interval</strong> is the time required to send one single bit (in seconds, e.g., <span class="formula">1 / BitRate</span>). <strong>Bit Rate</strong> is the number of bits sent in 1 second (bps).</li>
+        <li><strong>Bit Rate (<i>N</i>) &amp; Bit Length:</strong> Bit rate is bits sent per second (bps). <span class="formula">Bit Length = Propagation Speed &times; Bit Duration</span>.</li>
+        <li><strong>Baseband vs. Broadband Transmission:</strong>
+          <br/>• <strong>Baseband Transmission:</strong> Sends a digital signal directly over a channel <em>without</em> changing it to an analog signal. Requires a <strong>low-pass channel</strong> (bandwidth starting near 0 Hz).
+          <br/>• <strong>Broadband Transmission (Modulation):</strong> Converts the digital signal into an analog signal to send it over a <strong>band-pass channel</strong> (whose bandwidth does not start at 0 Hz).</li>
+      </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="344" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="180" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Time-Domain Plot (Amplitude vs Time)</text>
+          <line x1="36" y1="92" x2="328" y2="92" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="36" y1="44" x2="36" y2="140" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M 36 92 Q 72 44, 108 92 T 180 92 T 252 92 T 324 92" fill="none" stroke="#275bb0" stroke-width="2.5"/>
+          <text x="180" y="154" text-anchor="middle" font-size="10" fill="#475569">Shows instantaneous voltage at time t (f = 6 Hz)</text>
+
+          <rect x="368" y="8" width="344" height="158" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="540" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#163250">Frequency-Domain Plot (Peak Amp vs Freq)</text>
+          <line x1="400" y1="128" x2="686" y2="128" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="400" y1="44" x2="400" y2="128" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="490" y1="128" x2="490" y2="54" stroke="#1f6b53" stroke-width="4"/>
+          <circle cx="490" cy="54" r="4" fill="#1f6b53"/>
+          <text x="490" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6b53">6 Hz</text>
+          <text x="540" y="157" text-anchor="middle" font-size="10" fill="#475569">Pure sine wave = 1 single vertical spike!</text>
+        </svg>
+        <div class="svg-caption">Figure 2.2 — Time-Domain vs. Frequency-Domain Representation of a 6 Hz Sine Wave</div>
+      </div>
+      </div>
+    </details>
+
+    <!-- LESSON 3 -->
+    <details class="topic-card">
+      <summary>Transmission Impairments ("A-D-N")</summary>
+      <div class="topic-body">
+        <p>Signals travel through imperfect media, causing three impairments ("<strong>A-D-N</strong>"):</p>
+      <div class="step-box">
+        <div class="step-item">
+          <strong>1. Attenuation (Energy Loss)</strong>
+          Loss of energy as electrical/light signal overcomes medium resistance. Fixed by <strong>amplifiers</strong>.<br/><br/>
+          <span class="formula">dB = 10 log<sub>10</sub>(<span class="frac"><span class="num"><i>P</i><sub>2</sub></span><span class="den"><i>P</i><sub>1</sub></span></span>)</span><br/>
+          • Negative dB = power loss (<strong>&minus;3 dB</strong> = half power)<br/>
+          • Positive dB = power gain (<strong>+3 dB</strong> = double power)
+        </div>
+        <div class="step-item">
+          <strong>2. Distortion (Shape Change)</strong>
+          Occurs in composite signals because each frequency component has its own propagation speed, arriving with different delays (out of phase) and distorting the final wave shape.
+        </div>
+        <div class="step-item">
+          <strong>3. Noise ("T-I-C-I")</strong>
+          Unwanted signals that corrupt data:<br/>
+          • <strong>T</strong>hermal: Random motion of electrons in wire (depends on temperature).<br/>
+          • <strong>I</strong>nduced: Motors/appliances acting as transmitting antennas.<br/>
+          • <strong>C</strong>rosstalk: Effect of one wire on an adjacent wire.<br/>
+          • <strong>I</strong>mpulse: High-energy spikes from power lines or lightning—<strong>corrupts bursts of digital bits</strong>!
+        </div>
+      </div>
+      <div class="eq-box">
+        <span class="eq">SNR = <span class="frac"><span class="num">Average Signal Power</span><span class="den">Average Noise Power</span></span></span>
+        <span class="eq">SNR<sub>dB</sub> = 10 log<sub>10</sub>(SNR)</span>
+        <span class="eq">SNR = 10<sup>SNR<sub>dB</sub> / 10</sup></span>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 720 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="119" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">1. Attenuation (Weakens)</text>
+          <path d="M 24 85 Q 44 45, 64 85 T 104 85" fill="none" stroke="#275bb0" stroke-width="2.2"/>
+          <line x1="112" y1="85" x2="132" y2="85" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M 138 85 Q 158 68, 178 85 T 218 85" fill="none" stroke="#275bb0" stroke-width="2.2"/>
+          <text x="119" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Fix: Amplifier (+dB)</text>
+
+          <rect x="249" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="360" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">2. Distortion (Phase Shift)</text>
+          <rect x="266" y="64" width="60" height="40" fill="none" stroke="#1f6b53" stroke-width="2"/>
+          <line x1="336" y1="84" x2="356" y2="84" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M 366 104 Q 378 55, 398 70 T 426 62 L 426 104" fill="none" stroke="#1f6b53" stroke-width="2"/>
+          <text x="360" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Different speeds per freq</text>
+
+          <rect x="490" y="8" width="222" height="148" rx="12" fill="#f8fafd" stroke="#cbd5e1"/>
+          <text x="601" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#163250">3. Impulse Noise (Spike)</text>
+          <polyline points="508,86 544,86 552,48 560,118 568,86 602,86 614,50 622,86 690,86" fill="none" stroke="#163250" stroke-width="2"/>
+          <text x="601" y="142" text-anchor="middle" font-size="9.5" fill="#475569">Corrupts bursts of bits</text>
+        </svg>
+        <div class="svg-caption">Figure 2.3 — Three Transmission Impairments: Attenuation, Distortion, and Noise</div>
+      </div>
+      </div>
+    </details>
+
+    <!-- LESSON 4 -->
+    <details class="topic-card">
+      <summary>Data Rate Limits (Nyquist &amp; Shannon) &amp; Performance</summary>
+      <div class="topic-body">
+        <div class="qa-block">
+        <h4>What is the difference between Nyquist and Shannon?</h4>
+        <p>Data rate depends on 3 things: available <strong>Bandwidth (<i>B</i>)</strong>, <strong>Signal Levels (<i>L</i>)</strong>, and <strong>Channel Quality (Noise / SNR)</strong>. <strong>Nyquist</strong> gives the theoretical max bit rate for an ideal <em>noiseless</em> channel. <strong>Shannon</strong> gives the theoretical maximum capacity (<i>C</i>) for a real <em>noisy</em> channel. In practice, engineers use <strong>Shannon</strong> to find the max capacity <i>C</i>, and then <strong>Nyquist</strong> to calculate how many signal levels <i>L</i> are needed!</p>
+      </div>
+      <div class="eq-box">
+        <span class="eq"><strong>Nyquist (Noiseless):</strong> BitRate = 2 &times; <i>B</i> &times; log<sub>2</sub>(<i>L</i>)</span>
+        <span class="eq"><strong>Shannon (Noisy):</strong> <i>C</i> = <i>B</i> &times; log<sub>2</sub>(1 + SNR)</span>
+      </div>
+      <div class="callout imp">
+        <strong>Worked Exam Numerical:</strong> A noisy channel has bandwidth <i>B</i> = 3000 Hz and SNR<sub>dB</sub> = 30 dB. Find Shannon Capacity.<br/>
+        <strong>Step 1:</strong> Convert dB to plain ratio: SNR = 10<sup>30/10</sup> = 10<sup>3</sup> = 1000.<br/>
+        <strong>Step 2:</strong> <i>C</i> = 3000 &times; log<sub>2</sub>(1 + 1000) &approx; 3000 &times; 9.97 &approx; <strong>29,910 bps</strong>.
+      </div>
+
+      <h3>Network Performance Metrics</h3>
+      <ul>
+        <li><strong>Bandwidth:</strong> Measured in Hertz (frequency range) or bps (bit rate).</li>
+        <li><strong>Throughput:</strong> Measure of how fast data can <em>actually</em> be sent through a network (always &le; Bandwidth).</li>
+        <li><strong>Latency (Delay):</strong> Total time for an entire message to arrive from the moment the first bit is sent:</li>
+      </ul>
+      <div class="eq-box">
+        <span class="eq">Latency = Propagation Time + Transmission Time + Queuing Time + Processing Delay</span>
+        <span class="eq">Propagation Time = <span class="frac"><span class="num">Distance</span><span class="den">Propagation Speed</span></span></span>
+        <span class="eq">Transmission Time = <span class="frac"><span class="num">Message Size (bits)</span><span class="den">Bandwidth (bps)</span></span></span>
+        <span class="eq">Bandwidth-Delay Product (BDP) = Bandwidth &times; Delay</span>
+      </div>
+      <p><strong>What does BDP mean?</strong> It defines the <strong>maximum number of bits that can fill the communication link</strong> (pipe) at any given instant.</p>
+
+      <aside class="callout sidebox">
+        <div class="sidebox-tag">Past-Paper Sidebox · Impacted Bits Numerical</div><br/>
+        <strong>Exam Question:</strong> <em>"Calculate the number of impacted (corrupted) bits if impulse noise lasts for 1/100 second on a 2 kbps (or 2 Mbps) link."</em><br/>
+        <strong>Formula:</strong> <span class="formula">Impacted Bits = Bit Rate (bps) &times; Noise Duration (s)</span><br/>
+        • At <strong>2 kbps</strong> (2,000 bps) for 1/100 s (0.01 s): <code>2,000 &times; 0.01 = 20 bits</code>.<br/>
+        • At <strong>2 Mbps</strong> (2,000,000 bps) for 1/100 s (0.01 s): <code>2,000,000 &times; 0.01 = 20,000 bits</code>!
+      </aside>
+      </div>
+    </details>
+
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+      <a class="btn btn-outline" href="/courses/cs601/phase1">&larr; Phase 1: Intro, Topologies &amp; OSI</a>
+      <a class="btn" href="/courses/cs601/phase3">Next: Phase 3 (Line Coding, PCM &amp; Mod) &rarr;</a>
+    </div>
+  </main>
+
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
+</body>
+</html>

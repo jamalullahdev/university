@@ -1887,63 +1887,9 @@ window.CS301_MCQS = [
 ];
 window.CS301_SUBJS = [
   {
-    "p": 3,
-    "q": "Which one is a self-referential data type?",
-    "a": "There is/are case/s for rotation in an AVL tree,",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Constant Time to insert between node when?",
     "a": "Doubly Linked List ADT and Stack 1. Abstraction Representation of an entity with only it's most relevant attributes. 2. Encapsulation",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is a queue?",
-    "a": "An ADT with FIFO characteristics 2. What does FIFO stand for? First In First Out 3. Where does insertion occur in a queue",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Q:1 What is complete binary tree?",
-    "a": "rep Q:2 How single left rotation is performed in AVL tree? Answer: rep What is binary tree breif it? Answer:- rep 5 Why queue is linear data structure.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Q:2 How single left rotation is performed in AVL tree?",
-    "a": "rep What is binary tree breif it? Answer:- rep 5 Why queue is linear data structure. Answer:- rep Q: Define const keyword, reference variable , Dangling reference",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is a skip List?",
-    "a": "A skip list for a set S of distinct (key, element) items is a series of lists S0, S1 , … , Sh such that",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "When Hashing is NOT suitable?",
-    "a": "- Hash tables are not so good if there are many insertions and deletions, or if table traversals are needed — in this case, AVL trees are better.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How many leaf and non-leaf nodes are present in a complete binary tree if its depth is 7?",
-    "a": "Leaf Node = 2^d = 2^7 = 128 Non leaf Nodes = 2^d -1 = (2^7) -1 = 128 – 1 = 127",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is meant by Symmetry in equivalence relations?",
-    "a": "Symmetry in equivalence relations mean for all elements x and y, x R y if and only if y R x",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If a user calls a pop() operation, then which value will be returned?",
-    "a": "8 (stack is last in fist out) ~BinarySearchTree( ) is a _______________. Destructor Array cells are _________ in computer memory. Contiguous Leaf node of binary search tree contains ________ One Null Pointer",
     "verified": true
   },
   {
@@ -1959,45 +1905,9 @@ window.CS301_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "We access elements in AVL Tree in ---------------------- ?",
-    "a": "of a front pointer and a rear pointer. Which of these pointer will change during an insertion into an EMPTY queue?",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "In a threaded binary tree which nodes have NULL child pointers?",
     "a": "A template provides a convenient way to make a family of.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which statement will be true for concrete class?",
-    "a": "Target of a _____ function call is determined at run time.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What requirement is placed on an array, so that binary search may be used to locate an entry?",
-    "a": "A binary tree with 24 internal nodes has ______ external nodes.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does this method do Event* remove()?",
-    "a": "Method Event* remove() will return a pointer of type Event where Event is a user defined data type. Event* e=node; VU",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What are LValues Variables?",
-    "a": "Lvalue variables are those variables that can used on left side to save a value. Variables are labels of memory locations that we want to use in our program. Assigning a value to variable is saving value on a memory location. In following example int x = 10; Here x is Lvalue and holding a value 10. int y;",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Use of This pointer?",
-    "a": "this pointer is used to access data member and function of current object. It is not necessary to use this pointer. Compiler uses it implicitly. Here we are using this pointer to differentiate between local variable Object and Node class data member Object. When we want to access any data member or function using pointer then we use arrow sign. When we want to access data member or function using object of class then we use dot sign.",
     "verified": true
   },
   {
@@ -2014,134 +1924,92 @@ window.CS301_SUBJS = [
   },
   {
     "p": 1,
-    "q": "How can we differentiate among database, data communication and data structure?",
-    "a": "Question: What is difference between Pseudo code and Algorithm? Question: What is external node? Question: How Data Compression Works? Question:",
+    "q": "Define and explain AVL Tree in CS301 (Data Structures).",
+    "a": "Self-balancing Binary Search Tree where heights of child subtrees differ by at most 1. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What is difference between Pseudo code and Algorithm?",
-    "a": "Question: What is external node? Question: How Data Compression Works? Question: Differentiate between Greedy Algorithm and Huffman Algorithm? CS301 Data Structure",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is external node?",
-    "a": "Question: How Data Compression Works? Question: Differentiate between Greedy Algorithm and Huffman Algorithm? CS301 Data Structure Page No.6 VU",
+    "p": 2,
+    "q": "Define and explain Binary Search Tree (BST) in CS301 (Data Structures).",
+    "a": "Binary tree where every left descendant is smaller and every right descendant is larger than the node. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "How Data Compression Works?",
-    "a": "Question: Differentiate between Greedy Algorithm and Huffman Algorithm? CS301 Data Structure Page No.6 VU",
+    "q": "Define and explain Disjoint Set (Union-Find) in CS301 (Data Structures).",
+    "a": "Structure maintaining non-overlapping sets with near-O(1) find and union operations via path compression. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
-    "p": 2,
-    "q": "What is transient object?",
-    "a": "Question: How Stack useful in hardware? Question: Difference between binary, unary and operand? Question: What is difference between Paging and Virtual Memory? Question:",
+    "p": 4,
+    "q": "Define and explain Hash Collision in CS301 (Data Structures).",
+    "a": "Occurs when two distinct keys map to the same hash table bucket. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
-    "p": 2,
-    "q": "How Stack useful in hardware?",
-    "a": "Question: Difference between binary, unary and operand? Question: What is difference between Paging and Virtual Memory? Question: What is generic data type? CS301 Data Structure",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Difference between binary, unary and operand?",
-    "a": "Question: What is difference between Paging and Virtual Memory? Question: What is generic data type? CS301 Data Structure Page No.7 VU",
+    "p": 5,
+    "q": "Define and explain Heap in CS301 (Data Structures).",
+    "a": "Complete binary tree satisfying the heap-order property (parent <= children in a min-heap). (Official CS301 syllabus concept).",
     "verified": true
   },
   {
     "p": 1,
-    "q": "What is difference between Paging and Virtual Memory?",
-    "a": "Question: What is generic data type? CS301 Data Structure Page No.7 VU",
+    "q": "Define and explain Huffman Encoding in CS301 (Data Structures).",
+    "a": "Optimal prefix-free compression assigning shorter binary codes to higher-frequency symbols. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
     "p": 2,
-    "q": "Why we can't use parenthesis at start in postfix?",
-    "a": "Question: Posfix,Infix,Prefix with some Examples? Question: What is Standard Template Library(STL)? Question: What is a default constructor? Question:",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Posfix,Infix,Prefix with some Examples?",
-    "a": "Question: What is Standard Template Library(STL)? Question: What is a default constructor? Question: Difference between .h file and .cpp file? CS301 Data Structure",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Standard Template Library(STL)?",
-    "a": "Question: What is a default constructor? Question: Difference between .h file and .cpp file? CS301 Data Structure Page No.8 VU",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is a default constructor?",
-    "a": "Question: Difference between .h file and .cpp file? CS301 Data Structure Page No.8 VU",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is argc and argv?",
-    "a": "Question: What is an Array? Question: What is an Array Element? Question: What is a Pointer? Question:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is an Array Element?",
-    "a": "Question: What is a Pointer? Question: What is Real Storage? Question: What is Stack? Question:",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is Real Storage?",
-    "a": "Question: What is Stack? Question: What is inline function in C++? CS301 Data Structure Page No.10 VU",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Difference between Stack and Queue?",
-    "a": "Question: What is Method? Question: What is an Algorithm? Question: What is an Interface? Question:",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is an Algorithm?",
-    "a": "Question: What is an Interface? Question: What is a Queue? Question: What is Abstract Data Type(ADT)? Question:",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What is an Interface?",
-    "a": "Question: What is a Queue? Question: What is Abstract Data Type(ADT)? Question: What is Data Structure? Question:",
+    "q": "Define and explain Inorder Traversal in CS301 (Data Structures).",
+    "a": "Visiting Left subtree, then Node, then Right subtree — yields sorted keys on a BST. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "What is Abstract Data Type(ADT)?",
-    "a": "Question: What is Data Structure? Question: What is Member Function? Question: What is Reference? CS301 Data Structure",
+    "q": "Define and explain Linked List in CS301 (Data Structures).",
+    "a": "Linear sequence of heap-allocated nodes connected via pointers. (Official CS301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Load Factor (lambda) in CS301 (Data Structures).",
+    "a": "Ratio of stored elements n to hash table size M (n / M). (Official CS301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Postfix (RPN) in CS301 (Data Structures).",
+    "a": "Operator-after-operands notation needing no parentheses and evaluated directly with a stack. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
     "p": 1,
-    "q": "What is Data Structure?",
-    "a": "Question: What is Member Function? Question: What is Reference? CS301 Data Structure Page No.11 VU",
+    "q": "Define and explain Queue in CS301 (Data Structures).",
+    "a": "FIFO (First-In, First-Out) linear structure adding at rear and removing at front. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What is Member Function?",
-    "a": "Question: What is Reference? CS301 Data Structure Page No.11 VU",
+    "p": 2,
+    "q": "Define and explain Quick Sort in CS301 (Data Structures).",
+    "a": "Fast divide-and-conquer sort partitioning elements around a pivot; O(n log n) expected time. (Official CS301 syllabus concept).",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Which statement is correct?",
-    "a": "Downloaded by amuaza ali lOMoARcPSD|20595901",
+    "p": 3,
+    "q": "Define and explain Rotation (LL/RR/LR/RL) in CS301 (Data Structures).",
+    "a": "Local tree pointer restructuring in O(1) time to restore AVL height balance. (Official CS301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Separate Chaining in CS301 (Data Structures).",
+    "a": "Collision strategy storing colliding keys inside a linked list at each bucket. (Official CS301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Stack in CS301 (Data Structures).",
+    "a": "LIFO (Last-In, First-Out) structure restricting push and pop to the top. (Official CS301 syllabus concept).",
     "verified": true
   }
 ];

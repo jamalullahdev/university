@@ -1775,33 +1775,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What are Default Values of These?",
-    "a": "Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which provide multi-touch support, WPF3 or WPF4?",
-    "a": "Ans. WPF 4.0 includes multi-touch support. 9 Name of three type of row-definition and column-definition sizing that are supported by WPF “GRID” panel? 3 Ways of Rows and Columns Sizing? Ans. 1. Absolute sizing: device independent pixels means no grow shrink,",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which panel functionality is actually a superset of “stack panel” functionality?",
-    "a": "Ans. Dock panel is a superset of stack panel, Dock attached property has left, right, top, bottom values. 15 For what purpose XAML is used in WF and WCF? Ans. XAML is primarily used to describe interfaces in WPF and Silverlight. It is also used to express activities and configurations in workflow foundation (WF) and",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "For what purpose XAML is used in WF and WCF?",
     "a": "Ans. XAML is primarily used to describe interfaces in WPF and Silverlight. It is also used to express activities and configurations in workflow foundation (WF) and windows communication foundation (WCF). It’s a common language for programmers and other experts e.g. UI design experts. Field specific development tools can be made. Field experts are graphic designers. They can use a design tool such as expression blend. Other than co-ordinating with designers, XAML is",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How matrix transform is work like translate transform and give example?",
-    "a": "Ans. Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix) representing a 3x3 affine transformation matrix. 18 Padding and margin, illustrate 3 instances? Ans.",
     "verified": true
   },
   {
@@ -1820,24 +1796,6 @@ window.CS411_SUBJS = [
     "p": 1,
     "q": "For which class WPF are derived?",
     "a": "Ans. using System.Windows; 39 Why C# let us Develop devices resulation independent graphics? Ans. C# enable us to develop device independent graphics so that same application/ GUI have same aspect ratio and appearance on all kind of displays. e.g. Windows phone, Windows PC etc. 40",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is WPF Transform?",
-    "a": "Which is true regarding Grid layout? A Grid arranges elements in a single line only",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which is true regarding Grid layout?",
-    "a": "A Grid arranges elements in a single line only A Grid arranges elements in rows and column A Grid allows elements to overlap A Grid has a fixed size",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which is true regarding StackPanel?",
-    "a": "StackPanel arranges elements in rows and columns StackPanel arranges elements in a single line only Stackpanel can only arrange elements horizontally Stackpanel can only arrange elements vertically",
     "verified": true
   },
   {
@@ -1871,12 +1829,6 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 5,
-    "q": "What is Difference between Navigation Window and Frame?",
-    "a": "Navigation window gives you a navigation Bar by default while Frame does not. Navigation Window is more like a top-level window while Frame more like an HTML frame or iframe.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "Navigate to a page instance?",
     "a": "Photopage nextpage= new photopage(); This.navigationservice.Navigate(nextpage);",
@@ -1889,57 +1841,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What is difference between Clickonce caching VS increments ?",
-    "a": ". Or you can clear cache mamory. Change some settings by its a xbap(xml browser application). But partial trust restricts many api. E.g. Above call exception. Requires fileiopermission which is not by default. Hit n trial to find what works. Local registry and file system, new windows (popups ok), unmanaged, but others dependent on browser, or on implementation details. Browserinterophelper.isbrowserhosted property to check if its a XBAP.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How to open file from local system?",
-    "a": "String filecontents = null; Openfiledialog ofd= new openfiledialog (); If(ofd.showdialog() == true)// Result could be true, false, or null INSTITUTE {",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How to use logical resources?",
-    "a": "By using logical resources, you can change brushes in one place and have different effects.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How to change block of line background color in C# using XAML?",
-    "a": "INSTITUTE C\\#: Button.Background = systemcolors.windowbrush; (using XAML) XAML: <Button Background=\" { staticresource systemcolors.windowbrushkey}\"/>",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "Data context? Example of Data context?",
     "a": "Implicit data source is provided by a Data Context. We set datacontext of a parent and then dont specify Source or elementname or set parent.datacontext = photos;. It is useful when plugging in resources: usage context or decl.context. <stackpanel datacontext=\"{staticresource photos}\"> <Label x:Name=\"numitemslabel\" Content=\"{Binding Path=Count}\"/>",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How many ways of control rendering?",
-    "a": "There are three ways of control rendering. String formatting Data template Value conversion. (Value convertor)",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is data template?",
-    "a": "<listbox x:Name=\"picturebox\" Itemssource=\"{Binding Source={staticresource photos}}\"> <listbox.itemtemplate> <datatemplate> <Image Source=\"{Binding Path=fullpath}\" Height=\"35\"/> </datatemplate >",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When you sort on one field?",
-    "a": "Sortdescription sort = new sortdescription(\"Name\", listsortdirection.Ascending); INSTITUTE",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When you sort on different field?",
-    "a": "View.sortdescriptions.Add(new sortdescription(\"datetime\", listsortdirection.Descending);View.sortdescriptions.Add(new sortdescription(\"Name\", listsortdirection.Ascending);",
     "verified": true
   },
   {
@@ -1955,105 +1859,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What is different between convert method and convert back method?",
-    "a": "Convert method is used during bringing data from source to target. While convert back used during bringing data from target to source.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How to create a thread?",
-    "a": "Normal processes (programs in exec.) Have one thread. Multithreaded programs have more and can share data. Let’s create one. Class threadtest { Static void Main() { Thread t= new",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is thread safety?",
-    "a": "Class threadsafe { Static bool_done; Static readonly object_locker = new object(); Static void Main() {",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is locker variable?",
-    "a": "Class threadsafe { Static bool_done; Static readonly object_locker = new object(); Static void Main() {",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is difference between begin invoke and Invoke?",
-    "a": "OR Which type of methods are begin invoke and invoke? ANSWER: Long running operations make application unresponsive. Main thread used for rendering UI and responding to events. But UI updating usually possible only on UI thread. Begin invoke and invoke are such methods that can be called from any other thread. Begin invoke is a low level primitive. Invoke does same but then blocks until it is",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which type of methods are begin invoke and invoke?",
-    "a": "Long running operations make application unresponsive. Main thread used for rendering UI and responding to events. But UI updating usually possible only on UI thread. Begin invoke and invoke are such methods that can be called from any other thread. Begin invoke is a low level primitive. Invoke does same but then blocks until it is done. You can return a value. But if you don’t need it begininvoke is better. Invoke: calling thread waits for completion before continuing.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can we use thread pool?",
-    "a": "Threadpool save time of thread creation. Background can degrade performance. Threadpool creates or reduces real threads using a hillclimbing algo to maximize cpu usage and reduce slicing. Property: Thread.currentthread.isthreadpoolthread",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How many ways or benefits of task?",
-    "a": "1. Easy return value from thread. 2. Exception handling. 3. Continuation. Task.Run(()=> Console.writeline (\"Foo\")); New Thread (()=> Console.writeline (\"Foo\")).Start(); Task task= Task.Run (()=>",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is result of this code?",
-    "a": "Var tcs = new taskcompletionsource<int>(); New Thread (()=>{ Thread.Sleep(5000); tcs.setresult(42); INSTITUTE }).Start(); Task<int> task = tcs.Task;",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How CPU bound Synchronization task?",
-    "a": "{ INSTITUTE Return Parallelenumerable.Range(start, count).Count(n => Enumerable.Range(2,(int)Math.Sqrt(n) - 1).All(i => n % i> 0)); }",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How to asynchronous Task displayprimecounts()?",
-    "a": "{ For(int i= 0; i < 10; i++) Console.writeline(await getprimescountasync(i * 1000000 +2, 1000000)+\" primes between \"+(i* 1000000)+ \" and \"+((i+ 1)* 1000000 - 1)); Console.writeline(\"Done!\"); }",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is difference between sync and await keywords?",
-    "a": "Eliminates plumbing for asynchronous code. As simple as sync code.“await” simplifies attaching continuations. We can call it with await and use “asynchronous” keyword so compiler treats await specially. asynchronous can be applied to methods returning void or Task or Task¡tresult¿.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How can we return a Task from void function without explicitly return?",
-    "a": "Enables synchronize call through chains. Compiler indirectly uses taskcompletionsource to implement methods returning Tasks. We can expand printanswertolife like this. Async Task Go() { Await printanswertolife();",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Cancellation by using task?",
     "a": "Var cancelsource= new cancellationtokensource(); Task.Delay (5000).continuewith(ant => cancelsource.Cancel());",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is async call graph execution?",
-    "a": "1. Every await and return 2. When delay fights a thread 3. Remaining statements run. 4. Eventually go starts is not as completed.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "When Task Combinators is used?",
-    "a": "When we have one task we can use it. We can also use it in multiple tasks as well. EXAMPLE: Task<int> winningtask = await Task.whenanyConsole.writeline (\"Done\"); Console.writeline (winningtask.Result); 4 (Delay1(),",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "When all tasks are combinated ?",
-    "a": "Await task1; await task2; await task3; INSTITUTE Task task1 = Task.Run (()=> { throw null;} ); Task task2 = Task.Run (()=> { throw null;} ); Task all = Task.whenall (task1, task2);",
     "verified": true
   },
   {
@@ -2063,69 +1871,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "How many static methods of parallel class?",
-    "a": "There are three static methods of parallel class 1. Parallel.Invoke 2. Parallel.for 3. Parallel.foorieg For(int i= 0; i < 100; i++) Foo(i);",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is loop counter?",
-    "a": "Breaking out of loops, and using per-thread counters. Loop counters areeasy with sequential. Use overloaded version",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What Concurrent collections include?",
-    "a": "Concurrent collections include concurrent stack, concurrent queue, concurrent bag, concurrent dictionary.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "How many kinds of layers of web pages?",
-    "a": "There are three types of layers. 1. Html (structural) 2. CSS (presentation) 3. JavaScript (behavioral) JavaScript was introduced in 95 by Netscape",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What is Java script?",
-    "a": "JS is a programming language. Jqueryis a JS library.It make JS programming easier. Jquery solves JS complexity and browser incompatibilities. Can do things in single LOC(abbreviation(mukhafaf he) of lines of codes ) HTML: structural layer CSS: presentation layer JS: behavioral layer.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "How many types of tags?",
-    "a": "There are three types of tags. 1. Html root tag 2. head tag containing title etc. 3. Body tag containing all parts to be rendered in browser window. <!DOCTYPE html > <html>",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What is Selector and declarationblock?",
-    "a": "Selector can be headline, paragraph of text, photo etc. Declaration block can turn text blue, addred border around a paragraph. P color: red; font-size: 1.5em;selector, Declaration block has declarations. INSTITUTE",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What are Compiled and scripted languages?",
-    "a": "JS interpreter is in web browser. <!Doctype html> <html> <head> <meta charset=\"UTF-8\"> <title>My Web Page</title>",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Print hello word using Html?",
     "a": "<!Doctype html> <html> <head> <meta charset=\"UTF-8\"> <title>My Web Page</title> <script src=\"navigation.js\"></script>",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many basic selectors?",
-    "a": "There are three basic selectors. Basic selectors are ID selectors, element selectors, class selectors.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many advanced selectors?",
-    "a": "Descendent selectors $(’#navbar a’) , Child selectors $(’body ¿ p’) , Adjacent sibling $(’h2 + div’) , INSTITUTE Attribute",
     "verified": true
   },
   {
@@ -2135,27 +1883,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What are Mouse events?",
-    "a": "click, dblclick, mousedown, mouseup, mouseover, mouseout, mousemove.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What are Jquery animations?",
-    "a": "Fadein, fadeout, fadetoggle. Slidedown, slideup, slidetoggle.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Define ajax? What is java script working?",
     "a": "ajax allows us to talk server with in java script.JavaScript, server-side programming, and web browser, all work together. Web browser: xmlhttprequest object. Makes ajax possible. Talks to web server and get response",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can we error handle in XML?",
-    "a": "Error handler. \\$.get(url, data, successfunction).error(errorfunction); \\$.get(’rate.php’, querystring, processresponse).error(errorresponse);Function errorresponse(){ Var errormsg= \"Your vote could not be processed right now.\"; Errormsg+= \"Please try again later.\";",
     "verified": true
   },
   {
@@ -2171,27 +1901,9 @@ window.CS411_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "What are manipulation events? When does it work?",
-    "a": "Manipulation events are manipulationstarting and manipulationstarted, manipulationdelta, manipulationcompleted. We combine information from multiple events. Manipulation eventswork if ismanipulationenabled=true on this or a parent and basic events not handled.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "In Xaml browser application, how much isolated memory we can use?",
-    "a": "width of a WPF element from a specific amount?",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Ajax is interaction of which type of technologies?",
     "a": "Html css, javascript 5 mark Questions: Describe purpose of using navigation in page in one line? And how we perform navigation? . Write Output: msbuild/t:updateuidProjectName.csProj LocBaml/parseProjectName_g_en_US.resources/out:-US-csv",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Q: Ali wants to select and hide all tags from html. Give syntax for this in JavaScript and JQuery?",
-    "a": "Question:-5 marks Q: Enlist three benefits of Obj Data Provider? 3 Marks Q: Name and Explain two categories of binary’s resources? 3 Marks Q: when we set filter property to null, what will happen ? 2 Marks",
     "verified": true
   }
 ];

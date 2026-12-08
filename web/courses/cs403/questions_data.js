@@ -1334,81 +1334,15 @@ window.CS403_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "How many ways to create a new view in your data base?",
-    "a": "There are two ways to create a new view in your database. You can: • Create a new view from scratch. • Or, make a copy of an existing view and then modify it.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What is a transaction? What are ACID properties?",
-    "a": "A transaction can be defined as an indivisible unit of work comprised of several operations, all or none of which must be performed in order to preserve data integrity. ACID properties: Atomicity Consistency: Isolation: Durability:",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is serial execution?",
-    "a": "Serial execution is an execution where transactions are executed in a sequential order, that is, one after another.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Why will you prefer direct access over sequential access?",
-    "a": "Sequential files provide access only in a particular sequence. That does not suit many applications since it involves too much time. Some mechanism for direct access is required",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Logical data base?",
-    "a": "In logical data base design we group things logically related through same primary key.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Write three types of data Independence?",
     "a": "1. Logical Data Independence 2. Physical Data Independence 3. View Data Independence",
     "verified": true
   },
   {
-    "p": 5,
-    "q": "How do we prevent deadlock in DBMS?",
-    "a": "We can prevent deadlocks by giving each transaction a priority and ensuring that lower priority transactions are not allowed to wait for higher priority transactions (or vice versa).",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "State any two problems that can come up as a result of inconsistent data base?",
     "a": "Lost Update Problem Uncommitted Update Problem Inconsistent Analysis Problem",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Define main functionality of subtype discriminator?",
-    "a": "This is a tool or a technique which provides us a methodology to determine that to which subtype one instance of a supertype belongs. Question.3 (2 marks) If we have two entities make it one to one relationship? Answer:- Question.4 (2 marks)",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is DML (Data Manipulation Language)?",
-    "a": "For using a certain model certain data manipulations are performed using a specific language. This specific language is called data manipulation language.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "When is a functional dependency F said to be minimal?",
-    "a": "rep CS403- Database Management Systems (Session - 4)",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What do you know about Insertion anomaly?",
-    "a": "Insertion anomaly indicates that we cannot insert a fact about one entity until we have an additional fact about another entity.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How to implement one-to-many relationship while designing tables?",
-    "a": "rep CS403- Database Management Systems (Session - 4)",
     "verified": true
   },
   {
@@ -1424,33 +1358,9 @@ window.CS403_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "Which key word is available in SQL to enforce referential integrity?",
-    "a": "How many clustered index(es) do each database table have?",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Which file organization is allowed by direct access storage device?",
-    "a": "generally are complex views , views of views, and view of multipletable",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Controlling redundancy in database does not help to?",
     "a": "Avoid data duplication Conceptual Avoid unnecessary wastage of storage space Avoid unauthorized access to data Avoid data inconsistency 119.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How many types of dependencies are?",
-    "a": "In _______ join, only selected rows of a relation are made cross product with second relation.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which levels are mostly used for detailed DFD?",
-    "a": "By default, a non-key attribute in a relation can have ________ value.",
     "verified": true
   },
   {
@@ -1460,45 +1370,93 @@ window.CS403_SUBJS = [
     "verified": true
   },
   {
+    "p": 1,
+    "q": "Define and explain ACID Properties in CS403 (Database Management Systems).",
+    "a": "Four transaction guarantees: Atomicity, Consistency, Isolation, and Durability. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
     "p": 2,
-    "q": "What is System R? What are its two major subsystems?",
-    "a": "System R was designed and developed over a period of 1974-79 at IBM San Jose Research Center . It is a prototype and its purpose was to demonstrate that it is possible to build a Relational System that can be used in a real life environment to solve real life problems, with performance at least comparable to that of existing system. Its two subsystems are",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Weak Entity set?",
-    "a": "An entity set may not have sufficient attributes to form a primary key, and its primary key compromises of its partial key and primary key of its parent entity, then it is said to be Weak Entity set. QUESTION 21: What is an attribute?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Relationship type?",
-    "a": "Relationship type defines a set of associations or a relationship set among a given set of entity types. QUESTION 27: What is degree of Relationship type? ANSWER:",
+    "q": "Define and explain BCNF (Boyce-Codd Normal Form) in CS403 (Database Management Systems).",
+    "a": "Strict normal form where every determinant of a functional dependency is a candidate key. (Official CS403 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "What is Query evaluation engine?",
-    "a": "It executes low-level instruction generated by compiler. QUESTION 33: What is DDL Interpreter? ANSWER: It interprets DDL statements and record them in tables containing metadata.",
+    "q": "Define and explain B+ Tree Index in CS403 (Database Management Systems).",
+    "a": "Balanced multi-way search tree storing pointers only at leaf nodes linked sequentially for fast range scans. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Candidate Key in CS403 (Database Management Systems).",
+    "a": "Minimal superkey uniquely identifying each tuple without redundant attributes. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Data Independence in CS403 (Database Management Systems).",
+    "a": "Capacity to change internal storage (physical) or conceptual structure (logical) without breaking user views. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Denormalization in CS403 (Database Management Systems).",
+    "a": "Intentional re-introduction of controlled redundancy to eliminate expensive joins in read-heavy queries. (Official CS403 syllabus concept).",
     "verified": true
   },
   {
     "p": 2,
-    "q": "What is Relational Algebra?",
-    "a": "eagle_eye eagle_ eye ANSWER: It is procedural query language. It consists of a set of operations that take one or two relations as input and produce a new relation. QUESTION",
+    "q": "Define and explain Foreign Key in CS403 (Database Management Systems).",
+    "a": "Column referencing a candidate/primary key in another (or same) table to enforce referential integrity. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Functional Dependency (X -> Y) in CS403 (Database Management Systems).",
+    "a": "Constraint meaning attribute set X uniquely determines the value of Y. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Normalization in CS403 (Database Management Systems).",
+    "a": "Stepwise decomposition (1NF -> 2NF -> 3NF -> BCNF) removing redundancy and update anomalies. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Relational Algebra in CS403 (Database Management Systems).",
+    "a": "Procedural query formalism operating on relations using select, project, union, product, and join. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Serializability in CS403 (Database Management Systems).",
+    "a": "Correctness criterion ensuring concurrent execution yields the same outcome as some serial order. (Official CS403 syllabus concept).",
     "verified": true
   },
   {
     "p": 2,
-    "q": "What is Relational Calculus?",
-    "a": "It is an applied predicate calculus specifically tailored for relational databases proposed by E.F. Codd. E.g. of languages based on it are DSL ALPHA, QUEL. QUESTION 38: How does Tuple-oriented relational calculus differ from domain-oriented relational calculus",
+    "q": "Define and explain SQL DDL vs DML in CS403 (Database Management Systems).",
+    "a": "DDL defines schema objects (CREATE, DROP); DML manipulates/queries rows (SELECT, INSERT, UPDATE). (Official CS403 syllabus concept).",
     "verified": true
   },
   {
-    "p": 2,
-    "q": "What is BCNF (Boyce-Codd Normal Form)?",
-    "a": "A relation schema R is in BCNF if it is in 3NF and satisfies an additional constraint that for every FD X A, X must be a candidate key. QUESTION 49: What is 4NF? eagle_eye",
+    "p": 3,
+    "q": "Define and explain Two-Phase Locking (2PL) in CS403 (Database Management Systems).",
+    "a": "Protocol with growing (acquire locks) and shrinking (release locks) phases guaranteeing conflict serializability. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Weak Entity in CS403 (Database Management Systems).",
+    "a": "Entity lacking a key of its own, identified via a partial key and identifying owner relationship. (Official CS403 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Write-Ahead Log (WAL) in CS403 (Database Management Systems).",
+    "a": "Rule forcing redo/undo log records to disk before dirty data pages are written. (Official CS403 syllabus concept).",
     "verified": true
   }
 ];

@@ -912,57 +912,9 @@ window.PAK301_MCQS = [
 ];
 window.PAK301_SUBJS = [
   {
-    "p": 5,
-    "q": "When did Industrial Development Bank establish in Pakistan?",
-    "a": "When did Chaudhry Rehmat Ali establish Pakistan National Movement?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When did Chaudhry Rehmat Ali establish Pakistan National Movement?",
-    "a": "When did Iqbal present his famous Allahabad Address?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When did Iqbal present his famous Allahabad Address?",
-    "a": "S o l v e d b y I S H A S A M A N ( V i r t u a l C o m m u n i t y )",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "When did Zia’s military government hold presidential referendum in Pakistan?",
-    "a": "Which mineral resource is used in chemical industry?",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What is meant by Distance Education?",
-    "a": "How many kinds of education are there in Pakistan?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What was sure about Pakistan?",
-    "a": "S o l v e d b y I S H A S A M A N ( V i r t u a l C o m m u n i t y )",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When did Iqbal deliver lectures on Islam in Aligarh, Hyderabad and Madras?",
-    "a": "S o l v e d b y I S H A S A M A N ( V i r t u a l C o m m u n i t y )",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "In which document Muslims' demand of Separate Electorate was accepted?",
     "a": "S o l v e d b y I S H A S A M A N ( V i r t u a l C o m m u n i t y )",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which element is used for atomic power generation?",
-    "a": "When did Zial-ul-Haq impose third martial law in Pakistan?",
     "verified": true
   },
   {
@@ -972,57 +924,99 @@ window.PAK301_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Which Act is called as Minto-Morley Reforms also?",
-    "a": "S o l v e d b y I S H A S A M A N ( V i r t u a l C o m m u n i t y )",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which report this text belongs to?",
-    "a": "In which year Sir Syed Ahmad Khan published \"RISAL-I-ASBAB-I-BAGHAWATIHIND\"",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Who succeeded Ayub Khan after his resignation?",
-    "a": "c) Yahya Khan Explanation: Yahya Khan succeeded Ayub Khan after his resignation. LECTURE # 23",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Why is Pakistan considered a strategically important region for global powers?",
-    "a": "c) For its geographical location Explanation: Pakistan is considered strategically important due to its geographical location. 13. What economic cooperation is being planned to pass through Pakistan, involving pipelines of oil and",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Which season is characterized by mild temperatures in North and Northwest Pakistan's mountains?",
-    "a": "PAK 301 FINAL Preparation 2023 / Get 100/100 Marks ( of 33)",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which sector of Pakistan's population is primarily engaged in farming or agro-based activities?",
-    "a": "a) Over 70% Explanation: More than 70% of Pakistan's population is directly engaged in farming or agro-based activities.",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Faisalabad, Multan, Lahore, and Karachi?",
     "a": "b) Textiles Explanation: Textiles are a major industry in Pakistan, based on agriculture, with major centers in various cities.",
     "verified": true
   },
   {
-    "p": 5,
-    "q": "Which policy framework aims for peaceful conflict resolution and mutual benefits?",
-    "a": "c) Foreign Policy Explanation: Foreign policy aims to promote peaceful relations, mutual benefits, and conflict resolution among nations.",
+    "p": 1,
+    "q": "Define and explain Aligarh Movement in PAK301 (Pakistan Studies).",
+    "a": "Educational and social reform movement led by Sir Syed Ahmad Khan (MAO College 1875) uniting modern science with Muslim heritage. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Allama Iqbal's Allahabad Address (1930) in PAK301 (Pakistan Studies).",
+    "a": "Presidential speech proposing an amalgamated self-governing Muslim state in northwestern British India. (Official PAK301 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "Which plan proposed a federal structure with autonomous provinces in India?",
-    "a": "PAK 301 FINAL Preparation 2023 / Get 100/100 Marks ( of 33) Answer: c) Cabinet Mission Plan",
+    "q": "Define and explain Cabinet Mission Plan (1946) in PAK301 (Pakistan Studies).",
+    "a": "British three-tier constitutional proposal grouping provinces into Hindu-majority (A) and Muslim-majority (B, C) sections. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Constitution of 1956 in PAK301 (Pakistan Studies).",
+    "a": "Pakistan's first constitution declaring the Islamic Republic of Pakistan with a parliamentary unicameral legislature. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Constitution of 1962 in PAK301 (Pakistan Studies).",
+    "a": "Presidential constitution enacted under Ayub Khan featuring indirect Basic Democracies electoral college. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Constitution of 1973 in PAK301 (Pakistan Studies).",
+    "a": "Consensus parliamentary, federal constitution introducing bicameral legislature (National Assembly + Senate) and Article 2A. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Indus Waters Treaty (1960) in PAK301 (Pakistan Studies).",
+    "a": "World Bank-brokered treaty allocating western rivers (Indus, Jhelum, Chenab) to Pakistan and eastern rivers to India. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Lahore Resolution (1940) in PAK301 (Pakistan Studies).",
+    "a": "Historic March 23, 1940 AIML resolution demanding independent states in Muslim-majority northwestern and eastern zones. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Lucknow Pact (1916) in PAK301 (Pakistan Studies).",
+    "a": "Landmark Congress–Muslim League constitutional agreement accepting separate electorates and one-third Muslim central representation. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Nehru Report & 14 Points in PAK301 (Pakistan Studies).",
+    "a": "1928 Nehru Report rejected separate electorates; Jinnah responded with his 14 Points safeguarding Muslim constitutional rights. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Objectives Resolution (1949) in PAK301 (Pakistan Studies).",
+    "a": "Foundational resolution passed March 12, 1949 affirming sovereignty belongs to Allah alone while guaranteeing minority and fundamental rights. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Partition of Bengal (1905) in PAK301 (Pakistan Studies).",
+    "a": "Administrative division creating Eastern Bengal & Assam; reversed in 1911 amid agitation, highlighting communal divides. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Radcliffe Award in PAK301 (Pakistan Studies).",
+    "a": "Boundary Commission demarcation (Aug 1947) dividing Punjab and Bengal with contentious Ferozepur and Gurdaspur allocations. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Simla Deputation (1906) in PAK301 (Pakistan Studies).",
+    "a": "Muslim delegation led by Sir Agha Khan III securing British recognition of separate electorates prior to AIML's founding. (Official PAK301 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Two-Nation Theory in PAK301 (Pakistan Studies).",
+    "a": "Foundational conviction that Hindus and Muslims constitute two distinct nations with incompatible religious, cultural, and legal civilizations. (Official PAK301 syllabus concept).",
     "verified": true
   }
 ];

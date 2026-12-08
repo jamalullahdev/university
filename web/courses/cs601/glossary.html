@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VU PrepHub — Collapsible Glossary (92 Terms)</title>
+  <link rel="stylesheet" href="/styles.css?v=11" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div class="eyebrow">Complete Reference Dictionary</div>
+      <h1>CS601 Collapsible Glossary</h1>
+      <p>Click any term heading below to expand its exact exam definition—clean, vertical, and distraction-free.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <input type="text" id="glossarySearch" class="search-input" placeholder="Search any term, concept, device, or abbreviation..." />
+      <div class="tabs" id="filterBtns" style="margin-bottom:8px;">
+        <button class="tab-btn active" data-cat="all">All (92)</button>
+        <button class="tab-btn" data-cat="concept">Core Concepts</button>
+        <button class="tab-btn" data-cat="abbr">Abbreviations</button>
+        <button class="tab-btn" data-cat="device">Devices &amp; Media</button>
+        <button class="tab-btn" data-cat="exam">High-Yield Exam</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <small id="glossaryCount" style="color:var(--muted);"></small>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" id="expandAllBtn" style="padding:5px 12px; font-size:0.78rem;">Expand All</button>
+          <button class="btn btn-outline" id="collapseAllBtn" style="padding:5px 12px; font-size:0.78rem;">Collapse All</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="glossaryList"></div>
+  </main>
+
+  <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
+
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
+  <script>
+    const terms = [
+      { t: '10Base2 (Thin Ethernet)', c: 'device', imp: true, d: '10 Mbps Ethernet implemented on thin coaxial cable (RG-58, 50 ohm) using bus topology and BNC connectors.' },
+      { t: '10Base5 (Thick Ethernet)', c: 'device', imp: true, d: '10 Mbps Ethernet implemented on thick coaxial cable (RG-11, 50 ohm) using external transceivers and bus topology.' },
+      { t: '10Base-T', c: 'device', imp: true, d: '10 Mbps Ethernet implemented over twisted-pair cable in a star topology with a central hub.' },
+      { t: '10Base-F', c: 'device', imp: false, d: '10 Mbps Ethernet implemented over fiber-optic cable.' },
+      { t: '4B/5B Block Coding', c: 'concept', imp: true, d: 'Block coding replacing every 4 bits with a 5-bit code (20% overhead) to avoid long runs of zeros; used with NRZ-I.' },
+      { t: 'ALOHA (Pure & Slotted)', c: 'concept', imp: true, d: 'Random-access MAC protocol. Pure ALOHA vulnerable time = 2 * T_fr; Slotted ALOHA forces frames at slot boundaries (vulnerable time = T_fr).' },
+      { t: 'AM (Amplitude Modulation)', c: 'abbr', imp: true, d: 'Analog-to-analog modulation varying carrier amplitude; 530–1700 kHz; bandwidth B_AM = 2 * B_signal.' },
+      { t: 'AMI (Alternate Mark Inversion)', c: 'abbr', imp: true, d: 'Bipolar line coding: binary 0 = 0V, binary 1 alternates between +V and -V (eliminates DC component).' },
+      { t: 'Analog Signal', c: 'concept', imp: true, d: 'Signal having infinitely many continuous levels of intensity over time (e.g., sine wave).' },
+      { t: 'ARPANET', c: 'abbr', imp: true, d: 'Advanced Research Projects Agency Network (1969) — first packet-switched network and precursor to the Internet.' },
+      { t: 'ASCII', c: 'abbr', imp: false, d: 'American Standard Code for Information Interchange; 7-bit text encoding forming the first 127 characters of Unicode.' },
+      { t: 'ASK (Amplitude Shift Keying)', c: 'abbr', imp: true, d: 'Digital-to-analog modulation varying carrier amplitude; binary version is OOK; baud rate equals bit rate.' },
+      { t: 'Asynchronous Transmission', c: 'concept', imp: true, d: 'Serial mode sending 1 byte at a time framed by Start (0) and Stop (1) bits; idle state is 1.' },
+      { t: 'ATM (Asynchronous Transfer Mode)', c: 'abbr', imp: false, d: 'Cell-relay switched network technology using fixed-size 53-byte cells.' },
+      { t: 'Attenuation', c: 'concept', imp: true, d: 'Loss of signal energy over distance due to medium resistance; measured in decibels (dB) and fixed by amplifiers.' },
+      { t: 'B8ZS', c: 'abbr', imp: true, d: 'Bipolar with 8-Zero Substitution (North America); replaces 8 consecutive zeros with 000VB0VB.' },
+      { t: 'Bandwidth', c: 'concept', imp: true, d: 'Difference between highest and lowest frequencies (f_high - f_low in Hz), or maximum bits per second (bps) of a link.' },
+      { t: 'Bandwidth-Delay Product (BDP)', c: 'concept', imp: true, d: 'Product of bandwidth (bps) and delay (s); equals maximum number of bits that can fill a link at any instant.' },
+      { t: 'Baseband Transmission', c: 'concept', imp: true, d: 'Sending a digital signal directly over a low-pass channel without modulation.' },
+      { t: 'Baseline Wandering', c: 'concept', imp: false, d: 'Drift of the receiver average voltage reference caused by long runs of identical bits (DC component).' },
+      { t: 'Baud Rate (Signal Rate)', c: 'concept', imp: true, d: 'Number of signal elements sent per second (baud); S = c * N / r.' },
+      { t: 'Bit Interval', c: 'concept', imp: true, d: 'The time required to send one single bit (1 / BitRate, in seconds).' },
+      { t: 'Bit Length', c: 'concept', imp: false, d: 'Physical distance one bit occupies on a medium (Propagation Speed * Bit Duration).' },
+      { t: 'Bit Rate', c: 'concept', imp: true, d: 'Number of bits sent in 1 second (bits per second, bps).' },
+      { t: 'Bit Stuffing', c: 'concept', imp: true, d: 'Inserting an extra 0 bit after five consecutive 1s in bit-oriented framing so data never mimics the flag 01111110.' },
+      { t: 'BNC Connector', c: 'device', imp: true, d: 'Bayonet Neill-Concelman connector — most common connector used with coaxial cable.' },
+      { t: 'Broadband Transmission', c: 'concept', imp: true, d: 'Converting a digital signal to an analog signal (modulation) to transmit over a band-pass channel.' },
+      { t: 'BSS & ESS', c: 'abbr', imp: false, d: 'Basic Service Set & Extended Service Set — building blocks of IEEE 802.11 Wireless LANs.' },
+      { t: 'Bus Topology', c: 'concept', imp: true, d: 'Multipoint topology using one backbone cable with drop lines, taps, and end terminators.' },
+      { t: 'Byte Stuffing', c: 'concept', imp: false, d: 'Adding an extra ESC byte before a flag or ESC byte appearing in character-oriented framing.' },
+      { t: 'CATV / HFC', c: 'abbr', imp: false, d: 'Community Antenna Television / Hybrid Fiber Coaxial — cable TV network architecture used for broadband data.' },
+      { t: 'CDMA / FDMA / TDMA', c: 'abbr', imp: false, d: 'Code, Frequency, and Time Division Multiple Access — channelization protocols.' },
+      { t: 'Circuit Switching', c: 'concept', imp: true, d: 'Physical-layer switching reserving a dedicated path via Setup, Data Transfer, and Teardown phases.' },
+      { t: 'Cladding', c: 'device', imp: true, d: 'Outer glass/plastic layer in fiber-optic cable with lower refractive index (n2 < n1) causing total internal reflection.' },
+      { t: 'CM & CMTS', c: 'abbr', imp: true, d: 'Cable Modem (subscriber side) & Cable Modem Transmission System (headend office) in cable networks.' },
+      { t: 'Coaxial Cable', c: 'device', imp: true, d: 'Guided cable with inner copper core, insulator, braided shield, and jacket (RG-59, RG-58, RG-11).' },
+      { t: 'Constellation Diagram', c: 'concept', imp: true, d: '2D plot (In-phase I vs Quadrature Q) showing amplitude (distance from origin) and phase (angle) of modulated signals.' },
+      { t: 'CRC (Cyclic Redundancy Check)', c: 'abbr', imp: true, d: 'Powerful error-detection code using binary polynomial division; used in Ethernet frames.' },
+      { t: 'Crosstalk', c: 'concept', imp: true, d: 'Noise caused by electromagnetic interference from one wire affecting an adjacent wire.' },
+      { t: 'CSMA/CA & CSMA/CD', c: 'abbr', imp: true, d: 'Carrier Sense Multiple Access with Collision Avoidance (Wi-Fi 802.11) and Collision Detection (wired Ethernet).' },
+      { t: 'Data Communication', c: 'concept', imp: true, d: 'Exchange of data between two devices via some transmission medium (hardware + software).' },
+      { t: 'Datagram Network', c: 'concept', imp: true, d: 'Connectionless packet-switched network (Network Layer) where packets route independently and may arrive out of order.' },
+      { t: 'DCE & DTE', c: 'abbr', imp: true, d: 'Data Circuit-Terminating Equipment (transmits/receives signal, e.g., modem) & Data Terminal Equipment (user device generating data).' },
+      { t: 'DCF & PCF', c: 'abbr', imp: false, d: 'Distributed Coordination Function & Point Coordination Function — IEEE 802.11 wireless MAC sublayer methods.' },
+      { t: 'De Facto vs De Jure', c: 'concept', imp: true, d: 'De facto = standard adopted by widespread use (e.g., QWERTY); De jure = standard legislated by an official body (e.g., IEEE, IETF).' },
+      { t: 'Decibel (dB)', c: 'concept', imp: true, d: 'Logarithmic unit comparing signal power: dB = 10 log10(P2/P1); -3 dB = half power, +3 dB = double power.' },
+      { t: 'Delta Modulation (DM)', c: 'abbr', imp: true, d: 'Simplified A-to-D conversion sending 1 bit per sample (1 if signal rises, 0 if falls).' },
+      { t: 'Differential Manchester', c: 'concept', imp: true, d: 'Biphase line coding with mid-bit transition; 0 = transition at bit start, 1 = no transition at bit start (Token Ring).' },
+      { t: 'Digital Signal', c: 'concept', imp: true, d: 'Signal having only a limited number of discrete defined values; has infinite bandwidth conceptually.' },
+      { t: 'Distortion', c: 'concept', imp: true, d: 'Change in composite signal shape because different frequencies travel at different speeds (phase delay).' },
+      { t: 'Distributed Processing', c: 'concept', imp: true, d: 'Dividing a computing task among multiple networked computers rather than one large machine.' },
+      { t: 'DSL', c: 'abbr', imp: true, d: 'Digital Subscriber Line — high-speed digital data access over existing telephone twisted-pair loops.' },
+      { t: 'DSSS & FHSS', c: 'abbr', imp: true, d: 'Direct Sequence Spread Spectrum (chipping codes) & Frequency Hopping Spread Spectrum (pseudorandom frequency hops).' },
+      { t: 'Encapsulation & Decapsulation', c: 'concept', imp: true, d: 'Wrapping data with layer headers (and trailer at Layer 2) going down the stack, and stripping them going up.' },
+      { t: 'Error Detection vs Correction', c: 'concept', imp: true, d: 'Detection only asks if an error occurred (Yes/No); Correction finds exact count and locations of corrupted bits.' },
+      { t: 'FDM (Frequency-Division MUX)', c: 'abbr', imp: true, d: 'Analog multiplexing splitting link bandwidth into channels separated by guard bands (Group 12, Super 60, Master 600, Jumbo 3600).' },
+      { t: 'Fiber-Optic Cable', c: 'device', imp: true, d: 'Guided glass/plastic medium guiding light via total internal reflection (Snell Law); immune to EMI.' },
+      { t: 'FM (Frequency Modulation)', c: 'abbr', imp: true, d: 'Analog-to-analog modulation varying carrier frequency (88–108 MHz); B_FM = 2(1 + beta) * B_sig.' },
+      { t: 'Frequency Spectrum', c: 'concept', imp: true, d: 'The collection of all component frequencies contained in a signal (frequent past-paper question).' },
+      { t: 'FSK (Frequency Shift Keying)', c: 'abbr', imp: true, d: 'Digital-to-analog modulation varying carrier frequency; B = (1+d)S + 2*delta_f.' },
+      { t: 'FTTC / FTTH / FTTB', c: 'abbr', imp: false, d: 'Fiber to the Curb / Fiber to the Home / Fiber to the Building — modern optical access architectures.' },
+      { t: 'Full-Duplex / Half-Duplex / Simplex', c: 'concept', imp: true, d: 'Simplex = 1-way; Half-Duplex = 2-way one at a time; Full-Duplex = 2-way simultaneously.' },
+      { t: 'Guard Bands', c: 'concept', imp: true, d: 'Unused frequency strips separating channels in FDM to prevent interference.' },
+      { t: 'HDB3', c: 'abbr', imp: true, d: 'High-Density Bipolar 3-Zero scrambling (Europe/Japan); replaces 4 consecutive zeros with 000V or B00V.' },
+      { t: 'HDLC Frame Types', c: 'abbr', imp: true, d: 'High-Level Data Link Control defines 3 frames: I-frames (Information), S-frames (Supervisory), U-frames (Unnumbered).' },
+      { t: 'Hub vs Switch vs Router', c: 'device', imp: true, d: 'Hub = Layer 1 (broadcasts bits); Switch = Layer 1+2 (MAC forwarding); Router = Layer 1+2+3 (IP routing).' },
+      { t: 'ICANN / IETF / ISO', c: 'abbr', imp: true, d: 'ICANN (domains/IPs), IETF (develops RFC Internet standards), ISO (established 1947, created OSI model).' },
+      { t: 'IEEE 802.11', c: 'abbr', imp: true, d: 'Wireless LAN standard ("Wireless Ethernet") covering Physical and Data-Link layers (Management, Control, Data frames).' },
+      { t: 'Impulse Noise', c: 'concept', imp: true, d: 'Sudden spikes of energy (lightning, power lines); lasts longer than 1 bit and corrupts bursts of digital data.' },
+      { t: 'Infrared Waves', c: 'device', imp: true, d: 'Unguided wireless band (300 GHz – 400 THz) for short-range line-of-sight; cannot penetrate walls.' },
+      { t: 'Jitter', c: 'concept', imp: true, d: 'Variation in packet arrival time causing uneven delay and choppy real-time audio/video.' },
+      { t: 'LAN / MAN / WAN', c: 'abbr', imp: true, d: 'Local Area Network (building/campus), Metropolitan Area Network (city), Wide Area Network (country/world connecting routers/switches).' },
+      { t: 'LATA / LEC / IXC', c: 'abbr', imp: false, d: 'Local-Access Transport Area / Local Exchange Carrier / Interexchange Carrier in telephone networks.' },
+      { t: 'Latency (Delay)', c: 'concept', imp: true, d: 'Total travel time = Propagation Time + Transmission Time + Queuing Time + Processing Delay.' },
+      { t: 'LLC & MAC Sublayers', c: 'abbr', imp: true, d: 'Logical Link Control (upper) and Media Access Control (lower) — the two sublayers of Data-Link Layer in IEEE 802.' },
+      { t: 'Manchester Encoding', c: 'concept', imp: true, d: 'Self-syncing biphase scheme with zero DC; mid-bit transition (0 = High-to-Low, 1 = Low-to-High); 10 Mbps Ethernet.' },
+      { t: 'Mesh Topology', c: 'concept', imp: true, d: 'Every device connects directly to all others: n(n-1)/2 full-duplex links and (n-1) ports per device.' },
+      { t: 'Microwaves', c: 'device', imp: true, d: 'Unguided wireless waves (1–300 GHz), unidirectional line-of-sight using parabolic dish or horn antennas.' },
+      { t: 'NIC (Network Interface Card)', c: 'abbr', imp: true, d: 'Hardware card required by every workstation on an Ethernet LAN (carries 48-bit MAC address).' },
+      { t: 'NRZ-L & NRZ-I', c: 'abbr', imp: true, d: 'Non-Return-to-Zero Level (voltage = bit) and Invert (voltage flips on 1, no change on 0).' },
+      { t: 'Nyquist Bit Rate & Sampling', c: 'concept', imp: true, d: 'Noiseless max BitRate = 2 * B * log2(L); Sampling Theorem requires f_s >= 2 * f_max.' },
+      { t: 'OSI Model (7 Layers)', c: 'abbr', imp: true, d: 'Physical, Data Link, Network, Transport, Session, Presentation, Application (Bottom to Top).' },
+      { t: 'PCM (Pulse Code Modulation)', c: 'abbr', imp: true, d: 'Analog-to-Digital conversion in 3 steps: Sampling (PAM), Quantization, and Encoding.' },
+      { t: 'Periodic Signal', c: 'concept', imp: true, d: 'Signal completing a pattern within a measurable time frame (period T) and repeating identically.' },
+      { t: 'PM (Phase Modulation)', c: 'abbr', imp: true, d: 'Analog-to-analog modulation where carrier phase varies linearly with modulating signal amplitude.' },
+      { t: 'Polling / Reservation / Token', c: 'concept', imp: true, d: 'The three Controlled-Access MAC methods; Polling uses Primary and Secondary stations.' },
+      { t: 'Protocol (Syntax/Semantics/Timing)', c: 'concept', imp: true, d: 'Rules governing communication: Syntax (format), Semantics (meaning), Timing (when & how fast).' },
+      { t: 'PSK / QAM', c: 'abbr', imp: true, d: 'Phase Shift Keying (varies phase) & Quadrature Amplitude Modulation (varies both Amplitude and Phase).' },
+      { t: 'Radio Waves', c: 'device', imp: true, d: 'Unguided wireless waves (3 kHz – 1 GHz), omnidirectional, penetrate walls (AM/FM radio, TV).' },
+      { t: 'RFC (Request for Comments)', c: 'abbr', imp: true, d: 'Official technical standard documents developed and published by the IETF.' },
+      { t: 'RZ (Return-to-Zero)', c: 'abbr', imp: true, d: 'Polar line coding using 3 levels (+, 0, -) returning to 0V mid-bit (self-syncing, double bandwidth).' },
+      { t: 'Shannon Capacity', c: 'concept', imp: true, d: 'Noisy channel max capacity: C = B * log2(1 + SNR), where SNR = 10^(SNR_dB/10).' },
+      { t: 'SONET (STS / OC / STM)', c: 'abbr', imp: true, d: 'Synchronous Optical Network (Path, Line, Section layers); uses STS electrical and OC optical signals.' },
+      { t: 'Spanning Tree Algorithm', c: 'concept', imp: true, d: 'Algorithm used by switches/bridges to eliminate broadcast loops in redundant LAN topologies.' },
+      { t: 'Star / Ring Topology', c: 'concept', imp: true, d: 'Star = central hub (1 port/PC, single point of failure); Ring = closed loop with repeaters (2 ports/PC).' },
+      { t: 'TCP/IP Protocol Suite', c: 'abbr', imp: true, d: '5-layer Internet suite (Physical, Data Link, Network, Transport, Application); presented 1973, adopted 1983.' },
+      { t: 'TDM (Sync vs Statistical)', c: 'abbr', imp: true, d: 'Digital time-sharing; Synchronous wastes empty slots, Statistical allocates dynamically with addresses.' },
+      { t: 'Thermal Noise', c: 'concept', imp: true, d: 'Random motion of electrons in a conductor creating unwanted background noise proportional to temperature.' },
+      { t: 'Twisted-Pair (UTP / STP)', c: 'device', imp: true, d: 'Guided medium twisting copper pairs to cancel crosstalk; RJ-45 connector (Cat 3–7).' },
+      { t: 'Unicode', c: 'concept', imp: false, d: '32-bit character encoding standard capable of representing symbols from every world language.' },
+      { t: 'Virtual-Circuit & VCI', c: 'concept', imp: true, d: 'Packet-switched network using Setup/Transfer/Teardown and VCI labels so packets arrive in order.' },
+      { t: 'VLAN (Virtual LAN)', c: 'abbr', imp: true, d: 'Software-defined LAN grouping devices logically by port/function instead of physical cables.' },
+      { t: 'WDM (Wavelength-Division MUX)', c: 'abbr', imp: true, d: 'Optical multiplexing combining multiple light wavelengths (colors) in fiber-optic cable via prisms.' }
+    ];
+
+    let activeCat = 'all';
+    const listBox = document.getElementById('glossaryList');
+    const search = document.getElementById('glossarySearch');
+    const countEl = document.getElementById('glossaryCount');
+    document.querySelector('[data-cat="all"]').textContent = `All (${terms.length})`;
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      listBox.innerHTML = '';
+      const filtered = terms.filter(item => {
+        if (activeCat === 'exam' && !item.imp) return false;
+        if (activeCat !== 'all' && activeCat !== 'exam' && item.c !== activeCat) return false;
+        return !q || item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q);
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${terms.length} terms (click any heading to expand)`;
+      filtered.forEach(item => {
+        const catLabel = item.c === 'abbr' ? 'Abbreviation' : item.c === 'device' ? 'Device / Media' : 'Concept';
+        const det = document.createElement('details');
+        det.className = 'faq-item';
+        if (q) det.open = true;
+        det.innerHTML = `
+          <summary><span>${item.t}</span></summary>
+          <div class="faq-body">
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--blue); margin-bottom:4px;">${catLabel}</div>
+            <div>${item.d}</div>
+          </div>`;
+        listBox.appendChild(det);
+      });
+    }
+
+    search.addEventListener('input', render);
+    document.querySelectorAll('#filterBtns .tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#filterBtns .tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeCat = b.dataset.cat;
+        render();
+      });
+    });
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      listBox.querySelectorAll('details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      listBox.querySelectorAll('details').forEach(d => d.open = false);
+    });
+    render();
+  </script>
+</body>
+</html>

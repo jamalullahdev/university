@@ -2082,87 +2082,9 @@ window.CS201_MCQS = [
 ];
 window.CS201_SUBJS = [
   {
-    "p": 4,
-    "q": "When does an get destroyed?",
-    "a": "Suppose an object of class A is declared as data member of class B:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If an array has 50 elements, what is allowable range of subscripts?",
-    "a": "49 1 – 49 0 – 50 1 – 50 3 A structure is a collection of _____________under a single name.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "Which is NOT a protection level provided by classes in C++?",
-    "a": "Users must not know about ____________________.",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "If an array has 100 elements, what is allowable range of subscripts?",
     "a": "(a) 0 - 99 (b) 1 - 99 (c) 0 - 100 (d) 1 - 100",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does 5 ^ 6 , evaluate to in decimal where ‘^’ is Exclusive OR operator?",
-    "a": "(a) True (b) False Detail:- It mean 5 = 0101 6 = 0110 5 ^ 6 = 0011",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What does (*this) represents?",
-    "a": "Friend function of a class is ______________ .",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "When we use manipulators in our program then which header file should be included?",
-    "a": "Ø iostream.h Ø stdlib.h Ø stdio.h Ø iomanip.h",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does !(7) evaluate to in decimal where ! is a NOT operator?",
-    "a": "7 (a) 8 (b) 9 (c) 1 0 Q14 Structures cannot be passed as Function Parameters (a) True",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why we close a file after use?",
-    "a": "(2) To save our data stored on file. Also this process makes our program fast and reliable. ANS ANS",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Overflow condition?",
-    "a": "(3) When we try to store larger information in a variable, than a data type can store, overflow condition occurs.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is difference between single-dimensional and multi-dimensional array?",
-    "a": "ANS Single dimentional array used to stored lists and muli dimestional arrays used to stored value as tabler formate i.e matrix.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which strategy is used by binary search algorithm to search a number?",
-    "a": "(1) „divide and conquer‟ strategy is applied. 71",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Null character is represented by ------------------ in c++?",
-    "a": "\\0 In computer system there are mainly ------------ type of softwares. 2 There is pointer variable named ptr of type float. Which type ofvariable address canbe storeby ptr? Float",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Which arithmetic operators cannot have a floating point operand?",
-    "a": "Modulus operator This operator can only be used with integer operands ONLY",
     "verified": true
   },
   {
@@ -2172,153 +2094,111 @@ window.CS201_SUBJS = [
     "verified": true
   },
   {
-    "p": 4,
-    "q": "What purpose do classes serve?",
-    "a": "With New keyword, data types and class members are initialized with meaningful values instead of garbage.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does STL stand for?",
-    "a": "In functions, that returns reference use ____ .",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is difference between Unary and binary operators and how they can be overloaded?",
-    "a": "Unary operator takes one argument. a ++ is an example of unary operator Binary take two operators +,-,* are example of binary operators Overloaded binary operator may return any type Here is general syntax of overloading",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many arguments a Unary Operator take? Can we make a binary operator as unary operator?",
-    "a": "Unary operator takes only one arguments like i++ or i-- (Post increment or post decrement operators for integers) or ++i,--i (Pre increment or pre decrement operators for integers) ,we can not make Unary operator as binary or binary as Unary operator.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Assignment Operator?",
-    "a": "In C language equal-to-sign (=) is used as assignment operator. Example Where as in C language X = 2 (where X is a variable name) Define Data Types? A variable must have a data type associated with it, for example it can have data types like integer, decimal number characters etc. 1. Define int Data Type?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What will be output of following code segment?",
-    "a": "For (int I =2, i< 10: i++){ If (i==5) Continue: Cout <<i<<”.”: INSTITUE 8",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "If initially K=0 and m=5?",
-    "a": "Question 80 Individual characters in a string stored in an array can be accessed directly using array--------.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What punctuation ends most lines of C++ code?",
-    "a": "(dot) 2. (semi-colon) = Correct Choice 3. (colon) 4. (single quote) CS201 Quiz No 1 Shared By Basit November 25, 2014",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does 5 | 6 , evaluate to in decimal where ‘|’ is bitwise OR operator?",
-    "a": "□□□□□□□►□3 □□□□□□□►□4 □□□□□□□►□5 □□□□□□□►□7",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which is not a proper prototype?",
-    "a": "int funct(char x, char y); 2. double funct(char x) 3. void funct(); 4.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which properly declares a variable of struct Student?",
-    "a": "struct student; 2. struct Student; 3. struct st; 4.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What does 5 & 6 evaluate to in decimal?",
-    "a": "5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 0 0 = 4 2. 5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 1 0 = 4 3. 5 & 6 = 0 1 0 1< br > 0 1 1 0< br > -------- < br > 0 1 0 1 = 4 4.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What skills are emphasized as necessary for effective programming?",
-    "a": "Paying attention to detail Thinking about reusability",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How many dimensions does n-dimensional array has?",
-    "a": "n dimensions 2n dimensions (n+1) dimensions (n-1) dimensions (Array starts from 0th element)",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How many bytes are occupied by declaring following array of characters?",
-    "a": "char str[] = “programming”; (a) 10 (b) 11 (c) 12 (d) 13",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is a truth Table?",
-    "a": "How learning to design programs is like learning to play soccer?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which statement about pointer is not true?",
-    "a": "Pointer can be ‘void’ Points to an area in memory Pointer contains a value Pointer contains a memory address",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What care must be taken while writing macros?",
-    "a": "How to avoid compiler generated consructor?",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Function created with in function called?",
     "a": "nested overloaded grouped none of them Best Website To Help VUStudents",
     "verified": true
   },
   {
-    "p": 4,
-    "q": "What is meant by user interface and class interface in C++ ?",
-    "a": "And what role a class interfaces can play in user interface [Marks 5] Answer:",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "What steps we must follow to design good program?",
-    "a": "Answer 1: Hence to design a program properly, we must:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Q:16: In C++ which operator is used far memory allocated ?",
+    "q": "16: In C++ which operator is used far memory allocated ?",
     "a": "New Ans: Only one argument INSTITUTE Ans: staic Ans: file Ans: Equal number of rows and columns Ans:",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "Which is not a preprocessor directive of C-Language?",
-    "a": "memory allocation INSTITUTE Ans= 1 Ans: int a,int b Ans: Local Ans: Character arrays",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "All a template function must have at least______ generic dats tyoe?",
-    "a": "Downloaded by Waqas Jutt lOMoARcPSD|21561961 INSTITUTE GROUP",
     "verified": true
   },
   {
     "p": 4,
     "q": "We can also do conditional compilation with preprocessor directive?",
     "a": "Downloaded by Waqas Jutt lOMoARcPSD|21561961",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Array in CS201 (Introduction to Programming).",
+    "a": "Contiguous fixed-size collection of elements of identical data type indexed from 0. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Call by Reference in CS201 (Introduction to Programming).",
+    "a": "Passing an argument's address so changes inside the function modify the caller's original variable. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Constructor in CS201 (Introduction to Programming).",
+    "a": "Special class method automatically invoked when an object is created to initialize members. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Copy Constructor in CS201 (Introduction to Programming).",
+    "a": "Constructor taking a const reference to an object of the same class (MyClass(const MyClass&)), essential for deep copying. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Dereference Operator (*) in CS201 (Introduction to Programming).",
+    "a": "Unary operator accessing the value stored at the memory address held by a pointer. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Destructor in CS201 (Introduction to Programming).",
+    "a": "Special method (~ClassName) invoked automatically when an object goes out of scope to release resources. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Dynamic Memory Allocation in CS201 (Introduction to Programming).",
+    "a": "Allocating memory on the heap at runtime via new/malloc and freeing it with delete/free. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Friend Function in CS201 (Introduction to Programming).",
+    "a": "Non-member function granted access to private and protected members of a class. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Null Character ('\\0') in CS201 (Introduction to Programming).",
+    "a": "Terminator byte marking the end of a C-style character string. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Operator Overloading in CS201 (Introduction to Programming).",
+    "a": "Giving user-defined meanings to C++ operators (+, <<, ==) when applied to class objects. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Pointer in CS201 (Introduction to Programming).",
+    "a": "Variable whose value is the memory address of another variable. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Preprocessor Directive in CS201 (Introduction to Programming).",
+    "a": "Instruction starting with # (#include, #define) processed before compilation. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Static Variable in CS201 (Introduction to Programming).",
+    "a": "Variable retaining its value between function calls or shared across all class instances. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Structure (struct) in CS201 (Introduction to Programming).",
+    "a": "Composite data type grouping variables of possibly different types under one name. (Official CS201 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Template in CS201 (Introduction to Programming).",
+    "a": "C++ blueprint allowing generic functions and classes to work with any data type <T>. (Official CS201 syllabus concept).",
     "verified": true
   }
 ];

@@ -1,39 +1,45 @@
 :root {
-  --bg: #f7f7f4;
+  --bg: #eef3f9;
   --surface: #ffffff;
-  --surface-raised: #eeeee9;
-  --fg: #17171b;
-  --muted: #65656d;
-  --line: #d8d8d3;
+  --surface-raised: #f4f7fc;
+  --fg: #163250;
+  --fg-body: #1e293b;
+  --muted: #475569;
+  --line: #d8e2ef;
   --accent: #275bb0;
-  --wash: #e9f0fa;
+  --accent-dark: #1a4387;
+  --wash: #e9f1fc;
   --mint: #1f6b53;
-  --mint-bg: #e7f4ef;
-  --button: #17171b;
+  --mint-bg: #eef7f4;
+  --button: #275bb0;
+  --button-hover: #1a4387;
   --button-text: #ffffff;
   --shadow: rgba(22, 50, 80, 0.09);
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 html[data-theme="dark"] {
-  --bg: #101012;
-  --surface: #17171b;
-  --surface-raised: #222227;
-  --fg: #f2f1f4;
-  --muted: #a4a2ad;
-  --line: #303036;
-  --accent: #8fb4ea;
-  --wash: #1d2229;
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-raised: #18243d;
+  --fg: #f1f5f9;
+  --fg-body: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #24344d;
+  --accent: #60a5fa;
+  --accent-dark: #3b82f6;
+  --wash: #1a2742;
   --mint: #5cc49f;
-  --mint-bg: #172822;
-  --button: #f2f1f4;
-  --button-text: #15181c;
-  --shadow: rgba(0, 0, 0, 0.4);
+  --mint-bg: #132c26;
+  --button: #3b82f6;
+  --button-hover: #2563eb;
+  --button-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.45);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: radial-gradient(circle at 90% 0%, #dce8f8 0%, transparent 45%), var(--bg);
   color: var(--fg);
   line-height: 1.6;
   overflow-x: hidden;
@@ -41,6 +47,9 @@ body {
   display: flex;
   flex-direction: column;
   transition: background-color 0.2s, color 0.2s;
+}
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at 90% 0%, #172542 0%, transparent 45%), var(--bg);
 }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, .lp-brand, .lp-mini-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
@@ -146,7 +155,7 @@ html[data-theme="dark"] .logo-dark { display: block; mix-blend-mode: screen; }
   transition: transform 0.16s, box-shadow 0.16s, opacity 0.16s;
   white-space: nowrap;
 }
-.lp-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px var(--shadow); }
+.lp-cta-btn:hover { background: var(--button-hover); border-color: var(--button-hover); transform: translateY(-1px); box-shadow: 0 8px 22px var(--shadow); }
 .lp-cta-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .lp-quiet-btn {
   display: inline-flex;

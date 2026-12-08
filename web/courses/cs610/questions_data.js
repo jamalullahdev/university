@@ -775,69 +775,15 @@ window.CS610_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Which statement is correct about Network Interface Card (NIC)?",
-    "a": "I. NIC contains sufficient hardware to process data independent of system CPU II. NIC looks like any other I/O device to system CPU III. NIC also receives interrupt on incoming data. I and II",
-    "verified": true
-  },
-  {
     "p": 3,
     "q": "Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
     "a": "Reconstruction of original datagram is called reassembly.",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Which method of Address Resolution Protocol requires hardware broadcast?",
-    "a": "Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which method of Address Resolution Protocol resolution with minimum delay?",
-    "a": "Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which method of Address Resolution Protocol is useful with any hardware?",
-    "a": "Were \"T\" stands for Table lookup, \"C\" for Closed-form Computation and \"D\" for Data Exchange?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which subnet mask would you choose?",
-    "a": "Solution: Answer:255.255.224.0 Requirements: 1,000 subnets + 100 subnets = 1,100 subnets, and as many host addresses as possible 2^10-2 = 1022 we Know from memory that 2^10= 1024, and will yield ONLY 1022 usable subnets with 10 bits of subnetting. Because our requirements ask for over 1024 subnets, we must borrow one more host",
-    "verified": true
-  },
-  {
     "p": 5,
     "q": "Does this feature make OSPF more complex or powerful?",
     "a": "OSPF allows an autonomous system to be partitioned for routing purposes which make it complex but More powerful.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why does IPv6 use separate Extension Headers?",
-    "a": "IPv6 use separate Extension Headers. Fragmentation information is kept in separate extension header. Each fragment has base header and (inserted) fragmentation header. Entire datagram including original header may be fragmented.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which class of IP address provides a maximum of only 254 host addresses per network ID?",
-    "a": "E. E Answer: C A Class C network address only has 8 bits for defining hosts. 2^8–2=254.",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How can Switched Virtual Network be established?",
-    "a": "How can a bridge know whether to forward frames?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can a bridge know whether to forward frames?",
-    "a": "Compare connection oriented and connectionless Service. ( (",
     "verified": true
   },
   {

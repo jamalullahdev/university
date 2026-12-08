@@ -1,4 +1,17 @@
 {
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default"
+    }
+  ],
   "hosting": {
     "public": "web",
     "cleanUrls": true,
@@ -8,16 +21,34 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      { "source": "/phases", "destination": "/courses/cs601/phases", "type": 301 },
+      { "source": "/phase1", "destination": "/courses/cs601/phase1", "type": 301 },
+      { "source": "/phase2", "destination": "/courses/cs601/phase2", "type": 301 },
+      { "source": "/phase3", "destination": "/courses/cs601/phase3", "type": 301 },
+      { "source": "/phase4", "destination": "/courses/cs601/phase4", "type": 301 },
+      { "source": "/phase5", "destination": "/courses/cs601/phase5", "type": 301 },
+      { "source": "/cheatsheet", "destination": "/courses/cs601/cheatsheet", "type": 301 },
+      { "source": "/glossary", "destination": "/courses/cs601/glossary", "type": 301 },
+      { "source": "/test", "destination": "/courses/cs601/test", "type": 301 },
+      { "source": "/fast-track", "destination": "/courses/cs601/cheatsheet", "type": 301 }
+    ],
     "headers": [
       {
         "source": "**",
         "headers": [
-          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+          { "key": "Cache-Control", "value": "no-cache" },
           { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
           { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css|json|webmanifest)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=600" }
         ]
       },
       {

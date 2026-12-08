@@ -8,7 +8,7 @@
   <title>VU PrepHub — 3-Step Enrollment &amp; Account</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=9" />
+  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
@@ -32,7 +32,7 @@
         <div class="lp-overline" style="color:var(--mint);">Active Student Session</div>
         <p id="signedInEmailText" style="margin:6px 0 12px; font-weight:600; color:var(--fg);"></p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="lp-cta-btn" id="step1OpenCourseBtn" href="/phases">Open Selected Course &rarr;</a>
+          <a class="lp-cta-btn" id="step1OpenCourseBtn" href="/dashboard">Open Study Dashboard &rarr;</a>
           <button type="button" class="lp-quiet-btn" id="step1ManageCoursesBtn">Choose Courses (Step 2)</button>
           <button type="button" class="lp-quiet-btn" id="pageSignOutBtn">Sign Out</button>
         </div>
@@ -111,22 +111,16 @@
 
   <div id="lpFooterHost"></div>
 
-  <script src="/public-chrome.js?v=9"></script>
-  <script src="/courses-meta.js?v=9"></script>
+  <script src="/public-chrome.js?v=11"></script>
+  <script src="/courses-meta.js?v=11"></script>
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-    const app = initializeApp({
-      projectId: "vu-prephub",
-      appId: "1:266443019906:web:47ca38f6c71e6962cfc69b",
-      storageBucket: "vu-prephub.firebasestorage.app",
-      apiKey: "AIzaSyBT3nmLsVd3Gtt3yFki-AZGjQCOvu7i1vE",
-      authDomain: "vu-prephub.firebaseapp.com",
-      messagingSenderId: "266443019906",
-      measurementId: "G-LXCWJGWHZ1"
-    });
-    const auth = getAuth(app);
+    import {
+      onAuth,
+      signInUser,
+      signUpUser,
+      sendReset,
+      signOutUser
+    } from "/firebase-auth.js?v=11";
 
     const selectedCodes = new Set(["CS601", "CS401", "CS411", "CS201"]);
     try {
@@ -140,7 +134,8 @@
     const picker = document.getElementById("coursePicker");
     const filterInp = document.getElementById("step2Filter");
     const step2Msg = document.getElementById("step2Msg");
-    let currentStep = 1;
+    let currentStep = Number(new URLSearchParams(location.search).get("step") || "1");
+    if (![1, 2, 3].includes(currentStep)) currentStep = 1;
     let isSignedIn = false;
     const params = new URLSearchParams(location.search);
     const rawNext = params.get("next") || "";
@@ -222,10 +217,10 @@
 
     function firstSelectedUrl() {
       const first = (Array.from(selectedCodes)[0] || "CS601").toUpperCase();
-      return first === "CS601" ? "/phases" : "/courses/" + first.toLowerCase() + "/phases";
+      return "/courses/" + first.toLowerCase() + "/phases";
     }
     function syncCourseLinks() {
-      const target = safeNext || firstSelectedUrl();
+      const target = safeNext || "/dashboard";
       if (step1OpenBtn) step1OpenBtn.href = target;
       if (step3OpenBtn) {
         step3OpenBtn.href = firstSelectedUrl();
@@ -233,7 +228,7 @@
       }
     }
 
-    onAuthStateChanged(auth, user => {
+    onAuth(user => {
       isSignedIn = Boolean(user);
       if (user) {
         if (safeNext) {
@@ -255,8 +250,7 @@
 
     document.getElementById("step1ManageCoursesBtn").addEventListener("click", () => goStep(2));
     document.getElementById("pageSignOutBtn").addEventListener("click", async () => {
-      localStorage.removeItem("vu_active_session");
-      await signOut(auth);
+      await signOutUser();
     });
 
     document.querySelectorAll("#pageAuthTabs .lp-auth-tab").forEach(tab => {
@@ -284,18 +278,16 @@
       submitBtn.disabled = true;
       try {
         if (mode === "signup") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pw);
-          await updateProfile(cred.user, { displayName: name });
-          await sendEmailVerification(cred.user);
+          await signUpUser(name, email, pw);
           showMsg("Account created! Verification email sent.", true);
-          if (safeNext) { setTimeout(() => location.assign(safeNext), 600); }
-          else { setTimeout(() => goStep(2), 700); }
+          if (safeNext) { setTimeout(() => location.assign(safeNext), 500); }
+          else { setTimeout(() => goStep(2), 600); }
         } else if (mode === "signin") {
-          await signInWithEmailAndPassword(auth, email, pw);
+          await signInUser(email, pw);
           if (safeNext) { location.assign(safeNext); }
           else { goStep(2); }
         } else {
-          await sendPasswordResetEmail(auth, email);
+          await sendReset(email);
           showMsg("Password reset link sent to " + email + ".", true);
         }
       } catch (err) {

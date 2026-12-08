@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,8 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
   <script>
     const terms = [["Attached Property", "XAML/WPF dependency property defined on one class (like Grid.Row) that child elements set for layout."], ["CanExecute", "Method/event on ICommand determining whether a bound control (like a Button) is currently enabled."], ["Data Binding", "Declarative connection syncing UI target properties with CLR/data source properties."], ["Delegate", "Type-safe C# function pointer object holding references to matching-signature methods."], ["Dependency Property", "WPF property system supporting styling, data binding, animation, inheritance, and change callbacks."], ["Dispatcher", "WPF message-pump object managing UI-thread ownership and marshaling background updates via Invoke/BeginInvoke."], ["Grand Central Dispatch (GCD)", "Apple concurrency runtime executing blocks across managed serial and concurrent queues."], ["INotifyPropertyChanged", "Interface raising PropertyChanged events so WPF UI controls refresh automatically on model updates."], ["Indexer", "C# class member allowing an object instance to be accessed using array brackets obj[index]."], ["jQuery", "Cross-browser JavaScript library simplifying DOM queries, event binding, and AJAX requests."], ["Logical vs Visual Tree", "Logical tree reflects XAML element structure; Visual tree expands control templates down to rendered shapes."], ["Markup Extension", "Braced XAML expression ({Binding ...}, {StaticResource ...}) evaluating values dynamically at parse/runtime."], ["Routed Event", "WPF event traveling down (Tunneling/Preview) or up (Bubbling) the element tree."], ["Task vs Thread", "Task represents a higher-level async operation scheduled on the ThreadPool supporting await and continuations."], ["XBAP (XAML Browser App)", "Sandboxed WPF application hosted inside a browser with restricted isolated storage."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

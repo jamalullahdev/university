@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS501 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,8 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs501/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
   <script>
     const terms = [["Amdahl's Law", "Speedup bound showing overall system gain is limited by the unimproved fraction."], ["Booth's Algorithm", "Signed 2's-complement multiplication method scanning bit pairs to reduce additions."], ["CPI (Cycles Per Instruction)", "Average clock cycles needed per executed machine instruction."], ["Data Forwarding (Bypassing)", "Pipeline hardware path feeding ALU outputs directly to the next dependent instruction without waiting for write-back."], ["Direct-Mapped Cache", "Simple cache scheme mapping each memory block to exactly one fixed line (Block mod NumLines)."], ["DMA (Direct Memory Access)", "Hardware controller transferring bulk data blocks directly between I/O devices and RAM without continuous CPU involvement."], ["FALCON-A", "16-bit RISC teaching processor architecture with general registers and load-store design."], ["Microprogrammed Control", "Control unit generating datapath signals by stepping through microinstructions stored in Control Memory."], ["Pipeline Hazard", "Condition preventing the next instruction from executing cleanly in its clock slot (Structural, Data, or Control)."], ["RAID", "Redundant Array of Independent Disks combining multiple drives for striping performance and/or parity fault tolerance."], ["RISC vs CISC", "RISC uses uniform fixed instructions and load-store access; CISC provides complex variable instructions."], ["RTL (Register Transfer Language)", "Symbolic notation describing micro-operations transferring data between hardware registers per clock."], ["Set-Associative Cache", "Hybrid cache grouping lines into sets, letting each block map into any way inside its assigned set."], ["SRC (Simple RISC Computer)", "32-bit 32-register load-store reference processor used in CS501 datapath design."], ["TLB (Translation Lookaside Buffer)", "Fast associative hardware cache accelerating virtual-to-physical page address translation."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

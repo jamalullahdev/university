@@ -380,44 +380,14 @@ window.CS501_MCQS = [
 window.CS501_SUBJS = [
   {
     "p": 1,
-    "q": "Q : eLEBORATE PRE-FATCHING CONCEPT?",
+    "q": "eLEBORATE PRE-FATCHING CONCEPT?",
     "a": "Q : Write RTL functions and there was a rb +rc instruction. Q : how we speed-up a computer? Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field? nd",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Q : how we speed-up a computer?",
+    "q": "how we speed-up a computer?",
     "a": "Q : Write execution time of an instruction(there was a description too) Q : Types of instructions Q : How you represent register data field? nd",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which instruction is used to store register to memory using relative address?",
-    "a": "ld instruction ldr instruction lar instruction str instruction",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "When exceptions must be disabled?",
-    "a": "How machine check exceptions are generated?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What attributes should a device have in order to be qualified as a master device?",
-    "a": "(2) Answer:- Rep 11. What functions are provided by a typical memory cell? (2) Answer:- Rep 12.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What functions are provided by a typical memory cell?",
-    "a": "(2) Answer:- Rep 12. What is format of 2-address instruction set? (2) Answer:- CS501- Advanced Computer Architecture",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is format of 2-address instruction set?",
-    "a": "(2) Answer:- CS501- Advanced Computer Architecture Final term Spring 2011 1. Where is TCP/IP is used. Answer:- Rep 2. Usage of DMA",
     "verified": true
   },
   {
@@ -428,50 +398,122 @@ window.CS501_SUBJS = [
   },
   {
     "p": 3,
-    "q": "Question: what is nested interrupt?",
+    "q": "what is nested interrupt?",
     "a": "A system of interrupts that allows an interrupt handler to be interrupted is known as nested interrupts.",
     "verified": true
   },
   {
     "p": 3,
-    "q": "Question: What is an interrupt mask?",
+    "q": "What is an interrupt mask?",
     "a": "A collection of all I/O device interrupt enable bits is known as as a bit vector or Interrupt Mask.",
     "verified": true
   },
   {
     "p": 3,
-    "q": "Question: What is Programmed I/O?",
+    "q": "What is Programmed I/O?",
     "a": "Programmed I/O is used with devices that preform operations that take many instruction execution times and do not deliver or demand quantities of data larger than 1 word in a high-speed burst. Printers would fall into this category.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Question: Which one is better CISC or RISC?",
+    "q": "Which one is better CISC or RISC?",
     "a": "RISC is comparatively better than CISC as it has reduced instruction sets. That is why it is used more now a days in computer systems.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Question: Why CISC processors are faster in execution as compared to RISC?",
+    "q": "Why CISC processors are faster in execution as compared to RISC?",
     "a": "RISC architecture optimizes each of these instructions so that it can be carried out very rapidly, usually within a single clock cycle. CISC architecture can be very powerful, allowing for complicated and flexible ways of calculating such elements as memory addresses. All this complexity, however, usually requires many clock cycles to execute each instruction. So, RISC architecture is faster in execution.",
     "verified": true
   },
   {
-    "p": 4,
-    "q": "Which type of instructions enables mathematical computations?",
-    "a": "Arithmetic Control Data transfer Floating point",
+    "p": 1,
+    "q": "Define and explain Amdahl's Law in CS501 (Advanced Computer Architecture).",
+    "a": "Speedup bound showing overall system gain is limited by the unimproved fraction. (Official CS501 syllabus concept).",
     "verified": true
   },
   {
-    "p": 1,
-    "q": "Define 64K x 1 static RAM chip?",
-    "a": "Answer 50. Differentiate b/w RISC n CISC according to their instruction size and hardware, software? 5 marks. Answer CISC RISC Emphasis on hardware",
+    "p": 2,
+    "q": "Define and explain Booth's Algorithm in CS501 (Advanced Computer Architecture).",
+    "a": "Signed 2's-complement multiplication method scanning bit pairs to reduce additions. (Official CS501 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "How many drives do you need a minimum to form RAID 0?",
-    "a": "Only 1 Minimum 2 Maximum 2 M. Answer Minimum 2",
+    "q": "Define and explain CPI (Cycles Per Instruction) in CS501 (Advanced Computer Architecture).",
+    "a": "Average clock cycles needed per executed machine instruction. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Data Forwarding (Bypassing) in CS501 (Advanced Computer Architecture).",
+    "a": "Pipeline hardware path feeding ALU outputs directly to the next dependent instruction without waiting for write-back. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Direct-Mapped Cache in CS501 (Advanced Computer Architecture).",
+    "a": "Simple cache scheme mapping each memory block to exactly one fixed line (Block mod NumLines). (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain DMA (Direct Memory Access) in CS501 (Advanced Computer Architecture).",
+    "a": "Hardware controller transferring bulk data blocks directly between I/O devices and RAM without continuous CPU involvement. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain FALCON-A in CS501 (Advanced Computer Architecture).",
+    "a": "16-bit RISC teaching processor architecture with general registers and load-store design. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Microprogrammed Control in CS501 (Advanced Computer Architecture).",
+    "a": "Control unit generating datapath signals by stepping through microinstructions stored in Control Memory. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Pipeline Hazard in CS501 (Advanced Computer Architecture).",
+    "a": "Condition preventing the next instruction from executing cleanly in its clock slot (Structural, Data, or Control). (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain RAID in CS501 (Advanced Computer Architecture).",
+    "a": "Redundant Array of Independent Disks combining multiple drives for striping performance and/or parity fault tolerance. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain RISC vs CISC in CS501 (Advanced Computer Architecture).",
+    "a": "RISC uses uniform fixed instructions and load-store access; CISC provides complex variable instructions. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain RTL (Register Transfer Language) in CS501 (Advanced Computer Architecture).",
+    "a": "Symbolic notation describing micro-operations transferring data between hardware registers per clock. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Set-Associative Cache in CS501 (Advanced Computer Architecture).",
+    "a": "Hybrid cache grouping lines into sets, letting each block map into any way inside its assigned set. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain SRC (Simple RISC Computer) in CS501 (Advanced Computer Architecture).",
+    "a": "32-bit 32-register load-store reference processor used in CS501 datapath design. (Official CS501 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain TLB (Translation Lookaside Buffer) in CS501 (Advanced Computer Architecture).",
+    "a": "Fast associative hardware cache accelerating virtual-to-physical page address translation. (Official CS501 syllabus concept).",
     "verified": true
   }
 ];

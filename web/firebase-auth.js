@@ -1,4 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -7,10 +7,11 @@ import {
   sendPasswordResetEmail,
   updateProfile,
   onAuthStateChanged,
-  signOut
+  signOut,
+  deleteUser
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig = {
+export const firebaseConfig = {
   projectId: "vu-prephub",
   appId: "1:266443019906:web:47ca38f6c71e6962cfc69b",
   storageBucket: "vu-prephub.firebasestorage.app",
@@ -20,26 +21,46 @@ const firebaseConfig = {
   measurementId: "G-LXCWJGWHZ1"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const auth = getAuth(app);
 
-// Single-Session / Anti-Multiple-Login Guard
-const TAB_ID = sessionStorage.getItem("vu_tab_id") || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
-sessionStorage.setItem("vu_tab_id", TAB_ID);
-const SESSION_KEY = "vu_active_session";
-const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("vu_prephub_session") : null;
+const UI_SESSION_KEY = "vu_ui_session";
 
-function claimSingleSession(uid) {
-  const payload = { uid, tabId: TAB_ID, ts: Date.now() };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-  if (bc) bc.postMessage({ type: "SESSION_CLAIMED", ...payload });
+export function getUiSession() {
+  try {
+    const raw = sessionStorage.getItem(UI_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.uid || !parsed.email) return null;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
 }
 
-function validateEmail(email) {
+export function setUiSession(user) {
+  if (!user) return clearUiSession();
+  try {
+    sessionStorage.setItem(UI_SESSION_KEY, JSON.stringify({
+      uid: user.uid,
+      email: user.email || "",
+      displayName: user.displayName || "",
+      emailVerified: Boolean(user.emailVerified),
+      ts: Date.now()
+    }));
+  } catch (_) {}
+}
+
+export function clearUiSession() {
+  try { sessionStorage.removeItem(UI_SESSION_KEY); } catch (_) {}
+  try { localStorage.removeItem("vu_active_session"); } catch (_) {}
+}
+
+export function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 120;
 }
 
-function validatePassword(pw, isSignup) {
+export function validatePassword(pw, isSignup) {
   if (!pw || pw.length < (isSignup ? 8 : 6)) {
     return isSignup ? "Password must be at least 8 characters." : "Password must be at least 6 characters.";
   }
@@ -49,11 +70,58 @@ function validatePassword(pw, isSignup) {
   return null;
 }
 
-function validateName(name) {
+export function validateName(name) {
   if (!name || name.length < 2 || name.length > 50 || /[<>]/.test(name)) {
     return "Enter a valid full name (2–50 characters, no < or >).";
   }
   return null;
+}
+
+export async function signInUser(email, password) {
+  const cred = await signInWithEmailAndPassword(auth, email, password);
+  setUiSession(cred.user);
+  return cred.user;
+}
+
+export async function signUpUser(name, email, password) {
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  if (name) await updateProfile(cred.user, { displayName: name });
+  setUiSession(cred.user);
+  await sendEmailVerification(cred.user);
+  return cred.user;
+}
+
+export async function sendReset(email) {
+  await sendPasswordResetEmail(auth, email);
+}
+
+let isSigningOut = false;
+
+export async function signOutUser() {
+  isSigningOut = true;
+  clearUiSession();
+  await signOut(auth);
+}
+
+export async function resendVerification() {
+  if (!auth.currentUser) throw new Error("Not signed in.");
+  await sendEmailVerification(auth.currentUser);
+}
+
+export async function deleteCurrentAccount() {
+  if (!auth.currentUser) throw new Error("Not signed in.");
+  await deleteUser(auth.currentUser);
+  clearUiSession();
+  localStorage.clear();
+  sessionStorage.clear();
+}
+
+export function onAuth(callback) {
+  return onAuthStateChanged(auth, user => {
+    if (user) setUiSession(user);
+    else clearUiSession();
+    callback(user);
+  });
 }
 
 function ensureModal() {
@@ -99,7 +167,8 @@ function ensureModal() {
           <button type="button" class="btn btn-outline" id="authResendBtn" style="display:none;">Resend Verification Email</button>
           <button type="button" class="btn" id="authSignOutBtn">Sign Out</button>
         </div>
-        <a class="btn btn-outline" href="/login" style="width:100%; justify-content:center; margin-top:10px;">3-Step Enrollment &amp; Courses</a>
+        <a class="btn btn-outline" href="/dashboard" style="width:100%; justify-content:center; margin-top:10px;">Study Dashboard</a>
+        <a class="btn btn-outline" href="/login?step=2" style="width:100%; justify-content:center; margin-top:8px;">Manage / Add Subjects (+PKR 200)</a>
       </div>
     </div>
   `;
@@ -156,7 +225,7 @@ function ensureModal() {
   formEl.addEventListener("submit", async e => {
     e.preventDefault();
     const now = Date.now();
-    if (now - lastSubmitTs < 1500) {
+    if (now - lastSubmitTs < 1200) {
       showMsg("Please wait a moment before retrying.", false);
       return;
     }
@@ -166,45 +235,27 @@ function ensureModal() {
     const password = passInput.value;
     const name = document.getElementById("authName").value.trim();
 
-    if (!validateEmail(email)) {
-      showMsg("Please enter a valid email address.", false);
-      return;
-    }
+    if (!validateEmail(email)) return showMsg("Please enter a valid email address.", false);
     if (mode === "signup") {
       const nameErr = validateName(name);
-      if (nameErr) { showMsg(nameErr, false); return; }
+      if (nameErr) return showMsg(nameErr, false);
     }
     if (mode !== "reset") {
       const pwErr = validatePassword(password, mode === "signup");
-      if (pwErr) { showMsg(pwErr, false); return; }
-    }
-
-    // Prevent concurrent login if another active session is open
-    if (mode === "signin" || mode === "signup") {
-      try {
-        const curSess = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-        if (curSess && curSess.tabId !== TAB_ID && (Date.now() - curSess.ts) < 300000 && auth.currentUser) {
-          showMsg("Another active session is already open in another tab. Sign out there first.", false);
-          return;
-        }
-      } catch (_) {}
+      if (pwErr) return showMsg(pwErr, false);
     }
 
     submitBtn.disabled = true;
     try {
       if (mode === "signup") {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        if (name) await updateProfile(cred.user, { displayName: name });
-        claimSingleSession(cred.user.uid);
-        await sendEmailVerification(cred.user);
+        await signUpUser(name, email, password);
         showMsg("Account created! Verification email sent to " + email + ".", true);
       } else if (mode === "signin") {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        claimSingleSession(cred.user.uid);
+        await signInUser(email, password);
         showMsg("Signed in successfully.", true);
-        setTimeout(() => wrap.classList.remove("open"), 700);
+        setTimeout(() => wrap.classList.remove("open"), 500);
       } else {
-        await sendPasswordResetEmail(auth, email);
+        await sendReset(email);
         showMsg("Password reset link sent to " + email + ".", true);
       }
     } catch (err) {
@@ -215,9 +266,8 @@ function ensureModal() {
   });
 
   document.getElementById("authResendBtn").addEventListener("click", async () => {
-    if (!auth.currentUser) return;
     try {
-      await sendEmailVerification(auth.currentUser);
+      await resendVerification();
       document.getElementById("authVerifyNote").textContent = "Verification email resent! Check your inbox/spam.";
     } catch (err) {
       document.getElementById("authVerifyNote").textContent = err.message;
@@ -225,42 +275,24 @@ function ensureModal() {
   });
 
   document.getElementById("authSignOutBtn").addEventListener("click", async () => {
-    isSigningOut = true;
-    localStorage.removeItem(SESSION_KEY);
-    await signOut(auth);
+    await signOutUser();
     wrap.classList.remove("open");
     if (window.__VU_REQUIRES_AUTH__) {
       window.location.replace("/login");
     }
   });
-
-  if (bc) {
-    bc.addEventListener("message", async ev => {
-      if (ev.data && ev.data.type === "SESSION_CLAIMED" && ev.data.tabId !== TAB_ID && auth.currentUser) {
-        await signOut(auth);
-      }
-    });
-  }
-  window.addEventListener("storage", async ev => {
-    if (ev.key === SESSION_KEY && ev.newValue && auth.currentUser) {
-      try {
-        const data = JSON.parse(ev.newValue);
-        if (data.tabId !== TAB_ID) await signOut(auth);
-      } catch (_) {}
-    }
-  });
 }
 
-let isSigningOut = false;
-
 function bindTopbar() {
+  if (!window.__VU_REQUIRES_AUTH__ && !document.getElementById("openAuthBtn")) return;
   ensureModal();
   const btn = document.getElementById("openAuthBtn");
   const modal = document.getElementById("vuAuthModal");
-  if (btn) {
+  if (btn && !btn.dataset.vuBound) {
+    btn.dataset.vuBound = "1";
     btn.addEventListener("click", () => modal.classList.add("open"));
   }
-  onAuthStateChanged(auth, user => {
+  onAuth(user => {
     const formEl = document.getElementById("vuAuthForm");
     const tabsEl = modal.querySelector(".auth-tabs");
     const boxEl = document.getElementById("authSignedInBox");
@@ -277,10 +309,10 @@ function bindTopbar() {
       boxEl.style.display = "block";
       document.getElementById("authUserEmail").textContent = user.email;
       if (user.emailVerified) {
-        verifyNote.textContent = "Email verified.";
+        verifyNote.textContent = "Email verified · Active semester session.";
         resendBtn.style.display = "none";
       } else {
-        verifyNote.textContent = "Email not verified yet — check your inbox for the verification link.";
+        verifyNote.textContent = "Email not verified yet — verify your inbox link to protect your account.";
         resendBtn.style.display = "inline-flex";
       }
     } else {
@@ -292,7 +324,7 @@ function bindTopbar() {
         if (shellEl) shellEl.style.display = "none";
         const loginUrl = "/login?next=" + encodeURIComponent(location.pathname + location.search);
         if (gateEl) {
-          gateEl.innerHTML = `<div class="vu-auth-gate-card"><div class="eyebrow">Student Access Required</div><h2>Sign In to Access This Course</h2><p>Create your account or sign in with your registered email to open study phases, mind maps, and exam simulators.</p><a class="btn" href="${loginUrl}" style="justify-content:center; width:100%;">Go to Sign In &rarr;</a></div>`;
+          gateEl.innerHTML = `<div class="vu-auth-gate-card"><div class="eyebrow">Student Access Required</div><h2>Sign In to Access This Course</h2><p>Create your account or sign in with your registered email to open study phases, mind maps, video sources, and exam simulators.</p><a class="btn" href="${loginUrl}" style="justify-content:center; width:100%;">Go to Sign In &rarr;</a></div>`;
         }
         window.location.replace(loginUrl);
       }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 4. Concurrency, Tasks &amp; Async</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -34,10 +34,11 @@
 <details class="topic-card" ><summary><span>Tasks &amp; Async/Await</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Task vs Thread, ContinueWith continuations</li><li>async/await non-blocking UI updates</li></ul></div></details>
 <details class="topic-card" ><summary><span>Parallel &amp; Thread Safety</span></summary><div class="topic-body"><ul style="margin:0 0 6px; padding-left:18px;"><li>Parallel.For / PLINQ data parallelism</li><li>ConcurrentBag / ConcurrentQueue collections</li></ul></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>How many ways or benefits of task?</strong><br/><span>1. Easy return value from thread. 2. Exception handling. 3. Continuation. Task.Run(()=&gt; Console.writeline (&quot;Foo&quot;)); New Thread (()=&gt; Console.writeline (&quot;Foo&quot;)).Start(); Task task= Task.Run (()=&gt;</span></li><li><strong>What is result of this code?</strong><br/><span>Var tcs = new taskcompletionsource&lt;int&gt;(); New Thread (()=&gt;{ Thread.Sleep(5000); tcs.setresult(42); INSTITUTE }).Start(); Task&lt;int&gt; task = tcs.Task;</span></li><li><strong>How CPU bound Synchronization task?</strong><br/><span>{ INSTITUTE Return Parallelenumerable.Range(start, count).Count(n =&gt; Enumerable.Range(2,(int)Math.Sqrt(n) - 1).All(i =&gt; n % i&gt; 0)); }</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Cancellation by using task?</strong><br/><span>Var cancelsource= new cancellationtokensource(); Task.Delay (5000).continuewith(ant =&gt; cancelsource.Cancel());</span></li><li><strong>Define parallelism with an example?</strong><br/><span>Public static void Invoke(params Action[] actions);Parallel.Invoke( ()=&gt; new webclient().downloadfile(&quot; &quot;lp.html&quot;),() =&gt; new webclient().downloadfile (&quot; &quot;jaoo.html&quot;));</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phase3">&larr; Phase 3</a><a class="btn" href="/courses/cs411/phase5">Next: Phase 5 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
 </body>
 </html>

@@ -515,129 +515,39 @@ window.ENG101_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "What will it take to implement your course of action?",
-    "a": "Cost of implementation. Is your idea/product desirable? Method Revision Checklist 10) Sentence fragments A sentence fragment is a group of words that resembles a sentence. It will start with a capital letter and have ending punctuation; however, it is neither an independent clause nor a complete idea.",
-    "verified": true
-  },
-  {
     "p": 1,
-    "q": "Which one of these means 'polite in an extreme way’?",
-    "a": "Which one of these means 'a useless person’?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many steps a Planning report has?",
-    "a": "How can we make visual aids easy to understand?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Were----- you still working at 7pm last night?",
-    "a": "At 8.30am today I ---was-------- driving to work. 4. We ---------were---- sleeping at 11pm. 5. Why ---is--------- he having lunch at 4pm? 6. I met John in town yesterday. He was shopping (shop). 7. Mary was waiting (wait) for me when I arrived. 8. ----Was he having-------(have) a shower when I called? 9. I did not know (not/know) what to say when he asked that.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is effective sentence?",
-    "a": "Effective sentence are three elements which makes for effectiveness in sentence. (1) Unity (2) Coherence (3) Emphasis What is unity? A good sentence has unity it must express one. Main idea",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What are Sentence fragments?",
-    "a": "We said that a sentence is a group of words that must contain a subject and a verb It must express one complete thought. How many steps involves in fragments sentence? Four steps 1) Dependent word fragments 2) Ing and to fragments",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How many steps involves in fragments sentence?",
-    "a": "Four steps 1) Dependent word fragments 2) Ing and to fragments 3) Added Detail fragments 4) Missing subject fragments What are dependent word fragments? Some fragments contain a subject and a verb but they do not express a",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What is missing subject fragments?",
-    "a": "Some group is fragments. Because while they do have a verb they lack a subject. Topic 25 Eng101 How many type of run on sentence? There are two kinds of run on sentence",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How many elements of written paragraph?",
-    "a": "A well written paragraph has 5 elements (1) A topic sentence (2) Supporting sentence (3) A concluding sentence (4) Unity (5) Coherence Topic 32 eng101",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Getting Ideas?",
-    "a": "Primarily from reading, talking to people, listening to talk shows, TV programs on current issues etc. What is Brainstorming? Brainstorming combines a relaxed, informal approach to problem solving with lateral thinking. It encourages people to come up with thoughts and ideas that can, at first, seem a bit crazy. Some of these ideas can be crafted into original, creative solutions to a problem, while others can spark even more ideas.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What would you do if your best friend stole something from you?",
-    "a": "FINAL TERM of 9 FOR MORE PAPERS | LOGON TO FOR MORE PAPERS | LOGON TO",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one of these means 'to express’?",
-    "a": "FINAL TERM of 9 FOR MORE PAPERS | LOGON TO FOR MORE PAPERS | LOGON TO",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Question: What is scanning?",
-    "a": "Scanning means reading a text quickly in order to look for a specific p iece of information e.g.,looking for a particular number in a telephone directory is scanning for information. Question: Which factors show that your reading comprehension is not good? Answer: Reading speed and comprehension are related. If you are not an experienced reader then reading faster can make your comprehention slow. Moreover,",
+    "q": "What is scanning?",
+    "a": "Scanning means reading a text quickly in order to look for a specific piece of information e.g.,looking for a particular number in a telephone directory is scanning for information.",
     "verified": true
   },
   {
     "p": 2,
-    "q": "Question: Which factors show that your reading comprehension is not good?",
+    "q": "Which factors show that your reading comprehension is not good?",
     "a": "Reading speed and comprehension are related. If you are not an experienced reader then reading faster can make your comprehention slow. Moreover, vocalisation i.e., reading words aloud can also make you comprehend less. is Questio n: What is",
     "verified": true
   },
   {
     "p": 2,
-    "q": "Question: What is a synonym?",
-    "a": "Synonym is a word having similar meaning. Question: What is an obsolete? Answer: Obsolete is a word that is no longer in use. Question: How many phonemes are there in English? Answer:",
+    "q": "What is a synonym?",
+    "a": "Synonym is a word having similar meaning.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Question: What is an obsolete?",
-    "a": "Obsolete is a word that is no longer in use. Question: How many phonemes are there in English? Answer: In English 44 sounds of phonemes have been identified. Question: How many vowel phonemes are there in English language? Answer:",
+    "q": "What is an obsolete?",
+    "a": "Obsolete is a word that is no longer in use.",
     "verified": true
   },
   {
     "p": 1,
-    "q": "Question: How many phonemes are there in English?",
-    "a": "In English 44 sounds of phonemes have been identified. Question: How many vowel phonemes are there in English language? Answer: There are 20 vowel phonemes in English language. Question: What are references? Answer:",
+    "q": "How many phonemes are there in English?",
+    "a": "In English 44 sounds of phonemes have been identified.",
     "verified": true
   },
   {
     "p": 1,
     "q": "Define Suffix with examples Type of sentence?",
     "a": "PREPARED BY For any query feel free to ask Define tense used in grammar Name any three types of dictionaries briefly principle of notes taking. Provide Connective Signify time and addition. Give five example of each what is your approach toward a life.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "WHAT IS A PURPOSE OF A TABLE IN A TEXT?",
-    "a": "PREPARED BY For any query feel free to ask",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "HOW CAN WE PREPARE AN OUTLINE FOR AN ESSAY?",
-    "a": "TAKING NOTES? GIVE YOUR OWN VIEW WITH SOME EXAMPLES.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Writing paragraph on SHOULD LANGUAGE INSTRUCTIONS BEGIN at Nursery level?",
-    "a": "130 words Feb 16, 2011 what is Adverb explain with an example write paragraph when you are young \"terrify moment\" 100-130 active voice passive voice unity in text it is true that rich countries didn't gave right to poor countries explain 100-130 words what is reference book?",
     "verified": true
   },
   {
@@ -654,14 +564,92 @@ window.ENG101_SUBJS = [
   },
   {
     "p": 1,
-    "q": "What would you do if you left something in a locked building?",
-    "a": "OR What would you do if your best friend stole something from you?",
+    "q": "Define and explain Affix (Prefix / Suffix) in ENG101 (English Comprehension).",
+    "a": "Bound morpheme attached before (prefix) or after (suffix) a root to alter meaning or part of speech. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Cloze Procedure in ENG101 (English Comprehension).",
+    "a": "Comprehension exercise where words are systematically omitted so readers infer meaning from context. (Official ENG101 syllabus concept).",
     "verified": true
   },
   {
     "p": 3,
-    "q": "What should a government do for a country to become successful?",
-    "a": "How does a comma splice differ from fused sentence?",
+    "q": "Define and explain Coherence in ENG101 (English Comprehension).",
+    "a": "Logical flow tying sentences and paragraphs smoothly via transitions and repeated key ideas. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Comma Splice in ENG101 (English Comprehension).",
+    "a": "Punctuation error joining two independent clauses with only a comma instead of a conjunction or semicolon. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Context Clue in ENG101 (English Comprehension).",
+    "a": "Surrounding definition, contrast, or example hints revealing an unfamiliar word's meaning. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Dangling Modifier in ENG101 (English Comprehension).",
+    "a": "Introductory phrase lacking a clear logical subject right after it in the main clause. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Fact vs Opinion in ENG101 (English Comprehension).",
+    "a": "Fact is objectively verifiable via evidence; opinion expresses judgment, belief, or value. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Inference in ENG101 (English Comprehension).",
+    "a": "Logical conclusion drawn by combining stated clues in a text with reasoned background knowledge. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Main Idea in ENG101 (English Comprehension).",
+    "a": "Central unifying point the author wants the reader to take away from a paragraph or passage. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Paraphrasing in ENG101 (English Comprehension).",
+    "a": "Rewriting a source passage in fresh wording and sentence structure while keeping its complete meaning. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Scanning vs Skimming in ENG101 (English Comprehension).",
+    "a": "Scanning hunts rapidly for a specific name/date/fact; skimming reads quickly to capture overall gist. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Sentence Fragment in ENG101 (English Comprehension).",
+    "a": "Incomplete word group missing a subject, finite verb, or independent clause. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Summary Writing in ENG101 (English Comprehension).",
+    "a": "Condensing only the essential main points of a text concisely without personal opinion. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Topic Sentence in ENG101 (English Comprehension).",
+    "a": "Key sentence stating the controlling subject and focus of a paragraph. (Official ENG101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Unity in ENG101 (English Comprehension).",
+    "a": "Paragraph quality where every supporting sentence contributes directly to a single topic sentence. (Official ENG101 syllabus concept).",
     "verified": true
   }
 ];

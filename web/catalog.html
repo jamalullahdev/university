@@ -8,7 +8,7 @@
   <title>VU PrepHub — 18 VU Courses Catalog</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=9" />
+  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
 </head>
@@ -35,12 +35,13 @@
 
   <div id="lpFooterHost"></div>
 
-  <script src="/public-chrome.js?v=9"></script>
-  <script src="/courses-meta.js?v=9"></script>
+  <script src="/public-chrome.js?v=11"></script>
+  <script src="/courses-meta.js?v=11"></script>
   <script>
     let activeTrack = 'all';
     const grid = document.getElementById('catGrid');
     const inp = document.getElementById('catSearch');
+    const isSignedInHint = Boolean(sessionStorage.getItem('vu_ui_session'));
 
     function render() {
       const q = inp.value.trim().toLowerCase();
@@ -51,6 +52,9 @@
           const card = document.createElement('div');
           card.className = 'lp-card';
           card.style.padding = '18px 20px';
+          const actions = isSignedInHint
+            ? `<a class="lp-open-pill" href="${x.phases}">Mind Map &rarr;</a><a class="lp-open-pill" href="${x.sources}">Videos &amp; Notes</a><a class="lp-open-pill" href="${x.exam}">Exam Bank</a>`
+            : `<a class="lp-open-pill" href="/login?next=${encodeURIComponent(x.phases)}">Enroll / Unlock &rarr;</a><a class="lp-open-pill" href="/pricing">Pricing</a>`;
           card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
               <div>
@@ -58,10 +62,7 @@
                 <strong style="font-size:1rem;">${x.t}</strong>
                 <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${x.s}</div>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a class="lp-open-pill" href="${x.phases}">Mind Map &rarr;</a>
-                <a class="lp-open-pill" href="${x.exam}">Exam Bank</a>
-              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">${actions}</div>
             </div>`;
           grid.appendChild(card);
         });

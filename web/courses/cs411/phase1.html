@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 1. Events &amp; C# Fundamentals</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -36,10 +36,11 @@
 <details class="topic-card"><summary><span>Concept Focus: Visual tree is empty until the dialog</span></summary><div class="topic-body"><p style="margin:0;">Visual tree is empty until the dialog box is rendered. Navigating either can be done in instance methods of the elements themselves e.g. visual class has protected members VisualParent, VisualChildrenCount, and GetVisualChild. Frameworkelement and frameworkcontentelement have Parent property and LogicalChildren property.</p></div></details>
 <details class="topic-card"><summary><span>Concept Focus: We are setting the FontSize property by</span></summary><div class="topic-body"><p style="margin:0;">We are setting the FontSize property by unrelated class TextElement. We could also have used TextBlock but TextElement.FontSizeProperty is a separate DependencyProperty field from Control.FontSizeProperty.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>What are Default Values of These?</strong><br/><span>Max Height 2. Min Height 3. Max Width 4. Min Width Ans. Min=0 and Max=Infinity by default. All frameworkelements have Height and Width properties of type double.</span></li><li><strong>How matrix transform is work like translate transform and give example?</strong><br/><span>Ans. Translate Transform has X — Amount to move horizontally (default value = 0), Y — Amount to move vertically (default value = 0). It has no effect as a layout transform. Matrix Transform has a single Matrix property (of type System.Windows.Media.Matrix)</span></li><li><strong>Syntax of CDATA Section?</strong><br/><span>Ans. &lt;x:Code&gt; &lt;![CDATA[ Void button_Click(object sender, routedeventargs e) { This.Close(); } ]]&gt;</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Syntax of CDATA Section?</strong><br/><span>Ans. &lt;x:Code&gt; &lt;![CDATA[ Void button_Click(object sender, routedeventargs e) { This.Close(); } ]]&gt;</span></li><li><strong>For which class WPF are derived?</strong><br/><span>Ans. using System.Windows; 39 Why C# let us Develop devices resulation independent graphics? Ans. C# enable us to develop device independent graphics so that same application/ GUI have same aspect ratio and appearance on all kind of displays. e.g. Windows…</span></li><li><strong>Choose selected data items i.e target items just like last 7 days pictures?</strong><br/><span>Filtering gives a property Filter of type Predicate¡Object¿. Its null by default e.g. Show onlyphotos from last 7 days.</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phases">&larr; Mind Map</a><a class="btn" href="/courses/cs411/phase2">Next: Phase 2 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
 </body>
 </html>

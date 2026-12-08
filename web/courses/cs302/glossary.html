@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS302 Glossary (15 Terms)</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -20,7 +20,8 @@
     <div id="glList"></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs302/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
   <script>
     const terms = [["BCD (Binary Coded Decimal)", "Code representing each decimal digit 0–9 as a distinct 4-bit binary nibble (0000–1001)."], ["Combinational Circuit", "Logic circuit whose outputs depend strictly on present inputs without memory elements."], ["DeMorgan's Theorem", "Equivalence identities: complement of a product equals sum of complements, and vice versa."], ["Flip-Flop", "Edge-triggered bistable sequential element capable of storing 1 bit of binary state."], ["Full Adder", "Combinational circuit adding two input bits plus Carry-In to produce Sum and Carry-Out."], ["Gray Code", "Unweighted binary code where consecutive values differ in exactly one bit position."], ["Johnson Counter", "Shift register counter feeding inverted Q_last back to D_first, yielding 2n unique states."], ["Karnaugh Map (K-Map)", "Visual Gray-ordered grid used to minimize Boolean SOP or POS expressions systematically."], ["Multiplexer (MUX)", "Combinational selector routing one of 2^n input data lines to a single output using n select lines."], ["Race / Invalid State", "Undefined output condition occurring when both S=1 and R=1 simultaneously in an S-R latch."], ["Sequential Circuit", "Circuit whose output depends on current inputs AND stored past state via flip-flops."], ["Shift Register", "Chain of flip-flops moving stored bits left or right on each clock edge."], ["Successive-Approximation ADC", "Fast analog-to-digital converter using binary search via a comparator and internal DAC."], ["Synchronous Counter", "Counter where every flip-flop shares the same common clock edge to eliminate ripple delay."], ["Universal Gate", "NAND or NOR gate capable of implementing any arbitrary Boolean function alone."]];
     const gl = document.getElementById('glList'), gi = document.getElementById('glSearch'), gc = document.getElementById('glCount');

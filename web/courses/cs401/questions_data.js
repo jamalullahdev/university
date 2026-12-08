@@ -1849,50 +1849,8 @@ window.CS401_MCQS = [
 window.CS401_SUBJS = [
   {
     "p": 0,
-    "q": "When two devices in the system want to use the same IRQ line then what will happen?",
-    "a": "An IRQ Conflict (verified from CS401 Assembly Language handouts).",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which flags are NOT used for mathematical operations ?",
-    "a": "Direction, Interrupt and Trap flag. (verified from CS401 Assembly Language handouts).",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "In programmable interrupt controller, which of the following ports is referred as a control port?",
     "a": "20 (verified from CS401 Assembly Language handouts).",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following interrupt is of highest priority interrupt?",
-    "a": "Select correct option: Key board interrupt Timer interrupt INT 2 INT 3",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Write down instructions for data movement and arithmetic operations in Motorola 68K Processor?",
-    "a": "5 Marks Answer:- Data Movement EXG D0, D2 MOVE.B (A1), (A2) MOVEA (2222).L, A4",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "How to create or Truncate File using INT 21 Service?",
-    "a": "INT 21 - CREATE OR TRUNCATE FILE AH = 3Ch CX = file attributes DS:DX -> ASCIZ filename Return:",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What is speed of multitasking?",
-    "a": "When new threads are added, there is an obvious slowdown in the speed of multitasking. To improve that, We can change the timer interrupt frequency. The following can be used to set to an approximately 1ms interval.",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What is the function of ES and DS in video mode?",
-    "a": "Both DS and ES can be used to access the video memory. However we commonly keep DS for accessing our data, and load ES with the segment of video memory.",
     "verified": true
   },
   {
@@ -1903,20 +1861,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "What do you mean by calling conventions?",
-    "a": "To interface an assembly routine with a high level language program means to be able to call functions back and forth. And to be able to do so requires knowledge of certain behavior of the HLL when calling functions. This behavior of calling functions is called the calling conventions of the language. Two prevalent calling conventions are the C calling convention and the Pascal calling convention.",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "Write an assembly language program for drawing a line in graphic mode of video service?",
     "a": "; draw line in graphics mode [org 0x0100] mov ax, 0x000D ; set 320x200 graphics mode int 0x10 ; bios video services",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What is CALL instruction work?",
-    "a": "CALL takes a label as argument and execution starts from that label, until the RET instruction is encountered and it takes execution back to the instruction following the CALL. The RET works regardless of the CALL and the CALL works regardless of the RET.",
     "verified": true
   },
   {
@@ -1927,104 +1873,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "What does descriptor 1st 16 bit tell?",
-    "a": "List down any three common video services for INT 10 used in text mode. Answer:- rep",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which instruction makes trap flag zero? If there is not any then how we make it zero?",
-    "a": "(5 marks) Answer:- There is no instruction to set or clear the trap flag like there are instructions for the interrupt and direction flags. We use two special instructions PUSHF and POPF to push and pop the flag from the stack. We use PUSHF to place flags on the stack, change TF in this image on the stack and then reload into the flags register with POPF.",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following interrupt is used for Arithmetic overflow?",
-    "a": "a. INT 1 b. INT 2 c. INT 3 d. INT 4",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following pins of the parallel port connector are grounded?",
-    "a": "a. 10-18 b. 18-25 c. 25-32 d. 32-39",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is connected to serial port COM 2?",
-    "a": "a. IRQ 0 b. IRQ 1 c. IRQ 2 d. IRQ 3",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is used by the parallel port?",
-    "a": "a. IRQ 4 b. IRQ 5 c. IRQ 6 d. IRQ 7",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is the destination register in IN instruction?",
-    "a": "a. AL or AX b. BL or BX c. CL or CX d. DL or DX",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following are required for thread entry?",
-    "a": "a. CS and DS b. CS and IP c. IP and general purpose registers d. SS and SP",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "The time interval between two timer tick is?",
     "a": "a. 40 ms b. 45 ms c. 50 ms d. 55 ms",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following flag can be used for mathematical operations?",
-    "a": "a. Direction Flag b. Carry Flag c. Trap Flag d. Interrupt Flag",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following arranges jobs in a sequence in order to be executed?",
-    "a": "a. Process control block b. Arranger c. Control unit d. Scheduler",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following flags cannot be cleared using an assembly instruction?",
-    "a": "a. Trap flag b. Interrupt flag c. Direction flag d. Carry flag",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is the highest priority interrupt?",
-    "a": "a. INT3 b. INT2 c. INT1 d. INT0",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following interrupts is used for maintaining the system time?",
-    "a": "a. INT 0 b. INT 1 c. INT 8 d. INT 10",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is used for exporting parallel port services?",
-    "a": "a. INT 17 b. INT 16 c. INT 15 d. INT 8",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following instruction selects memory address space?",
-    "a": "a. MOV b. DEC c. IN d. ADD",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following interrupts is non maskable interrupt?",
-    "a": "a. INT 0 b. INT 1 c. INT 2 d. INT 3",
     "verified": true
   },
   {
@@ -2035,68 +1885,8 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "Which of the following instruction is used for reading a char from keyboard?",
-    "a": "a. out al, 0x60 b. in al, 0x60 c. out dx, al d. out dx, 0x378",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is the most commonly used port with printer?",
-    "a": "a. Serial Port b. USB port c. Parallel Port d. DVI Port",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is used for exporting keyboard services?",
-    "a": "a. INT 16 b. INT 11 c. INT 12 d. INT 8",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following interrupts is of highest priority interrupt?",
-    "a": "a. Key Board Interrupt b. Timer Interrupt c. INT 2 d. INT 3",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is a cascading interrupt?",
-    "a": "a. IRQ 0 b. IRQ 1 c. IRQ 2 d. IRQ 3",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "The output of programmable timer interval is connected to which line of the PIC?",
     "a": "a. IRQ 0 b. IRQ 1 c. IRQ 2 d. IRQ 3",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is used for Floppy disk drive?",
-    "a": "a. IRQ 4 b. IRQ 5 c. IRQ 6 d. IRQ 7",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is used for sound card or network card?",
-    "a": "a. IRQ 4 b. IRQ 5 c. IRQ 6 d. IRQ 7",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following IRQs is derived by a timer device?",
-    "a": "a. IRQ 0 b. IRQ 1 c. IRQ 2 d. IRQ 3",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following is the source register in OUT instruction?",
-    "a": "a. AL or AX b. BL or BX c. CL or CX d. DL or DX",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Why memory to memory move is not allow in 8088 processor architecture?",
-    "a": "42.following are three INT 13 Disk of Bios write services number against each service? 1 .get drive perameter .read disk sector .write disk sector",
     "verified": true
   },
   {
@@ -2107,110 +1897,20 @@ window.CS401_SUBJS = [
   },
   {
     "p": 0,
-    "q": "How to write disk sector using INT 13 service?",
-    "a": "INT 13 - DISK - WRITE DISK SECTOR(S) AH = 03h AL = number of sectors to write (must be nonzero) CH = low eight bits of cylinder number CL = sector number 1-63 (bits 0-5)",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "How to load program using INT21 service?",
-    "a": "INT 21 - LOAD AND/OR EXECUTE PROGRAM AH = 4Bh AL = type of load (0 = load and execute) DS:DX -> ASCIZ program name (must include extension) ES:BX -> parameter block",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Define extended ADD with carry?",
-    "a": "5 marks Answer:- The instruction is ADC or “add with carry.” Normal addition has two operands and the second operand is added to the firstoperand. However ADC has three operands. The third implied operand is the carry flag. The ADC instruction is specifically placed for extending the capability of ADD. Numbers of any size can be added using a proper combination of ADD and ADC. ADC first adds the carry flag to AX and then adds",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What are the ranges of addressable memory in protected mode?",
-    "a": ".96 Define Device drivers. Why device drivers are used when BIOS already have all available codes. write its need Answer:-",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What is the difference between little endian and big endian formats?",
-    "a": "Which format is used by the Intel 8088 microprocessor?",
-    "verified": true
-  },
-  {
-    "p": 0,
     "q": "How interrupt is generated..??",
-    "a": "Ans: 1 1 Search \" CS401 Short Lecture Series By Faisal Kaleem \" on Youtube. Thanks a Lot",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "How can we register a new thread??",
-    "a": "Ans: 1) by hooking a software interrupt. 2) With multitasking kernel using its exported services.",
+    "a": "1 1 Search \" CS401 Short Lecture Series By Faisal Kaleem \" on Youtube. Thanks a Lot",
     "verified": true
   },
   {
     "p": 0,
     "q": "How to switch in 32 bit mode..??",
-    "a": "Ans: just turn on the least significant bit of new register ( Control register 0) 32 register: 4 GB memory working of segment register: selector: select descriptor",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following jumps makes intra segment control possible?",
-    "a": " Short  Far  Long  Near",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which of the following used data segment by default?",
-    "a": " Base pointer  Base register  Stack pointer  Instruction pointer",
+    "a": "just turn on the least significant bit of new register ( Control register 0) 32 register: 4 GB memory working of segment register: selector: select descriptor",
     "verified": true
   },
   {
     "p": 0,
     "q": "In which of the following addressing both registers are not constant?",
-    "a": " Index +offset  Base+ Index  Base +offset  Base+ offset+ index ",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "When the control is transferred to a subroutine?",
-    "a": "After the arguments are pushed on the stack",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What the following piece of code does?",
-    "a": "Shl word [multiplicand], 1 Rcl word [multiplicand+2], 1 Extended Shift left",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What does the PUSH operation do?",
-    "a": "its copies the operand on the stack",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "Which would be the output of MOV AX, BL?",
-    "a": "Assembler will declare that this is an illegal instruction",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What makes CMP different from SUB?",
-    "a": "SUB is a destructive subtraction while CMP is a non- destructive subtraction. Both affect the flags.",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What is the content of stack pointer?",
-    "a": "Address of the top element of the stack",
-    "verified": true
-  },
-  {
-    "p": 0,
-    "q": "What makes db different from dw?",
-    "a": "dw occupies 16 bits and db occupies 8 bits",
+    "a": " Index +offset  Base+ Index  Base +offset  Base+ offset+ index",
     "verified": true
   }
 ];

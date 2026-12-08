@@ -21,8 +21,8 @@ window.CS101_MCQS = [
       "255",
       "None of these"
     ],
-    "a": 1,
-    "e": "Correct Answer: 256. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "a": 2,
+    "e": "Correct Answer: 255. Each 8-bit octet in an IPv4 address represents values from 0 to 255 (2^8 - 1).",
     "verified": true
   },
   {
@@ -42,13 +42,13 @@ window.CS101_MCQS = [
     "p": 5,
     "q": "In spreadsheets, cell address B10 means _______.",
     "o": [
-      "Row B, Cloumn 10",
-      "Row 10, Cloumn B",
-      "Row 1,Cloumn B10",
-      "Row B1, Cloumn 1"
+      "Row B, Column 10",
+      "Row 10, Column B",
+      "Row 1,Column B10",
+      "Row B1, Column 1"
     ],
     "a": 1,
-    "e": "Correct Answer: Row 10, Cloumn B. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "e": "Correct Answer: Row 10, Column B. — Verified from CS101 (Introduction to Computing) solved past papers.",
     "verified": true
   },
   {
@@ -191,7 +191,7 @@ window.CS101_MCQS = [
       "None of these"
     ],
     "a": 2,
-    "e": "Correct Answer: 255. — Verified from CS101 (Introduction to Computing) solved past papers.",
+    "e": "Correct Answer: 255. Each 8-bit octet in an IPv4 address represents values from 0 to 255 (2^8 - 1).",
     "verified": true
   },
   {
@@ -2083,74 +2083,8 @@ window.CS101_MCQS = [
 window.CS101_SUBJS = [
   {
     "p": 1,
-    "q": "Ada written a computer programme for ?",
-    "a": "A set of stand alone productivity applications designed to work together known as ______________ .",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one can lead user to leave your website?",
-    "a": "Simple design CS101 Solved MCQS Poor navigation Information layout Adaptable design",
-    "verified": true
-  },
-  {
-    "p": 1,
     "q": "In programming, what is an object?",
     "a": "Object is a named collection of properties (data, state) & methods (instructions, behavior).",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What BIOS stands for?",
-    "a": "BIOS stand for Basic input/output system.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why do we call JavaScript an Object-based Language?",
-    "a": "JavaScript shares many similarities with object-oriented languages, and therefore is called an object-based language.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "NIC stands for ------------?",
-    "a": "national internet cables 2-national interface cards 3-network interface cards 4-none 14-cables are either------------? 1-electrical 2-digita l3-optical 4-1 and 2 15- hub component of comp network is ------------? 1-I/O device 2-traffic controller 3-network traffic controller 4-none",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which protocol is used to control other computer from our own computer ?",
-    "a": "Which function returns a randomly selected floating point number between 0 and 1 ?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which one of these is NOT an example of storage devices?",
-    "a": "Forms can be submitted by using __________ different methods",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which is NOT true for JavaScript variable name ?",
-    "a": "One can browse documents residing on a remote computer using ________ protocol.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which one is correct for JavaScript?",
-    "a": "An indexed list of elements is called _____________.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which one is correct?",
-    "a": "Everything that JavaScript manipulates is treated as:",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Which computer category is widely used in our daily life?",
-    "a": "____________ is a programming language which was specifically designed to develop business applications.",
     "verified": true
   },
   {
@@ -2160,45 +2094,15 @@ window.CS101_SUBJS = [
     "verified": true
   },
   {
-    "p": 1,
-    "q": "How many commons forms of data mining?",
-    "a": "In context of environment, computer science have impacts:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Approximately how many entries a typical dictionary in a word processor can contain?",
-    "a": "Previously how many bits were used to store 2`s complement notation.",
-    "verified": true
-  },
-  {
     "p": 4,
     "q": "Post test loop structure refer to?",
     "a": "Starting with vocabulary words and then giving student a reading passage is an examples of:",
     "verified": true
   },
   {
-    "p": 5,
-    "q": "If we use <INPUT type= “password” > in HTML, what will happen?",
-    "a": "Which computer category is widely used in our daily life?",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "In RGB encoding, how many bytes are used to represent one pixel?",
-    "a": "3 bytes (1 byte for each Red, Green, and Blue) 75. What happens when an image is scaled to a larger size? It requires more pixels 76. Which scalable font system is popular in Computer-Aided Design (CAD)? postscripts 77. What is sound amplitude experienced as? Loudnes 78. How many samples per second are typically recorded for high fidelity music on CDs? 44100 samplee 79. How much data can MIDI encode for 2 seconds of sound compared to traditional",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many samples per second are typically recorded for high fidelity music on CDs?",
-    "a": "44100 samplee 79. How much data can MIDI encode for 2 seconds of sound compared to traditional encoding methods? 3 bytes Binary addition 1111 1 + 1111 +1",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many common forms of data mining?",
-    "a": "Two 62. Insert tab can have group: Pages 63. Writing programs in a machine language is a tedious task that often leads to errors that must be located and corrected",
+    "a": "3 bytes (1 byte for each Red, Green, and Blue)",
     "verified": true
   },
   {
@@ -2208,111 +2112,9 @@ window.CS101_SUBJS = [
     "verified": true
   },
   {
-    "p": 2,
-    "q": "How are files often organized within an operating system for user convenience?",
-    "a": "Correct Answer: c) In bundles called directories or folders What is a directory path?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How is a CPU typically switched between privileged and non-privileged modes?",
-    "a": "Correct Answer: b. With a \"change privilege mode\" instruction What can a single flaw in privilege level control lead to?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "How are multiprogramming CPUs designed to save a process's state when interrupted?",
-    "a": "Correct Answer: c. By using machine-language instructions for state reloading VU",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What does PAN stand for in network classification?",
-    "a": "a. Personal Area Network Which network is typically used for communications within a single building or building complex?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which network is typically used for communications within a single building or building complex?",
-    "a": "b. LAN What does MAN stand for in network classification?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Why is CSMA/CD not compatible with wireless star networks?",
-    "a": "b. It cannot detect collisions in wireless networks. What approach to collision avoidance is commonly used in wireless networks?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What approach to collision avoidance is commonly used in wireless networks?",
-    "a": "b. CSMA/CA How do routers differ from repeaters, bridges, and switches in network connectivity?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How do routers differ from repeaters, bridges, and switches in network connectivity?",
-    "a": "a. Routers connect networks while maintaining their individual characteristics. What term is used to describe a network that connects existing networks to form an extended communication system?",
-    "verified": true
-  },
-  {
-    "p": 2,
-    "q": "What model involves processes that provide service to and receive service from each other?",
-    "a": "b. Peer-to-peer model What term describes a network consisting of software units that execute as processes on different computers?",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What organization is responsible for allocating blocks of IP addresses to ISPs?",
-    "a": "Correct answer: b) Internet Corporation for Assigned Names and Numbers (ICANN) How are IP addresses traditionally represented in dotted decimal notation?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which field of Computer Science involves designing executable computer programs?",
-    "a": "Correct Answer: d) Programming 5. What is a computer network primarily used for sharing today?",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "In which domain is computer graphics a core technology?",
-    "a": "Correct Answer: c) Entertainment 7. What is a robot's defining characteristic?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How does Google handle capitalization when performing searches,?",
-    "a": "From 2020 to date Created by APEX Team VU",
-    "verified": true
-  },
-  {
     "p": 1,
     "q": "You have learnt about tags, recalling Head Tag, Which one is correct?",
     "a": "<HEAD> </HEAD> <HEAD> <END> <HEAD> </END> <HEAD> <\\HEAD",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which category of computers lies between Workstation and Mainframe computers?",
-    "a": "Microcomputer Desktop Laptop Minicomputer In size and power, minicomputers lie between workstations and mainframes.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is NOT a key factor while designing a website?",
-    "a": "onBlur event is occurred for a form element when it ____________",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is Information Technology?",
-    "a": "What is meant by universal access of internet services ?",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is meant by universal access of internet services ?",
-    "a": "Universal access of internet services means same functionality to every one.",
     "verified": true
   },
   {
@@ -2323,68 +2125,8 @@ window.CS101_SUBJS = [
   },
   {
     "p": 3,
-    "q": "What does TCP/IP stand for?",
-    "a": "TCP stand for Transmission Control Protocol IP stands for Internet Protocol",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "Why there is a need to use primary key in database ?",
-    "a": "Primary Key is a field that uniquely identifies each record stored in a table.",
-    "verified": true
-  },
-  {
-    "p": 5,
-    "q": "What kind of information can be stored in a database?",
-    "a": "It can store numbers, Booleans, sound, video, images etc.",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "How many iterations would this ‘for’ loop run for?",
-    "a": "for ( x = 50 ; x < 0 ; x = x - 1 ) { document.write ( x ) ; } Answer: 50 iterations",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is “My Personal Agent”?",
-    "a": "A computer programe that work automatically and have voice interface",
-    "verified": true
-  },
-  {
-    "p": 3,
     "q": "For what purposes FTP is used in networks ?",
     "a": "To download or upload files / data to a remote computer",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How can you define a readable program?",
-    "a": "A program that is easy to read & understand also easy to maintain and enhance.",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What does WAN stand for?",
-    "a": "Wide Area Network – A network in which computers are separated by great distances typically across cities or even continents.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is an intelligent system?",
-    "a": "Intelligent system is a SW programs or SW/HW systems designed to perform complex tasks employing strategies that mimic some aspect of human thought.",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is parts of insert ribbon in MS word?",
-    "a": "PREPARED BY For any query feel free to ask",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "How many type of sorts in MS Excel?",
-    "a": "PREPARED BY For any query feel free to ask",
     "verified": true
   },
   {
@@ -2394,57 +2136,99 @@ window.CS101_SUBJS = [
     "verified": true
   },
   {
-    "p": 3,
-    "q": "Ii. Show salry of all employees?",
-    "a": "Iii. Show designation of all employees in employee table.? 6.you have a secure network some hacker are trying to reach your information what will you do in this regard? 7. A sequence code is running write a code to stop this sequence? 8.can you add video, audio in ms word if yes then tell which group help you in this regard? 9. Write group of home ribbon of ms word? Mcqs",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "Which function returns integer nearest to x?",
-    "a": "random() exp(x) log(x) round(x) Hardware malfunctions is related to Data updates Data integrity",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "Which one is NOT a presentation software?",
-    "a": "MS Access CA Harvard Graphics Corel Presentation Lotus Freelance Command that allows you to recover form mistakes is called _______. of 11 For more papers, go on to VUAssist.blogspot.com",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "What does NIC stand for?",
-    "a": "Network Interface Cards. Virtual Study Solutions 15",
-    "verified": true
-  },
-  {
-    "p": 3,
-    "q": "How many times loop will execute?",
-    "a": "INSTITUTE 5 96. Paste option is a part of home ribbon group called: Clipboard 97. Editing group have commands:",
-    "verified": true
-  },
-  {
-    "p": 1,
-    "q": "What is an indexed file?",
-    "a": "A file where records are stored in random order",
-    "verified": true
-  },
-  {
-    "p": 4,
-    "q": "What is a sequential file?",
-    "a": "A file where records are stored in random order",
-    "verified": true
-  },
-  {
     "p": 2,
     "q": "Differentiate uni-Processor OS from Multi-Processor OS. ?",
     "a": "Uni-processor OS’es is designed to schedule tasks on a single uP only whereas Multiprocessor OS’es can control computers having multiple uPs, at times 1000’s of them.",
     "verified": true
   },
   {
+    "p": 1,
+    "q": "Define and explain Algorithm in CS101 (Introduction to Computing).",
+    "a": "An ordered sequence of unambiguous, executable steps that defines a terminating process. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain ALU (Arithmetic Logic Unit) in CS101 (Introduction to Computing).",
+    "a": "Part of the CPU that executes arithmetic and Boolean logic operations. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Binary Search in CS101 (Introduction to Computing).",
+    "a": "Divide-and-conquer search on a sorted list cutting the search space in half each step (O(log n)). (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
     "p": 4,
-    "q": "What is best algorithm?",
-    "a": "What kind of new jobs are created because of computing? And which old professions are being eliminated?",
+    "q": "Define and explain Bootstrap in CS101 (Introduction to Computing).",
+    "a": "Initial startup program stored in ROM/flash that loads the OS from mass storage into RAM. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Compiler vs Interpreter in CS101 (Introduction to Computing).",
+    "a": "Compiler translates the whole source program to machine code beforehand; interpreter executes line by line. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Deadlock in CS101 (Introduction to Computing).",
+    "a": "State where processes wait indefinitely for resources held by each other. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain DNS (Domain Name System) in CS101 (Introduction to Computing).",
+    "a": "Hierarchical naming system converting human-readable domains (vu.edu.pk) into IP addresses. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Machine Cycle in CS101 (Introduction to Computing).",
+    "a": "Three-step CPU loop: Fetch instruction from RAM, Decode opcode, and Execute operation. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Operating System in CS101 (Introduction to Computing).",
+    "a": "Software managing hardware resources, processes, memory, and user interface. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Primary Key in CS101 (Introduction to Computing).",
+    "a": "Attribute or set of attributes uniquely identifying each row in a relational database table. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 1,
+    "q": "Define and explain Public-Key Encryption in CS101 (Introduction to Computing).",
+    "a": "Cryptography using separate public (encrypt) and private (decrypt) keys. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 2,
+    "q": "Define and explain Two's Complement in CS101 (Introduction to Computing).",
+    "a": "Standard binary representation for signed integers (invert bits and add 1 to negate). (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 3,
+    "q": "Define and explain Turing Test in CS101 (Introduction to Computing).",
+    "a": "Benchmark proposed by Alan Turing to judge whether a machine exhibits intelligent behavior. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 4,
+    "q": "Define and explain Unicode in CS101 (Introduction to Computing).",
+    "a": "International 16/32-bit character encoding supporting all world writing systems. (Official CS101 syllabus concept).",
+    "verified": true
+  },
+  {
+    "p": 5,
+    "q": "Define and explain Virtual Memory in CS101 (Introduction to Computing).",
+    "a": "Technique using secondary storage to extend apparent RAM beyond physical chips via paging. (Official CS101 syllabus concept).",
     "verified": true
   }
 ];

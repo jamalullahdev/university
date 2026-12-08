@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VU PrepHub — CS411 2. XAML &amp; WPF Architecture</title>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <main class="container">
@@ -36,10 +36,11 @@
 <details class="topic-card"><summary><span>XAML &amp; WPF Architecture Focus</span></summary><div class="topic-body"><p style="margin:0;">TextElement . FontSize Property = Dependency Property . RegisterAttached ( 2 &quot;FontSize&quot;, typeof( double ), typeof( TextElement), new Framework Property Metadata ( 3 System Fonts . Message FontSize , Framework Property Metadata Options . Inherits | 4 Framework PropertyMetadataOptions . AffectsRender | 5 Framework PropertyMetadataOptions . AffectsMeasure ), 6 new Validate Value Callback ( TextElement.</p></div></details>
 <details class="topic-card"><summary><span>Using RegisterAttached us optimized for attached property metadata</span></summary><div class="topic-body"><p style="margin:0;">Using RegisterAttached us optimized for attached property metadata. Control on the other hand just calls Ad- dOwner.</p></div></details>
 
-    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Write Code to Delete Non-Empty Cell?</strong><br/><span>Ans. { cell.value = string.empty } 5 Can BAML be Decompiled back into XAML? Explain with Valid Reason. Ans. Yes, BAML can be converted back to XAML.</span></li><li><strong>Which panel functionality is actually a superset of “stack panel” functionality?</strong><br/><span>Ans. Dock panel is a superset of stack panel, Dock attached property has left, right, top, bottom values. 15 For what purpose XAML is used in WF and WCF? Ans. XAML is primarily used to describe interfaces in WPF and Silverlight. It is also used to express</span></li><li><strong>For what purpose XAML is used in WF and WCF?</strong><br/><span>Ans. XAML is primarily used to describe interfaces in WPF and Silverlight. It is also used to express activities and configurations in workflow foundation (WF) and windows communication foundation (WCF). It’s a common language for programmers and other</span></li></ul></aside>
+    <aside class="callout sidebox"><div class="sidebox-tag">Past-Paper Sidebox · CS411 Exam Q&amp;A</div><ul style="margin:6px 0 0; padding-left:18px;"><li><strong>Write Code to Delete Non-Empty Cell?</strong><br/><span>Ans. { cell.value = string.empty } 5 Can BAML be Decompiled back into XAML? Explain with Valid Reason. Ans. Yes, BAML can be converted back to XAML.</span></li><li><strong>For what purpose XAML is used in WF and WCF?</strong><br/><span>Ans. XAML is primarily used to describe interfaces in WPF and Silverlight. It is also used to express activities and configurations in workflow foundation (WF) and windows communication foundation (WCF). It’s a common language for programmers and other…</span></li></ul></aside>
     <div style="display:flex; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;"><a class="btn btn-outline" href="/courses/cs411/phase1">&larr; Phase 1</a><a class="btn" href="/courses/cs411/phase3">Next: Phase 3 &rarr;</a></div>
   </main>
   <footer>VU PrepHub · Virtual University Exam &amp; Concept Mastery</footer>
-  <script src="/courses/cs411/shell.js?v=9"></script>
+  <script src="/courses-meta.js?v=11"></script>
+  <script src="/shared/app-shell.js?v=11"></script>
 </body>
 </html>
