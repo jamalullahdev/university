@@ -61,6 +61,7 @@
 
     btn.addEventListener("click", async () => {
       if (!auth.currentUser) return;
+      if (!window.confirm("Permanently delete your VU PrepHub account and clear all local progress? This cannot be undone.")) return;
       btn.disabled = true;
       try {
         await deleteUser(auth.currentUser);

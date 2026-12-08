@@ -225,6 +225,7 @@ function ensureModal() {
   });
 
   document.getElementById("authSignOutBtn").addEventListener("click", async () => {
+    isSigningOut = true;
     localStorage.removeItem(SESSION_KEY);
     await signOut(auth);
     wrap.classList.remove("open");
@@ -249,6 +250,8 @@ function ensureModal() {
     }
   });
 }
+
+let isSigningOut = false;
 
 function bindTopbar() {
   ensureModal();
@@ -285,7 +288,7 @@ function bindTopbar() {
       formEl.style.display = "block";
       tabsEl.style.display = "flex";
       boxEl.style.display = "none";
-      if (window.__VU_REQUIRES_AUTH__) {
+      if (window.__VU_REQUIRES_AUTH__ && !isSigningOut) {
         if (shellEl) shellEl.style.display = "none";
         const loginUrl = "/login?next=" + encodeURIComponent(location.pathname + location.search);
         if (gateEl) {

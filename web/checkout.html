@@ -39,6 +39,7 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <a class="lp-quiet-btn" href="/login">&larr; Modify Selection</a>
         <button type="button" class="lp-cta-btn" id="confirmOrderBtn">Confirm Order &amp; Generate Reference &rarr;</button>
+        <a class="lp-quiet-btn" id="coStartStudyBtn" href="/login" style="display:none;">Start Studying &rarr;</a>
       </div>
       <div id="coStatus" class="lp-auth-msg ok" style="display:none; margin-top:14px;"></div>
     </section>
@@ -56,12 +57,19 @@
     document.getElementById('coCourses').textContent = order.courses.join(', ');
     document.getElementById('coPlan').textContent = order.plan || 'Semester Bundle';
     document.getElementById('coTotal').textContent = 'PKR ' + Number(order.total || 500).toLocaleString();
+    const firstCourse = (order.courses[0] || 'CS601').toUpperCase();
+    const firstCourseUrl = firstCourse === 'CS601' ? '/phases' : '/courses/' + firstCourse.toLowerCase() + '/phases';
     document.getElementById('confirmOrderBtn').addEventListener('click', () => {
       const st = document.getElementById('coStatus');
       const refId = 'VUP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
       window.VUPrepCheckoutPayload.referenceId = refId;
       st.style.display = 'block';
       st.textContent = 'Order reference ' + refId + ' reserved for ' + order.courses.length + ' subject(s) · Total PKR ' + Number(order.total || 500).toLocaleString() + '. Complete payment with your student email upon activation.';
+      const studyBtn = document.getElementById('coStartStudyBtn');
+      if (studyBtn) {
+        studyBtn.href = '/login?next=' + encodeURIComponent(firstCourseUrl);
+        studyBtn.style.display = 'inline-flex';
+      }
     });
   </script>
 </body>

@@ -176,7 +176,7 @@
   if (!document.querySelector('script[src*="firebase-auth.js"]')) {
     const authScript = document.createElement('script');
     authScript.type = 'module';
-    authScript.src = '/firebase-auth.js?v=9';
+    authScript.src = '/firebase-auth.js?v=10';
     document.body.appendChild(authScript);
   }
 

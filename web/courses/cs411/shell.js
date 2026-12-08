@@ -53,7 +53,7 @@
   document.getElementById('aiCloseBtn').addEventListener('click', () => aiBackdrop.classList.remove('open'));
   aiBackdrop.addEventListener('click', e => { if (e.target === aiBackdrop) aiBackdrop.classList.remove('open'); });
   if (!document.querySelector('script[src*="firebase-auth.js"]')) {
-    const s = document.createElement('script'); s.type = 'module'; s.src = '/firebase-auth.js?v=9'; document.body.appendChild(s);
+    const s = document.createElement('script'); s.type = 'module'; s.src = '/firebase-auth.js?v=10'; document.body.appendChild(s);
   }
   document.getElementById('sidebarToggle').addEventListener('click', e => {
     e.stopPropagation();

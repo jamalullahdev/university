@@ -28,6 +28,16 @@
       <h1 style="margin:6px 0 8px; font-size:1.55rem;">Sign In or Create Your Email Account</h1>
       <p style="margin:0 0 18px; font-size:0.9rem; color:var(--muted);">Single-session protected account. Verify your email to save selected subjects.</p>
 
+      <div id="signedInPanel" class="lp-subcard" style="display:none; margin-bottom:14px;">
+        <div class="lp-overline" style="color:var(--mint);">Active Student Session</div>
+        <p id="signedInEmailText" style="margin:6px 0 12px; font-weight:600; color:var(--fg);"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="lp-cta-btn" id="step1OpenCourseBtn" href="/phases">Open Selected Course &rarr;</a>
+          <button type="button" class="lp-quiet-btn" id="step1ManageCoursesBtn">Choose Courses (Step 2)</button>
+          <button type="button" class="lp-quiet-btn" id="pageSignOutBtn">Sign Out</button>
+        </div>
+      </div>
+
       <div class="lp-auth-tabs" id="pageAuthTabs">
         <button type="button" class="lp-auth-tab active" data-mode="signin">Sign In</button>
         <button type="button" class="lp-auth-tab" data-mode="signup">Create Account</button>
@@ -92,6 +102,7 @@
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <button type="button" class="lp-quiet-btn" id="backToStep2">&larr; Change Courses</button>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="lp-quiet-btn" id="step3OpenCourseBtn" href="/phases" style="display:none;">Open Selected Course &rarr;</a>
           <a class="lp-cta-btn" href="/checkout" id="proceedCheckoutBtn">Proceed to Checkout &rarr;</a>
         </div>
       </div>
@@ -104,7 +115,7 @@
   <script src="/courses-meta.js?v=9"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
     const app = initializeApp({
       projectId: "vu-prephub",
@@ -202,12 +213,50 @@
 
     function showMsg(t, ok) { msgEl.style.display = "block"; msgEl.className = "lp-auth-msg " + (ok ? "ok" : "warn"); msgEl.textContent = t; }
 
+    const signedInPanel = document.getElementById("signedInPanel");
+    const signedInEmailText = document.getElementById("signedInEmailText");
+    const step1OpenBtn = document.getElementById("step1OpenCourseBtn");
+    const step3OpenBtn = document.getElementById("step3OpenCourseBtn");
+    const pageTabsEl = document.getElementById("pageAuthTabs");
+    const pageFormEl = document.getElementById("pageAuthForm");
+
+    function firstSelectedUrl() {
+      const first = (Array.from(selectedCodes)[0] || "CS601").toUpperCase();
+      return first === "CS601" ? "/phases" : "/courses/" + first.toLowerCase() + "/phases";
+    }
+    function syncCourseLinks() {
+      const target = safeNext || firstSelectedUrl();
+      if (step1OpenBtn) step1OpenBtn.href = target;
+      if (step3OpenBtn) {
+        step3OpenBtn.href = firstSelectedUrl();
+        step3OpenBtn.style.display = isSignedIn ? "inline-flex" : "none";
+      }
+    }
+
     onAuthStateChanged(auth, user => {
       isSignedIn = Boolean(user);
       if (user) {
-        showMsg(`Signed in as ${user.email}${user.emailVerified ? " (Verified)" : " (Check inbox to verify email)"}`, true);
+        if (safeNext) {
+          location.replace(safeNext);
+          return;
+        }
+        signedInEmailText.textContent = `Signed in as ${user.email}${user.emailVerified ? " (Verified)" : " (Check inbox to verify email)"}`;
+        signedInPanel.style.display = "block";
+        pageTabsEl.style.display = "none";
+        pageFormEl.style.display = "none";
+      } else {
+        signedInPanel.style.display = "none";
+        pageTabsEl.style.display = "flex";
+        pageFormEl.style.display = "block";
       }
+      syncCourseLinks();
       goStep(currentStep);
+    });
+
+    document.getElementById("step1ManageCoursesBtn").addEventListener("click", () => goStep(2));
+    document.getElementById("pageSignOutBtn").addEventListener("click", async () => {
+      localStorage.removeItem("vu_active_session");
+      await signOut(auth);
     });
 
     document.querySelectorAll("#pageAuthTabs .lp-auth-tab").forEach(tab => {
@@ -279,6 +328,7 @@
       document.getElementById("bundleTotal").textContent = "PKR " + total.toLocaleString();
       document.getElementById("bundleDesc").textContent = desc;
       localStorage.setItem("vu_checkout_order", JSON.stringify({ courses: sel, total, plan: desc }));
+      syncCourseLinks();
     }
 
     document.getElementById("skipToStep2").addEventListener("click", () => goStep(2));

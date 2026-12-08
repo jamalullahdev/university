@@ -1,0 +1,16 @@
+{
+  "name": "VU PrepHub — Virtual University Exam & Concept Mastery",
+  "short_name": "VU PrepHub",
+  "description": "Beginner-first notes, SVG diagrams, 4-level Mind Maps, and verified exam simulators across 18 Virtual University courses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#163250",
+  "icons": [
+    {
+      "src": "/assets/logo-light.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
