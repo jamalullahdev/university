@@ -1147,6 +1147,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
 @media (max-width: 680px) {
   table { display: block; overflow-x: auto; max-width: 100%; }
 }
+@media (max-width: 640px) {
+  .course-sw-menu { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; max-width: none; max-height: calc(100vh - 88px); }
+}
 @media (max-width: 560px) {
   .dashboard-summary { grid-template-columns: 1fr; }
   .container { padding: 20px 16px 52px; }
