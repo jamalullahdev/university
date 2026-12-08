@@ -1,0 +1,579 @@
+[
+  {
+    "id": "ENG101-P1-S01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Anatomy & Phonemic System",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Dictionary entry excerpt: \"com·pre·hen·si·ble /ˌkɒm.prɪˈhen.sə.bəl/ adj. [L. comprehendere, to grasp] 1. Capable of being understood (formal). SYN: intelligible ANT: obscure DER: comprehensibility (n.)\".",
+    "q": "Decode every major element of this dictionary entry, explain how International Phonetic Alphabet (IPA) stress marks work here, and summarize the English 44-phoneme system.",
+    "formulaOrRule": "Dictionary Entry = Headword Syllabification + IPA Phonemes/Stress + Part of Speech + Register/Etymology + Senses + SYN/ANT/DER",
+    "steps": [
+      "Step 1 (Headword & Syllabification): Centered dots split \"com·pre·hen·si·ble\" into five syllables, guiding spelling and end-of-line hyphenation. Guide words at the top corners of the page bound it alphabetically.",
+      "Step 2 (Pronunciation & Stress): Slash brackets /ˌkɒm.prɪˈhen.sə.bəl/ contain International Phonetic Alphabet (IPA) symbols. The lowered mark (ˌ) marks secondary stress on \"com\", while the raised primary stress mark (ˈ) sits immediately BEFORE \"hen\", showing the third syllable receives main vocal force.",
+      "Step 3 (Grammar, Origin & Word Family): \"adj.\" classifies the word as an adjective; \"[L. comprehendere]\" gives its Latin etymology (\"to grasp\"); sense 1 carries a formal register note; Synonym (SYN) = intelligible, Antonym (ANT) = obscure, and Derivative (DER) = comprehensibility (noun).",
+      "Step 4 (English 44-Phoneme Inventory): English maps 26 alphabet letters onto 44 phonemes—20 vowels (12 pure monophthongs produced with steady tongue posture + 8 gliding diphthongs) and 24 consonants (produced with partial or complete vocal-tract obstruction)."
+    ],
+    "finalAnswer": "Primary stress falls on \"hen\" (preceded by ˈ); the entry gives five syllables, adjective class, Latin origin (\"to grasp\"), formal register, synonym/antonym/noun derivative, and illustrates how IPA represents the 44 English phonemes accurately.",
+    "examTip": "Always state that the raised stress tick (ˈ) precedes the stressed syllable and quote the exact 44 = 20 vowels (12 pure + 8 diphthongs) + 24 consonants breakdown."
+  },
+  {
+    "id": "ENG101-P1-S02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Usage: i.e. vs. e.g. & Acronyms vs. Abbreviations",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Differentiate (a) the Latin abbreviations \"i.e.\" and \"e.g.\", and (b) true Acronyms from letter-by-letter Abbreviations (initialisms), providing one clear example for each.",
+    "formulaOrRule": "i.e. = exact restatement (\"that is\") | e.g. = sample list (\"for example\") | Acronym = spoken word | Initialism = spelled letters",
+    "steps": [
+      "Step 1 (Id Est vs. Exempli Gratia): \"i.e.\" (id est, meaning \"that is\") introduces a precise clarification or equivalent definition (\"The exam tests syntax, i.e., sentence structure\"). In contrast, \"e.g.\" (exempli gratia, meaning \"for example\") introduces illustrative instances (\"Bring reference tools, e.g., a collegiate dictionary and a thesaurus\").",
+      "Step 2 (Practical Substitution Test): Whenever \"for example\" fits smoothly in the sentence, use \"e.g.\"; whenever \"in other words\" or \"namely\" fits, use \"i.e.\"—and never italicize them in standard prose.",
+      "Step 3 (Acronyms vs. Abbreviations): An acronym combines initial letters into a pronounceable spoken word—such as North Atlantic Treaty Organization (NATO) or Light Amplification by Stimulated Emission of Radiation (LASER). An initialism/abbreviation reads each letter separately—such as Federal Bureau of Investigation (FBI) or Human Immunodeficiency Virus (HIV)."
+    ],
+    "finalAnswer": "Use \"i.e.\" to restate/define and \"e.g.\" to give examples; pronounce true acronyms (NATO, LASER) as single words and letter abbreviations (FBI, HIV) letter by letter.",
+    "examTip": "Avoid using \"etc.\" at the end of an \"e.g.\" list—because \"e.g.\" already implies \"for example\" (incomplete list), adding \"etc.\" is redundant."
+  },
+  {
+    "id": "ENG101-P1-S03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Scenario: You have 20 minutes to locate the exact 2019 literacy rate of Lahore inside a 35-page education report, check whether Chapter 4 discusses teacher training, and then verify the precise legal conditions for a scholarship grant in Section 4.2.",
+    "q": "Assign the exact reading strategy—Scanning, Skimming, or Intensive Reading—to each of the three tasks, state typical Words Per Minute (WPM) rates, and identify two habits that degrade reading efficiency.",
+    "formulaOrRule": "Task Match = Specific Fact -> Scanning (700+ WPM) | General Gist -> Skimming (400–700 WPM) | Exact Conditions -> Intensive Reading (150–250 WPM)",
+    "steps": [
+      "Step 1 (Task 1 — Locate 2019 Lahore Literacy Rate): Use Scanning (700+ Words Per Minute [WPM]). Fix the visual targets \"2019\" and \"Lahore\" and sweep down columns/tables in a rapid zig-zag pattern, ignoring unrelated paragraphs.",
+      "Step 2 (Task 2 — Check Chapter 4 Relevance): Use Skimming (400–700 WPM). Sample the chapter title, bold subheadings, opening paragraph, and topic/concluding lines to determine quickly whether teacher training is a core focus.",
+      "Step 3 (Task 3 — Verify Legal Grant Conditions): Switch to Intensive Reading (150–250 WPM). Read Section 4.2 word by word, paying strict attention to qualifiers (\"unless\", \"provided that\", \"must\"), connectives, and punctuation so zero conditions are missed.",
+      "Step 4 (Eliminate Speed Traps): Avoid vocalization (mouthing or whispering words, which limits reading speed to ~150 WPM) and habitual regression (anxiously jumping back over lines already read)."
+    ],
+    "finalAnswer": "Task 1 uses Scanning (700+ WPM), Task 2 uses Skimming (400–700 WPM), and Task 3 uses Intensive Reading (150–250 WPM); eliminating vocalization and habitual regression keeps eye movement smooth.",
+    "examTip": "State both the reading goal (fact vs. gist vs. deep accuracy) and the approximate WPM range to earn full 5-mark credit."
+  },
+  {
+    "id": "ENG101-P1-S04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Topic, Main Idea & Topic Sentence Positions",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Passage: \"(1) Many learners open a textbook and read straight through without pausing. (2) Yet memory researchers observe that passive re-reading creates only an illusion of mastery. (3) By contrast, active retrieval practice—closing the book and testing oneself on key ideas—forces the brain to reconstruct neural pathways. (4) As a result, weekly self-quizzing significantly outperforms passive highlighting for long-term exam retention. (5) For instance, a controlled study showed self-tested students recalled 35% more concepts two weeks later.\"",
+    "q": "Determine the Topic, locate the Topic Sentence (and explain its position), and classify Major vs. Minor Supporting Details.",
+    "formulaOrRule": "Topic (1–3 words) < Main Idea / Topic Sentence (full general assertion) -> Major Support (core reasons) -> Minor Support (specific numbers/examples)",
+    "steps": [
+      "Step 1 (Extract the Topic): Every sentence discusses how study techniques affect exam memory—specifically \"active retrieval practice / self-quizzing vs. passive reading\".",
+      "Step 2 (Locate the Topic Sentence): Sentences (1) and (2) introduce the contrast; Sentence (3) explains the mechanism; Sentence (4) states the broad, controlling assertion unifying the whole paragraph: \"weekly self-quizzing significantly outperforms passive highlighting for long-term exam retention.\" It sits near the end (medial-to-late position) after setup.",
+      "Step 3 (Identify Major Supporting Details): Sentences (2) and (3) act as Major Supporting Ideas—explaining WHY passive reading fails (illusion of mastery) and WHY retrieval works (reconstructing neural pathways).",
+      "Step 4 (Identify Minor Supporting Detail): Sentence (5) (\"For instance, a controlled study showed... 35% more concepts two weeks later\") provides a concrete statistic illustrating Sentence (4), making it a Minor Supporting Detail."
+    ],
+    "finalAnswer": "Topic: Active retrieval practice vs. passive reading. Topic Sentence: Sentence (4), placed after setup and mechanism explanation. Major Support: Sentences (2)–(3); Minor Support: Sentence (5) (35% recall study).",
+    "examTip": "Never assume Sentence (1) is automatically the Topic Sentence; check whether it is merely a hook or background contrast leading into a later controlling claim."
+  },
+  {
+    "id": "ENG101-P1-S05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Implied Main Idea Synthesis",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Passage: \"In medieval Cairo, public fountains stood beside mosques so travelers could drink clean water without charge. Across fifteenth-century Istanbul, endowed kitchens served warm soup daily to students and widows. Meanwhile, historic Silk Road caravanserais offered three days of free lodging and shelter to passing merchants.\"",
+    "q": "No single sentence in this passage states a general conclusion. Synthesize an accurate Implied Main Idea in one complete sentence.",
+    "formulaOrRule": "Implied Main Idea = Shared Topic Across Sentences + Common Generalization Supported by All Specific Examples",
+    "steps": [
+      "Step 1 (Find the Shared Topic): Each sentence cites a historical institution across Islamic cities (Cairo fountains, Istanbul kitchens, Silk Road caravanserais).",
+      "Step 2 (Extract the Common Pattern): All three examples highlight charitable public endowments providing essential free services (water, food, shelter) to communities and travelers.",
+      "Step 3 (Draft One Complete General Statement): Combine topic + common claim without copying one narrow detail: \"Historic charitable institutions across Islamic cities systematically provided free essential services such as water, food, and shelter to travelers and vulnerable residents.\""
+    ],
+    "finalAnswer": "Implied Main Idea: Historic charitable institutions across major Islamic cities regularly provided essential free services—including water, meals, and lodging—to travelers and local communities.",
+    "examTip": "Verify that your implied main idea covers ALL sentences in the paragraph—not just Cairo or Istanbul alone."
+  },
+  {
+    "id": "ENG101-P1-S06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Connectives & Register Labels in Academic Reading",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain what connectives (transitional markers) signal during reading comprehension, and distinguish \"archaic\" vs. \"obsolete\" dictionary labels.",
+    "formulaOrRule": "Connectives = Semantic Bridges (Addition, Contrast, Sequence, Cause-Effect, Illustration) | Archaic = dated/historical vs. Obsolete = extinct",
+    "steps": [
+      "Step 1 (Role of Connectives): Connectives link clauses and sentences into explicit logical relationships—signaling addition (moreover), contrast (however), cause/effect (consequently), illustration (for instance), or time sequence (subsequently). Noticing them lets readers predict sentence direction.",
+      "Step 2 (Archaic Label): A dictionary marks a word \"archaic\" when it belonged to older English (e.g., \"thee\", \"thou\", \"methinks\") and still appears in classic literature or legal/ceremonial phrases, though avoided in modern everyday writing.",
+      "Step 3 (Obsolete Label): A word marked \"obsolete\" has vanished completely from active modern communication and is encountered only when studying centuries-old texts."
+    ],
+    "finalAnswer": "Connectives act as logical signposts linking ideas across a passage; in dictionaries, \"archaic\" marks old-fashioned words preserved in classic contexts, whereas \"obsolete\" marks words no longer used at all.",
+    "examTip": "Quote at least three connective categories (contrast, result, sequence) with one signal word each to keep 3-mark answers crisp and complete."
+  },
+  {
+    "id": "ENG101-P2-S01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Word Formation: Prefixes, Stems & Suffixes",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Words to analyze: (a) \"unpredictable\"  (b) \"misinterpretation\"  (c) \"decentralize\".",
+    "q": "Dissect each word into its exact Prefix(es), Root/Stem, and Suffix(es), stating how each affix alters meaning or grammatical part of speech.",
+    "formulaOrRule": "Word = Prefix (Semantic Shift) + Stem/Root (Core Meaning) + Suffix (Grammatical Class Shift)",
+    "steps": [
+      "Step 1 (Analyze \"unpredictable\"): Prefix un- (\"not\") + Stem predict (\"foretell\") + Suffix -able (\"capable of\", turns verb into adjective) -> \"not able to be foretold\" (adjective).",
+      "Step 2 (Analyze \"misinterpretation\"): Prefix mis- (\"wrongly\") + Stem interpret (\"explain meaning\") + Suffix -ation (\"act/process of\", turns verb into noun) -> \"the act of explaining wrongly\" (noun).",
+      "Step 3 (Analyze \"decentralize\"): Prefix de- (\"reverse/remove from\") + Stem center/central (\"middle/hub\") + Suffix -ize (\"make/cause to become\", forms verb) -> \"to move authority away from a single hub\" (verb)."
+    ],
+    "finalAnswer": "(a) un- + predict + -able (adj.: not foretellable); (b) mis- + interpret + -ation (noun: wrong explanation); (c) de- + central + -ize (verb: disperse from center).",
+    "examTip": "Remember the rule of thumb: prefixes change MEANING (not, wrongly, reverse), while suffixes usually change PART OF SPEECH (verb -> noun/adj.)."
+  },
+  {
+    "id": "ENG101-P2-S02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Four Context Clue Strategies",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Sentences: (1) \"Unlike her frugal sister who repaired every torn coat, Nadia was remarkably prodigal with her allowance.\" (2) \"Many arid ecosystems—that is, regions receiving scant annual rainfall—host specialized cacti.\" (3) \"The lecture covered ornithology, such as studying eagle migration and owl nesting.\"",
+    "q": "Decode the underlined words (\"prodigal\", \"arid\", \"ornithology\") using the context clues in each sentence, naming the exact context clue type and signal words.",
+    "formulaOrRule": "4 Clue Types = (1) Definition/Restatement | (2) Synonym/Example | (3) Antonym/Contrast | (4) General Inference",
+    "steps": [
+      "Step 1 (Sentence 1 — \"prodigal\"): The opening word \"Unlike\" signals an Antonym/Contrast clue. Nadia is contrasted with her \"frugal\" (thrifty/saving) sister who repairs coats; therefore, \"prodigal\" means recklessly wasteful or extravagant with money.",
+      "Step 2 (Sentence 2 — \"arid\"): The dash and \"that is,\" introduce a Definition/Restatement clue directly defining \"arid ecosystems\" as \"regions receiving scant annual rainfall\"; hence \"arid\" means extremely dry.",
+      "Step 3 (Sentence 3 — \"ornithology\"): The phrase \"such as\" signals an Example clue listing \"eagle migration and owl nesting\"—both birds—revealing that \"ornithology\" is the scientific study of birds.",
+      "Step 4 (Synthesis): Combining signal words (\"unlike\", \"that is\", \"such as\") with grammatical fit allows immediate comprehension without halting to open a dictionary."
+    ],
+    "finalAnswer": "(1) \"prodigal\" = wasteful/extravagant (Antonym/Contrast clue via \"Unlike\"); (2) \"arid\" = very dry (Definition clue via \"—that is,\"); (3) \"ornithology\" = study of birds (Example clue via \"such as\").",
+    "examTip": "In contrast clues (\"Unlike\", \"However\", \"Whereas\"), always double-check that you select the OPPOSITE of the clue phrase, not its synonym."
+  },
+  {
+    "id": "ENG101-P2-S03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Contextual References: Anaphoric & Cataphoric Links",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Excerpt: \"(A) Although they had never visited the coastal archive before, the visiting historians quickly cataloged the brittle ledgers. (B) Because moisture warps old parchment, archivists store these inside climate-controlled vaults.\"",
+    "q": "Identify the exact noun antecedent for \"they\" in (A) and \"these\" in (B), and classify each link as Anaphoric or Cataphoric reference.",
+    "formulaOrRule": "Anaphoric = Pronoun points BACKWARD to earlier noun | Cataphoric = Pronoun points FORWARD to later noun",
+    "steps": [
+      "Step 1 (Analyze \"they\" in Sentence A): \"They\" appears in the opening Dependent Clause before any plural noun has been named, then resolves forward to \"the visiting historians\" in the main clause—making it a Cataphoric Reference.",
+      "Step 2 (Analyze \"these\" in Sentence B): \"These\" is a plural demonstrative pronoun (\"store these\") pointing backward across the sentence boundary to \"the brittle ledgers\" in Sentence A (note that \"parchment\" and \"moisture\" are singular/uncountable).",
+      "Step 3 (Classify Sentence B Reference): Because \"these\" refers back to an earlier noun phrase (\"the brittle ledgers\"), it is an Anaphoric Reference."
+    ],
+    "finalAnswer": "In (A), \"they\" refers forward to \"the visiting historians\" (Cataphoric Reference). In (B), \"these\" refers backward to \"the brittle ledgers\" (Anaphoric Reference).",
+    "examTip": "Always test singular vs. plural agreement when tracing pronoun referents—\"these\" cannot point to singular \"parchment\" or \"moisture\"."
+  },
+  {
+    "id": "ENG101-P2-S04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Distinguishing Facts from Opinions",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Statements: (1) \"Virtual University delivers lectures via satellite television and online learning management portals.\" (2) \"Online degree programs are far superior to traditional campus classrooms for every learner.\" (3) \"In 2023, the campus library added 1,200 new reference volumes.\" (4) \"Every university student ought to complete a course in classical logic.\"",
+    "q": "Classify each statement as Fact or Opinion and explain the objective verification rule or subjective marker behind each classification.",
+    "formulaOrRule": "Fact = Objectively provable via evidence/records | Opinion = Belief, value judgment, or \"should/ought\" claim unprovable objectively",
+    "steps": [
+      "Step 1 (Statement 1 — Fact): Delivery channels (satellite TV and online portals) can be verified objectively through institutional documentation and observation, making (1) a Fact.",
+      "Step 2 (Statement 2 — Opinion): The phrase \"far superior ... for every learner\" makes a sweeping value judgment about educational quality that cannot be proven universally true or false, making (2) an Opinion.",
+      "Step 3 (Statement 3 — Fact): \"In 2023, the campus library added 1,200 new reference volumes\" cites a specific year and countable quantity verifiable from library acquisition logs, making (3) a Fact.",
+      "Step 4 (Statement 4 — Opinion): The modal \"ought to\" prescribes what students should do based on educational values rather than empirical proof, making (4) an Opinion."
+    ],
+    "finalAnswer": "Facts: (1) and (3) (verifiable through records/observation). Opinions: (2) and (4) (contain evaluative superlative \"far superior\" and prescriptive modal \"ought to\").",
+    "examTip": "Remember that a Fact can even turn out false when checked (e.g., wrong date), whereas an Opinion (\"best\", \"should\", \"unfair\") cannot be objectively settled true or false at all."
+  },
+  {
+    "id": "ENG101-P2-S05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Author’s Tone, Purpose & Verbal vs. Situational Irony",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Text A: \"A brand-new anti-theft alarm installed at the city museum malfunctioned at midnight, ringing so loudly that security guards shut off the entire building’s power—allowing burglars to walk out undetected.\" Text B: \"Looking at the drenched cricket pitch under dark storm clouds, the captain sighed, 'What splendid weather for a batting record!'\"",
+    "q": "Identify the type of Irony in Text A and Text B, explain the discrepancy in each, and name the three standard purposes of communication.",
+    "formulaOrRule": "Verbal Irony = Words vs. Intended Meaning | Situational Irony = Expected Outcome vs. Actual Outcome | 3 Purposes = Inform, Persuade, Entertain",
+    "steps": [
+      "Step 1 (Analyze Text A — Situational Irony): An anti-theft alarm is installed specifically to deter burglars; instead, its malfunction caused guards to cut the power and unintentionally aided a burglary. Because actual events directly reversed reasonable expectations, Text A demonstrates Situational Irony.",
+      "Step 2 (Analyze Text B — Verbal Irony): Under dark storm clouds and a soaked pitch, the captain says \"What splendid weather for a batting record!\" while plainly meaning the exact opposite (terrible weather). Because literal words clash with intended meaning, Text B demonstrates Verbal Irony.",
+      "Step 3 (Connect Tone & Authorial Purpose): Recognizing irony prevents readers from misreading sarcastic praise as literal endorsement. Across texts, authors pursue three core purposes: To Inform (explain facts), To Persuade (influence opinion/action), and To Entertain (engage imaginatively)."
+    ],
+    "finalAnswer": "Text A illustrates Situational Irony (security system accidentally enables theft); Text B illustrates Verbal Irony (literal praise meaning dismay). The three communication purposes are to inform, to persuade, and to entertain.",
+    "examTip": "To distinguish Verbal vs. Situational Irony rapidly: ask \"Did a person SAY the opposite of what they meant (Verbal), or did a SITUATION turn out opposite to expectation (Situational)?\""
+  },
+  {
+    "id": "ENG101-P2-S06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Making Valid Inferences & Cloze Contextual Reasoning",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Passage: \"Although the regional rail line added express coaches last autumn, weekday parking lots at suburban stations remain empty by 8:30 AM, while highway toll booths report record delays—especially after bus fares doubled in January.\"",
+    "q": "Draw two logical Inferences supported directly by the textual clues, and explain why claiming \"Rail tickets are too expensive\" would overstep the evidence.",
+    "formulaOrRule": "Valid Inference = Explicit Textual Clues + Sound Logic (Zero Unsupported Assumptions)",
+    "steps": [
+      "Step 1 (Inference 1 — Commuters Favor Cars): Empty station parking lots alongside record highway toll delays imply that commuters continue driving private cars on the highway rather than transferring to the new express rail coaches.",
+      "Step 2 (Inference 2 — Bus Fare Impact): Mentioning that highway delays spiked \"especially after bus fares doubled in January\" implies that higher bus fares pushed former bus riders onto private highway vehicles rather than onto trains.",
+      "Step 3 (Reject Unsupported Speculation): The passage never mentions train ticket prices; therefore claiming \"rail tickets are too expensive\" invents outside evidence rather than inferring strictly from the text (train schedules, station location, or awareness could instead explain empty lots)."
+    ],
+    "finalAnswer": "Valid inferences: (1) Commuters still prefer highway driving over the new express rail; (2) Doubled bus fares likely shifted riders onto highways. Claiming rail tickets are overpriced is invalid because no rail-fare clue appears in the text.",
+    "examTip": "Always anchor every inference to an exact phrase in the passage so examiners see you are \"reading between the lines\", not guessing."
+  },
+  {
+    "id": "ENG101-P3-S01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Parallelism",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Sentence A: \"Because the lab server crashed during peak submissions.\" Sentence B: \"The internship demands punctual attendance, writing clear weekly reports, and to test software thoroughly.\"",
+    "q": "Classify Sentence A structurally (fragment vs. clause type) and fix it; identify the rhetorical flaw in Sentence B and rewrite it cleanly.",
+    "formulaOrRule": "Clause = Subject + Finite Verb | IC = Complete Thought | DC = Subordinator + S + V | Parallelism = Matching Grammatical Forms",
+    "steps": [
+      "Step 1 (Diagnose Sentence A): It contains a subject (\"the lab server\") and a finite verb (\"crashed\"), yet begins with the subordinating conjunction \"Because\". Thus it is a Dependent Clause (DC) punctuated alone—a Dependent-Word Sentence Fragment.",
+      "Step 2 (Repair Sentence A): Attach an Independent Clause (IC) after a comma (or remove \"Because\"): \"Because the lab server crashed during peak submissions, the instructor extended the deadline by 24 hours.\" (forming a Complex Sentence).",
+      "Step 3 (Diagnose Sentence B): The three coordinate objects of \"demands\" mix a noun phrase (\"punctual attendance\"), a gerund phrase (\"writing clear weekly reports\"), and an infinitive phrase (\"to test software thoroughly\"), violating Parallelism and sentence coherence.",
+      "Step 4 (Rewrite Sentence B in Parallel Form): Align all three elements as matching noun phrases (or matching gerund phrases): \"The internship demands punctual attendance, clear weekly reports, and thorough software testing.\""
+    ],
+    "finalAnswer": "Sentence A is a Dependent-Word Fragment; attach an Independent Clause to form a Complex Sentence. Sentence B violates Parallelism; revise to three parallel noun phrases: \"punctual attendance, clear weekly reports, and thorough software testing.\"",
+    "examTip": "Checking lists after \"and\" or \"or\" for identical grammatical parts (-ing / noun / infinitive) catches parallelism errors in seconds."
+  },
+  {
+    "id": "ENG101-P3-S02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Repairing Fused Sentences & Comma Splices (Three Methods)",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Erroneous Run-On (Comma Splice): \"The solar battery charged all afternoon, the cabin lights stayed bright until dawn.\"",
+    "q": "Explain why this sentence is a Comma Splice (a type of Run-On) and rewrite it using all THREE standard correction methods taught in ENG101 Lecture 25.",
+    "formulaOrRule": "Run-On = 2+ ICs improperly joined -> Fix 1: Period/Semicolon | Fix 2: Comma + FANBOYS | Fix 3: Subordination (DC + IC)",
+    "steps": [
+      "Step 1 (Diagnose the Error): \"The solar battery charged all afternoon\" (IC 1) and \"the cabin lights stayed bright until dawn\" (IC 2) are both complete Independent Clauses (IC). Joining two ICs with only a comma creates a Comma Splice (whereas zero punctuation creates a Fused Sentence).",
+      "Step 2 (Method 1 — Period or Semicolon): Separate into two independent sentences or link closely with a semicolon: \"The solar battery charged all afternoon. The cabin lights stayed bright until dawn.\" (or \"...afternoon; the cabin lights...\").",
+      "Step 3 (Method 2 — Comma + Coordinating Conjunction [FANBOYS]): Insert an appropriate FANBOYS word (For, And, Nor, But, Or, Yet, So) after the comma: \"The solar battery charged all afternoon, so the cabin lights stayed bright until dawn.\"",
+      "Step 4 (Method 3 — Subordination): Convert one IC into a Dependent Clause (DC) with a subordinator such as \"because\" or \"since\": \"Because the solar battery charged all afternoon, the cabin lights stayed bright until dawn.\""
+    ],
+    "finalAnswer": "Error: Comma Splice. Method 1: \"...afternoon; the cabin lights...\" Method 2: \"...afternoon, so the cabin lights...\" Method 3: \"Because the solar battery charged all afternoon, the cabin lights stayed bright until dawn.\"",
+    "examTip": "Never use \", however,\" or \", therefore,\" to fix a comma splice—conjunctive adverbs require a SEMICOLON before them (\"; therefore,\")."
+  },
+  {
+    "id": "ENG101-P3-S03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Identifying Four Types of Sentence Fragments",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Fragments: (1) \"Running across the wet courtyard toward the lecture hall.\" (2) \"Especially clean citations, accurate dates, and clear headings.\" (3) \"Reviewed every footnote before printing the thesis.\"",
+    "q": "Classify each fragment by its exact ENG101 category and repair each into a complete grammatical sentence.",
+    "formulaOrRule": "4 Fragment Types = Dependent-Word | -ing / to Phrase | Added-Detail | Missing-Subject",
+    "steps": [
+      "Step 1 (Fragment 1 — -ing Fragment): Starts with the participle \"Running\" and lacks a subject and finite auxiliary verb. Fix by supplying a subject and main verb: \"Running across the wet courtyard toward the lecture hall, Tariq nearly dropped his binder.\"",
+      "Step 2 (Fragment 2 — Added-Detail Fragment): Opens with \"Especially\" and lists examples without a subject-verb core. Fix by attaching to a preceding Independent Clause with a comma: \"Strong essays require careful mechanics, especially clean citations, accurate dates, and clear headings.\"",
+      "Step 3 (Fragment 3 — Missing-Subject Fragment): Has a finite verb (\"Reviewed\") and object, yet lacks a grammatical subject. Fix by supplying the subject: \"The candidate reviewed every footnote before printing the thesis.\""
+    ],
+    "finalAnswer": "(1) -ing fragment -> attach main clause with subject \"Tariq\"; (2) Added-detail fragment -> join to preceding IC after a comma; (3) Missing-subject fragment -> supply subject \"The candidate\".",
+    "examTip": "Notice that every fragment still starts with a capital letter and ends with a period—punctuation alone never makes a word group a sentence."
+  },
+  {
+    "id": "ENG101-P3-S04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement (SVA) Traps",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Flawed Sentences: (a) \"A complete list of all laboratory instruments and safety goggles are posted on the door.\" (b) \"Neither the principal nor the senior teachers was informed of the schedule change.\" (c) \"Each of the three candidates have submitted their portfolio.\"",
+    "q": "Diagnose and correct every Subject-Verb Agreement (SVA) and Pronoun Agreement error across sentences (a)–(c), citing the governing grammar rule for each.",
+    "formulaOrRule": "SVA Rules = Cross out Prepositional Phrases | Either/Neither...Or/Nor matches Closer Subject | Singular Indefinite Pronouns take Singular Verbs & Pronouns",
+    "steps": [
+      "Step 1 (Correct Sentence a — Intervening Prepositional Phrase): Cross out \"of all laboratory instruments and safety goggles\". The true head subject is singular \"list\", so change \"are\" to \"is\": \"A complete list of all laboratory instruments and safety goggles is posted on the door.\"",
+      "Step 2 (Correct Sentence b — Correlative Conjunction Proximity): With \"neither...nor\", the verb agrees with the subject closer to the verb—\"the senior teachers\" (plural)—not \"principal\". Change \"was\" to \"were\": \"Neither the principal nor the senior teachers were informed of the schedule change.\"",
+      "Step 3 (Correct Sentence c — Singular Indefinite Pronoun): Ignore \"of the three candidates\". \"Each\" is a strictly singular indefinite pronoun, requiring both a singular verb (\"has\") and singular pronoun (\"his or her\"): \"Each of the three candidates has submitted his or her portfolio.\""
+    ],
+    "finalAnswer": "(a) \"...list ... is posted...\" (ignore prepositional phrase); (b) \"...nor the senior teachers were informed...\" (match nearer plural subject); (c) \"Each ... has submitted his or her portfolio.\" (singular indefinite pronoun).",
+    "examTip": "Memorize the core singular indefinite pronouns: each, either, neither, one, everyone, everybody, anyone, anybody, no one, nobody, someone, somebody."
+  },
+  {
+    "id": "ENG101-P3-S05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Misplaced, Single-Word & Dangling Modifiers",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Sentences: (1) \"The sparrow built a nest behind our veranda of dry grass and twigs.\" (2) \"After returning home, my cousin nearly spends three hours reading novels.\" (3) \"Walking into the dark auditorium, the stage lights suddenly blinded me.\"",
+    "q": "Identify whether each sentence contains a Misplaced, Single-Word, or Dangling Modifier and rewrite each clearly.",
+    "formulaOrRule": "Misplaced = move next to target noun | Single-Word (only/almost/nearly) = place right before limited word | Dangling = supply logical doer as main-clause subject",
+    "steps": [
+      "Step 1 (Fix #1 — Misplaced Modifier): \"of dry grass and twigs\" currently sits after \"veranda\", implying the veranda is made of grass. Move it beside \"nest\": \"The sparrow built a nest of dry grass and twigs behind our veranda.\"",
+      "Step 2 (Fix #2 — Single-Word Modifier): \"Nearly\" sits before \"spends\" (suggesting she almost didn’t spend time), whereas it limits the quantity \"three hours\". Move \"nearly\" before \"three\": \"After returning home, my cousin spends nearly three hours reading novels.\"",
+      "Step 3 (Fix #3 — Dangling Modifier): \"Walking into the dark auditorium\" implies \"the stage lights\" were walking. Make the real walker (\"I\") the main-clause subject: \"Walking into the dark auditorium, I was suddenly blinded by the stage lights.\""
+    ],
+    "finalAnswer": "(1) Misplaced modifier -> \"...a nest of dry grass and twigs behind our veranda.\" (2) Single-word modifier -> \"...spends nearly three hours...\" (3) Dangling modifier -> \"Walking into the dark auditorium, I was suddenly blinded by the stage lights.\"",
+    "examTip": "Whenever a sentence begins with an -ing phrase followed by a comma, immediately verify that the very first noun after the comma can physically perform that -ing action."
+  },
+  {
+    "id": "ENG101-P3-S06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Effective Word Choice & Punctuation Mechanics",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Draft sentence: \"In this day and age, the department revised it’s attendance rule, students’ must submit medical notes within forty-eight hours.\"",
+    "q": "Identify and correct four distinct issues in this sentence: cliché/wordiness, apostrophe misuse (twice), and comma splice.",
+    "formulaOrRule": "Edit Checklist = Plain Precision (cut clichés) + Apostrophe (its = possessive / it’s = it is) + Proper Clause Boundary",
+    "steps": [
+      "Step 1 (Remove Cliché / Wordiness): Replace the worn-out filler \"In this day and age\" with a crisp time phrase or omit it entirely (e.g., \"Recently,\" or start directly with \"The department...\").",
+      "Step 2 (Fix Both Apostrophe Errors): Change \"it’s attendance rule\" to \"its attendance rule\" (\"its\" without an apostrophe is possessive), and remove the erroneous possessive apostrophe from plural subject \"students’\" -> \"students\".",
+      "Step 3 (Repair the Comma Splice): Replace the comma after \"rule\" with a semicolon (or \", so\") between the two Independent Clauses: \"Recently, the department revised its attendance rule; students must submit medical notes within forty-eight hours.\""
+    ],
+    "finalAnswer": "Revised sentence: \"Recently, the department revised its attendance rule; students must submit medical notes within forty-eight hours.\" (Removes cliché, fixes \"its\" and plural \"students\", and resolves comma splice.)",
+    "examTip": "Do a fast two-word check on every apostrophe: expand \"it’s\" mentally to \"it is\"—if \"it is\" makes no sense (\"it is attendance rule\"), drop the apostrophe!"
+  },
+  {
+    "id": "ENG101-P4-S01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence Audit",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Paragraph: \"(1) Effective note-taking during video lectures sharpens exam recall significantly. (2) Writing key ideas in your own words forces active mental processing rather than mindless transcription. (3) Furthermore, leaving wide margins lets students add cross-references during later review. (4) Virtual University broadcasts lectures in high-definition video across all provinces. (5) Consequently, students who summarize each segment in margins retain concepts far longer.\"",
+    "q": "Evaluate this paragraph against the five elements of a well-written paragraph, identify which sentence breaks Unity, and explain how Coherence is achieved across the remaining sentences.",
+    "formulaOrRule": "5 Paragraph Elements = Topic Sentence + Supporting Sentences + Concluding Sentence + Unity + Coherence",
+    "steps": [
+      "Step 1 (Check Structural Parts): Sentence (1) acts as the Topic Sentence (Topic: note-taking during video lectures; Controlling Idea: sharpens exam recall). Sentences (2) and (3) supply Supporting Sentences, and Sentence (5) serves as the Concluding Sentence reinforcing retention.",
+      "Step 2 (Audit Unity): Sentence (4) (\"Virtual University broadcasts lectures in high-definition video across all provinces\") shifts away from note-taking techniques to broadcast coverage. Even though factually true, it breaks Paragraph Unity and must be deleted.",
+      "Step 3 (Audit Coherence): Sentences (1)->(2)->(3)->(5) flow smoothly in logical order (claim -> mental cause -> layout technique -> outcome) linked by Transitional Signals (\"Furthermore\" for addition in #3; \"Consequently\" for result in #5) and repeated keywords (\"note-taking / margins / recall\")."
+    ],
+    "finalAnswer": "The paragraph includes a clear Topic Sentence (#1), Support (#2–#3), and Conclusion (#5), but Sentence (#4) violates Unity and must be removed. Coherence is maintained by logical cause-to-effect sequencing and the transitions \"Furthermore\" and \"Consequently\".",
+    "examTip": "When auditing unity, underline the controlling idea in Sentence 1 and test whether EVERY remaining sentence directly proves that exact phrase."
+  },
+  {
+    "id": "ENG101-P4-S02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Transitional Signals & Logical Connectives",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Draft passage with blanks: \"Urban cycling reduces morning traffic delays. (1) ______, dedicated bike lanes lower neighborhood air pollution. (2) ______, cities without safe curb barriers often struggle to attract new riders; (3) ______, planners must pair awareness campaigns with protected infrastructure.\"",
+    "q": "Select precise Transitional Signals for blanks (1), (2), and (3), naming the logical category of each signal and verifying punctuation.",
+    "formulaOrRule": "Transition Categories = Addition | Contrast/Concession | Cause-Effect/Result | Time/Sequence | Illustration | Summary",
+    "steps": [
+      "Step 1 (Blank 1 — Addition): Sentence 2 introduces a second benefit alongside traffic reduction (\"lower neighborhood air pollution\"). Use an Addition transition such as \"Moreover,\" or \"Furthermore,\".",
+      "Step 2 (Blank 2 — Contrast/Concession): Sentence 3 shifts from cycling benefits to an obstacle (\"cities without safe curb barriers often struggle\"). Use a Contrast transition such as \"However,\" or \"Nevertheless,\".",
+      "Step 3 (Blank 3 — Cause-Effect / Result): After the semicolon, the final clause states the practical policy consequence. Use a Result transition followed by a comma: \"therefore,\" or \"consequently,\" (completing \"; therefore,\")."
+    ],
+    "finalAnswer": "(1) Moreover / Furthermore (Addition); (2) However / Nevertheless (Contrast); (3) therefore / consequently (Cause-Effect after the semicolon).",
+    "examTip": "Always state the logical relationship (addition, contrast, result) alongside the chosen transition word to demonstrate full conceptual mastery."
+  },
+  {
+    "id": "ENG101-P4-S03",
+    "term": "final",
+    "phase": 4,
+    "topic": "The Writing Process & Academic Note-Making Principles",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "marks": 5,
+    "q": "Outline the five sequential stages of the Writing Process (distinguishing brainstorming, clustering, and freewriting) and explain the four general principles of academic Note-Making.",
+    "formulaOrRule": "5 Writing Stages = Pre-Writing -> Outlining -> 1st Draft -> Revising -> Proofreading | 4 Note Rules = Source ID + Flexibility + Margins + Abbreviations",
+    "steps": [
+      "Step 1 (Stage 1 — Getting Ideas / Pre-Writing): Gather raw ideas via Brainstorming (rapid informal listing), Clustering (visual branching mind-maps showing connections), and Freewriting (continuous writing without pausing for grammar or spelling).",
+      "Step 2 (Stages 2–5 — Structuring & Refining): Build a brief alphanumeric Outline (Stage 2); write the First Draft focusing on flow (Stage 3); Revise macro-structure, thesis clarity, unity, and evidence (Stage 4); and Proofread surface mechanics—spelling, agreement, and punctuation (Stage 5).",
+      "Step 3 (Four Principles of Note-Making — Part 1): (1) Clear Identification: record author, title, publisher, edition, publication year, and exact page number beside every point/quote. (2) Flexible Format: use numbered loose sheets or cards so notes rearrange easily into essay sections.",
+      "Step 4 (Four Principles of Note-Making — Part 2): (3) Leave Wide Margins for personal commentary, questions, and cross-references. (4) Develop a Consistent Abbreviation System (e.g., =, >, <, b/w, ∴) to record ideas briskly without copying sentences verbatim."
+    ],
+    "finalAnswer": "Writing progresses through Pre-Writing (brainstorming, clustering, freewriting), Outlining, First Draft, Revising, and Proofreading; effective research note-making follows Clear Source ID, Flexible Arrangement, Wide Margins, and Standard Abbreviations.",
+    "examTip": "Examiners love seeing the sharp distinction between Stage 4 (Revising = big-picture flow/unity) and Stage 5 (Proofreading = surface punctuation/spelling)."
+  },
+  {
+    "id": "ENG101-P4-S04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Academic Essay Blueprint: Funnel Introduction, Thesis & Conclusion",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Essay Prompt: \"Should universities require an introductory digital-literacy course for all first-year undergraduates?\" Weak student thesis: \"In this essay I will talk about digital literacy and why it is good.\"",
+    "q": "Design a complete Essay Architecture plan: (1) explain how an Introduction Funnel works with two hook options, (2) rewrite the weak thesis into an arguable three-point Thesis Statement, and (3) specify how Body Counterargument and Synthesis Conclusion operate.",
+    "formulaOrRule": "Essay Macro-Structure = Intro Funnel (Hook -> Context -> Thesis) -> Body (3 Pillars + Counterargument/Rebuttal) -> Synthesis Conclusion",
+    "steps": [
+      "Step 1 (Introduction Funnel & Hooks): Begin broadly with an engaging hook—such as posing a pointed question (\"How reliably can incoming freshmen distinguish peer-reviewed studies from manipulated AI headlines?\") or offering a brief historical contrast—then narrow toward campus curriculum needs.",
+      "Step 2 (Rewrite Thesis Statement): Replace the vague announcement (\"In this essay I will talk about...\") with an arguable claim mapping three body divisions: \"Universities should mandate a first-year digital-literacy course because it trains students to verify online sources, safeguard academic data privacy, and use citation software ethically.\"",
+      "Step 3 (Body Paragraphs & Counterargument): Dedicate Body Paragraphs 1–3 to source verification, privacy hygiene, and ethical citation; add a Counterargument/Rebuttal paragraph addressing credit-load concerns by showing a 1-credit modular lab prevents semester overload.",
+      "Step 4 (Synthesis Conclusion): Restate the thesis in fresh wording, synthesize the three benefits, and end with a forward-looking call for curriculum readiness without introducing brand-new unargued claims."
+    ],
+    "finalAnswer": "Use a Funnel Introduction (hook -> context -> arguable 3-pillar Thesis), develop three evidence-backed body sections plus a counterargument/rebuttal, and conclude by synthesizing the thesis in fresh prose.",
+    "examTip": "Never write \"In this essay I will discuss...\" inside a formal thesis—state the arguable claim and reasons directly."
+  },
+  {
+    "id": "ENG101-P4-S05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns: Linear, Cyclic, Spatial & Classification",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Topics: (a) How monsoon clouds evaporate from the Arabian Sea, precipitate over northern watersheds, and flow back via the Indus River; (b) Guiding a visitor through a three-floor university library from ground lobby to third-floor archive; (c) Grouping English dictionaries into general, bilingual, etymological, and subject-specific volumes.",
+    "q": "Match each topic to its exact Organizational Pattern (Linear, Cyclic, Spatial, or Classification) and state the organizing logic for each.",
+    "formulaOrRule": "Linear = straight timeline | Cyclic = closed repeating loop | Spatial = physical layout | Classification = sorting by one consistent basis",
+    "steps": [
+      "Step 1 (Topic a — Cyclic Pattern): Evaporation -> rainfall -> river runoff -> ocean -> evaporation forms a self-renewing natural loop with no permanent endpoint, requiring a Cyclic pattern.",
+      "Step 2 (Topic b — Spatial Pattern): Moving floor-by-floor from ground lobby upward to the third-floor archive arranges physical details along vertical location, requiring a Spatial pattern.",
+      "Step 3 (Topic c — Classification Pattern): Dividing dictionaries into four distinct subcategories (general, bilingual, etymological, subject-specific) applies one consistent criterion—scope/purpose—requiring a Classification pattern."
+    ],
+    "finalAnswer": "(a) Cyclic pattern (repeating hydrological loop); (b) Spatial pattern (bottom-to-top physical tour); (c) Classification pattern (grouping dictionaries by scope/purpose).",
+    "examTip": "Notice the difference between Linear (one-way historical timeline, e.g., 1947 -> 2026) and Cyclic (continuous loop returning to stage 1)."
+  },
+  {
+    "id": "ENG101-P4-S06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Alphanumeric Essay Outlining & Compare-Contrast Structure",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Task: Outline a Compare-and-Contrast body section evaluating \"Print Textbooks vs. E-Books\" across two criteria: Reading Focus and Long-Term Cost.",
+    "q": "Construct a parallel alphanumeric Point-by-Point outline (I, A, 1, 2) and explain one key advantage of Point-by-Point over Block organization.",
+    "formulaOrRule": "Point-by-Point Outline = Roman Numeral per Criterion -> Parallel Sub-items for Subject A & Subject B",
+    "steps": [
+      "Step 1 (Draft Parallel Alphanumeric Outline):\nI. Impact on Reading Focus\n   A. Print textbooks minimize screen notifications and support spatial page memory.\n   B. E-books offer instant keyword search yet increase digital eye fatigue.\nII. Long-Term Cost and Portability\n   A. Print textbooks carry higher upfront prices and physical weight yet retain resale value.\n   B. E-books offer lower subscription pricing and zero weight yet expire after license terms.",
+      "Step 2 (Verify Parallelism): Both Roman numerals use parallel noun phrases (\"Impact on...\", \"Long-Term Cost...\"), and both A/B subpoints compare Print first and E-books second consistently.",
+      "Step 3 (Advantage of Point-by-Point): Unlike Block organization (all of Print first, then all of E-books later), Point-by-Point places both formats side by side under each criterion so readers do not have to flip back mentally to compare details."
+    ],
+    "finalAnswer": "The parallel alphanumeric outline pairs Print vs. E-books directly under Criterion I (Reading Focus) and Criterion II (Cost/Portability); Point-by-Point outperforms Block structure in multi-criterion essays by keeping direct comparisons adjacent.",
+    "examTip": "Keep A and B in the exact same order (Print then E-book) under every Roman numeral so your outline stays parallel."
+  },
+  {
+    "id": "ENG101-P5-S01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing vs. Précis Compression Rules",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Compare Paraphrasing and Précis (Summary) Writing across four dimensions: length ratio, detail retention, perspective/tense, and structural rules.",
+    "formulaOrRule": "Paraphrase = ~100% length (all ideas restated) | Précis = ~1/3 length (core ideas only, 3rd-person indirect speech, title)",
+    "steps": [
+      "Step 1 (Length & Scope): A Paraphrase keeps virtually all main and supporting ideas at roughly 90–100% of the original word count. A Précis extracts only essential central ideas and compresses them to approximately one-third (1/3, or ~33%) of the original length.",
+      "Step 2 (Treatment of Examples & Ornament): Paraphrasing restates examples and nuances in fresh words and altered syntax; Précis strips away illustrations, anecdotes, rhetorical flourishes, and repetitions.",
+      "Step 3 (Perspective, Speech & Title): Both forbid verbatim copying (\"patchwriting\") and personal opinion. Additionally, a formal Précis strictly uses single-paragraph format, third-person indirect (reported) speech, consistent past/reporting tense, and carries a concise descriptive title."
+    ],
+    "finalAnswer": "Paraphrasing restates every idea in fresh words/syntax at ~100% length, whereas a Précis condenses only core claims to ~1/3 length in one third-person, indirect-speech paragraph topped by a brief title.",
+    "examTip": "In exam comparison questions, presenting the exact 100% vs. 1/3 (33%) ratio and third-person indirect-speech rule guarantees clear differentiation."
+  },
+  {
+    "id": "ENG101-P5-S02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Full Précis Compression with Exact Word-Count Audit",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "given": "Original Passage (63 words): \"In my opinion, excessive smartphone use late at night harms university students in two clear ways. First, bright blue screen light delays natural sleep hormones, leaving learners exhausted during morning lectures. Second, constant message alerts fragment deep concentration during exam revision. Therefore, students who silence notifications after ten o’clock—for example, by leaving phones across the bedroom—consistently wake up sharper and study more effectively.\"",
+    "q": "Apply the 4-stage Précis Compression Pipeline to condense this 63-word passage to ~1/3 length (target 21 words ± 3), supply a concise title, and verify final word count.",
+    "formulaOrRule": "Target Précis Words = Original Words / 3 = 63 / 3 = 21 words (1/3 compression in 3rd-person indirect prose)",
+    "steps": [
+      "Step 1 (Count & Budget): Count original words = 63 words. Compute target one-third budget: 63 / 3 = 21 words (acceptable band: 18–24 words). Core theme: late-night smartphone habits and student academic performance.",
+      "Step 2 (Prune Padding & Examples): Delete personal opinion filler (\"In my opinion\"), descriptive adjectives (\"bright blue\", \"clear\"), the specific example (\"leaving phones across the bedroom\"), and repetitive phrasing.",
+      "Step 3 (Rewrite in Third-Person Indirect Prose): Combine the two harms (sleep loss and fragmented focus) and the remedy (silencing late notifications) into compact third-person prose.",
+      "Step 4 (Draft & Audit Word Count): Title: \"Late-Night Smartphone Use and Study\" (excluded from body count). Précis Body: \"Late-night smartphone use disrupts students’ sleep and exam concentration, whereas silencing notifications after ten improves morning alertness and study efficiency.\" -> Count = 21 words (21 / 63 = 33.3%, exact 1/3)."
+    ],
+    "finalAnswer": "Title: Late-Night Smartphone Use and Study | Précis (21 words / 63 original = 33.3%): \"Late-night smartphone use disrupts students’ sleep and exam concentration, whereas silencing notifications after ten improves morning alertness and study efficiency.\"",
+    "examTip": "Always write the exact original word count and your précis word count beside your answer in VU Final exams so graders verify your 1/3 target immediately."
+  },
+  {
+    "id": "ENG101-P5-S03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Consistency & Verbals (Gerunds)",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Passage with errors: \"Last semester, our research group (1) has collected water samples from four canals and (2) discovers elevated nitrate levels. Before the final lab report (3) was submitted, the supervisor (4) already reviewed all charts. (5) Analyzing raw readings carefully prevent calculation errors.\"",
+    "q": "Diagnose and correct the four tense-aspect/agreement errors in (1), (2), (4), and (5), naming the exact tense-aspect form and identifying the gerund in (5).",
+    "formulaOrRule": "Sequence of Tenses = Anchor Past Frame consistently | Earlier Past Action = Past Perfect (had + V3) | Gerund Subject = Singular Verb",
+    "steps": [
+      "Step 1 (Fix #1 and #2 — Sequence of Tenses): \"Last semester\" anchors a completed past time frame. Change Present Perfect \"has collected\" (1) and Present Simple \"discovers\" (2) to Past Simple (\"collected\" and \"discovered\") so both sequential past actions match.",
+      "Step 2 (Fix #4 — Past Perfect for Prior Action): The supervisor’s review happened BEFORE the report \"was submitted\" (Past Simple). Use Past Perfect (\"had already reviewed\") in (4) to mark the earlier completed action.",
+      "Step 3 (Fix #5 — Gerund Subject Agreement): In Sentence 5, \"Analyzing\" is a Gerund (Verb-ing acting as a singular noun subject). Because a gerund phrase subject (\"Analyzing raw readings carefully\") is singular, change \"prevent\" to singular \"prevents\"."
+    ],
+    "finalAnswer": "Corrected passage: \"Last semester, our research group collected water samples from four canals and discovered elevated nitrate levels. Before the final lab report was submitted, the supervisor had already reviewed all charts. Analyzing raw readings carefully prevents calculation errors.\" (\"Analyzing\" is a singular gerund subject.)",
+    "examTip": "With \"Before + Past Simple\" or \"By the time + Past Simple\", check whether the other clause describes an earlier completed action requiring Past Perfect (\"had + V3\")."
+  },
+  {
+    "id": "ENG101-P5-S04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations Across Tenses",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Sentences: (1) \"The librarians are digitizing rare nineteenth-century manuscripts.\" (2) \"Will the committee announce the scholarship winners tomorrow?\" (3) \"Strict traffic cameras have reduced speeding near schools.\" (4) \"The broken turbine was repaired by two junior engineers.\"",
+    "q": "Convert (1)–(3) into accurate Passive Voice and (4) back into Active Voice, preserving every tense, aspect, and interrogative mood.",
+    "formulaOrRule": "Passive = Object -> Subject + Tense-matched \"be\" + Past Participle (V3) + [by Agent] (Preserve Continuous/Perfect/Modal markers)",
+    "steps": [
+      "Step 1 (Convert #1 — Present Continuous): Active Object = \"rare nineteenth-century manuscripts\" (plural). Retain Continuous aspect with \"are being\" + V3: \"Rare nineteenth-century manuscripts are being digitized by the librarians.\"",
+      "Step 2 (Convert #2 — Future Simple Interrogative): Keep question word order with modal \"Will\" first, promote \"the scholarship winners\" as subject, then \"be + V3\": \"Will the scholarship winners be announced by the committee tomorrow?\"",
+      "Step 3 (Convert #3 — Present Perfect): Active Object = \"speeding near schools\" (uncountable singular). Retain Present Perfect with \"has been\" + V3: \"Speeding near schools has been reduced by strict traffic cameras.\"",
+      "Step 4 (Convert #4 — Passive to Past Simple Active): Promote agent \"two junior engineers\" to subject, convert \"was repaired\" to Past Simple active \"repaired\": \"Two junior engineers repaired the broken turbine.\""
+    ],
+    "finalAnswer": "(1) Rare nineteenth-century manuscripts are being digitized by the librarians. (2) Will the scholarship winners be announced by the committee tomorrow? (3) Speeding near schools has been reduced by strict traffic cameras. (4) Two junior engineers repaired the broken turbine.",
+    "examTip": "Never drop \"being\" in Continuous passives (\"is digitizing\" -> \"are being digitized\") or \"been\" in Perfect passives (\"have reduced\" -> \"has been reduced\")."
+  },
+  {
+    "id": "ENG101-P5-S05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order (MPT) & Definite/Indefinite Articles",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Faulty sentences: (a) \"The guest speaker spoke yesterday clearly in the main hall.\" (b) \"Dr. Khan is late never for morning seminars.\" (c) \"She waited a hour outside an university office to collect the honesty certificate.\"",
+    "q": "Reorder the adverbs in (a) and (b) and fix all article errors in (c), stating the exact grammar rule applied to each.",
+    "formulaOrRule": "End Adverbs = Manner -> Place -> Time (MPT) | Frequency Adverbs = after \"be\", before main verb | Articles = initial SPOKEN phoneme + specificity",
+    "steps": [
+      "Step 1 (Fix Sentence a — MPT Order): Arrange end-position adverbs in Manner (\"clearly\") -> Place (\"in the main hall\") -> Time (\"yesterday\"): \"The guest speaker spoke clearly in the main hall yesterday.\"",
+      "Step 2 (Fix Sentence b — Frequency Adverb with \"be\"): Frequency adverbs (\"never\", \"always\", \"usually\") sit AFTER forms of \"be\" (\"is\"), not after adjectives: \"Dr. Khan is never late for morning seminars.\"",
+      "Step 3 (Fix Sentence c — Phonetic & Generic Articles): \"hour\" starts with a silent h and vowel sound -> \"an hour\"; \"university\" starts with consonant glide /j/ -> \"a university office\"; general abstract \"honesty\" or specific \"honesty certificate\" -> \"a character certificate\" (singular countable noun beginning with silent h /ɒ/, or \"a certificate of honesty\")."
+    ],
+    "finalAnswer": "(a) \"The guest speaker spoke clearly in the main hall yesterday.\" (b) \"Dr. Khan is never late for morning seminars.\" (c) \"She waited an hour outside a university office to collect a character certificate.\"",
+    "examTip": "Say the noun out loud mentally before choosing \"a\" vs. \"an\": silent-h words (\"hour\", \"honest\", \"honor\") take \"an\", whereas /juː/ words (\"university\", \"unit\", \"European\") take \"a\"."
+  },
+  {
+    "id": "ENG101-P5-S06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Language Forms, Functions & Integrated Cloze Editing",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Edited draft: \"If heavy rains (1) [continue / continued] through Friday, low-lying roads (2) [will flood / flooded] rapidly. To prevent delays, commuters (3) [should depart / departed] early; furthermore, municipal teams (4) [is inspecting / are inspecting] storm drains today.\"",
+    "q": "Choose the accurate grammatical Form for slots (1)–(4), and identify the Language Function expressed by each sentence (Condition/Prediction vs. Advice/Action Report).",
+    "formulaOrRule": "First Conditional (Real Future Prediction) = If + Present Simple, will + Base Verb | Modal \"should\" = Recommendation/Advice",
+    "steps": [
+      "Step 1 (Slots 1 & 2 — Real Condition & Prediction): The adverb \"through Friday\" signals a real, open future condition (First Conditional). Pair Present Simple \"continue\" (plural \"rains\") in (1) with Future \"will flood\" in (2). Language Function: Predicting a likely consequence under a condition.",
+      "Step 2 (Slot 3 — Advice / Recommendation): Following \"To prevent delays\", modal \"should depart\" expresses practical advice rather than completed past action. Language Function: Recommending preventive action.",
+      "Step 3 (Slot 4 — Agreement & Ongoing Report): Plural subject \"municipal teams\" plus time marker \"today\" requires Present Continuous plural \"are inspecting\". Language Function: Reporting ongoing administrative action."
+    ],
+    "finalAnswer": "(1) continue, (2) will flood [Function: Conditional Prediction]; (3) should depart [Function: Recommendation/Advice]; (4) are inspecting [Function: Reporting Ongoing Action].",
+    "examTip": "In First Conditional predictions, keep the \"if\"-clause in Present Simple (\"If rains continue...\") and reserve \"will\" strictly for the main result clause."
+  }
+]

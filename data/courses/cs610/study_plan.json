@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Data Communication Review, Packets & Framing",
+        "lectureRange": "Lectures 1–4",
+        "phaseId": 1,
+        "goals": [
+          "Trace how continuous bit streams become discrete frames using SOH/EOT and ESC byte stuffing.",
+          "Compare Even/Odd Parity against modulo-2 Cyclic Redundancy Check (CRC) polynomials."
+        ],
+        "checkpoint": "Work through 3 byte-stuffing sequences and 1 CRC division verification."
+      },
+      {
+        "week": 2,
+        "title": "Bitwise Shifting, LAN Growth & CSMA/CD",
+        "lectureRange": "Lectures 5–8",
+        "phaseId": 1,
+        "goals": [
+          "Explain Carrier Sense, Collision Detection, and Binary Exponential Backoff on shared media.",
+          "Derive why minimum Ethernet frame size equals 64 bytes (512 bits)."
+        ],
+        "checkpoint": "Complete Phase 1 20-MCQ drill in topic order."
+      },
+      {
+        "week": 3,
+        "title": "MAC Addressing, Ethernet Frames & NIC Hardware",
+        "lectureRange": "Lectures 9–11",
+        "phaseId": 1,
+        "goals": [
+          "Decode 48-bit MAC OUI/NIC structure and EtherType values (0x0800 IPv4, 0x0806 ARP).",
+          "Trace how Ethernet hardware interrupts CPU via Direct Memory Access (DMA) rings."
+        ],
+        "checkpoint": "Label every field of an IEEE 802.3 frame from Preamble to CRC-32 FCS."
+      },
+      {
+        "week": 4,
+        "title": "Wiring, Repeaters, Transparent Bridges & Spanning Tree",
+        "lectureRange": "Lectures 12–14",
+        "phaseId": 2,
+        "goals": [
+          "Contrast physical collision domains (hubs/repeaters) with isolated Layer-2 bridge ports.",
+          "Trace Spanning Tree Protocol (STP) Root Bridge election and loop port blocking."
+        ],
+        "checkpoint": "Solve a 4-switch STP loop-resolution scenario and check Phase 2 notes."
+      },
+      {
+        "week": 5,
+        "title": "Switches, VLANs & Distance-Vector vs Link-State Routing",
+        "lectureRange": "Lectures 15–17",
+        "phaseId": 2,
+        "goals": [
+          "Distinguish IEEE 802.1Q VLAN broadcast boundaries across trunk links.",
+          "Compare Bellman-Ford Distance-Vector routing against Dijkstra Link-State shortest path routing."
+        ],
+        "checkpoint": "Run a 3-node Bellman-Ford distance-table update and Dijkstra path trace."
+      },
+      {
+        "week": 6,
+        "title": "ATM Virtual Circuits, Network Paradigms & Performance",
+        "lectureRange": "Lectures 18–22",
+        "phaseId": 2,
+        "goals": [
+          "Explain fixed 53-byte ATM cell switching (5-byte header + 48-byte payload) and VPI/VCI swapping.",
+          "Calculate propagation delay, transmission delay, and Bandwidth-Delay Product."
+        ],
+        "checkpoint": "Verify all Phase 2 numericals on throughput, RTT, and ATM cell efficiency."
+      },
+      {
+        "week": 7,
+        "title": "Internetworking Architecture & IPv4 Classful/CIDR Addresses",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 3,
+        "goals": [
+          "Compare physical MAC addresses against logical IP addresses across multi-hop routers.",
+          "Classify IPv4 Class A/B/C/D/E ranges, RFC 1918 private blocks, and CIDR prefixes."
+        ],
+        "checkpoint": "Convert 10 dotted-decimal masks cleanly to /prefix CIDR notation."
+      },
+      {
+        "week": 8,
+        "title": "IP Subnetting, VLSM & Midterm Cumulative Drill",
+        "lectureRange": "Lectures 25–26 + Review",
+        "phaseId": 3,
+        "goals": [
+          "Calculate subnet IDs, first/last usable host IPs, and broadcast addresses under fixed & VLSM masks.",
+          "Audit weak topics across Phases 1–3 using timed Midterm Exam simulations."
+        ],
+        "checkpoint": "Score >= 85% on a timed 35-min Midterm Exam covering Phases 1–3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "ARP Resolution & Message Format",
+        "lectureRange": "Lectures 27–28",
+        "phaseId": 4,
+        "goals": [
+          "Trace local ARP Request broadcasts and Unicast ARP Replies in LAN delivery.",
+          "Identify why remote traffic sends ARP requests for the Default Gateway MAC."
+        ],
+        "checkpoint": "Trace a host-to-remote-server frame hop-by-hop noting MAC vs IP changes."
+      },
+      {
+        "week": 10,
+        "title": "IP Datagrams, Forwarding & Packet Fragmentation",
+        "lectureRange": "Lectures 29–30",
+        "phaseId": 4,
+        "goals": [
+          "Read every 20-byte IPv4 header field including IHL, TTL, Protocol, and Checksum.",
+          "Calculate fragment lengths, MF flags, and 8-byte Fragmentation Offsets across smaller MTUs."
+        ],
+        "checkpoint": "Fragment a 1,500-byte IP packet cleanly over an MTU=580 link."
+      },
+      {
+        "week": 11,
+        "title": "IPv6 128-Bit Architecture & ICMP Diagnostics",
+        "lectureRange": "Lectures 31–33",
+        "phaseId": 4,
+        "goals": [
+          "Apply IPv6 leading-zero suppression and :: zero-compression rules accurately.",
+          "Explain ICMP Echo, Destination Unreachable, and TTL Exceeded (Traceroute) behavior."
+        ],
+        "checkpoint": "Compress and expand 5 complex IPv6 addresses without error."
+      },
+      {
+        "week": 12,
+        "title": "UDP Datagram Service & Reliable TCP Connection",
+        "lectureRange": "Lectures 34–36",
+        "phaseId": 4,
+        "goals": [
+          "Contrast stateless 8-byte UDP with stateful byte-stream TCP segments.",
+          "Trace TCP Three-Way Handshake (SYN, SYN-ACK, ACK) and 4-way FIN teardown."
+        ],
+        "checkpoint": "Diagram a full TCP handshake + Sliding Window sequence/ack exchange."
+      },
+      {
+        "week": 13,
+        "title": "TCP Flow Control & Congestion Control",
+        "lectureRange": "Lectures 36 + Deep Dive",
+        "phaseId": 4,
+        "goals": [
+          "Distinguish receiver Advertised Window (rwnd) from network Congestion Window (cwnd).",
+          "Trace Slow Start exponential doubling vs AIMD congestion avoidance on packet loss."
+        ],
+        "checkpoint": "Pass Phase 4 20-MCQ and 6-subjective drill completely."
+      },
+      {
+        "week": 14,
+        "title": "Network Address Translation (NAT / NAPT) & DHCP",
+        "lectureRange": "Lectures 37–38",
+        "phaseId": 5,
+        "goals": [
+          "Trace DHCP Discover-Offer-Request-ACK (DORA) lease negotiation over UDP 67/68.",
+          "Walk through NAPT Port Translation tables mapping multiple LAN hosts onto one public IP."
+        ],
+        "checkpoint": "Solve two NAPT translation and checksum-update scenarios."
+      },
+      {
+        "week": 15,
+        "title": "Interior & Exterior IP Routing (RIP, OSPF, BGP) & DNS",
+        "lectureRange": "Lectures 39–43",
+        "phaseId": 5,
+        "goals": [
+          "Compare RIP (UDP 520, max 15 hops) against OSPF (IP 89, Dijkstra areas) and BGP (TCP 179, AS-PATH).",
+          "Trace Iterative vs Recursive DNS lookups across Root, TLD, and Authoritative servers."
+        ],
+        "checkpoint": "Diagram multi-AS BGP loop prevention and OSPF Area 0 topology."
+      },
+      {
+        "week": 16,
+        "title": "Full-Term Final Synthesis & Exam Simulation",
+        "lectureRange": "Lectures 44–45 + Review",
+        "phaseId": 5,
+        "goals": [
+          "Master end-to-end packet encapsulation from DNS -> TCP SYN -> IPv4 -> ARP -> Ethernet -> NAT -> BGP.",
+          "Drill mixed Final Term Topic-Ordered and Random 50-minute Exam Portal sessions."
+        ],
+        "checkpoint": "Tick all 5 phases complete with >= 85% Final Exam score."
+      }
+    ]
+  }
+}

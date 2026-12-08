@@ -1,0 +1,212 @@
+[
+  {
+    "term": "Process Control Block (PCB)",
+    "abbr": "PCB",
+    "definition": "Kernel data structure storing PID, state, registers, Program Counter, and memory limits per process.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Process Identifier (PID)",
+    "abbr": "PID",
+    "definition": "Unique integer handle identifying each active OS process.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Inter-Process Communication (IPC)",
+    "abbr": "IPC",
+    "definition": "OS mechanisms (pipes, FIFOs, message queues, shared memory) allowing cooperating processes to exchange data.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Copy-on-Write (COW)",
+    "abbr": "COW",
+    "definition": "Memory optimization sharing read-only parent pages after fork() until either writes.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Application Programming Interface (API)",
+    "abbr": "API",
+    "definition": "Standard library functions invoking OS kernel System Calls safely.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "First-In First-Out Named Pipe (FIFO)",
+    "abbr": "FIFO",
+    "definition": "Named filesystem IPC channel connecting unrelated processes sequentially.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "First-Come First-Served (FCFS)",
+    "abbr": "FCFS",
+    "definition": "Non-preemptive CPU scheduler running Ready jobs strictly in arrival order.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shortest Job First (SJF)",
+    "abbr": "SJF",
+    "definition": "CPU scheduling picking the smallest expected CPU burst next.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shortest Remaining Time First (SRTF)",
+    "abbr": "SRTF",
+    "definition": "Preemptive variant of SJF yielding minimal Average Waiting Time.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Round Robin (RR)",
+    "abbr": "RR",
+    "definition": "Preemptive time-sliced scheduler giving every Ready process one fixed Time Quantum sequentially.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Turnaround Time (TAT)",
+    "abbr": "TAT",
+    "definition": "Elapsed duration from Process Arrival to Completion (Completion Time - Arrival Time).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Waiting Time (WT)",
+    "abbr": "WT",
+    "definition": "Total time spent waiting in the Ready Queue (Turnaround Time - Total CPU Burst).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Multi-Level Queue Scheduling (MLQ)",
+    "abbr": "MLQ",
+    "definition": "Static scheduling queues partitioning foreground vs background jobs permanently.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Multi-Level Feedback Queue (MLFQ)",
+    "abbr": "MLFQ",
+    "definition": "Adaptive scheduler moving processes across queues dynamically based on CPU burst behavior.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Symmetric Multiprocessing (SMP)",
+    "abbr": "SMP",
+    "definition": "Multi-core hardware architecture sharing unified RAM under one OS instance.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Compare-and-Swap (CAS)",
+    "abbr": "CAS",
+    "definition": "Atomic lock-free CPU instruction conditionally updating memory in one indivisible cycle.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Test-and-Set (TAS)",
+    "abbr": "TAS",
+    "definition": "Atomic hardware instruction testing and setting a lock bit indivisibly.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Abstract Data Type (ADT)",
+    "abbr": "ADT",
+    "definition": "Encapsulated bundle of private state and synchronized methods (basis of Monitors).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Resource-Allocation Graph (RAG)",
+    "abbr": "RAG",
+    "definition": "Directed bipartite graph revealing resource holders and waiters to analyze deadlocks.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Wait-For Graph (WFG)",
+    "abbr": "WFG",
+    "definition": "Condensed deadlock graph linking blocked processes directly to holding processes.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Memory Management Unit (MMU)",
+    "abbr": "MMU",
+    "definition": "CPU hardware translating logical program addresses into physical RAM addresses.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Translation Lookaside Buffer (TLB)",
+    "abbr": "TLB",
+    "definition": "Fast parallel hardware cache holding recent Virtual-Page -> Physical-Frame translations.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Page-Table Base Register (PTBR)",
+    "abbr": "PTBR",
+    "definition": "Control register holding physical address of current process Page Table in RAM.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Effective Access Time (EAT)",
+    "abbr": "EAT",
+    "definition": "Weighted average RAM access time incorporating TLB hit ratio or Page Fault delays.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Least Recently Used (LRU)",
+    "abbr": "LRU",
+    "definition": "Stack page-replacement policy evicting the frame untouched longest.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Optimal Page Replacement (OPT)",
+    "abbr": "OPT",
+    "definition": "Benchmark page-replacement policy evicting the page needed farthest in the future.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "File Allocation Table (FAT)",
+    "abbr": "FAT",
+    "definition": "Central table holding linked next-block indices for fast file traversal.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Shortest Seek Time First (SSTF)",
+    "abbr": "SSTF",
+    "definition": "Disk scheduling servicing whichever request lies closest to the current disk arm cylinder.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Circular SCAN (C-SCAN)",
+    "abbr": "C-SCAN",
+    "definition": "One-way circular elevator disk scheduler delivering uniform wait variance.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Direct Memory Access (DMA)",
+    "abbr": "DMA",
+    "definition": "Controller transferring disk or I/O blocks straight into RAM bypassing CPU per-byte copies.",
+    "phase": 1,
+    "termScope": "midterm"
+  }
+]

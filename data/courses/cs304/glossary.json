@@ -1,0 +1,247 @@
+[
+  {
+    "term": "Object-Oriented Programming (OOP)",
+    "abbr": "OOP",
+    "definition": "Design paradigm grouping state and behavior inside objects enforcing abstraction, encapsulation, inheritance, and polymorphism.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Abstract Data Type (ADT)",
+    "abbr": "ADT",
+    "definition": "Model specifying mathematical data values and operations cleanly independent of concrete memory layout.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Encapsulation",
+    "abbr": null,
+    "definition": "Bundling private member variables and public accessor/mutator methods inside one class boundary.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Constructor",
+    "abbr": null,
+    "definition": "Special member function matching class name with zero return type, running automatically when an object allocates.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Copy Constructor",
+    "abbr": null,
+    "definition": "Constructor `T(const T&)` initializing a newly created object as a clone of an existing object.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shallow Copy",
+    "abbr": null,
+    "definition": "Member-wise pointer copy sharing identical heap memory between two objects—unsafe when destructors call `delete`.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Deep Copy",
+    "abbr": null,
+    "definition": "Custom Copy Constructor / `operator=` allocating fresh heap memory and cloning pointed contents cleanly.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Destructor",
+    "abbr": null,
+    "definition": "Zero-parameter, non-overloadable `~Class()` cleanup method automatically executing in reverse LIFO order.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "this Pointer",
+    "abbr": null,
+    "definition": "Implicit constant pointer passed to every non-static member function holding the invoking object address.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Member Initialization List",
+    "abbr": null,
+    "definition": "Constructor colon list `: a(x), b(y)` initializing `const`, `&` reference, Base, and composed members before `{ }`.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "const Member Function",
+    "abbr": null,
+    "definition": "Read-only method qualified with trailing `const` so it may safely execute on `const` class instances.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "static Class Member",
+    "abbr": null,
+    "definition": "Class-wide variable or method shared across all objects; static functions lack any `this` pointer.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Composition",
+    "abbr": null,
+    "definition": "Strong Has-a ownership where child sub-objects live inside parent memory and construct before/destroy after parent.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Aggregation",
+    "abbr": null,
+    "definition": "Weak Has-a link holding pointers/references to independent external objects that survive parent destruction.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "friend Declaration",
+    "abbr": null,
+    "definition": "One-way, non-transitive, non-inherited permission letting a helper function/class read private members.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Operator Overloading",
+    "abbr": null,
+    "definition": "Customizing built-in C++ operator syntax for class types without altering precedence or operand count.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Rule of Three",
+    "abbr": null,
+    "definition": "C++ rule requiring custom Destructor, Copy Constructor, and Copy Assignment (`operator=`) whenever owning heap resources.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Self-Assignment Guard",
+    "abbr": null,
+    "definition": "`if (this == &rhs) return *this;` safety check inside `operator=` preventing `obj = obj` heap corruption.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Base Constructor Chaining",
+    "abbr": null,
+    "definition": "Invoking parent constructor explicitly via `: Base(args)` in Derived constructor initialization list.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Function Overriding",
+    "abbr": null,
+    "definition": "Redefining a Base class method signature inside a Derived subclass to supply specialized behavior.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Name Hiding",
+    "abbr": null,
+    "definition": "C++ scope rule where declaring any method `f` in Derived hides all Base overloads named `f` unless `using Base::f;` is added.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Multiple Inheritance",
+    "abbr": null,
+    "definition": "Class deriving from two or more direct Base classes simultaneously (`class D : public B, public C`).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Diamond Problem",
+    "abbr": null,
+    "definition": "Ambiguity & duplicated ancestor sub-objects when grandchild inherits one grandparent through two intermediate branches.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Virtual Base Class",
+    "abbr": null,
+    "definition": "Inheritance modifier (`virtual public A`) merging diamond duplicates into one shared root built by most-derived `D`.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Dynamic Binding (Polymorphism)",
+    "abbr": null,
+    "definition": "Runtime method dispatch resolving `Base*` / `Base&` calls on `virtual` functions via real object type.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Virtual Function Table (vtable)",
+    "abbr": "vtable",
+    "definition": "Per-class lookup table storing runtime function pointers used alongside per-object `vptr` for virtual calls.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Object Slicing",
+    "abbr": null,
+    "definition": "Data truncation and polymorphism loss occurring when passing or copying a Derived object by Base value.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Pure Virtual / Abstract Class",
+    "abbr": null,
+    "definition": "Class declaring at least one `virtual void fn() = 0;`—cannot be instantiated directly yet guides derived interfaces.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Virtual Destructor",
+    "abbr": null,
+    "definition": "`virtual ~Base()` declaration ensuring `delete basePtr;` executes Derived destructor cleanly before Base destructor.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Function & Class Templates",
+    "abbr": null,
+    "definition": "Compile-time type-parameterized blueprints (`template <typename T>`) generating specialized zero-overhead code.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Explicit Template Specialization",
+    "abbr": null,
+    "definition": "Custom `template <>` override tailoring behavior for an edge type like `const char*`.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Standard Template Library (STL)",
+    "abbr": "STL",
+    "definition": "C++ generic toolkit unifying Containers (`vector/list/map`), 5 Iterator categories, and Algorithms (`sort/find`).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Iterator Invalidation",
+    "abbr": null,
+    "definition": "Bug where container reallocation (`vector::push_back`) or deletion invalidates existing iterators/pointers.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Stack Unwinding",
+    "abbr": null,
+    "definition": "Deterministic destruction of all stack-allocated local objects backward while propagating a thrown C++ exception.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Resource Acquisition Is Initialization (RAII)",
+    "abbr": "RAII",
+    "definition": "Wrapping heap memory, files, and locks inside stack-bound objects whose destructors auto-clean on scope exit or exception.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "code": "ENG101",
+  "title": "English Comprehension",
+  "shortTitle": "English Comp.",
+  "track": "allied",
+  "credits": 3,
+  "instructor": "Dr. Surriya Shaffi Mir (Ph.D. English, University of Leeds, UK)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101",
+  "overview": "Complete Midterm and Final Term preparation for Virtual University (VU) ENG101 (English Comprehension) across all 45 official lectures. Phases 1–3 (Midterm Track, Weeks 1–8) build mastery of dictionary skills and International Phonetic Alphabet (IPA) pronunciation, reading strategies (skimming, scanning, and intensive reading), main ideas and supporting details, morphological word formation (prefixes, roots, suffixes) and context clues, pronoun referents, fact versus opinion, author tone, purpose, inferences, visual data interpretation, and effective sentence architecture (clauses, fragments, run-ons, comma splices, subject-verb agreement, and modifiers). Phases 4–5 (Final Track, Weeks 9–16) cover paragraph unity, coherence, and transitional signals, organizational patterns, full academic essay structure and outlining, paraphrasing, précis and summary writing compression rules, English verb tense-aspect consistency, active versus passive voice, adverbs, articles, language functions, and cloze passage editing.",
+  "midtermLectures": "Lectures 1–29 (Phases 1–3)",
+  "finalLectures": "Lectures 30–45 (Phases 4–5)",
+  "sampleMcq": {
+    "q": "A researcher wants to find the exact publication year of a specific treaty inside a 40-page annual report without reading the surrounding commentary. Which reading strategy is most appropriate?",
+    "o": [
+      "Skimming the headings and concluding paragraphs at moderate speed",
+      "Scanning the page in a rapid visual sweep for the target keyword and numeral",
+      "Intensive reading of every paragraph from the first page to the last",
+      "Vocalizing each line aloud to retain every supporting detail"
+    ],
+    "a": 1,
+    "e": "Scanning is a high-speed (700+ Words Per Minute) selective search strategy used to locate a specific fact, date, name, or statistic by sweeping for visual keywords rather than reading for general gist (skimming) or deep analysis (intensive reading).",
+    "term": "midterm",
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading"
+  }
+}

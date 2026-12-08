@@ -1,0 +1,317 @@
+[
+  {
+    "term": "Real Number System",
+    "abbr": "R",
+    "definition": "The complete union of rational numbers (expressible as ratios of integers) and irrational numbers (non-terminating, non-repeating decimals), modeled geometrically by the continuous coordinate line.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Interval Notation",
+    "abbr": "",
+    "definition": "Compact notation using parentheses (a, b) for excluded endpoints and square brackets [a, b] for included endpoints to represent contiguous subsets of real numbers.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Absolute Value",
+    "abbr": "",
+    "definition": "The non-negative distance of a real number x from zero, defined piecewise as |x| = x for x >= 0 and |x| = -x for x < 0, satisfying the Triangle Inequality |a + b| <= |a| + |b|.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Slope of a Line",
+    "abbr": "",
+    "definition": "The constant ratio of vertical change to horizontal change m = (y2 - y1)/(x2 - x1) = tan(theta) between any two distinct points on a non-vertical line.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Standard Equation of a Circle",
+    "abbr": "",
+    "definition": "The locus equation (x - h)^2 + (y - k)^2 = r^2 representing all points in the Cartesian plane at fixed radius r > 0 from center (h, k).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Domain and Range",
+    "abbr": "",
+    "definition": "The domain is the set of all permissible real inputs x for which f(x) produces a defined real number; the range is the resulting set of all actual outputs y = f(x).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Vertical Line Test",
+    "abbr": "VLT",
+    "definition": "A geometric criterion confirming that a plane curve represents y as a function of x if and only if no vertical line intersects the graph more than once.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Horizontal Line Test",
+    "abbr": "HLT",
+    "definition": "A geometric criterion confirming that a function is one-to-one (injective) and possesses an inverse function if and only if no horizontal line intersects its graph more than once.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Composite Function",
+    "abbr": "",
+    "definition": "A layered mapping (f o g)(x) = f(g(x)) where g acts first on input x and f acts on the intermediate output g(x), valid only where x is in Domain(g) and g(x) is in Domain(f).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Inverse Function",
+    "abbr": "",
+    "definition": "The reversal mapping f^(-1) of a one-to-one function f satisfying f^(-1)(f(x)) = x and f(f^(-1)(y)) = y, whose graph is the reflection of y = f(x) across the line y = x.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Left-Hand Limit",
+    "abbr": "LHL",
+    "definition": "The finite value L approached by f(x) as x approaches c strictly from values less than c, written lim (x -> c-) f(x) = L.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Right-Hand Limit",
+    "abbr": "RHL",
+    "definition": "The finite value L approached by f(x) as x approaches c strictly from values greater than c, written lim (x -> c+) f(x) = L.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Squeeze Theorem",
+    "abbr": "",
+    "definition": "Also called the Sandwich Theorem: if g(x) <= f(x) <= h(x) near c and both outer functions approach the same limit L as x -> c, then f(x) is forced to have limit L.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Vertical Asymptote",
+    "abbr": "VA",
+    "definition": "A vertical boundary line x = a where at least one one-sided limit of f(x) diverges to +infinity or -infinity, typically occurring where a reduced rational denominator equals zero.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Horizontal Asymptote",
+    "abbr": "HA",
+    "definition": "A horizontal line y = L that a curve approaches as x -> +infinity or x -> -infinity, describing the long-range end behavior of the function.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Continuity at a Point",
+    "abbr": "",
+    "definition": "A function f is continuous at x = c when f(c) is defined, the two-sided limit lim (x -> c) f(x) exists, and that limit equals the function value f(c).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Removable Discontinuity",
+    "abbr": "",
+    "definition": "A single-point hole in a graph at x = c where the two-sided limit exists and is finite, yet either f(c) is undefined or f(c) does not equal the limit.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Jump Discontinuity",
+    "abbr": "",
+    "definition": "A break in a graph at x = c where both the Left-Hand Limit (LHL) and Right-Hand Limit (RHL) exist as finite numbers but are unequal.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Intermediate Value Theorem",
+    "abbr": "IVT",
+    "definition": "A fundamental property of continuous functions guaranteeing that if f is continuous on [a, b] and N lies between f(a) and f(b), then f(c) = N for at least one c in (a, b).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Derivative",
+    "abbr": "",
+    "definition": "The instantaneous rate of change and tangent-line slope at x, defined as the difference-quotient limit f'(x) = lim (h -> 0) [f(x + h) - f(x)]/h whenever that limit exists.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Average Rate of Change",
+    "abbr": "AROC",
+    "definition": "The slope of the secant line connecting two points on a curve over [a, b], computed as [f(b) - f(a)] / (b - a).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Instantaneous Rate of Change",
+    "abbr": "IROC",
+    "definition": "The limit of the Average Rate of Change (AROC) as the interval width shrinks to zero, equal to the derivative f'(a) at a single point x = a.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Chain Rule",
+    "abbr": "",
+    "definition": "The differentiation rule for composite functions stating that d/dx[f(g(x))] = f'(g(x)) * g'(x), multiplying the outer derivative evaluated at the inner function by the inner derivative.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Implicit Differentiation",
+    "abbr": "",
+    "definition": "A technique for finding dy/dx from an equation F(x, y) = 0 without solving explicitly for y, differentiating every y-term using the Chain Rule factor dy/dx.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Logarithmic Differentiation",
+    "abbr": "",
+    "definition": "Taking the natural logarithm of both sides before differentiating implicitly, ideal for variable-exponent powers like y = x^(sin x) or complicated products and quotients.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Related Rates",
+    "abbr": "",
+    "definition": "Problems that connect the time rates of change (dx/dt, dy/dt, dV/dt) of two or more interdependent geometric quantities by differentiating their governing equation with respect to time t.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Linear Approximation",
+    "abbr": "",
+    "definition": "Estimating f(x) near x = a using its tangent line L(x) = f(a) + f'(a)(x - a), where the vertical increment is approximated by the differential dy = f'(a) dx.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Extreme Value Theorem",
+    "abbr": "EVT",
+    "definition": "A theorem guaranteeing that any function continuous on a closed, bounded interval [a, b] attains both an absolute maximum and an absolute minimum value on [a, b].",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Critical Point",
+    "abbr": "CP",
+    "definition": "An interior number c in the domain of f where either f'(c) = 0 or f'(c) does not exist, serving as a candidate location for local and absolute extrema.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Rolle's Theorem",
+    "abbr": "",
+    "definition": "A special case of the Mean Value Theorem stating that if f is continuous on [a, b], differentiable on (a, b), and f(a) = f(b), then f'(c) = 0 for at least one c in (a, b).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Mean Value Theorem",
+    "abbr": "MVT",
+    "definition": "Guarantees that for any function continuous on [a, b] and differentiable on (a, b), there exists at least one interior point c where the tangent slope f'(c) equals the secant slope [f(b) - f(a)]/(b - a).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Newton's Method",
+    "abbr": "",
+    "definition": "An iterative numerical algorithm x_(n+1) = x_n - f(x_n)/f'(x_n) that uses successive tangent-line x-intercepts to approximate roots of f(x) = 0.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "First Derivative Test",
+    "abbr": "FDT",
+    "definition": "A sign-change test around a critical point c: f' changing from positive to negative identifies a local maximum, while negative to positive identifies a local minimum.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Second Derivative Test",
+    "abbr": "SDT",
+    "definition": "A concavity test at a stationary point where f'(c) = 0: f''(c) > 0 guarantees a local minimum, f''(c) < 0 guarantees a local maximum, and f''(c) = 0 is inconclusive.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Inflection Point",
+    "abbr": "IP",
+    "definition": "A point (c, f(c)) on a continuous curve where concavity genuinely switches between concave upward (f'' > 0) and concave downward (f'' < 0).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "L'Hopital's Rule",
+    "abbr": "",
+    "definition": "A derivative-based limit technique stating that for indeterminate forms 0/0 or infinity/infinity, lim f(x)/g(x) equals lim f'(x)/g'(x) provided the latter limit exists or is infinite.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Riemann Sum",
+    "abbr": "",
+    "definition": "An approximating sum sum(k=1 to n) f(x_k^*) Delta x_k of signed rectangle areas over a partition of [a, b], whose limit as the mesh approaches zero defines the definite integral.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Fundamental Theorem of Calculus",
+    "abbr": "FTC",
+    "definition": "The two-part bridge uniting differentiation and integration: Part 1 evaluates definite integrals via F(b) - F(a) for any antiderivative F, and Part 2 proves d/dx integral(a to x) f(t) dt = f(x).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Integration by Parts",
+    "abbr": "IBP",
+    "definition": "The integral counterpart of the Product Rule, integral(u dv) = u*v - integral(v du), systematically trading a hard product integral for a simpler one using LIATE selection.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Partial Fraction Decomposition",
+    "abbr": "PFD",
+    "definition": "Breaking a proper rational function P(x)/Q(x) into a sum of elementary linear and irreducible quadratic fractions whose antiderivatives resolve directly to logarithms and arctangents.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Washer and Cylindrical Shell Methods",
+    "abbr": "",
+    "definition": "Two complementary integral methods for volumes of revolution: Washers slice perpendicular to the rotation axis via pi*integral(R^2 - r^2)dx, whereas Cylindrical Shells slice parallel via 2*pi*integral(radius*height)dx.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Improper Integral",
+    "abbr": "",
+    "definition": "A definite integral with at least one infinite integration limit (Type I) or an unbounded vertical asymptote inside or at an endpoint of the interval (Type II), evaluated by taking limits.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Geometric Series",
+    "abbr": "",
+    "definition": "An infinite series sum(n=0 to inf) a*r^n with constant ratio r between consecutive terms; it converges to a/(1 - r) if and only if |r| < 1 and diverges whenever |r| >= 1.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Alternating Series Test",
+    "abbr": "AST",
+    "definition": "Leibniz's test proving that sum (-1)^n b_n (with b_n > 0) converges if the magnitudes b_n decrease monotonically and lim (n -> inf) b_n = 0.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Taylor and Maclaurin Series",
+    "abbr": "",
+    "definition": "Power-series representations f(x) = sum(n=0 to inf) [f^(n)(a)/n!]*(x - a)^n approximating infinitely differentiable functions around center a (Maclaurin series is the special case centered at a = 0).",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

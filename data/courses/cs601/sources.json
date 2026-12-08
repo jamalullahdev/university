@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601",
+  "handouts": [
+    {
+      "title": "VU Official CS601 Handouts (Mr. Hammad Khalid Khan — Forouzan Data Communications Alignment)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Modules 1–52",
+      "title": "Network Models (OSI/TCP-IP), Topologies, Signals, Attenuation, Nyquist & Shannon Limits",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601"
+    },
+    {
+      "range": "Modules 53–115",
+      "title": "Line/Block Coding, Scrambling (B8ZS/HDB3), PCM, ASK/FSK/PSK/QAM, Multiplexing, Media & Switching",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601"
+    },
+    {
+      "range": "Modules 116–168",
+      "title": "ARP, Error Detection/Correction (Hamming, Parity, CRC, Checksum), Framing & ARQ Flow Control",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601"
+    },
+    {
+      "range": "Modules 169–220",
+      "title": "MAC Protocols (ALOHA, CSMA/CD/CA, CDMA), Ethernet/STP, SONET, ATM, IEEE 802.11 WLAN & FTTC",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601"
+    }
+  ],
+  "pastPapersNote": "Aligned completely with VU CS601 Data Communication 220-module syllabus (Behrouz Forouzan Data Communications & Networking)."
+}

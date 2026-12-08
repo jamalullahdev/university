@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs302-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement Range",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "What is the exact signed integer range representable using 8-bit 2’s Complement arithmetic?",
+    "o": [
+      "-128 to +127",
+      "-127 to +127",
+      "0 to 255",
+      "-256 to +255"
+    ],
+    "a": 0,
+    "e": "n-bit 2s Complement covers [-2^(n-1), +2^(n-1) - 1], giving -128 to +127 for n=8 with a single unique zero (00000000)."
+  },
+  {
+    "id": "cs302-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement Overflow",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "When adding two n-bit signed 2’s Complement numbers, which hardware test accurately flags arithmetic Overflow?",
+    "o": [
+      "Carry-Out of Most Significant Bit (MSB) equals 1",
+      "Carry-In to MSB XOR Carry-Out from MSB equals 1 (or two same-sign numbers sum to opposite sign)",
+      "Result equals all zeros",
+      "LSB equals 1"
+    ],
+    "a": 1,
+    "e": "Carry-Out alone happens harmlessly when adding +5 + (-2); true signed overflow triggers iff `Cin(MSB) != Cout(MSB)` (same signs yielding opposite sign)."
+  },
+  {
+    "id": "cs302-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Binary to Gray Conversion",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Convert 4-bit Binary `1010_2` directly into Gray Code:",
+    "o": [
+      "`1010`",
+      "`0101`",
+      "`1111`",
+      "`1100`"
+    ],
+    "a": 2,
+    "e": "Keep Most Significant Bit (MSB) `G3=1`; then `G2 = 1^0 = 1`, `G1 = 0^1 = 1`, `G0 = 1^0 = 1` -> `1111_Gray`."
+  },
+  {
+    "id": "cs302-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Why Gray Code",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why do optical shaft encoders prefer Gray Code over regular Binary for measuring mechanical angles?",
+    "o": [
+      "Gray takes half as many wires",
+      "Binary cannot count past 9",
+      "Gray supports fractional floating-point natively",
+      "Consecutive Gray numbers differ by strictly **1 bit**, eliminating transient false intermediate readings from contact skew"
+    ],
+    "a": 3,
+    "e": "Changing only 1 bit per step prevents momentary glitches during multi-bit switches like Binary `0111 -> 1000`."
+  },
+  {
+    "id": "cs302-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Binary-Coded Decimal (BCD)",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "How many total bits are required to encode the decimal number `592` in pure 8421 Binary-Coded Decimal (BCD)?",
+    "o": [
+      "12 bits (`0101  1001  0010`, 4 bits per decimal digit)",
+      "10 bits",
+      "8 bits",
+      "16 bits"
+    ],
+    "a": 0,
+    "e": "BCD converts each of the 3 decimal digits individually into a 4-bit nibble (`3 * 4 = 12` bits), leaving codes 1010–1111 unused."
+  },
+  {
+    "id": "cs302-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Excess-3 Self-Complement",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which decimal code formed by adding `0011 (+3)` to each Binary-Coded Decimal (BCD) digit is famously **self-complementing** (9s complement formed simply by inverting all 4 bits)?",
+    "o": [
+      "Gray Code",
+      "Excess-3 Code",
+      "ASCII",
+      "Octal"
+    ],
+    "a": 1,
+    "e": "Inverting all 4 bits of Excess-3 for digit `d` yields Excess-3 of `(9 - d)`, simplifying early decimal subtraction circuits."
+  },
+  {
+    "id": "cs302-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Floating-Point IEEE 754",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In IEEE-754 Single-Precision 32-bit Floating-Point representation, how are the 32 bits partitioned?",
+    "o": [
+      "1 Sign + 7 Exponent + 24 Mantissa",
+      "2 Sign + 10 Exponent + 20 Mantissa",
+      "1 Sign + 8 Biased Exponent (bias 127) + 23 Fractional Mantissa",
+      "16 Integer + 16 Fraction"
+    ],
+    "a": 2,
+    "e": "32-bit IEEE-754 uses 1 Sign bit (MSB), 8 biased-127 Exponent bits, and 23 normalized Mantissa fraction bits."
+  },
+  {
+    "id": "cs302-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "TTL vs CMOS Logic",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "How does Complementary Metal-Oxide-Semiconductor (`CMOS`, 74HC) compare with Transistor-Transistor Logic (`TTL`, 74LS) across power and Fan-Out?",
+    "o": [
+      "TTL uses zero static current",
+      "TTL never experiences propagation delay",
+      "CMOS requires negative 12V strictly",
+      "CMOS consumes dramatically lower static power, tolerates wider supply voltages (`2V–6V`), and supports higher Fan-Out than classic TTL"
+    ],
+    "a": 3,
+    "e": "CMOS MOSFET gates draw virtually zero steady-state DC current and support wide voltage margins & huge Fan-Out at low frequency."
+  },
+  {
+    "id": "cs302-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Noise Margin & Fan-Out",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What does **Fan-Out** specify on a digital logic gate datasheet?",
+    "o": [
+      "Maximum number of standard load gate inputs that a single gate output can reliably drive within valid logic voltage levels",
+      "Cooling fan speed inside CPU",
+      "Maximum clock MHz",
+      "Propagation nanoseconds"
+    ],
+    "a": 0,
+    "e": "Exceeding Fan-Out overloads output current capacity, dragging HIGH voltage down (`< V_OH`) or lifting LOW voltage up (`> V_OL`)."
+  },
+  {
+    "id": "cs302-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Universal Gates",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Because `NAND` is a Universal Gate, what is the minimum number of 2-input `NAND` gates needed to implement a 2-input `XOR` gate (`A'B + AB'`)?",
+    "o": [
+      "2 gates",
+      "4 NAND gates",
+      "3 gates",
+      "6 gates"
+    ],
+    "a": 1,
+    "e": "Standard 4-NAND XOR topology uses `G1 = (AB)'`, `G2 = (A·G1)'`, `G3 = (B·G1)'`, and `G4 = (G2·G3)' = A XOR B`."
+  },
+  {
+    "id": "cs302-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "De Morgan Theorems",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Apply De Morgan’s Theorem to simplify `( (A + B') · C )'`:",
+    "o": [
+      "`A'B · C'`",
+      "`A'B' + C'`",
+      "`A'B + C'`",
+      "`A + B' + C'`"
+    ],
+    "a": 2,
+    "e": "Invert outer product -> `(A + B')' + C'`; apply second De Morgan -> `(A' · B) + C' = A'B + C'`."
+  },
+  {
+    "id": "cs302-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Boolean Consensus Theorem",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Simplify the Boolean expression `XY + X'Z + YZ` using the Consensus Theorem:",
+    "o": [
+      "`XY + YZ`",
+      "`XZ + Y`",
+      "`X + Y + Z`",
+      "`XY + X'Z` (`YZ` is redundant consensus!)"
+    ],
+    "a": 3,
+    "e": "When `Y=1, Z=1`, either `X=1` (`XY=1`) or `X=0` (`X'Z=1`) ALREADY evaluates true, making `YZ` wholly redundant!"
+  },
+  {
+    "id": "cs302-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SOP vs POS Forms",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Given 3-variable truth table `F(A, B, C) = 1` strictly at rows `001 (1)` and `110 (6)`, write its Standard Sum-of-Products (`SOP`) expression:",
+    "o": [
+      "`A'B'C + ABC'` (minterms m1 + m6)",
+      "`(A+B+C')(A'+B'+C)`",
+      "`ABC + A'B'C'`",
+      "`A + B + C`"
+    ],
+    "a": 0,
+    "e": "In SOP minterms, `0` maps to complemented literal (`A'`) and `1` maps to uncomplemented literal (`C`), giving `A'B'C + ABC'`."
+  },
+  {
+    "id": "cs302-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "POS Maxterm Polarity",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which Sum term represents Maxterm `M5` (`101` for variables `A, B, C`) in Standard Product-of-Sums (`POS`) notation?",
+    "o": [
+      "`A + B' + C`",
+      "`A' + B + C'` (`1 -> complemented`, `0 -> uncomplemented` so `101` makes the sum `0`!)",
+      "`A · B' · C`",
+      "`A' · B · C'`"
+    ],
+    "a": 1,
+    "e": "A Maxterm evaluates to `0` at its binary row (`101`): setting `A=1, B=0, C=1` zeroes `(A' + B + C')` = `0 + 0 + 0 = 0`!"
+  },
+  {
+    "id": "cs302-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Minterm / Maxterm Duality",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "If 3-variable `F(A, B, C) = Sigma m(0, 2, 3, 7)`, what is the exact Maxterm list `Pi M(...)` for the exact SAME function `F`?",
+    "o": [
+      "`Pi M(0, 2, 3, 7)`",
+      "`Pi M(2, 3, 5)`",
+      "`Pi M(1, 4, 5, 6)` (complementary indices from 0..7!)",
+      "`Pi M(4, 7)`"
+    ],
+    "a": 2,
+    "e": "Rows where `F != 1` equal `0`, so the Maxterm indices are always the exact set complement in `{0..2^n - 1}`."
+  },
+  {
+    "id": "cs302-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Karnaugh Map Adjacent Order",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why MUST columns/rows along a 3- or 4-variable Karnaugh Map (`K-Map`) follow sequence `00, 01, 11, 10` rather than `00, 01, 10, 11`?",
+    "o": [
+      "To pack more digits",
+      "To disable wrap-around grouping",
+      "To force Don’t-Cares to zero",
+      "Gray ordering guarantees every adjacent cell differs in strictly **1 variable** so pairing drops that variable cleanly"
+    ],
+    "a": 3,
+    "e": "Gray order `00->01->11->10->00` ensures horizontal, vertical, and wrap-around opposite edges always share 1-bit adjacency."
+  },
+  {
+    "id": "cs302-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "K-Map Group Sizing",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "On a 4-variable Karnaugh Map (`F(A,B,C,D)`), grouping an **octet (8 adjacent `1`s)** eliminates how many variables and leaves how many literals in that product term?",
+    "o": [
+      "Eliminates **3 variables**, leaving **1 single literal**",
+      "Eliminates 2 variables (2 literals left)",
+      "Eliminates 1 variable (3 literals left)",
+      "Eliminates all 4 variables (`F=1`)"
+    ],
+    "a": 0,
+    "e": "Grouping `2^k` cells in an `n`-variable map drops `k` changing variables—so `8 = 2^3` drops 3 variables, leaving `4 - 3 = 1` literal."
+  },
+  {
+    "id": "cs302-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "K-Map Four Corners Wrap",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "In a 4-variable K-Map (`AB` rows, `CD` columns), grouping the four corner minterms `m0(0000), m2(0010), m8(1000), m10(1010)` simplifies directly to:",
+    "o": [
+      "`A'C'`",
+      "`B'D'`",
+      "`BD`",
+      "`AC`"
+    ],
+    "a": 1,
+    "e": "Across `m0, m2, m8, m10`, `A` and `C` both change (`0/1`), while `B=0` and `D=0` stay fixed -> `B'D'`."
+  },
+  {
+    "id": "cs302-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Don’t-Care Conditions",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Which rule MUST be obeyed when using Don’t-Care (`X`) minterms (such as invalid `10..15` codes in a BCD detector) inside a K-Map?",
+    "o": [
+      "Every `X` MUST be circled even if no `1` lies inside that group",
+      "Always set all `X = 1` blindly",
+      "Treat `X = 1` ONLY when it expands an existing group covering at least one `1`—NEVER form an `X`-only loop!",
+      "Always set `X = 0`"
+    ],
+    "a": 2,
+    "e": "Circling an `X`-only group adds redundant hardware gates implementing invalid cases unnecessarily!"
+  },
+  {
+    "id": "cs302-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SOP to NAND-NAND Synthesis",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why can ANY minimal 2-level `AND-OR` (SOP) expression be implemented cleanly gate-for-gate using ONLY `NAND` gates?",
+    "o": [
+      "NAND equals AND directly",
+      "NAND skips inverters",
+      "NAND drops half the inputs",
+      "Bubble-pushing (De Morgan): replacing both level-1 `AND` and level-2 `OR` with `NAND` double-inverts internal wires cleanly (`(X'Y')' = X + Y`)"
+    ],
+    "a": 3,
+    "e": "Adding inversion bubbles on outputs of ANDs and inputs of OR preserves logic while turning both levels into `NAND` gates."
+  },
+  {
+    "id": "cs302-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NAND vs NOR Gate Delay",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "If a circuit expresses minimal logic natively in **Product-of-Sums (`POS`)** form `(A+B)(C+D)`, which single Universal Gate converts it directly in 2 levels?",
+    "o": [
+      "`NOR-NOR` (ORs -> NORs, final AND -> NOR via De Morgan)",
+      "`NAND-NAND`",
+      "`XOR-AND`",
+      "`XNOR-OR`"
+    ],
+    "a": 0,
+    "e": "POS (OR-AND) dualizes cleanly to 2-level `NOR-NOR`, just as SOP (AND-OR) dualizes cleanly to `NAND-NAND`."
+  },
+  {
+    "id": "cs302-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Essential Prime Implicant",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In Karnaugh Map minimization (Quine-McCluskey), what defines an **Essential Prime Implicant**?",
+    "o": [
+      "Smallest 1-cell loop",
+      "A Prime Implicant covering at least ONE `1`-minterm that NO other Prime Implicant covers (MUST be included in final expression)",
+      "Any group containing `X`",
+      "Any group with 4 literals"
+    ],
+    "a": 1,
+    "e": "Essential Prime Implicants are non-negotiable—selecting them first guarantees unique minimal coverage."
+  },
+  {
+    "id": "cs302-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "5-Variable K-Map Layers",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "How are two 4-variable grids (`A=0` layer and `A=1` layer) combined to simplify a 5-variable K-Map `F(A, B, C, D, E)`?",
+    "o": [
+      "Stacked horizontally 32 cells wide without folding",
+      "Variable `A` cannot drop",
+      "Overlaid vertically in 3D: identical `(B,C,D,E)` coordinates in `A=0` and `A=1` layers are adjacent and drop variable `A` when grouped together!",
+      "Convert to 6 variables"
+    ],
+    "a": 2,
+    "e": "Two matching 4-cell quads sitting directly atop each other across the `A=0` and `A=1` planes form an 8-cell group dropping `A`."
+  },
+  {
+    "id": "cs302-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement Subtraction",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Compute `5 - 9` (`(+5) + (-9)`) using 5-bit 2’s Complement arithmetic:",
+    "o": [
+      "`10100` (`-12`)",
+      "`00100` (`+4`)",
+      "`11011` (`-5`)",
+      "`11100` (`-4`)"
+    ],
+    "a": 3,
+    "e": "`+5 = 00101`, `+9 = 01001 -> -9 = 10111`. Add `00101 + 10111 = 11100` (MSB=1 negative -> invert+1 = `00100` -> `-4`)."
+  },
+  {
+    "id": "cs302-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Open-Collector / Tri-State Output",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why do digital data buses require **Tri-State Buffer** gates (`0`, `1`, and `High-Impedance Hi-Z`) when multiple chips share one common bus wire?",
+    "o": [
+      "Disconnected (`Hi-Z`) devices electrically isolate themselves so two active outputs never short `5V` directly to `0V` (bus contention)!",
+      "To double voltage to 10V",
+      "To store flip-flop state",
+      "To convert Gray to BCD"
+    ],
+    "a": 0,
+    "e": "Hi-Z floats unselected transmitters safely off the shared bus so strictly one enabled chip drives the line at any clock."
+  },
+  {
+    "id": "cs302-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Half Adder vs Full Adder",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What minimal gate pair constructs a 1-bit **Half Adder** summing bits `A` and `B` into `Sum` and `Carry`?",
+    "o": [
+      "1 `OR` + 1 `NOT`",
+      "1 `XOR` (`Sum = A ^ B`) + 1 `AND` (`Cout = A · B`)",
+      "2 `NAND` + 1 `NOR`",
+      "1 `XNOR` + 1 `OR`"
+    ],
+    "a": 1,
+    "e": "Half Adder Sum is `A XOR B` (1 when odd inputs are 1) and Carry-Out is `A · B` (1 only when both are 1)."
+  },
+  {
+    "id": "cs302-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Full Adder Composition",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How is a 3-input **Full Adder** (`A, B, Cin -> Sum, Cout`) assembled cleanly out of Half Adders?",
+    "o": [
+      "1 Half Adder + 1 NOT",
+      "3 Half Adders + 2 XORs",
+      "2 Half Adders + 1 `OR` gate combining both intermediate carries",
+      "2 OR gates only"
+    ],
+    "a": 2,
+    "e": "First HA adds `A, B`; second HA adds `(A^B), Cin` yielding final `Sum`; final `Cout = C1 + C2` via one `OR` gate."
+  },
+  {
+    "id": "cs302-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Carry Look-Ahead Adder",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Why does a 4-bit **Carry Look-Ahead Adder (`CLA`)** operate substantially faster than a 4-bit Ripple-Carry Adder?",
+    "o": [
+      "It skips adding Carry-In completely",
+      "It uses Flip-Flops per bit",
+      "It runs at half voltage",
+      "It computes all stage carries simultaneously in 2-level combinational logic using Generate (`G_i = A_i B_i`) and Propagate (`P_i = A_i ^ B_i`) signals"
+    ],
+    "a": 3,
+    "e": "Instead of waiting sequentially for `C0 -> C1 -> C2 -> C3 -> C4` ripple propagation, CLA solves carries directly from inputs + `C0` in constant gate levels."
+  },
+  {
+    "id": "cs302-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Parallel Adder Subtraction",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "How does a single 4-bit Parallel Adder IC (`74LS283`) perform BOTH `A + B` (`Mode M = 0`) and `A - B` (`Mode M = 1`) cleanly?",
+    "o": [
+      "Feeds `B_i` through 4 `XOR` gates controlled by `M` (passing `B` when `M=0`, inverting `B'` when `M=1`) and ties `Cin = M` (`+1` for 2s Complement)!",
+      "Replaces inputs with Ground",
+      "Uses a second subtract IC always",
+      "Disconnects MSB"
+    ],
+    "a": 0,
+    "e": "`B XOR 1 = B'` plus `Cin = 1` computes `A + B' + 1 = A - B` cleanly with just 4 `XOR` gates!"
+  },
+  {
+    "id": "cs302-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "BCD Adder Correction",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "In a Binary-Coded Decimal (`BCD`) Adder adding two valid digits `9 (1001) + 9 (1001)` (`Cin = 0`), what is the raw 5-bit binary sum BEFORE `+6` correction and AFTER adding `0110 (+6)`?",
+    "o": [
+      "Before: `0_1001`; After `+6`: `1_0001`",
+      "Before: `1_0010` (18); After `+6`: `1_1000` (BCD `1 8`)",
+      "Before: `1_0000`; After: `1_0110`",
+      "No correction needed since `0010 <= 9`"
+    ],
+    "a": 1,
+    "e": "Even though lower 4 bits `0010` (`2`) look <= 9, raw Carry-Out `K = 1` (`18 >= 10`) triggers `+0110` yielding `1_1000` = decimal `1` ten + `8` units!"
+  },
+  {
+    "id": "cs302-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "BCD Correction Gate Equation",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Given raw 4-bit binary adder output `(K, Z8, Z4, Z2, Z1)`, which exact Boolean condition enables adding `0110 (+6)` in a `BCD` Adder?",
+    "o": [
+      "`C = Z8 · Z1`",
+      "`C = K · Z1`",
+      "`C = K + Z8·Z4 + Z8·Z2` (true whenever sum >= 10, i.e. 10..19)",
+      "`C = Z4 + Z2`"
+    ],
+    "a": 2,
+    "e": "Sums 10..15 set `Z8` AND either `Z4` (`12..15`) or `Z2` (`10..11`); sums 16..19 set raw carry `K=1` -> `C = K + Z8·Z4 + Z8·Z2`."
+  },
+  {
+    "id": "cs302-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4-Bit Magnitude Comparator",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In a 4-bit Magnitude Comparator (`74XX85`) comparing `A3..A0` vs `B3..B0`, which bitwise expression checks `A = B` (`A3==B3 AND A2==B2 AND ...`)?",
+    "o": [
+      "`XOR` per bit pair ORed together",
+      "`NOR` on LSB only",
+      "`NAND` per bit pair",
+      "`XNOR` (`(A_i B_i + A_i' B_i')`) per bit pair fed into a 4-input `AND` gate"
+    ],
+    "a": 3,
+    "e": "`XNOR` outputs `1` iff `A_i == B_i`; ANDing all 4 XNORs guarantees total 4-bit equality."
+  },
+  {
+    "id": "cs302-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cascaded Comparator Expansion",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "When cascading two 4-bit `74XX85` Comparators to build an 8-bit comparator, where do the outputs (`A>B, A=B, A<B`) of the LOWER 4-bit chip connect?",
+    "o": [
+      "Into the cascade expansion inputs (`A>B_in, A=B_in, A<B_in`) of the UPPER 4-bit chip (whose lower chip ties `A=B_in = HIGH`)",
+      "Into Ground (`0`)",
+      "Directly to LEDs leaving upper cascade floating",
+      "Into Clock pins"
+    ],
+    "a": 0,
+    "e": "Upper bits govern magnitude first; strictly when upper bits tie (`A_high == B_high`), upper chip passes through the lower chip’s decision from cascade pins."
+  },
+  {
+    "id": "cs302-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Odd & Even Parity Generator",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "A 4-bit nibble `D = 1011` needs an **Odd-Parity** bit `P` appended so the total count of `1`s across all 5 transmitted bits stays Odd. What must `P` equal?",
+    "o": [
+      "`P = 1`",
+      "`P = 0` (`1011` already contains three `1`s, which is Odd!)",
+      "`P = X`",
+      "`P = 10`"
+    ],
+    "a": 1,
+    "e": "`1011` has 3 ones (Odd); setting `P = 0` maintains 3 ones total (`Odd`). Note Even-Parity would set `P = 1` (4 ones)."
+  },
+  {
+    "id": "cs302-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Odd-Prime Detector Design",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "In CS302’s 4-bit **Odd-Prime Number Detector** (`0..15`), which minterm indices turn the output `F = 1` (excluding `2` since `2` is EVEN)?",
+    "o": [
+      "`Sigma m(1, 3, 5, 7, 11, 13)`",
+      "`Sigma m(2, 3, 5, 7, 11, 13)`",
+      "`Sigma m(3, 5, 7, 11, 13)` (`2` excluded as even; `1` is NOT prime; `9` & `15` are composite!)",
+      "`Sigma m(3, 5, 7, 9, 11, 13)`"
+    ],
+    "a": 2,
+    "e": "Primes in `0..15` are `2, 3, 5, 7, 11, 13`; restricting to ODD primes drops `2` (even) and excludes `1` (unit) -> `{3, 5, 7, 11, 13}`!"
+  },
+  {
+    "id": "cs302-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "74XX138 3-to-8 Decoder",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "On the `74XX138` 3-to-8 Decoder IC (`G1`, `G2A'`, `G2B'` enables; select `C, B, A = 101`), what enables the chip and which Active-LOW output drops to `0`?",
+    "o": [
+      "`G1=0, G2A'=1, G2B'=1`; `Y5' = 1` while all others `0`",
+      "Select `101` activates `Y3' = 0`",
+      "`G1=1` only; `Y5' = 1`",
+      "`G1=1, G2A'=0, G2B'=0` enables; output **`Y5' = 0`** while `Y0'..Y4', Y6', Y7'` stay `1`"
+    ],
+    "a": 3,
+    "e": "`74XX138` has 1 Active-HIGH enable (`G1=1`) + 2 Active-LOW enables (`G2A'=0, G2B'=0`) and asserts selected output LOW (`Y5' = 0`)."
+  },
+  {
+    "id": "cs302-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Decoder + NAND Realization",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "To implement `F(A, B, C) = Sigma m(1, 3, 6)` using an Active-LOW `74XX138` 3-to-8 Decoder, which external gate combines outputs `Y1', Y3', Y6'`?",
+    "o": [
+      "3-input **`NAND`** gate (since `NAND` on Active-LOW pins evaluates `Y1 + Y3 + Y6`)",
+      "3-input `AND` gate",
+      "3-input `OR` gate",
+      "3-input `XOR`"
+    ],
+    "a": 0,
+    "e": "By De Morgan, `(Y1' · Y3' · Y6')' = Y1 + Y3 + Y6`—so Active-LOW decoders MUST use a `NAND` gate (never `OR`) for SOP sums!"
+  },
+  {
+    "id": "cs302-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Priority Encoder 74XX148",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In an 8-to-3 Active-HIGH Priority Encoder (`I0` lowest priority to `I7` highest), if BOTH `I2 = 1` and `I6 = 1` arrive simultaneously, what 3-bit output code emits?",
+    "o": [
+      "`010` (`2`)",
+      "`110` (`6` — highest priority input `I6` wins!)",
+      "`111` (`I2 | I6`)",
+      "Undefined glitch"
+    ],
+    "a": 1,
+    "e": "Priority Encoders ignore all lower-index active inputs whenever a higher-priority pin (`I6 > I2`) is asserted."
+  },
+  {
+    "id": "cs302-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Multiplexer Pin Count",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "How many Select (`S`) control lines are required for a `16-to-1` Multiplexer (`MUX`)?",
+    "o": [
+      "2 lines",
+      "8 lines",
+      "4 lines (`2^4 = 16` data inputs)",
+      "16 lines"
+    ],
+    "a": 2,
+    "e": "An `N`-to-`1` Multiplexer requires `log2(N)` select pins: `log2(16) = 4` select lines (`S3..S0`)."
+  },
+  {
+    "id": "cs302-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "MUX Function Implementation",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Using a single `8-to-1` Multiplexer (`MUX`, 3 select lines `A, B, C`) plus an optional inverter (`D'`), what is the MAXIMUM number of Boolean variables whose arbitrary truth table can be realized?",
+    "o": [
+      "3 variables",
+      "2 variables",
+      "8 variables",
+      "4 variables (`A, B, C` on selects; 4th variable `D` folded into `{0, 1, D, D'}` at `I0..I7`)"
+    ],
+    "a": 3,
+    "e": "Any `2^k`-to-`1` MUX (`k` selects) realizes arbitrary `(k + 1)`-variable Boolean functions via Shannon input folding!"
+  },
+  {
+    "id": "cs302-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4:1 MUX Trace",
+    "topicOrder": 16,
+    "questionType": "trace",
+    "q": "A `4:1 MUX` selects `S1 = A, S0 = B` with data pins wired as `I0 = 0, I1 = C, I2 = 1, I3 = C'`. Evaluate output `F(A, B, C)` at `A=1, B=1, C=0`:",
+    "o": [
+      "`1` (selects `I3 = C' = 0' = 1`)",
+      "`0`",
+      "`C`",
+      "Floating Hi-Z"
+    ],
+    "a": 0,
+    "e": "Select `S1S0 = 11` routes data pin `I3 = C'` to output; with `C = 0`, `C' = 1`."
+  },
+  {
+    "id": "cs302-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Decoder to DEMUX Equivalence",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How can a standard `3-to-8` Decoder IC (`74XX138`) operate identically as a `1-to-8` Demultiplexer (`DEMUX`)?",
+    "o": [
+      "Tie all outputs together",
+      "Feed the incoming serial Data signal into an Enable pin (`G1` or `G2A'`) while `S2..S0` route it to the selected output line",
+      "Connect `Vcc` to `Y0`",
+      "Remove ground"
+    ],
+    "a": 1,
+    "e": "A Decoder with an Enable input functions natively as a DEMUX: the Enable pin carries the serial bit to whichever `Y_i` address selects."
+  },
+  {
+    "id": "cs302-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "16-Bit ALU Architecture",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "How is a multi-bit Arithmetic Logic Unit (`ALU`, e.g., `16-bit ALU` built from four 4-bit `74LS181` slices) designed to scale cleanly?",
+    "o": [
+      "Duplicating 16 unrelated decoders",
+      "Using 1-bit Half Adders without carry",
+      "Cascading identical 4-bit ALU slices with Carry-Out -> Carry-In (or 74LS182 Look-Ahead Carry Generator for speed)",
+      "Removing logic operations"
+    ],
+    "a": 2,
+    "e": "4-bit bit-slice ALUs chain cleanly via Ripple Carry or a Look-Ahead Carry (`74LS182`) unit sharing common mode/select bus wires."
+  },
+  {
+    "id": "cs302-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Constant 0s & 1s Logic",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "In CS302 Lecture 17 (\"Implementing constant `0`s and `1`s\"), when an `8:1 MUX` folds 4th variable `D` into inputs `{0, 1, D, D'}`, what determines an input pin gets constant `1` vs `0`?",
+    "o": [
+      "Tie all to `D` always",
+      "Random noise margin",
+      "Only odd minterms get `1`",
+      "Both `D=0` and `D=1` rows for that select pair equal `1` -> tie pin to `+Vcc (1)`; both equal `0` -> tie to `GND (0)`"
+    ],
+    "a": 3,
+    "e": "In a pair `(m_{2i}, m_{2i+1})`: `(0,0)->0`, `(1,1)->1`, `(0,1)->D`, and `(1,0)->D'`."
+  },
+  {
+    "id": "cs302-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4-to-16 Decoder Expansion",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "How many `3-to-8` Decoders (each with Enable pins) are needed to construct one full `4-to-16` Decoder WITHOUT external gates?",
+    "o": [
+      "2 decoders (4th MSB bit `A3` feeds Active-LOW enable of Decoder 0 and inverted/Active-HIGH enable of Decoder 1!)",
+      "1 decoder",
+      "4 decoders",
+      "8 decoders"
+    ],
+    "a": 0,
+    "e": "Using MSB `A3` to enable the lower decoder (`0..7` when `A3=0`) vs upper decoder (`8..15` when `A3=1`) yields all 16 minterms using just 2 `74XX138` ICs!"
+  },
+  {
+    "id": "cs302-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Seven-Segment BCD Decoder",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In a `74LS47` BCD-to-7-Segment Decoder driving a **Common-Anode** LED display (common pin tied to `+5V`), what output polarity turns segment `a` ON?",
+    "o": [
+      "HIGH (`1`) voltage",
+      "LOW (`0` / Active-LOW current sink)",
+      "Floating `Hi-Z`",
+      "AC square wave"
+    ],
+    "a": 1,
+    "e": "In a Common-Anode 7-segment display (`+5V` common), LEDs light up when the decoder pulls individual cathode pins LOW (`0`)."
+  },
+  {
+    "id": "cs302-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Static Combinational Hazard",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What causes a **Static-1 Hazard** (momentary `1 -> 0 -> 1` glitch) in an `A·B + A'·C` SOP circuit when `B=C=1` and `A` flips from `1 -> 0`, and how does K-Map eliminate it?",
+    "o": [
+      "Removing `OR` gate",
+      "Fixing with `CMOS` clock",
+      "Gate inverter propagation skew drops `AB` before `A'C` turns on; fixed by adding the **redundant Consensus term `BC`** overlapping both K-Map groups!",
+      "Shorting `Vcc` to `GND`"
+    ],
+    "a": 2,
+    "e": "Whenever adjacent K-Map `1`s belong to non-overlapping loops, bridging them with an extra redundant Prime Implicant (`BC`) eliminates Static-1 glitches."
+  },
+  {
+    "id": "cs302-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "MUX Tree Scaling",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "How many `2-to-1` Multiplexers (`MUX`) connected in a binary selector tree are needed to build one `8-to-1` Multiplexer?",
+    "o": [
+      "3 multiplexers",
+      "4 multiplexers",
+      "8 multiplexers",
+      "7 multiplexers (`4 + 2 + 1 = 2^k - 1`)"
+    ],
+    "a": 3,
+    "e": "Stage 1 uses `4` (8->4), Stage 2 uses `2` (4->2), Stage 3 uses `1` (2->1) -> `4 + 2 + 1 = 7` `2:1 MUX`s."
+  },
+  {
+    "id": "cs302-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Parity Error Limit",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What happens if **TWO bits** flip simultaneously inside a 7-bit word protected solely by a single Even-Parity bit?",
+    "o": [
+      "Total parity remains EVEN, so a single Parity Checker FAILS to detect any even number (2, 4, 6) of bit flips!",
+      "Parity Checker always catches the double error cleanly",
+      "Auto-corrects both bits",
+      "Disables receiver UART"
+    ],
+    "a": 0,
+    "e": "Single parity detects any ODD count of bit errors (`1, 3, 5...`) cleanly, yet cancels out transparently on any EVEN count (`2, 4...`)."
+  },
+  {
+    "id": "cs302-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Zero Output MUX Trick",
+    "topicOrder": 25,
+    "questionType": "trace",
+    "q": "If a `4:1 MUX` wires `I0 = 1, I1 = 1, I2 = 0, I3 = 0` with select `S1 = A, S0 = B`, what simple 1-literal function equals `F(A, B)`?",
+    "o": [
+      "`A`",
+      "`A'` (`F=1` whenever `A=0` regardless of `B`!)",
+      "`B'`",
+      "`A XOR B`"
+    ],
+    "a": 1,
+    "e": "`I0` (`00`) and `I1` (`01`) output `1`, while `I2` (`10`) and `I3` (`11`) output `0` — meaning `F = A'` completely independent of `B`."
+  },
+  {
+    "id": "cs302-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "PROM vs PLA vs PAL",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Contrast AND/OR plane programmability across Programmable Read-Only Memory (`PROM`), Programmable Logic Array (`PLA`), and Programmable Array Logic (`PAL`):",
+    "o": [
+      "`PAL` has Both programmable; `PLA` has Fixed OR",
+      "`PROM`: Prog AND + Fixed OR",
+      "`PROM`: Fixed AND + Prog OR | `PLA`: Prog AND + Prog OR | `PAL`: Prog AND + Fixed OR",
+      "All three program AND only"
+    ],
+    "a": 2,
+    "e": "Memory trick: `PLA` programs BOTH planes (slowest/flexible); `PAL` fixes OR (fast); `PROM` fixes AND (decodes all minterms)."
+  },
+  {
+    "id": "cs302-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "GAL16V8 Reprogrammability",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "What technology allows the `GAL16V8` (Generic Array Logic) to be erased and reprogrammed hundreds of times unlike one-time-fused `PAL16L8`?",
+    "o": [
+      "Mechanical DIP switches",
+      "Magnetic tape memory",
+      "Ultraviolet quartz glass window",
+      "Electrically Erasable CMOS (`EEPROM` / E2CMOS) matrix + Output Logic Macrocells (`OLMC`)"
+    ],
+    "a": 3,
+    "e": "GAL16V8 uses E2CMOS (EEPROM) cells instead of blown metal fuses and adds flexible OLMCs supporting registered Flip-Flop outputs."
+  },
+  {
+    "id": "cs302-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "GAL16V8 OLMC Modes",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Inside each of the 8 Output Logic Macrocells (`OLMC`) of a `GAL16V8`, what can the designer configure?",
+    "o": [
+      "Output polarity (Active-HIGH vs Active-LOW), Registered (D Flip-Flop) vs Combinational mode, and Tri-State feedback",
+      "Clock frequency MHz inside CPU",
+      "Analog ADC voltage span",
+      "SRAM cache size"
+    ],
+    "a": 0,
+    "e": "Each OLMC includes an XOR polarity selector, D Flip-Flop register bypass MUX, and tri-state feedback path."
+  },
+  {
+    "id": "cs302-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "ABEL Operators & Assignment",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "In the `ABEL` Hardware Description Language used for `GAL16V8` programming, distinguish operator `=` from `:=` and symbols `!`, `&`, `#`, `$`:",
+    "o": [
+      "`=` is registered clock; `:=` is combinational",
+      "`!` NOT, `&` AND, `#` OR, `$` XOR; `=` defines immediate **Combinational** logic while `:=` defines clocked **Registered Flip-Flop** assignment",
+      "`#` comments out code lines",
+      "`$` adds binary numbers"
+    ],
+    "a": 1,
+    "e": "ABEL uses `!` (NOT), `&` (AND), `#` (OR), `$` (XOR); `:=` targets the OLMC D-Flip-Flop synchronous register."
+  },
+  {
+    "id": "cs302-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "PAL Fuse Blowing",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "In Programmable Logic diagrams (`PAL`/`PLA`), what does an `X` placed at an intersection of input wire `A` and an AND gate line signify?",
+    "o": [
+      "Broken disconnected fuse (`open`)",
+      "Ground short circuit",
+      "Intact connected fuse joining literal `A` into that AND product term",
+      "Clock edge pulse"
+    ],
+    "a": 2,
+    "e": "Intact fuses carry an `X` intersection mark; leaving NO `X` disconnects that variable from the product line."
+  },
+  {
+    "id": "cs302-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "S-R Latch Invalid State",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In a basic cross-coupled `NOR` Active-HIGH `S-R` Latch, which input combination violates complementary `Q / Q'` outputs (Invalid Race State)?",
+    "o": [
+      "`S = 0, R = 0` (Hold)",
+      "`S = 1, R = 0` (Set)",
+      "`S = 0, R = 1` (Reset)",
+      "`S = 1, R = 1` (forces BOTH `Q = 0` and `Q' = 0`, racing unpredictably if dropped to `0,0` together!)"
+    ],
+    "a": 3,
+    "e": "In NOR `S-R`, `S=1, R=1` forces both outputs LOW; in NAND `S'-R'`, `S'=0, R'=0` forces both outputs HIGH (both forbidden)."
+  },
+  {
+    "id": "cs302-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Latch vs Flip-Flop",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What critical timing difference separates a Gated `D` Latch from a Positive-Edge-Triggered `D` Flip-Flop?",
+    "o": [
+      "Latch is **Level-Sensitive** (output continuously tracks `D` while `EN = 1`); Flip-Flop is **Edge-Triggered** (samples `D` strictly at the `0 -> 1` clock transition)",
+      "Latch stores 8 bits; Flip-Flop stores 1 bit",
+      "Flip-Flop has no clock pin",
+      "Latch toggles continuously at `EN = 0`"
+    ],
+    "a": 0,
+    "e": "Level transparency makes latches hazardous in feedback loops—edge-triggered Flip-Flops sample cleanly for one instant on the clock edge."
+  },
+  {
+    "id": "cs302-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "J-K Flip-Flop Toggle",
+    "topicOrder": 8,
+    "questionType": "trace",
+    "q": "A negative-edge-triggered `J-K` Flip-Flop currently stores `Q = 1`. Inputs stay tied `J = 1, K = 1`. After 3 falling clock edges, what is `Q`?",
+    "o": [
+      "`1`",
+      "`0` (`1 -> 0 -> 1 -> 0` after odd 3 toggles!)",
+      "Invalid indeterminate",
+      "Unchanged at `1` always"
+    ],
+    "a": 1,
+    "e": "`J=1, K=1` toggles `Q` on every active clock edge; starting at `1`, 3 toggles end at `0`."
+  },
+  {
+    "id": "cs302-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "J-K Characteristic Equation",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which Boolean equation correctly defines Next State `Q(next)` of a `J-K` Flip-Flop?",
+    "o": [
+      "`Q(next) = J·Q + K·Q'`",
+      "`Q(next) = J XOR K`",
+      "`Q(next) = J·Q' + K'·Q`",
+      "`Q(next) = J + K`"
+    ],
+    "a": 2,
+    "e": "Verify cleanly: `J=1, K=1 -> Q'` (Toggle); `J=0, K=0 -> Q` (Hold); `J=1, K=0 -> 1` (Set); `J=0, K=1 -> 0` (Reset)."
+  },
+  {
+    "id": "cs302-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "J-K Excitation Table",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In synchronous counter synthesis using `J-K` Flip-Flops, what `(J, K)` inputs cause transitions **`0 -> 1`** and **`1 -> 0`** respectively?",
+    "o": [
+      "`0->1: (1, 0)` only; `1->0: (0, 1)` only",
+      "`0->1: (X, 1)`; `1->0: (1, X)`",
+      "`0->1: (0, X)`; `1->0: (X, 0)`",
+      "`0->1: (1, X)` (Set or Toggle) and `1->0: (X, 1)` (Reset or Toggle)!"
+    ],
+    "a": 3,
+    "e": "From `Q=0` to `1`, both Set `(1,0)` AND Toggle `(1,1)` work -> `(1, X)`. From `1` to `0`, both Reset `(0,1)` AND Toggle `(1,1)` work -> `(X, 1)`!"
+  },
+  {
+    "id": "cs302-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "D from J-K Conversion",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "How do you convert a single `J-K` Flip-Flop directly into a `D` Flip-Flop with one Inverter gate?",
+    "o": [
+      "Connect `J = D` and `K = D'` (through Inverter)",
+      "Connect `J = D` and `K = D`",
+      "Connect `J = 1` and `K = D`",
+      "Connect `J = D'` and `K = D`"
+    ],
+    "a": 0,
+    "e": "With `K = D'`, `D=1` drives `(J=1, K=0 -> Q=1)`, and `D=0` drives `(J=0, K=1 -> Q=0)`—matching a `D` Flip-Flop!"
+  },
+  {
+    "id": "cs302-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "T Flip-Flop Equation",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Connecting `J = K = T` creates a `T` (Toggle) Flip-Flop. What is `T`’s Excitation rule to transition from `Q` to `Q(next)`?",
+    "o": [
+      "`T = Q · Q(next)`",
+      "`T = Q XOR Q(next)` (`T = 0` when staying same `0->0 / 1->1`; `T = 1` when flipping `0->1 / 1->0`)",
+      "`T = Q(next)` directly",
+      "`T = 1` always"
+    ],
+    "a": 1,
+    "e": "A T Flip-Flop holds when `T=0` and flips when `T=1`, so `T` simply equals `Q XOR Q(next)`."
+  },
+  {
+    "id": "cs302-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Async PRESET and CLEAR",
+    "topicOrder": 13,
+    "questionType": "trace",
+    "q": "A positive-edge `D` Flip-Flop has Active-LOW **`PRE'`** and **`CLR'`** pins. If `D = 1`, `CLK = 0` (steady LOW, no rising edge), `PRE' = 1`, and `CLR' = 0`, what happens to `Q` immediately?",
+    "o": [
+      "Waits for next rising clock before resetting",
+      "`Q` turns `1` from `D=1`",
+      "`Q` resets to **`0` IMMEDIATELY** because Active-LOW Asynchronous `CLR' = 0` overrides `D` and `CLK`!",
+      "Enters Toggle state"
+    ],
+    "a": 2,
+    "e": "Asynchronous `PRE'` and `CLR'` act instantaneously independent of `CLK` and `D/J/K`; normal clocked mode keeps both HIGH (`1`)."
+  },
+  {
+    "id": "cs302-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Setup & Hold Violations",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "If input `D` changes inside the forbidden window just nanoseconds BEFORE the active clock edge (violating **`t_setup`**), what hazardous phenomenon can strike the Flip-Flop?",
+    "o": [
+      "Power supply blows fuse",
+      "Clock frequency doubles",
+      "Zero delay speedup",
+      "**Metastability** (output hovers ambiguously between `0` and `1` or settles unpredictably late)"
+    ],
+    "a": 3,
+    "e": "Violating Setup (`t_setup`) or Hold (`t_hold`) traps the cross-coupled regenerative latch in an unpredictable metastable state."
+  },
+  {
+    "id": "cs302-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Switch Debouncing with S-R",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why does an Active-LOW `S'-R'` Latch wired to an SPDT mechanical pushbutton eliminate **Contact Bounce** cleanly?",
+    "o": [
+      "Mechanical contacts bounce dozens of times in milliseconds; the FIRST contact flips the latch (`Q=1`), and subsequent micro-bounces stay in `(1,1)` Hold leaving clean single pulse!",
+      "Adds 100V capacitor surge",
+      "Slows CPU clock to 1 Hz",
+      "Shorts Vcc directly to Ground"
+    ],
+    "a": 0,
+    "e": "During contact bounce between throws, both `S'` and `R'` pull HIGH (`Hold`), preserving the very first latched state cleanly."
+  },
+  {
+    "id": "cs302-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "555 Timer Astable Frequency",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "Calculate the approximate output frequency `f` of a `555` Timer Astable Oscillator using `R1 = 2 kOhm`, `R2 = 4 kOhm`, and `C = 1 uF` (`f = 1.44 / ((R1 + 2*R2) * C)`):",
+    "o": [
+      "`240 Hz`",
+      "`144 Hz` (`1.44 / (10,000 * 10^-6) = 1.44 / 0.01 = 144 Hz`)",
+      "`72 Hz`",
+      "`1,440 Hz`"
+    ],
+    "a": 1,
+    "e": "`R1 + 2*R2 = 2000 + 8000 = 10 kOhm`; `(10^4) * (10^-6) = 0.01 s`; `1.44 / 0.01 = 144 Hz`."
+  },
+  {
+    "id": "cs302-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "555 Timer Duty Cycle",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Why is the standard `555` Timer Astable Duty Cycle `(t_HIGH / T)` ALWAYS strictly greater than `50%` unless an extra bypass diode is added across `R2`?",
+    "o": [
+      "Capacitor charges faster via `R2` only",
+      "Discharge pin shorts `R1` to `Vcc`",
+      "Capacitor charges through **`R1 + R2`** (`t_HIGH`), whereas it discharges ONLY through **`R2`** (`t_LOW`), so `t_HIGH = 0.693(R1+R2)C > t_LOW = 0.693(R2)C`!",
+      "Pin 5 locks Duty Cycle at 75%"
+    ],
+    "a": 2,
+    "e": "Since `R1 > 0`, charging time `(R1 + R2)` strictly exceeds discharging time `(R2)`, forcing Duty Cycle `= (R1+R2)/(R1+2R2) > 50%`."
+  },
+  {
+    "id": "cs302-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "555 Monostable One-Shot",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "In a `555` Timer **Monostable (One-Shot)** pulse generator (`t_w = 1.1 * R * C`) with `R = 100 kOhm` and `C = 10 uF`, how long does the output pulse stay HIGH after triggering?",
+    "o": [
+      "`0.11 seconds`",
+      "`0.55 seconds`",
+      "`11 seconds`",
+      "`1.1 seconds` (`1.1 * 10^5 * 10^-5 = 1.1 s`)"
+    ],
+    "a": 3,
+    "e": "One-shot pulse width `t_w = 1.1 * (100,000) * (10 * 10^-6) = 1.1 * 1 = 1.1 s`."
+  },
+  {
+    "id": "cs302-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Master-Slave Pulse Triggering",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What problem did **Master-Slave** (and Edge-Triggered) Flip-Flops solve compared to single-stage level-triggered `J-K` Latches?",
+    "o": [
+      "Eliminated **Race-Around Condition** where `J=K=1` causes `Q` to oscillate wildly back and forth multiple times inside one wide HIGH clock pulse!",
+      "Doubled chip supply voltage",
+      "Removed clock pin altogether",
+      "Converted SRAM to DRAM"
+    ],
+    "a": 0,
+    "e": "If `Q` feeds back immediately while `J=K=1` during a wide clock HIGH, output flips continuously (**Race-Around**)—solved by Master-Slave isolation or edge triggering."
+  },
+  {
+    "id": "cs302-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Active-LOW vs Active-HIGH Edge",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "On a Flip-Flop logic symbol, what does a small **Bubble (`o`) directly in front of the Clock triangle (`>`)** denote?",
+    "o": [
+      "Active-HIGH level trigger",
+      "**Negative-Edge (Falling `1 -> 0`)** clock triggering",
+      "Asynchronous reset pin",
+      "Open-collector output"
+    ],
+    "a": 1,
+    "e": "Triangle (`>`) indicates dynamic edge triggering; adding an inversion bubble (`o>`) indicates Falling (`HIGH -> LOW`) clock edge."
+  },
+  {
+    "id": "cs302-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "D Flip-Flop Frequency Divider",
+    "topicOrder": 21,
+    "questionType": "trace",
+    "q": "Connect the inverted output **`Q'`** directly back to input **`D`** on a rising-edge `D` Flip-Flop fed by a `10 MHz` square clock. What signal appears at `Q`?",
+    "o": [
+      "Steady `0` constant",
+      "`20 MHz` doubled clock",
+      "`5 MHz` (`f_clk / 2`) square wave with exact 50% duty cycle!",
+      "`10 MHz` shifted"
+    ],
+    "a": 2,
+    "e": "Wiring `D = Q'` forces `Q` to toggle every rising clock edge, dividing input frequency by `2` with exact 50% duty cycle!"
+  },
+  {
+    "id": "cs302-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "GAL16V8 Pin Count",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What do the numbers **`16`**, **`V`**, and **`8`** stand for inside the classic PLD part name **`GAL16V8`**?",
+    "o": [
+      "16 outputs, 8 inputs",
+      "16 RAM chips, 8 fuses",
+      "16V voltage supply, 8 MHz clock",
+      "Up to **16** array inputs, **Versatile** (programmable OLMC architecture), and **8** macrocell outputs"
+    ],
+    "a": 3,
+    "e": "In PAL/GAL naming (`16V8`), `16` = max logic-array inputs, `V` = Versatile OLMC outputs, `8` = number of output macrocells."
+  },
+  {
+    "id": "cs302-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Maximum Clock Frequency Timing",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "In a sequential path between two Flip-Flops (`FF1 -> Comb Logic -> FF2`), `t_pd(FF1) = 8 ns`, `t_comb = 12 ns`, and `t_setup(FF2) = 5 ns`. Compute minimum safe clock period `T_min` and `f_max`:",
+    "o": [
+      "`T_min = 8 + 12 + 5 = 25 ns` (`f_max = 1 / 25 ns = 40 MHz`)",
+      "`T_min = 12 ns` (`83.3 MHz`)",
+      "`T_min = 20 ns` (`50 MHz`)",
+      "`T_min = 5 ns`"
+    ],
+    "a": 0,
+    "e": "Data launched at clock 1 must propagate through `FF1` (`8 ns`) + combinational gates (`12 ns`) AND settle `t_setup` (`5 ns`) BEFORE clock 2 (`25 ns = 40 MHz`)."
+  },
+  {
+    "id": "cs302-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "555 Timer Comparator Thresholds",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Inside the `555` Timer IC, what internal voltage divider thresholds do the two comparators compare Threshold (Pin 6) and Trigger (Pin 2) against?",
+    "o": [
+      "`1/4 Vcc` and `3/4 Vcc`",
+      "**`2/3 Vcc`** (Upper Threshold sets reset) and **`1/3 Vcc`** (Lower Trigger sets flip-flop HIGH) via three matched `5 kOhm` resistors!",
+      "`0.5 Vcc` only",
+      "`0.7V` diode drop"
+    ],
+    "a": 1,
+    "e": "Three internal `5 kOhm` resistors (giving the IC name `555`!) set exact `1/3 Vcc` and `2/3 Vcc` reference trip points."
+  },
+  {
+    "id": "cs302-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "PLA Input-Product-Output Notation",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In Programmable Logic Array specification `N x P x M` (`12 x 24 x 6` PLA), what do `12`, `24`, and `6` count?",
+    "o": [
+      "`12` Bytes SRAM",
+      "`12` Outputs, `24` Clocks, `6` Inputs",
+      "`12` Inputs, `24` shared Product Terms (AND gates), and `6` Outputs (OR gates)",
+      "`12` Volts, `24` Amps"
+    ],
+    "a": 2,
+    "e": "`N x P x M` PLA dimension counts `N` input variables, `P` programmable AND product lines, and `M` programmable OR output lines."
+  },
+  {
+    "id": "cs302-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Counter Flip-Flop Count",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "What is the MINIMUM number of Flip-Flops required to construct a binary **Mod-20** counter (`0..19`)?",
+    "o": [
+      "4 Flip-Flops",
+      "20 Flip-Flops",
+      "10 Flip-Flops",
+      "5 Flip-Flops (`2^4 = 16 < 20 <= 2^5 = 32`, leaving 12 unused states)"
+    ],
+    "a": 3,
+    "e": "Binary Mod-N counters require `ceil(log2 N)` Flip-Flops (`2^5 = 32 >= 20`)."
+  },
+  {
+    "id": "cs302-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Ripple Counter Delay",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "A 4-bit Asynchronous Ripple Counter uses Flip-Flops with `t_pd = 20 ns` each. What is its worst-case cumulative propagation time and max reliable clock frequency (`f_max`)?",
+    "o": [
+      "`80 ns` (`4 * 20 ns`), yielding `f_max = 1 / 80 ns = 12.5 MHz`",
+      "`20 ns` (`50 MHz`)",
+      "`40 ns` (`25 MHz`)",
+      "`100 ns` (`10 MHz`)"
+    ],
+    "a": 0,
+    "e": "Worst-case Ripple transition (`0111 -> 1000` or `1111 -> 0000`) ripples across all `n` stages sequentially (`n * t_pd = 80 ns`)."
+  },
+  {
+    "id": "cs302-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Ripple Up vs Down Counter",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Given negative-edge (`↓`) `J-K` Toggle Flip-Flops (`J=K=1`), connecting each next `CLK` pin to `Q` produces an **Up Counter** (`0,1,2...`). What simple change converts it into a **Down Counter**?",
+    "o": [
+      "Tie `J=0, K=1`",
+      "Clock each subsequent Flip-Flop from inverted **`Q'`** instead of `Q` (or use positive-edge `↑` clocks on `Q`)!",
+      "Swap `Vcc` and `GND`",
+      "Short `PRE'` to `CLR'`"
+    ],
+    "a": 1,
+    "e": "When `Q` rises (`0 -> 1`), `Q'` falls (`1 -> 0`)—triggering the next negative-edge Flip-Flop on downward borrows (`000 -> 111`)."
+  },
+  {
+    "id": "cs302-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Mod-10 Truncated Decade Reset",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "To truncate a 4-bit Asynchronous Ripple Counter (`Q3 Q2 Q1 Q0`) into a **Mod-10 Decade Counter** (`0000..1001`) using Active-LOW **`CLR'`**, which bits connect to a 2-input `NAND` gate driving `CLR'`?",
+    "o": [
+      "`Q3` and `Q0` (`1001 = 9`)",
+      "`Q2` and `Q1` (`0110 = 6`)",
+      "`Q3` and `Q1` (`1010 = 10` — clears back to `0000` the instant count reaches 10!)",
+      "`Q3` and `Q2` (`1100 = 12`)"
+    ],
+    "a": 2,
+    "e": "Decoding the first UNWANTED state `10 (1010 -> Q3=1, Q1=1)` drives `NAND = 0 -> CLR' = 0`, resetting cleanly right after `9 (1001)`!"
+  },
+  {
+    "id": "cs302-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Digital Clock Cascaded Dividers",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "To step a `60 Hz` mains pulse down to `1 Hz` (`1 pulse/second`) for a Digital Clock seconds counter, cascade a **Mod-6** and a **Mod-10** counter (`6 * 10 = 60`). What output frequency leaves the first `Mod-10` stage if `60 Hz` enters it?",
+    "o": [
+      "`10 Hz`",
+      "`30 Hz`",
+      "`1 Hz` directly",
+      "`6 Hz` (`60 / 10 = 6 Hz`, which then divides by `Mod-6` -> `1 Hz`)"
+    ],
+    "a": 3,
+    "e": "Cascaded counters multiply moduli (`Mod-A * Mod-B`) and divide input clock cleanly (`60 Hz / 10 = 6 Hz`, then `6 Hz / 6 = 1 Hz`)."
+  },
+  {
+    "id": "cs302-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Synchronous Counter Advantage",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why do Synchronous Counters eliminate the transient false-count spikes (**Decoding Glitches**) common in Asynchronous Ripple Counters?",
+    "o": [
+      "All Flip-Flops receive the exact **SAME Clock pulse simultaneously**, transitioning together cleanly in one `t_pd` window",
+      "They omit Flip-Flops completely",
+      "They run at 1 Hz only",
+      "They disable `Q'` outputs"
+    ],
+    "a": 0,
+    "e": "Because all bits switch concurrently on one common clock edge, intermediate false counts (`0111 -> 0110 -> 0100 -> 1000`) never occur."
+  },
+  {
+    "id": "cs302-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Synchronous Up Counter Gating",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In a 4-bit Synchronous Binary Up Counter built with Toggle (`J-K`) Flip-Flops (`J0=K0=1`), what logic feeds `(J3, K3)` of the MSB fourth stage?",
+    "o": [
+      "`Q0` alone",
+      "`Q2 · Q1 · Q0` (MSB toggles ONLY when ALL lower stages currently equal `1`!)`",
+      "`Q2 + Q1 + Q0`",
+      "`Q2' · Q0'`"
+    ],
+    "a": 1,
+    "e": "Bit `3` toggles exclusively on `0111 -> 1000` and `1111 -> 0000`—i.e., when every lower bit equals `1` (`Q2·Q1·Q0`)."
+  },
+  {
+    "id": "cs302-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "State Assignment Synthesis",
+    "topicOrder": 8,
+    "questionType": "trace",
+    "q": "When designing a 3-bit Synchronous Counter cycling strictly `0 -> 2 -> 5 -> 7 -> 0` using `D` Flip-Flops, how should unused binary codes (`1, 3, 4, 6`) be filled in the K-Maps?",
+    "o": [
+      "Always forced to `111`",
+      "Deleted from the circuit",
+      "Marked as **Don’t-Care (`X`)** for minimal gate count—and afterward **verified** via Next-State check that landing in an unused state returns safely to the loop (no lock-up!)",
+      "Set equal to `CLK`"
+    ],
+    "a": 2,
+    "e": "Don’t-Cares yield smallest logic, followed by checking that states `1, 3, 4, 6` eventually transition back into `{0, 2, 5, 7}` rather than forming an isolated trap loop!"
+  },
+  {
+    "id": "cs302-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Shift Register Modes",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "How many clock pulses are needed to load an 8-bit serial byte into an 8-bit `SISO` (Serial-In Serial-Out) shift register and then completely shift all 8 bits out sequentially?",
+    "o": [
+      "`8` clocks total",
+      "`1` clock",
+      "`16` clocks",
+      "`8` clocks to load (8th bit now sits at output!) + `7` additional clocks to shift remaining 7 bits out = `15` clocks total"
+    ],
+    "a": 3,
+    "e": "After 8 load clocks, all 8 bits occupy FFs (bit 0 already appears at serial output!), requiring `8 - 1 = 7` more clocks to push bits `1..7` out (`n + n - 1 = 15`)."
+  },
+  {
+    "id": "cs302-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "SIPO vs PISO Conversion",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which Shift Register topology converts incoming 1-wire serial UART/SPI bits into a parallel 8-bit CPU byte, vs sending a parallel byte out serially?",
+    "o": [
+      "`SIPO` (Serial-In Parallel-Out) converts serial -> parallel; `PISO` (Parallel-In Serial-Out) converts parallel -> serial",
+      "`PIPO` reads serial; `SISO` writes parallel",
+      "Ring Counter converts both",
+      "Johnson Counter strips parity"
+    ],
+    "a": 0,
+    "e": "Serial-In Parallel-Out (`SIPO`) captures serial bits per clock for simultaneous byte read; `PISO` loads a byte in 1 clock and shifts bits out serially."
+  },
+  {
+    "id": "cs302-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Ring vs Johnson Modulus",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Using exactly **`5` Flip-Flops**, how many unique valid counting states does a **Ring Counter** produce vs a **Johnson (Twisted-Ring) Counter**?",
+    "o": [
+      "Ring = 32; Johnson = 10",
+      "Ring = **5** states (`Mod-N`); Johnson = **10** states (`Mod-2N`)",
+      "Ring = 10; Johnson = 5",
+      "Both produce 5 states"
+    ],
+    "a": 1,
+    "e": "An `N`-FF Ring cycles 1 hot bit across `N` states; inverting `Q'_last -> D0` in a Johnson Counter walks `0`s then `1`s cleanly through `2N` states!"
+  },
+  {
+    "id": "cs302-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Johnson Counter State Trace",
+    "topicOrder": 12,
+    "questionType": "trace",
+    "q": "A 4-bit Johnson Counter (`D3 = Q0'` shifting right `Q3 -> Q2 -> Q1 -> Q0`) starts at `0000`. List its exact next 3 clock states:",
+    "o": [
+      "`0001 -> 0010 -> 0100`",
+      "`1111 -> 0111 -> 0011`",
+      "`1000 -> 1100 -> 1110`",
+      "`0001 -> 0011 -> 0111`"
+    ],
+    "a": 2,
+    "e": "Inverted LSB `Q0' = 1` shifts into MSB `Q3`: `0000 -> 1000 -> 1100 -> 1110 -> 1111 -> 0111 -> 0011 -> 0001 -> 0000` (8 states!)."
+  },
+  {
+    "id": "cs302-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Shift Register Arithmetic",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "An 8-bit register holds unsigned binary `0011_0100` (`52` decimal). Performing a 2-bit **Logical Shift-Right (`>> 2`)** inserting `0`s yields what decimal number?",
+    "o": [
+      "`104`",
+      "`208`",
+      "`26`",
+      "`13` (`52 / 4 = 13 -> 0000_1101`)"
+    ],
+    "a": 3,
+    "e": "Each 1-bit right shift divides unsigned binary by `2`; shifting right 2 positions divides by `2^2 = 4` (`52 / 4 = 13`)."
+  },
+  {
+    "id": "cs302-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Moore vs Mealy FSM",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "What core architectural rule differentiates a **Moore Finite State Machine (`FSM`)** from a **Mealy `FSM`**?",
+    "o": [
+      "Moore outputs depend ONLY on Current State (`Y = f(Q)`); Mealy outputs depend on BOTH Current State AND live External Inputs (`Y = f(Q, X)`)",
+      "Moore has no Flip-Flops; Mealy has no inputs",
+      "Mealy always uses double the Flip-Flops",
+      "Moore outputs glitch whenever inputs bounce"
+    ],
+    "a": 0,
+    "e": "Because Moore outputs depend solely on Flip-Flop state `Q`, outputs stay clean & synchronous until the next clock edge (Mealy reacts faster, often with fewer states)."
+  },
+  {
+    "id": "cs302-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "FSM State Diagram Notation",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "When inspecting a State Transition Diagram, how can you instantly recognize a **Mealy** diagram versus a **Moore** diagram?",
+    "o": [
+      "Mealy uses squares only",
+      "Moore shows outputs inside State Circles (`S0 / Y`); Mealy writes `Input / Output` directly along Transition Arrows (`1 / 0`)",
+      "Moore omits arrows",
+      "Both look identical"
+    ],
+    "a": 1,
+    "e": "In Moore diagrams, each state bubble carries its own fixed output (`State / Z`); in Mealy diagrams, outputs sit on transition arcs (`X / Z`)."
+  },
+  {
+    "id": "cs302-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sequence Detector States",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How many states (minimal) does a **Moore** sequence detector need to detect overlapping serial bit sequence **`1011`** compared to a **Mealy** detector?",
+    "o": [
+      "Moore: `4`; Mealy: `5`",
+      "Both need 16 states",
+      "Moore: **`5` states** (needs dedicated accept state emitting `Z=1` on match); Mealy: **`4` states** (emits `Z=1` right on the 4th input transition edge!)",
+      "Moore needs 2 states"
+    ],
+    "a": 2,
+    "e": "A `k`-bit sequence detector typically requires `k` states in Mealy (emitting `1` on final arrow) vs `k + 1` states in Moore (separate post-match `1` bubble)."
+  },
+  {
+    "id": "cs302-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Elevator / Traffic FSM Control",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In CS302’s Traffic Signal / Elevator Sequential Controller designs, what component generates timed delays (e.g., 25s Green, 4s Yellow) so FSM state transitions advance at real-world seconds?",
+    "o": [
+      "Static MUX only",
+      "74XX138 without clock",
+      "Parity XOR gate",
+      "Clock-divided **Time-Base Counter / Timer** asserting timeout trigger input (`T_expired`) to the FSM Next-State logic!"
+    ],
+    "a": 3,
+    "e": "Real-world controllers combine an FSM state register with a timer/counter generating `long/short timer` triggers back into the FSM transition logic."
+  },
+  {
+    "id": "cs302-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "74HC194 Universal Shift Reg",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What are the 4 operating modes controlled by mode pins `(S1, S0)` on a classic Bidirectional Universal Shift Register (`74HC194`)?",
+    "o": [
+      "`00`: Hold, `01`: Shift Right, `10`: Shift Left, and `11`: Synchronous Parallel Load (`PIPO`)",
+      "Add, Sub, Mul, Div",
+      "Set, Reset, Toggle, Clear",
+      "Read, Write, Erase, Sleep"
+    ],
+    "a": 0,
+    "e": "A Universal Shift Register handles Hold (`00`), Shift-Right (`01`), Shift-Left (`10`), and Parallel Load (`11`) synchronously via internal 4:1 MUXs per FF."
+  },
+  {
+    "id": "cs302-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Lock-Up State Hazard",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What causes a **Lock-Up (Self-Trapped) Hazard** in a custom Mod-5 counter (`0..4` inside 3 FFs) or Ring Counter powered on randomly?",
+    "o": [
+      "Clock frequency is too slow",
+      "Power spike lands unused Flip-Flop pattern (e.g. `101` or `110`) in a closed unused cycle that never transitions back into valid states unless decoded/cleared!",
+      "Using D Flip-Flops",
+      "Active-HIGH `VCC`"
+    ],
+    "a": 1,
+    "e": "A Ring Counter with `0101` or an unchecked unused count loops endlessly outside the legal cycle unless feedback logic forces recovery (`NOR` all-0s check -> `1`)."
+  },
+  {
+    "id": "cs302-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "74XX90 Bi-Quinary Counter",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "How is the `74XX90` Decade Counter internally partitioned so it can operate as EITHER standard `8421 BCD` (`Mod-2 -> Mod-5`) OR symmetric square-wave `Bi-Quinary` (`Mod-5 -> Mod-2`)?",
+    "o": [
+      "Uses an analog 555 inside",
+      "Contains one 10-FF Ring",
+      "Contains two independent counters inside one package: a **Mod-2 (`÷2`)** section and a **Mod-5 (`÷5`)** section clocked via `CLK A` and `CLK B`",
+      "Only divides by 16"
+    ],
+    "a": 2,
+    "e": "Wiring `Q0 -> CLK B` yields BCD `0..9`; wiring `Q3 -> CLK A` yields Bi-Quinary (`÷5` then `÷2`) delivering a clean 50%-duty-cycle `÷10` clock out!"
+  },
+  {
+    "id": "cs302-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "State Minimization Benefit",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why do designers run State Reduction (removing equivalent redundant states matching identical outputs & next-state transitions) BEFORE Flip-Flop synthesis?",
+    "o": [
+      "To remove the clock",
+      "To double unused states",
+      "To make Moore become Mealy",
+      "Equivalent states duplicate identical behavior—merging them can drop the number of required Flip-Flops (`ceil(log2 S)`) and shrink K-Map logic!"
+    ],
+    "a": 3,
+    "e": "For example, reducing 9 states down to 8 eliminates an entire Flip-Flop (`4 -> 3`), halving state-space K-Map complexity!"
+  },
+  {
+    "id": "cs302-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "One-Hot State Assignment",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Compared to dense Binary state encoding (`2` FFs for 4 states), why do high-speed `FPGA` designs frequently use **One-Hot State Assignment** (`4` FFs for 4 states)?",
+    "o": [
+      "FPGAs contain abundant Flip-Flops per LUT, and One-Hot shrinks Next-State/Output decoding logic dramatically—running at higher clock speeds!",
+      "One-Hot uses fewer FFs",
+      "FPGAs forbid binary numbers",
+      "One-Hot disables `D` inputs"
+    ],
+    "a": 0,
+    "e": "One-Hot assigns strictly 1 bit = `1` per state (`0001, 0010, 0100, 1000`), trading cheap extra FFs for minimal shallow combinational fan-in."
+  },
+  {
+    "id": "cs302-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Programmable Sequential Logic GAL",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "How can a single `GAL16V8` implement a 4-bit Synchronous Counter or FSM directly without external Flip-Flop ICs?",
+    "o": [
+      "By adding external 555 timers per bit",
+      "By enabling **Registered Mode** inside its Output Logic Macrocells (`OLMC` D Flip-Flops) with internal feedback loops back into the programmable AND array!",
+      "By running in Combinational Bypass mode only",
+      "Via analog comparators"
+    ],
+    "a": 1,
+    "e": "GAL16V8 OLMCs embed `D` Flip-Flops clocked by Pin 1 (`CLK`) feeding `Q` & `Q'` straight back into the programmable AND fuse array cleanly."
+  },
+  {
+    "id": "cs302-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Mod-64 Frequency Division",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "A `6.4 MHz` oscillator clock passes through a 6-bit Binary Synchronous Counter (`Q5 Q4 Q3 Q2 Q1 Q0`). What is the exact output frequency on MSB pin `Q5`?",
+    "o": [
+      "`1.067 MHz`",
+      "`200 kHz`",
+      "`100 kHz` (`6.4 MHz / 2^6 = 6,400,000 / 64 = 100,000 Hz`)",
+      "`640 kHz`"
+    ],
+    "a": 2,
+    "e": "Output of `k`-th bit divides by `2^(k+1)`: `Q5` (the 6th flip-flop, `k=5`) divides by `2^6 = 64` -> `6.4 MHz / 64 = 100 kHz`."
+  },
+  {
+    "id": "cs302-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Johnson Gate Decoding Advantage",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Regardless of how large an `N`-bit **Johnson Counter** grows (`N = 4, 8, 16`), how many inputs does a single `AND` gate require to decode ANY individual state of the `2N` sequence?",
+    "o": [
+      "`N` inputs always",
+      "`N - 1` XOR gates",
+      "`2N` inputs",
+      "Always strictly a **2-input `AND` gate** (comparing just the single boundary step `0->1` or `1->0`, plus all-0 / all-1 end checks)!"
+    ],
+    "a": 3,
+    "e": "Every state inside a Johnson cycle has a unique 2-bit transition edge (or `Q_last·Q_first` for all-0/all-1), enabling ultra-cheap 2-input `AND` decoding!"
+  },
+  {
+    "id": "cs302-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "SRAM vs DRAM Cell Physics",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why does Dynamic RAM (`DRAM`) require periodic Refresh cycles every few milliseconds whereas Static RAM (`SRAM`) retains data indefinitely while powered?",
+    "o": [
+      "`DRAM` stores each bit as electric charge on a leaky **Capacitor (`1T + 1C`)** that drains quickly; `SRAM` uses a **6-Transistor Flip-Flop latch** continuously powered!",
+      "`SRAM` uses leaky capacitors",
+      "`DRAM` uses UV light erase",
+      "`SRAM` sits on magnetic platters"
+    ],
+    "a": 0,
+    "e": "1-transistor + 1-capacitor DRAM achieves ~6x higher density for main system RAM at the cost of periodic refresh and slightly slower access than 6T SRAM cache."
+  },
+  {
+    "id": "cs302-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Pin & Capacity Math",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "A single Static RAM (`SRAM`) IC is organized as `32K x 8` bits. How many Address pins (`A`) and Data I/O pins (`D`) does this chip require (plus total bit capacity)?",
+    "o": [
+      "16 Address, 4 Data, 64 Kb",
+      "**15 Address (`2^15 = 32,768`)**, **8 Data**, Total = `262,144` bits (`256 Kbits`)",
+      "14 Address, 8 Data",
+      "15 Address, 16 Data"
+    ],
+    "a": 1,
+    "e": "`32K = 32 * 1024 = 2^5 * 2^10 = 2^15` locations -> `15` address lines; `x 8` -> `8` bidirectional data pins (`32768 * 8 = 262,144` bits)."
+  },
+  {
+    "id": "cs302-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Expansion Chip Count",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "How many **`8K x 4`** RAM chips are needed to build a **`32K x 8`** memory system, and what size Chip-Select (`CS'`) decoder is used?",
+    "o": [
+      "4 chips with 1:2 decoder",
+      "16 chips with 3:8 decoder",
+      "**8 chips** (`(32K/8K) * (8/4) = 4 * 2 = 8`) organized in 4 banks of 2 paired chips, driven by a **`2-to-4` Decoder** on upper `A14, A13`!",
+      "2 chips with no decoder"
+    ],
+    "a": 2,
+    "e": "Double data width (`8/4 = 2` chips side-by-side) x quadruple address depth (`32K/8K = 4` banks) = `8` total chips enabled in pairs by a `2-to-4` decoder."
+  },
+  {
+    "id": "cs302-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "EPROM vs EEPROM vs FLASH",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Compare Erasable Programmable ROM (`EPROM`), Electrically Erasable PROM (`EEPROM`), and `FLASH` Memory erase mechanisms:",
+    "o": [
+      "`EPROM` erases single bytes via 5V signal",
+      "All three lose data when power turns off",
+      "`FLASH` requires UV sunlight",
+      "`EPROM` erases ENTIRE chip via **Ultraviolet (UV)** light window; `EEPROM` erases **byte-by-byte electrically**; `FLASH` erases **large blocks electrically** cleanly & fast!"
+    ],
+    "a": 3,
+    "e": "FLASH combines high density with fast in-circuit electrical block erasure (NAND/NOR Flash), replacing UV-erased EPROMs."
+  },
+  {
+    "id": "cs302-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAND vs NOR Flash",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which `FLASH` memory array architecture offers random byte Execution-in-Place (ideal for boot firmware) vs ultra-dense fast block writes (SSDs / SD cards)?",
+    "o": [
+      "**`NOR Flash`** = fast random-access Code/Boot Execution-in-Place; **`NAND Flash`** = ultra-dense low-cost sequential page/block storage (SSDs/USB)!",
+      "`NOR Flash` = high density SSDs",
+      "Both have identical cell wiring",
+      "Neither is non-volatile"
+    ],
+    "a": 0,
+    "e": "Parallel NOR Flash exposes full address/data pins for random reads; series-string NAND Flash cuts cell area dramatically for massive SSD density."
+  },
+  {
+    "id": "cs302-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Read/Write Timing Signals",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "On a standard SRAM chip (`CS'`, `WE'`, `OE'`), what pin states execute a safe **WRITE Cycle** (`CPU -> RAM`)?",
+    "o": [
+      "`CS' = 1, WE' = 0`",
+      "`CS' = 0` (Chip Selected) AND **`WE' = 0`** (Write Enable Active-LOW; `OE' = 1` disabled so RAM outputs stay off the bus!)",
+      "`OE' = 0, WE' = 1`",
+      "`WE' = 1, OE' = 1`"
+    ],
+    "a": 1,
+    "e": "During Write, `CS' = 0` and `WE' = 0` latch bus data into RAM while `OE' = 1` disables RAM output buffers to prevent bus contention (`OE'=0, WE'=1` = Read!)."
+  },
+  {
+    "id": "cs302-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Content-Addressable Memory CAM",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "How does **Content-Addressable Memory (`CAM` / Associative Memory)** locate matching data far faster than standard RAM during CPU Cache / TLB / Router lookups?",
+    "o": [
+      "Binary-searches sorted indices",
+      "Scans sequentially top-to-bottom",
+      "Compares an input search key against **ALL stored memory words simultaneously in parallel** within 1 clock cycle, returning the matching address!",
+      "Stores words on magnetic disk"
+    ],
+    "a": 2,
+    "e": "Instead of feeding an address to read data, CAM feeds data content to hardware comparators at every row simultaneously in `O(1)` time."
+  },
+  {
+    "id": "cs302-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "FIFO vs LIFO Memory Buffers",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why do asynchronous interfaces (like Keyboard controllers or Network NICs) place a **`FIFO` (First-In, First-Out)** memory buffer between sender and CPU?",
+    "o": [
+      "Reverses byte order like a stack",
+      "Acts strictly as read-only ROM",
+      "Erases oldest data every clock",
+      "Elastic rate-matching queue allowing bursty producers to write at one speed while consumers read oldest bytes first at another speed cleanly"
+    ],
+    "a": 3,
+    "e": "Circular dual-pointer FIFO buffers absorb bursty data safely in strict arrival order without requiring CPU polling on every microsecond pulse."
+  },
+  {
+    "id": "cs302-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Dual-Port RAM Purpose",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What distinguishes a **Dual-Port RAM** from conventional single-port SRAM?",
+    "o": [
+      "Provides TWO independent Address + Data + Control ports allowing two processors (e.g., CPU and GPU/DSP) to read/write concurrently (arbitrating identical-address collisions)!",
+      "Doubles voltage level",
+      "Has zero address lines",
+      "Only works with serial USB"
+    ],
+    "a": 0,
+    "e": "Dual-Port RAM houses two complete access paths so two subsystems communicate swiftly through shared memory simultaneously."
+  },
+  {
+    "id": "cs302-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "FPGA Architecture & LUTs",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Inside a Field-Programmable Gate Array (**`FPGA`**) Configurable Logic Block, how many configuration SRAM bits does a single **4-input Look-Up Table (`4-LUT`)** store to implement ANY arbitrary 4-variable Boolean function?",
+    "o": [
+      "4 bits",
+      "**16 bits** (`2^4 = 16` truth-table rows stored directly as SRAM memory!)",
+      "8 bits",
+      "64 bits"
+    ],
+    "a": 1,
+    "e": "A `k`-input LUT is literally a `2^k x 1` tiny SRAM MUX—so a 4-LUT stores `2^4 = 16` bits enabling instant realization of any 4-input gate tree."
+  },
+  {
+    "id": "cs302-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "FPGA vs CPLD Configuration",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Why do most `SRAM`-based `FPGA`s lose their hardware circuit configuration when powered off and require an external Flash Configuration PROM on power-up (unlike EEPROM-based CPLDs / GALs)?",
+    "o": [
+      "CPLDs have zero internal gates",
+      "FPGAs contain magnetic cores",
+      "FPGAs use **volatile SRAM** bits for LUTs and routing switches, requiring automatic bitstream reload at every boot!",
+      "FPGAs cannot implement sequential flip-flops"
+    ],
+    "a": 2,
+    "e": "SRAM-based FPGAs provide massive logic capacity (`100k+ LUTs`) yet reload their configuration bitstream from external non-volatile Flash at power-on."
+  },
+  {
+    "id": "cs302-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "DAC Resolution Calculation",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Compute the step size (voltage per `1 LSB` step) and full-scale output (`11111111`) of an **8-bit Digital-to-Analog Converter (`DAC`)** whose input weights sum to maximum full-scale step count `2^8 - 1 = 255` with step `LSB = 20 mV`:",
+    "o": [
+      "`2.56 V`",
+      "`4.00 V`",
+      "`5.12 V`",
+      "**`5.10 V`** (`255 * 0.020 V = 5.10 V`, `%Resolution = 100 / 255 = 0.392%`)"
+    ],
+    "a": 3,
+    "e": "An `n`-bit DAC has `2^n - 1` nonzero steps (`255` for 8 bits); `255 * 20 mV = 5.10 V` with `%Res = 100% / 255 ≈ 0.392%`."
+  },
+  {
+    "id": "cs302-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "R-2R Ladder vs Binary-Weighted DAC",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why is the **`R-2R` Ladder `DAC`** vastly superior to a **Binary-Weighted Resistor `DAC`** for 10-bit or 16-bit converters?",
+    "o": [
+      "Binary-Weighted needs exponential resistor values (`R` up to `2^15 R = 32,768 R`—impossible IC tolerance!), whereas `R-2R` uses strictly TWO identical resistor values **`R` and `2R`** regardless of bit count!",
+      "R-2R uses zero resistors",
+      "Binary-Weighted has negative voltage only",
+      "R-2R ignores MSB"
+    ],
+    "a": 0,
+    "e": "In a 12-bit Binary-Weighted DAC, the LSB resistor must be `2048x` larger than MSB with `< 0.02%` accuracy—impossible in silicon; R-2R needs strictly matching `R` and `2R`!"
+  },
+  {
+    "id": "cs302-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "DAC Voltage Output Trace",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "A 4-bit `DAC` outputs `0V` for `0000` and has `0.5V` resolution (`1 LSB = 0.5V`). What analog voltage emits for digital input **`1011_2`** (`11` decimal)?",
+    "o": [
+      "`4.5 V`",
+      "**`5.5 V`** (`11 * 0.5V = 5.5V`)",
+      "`6.0 V`",
+      "`8.0 V`"
+    ],
+    "a": 1,
+    "e": "Binary `1011 = 8 + 2 + 1 = 11`; multiplying integer code by step size yields `11 * 0.5 V = 5.5 V`."
+  },
+  {
+    "id": "cs302-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Flash ADC Comparator Count",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "How many high-speed parallel analog comparators does a **6-bit Flash (Simultaneous) Analog-to-Digital Converter (`ADC`)** require?",
+    "o": [
+      "6 comparators",
+      "32 comparators",
+      "**63 comparators** (`2^6 - 1 = 64 - 1 = 63`) plus a 64-to-6 Priority Encoder",
+      "64 comparators"
+    ],
+    "a": 2,
+    "e": "An `n`-bit Flash ADC compares input voltage simultaneously against `2^n - 1` reference resistor taps (`2^6 - 1 = 63`), yielding 1-clock instant conversion."
+  },
+  {
+    "id": "cs302-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "SAR ADC Clock Cycles",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "How many clock cycles does a **12-bit Successive Approximation Register (`SAR`) `ADC`** take to finish converting ANY input voltage (using 1 comparator + 1 internal DAC)?",
+    "o": [
+      "`4,095` clocks (`2^12 - 1`)",
+      "`24` cycles",
+      "`1` clock cycle",
+      "Strictly **`12` clock cycles** (`1` bit resolved per cycle from MSB down to LSB!)"
+    ],
+    "a": 3,
+    "e": "SAR binary search sets/tests strictly 1 bit per clock from MSB to LSB—taking deterministic fixed `n` cycles (`12`), compared to up to `2^n` (`4,095`) in a Counter Ramp ADC!"
+  },
+  {
+    "id": "cs302-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "SAR ADC Step Trace",
+    "topicOrder": 17,
+    "questionType": "trace",
+    "q": "A 4-bit `SAR ADC` (`0..15V`, `1V` step) samples `V_in = 6.3V`. What are the first two trial DAC voltages tested on Clock 1 (MSB) and Clock 2 (Bit 2)?",
+    "o": [
+      "Clock 1 tests `1000 = 8V` (`> 6.3V`, so Bit3 cleared to **`0`**); Clock 2 tests `0100 = 4V` (`<= 6.3V`, so Bit2 kept **`1`**)!",
+      "Clock 1: `1V`, Clock 2: `2V`",
+      "Clock 1: `15V`; Clock 2: `7V`",
+      "Clock 1 keeps `1` because `8V > 6.3V`"
+    ],
+    "a": 0,
+    "e": "SAR tries `1000 (8V)` -> too high (`MSB=0`); next tries `0100 (4V) <= 6.3V` -> keeps `Bit2=1`; continues `0110 (6V -> 1)` and `0111 (7V -> 0)` giving `0110` (`6V`)."
+  },
+  {
+    "id": "cs302-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Nyquist Sampling Theorem",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "An analog audio signal contains maximum frequency components up to `20 kHz`. According to Nyquist’s Sampling Theorem, what MINIMUM `ADC` sampling rate avoids Aliasing distortion?",
+    "o": [
+      "`10 kHz`",
+      "Strictly greater than **`40 kHz`** (`f_s >= 2 * f_max`, e.g., CD `44.1 kHz`)",
+      "`20 kHz`",
+      "`800 kHz`"
+    ],
+    "a": 1,
+    "e": "Nyquist theorem mandates `f_sample >= 2 * f_max` (`>= 40 kHz`) before quantization so high tones do not fold backward into false low-frequency aliases."
+  },
+  {
+    "id": "cs302-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sample-and-Hold Purpose",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why MUST a **Sample-and-Hold** capacitor circuit sit right ahead of a multi-cycle `SAR ADC`?",
+    "o": [
+      "To amplify output volume",
+      "To remove `DAC` feedback",
+      "To freeze the changing analog input `V_in` rock-steady during all `N` conversion clocks so bit decisions never contradict mid-sweep!",
+      "To double resolution bits"
+    ],
+    "a": 2,
+    "e": "If `V_in` moved while `SAR` spends `N` clocks testing MSB->LSB, earlier MSB bits would mismatch later LSB comparisons—Sample-and-Hold locks `V_in` constant!"
+  },
+  {
+    "id": "cs302-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Counter Ramp vs Dual-Slope ADC",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which `ADC` architecture averages out high-frequency & 50/60 Hz AC power-line hum noise cleanly (making it ideal inside accurate digital multimeters)?",
+    "o": [
+      "Flash `ADC`",
+      "Tracking `ADC`",
+      "Binary-Weighted `DAC`",
+      "**Dual-Slope (Integrating) `ADC`** (integrates `V_in` over fixed `T` rejecting periodic mains hum, then de-integrates fixed `-V_ref`)"
+    ],
+    "a": 3,
+    "e": "Integrating `V_in` across a whole power-line cycle (`1/50s` or `1/60s`) cancels periodic AC interference naturally with ultra-high precision in DMMs."
+  },
+  {
+    "id": "cs302-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Quantization Error Limit",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In an ideal `n`-bit `ADC` with step size `Q = 1 LSB`, what is the maximum round-off **Quantization Error**?",
+    "o": [
+      "`+/- 0.5 LSB` (`+/- Q / 2`) around nearest quantized threshold",
+      "`+/- 10 LSB`",
+      "`2^n * Q`",
+      "Zero error always"
+    ],
+    "a": 0,
+    "e": "Quantizing continuous voltage into discrete `Q`-sized bins introduces inherent irreducible uncertainty bounded within `+/- 0.5 LSB` (improved only by raising bit count `n`)."
+  },
+  {
+    "id": "cs302-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Mask ROM vs PROM Programming",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How does factory **Mask `ROM`** differ economically from user-programmable **`PROM`**?",
+    "o": [
+      "Mask ROM uses UV light erase",
+      "Mask ROM permanently burns memory masks during wafer fabrication (ultra-cheap per unit at millions of volume, zero change afterward); PROM allows field one-time fuse burning for prototypes",
+      "PROM runs 100x faster",
+      "Mask ROM loses data without battery"
+    ],
+    "a": 1,
+    "e": "Mask ROM charges huge upfront photolithography mask tooling cost amortized over massive volume runs, whereas OTP PROM programs cleanly in small labs."
+  },
+  {
+    "id": "cs302-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Address Decoding Conflict",
+    "topicOrder": 23,
+    "questionType": "trace",
+    "q": "What critical bug occurs if two separate RAM banks (`ROM 0x0000..0x3FFF` and `RAM 0x2000..0x5FFF`) decode overlapping address ranges without mutually exclusive `CS'` lines?",
+    "o": [
+      "Memory doubles capacity",
+      "Speed increases 2x",
+      "**Bus Contention** whenever reading/writing `0x2000..0x3FFF` enables BOTH chips simultaneously onto the shared data bus!",
+      "RAM auto-refreshes faster"
+    ],
+    "a": 2,
+    "e": "Overlapping chip-select regions activate two outputs onto the same data bus simultaneously, corrupting reads and risking high-current driver damage."
+  },
+  {
+    "id": "cs302-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Dynamic RAM Multiplexed Pins",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why do high-capacity Dynamic RAM (`DRAM`) chips accept **Row (`RAS'`)** and **Column (`CAS'`)** addresses sequentially across HALF as many physical address pins as `SRAM`?",
+    "o": [
+      "DRAM skips column addresses",
+      "DRAM cannot store 16-bit addresses",
+      "SRAM needs `RAS'` and `CAS'` too",
+      "Address multiplexing halves package pin count (`A0..A9` carries 10-bit Row then 10-bit Column = `2^20 = 1M` cells!) slashing board traces and package cost"
+    ],
+    "a": 3,
+    "e": "Strobe signals `RAS'` (Row Address Strobe) followed by `CAS'` (Column Address Strobe) feed 20 address bits cleanly across just 10 physical chip pins!"
+  },
+  {
+    "id": "cs302-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "FPGA Routing & Interconnect",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Besides Look-Up Tables (`LUT`s) and Flip-Flops inside Configurable Logic Blocks (`CLB`s), what third major programmable resource inside an `FPGA` connects blocks cleanly into huge custom systems?",
+    "o": [
+      "**Programmable Interconnect / Switch Matrices** plus dedicated hardware Block RAMs (`BRAM`) and DSP multipliers",
+      "Vacuum tubes",
+      "UV quartz erasers",
+      "74LS138 DIP sockets"
+    ],
+    "a": 0,
+    "e": "Programmable routing channels and switch boxes wire arbitrary LUTs, Flip-Flops, I/O pads, and Block RAMs together inside one single FPGA chip."
+  }
+]

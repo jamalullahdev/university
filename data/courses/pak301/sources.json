@@ -1,0 +1,30 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301",
+  "handouts": [
+    {
+      "title": "Virtual University Official PAK301 Complete Handouts (Lectures 1-30)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301",
+      "coverage": "Lectures 1-30: Ideology of Pakistan, Aligarh Movement, Freedom Struggle (1857-1947), Early Challenges, Objectives Resolution, Constitutions (1956/1962/1973), Political History (1947-2003), Geography, Resources, Industry, Education, and Foreign Policy"
+    },
+    {
+      "title": "Primary Constitutional & Historical Documents Compendium (1906-1973)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301",
+      "coverage": "Simla Deputation (1906), Lucknow Pact (1916), Fourteen Points (1929), Allahabad Address (1930), Lahore Resolution (1940), 3rd June Plan (1947), Objectives Resolution (1949), and Constitutions of 1956, 1962, and 1973"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1-16",
+      "title": "Midterm Syllabus Video Series — Ideology, Aligarh Movement, Freedom Struggle (1857-1947) & Objectives Resolution",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301"
+    },
+    {
+      "range": "Lectures 17-30",
+      "title": "Final Term Syllabus Video Series — Constitutions (1956-1973), Political Eras, Geography, Economy & Foreign Policy",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301"
+    }
+  ],
+  "pastPapersNote": "All 125 MCQs and 30 structured 3-mark and 5-mark subjective answers are freshly authored and cross-verified against official Virtual University PAK301 handouts (Lectures 1-30 by Dr. Hassan Askari Rizvi), primary constitutional clauses, and recurring Midterm and Final examination themes with zero scraped watermarks."
+}

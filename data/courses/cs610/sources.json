@@ -1,0 +1,42 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610",
+  "handouts": [
+    {
+      "title": "VU Official CS610 Handouts (Lectures 1–45, Hammad Khalid Khan)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–11",
+      "title": "Framing, Byte Stuffing, CRC & Ethernet CSMA/CD",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    },
+    {
+      "range": "Lectures 12–22",
+      "title": "Bridges, STP, Switching, Routing & ATM WANs",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    },
+    {
+      "range": "Lectures 23–30",
+      "title": "IPv4 Addressing, Subnetting, VLSM & Datagram Fragmentation",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    },
+    {
+      "range": "Lectures 27–36",
+      "title": "ARP, ICMP, IPv6, UDP & TCP Reliable Transport",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    },
+    {
+      "range": "Lectures 37–45",
+      "title": "NAT/NAPT, DHCP, RIP, OSPF, BGP & DNS Architecture",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610"
+    }
+  ],
+  "pastPapersNote": "Aligned with official VU CS610 OCW syllabus (Lectures 1–45) and cleaned midterm/final numerical themes (CRC, Delay, Subnetting/VLSM, IPv4 Fragmentation, TCP Handshake, NAT, OSPF/BGP)."
+}

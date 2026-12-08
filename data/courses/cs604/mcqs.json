@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs604-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dual-Mode & System Calls",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why do modern processors enforce Dual-Mode Execution using a hardware Mode Bit (1 = User, 0 = Kernel)?",
+    "o": [
+      "To prevent buggy or malicious user applications from executing privileged hardware/memory instructions directly",
+      "To double clock speed inside User programs",
+      "To eliminate system calls entirely",
+      "To store text files in RAM permanently"
+    ],
+    "a": 0,
+    "e": "Dual-mode protection forces user applications (Mode Bit = 1) to invoke controlled System Call traps into Kernel Mode (0) before touching hardware."
+  },
+  {
+    "id": "cs604-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dual-Mode & System Calls",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which mechanism allows a User-mode application to legally transition the CPU into Kernel Mode to perform disk reads or process creation?",
+    "o": [
+      "Disabling the CPU clock",
+      "Editing its own Mode Bit via C pointer",
+      "Direct jump to physical address 0x0000",
+      "System Call executing a hardware Trap / Software Interrupt instruction"
+    ],
+    "a": 3,
+    "e": "System calls execute a trap instruction that switches the Mode Bit to Kernel (0) and jumps cleanly into a fixed kernel dispatch table."
+  },
+  {
+    "id": "cs604-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dual-Mode & System Calls",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Compare Microkernel OS design with a Monolithic UNIX/Linux kernel:",
+    "o": [
+      "Microkernels run without system calls",
+      "Monolithic keeps minimal IPC only in kernel; Microkernel places all drivers in kernel",
+      "Microkernel keeps minimal scheduling/IPC/VM in Kernel and runs drivers/filesystems in isolated User-space servers",
+      "Both forbid device drivers"
+    ],
+    "a": 2,
+    "e": "Microkernels push file systems and drivers out to User space, improving fault isolation at the cost of extra message-passing IPC switches."
+  },
+  {
+    "id": "cs604-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "When an I/O interrupt finishes reading disk data requested by a Waiting (Blocked) process, which exact state does the process transition into next?",
+    "o": [
+      "Running immediately",
+      "Ready Queue",
+      "New",
+      "Terminated"
+    ],
+    "a": 1,
+    "e": "I/O completion unblocks the process into the Ready Queue; it must still wait cleanly for the Short-Term Dispatcher to allocate CPU time."
+  },
+  {
+    "id": "cs604-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which single state transition happens ONLY when a running process expires its timer quantum or gets preempted by higher priority?",
+    "o": [
+      "Running -> Ready",
+      "Running -> Waiting",
+      "New -> Terminated",
+      "Waiting -> Ready"
+    ],
+    "a": 0,
+    "e": "Running -> Waiting happens voluntarily on I/O or lock wait; Running -> Ready happens ONLY upon forced timer or priority preemption."
+  },
+  {
+    "id": "cs604-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which data structure does the Operating System save and restore during every process Context Switch?",
+    "o": [
+      "Master Boot Record",
+      "Interrupt Vector Table only",
+      "FAT directory sector",
+      "Process Control Block (PCB)"
+    ],
+    "a": 3,
+    "e": "The Process Control Block (PCB) stores PID, CPU state, Program Counter, general registers, memory limits, and open file tables."
+  },
+  {
+    "id": "cs604-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which of the following is a Zombie process in UNIX/Linux systems?",
+    "o": [
+      "A background daemon running forever",
+      "A process blocked waiting on keyboard input",
+      "A child process that called exit() whose exit status has NOT yet been collected by its parent via wait()",
+      "A process adopted by init PID 1 while still running"
+    ],
+    "a": 2,
+    "e": "A Zombie has freed its memory/files upon exit() but retains its minimal PCB exit-status entry until its parent calls wait()."
+  },
+  {
+    "id": "cs604-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "What happens to a running child process in UNIX if its parent terminates first without calling wait()?",
+    "o": [
+      "The child converts into a kernel thread",
+      "The child becomes an Orphan and is automatically adopted/reaped by init/systemd (PID 1)",
+      "RAM leaks permanently",
+      "The child crashes immediately"
+    ],
+    "a": 1,
+    "e": "Orphan processes continue running normally under PID 1 (init/systemd), which automatically calls wait() when they finish."
+  },
+  {
+    "id": "cs604-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Schedulers & Degree of Multiprogramming",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which scheduler decides WHICH processes move from Disk spool queues into RAM Ready queues, directly controlling the Degree of Multiprogramming?",
+    "o": [
+      "Long-Term (Job) Scheduler",
+      "Interrupt Controller",
+      "Short-Term Dispatcher",
+      "Hardware MMU"
+    ],
+    "a": 0,
+    "e": "The Long-Term Scheduler admits jobs sparingly to balance CPU-bound vs I/O-bound mix and cap multiprogramming level."
+  },
+  {
+    "id": "cs604-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Schedulers & Degree of Multiprogramming",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Why should the Long-Term Scheduler admit a balanced mix of I/O-bound and CPU-bound jobs?",
+    "o": [
+      "I/O-bound jobs consume 100% CPU forever",
+      "CPU-bound jobs never make system calls",
+      "To prevent Context Switches",
+      "If all jobs are CPU-bound, I/O queues sit idle; if all are I/O-bound, Ready Queue sits empty keeping CPU idle"
+    ],
+    "a": 3,
+    "e": "Mixing CPU-bound and I/O-bound workloads keeps BOTH the processor and peripheral disk/network controllers productively busy."
+  },
+  {
+    "id": "cs604-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX fork() & exec()",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "In UNIX C, if a single process executes three unconditional sequential calls `fork(); fork(); fork();`, how many TOTAL processes run afterward (including original parent)?",
+    "o": [
+      "6",
+      "9",
+      "8",
+      "4"
+    ],
+    "a": 2,
+    "e": "Each unconditional fork() doubles active processes: n = 3 sequential calls yield 2^3 = 8 total processes (1 parent + 7 children)."
+  },
+  {
+    "id": "cs604-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX fork() & exec()",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "What exact values does the UNIX `fork()` system call return to Parent vs Child process?",
+    "o": [
+      "1 to Child; 0 to Parent",
+      "0 to Child; Child’s positive PID to Parent (or -1 on error)",
+      "Parent PID to both",
+      "Child’s stack pointer"
+    ],
+    "a": 1,
+    "e": "Returning 0 to the child lets code run `if (pid == 0) exec(...)` while giving the parent its child’s PID for `waitpid()`."
+  },
+  {
+    "id": "cs604-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX fork() & exec()",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "How does Copy-on-Write (COW) make UNIX `fork()` ultra-fast before a child calls `exec()`?",
+    "o": [
+      "Parent and Child initially share identical physical RAM pages read-only, copying ONLY specific pages written to later",
+      "Deletes parent memory immediately",
+      "Writes entire RAM to disk",
+      "Disables virtual memory"
+    ],
+    "a": 0,
+    "e": "Copy-on-Write (COW) avoids duplicating megabytes of parent RAM pages uselessly when the child intends to wipe its space via exec()."
+  },
+  {
+    "id": "cs604-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX IPC & Pipes",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "In a C program calling `int fd[2]; pipe(fd);`, which descriptor reads bytes and which writes bytes?",
+    "o": [
+      "Both read and write simultaneously in full duplex",
+      "fd[1] points to stderr",
+      "fd[0] writes; fd[1] reads",
+      "fd[0] is the Read end; fd[1] is the Write end"
+    ],
+    "a": 3,
+    "e": "POSIX pipe(fd) establishes a unidirectional kernel stream where fd[0] reads and fd[1] writes (mnemonic: 0 = stdin/read, 1 = stdout/write)."
+  },
+  {
+    "id": "cs604-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX IPC & Pipes",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Compare Anonymous UNIX Pipes against Named Pipes (FIFOs created via `mkfifo`):",
+    "o": [
+      "Named pipes cannot block",
+      "FIFOs persist data on reboot permanently",
+      "Anonymous pipes require a common ancestor (parent/child); Named FIFOs exist in the filesystem for unrelated processes",
+      "Anonymous pipes span separate Internet hosts"
+    ],
+    "a": 2,
+    "e": "Because a Named First-In First-Out (FIFO) pipe gets a path entry like `/tmp/myfifo`, any unrelated process with permission can open and talk through it."
+  },
+  {
+    "id": "cs604-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX IPC & Shared Memory",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why is Shared Memory (`shmget`/`mmap`) faster for high-volume data exchange than Kernel Message Passing (`pipe`/`msgsnd`)?",
+    "o": [
+      "Shared memory automatically guarantees thread safety without locks",
+      "Shared memory eliminates kernel copying and syscalls once pages are mapped into both processes",
+      "Message passing skips RAM",
+      "Pipes compress text 100x"
+    ],
+    "a": 1,
+    "e": "Message passing copies data User -> Kernel -> User on every transfer, whereas Shared Memory runs at native RAM speed (with programmer locks)."
+  },
+  {
+    "id": "cs604-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX I/O & File Descriptors",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In UNIX/Linux processes, what do the first three default File Descriptors `0`, `1`, and `2` represent?",
+    "o": [
+      "0 = Standard Input (stdin), 1 = Standard Output (stdout), 2 = Standard Error (stderr)",
+      "0 = Kernel, 1 = Parent, 2 = Child",
+      "1 = Read, 2 = Write, 3 = Close",
+      "Disk, USB, Network"
+    ],
+    "a": 0,
+    "e": "Every UNIX process inherits FDs 0 (stdin), 1 (stdout), and 2 (stderr), enabling clean shell redirection (`>`, `2>`, `|`)."
+  },
+  {
+    "id": "cs604-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Multithreading Models",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which resources are strictly PRIVATE per thread versus SHARED among peer threads inside the same process?",
+    "o": [
+      "Threads share Execution Stacks",
+      "Private: Heap and Global Data; Shared: Registers",
+      "Everything is private per thread",
+      "Private: Stack, Registers, Program Counter; Shared: Code, Global Data, Heap, Open Files"
+    ],
+    "a": 3,
+    "e": "Every thread needs its own private call Stack, Program Counter, and Registers to track independent control flow, while sharing process memory."
+  },
+  {
+    "id": "cs604-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Multithreading Models",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What major flaw limits the Many-to-One user-level multithreading model on modern multi-core hardware?",
+    "o": [
+      "Threads cannot share Heap memory",
+      "Creating threads requires disk writes",
+      "One blocking OS system call (or multi-core execution) stalls the ENTIRE process because the kernel sees only 1 thread",
+      "Stacks exceed 1 GB"
+    ],
+    "a": 2,
+    "e": "Under Many-to-One, the kernel schedules one kernel thread for the whole process—so one I/O read blocks every sibling thread and prevents parallel cores."
+  },
+  {
+    "id": "cs604-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Multithreading Models",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which threading model (used by Linux pthreads and modern Windows) maps each User Thread 1-to-1 onto a dedicated Kernel Thread?",
+    "o": [
+      "User-Only Hybrid",
+      "One-to-One",
+      "Single-Thread Kernel",
+      "Many-to-One"
+    ],
+    "a": 1,
+    "e": "One-to-One unlocks true parallel multi-core CPU scheduling and ensures a blocking syscall stalls ONLY the calling thread."
+  },
+  {
+    "id": "cs604-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which memory segment inside a process layout stores dynamically allocated objects (`malloc` / `new`) growing upward toward the Stack?",
+    "o": [
+      "Heap segment",
+      "Interrupt Vector Table",
+      "Text (Code) segment",
+      "Initialized Data segment"
+    ],
+    "a": 0,
+    "e": "A process’s virtual address space puts fixed Code + Static Data low, Heap growing upward, and Stack growing downward from high memory."
+  },
+  {
+    "id": "cs604-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dual-Mode & System Calls",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which of the following instructions MUST be privileged (allowed strictly in Kernel Mode = 0)?",
+    "o": [
+      "Integer addition (`ADD`)",
+      "Reading user Stack bytes",
+      "Returning from a local function",
+      "Disabling interrupts (`CLI`), loading Timer registers, or modifying Page Tables"
+    ],
+    "a": 3,
+    "e": "Any operation that controls hardware interrupts, I/O ports, CPU timers, or memory isolation walls must run exclusively in Kernel Mode."
+  },
+  {
+    "id": "cs604-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What is the role of the Medium-Term Scheduler in OS memory management?",
+    "o": [
+      "Runs CPU arithmetic operations",
+      "Formats USB flash drives",
+      "Swaps partially runnable processes out to disk and back in to relieve memory pressure (Swapping)",
+      "Compiles C programs"
+    ],
+    "a": 2,
+    "e": "The Medium-Term Scheduler removes suspended or starved processes temporarily from RAM onto disk swap space to optimize memory degree."
+  },
+  {
+    "id": "cs604-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX fork() & exec()",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "When a child process invokes `execv()` after `fork()`, what happens to its PID and its open File Descriptors (unless FD_CLOEXEC set)?",
+    "o": [
+      "All files are deleted on disk",
+      "PID stays the same (process replaces its code/data image); open files remain open",
+      "PID changes to 0",
+      "Parent is terminated automatically"
+    ],
+    "a": 1,
+    "e": "The `exec()` family replaces the running address space image in place while keeping the same PID and open stdin/stdout redirections!"
+  },
+  {
+    "id": "cs604-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Process Lifecycle & PCB",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why is a Context Switch between two processes strictly pure OS overhead with zero useful user work performed?",
+    "o": [
+      "The CPU spends microseconds saving/loading registers/PCBs and flushing cache/TLB without executing app instructions",
+      "Hardware timers shut down during switches",
+      "RAM wipes clean every switch",
+      "Only 1 process runs per boot"
+    ],
+    "a": 0,
+    "e": "Minimizing Context Switch latency and tuning Time Quantum sizes carefully is essential so CPU utilization stays high."
+  },
+  {
+    "id": "cs604-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Scheduling Criteria & Formulas",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Define Turnaround Time (TAT) and Waiting Time (WT) for a scheduled process:",
+    "o": [
+      "TAT = Arrival Time + Waiting Time only",
+      "WT = Response Time always",
+      "TAT = Burst - Arrival; WT = Completion - Burst",
+      "TAT = Completion Time - Arrival Time; WT = Turnaround Time - Total CPU Burst"
+    ],
+    "a": 3,
+    "e": "Turnaround Time covers the entire lifetime from arrival to completion; subtracting active CPU execution gives time spent waiting in Ready Queue."
+  },
+  {
+    "id": "cs604-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Scheduling Criteria & Formulas",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which scheduling metric matters MOST to an interactive laptop user typing in an editor or clicking buttons?",
+    "o": [
+      "Swap Disk Size",
+      "Throughput per hour",
+      "Response Time (time from submitting request until FIRST output response starts)",
+      "Batch Total Completion Time"
+    ],
+    "a": 2,
+    "e": "Interactive workloads tolerate slight turnaround variance if initial Response Time stays sub-50ms."
+  },
+  {
+    "id": "cs604-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "FCFS & Convoy Effect",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What is the Convoy Effect in First-Come First-Served (FCFS) scheduling?",
+    "o": [
+      "Multiple CPU cores collaborating cleanly",
+      "Many short I/O-bound processes pile up waiting behind one long CPU-bound process, dropping I/O utilization",
+      "Processes jumping ahead dynamically",
+      "Cache hit rate rising to 100%"
+    ],
+    "a": 1,
+    "e": "Because FCFS is non-preemptive, one 500 ms compute task delays dozens of 2 ms I/O tasks, leaving disks idle until it ends."
+  },
+  {
+    "id": "cs604-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "FCFS & Convoy Effect",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Three processes arrive at t = 0 in order P1(Burst=24), P2(Burst=3), P3(Burst=3). Under First-Come First-Served (FCFS), what is Average Waiting Time?",
+    "o": [
+      "17.0 ms",
+      "24.0 ms",
+      "30.0 ms",
+      "3.0 ms"
+    ],
+    "a": 0,
+    "e": "Gantt: P1(0..24 WT=0), P2(24..27 WT=24), P3(27..30 WT=27). Average WT = (0 + 24 + 27) / 3 = 51 / 3 = 17.0 ms."
+  },
+  {
+    "id": "cs604-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "SJF & Preemptive SRTF",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "For the same jobs at t = 0 — P1(24), P2(3), P3(3) — what does Average Waiting Time drop to under Shortest Job First (SJF)?",
+    "o": [
+      "9.0 ms",
+      "17.0 ms",
+      "6.0 ms",
+      "3.0 ms"
+    ],
+    "a": 3,
+    "e": "SJF orders shortest first: P2(0..3 WT=0), P3(3..6 WT=3), P1(6..30 WT=6). Avg WT = (0 + 3 + 6) / 3 = 3.0 ms!"
+  },
+  {
+    "id": "cs604-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "SJF & Preemptive SRTF",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why can Shortest Job First (SJF) and Priority Scheduling suffer from Starvation, and what OS technique fixes it?",
+    "o": [
+      "Excessive cache hits; fixed by turning off L1 cache",
+      "Deadlock on disk; fixed by FCFS",
+      "Continuous arrival of shorter/higher-priority jobs delays long/low jobs forever; fixed by Aging (raising priority gradually over wait time)",
+      "No timers exist; fixed by disabling interrupts"
+    ],
+    "a": 2,
+    "e": "Aging increases a waiting process’s effective priority steadily over time so even low-priority jobs eventually execute."
+  },
+  {
+    "id": "cs604-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "SJF & Preemptive SRTF",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Jobs arrive as: P1(AT=0, Burst=6), P2(AT=1, Burst=2), P3(AT=2, Burst=3). Under Preemptive SRTF (Shortest Remaining Time First), when does P1 finish?",
+    "o": [
+      "9",
+      "11",
+      "12",
+      "6"
+    ],
+    "a": 1,
+    "e": "t=0..1 P1(rem 5). At t=1 P2(2<5) runs 1..3 (done!). At t=3 P3(3<5) runs 3..6 (done!). P1 finishes rem 5 from t=6..11 (CT=11)."
+  },
+  {
+    "id": "cs604-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "SJF & Preemptive SRTF",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Continuing the previous Preemptive SRTF trace — P1(AT=0,B=6,CT=11), P2(AT=1,B=2,CT=3), P3(AT=2,B=3,CT=6) — what is P1’s Turnaround Time and Waiting Time?",
+    "o": [
+      "TAT=11, WT=5",
+      "TAT=5, WT=5",
+      "TAT=6, WT=0",
+      "TAT=10, WT=4"
+    ],
+    "a": 0,
+    "e": "P1 TAT = Completion 11 - Arrival 0 = 11; P1 Waiting Time = TAT 11 - Burst 6 = 5 ms."
+  },
+  {
+    "id": "cs604-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Round Robin Scheduling",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What happens to Round Robin (RR) behavior if Time Quantum `q` is set extremely large (e.g., larger than max CPU burst) vs extremely small?",
+    "o": [
+      "Large q improves interactive response; Tiny q speeds up batch throughput",
+      "Both behave identically to SJF",
+      "Tiny q converts RR to Non-Preemptive",
+      "Large q mimics FCFS; Tiny q explodes Context Switch overhead wasting CPU"
+    ],
+    "a": 3,
+    "e": "A good Time Quantum `q` runs ~80% of bursts within one slice while keeping context-switch time < 1–5% of `q`."
+  },
+  {
+    "id": "cs604-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Round Robin Scheduling",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Three processes arrive at t = 0: P1(Burst=5), P2(Burst=3), P3(Burst=2). Under Round Robin with Quantum q = 2, at what time does P3 complete?",
+    "o": [
+      "4",
+      "10",
+      "6",
+      "2"
+    ],
+    "a": 2,
+    "e": "RR q=2 order: P1 runs 0..2 (rem 3) -> P2 runs 2..4 (rem 1) -> P3 runs 4..6 (rem 0 -> DONE at t = 6!)."
+  },
+  {
+    "id": "cs604-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Round Robin Scheduling",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Under Round Robin scheduling (ignoring switch time), if `n` processes sit in the Ready Queue with quantum `q`, what is the guaranteed maximum Wait before a process receives its next CPU slice?",
+    "o": [
+      "1 millisecond",
+      "(n - 1) × q",
+      "Infinite",
+      "n × n × q"
+    ],
+    "a": 1,
+    "e": "Every runnable process receives a slice within `(n - 1) * q`, bounding interactive Response Time cleanly."
+  },
+  {
+    "id": "cs604-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Burst Time Prediction",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "In SJF Exponential Averaging (`tau(n+1) = alpha * t(n) + (1 - alpha) * tau(n)`), if `alpha = 0.5`, previous estimate `tau(0) = 12 ms`, and actual burst `t(0) = 8 ms`, compute `tau(1)`:",
+    "o": [
+      "10 ms",
+      "8 ms",
+      "12 ms",
+      "20 ms"
+    ],
+    "a": 0,
+    "e": "Exponential averaging yields tau(1) = 0.5(8) + 0.5(12) = 4 + 6 = 10 ms for the next predicted burst."
+  },
+  {
+    "id": "cs604-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Burst Time Prediction",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In Exponential Burst Averaging, what occurs when parameter `alpha` is set strictly to `1` vs `0`?",
+    "o": [
+      "alpha=0 picks largest burst",
+      "Both mean Round Robin",
+      "alpha=1 averages all infinite history evenly",
+      "alpha=1 trusts ONLY the single most recent burst t(n); alpha=0 ignores recent bursts and trusts static tau(0)"
+    ],
+    "a": 3,
+    "e": "Setting `alpha = 1` gives `tau(n+1) = t(n)` directly (zero memory), whereas `alpha = 0` keeps `tau` frozen."
+  },
+  {
+    "id": "cs604-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "MLQ & MLFQ Queues",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "How does Multi-Level Feedback Queue (MLFQ) improve over static Multi-Level Queue (MLQ) scheduling?",
+    "o": [
+      "MLFQ skips I/O queues",
+      "MLFQ forbids quantum expiration",
+      "MLFQ lets processes move dynamically between priority queues based on CPU behavior and prevents starvation via periodic aging boosts",
+      "MLFQ merges all processes into one FIFO line"
+    ],
+    "a": 2,
+    "e": "Interactive tasks that block fast on I/O stay in top priority queues, CPU hogs sink to longer-slice batch queues, and aging prevents starvation."
+  },
+  {
+    "id": "cs604-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Priority Scheduling",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "If lower numbers represent higher priority (1 = highest), which arrival sequence triggers Starvation without Aging?",
+    "o": [
+      "Only batch jobs arrive once",
+      "A steady stream of Priority 1–2 jobs keeps arriving continuously while a Priority 10 batch job waits in Ready Queue",
+      "All jobs share equal Priority 5",
+      "Round Robin runs instead"
+    ],
+    "a": 1,
+    "e": "Strict static priority starves low-priority processes indefinitely whenever higher-priority tasks continuously arrive."
+  },
+  {
+    "id": "cs604-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Multi-Processor & Real-Time",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What is Processor Affinity in Symmetric Multiprocessing (SMP) operating systems?",
+    "o": [
+      "Preferring to dispatch a thread back onto the SAME CPU core where its hot L1/L2 cache lines already reside",
+      "Doubling CPU clock frequency manually",
+      "Sharing L1 cache physically across sockets",
+      "Forcing all threads onto Core 0 forever"
+    ],
+    "a": 0,
+    "e": "Avoiding unnecessary cross-core migrations preserves warm L1/L2 CPU caches and lowers memory stalls."
+  },
+  {
+    "id": "cs604-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Multi-Processor & Real-Time",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Contrast Soft Real-Time vs Hard Real-Time OS scheduling guarantees:",
+    "o": [
+      "Both mean FCFS",
+      "Soft Real-Time guarantees faster disk spins",
+      "Hard Real-Time forbids interrupts",
+      "Hard Real-Time guarantees critical deadlines ALWAYS complete before cutoff (safety-critical); Soft Real-Time gives top priority without absolute cutoff failure prevention"
+    ],
+    "a": 3,
+    "e": "Pacemakers and flight control need Hard Real-Time bounds; video streaming uses Soft Real-Time."
+  },
+  {
+    "id": "cs604-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Scheduling Evaluation",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "In UNIX System V / Linux schedulers, how does a process priority change right after heavy CPU consumption?",
+    "o": [
+      "Priority becomes higher (lower nice number) permanently",
+      "Priority freezes at boot",
+      "CPU-heavy processes decay to lower priority so I/O-interactive processes receive snappy responsiveness",
+      "Kernel deletes the PCB"
+    ],
+    "a": 2,
+    "e": "Penalizing recent heavy CPU consumers keeps terminals, audio, and interactive windows responsive under load."
+  },
+  {
+    "id": "cs604-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Preemptive vs Non-Preemptive",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "At which FOUR scheduling events can decisions happen, and which two force Preemption?",
+    "o": [
+      "Strictly at New -> Ready",
+      "1: Running->Waiting, 2: Running->Ready (Preemptive), 3: Waiting->Ready (Preemptive), 4: Exit",
+      "Only when RAM fills",
+      "Only at Exit"
+    ],
+    "a": 1,
+    "e": "Events 1 and 4 occur voluntarily under Non-Preemptive kernels; Events 2 and 3 allow Preemptive kernels to switch mid-burst."
+  },
+  {
+    "id": "cs604-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Scheduling Criteria & Formulas",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "A single-core CPU completes 120 jobs cleanly across a busy 60-second window (zero idle gaps). What is its Throughput and Utilization?",
+    "o": [
+      "Throughput = 2 jobs/sec; Utilization = 100%",
+      "Throughput = 120 jobs/sec",
+      "Throughput = 0.5 jobs/sec; Utilization = 50%",
+      "Throughput = 60 jobs/sec; Utilization = 100%"
+    ],
+    "a": 0,
+    "e": "Throughput = Completed Jobs / Time = 120 / 60 = 2 jobs/second; with zero idle gaps, CPU Utilization = 100%."
+  },
+  {
+    "id": "cs604-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "FCFS & Convoy Effect",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "Compare Response Time for P3(Burst=2, AT=0) behind P1(Burst=18, AT=0), P2(Burst=5, AT=0) under FCFS vs RR (q=2):",
+    "o": [
+      "FCFS Response = 2 vs RR Response = 23",
+      "Both equal 18",
+      "Both equal 0",
+      "FCFS Response = 23 vs RR Response = 4"
+    ],
+    "a": 3,
+    "e": "FCFS waits 18+5 = 23 ms before P3 even starts; RR q=2 runs P1(0..2), P2(2..4), starting P3 cleanly at t = 4!"
+  },
+  {
+    "id": "cs604-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Scheduling Evaluation",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which scheduler evaluation method runs the ACTUAL recorded real workload trace against an accurate mathematical model without modifying production kernel code?",
+    "o": [
+      "Removing timers completely",
+      "Manual paper counting only",
+      "Deterministic Queueing Simulation / Trace-Driven Modeling",
+      "Guesswork"
+    ],
+    "a": 2,
+    "e": "Trace-driven simulation feeds real captured CPU/I/O burst logs through candidate scheduling policies before production deployment."
+  },
+  {
+    "id": "cs604-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Multi-Processor & Real-Time",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which anomaly can occur in SMP scheduling when Soft Affinity clashes with Idle Cores?",
+    "o": [
+      "Threads become zombies",
+      "Load Balancing periodically migrates a waiting thread onto an idle core via Work Stealing / Pull Migration",
+      "CPU cores melt",
+      "Memory turns read-only"
+    ],
+    "a": 1,
+    "e": "Pull/Push Load Balancing keeps all cores utilized when one core accumulates a deep Ready queue while others sit idle."
+  },
+  {
+    "id": "cs604-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Priority Scheduling",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Jobs at t=0: P1(Burst=5, Prio=3), P2(Burst=3, Prio=1), P3(Burst=4, Prio=2) where lower number = HIGHER priority. Order execution and find Average Waiting Time:",
+    "o": [
+      "Order P2->P3->P1; Avg WT = (0 + 3 + 7)/3 = 3.33 ms",
+      "Order P1->P3->P2; Avg WT = 7.0 ms",
+      "Order P1->P2->P3; Avg WT = 4.0 ms",
+      "Order P2->P1->P3; Avg WT = 5.0 ms"
+    ],
+    "a": 0,
+    "e": "Highest priority P2(0..3 WT=0) -> P3(3..7 WT=3) -> P1(7..12 WT=7). Avg WT = 10 / 3 = 3.33 ms."
+  },
+  {
+    "id": "cs604-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dispatcher Latency",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What is \"Dispatch Latency\" in Short-Term CPU Scheduling?",
+    "o": [
+      "Internet ping latency",
+      "Time spent compiling code",
+      "Hard disk platter spin-up time",
+      "Exact time spent by the Dispatcher stopping one process, switching context/memory maps, and jumping to the next user process"
+    ],
+    "a": 3,
+    "e": "Keep Dispatch Latency as small as possible because every microsecond of context switching lowers effective CPU throughput."
+  },
+  {
+    "id": "cs604-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Race Conditions & Critical Section",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why can two threads executing `counter++` concurrently without locking produce an incorrect lower sum?",
+    "o": [
+      "RAM strips carry bits",
+      "The CPU deletes variables randomly",
+      "`counter++` breaks into Load -> Add -> Store machine steps, allowing interleaved reads of stale values before either writes (Race Condition)",
+      "Compilers forbid global integers"
+    ],
+    "a": 2,
+    "e": "If Thread A and Thread B both load `counter = 5`, add 1 locally, and store `6`, one increment is permanently lost."
+  },
+  {
+    "id": "cs604-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Race Conditions & Critical Section",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which THREE essential conditions must ANY valid Critical Section algorithm satisfy simultaneously?",
+    "o": [
+      "Speed, Encryption, Compression",
+      "Mutual Exclusion, Progress, and Bounded Waiting",
+      "FIFO, LIFO, and LRU",
+      "Paging, Segmentation, and Swapping"
+    ],
+    "a": 1,
+    "e": "Mutual Exclusion guarantees single occupancy; Progress avoids stalling when CS is empty; Bounded Waiting prevents infinite starvation."
+  },
+  {
+    "id": "cs604-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Peterson’s Solution & Atomics",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "In Peterson’s two-process software solution (`flag[i] = true; turn = j; while (flag[j] && turn == j);`), WHY is `turn = j` set unconditionally?",
+    "o": [
+      "To politely yield tie-breaking priority to the peer if BOTH arrive simultaneously—eliminating deadlock cleanly",
+      "To bypass Progress",
+      "To disable interrupts on all CPUs",
+      "To crash the other thread"
+    ],
+    "a": 0,
+    "e": "Since `turn` holds only one integer value (`i` or `j`), the last writer loses the tie cleanly while the earlier writer enters immediately!"
+  },
+  {
+    "id": "cs604-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Peterson’s Solution & Atomics",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why can Peterson’s pure software load/store solution fail on modern multi-core CPUs unless Memory Barriers (`fence`) or Hardware Atomics are used?",
+    "o": [
+      "Two threads cannot share memory",
+      "RAM sizes exceed 4 GB",
+      "CPUs lack registers",
+      "Modern hardware/compilers reorder independent read/write instructions dynamically across cores"
+    ],
+    "a": 3,
+    "e": "Out-of-order speculative execution requires Memory Barriers or hardware atomic instructions like Compare-and-Swap (CAS) / Test-and-Set (TAS)."
+  },
+  {
+    "id": "cs604-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hardware Atomic Locks",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why is the `TestAndSet(&lock)` hardware instruction safe across multi-core processors where a plain C `if (!lock) lock = true;` fails?",
+    "o": [
+      "TestAndSet sleeps on disk",
+      "C pointers cannot modify booleans",
+      "TestAndSet runs atomically as one uninterruptible hardware bus cycle, preventing two cores from reading `false` at once",
+      "TestAndSet sets Priority to 0"
+    ],
+    "a": 2,
+    "e": "Atomic read-modify-write hardware instructions guarantee zero interleaving between reading old state and setting new lock state."
+  },
+  {
+    "id": "cs604-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hardware Atomic Locks",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What major performance waste occurs with basic Spinlock busy-waiting on a SINGLE-core processor?",
+    "o": [
+      "Deadlock on disk drivers",
+      "A waiting process spins uselessly burning its whole CPU quantum while the lock-holder cannot even run to release the lock until preempted!",
+      "Registers reset to 0",
+      "Memory leaks"
+    ],
+    "a": 1,
+    "e": "Spinlocks make sense ONLY on multi-core hardware when expected lock hold duration is shorter than two context switches."
+  },
+  {
+    "id": "cs604-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Semaphores Mechanics",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Suppose a blocking Counting Semaphore starts at `S = 3`. Processes perform `wait(S)` 5 times and `signal(S)` 1 time. What is `S`, and how many processes sit blocked?",
+    "o": [
+      "S = -1 (1 process blocked)",
+      "S = 0 (0 blocked)",
+      "S = 1 (1 process blocked)",
+      "S = -2 (2 blocked)"
+    ],
+    "a": 0,
+    "e": "3 - 5 = -2 (2 blocked), then + 1 signal wakes 1 -> final S = -1 (1 process still waiting in queue)."
+  },
+  {
+    "id": "cs604-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Semaphores Mechanics",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "When a blocking Counting Semaphore `S` holds a negative value `-4`, what does `-4` physically signify?",
+    "o": [
+      "Corrupted memory error",
+      "Four CPU cores turned off",
+      "Buffer size equals 4 bytes",
+      "Four processes are currently blocked asleep inside `S.list` awaiting `signal(S)`"
+    ],
+    "a": 3,
+    "e": "Under non-busy-wait Semaphore implementation, negative `-N` directly equals the number of waiting PCBs queued on `S`."
+  },
+  {
+    "id": "cs604-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Semaphores Mechanics",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What distinguishes a Binary Semaphore / Mutex Lock (`0/1`) from a Counting Semaphore (`0..N`)?",
+    "o": [
+      "Counting cannot block",
+      "Mutex runs only in User apps",
+      "Counting tracks N identical resource slots; Binary/Mutex permits strictly 1 holder (and Mutex enforces ownership—only holder unlocks)",
+      "Binary allows negative -10 values"
+    ],
+    "a": 2,
+    "e": "Mutex locks carry strict owner semantics (same thread acquires and releases), whereas semaphores signal arbitrarily across threads."
+  },
+  {
+    "id": "cs604-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Producer-Consumer Bounded Buffer",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In the `N`-slot Bounded-Buffer Producer-Consumer problem, what are the correct initial values of `mutex`, `empty`, and `full`?",
+    "o": [
+      "All equal 1",
+      "mutex = 1, empty = N, full = 0",
+      "mutex = 0, empty = 0, full = N",
+      "mutex = N, empty = 1, full = 1"
+    ],
+    "a": 1,
+    "e": "Initially the buffer has N empty slots (`empty = N`), zero filled items (`full = 0`), and available mutual exclusion lock (`mutex = 1`)."
+  },
+  {
+    "id": "cs604-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Producer-Consumer Bounded Buffer",
+    "topicOrder": 11,
+    "questionType": "scenario",
+    "q": "In Bounded Buffer, why MUST the Producer call `wait(empty)` BEFORE calling `wait(mutex)`?",
+    "o": [
+      "Calling `wait(mutex)` first deadlocks BOTH Producer and Consumer forever if the buffer happens to be full when Producer enters",
+      "empty cannot accept negative numbers",
+      "mutex runs faster afterward",
+      "Consumer never touches mutex"
+    ],
+    "a": 0,
+    "e": "If Producer grabs `mutex` first and sleeps on `empty = 0`, Consumer sleeps forever trying `wait(mutex)` before reaching `signal(empty)`!"
+  },
+  {
+    "id": "cs604-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Readers-Writers Synchronization",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In the Readers-Writers problem, what concurrency level is allowed safely when zero Writers are active?",
+    "o": [
+      "All Readers must block on `rw_mutex` individually",
+      "Writers run concurrently with Readers",
+      "Strictly 1 Reader at a time",
+      "Arbitrarily MANY Readers may read shared data concurrently without interfering"
+    ],
+    "a": 3,
+    "e": "Reads never mutate data, so only the FIRST entering reader acquires `rw_mutex` and only the LAST exiting reader releases `rw_mutex`."
+  },
+  {
+    "id": "cs604-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Readers-Writers Synchronization",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What scheduling unfairness affects the classic \"First Readers-Writers\" solution?",
+    "o": [
+      "Shared read_count stays negative",
+      "Readers always block endlessly",
+      "A continuous stream of overlapping Readers can starve a waiting Writer indefinitely",
+      "Writers overwrite simultaneously"
+    ],
+    "a": 2,
+    "e": "Second Readers-Writers (or fair turnstile mutexes) prevents continuous incoming readers from jumping ahead of a queued Writer."
+  },
+  {
+    "id": "cs604-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Dining Philosophers",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "In Dining Philosophers, why does `think -> pick_left -> pick_right` cause deadlock if all 5 grab left chopsticks concurrently?",
+    "o": [
+      "Chopsticks break physically",
+      "Every philosopher holds 1 left chopstick while waiting endlessly for their right neighbor’s chopstick (Circular Wait)",
+      "Philosophers eat too slowly",
+      "Left chopsticks are read-only"
+    ],
+    "a": 1,
+    "e": "Prevent deadlock cleanly by making odd/even seats pick opposite hands first, capping table seats at 4, or picking both inside a Monitor."
+  },
+  {
+    "id": "cs604-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Monitors & Condition Variables",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "How does a Monitor guarantee Mutual Exclusion across its internal shared procedures compared to manual Semaphores?",
+    "o": [
+      "Compiler/Runtime automatically ensures at most ONE process actively executes inside any monitor procedure at a time",
+      "Monitors skip scheduling completely",
+      "Monitors forbid arguments",
+      "Programmers insert wait() manually around every line"
+    ],
+    "a": 0,
+    "e": "Wrapping shared data inside an Abstract Data Type (ADT) Monitor eliminates forgotten-unlock programmer bugs automatically."
+  },
+  {
+    "id": "cs604-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Monitors & Condition Variables",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Compare `x.signal()` on a Monitor Condition Variable with `signal(S)` on a Semaphore when NO process is currently waiting:",
+    "o": [
+      "Monitor crashes immediately",
+      "Monitor `x.signal()` is stored for the next caller; Semaphore forgets",
+      "Both decrement counters",
+      "Monitor `x.signal()` has ZERO effect (no state saved); Semaphore `signal(S)` increments `S++` cleanly for future callers"
+    ],
+    "a": 3,
+    "e": "Semaphore increments persist; Monitor condition signals are strictly stateless notifications firing ONLY currently waiting threads."
+  },
+  {
+    "id": "cs604-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Monitors & Condition Variables",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In Mesa-style Monitors (Java `synchronized`/`wait`, POSIX `pthread_cond`), why must `x.wait()` ALWAYS be wrapped inside `while (!cond)` instead of `if (!cond)`?",
+    "o": [
+      "Because `while` makes code longer",
+      "Because `if` statements deadlock compilers",
+      "Because between `x.signal()` waking a waiter into Ready Queue and that waiter actually re-entering, another thread can change the condition!",
+      "Mesa forbids booleans"
+    ],
+    "a": 2,
+    "e": "Under Mesa signaling, the signaller continues executing and third-party threads may consume the condition before the woken waiter runs."
+  },
+  {
+    "id": "cs604-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Priority Inversion",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Describe \"Priority Inversion\" and the standard real-time kernel cure (famously encountered on Mars Pathfinder):",
+    "o": [
+      "Killing all high-priority jobs",
+      "High-priority H waits for Low-priority L holding mutex M, while Medium M repeatedly preempts L; fixed via Priority Inheritance (temporarily raising L to H’s priority)",
+      "Turning off interrupts for 10 seconds",
+      "Two idle threads swap places"
+    ],
+    "a": 1,
+    "e": "Priority Inheritance lets Low-priority lock holder L temporarily inherit High-priority H’s priority until L exits M cleanly."
+  },
+  {
+    "id": "cs604-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Semaphores Mechanics",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Using two Binary Semaphores `S1 = 0` and `S2 = 0`, how do you force statement `A` in Process P1 to ALWAYS execute strictly BEFORE statement `B` in Process P2?",
+    "o": [
+      "P1 executes `A; signal(S1);` while P2 executes `wait(S1); B;`",
+      "Initialize S1 = 2",
+      "P1 runs `wait(S1); A;` and P2 runs `B; signal(S1);`",
+      "Put both inside separate processes without semaphores"
+    ],
+    "a": 0,
+    "e": "Because `S1 = 0`, P2 blocks at `wait(S1)` until P1 finishes `A` and executes `signal(S1)`, enforcing deterministic happens-before ordering."
+  },
+  {
+    "id": "cs604-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Peterson’s Solution & Atomics",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Can two processes both exit Peterson’s entry loop `while (flag[j] && turn == j);` into the Critical Section simultaneously?",
+    "o": [
+      "Yes whenever RAM is fast",
+      "Yes if `turn` wraps around",
+      "Yes when CPU utilization < 10%",
+      "No—if both flags are true, `turn` holds strictly ONE value (0 or 1), forcing one process to spin while the other proceeds"
+    ],
+    "a": 3,
+    "e": "Single-valued `turn` provides a mathematically watertight mutual-exclusion proof for 2 processes."
+  },
+  {
+    "id": "cs604-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hardware Atomic Locks",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which Synchronization flaw does naive `TestAndSet(&lock)` still suffer unless extended with a bounded-waiting array, and which property can fail?",
+    "o": [
+      "Progress fails when lock is free",
+      "RAM corruption",
+      "Bounded Waiting fails—one unlucky spinner could lose repeated races forever (Starvation)",
+      "Mutual Exclusion fails"
+    ],
+    "a": 2,
+    "e": "Basic TestAndSet guarantees Mutual Exclusion and Progress, whereas adding a `waiting[n]` circular scan guarantees strict Bounded Waiting."
+  },
+  {
+    "id": "cs604-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Synchronization Patterns",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why do OS kernel interrupt handlers prefer Spinlocks (on multi-core) or disabling local interrupts rather than blocking on sleeping Semaphores?",
+    "o": [
+      "ISRs run only in User Mode",
+      "Interrupt Service Routines (ISRs) have no regular process PCB to put to sleep and must finish rapidly without sleeping",
+      "Disk drives forbid semaphores",
+      "Semaphores take 4 GB"
+    ],
+    "a": 1,
+    "e": "An interrupt handler cannot yield CPU in a sleeping wait queue; fast non-blocking spinlocks protect short SMP kernel data safely."
+  },
+  {
+    "id": "cs604-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Monitors & Condition Variables",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "How do Hoare-style Monitors differ from Mesa-style Monitors immediately when `x.signal()` wakes waiting process `Q`?",
+    "o": [
+      "Hoare freezes signaller P immediately (or passes lock straight to Q so condition is guaranteed intact); Mesa leaves P running and puts Q in Ready Queue",
+      "Hoare crashes on single core",
+      "Mesa destroys Monitor data",
+      "They behave identically"
+    ],
+    "a": 0,
+    "e": "Hoare monitors guarantee the woken thread executes immediately while the condition holds; Mesa trades extra context switches for `while` re-checks."
+  },
+  {
+    "id": "cs604-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Race Conditions & Critical Section",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What is a \"Livelock\" compared with a classic \"Deadlock\"?",
+    "o": [
+      "Faster parallel execution",
+      "Memory fragmentation",
+      "Processes sleep cleanly forever",
+      "Processes remain actively running/looping continuously (e.g., two people stepping side-to-side in a hallway politely) without making forward progress"
+    ],
+    "a": 3,
+    "e": "In Livelock, threads keep burning CPU retrying reactions endlessly while accomplishing zero useful work."
+  },
+  {
+    "id": "cs604-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Semaphores Mechanics",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why MUST `wait(S)` and `signal(S)` operations themselves execute atomically inside the OS kernel?",
+    "o": [
+      "Compiles faster",
+      "Atomic CPU instructions double RAM capacity",
+      "If two threads execute `S--` concurrently without atomicity, the semaphore counter itself suffers a Race Condition!",
+      "User printers need signals"
+    ],
+    "a": 2,
+    "e": "Guard the semaphore integer and waiting queue internally via hardware CAS/spinlocks so lock operations stay indivisible."
+  },
+  {
+    "id": "cs604-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Coffman Deadlock Conditions",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which complete set lists the FOUR necessary Coffman conditions that MUST hold simultaneously for Deadlock?",
+    "o": [
+      "FIFO, LRU, OPT, SCAN",
+      "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait",
+      "Paging, Segmentation, Swapping, Thrashing",
+      "Starvation, Priority, Aging, Spinlock"
+    ],
+    "a": 1,
+    "e": "Deadlock occurs ONLY when all four Coffman rules hold together; eliminating any single condition statically prevents deadlock."
+  },
+  {
+    "id": "cs604-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Static Prevention",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How does Deadlock Prevention break the \"Circular Wait\" condition cleanly in real software systems?",
+    "o": [
+      "Assign a global strict numeric order to all lock/resource types and permit acquisitions ONLY in strictly ascending order",
+      "Restart crashed servers every minute",
+      "Disable Mutual Exclusion on shared files",
+      "Give unlimited RAM to every process"
+    ],
+    "a": 0,
+    "e": "If every thread locks `id=1 -> id=5 -> id=12`, a cyclic wait `12 -> 1` violates ascending order and becomes mathematically impossible."
+  },
+  {
+    "id": "cs604-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Static Prevention",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Why is denying \"Mutual Exclusion\" impossible for preventing deadlocks on printers, mutex locks, or write-files?",
+    "o": [
+      "Operating systems forbid read-only files",
+      "Too slow on SSDs",
+      "Printers lack PIDs",
+      "Some resources are inherently non-sharable (concurrent printer writes garble output; concurrent file writes corrupt data)"
+    ],
+    "a": 3,
+    "e": "Only intrinsically sharable resources like read-only files bypass mutual exclusion; non-sharable locks require one of the other three prevention strategies."
+  },
+  {
+    "id": "cs604-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Static Prevention",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which two drawbacks limit \"Break Hold and Wait\" (requiring every process to claim ALL resources upfront before starting)?",
+    "o": [
+      "Circular Wait increases",
+      "Context switches halt completely",
+      "Poor resource utilization (holding idle tape/printer drives early) and possible Starvation of jobs needing popular items",
+      "CPU temperature drops"
+    ],
+    "a": 2,
+    "e": "Hoarding every lock for a program’s whole runtime blocks peer programs from using mostly idle peripherals."
+  },
+  {
+    "id": "cs604-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Resource-Allocation Graphs",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Inside a Resource-Allocation Graph (RAG), what do directed edges `Pi -> Rj` and `Rj dot -> Pi` signify respectively?",
+    "o": [
+      "Both mean Pi finished",
+      "Pi -> Rj = Pi requests Rj; Rj dot -> Pi = instance of Rj is currently assigned to Pi",
+      "Edges connect two processes directly",
+      "Pi -> Rj = Pi currently holds Rj; Rj -> Pi = Pi waits for Rj"
+    ],
+    "a": 1,
+    "e": "Request edges point Process -> Resource box; Assignment edges start inside a specific resource dot -> Process circle."
+  },
+  {
+    "id": "cs604-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Resource-Allocation Graphs",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "If a Resource-Allocation Graph (RAG) contains a directed cycle, when does that cycle PROVE Deadlock versus merely WARN of possible Deadlock?",
+    "o": [
+      "Single instance per resource type in cycle = Guaranteed Deadlock; Multiple instances per type = Deadlock POSSIBLE (check non-cycle holders)",
+      "Only triangles deadlock",
+      "Cycle ALWAYS proves deadlock",
+      "No cycle proves deadlock"
+    ],
+    "a": 0,
+    "e": "An extra unblocked holder outside the cycle holding a duplicate instance can finish and release it, breaking the cycle cleanly!"
+  },
+  {
+    "id": "cs604-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Resource-Allocation Graphs",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What is a Wait-For Graph (WFG) used for Deadlock Detection?",
+    "o": [
+      "A CPU burst Gantt timeline",
+      "A Paging TLB table",
+      "A Disk SCAN elevator trace",
+      "A condensed graph collapsing single-instance resource nodes out so edges point directly `Pi -> Pj` (\"Pi waits on Pj\")"
+    ],
+    "a": 3,
+    "e": "For single-instance resources, periodically running cycle detection on a compact process-to-process Wait-For Graph detects deadlocks cleanly."
+  },
+  {
+    "id": "cs604-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Under Dijkstra’s Banker’s Algorithm, how is the remaining `Need[i]` vector calculated for process `Pi`?",
+    "o": [
+      "Need[i] = Available - Max[i]",
+      "Need[i] = Allocation[i] - Available",
+      "Need[i] = Max[i] - Allocation[i]",
+      "Need[i] = Max[i] + Allocation[i]"
+    ],
+    "a": 2,
+    "e": "Need represents how many additional resource units Pi may still request beyond what it already holds (`Max - Allocation`)."
+  },
+  {
+    "id": "cs604-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "A system has 3 identical printers (Total = 3) shared across 3 processes each needing Max = 2 printers. Right now P0 holds 1, P1 holds 1, P2 holds 1 (Available = 0). Is this state SAFE or UNSAFE?",
+    "o": [
+      "Need = 3 each",
+      "Unsafe (and already Deadlocked: every process holds 1, needs 1 more, and Available = 0!)",
+      "Safe",
+      "Safe if FCFS runs"
+    ],
+    "a": 1,
+    "e": "With `Available = 0` and every process holding 1 while needing 1 more (`Need = 1`), zero processes can finish!"
+  },
+  {
+    "id": "cs604-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Three processes each require Max = 4 units of resource R to finish. What is the MINIMUM total number of R units guaranteeing ZERO deadlock under any holding pattern?",
+    "o": [
+      "10 units",
+      "4 units",
+      "9 units",
+      "12 units"
+    ],
+    "a": 0,
+    "e": "Worst-case before any finishes holds (Max - 1) each = 3 × 3 = 9 units; adding 1 extra unit (`9 + 1 = 10`) guarantees at least one process finishes!"
+  },
+  {
+    "id": "cs604-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What exact three validation checks execute when process `Pi` dynamically submits `Request_i` under Banker’s Algorithm?",
+    "o": [
+      "Compare Request against Priority only",
+      "Restart all peers",
+      "Grant immediately if Request > 0",
+      "1: Request <= Need, 2: Request <= Available, 3: Tentatively apply & commit ONLY if Safety Algorithm finds a Safe Sequence"
+    ],
+    "a": 3,
+    "e": "Reject if exceeding declared Max (`> Need`), wait if `> Available`, and commit ONLY if the resulting state stays Safe."
+  },
+  {
+    "id": "cs604-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Does an UNSAFE state in Banker’s Algorithm mean the system is ALREADY deadlocked right now?",
+    "o": [
+      "Unsafe crashes RAM",
+      "Yes, CPU halts instantly",
+      "No—Unsafe means the OS can no longer guarantee avoidance if processes ask for full Max claims simultaneously; Safe means deadlock is impossible",
+      "Unsafe runs faster"
+    ],
+    "a": 2,
+    "e": "Safe states form a subset of all non-deadlocked states; processes inside an unsafe state may still finish early if they end up requesting less than Max."
+  },
+  {
+    "id": "cs604-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Given Available = [2, 2, 1], Allocation P1 = [1, 2, 1], Max P1 = [3, 4, 2]. When P1 finishes cleanly during a Safety trace, what does `Work` update to?",
+    "o": [
+      "[2, 2, 1]",
+      "[3, 4, 2]",
+      "[4, 6, 3]",
+      "[0, 0, 0]"
+    ],
+    "a": 1,
+    "e": "Compute Need P1 = [2, 2, 1] <= Work [2, 2, 1] (Runs!). Finished P1 returns its Allocation [1, 2, 1] to Work -> Work = [2,2,1] + [1,2,1] = [3, 4, 2]."
+  },
+  {
+    "id": "cs604-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Detection & Recovery",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why do practical general-purpose OS kernels (Linux, Windows) mostly adopt the \"Ostrich Algorithm\" rather than running continuous Banker’s Algorithm checks?",
+    "o": [
+      "Processes rarely declare true Max claims upfront, and continuous O(m*n^2) safety scans cost high overhead for rare deadlocks",
+      "Deadlocks improve CPU throughput",
+      "RAM exceeds 1 TB",
+      "Banker’s Algorithm fails mathematically"
+    ],
+    "a": 0,
+    "e": "Dynamic workloads lack fixed upfront Max resource counts, so desktop/server OS kernels leave deadlock ordering to developers/tools."
+  },
+  {
+    "id": "cs604-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Detection & Recovery",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "When recovering from a detected deadlock via Resource Preemption, what three practical hazards must the OS address?",
+    "o": [
+      "Disabling TLB caches",
+      "Formatting the boot partition",
+      "Converting FIFO to LIFO",
+      "Selecting a low-cost Victim, Rollback to safe checkpoint, and guarding against Starvation (picking same victim repeatedly)"
+    ],
+    "a": 3,
+    "e": "Include victim rollback count in selection cost so the same process is never repeatedly sacrificed forever."
+  },
+  {
+    "id": "cs604-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Coffman Deadlock Conditions",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Which process anomaly differs from Deadlock because processes keep running and cycling CPU instructions politely without making progress?",
+    "o": [
+      "Starvation",
+      "Safe Sequence",
+      "Livelock",
+      "Fragmentation"
+    ],
+    "a": 2,
+    "e": "Deadlocked processes block completely asleep; Livelocked threads keep spinning/backing off symmetrically in endless futile retries."
+  },
+  {
+    "id": "cs604-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Static Prevention",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which Coffman condition does \"allowing the OS to preempt all held locks if an extra lock request blocks\" break directly?",
+    "o": [
+      "Circular Wait only",
+      "No Preemption (and Hold-and-Wait)",
+      "Paging",
+      "Mutual Exclusion"
+    ],
+    "a": 1,
+    "e": "Voluntarily releasing held locks whenever a second lock fails breaks No Preemption and cures cyclic waits."
+  },
+  {
+    "id": "cs604-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "If there are `n = 5` processes and `m = 3` resource types, what is the asymptotic time complexity of one Safety Algorithm check in Banker’s Algorithm?",
+    "o": [
+      "O(m * n^2)",
+      "O(log n)",
+      "O(1)",
+      "O(2^n)"
+    ],
+    "a": 0,
+    "e": "Up to n passes scan at most n remaining processes comparing m-element vectors each time, costing `O(m * n^2)` operations."
+  },
+  {
+    "id": "cs604-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Resource-Allocation Graphs",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Inside a Resource-Allocation Graph, when a process finishes holding a resource, what happens to its Assignment edges?",
+    "o": [
+      "Turn into Request edges",
+      "Reverse into Permanent Virtual Circuits",
+      "Double in count",
+      "Are deleted completely, freeing those resource dots for waiting processes"
+    ],
+    "a": 3,
+    "e": "Deleting edges upon release allows detection/simulation tools to verify whether remaining waiting requests can proceed."
+  },
+  {
+    "id": "cs604-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "With 4 processes each requiring at most 3 units of a single resource type, what is the minimum resource pool guaranteeing zero deadlock?",
+    "o": [
+      "8",
+      "12",
+      "9",
+      "4"
+    ],
+    "a": 2,
+    "e": "Each process can hold 2 without finishing: 4 × (3 - 1) = 8 held; adding 1 more (`8 + 1 = 9`) ensures at least one gets its 3rd unit!"
+  },
+  {
+    "id": "cs604-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Static Prevention",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In a database/kernel system using two locks `Mutex_Account` (ID = 10) and `Mutex_Ledger` (ID = 20), which thread code violates Ascending Lock Ordering?",
+    "o": [
+      "Both release in reverse",
+      "Thread A acquires 10 -> 20; Thread B acquires 20 -> 10",
+      "Thread A acquires 10 -> 20; Thread B acquires 10 -> 20",
+      "Both acquire ONLY 10"
+    ],
+    "a": 1,
+    "e": "Thread B acquiring descending `20 -> 10` creates opposite circular order against Thread A (`10 -> 20`), inviting deadlock."
+  },
+  {
+    "id": "cs604-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Detection & Recovery",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In Multi-Instance Deadlock Detection (`Available` + `Allocation` + `Request` matrices), when does a process `Pi` with `Allocation_i == [0,0,0]` get treated?",
+    "o": [
+      "Immediately marked Finish[i] = true because it holds zero resources that could block others",
+      "Immediately aborted",
+      "Doubles Available",
+      "Triggers Page Fault"
+    ],
+    "a": 0,
+    "e": "A process holding zero allocated resources cannot block anyone else even if its Request waits."
+  },
+  {
+    "id": "cs604-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Avoidance Concepts",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why are Request edges in a RAG temporarily converted to Assignment edges during single-instance Claim/Avoidance edge tests?",
+    "o": [
+      "To turn RAM into Virtual Memory",
+      "To flush Page Tables",
+      "To delete the Wait-For Graph",
+      "To run O(V+E) cycle detection testing whether granting the request creates a closed cycle (Unsafe)"
+    ],
+    "a": 3,
+    "e": "Simulating assignment edges against dashed Claim edges ensures no future cycle of claims forms before committing."
+  },
+  {
+    "id": "cs604-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Coffman Deadlock Conditions",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Compare Deadlock vs Starvation cleanly:",
+    "o": [
+      "They are identical terms",
+      "Deadlock only affects threads; Starvation only affects disks",
+      "Deadlock leaves all involved processes frozen forever without external kill; Starvation occurs when scheduler bias unfairly delays a runnable process indefinitely",
+      "Aging solves Deadlock statically"
+    ],
+    "a": 2,
+    "e": "Deadlocked processes hold circular waits impossible to self-resolve; starving processes could run if chosen by the scheduler."
+  },
+  {
+    "id": "cs604-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Mechanics",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "Suppose Available = [1, 0, 2], and P2 submits Request = [1, 0, 1] while its computed Need_P2 = [0, 2, 1]. Which Banker validation check fails FIRST?",
+    "o": [
+      "Check 2 (`Request <= Available` fails)",
+      "Check 1 (`Request <= Need` fails because requested A=1 exceeds Need_A=0!)",
+      "Safety Check fails only",
+      "None—request granted!"
+    ],
+    "a": 1,
+    "e": "Asking for 1 unit of A when Need_A = 0 violates the process’s maximum declared claim (`Request <= Need`), rejecting immediately."
+  },
+  {
+    "id": "cs604-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Contiguous Memory & Fragmentation",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Compare Internal Fragmentation versus External Fragmentation in OS memory managers:",
+    "o": [
+      "Internal wastes unused space INSIDE fixed allocated blocks/pages; External wastes unusable tiny free gaps BETWEEN variable segments",
+      "Paging suffers severe External Fragmentation",
+      "Segmentation has zero External Fragmentation",
+      "Internal occurs only on USB drives; External inside CPUs"
+    ],
+    "a": 0,
+    "e": "Paging eliminates External Fragmentation completely (every frame is interchangeable) while leaving ~0.5 page Internal Fragmentation inside the final page."
+  },
+  {
+    "id": "cs604-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Contiguous Memory & Fragmentation",
+    "topicOrder": 2,
+    "questionType": "scenario",
+    "q": "Free RAM partitions are [100 KB, 500 KB, 200 KB, 300 KB, 600 KB]. Which hole do First-Fit, Best-Fit, and Worst-Fit select respectively for a 212 KB request?",
+    "o": [
+      "All select 600",
+      "First=100, Best=200, Worst=300",
+      "First=300, Best=500, Worst=600",
+      "First=500, Best=300, Worst=600"
+    ],
+    "a": 3,
+    "e": "First-Fit picks first >=212 (500 KB); Best-Fit picks tightest fit >=212 (300 KB); Worst-Fit picks largest hole (600 KB)."
+  },
+  {
+    "id": "cs604-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paging & MMU Translation",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "A logical address space uses 16-bit addresses with 1 KB (1,024-byte) Pages mapped into 32 KB physical RAM. How many bits go to Page Number `p` vs Offset `d`?",
+    "o": [
+      "p = 10 bits, d = 6 bits",
+      "p = 8 bits, d = 8 bits",
+      "p = 6 bits, d = 10 bits",
+      "p = 5 bits, d = 11 bits"
+    ],
+    "a": 2,
+    "e": "Page Size 1,024 = 2^10 bytes -> Offset d = 10 bits; remaining upper bits p = 16 - 10 = 6 bits (2^6 = 64 pages)."
+  },
+  {
+    "id": "cs604-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paging & MMU Translation",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Continuing the 1 KB page system (Page Size = 1,024), if Page Table maps Page 3 -> Frame 9, what Physical Address corresponds to Logical Address `3,100`?",
+    "o": [
+      "3,109",
+      "9,244",
+      "10,240",
+      "9,216"
+    ],
+    "a": 1,
+    "e": "Logical Page = floor(3100 / 1024) = 3; Offset d = 3100 % 1024 = 28. Frame 9 -> Physical = 9 × 1024 + 28 = 9,216 + 28 = 9,244!"
+  },
+  {
+    "id": "cs604-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "TLB & Effective Access Time",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "With TLB lookup = 10 ns, main RAM access = 100 ns, and TLB Hit Ratio h = 80% (0.80), calculate Effective Access Time (EAT):",
+    "o": [
+      "130 ns",
+      "210 ns",
+      "110 ns",
+      "150 ns"
+    ],
+    "a": 0,
+    "e": "TLB Hit = 10 + 100 = 110 ns; TLB Miss = 10 + 100 (Page Table) + 100 (Data) = 210 ns. EAT = 0.80(110) + 0.20(210) = 88 + 42 = 130 ns."
+  },
+  {
+    "id": "cs604-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "TLB & Effective Access Time",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What happens to the Translation Lookaside Buffer (TLB) during a Process Context Switch unless Entries carry Address-Space Identifiers (ASIDs)?",
+    "o": [
+      "Nothing; all processes share Frame 0",
+      "TLB moves onto SSD",
+      "Offset bits reverse",
+      "The TLB must be flushed completely so the new process never resolves stale cached pages from the old process!"
+    ],
+    "a": 3,
+    "e": "Without tagged Address-Space Identifiers (ASIDs), old <Page 1 -> Frame 5> entries belong to the previous process and would violate memory isolation."
+  },
+  {
+    "id": "cs604-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Segmentation vs Paging",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why do modern architectures combine Segmentation with Paging or multi-level Page Tables instead of single flat Page Tables for 64-bit apps?",
+    "o": [
+      "Multi-level tables double disk size",
+      "64-bit CPUs have zero offsets",
+      "Single flat tables for huge sparse 64-bit spaces would waste gigabytes of RAM per process even when mostly empty",
+      "Flat tables forbid TLBs"
+    ],
+    "a": 2,
+    "e": "Hierarchical Multi-Level Page Tables allocate inner page-table pages ONLY for active memory regions, saving huge RAM overhead."
+  },
+  {
+    "id": "cs604-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Demand Paging & Page Faults",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which exact Page Table flag tells the MMU whether a referenced page currently lives in RAM (`v`) or resides out on Disk swap (`i`), triggering a Page Fault trap?",
+    "o": [
+      "Reference aging bit",
+      "Valid-Invalid bit",
+      "Dirty/Modify bit",
+      "Read/Execute bit"
+    ],
+    "a": 1,
+    "e": "Accessing a page table entry marked Invalid (`i`) triggers a hardware Page Fault trap into the kernel OS pager."
+  },
+  {
+    "id": "cs604-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Demand Paging & Page Faults",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "If RAM access = 100 ns and servicing a Disk Page Fault takes 8 ms (8,000,000 ns), how small must Page Fault Rate `p` be to keep slowdown under 10% (`EAT <= 110 ns`)?",
+    "o": [
+      "p <= 1.25 × 10^-6 (roughly 1 fault per 800,000 memory accesses!)",
+      "p <= 0.1 (1 in 10)",
+      "p <= 0.01",
+      "p <= 0.5"
+    ],
+    "a": 0,
+    "e": "110 >= (1-p)*100 + p*8,000,000 -> ~10 >= 8,000,000*p -> p <= 1.25e-6! Keeping fault rates near 1-in-a-million is essential to avoid slowdowns."
+  },
+  {
+    "id": "cs604-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Page Replacement Algorithms",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What is Belady’s Anomaly, and WHICH Page Replacement algorithm exhibits it?",
+    "o": [
+      "LRU fails on 4 frames",
+      "Paging beats TLB on miss",
+      "CPU frequency drops as cores rise",
+      "Allocating MORE RAM frames paradoxically causes MORE page faults—observed in FIFO (never in LRU or Optimal)!"
+    ],
+    "a": 3,
+    "e": "FIFO lacks the Stack inclusion property; Stack algorithms (OPT and LRU) mathematically guarantee faults can NEVER rise when adding frames."
+  },
+  {
+    "id": "cs604-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Page Replacement Algorithms",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Count total Page Faults on reference string `1, 2, 3, 4, 1, 2` using 3 empty frames under FIFO Page Replacement:",
+    "o": [
+      "3 faults",
+      "4 faults",
+      "6 faults (zero hits!)",
+      "5 faults"
+    ],
+    "a": 2,
+    "e": "Frames fill [1],[1,2],[1,2,3]; 4 evicts 1 -> [2,3,4]; then 1 evicts 2 -> [3,4,1]; then 2 evicts 3 -> [4,1,2]. All 6 references fault!"
+  },
+  {
+    "id": "cs604-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Page Replacement Algorithms",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Count Page Faults on `1, 2, 3, 2, 1, 4` using 3 empty frames under Least Recently Used (LRU):",
+    "o": [
+      "3 faults",
+      "4 faults",
+      "5 faults",
+      "6 faults"
+    ],
+    "a": 1,
+    "e": "1(F), 2(F), 3(F:[1,2,3]), 2(Hit, order 1,3,2), 1(Hit, order 3,2,1), 4(F evicts LRU=3 -> [2,1,4]). Total = 4 Page Faults!"
+  },
+  {
+    "id": "cs604-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Thrashing & Working Set",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What causes \"Thrashing\" in virtual memory systems, and how does the OS cure it cleanly?",
+    "o": [
+      "Excessive multiprogramming pushes total active Working Sets beyond physical RAM, forcing non-stop page swaps; cured by suspending processes (Local / Working-Set allocation)",
+      "Too many TLB hits freeze CPU",
+      "Deleting swap partitions increases speed",
+      "Adding extra RAM frames slows LRU"
+    ],
+    "a": 0,
+    "e": "When sum(WSS_i) > Total Frames, processes continually steal each other’s needed pages, collapsing CPU utilization toward zero."
+  },
+  {
+    "id": "cs604-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "File Block Allocation",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Compare Contiguous, Linked/FAT, and Indexed (UNIX i-node) file block allocation on Random Access speed and External Fragmentation:",
+    "o": [
+      "Indexed cannot grow dynamically",
+      "Linked = fastest O(1) random disk seek",
+      "Contiguous has zero external fragmentation",
+      "Contiguous = O(1) fast random seek + suffers External Fragmentation; Indexed = fast random via Index block + ZERO External Fragmentation"
+    ],
+    "a": 3,
+    "e": "UNIX Indexed allocation (`i-node`) avoids external disk gaps while supporting direct random seeking without chasing sector links."
+  },
+  {
+    "id": "cs604-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "File Block Allocation",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "A UNIX i-node holds 12 Direct block pointers, 1 Single-Indirect, and 1 Double-Indirect pointer. If disk block size = 4 KB and block pointer size = 4 bytes (1,024 pointers/block), what max file size can Single-Indirect ALONE address?",
+    "o": [
+      "4 KB",
+      "48 KB",
+      "4 MB (1,024 × 4 KB)",
+      "4 GB"
+    ],
+    "a": 2,
+    "e": "One 4 KB pointer block stores 4,096 / 4 = 1,024 block addresses; each points to 4 KB data -> 1,024 × 4 KB = 4,096 KB = 4 MB!"
+  },
+  {
+    "id": "cs604-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Free Space & Disk Scheduling",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Which Free-Space Management method tracks free disk blocks using 1 bit per block (`1 = free, 0 = allocated`), enabling fast bit-scan hardware operations?",
+    "o": [
+      "FIFO Queue",
+      "Bit Vector (Bitmap)",
+      "Hashed Directory",
+      "Linked Free List"
+    ],
+    "a": 1,
+    "e": "A Bitmap fits compactly in RAM/SSD (e.g., 128 KB tracks 1 million blocks) so finding contiguous free blocks takes CPU bitwise scans."
+  },
+  {
+    "id": "cs604-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Free Space & Disk Scheduling",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Disk head starts at cylinder 50 (moving upward toward 199) on range 0..199 with queue `[82, 170, 43, 140, 24]`. Compute total head movement under Shortest Seek Time First (SSTF):",
+    "o": [
+      "172 cylinders",
+      "150 cylinders",
+      "236 cylinders",
+      "250 cylinders"
+    ],
+    "a": 0,
+    "e": "Nearest-next path from 50: 43 (7) -> 24 (19) -> 82 (58) -> 140 (58) -> 170 (30). Total Seek Distance = 7 + 19 + 58 + 58 + 30 = 172 cylinders."
+  },
+  {
+    "id": "cs604-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Free Space & Disk Scheduling",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why do servers prefer C-SCAN (Circular SCAN) over plain SCAN elevator disk scheduling?",
+    "o": [
+      "C-SCAN moves half the speed",
+      "SCAN ignores outer cylinders permanently",
+      "C-SCAN stops using Seek Time",
+      "C-SCAN services requests in ONE uniform upward sweep jumping back to 0 without reverse bias, giving equal low wait variance across middle and edge cylinders"
+    ],
+    "a": 3,
+    "e": "Plain SCAN sweeps twice over freshly serviced inner tracks near edges; C-SCAN treats cylinders as a uniform circular list."
+  },
+  {
+    "id": "cs604-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Directories & File Protection",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Compare UNIX Hard Links vs Symbolic (Soft) Links:",
+    "o": [
+      "Symbolic Links share identical i-node numbers",
+      "Deleting a Soft Link deletes target data",
+      "Hard Link points directly to the SAME i-node number (deleted only when link count hits 0); Symbolic Link holds a pathname string that breaks if target deletes",
+      "Hard Links span different mounted disks easily"
+    ],
+    "a": 2,
+    "e": "Hard links increment the inode reference count within the same filesystem; Symbolic links work across partitions and directories."
+  },
+  {
+    "id": "cs604-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Demand Paging & Page Faults",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "When a Dirty/Modified page (`D = 1`) must be evicted to disk to load a fresh page on Page Fault, how many disk transfers occur?",
+    "o": [
+      "Ten writes",
+      "Two transfers: (1) write dirty victim page out to swap disk, then (2) read new requested page in",
+      "Zero disk transfers",
+      "One read only"
+    ],
+    "a": 1,
+    "e": "Checking the Dirty Bit skips the swap-out disk write whenever `D = 0` (clean page already matches disk), cutting fault latency in half!"
+  },
+  {
+    "id": "cs604-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Segmentation vs Paging",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "A Segment Table holds: Seg 0 (Base=219, Limit=600), Seg 1 (Base=2300, Limit=14), Seg 2 (Base=90, Limit=100). Compute Physical Address for Logical `<2, 75>` and check `<1, 30>`:",
+    "o": [
+      "`<2, 75>` = 165; `<1, 30>` triggers Trap (Offset 30 >= Limit 14)",
+      "`<2, 75>` = 294; `<1, 30>` = 2330",
+      "Both trigger Traps",
+      "`<2, 75>` triggers Trap; `<1, 30>` = 120"
+    ],
+    "a": 0,
+    "e": "Seg 2 Offset 75 < Limit 100 -> Base 90 + 75 = 165. Seg 1 Offset 30 >= Limit 14 -> Illegal Addressing Error Trap!"
+  },
+  {
+    "id": "cs604-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Page Replacement Algorithms",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why does hardware support Second-Chance (Clock) Page Replacement using a Reference Bit (`R`) instead of true full-stack LRU?",
+    "o": [
+      "FIFO beats LRU completely",
+      "Clock causes Belady’s Anomaly purposely",
+      "Clock requires zero frames",
+      "Exact LRU requires updating sorted timestamps/links on EVERY instruction memory read—too slow without hardware support; Clock approximates LRU cheaply via 1 Reference bit"
+    ],
+    "a": 3,
+    "e": "Sweeping a circular Clock hand clearing `R=1` to `R=0` and evicting `R=0` delivers near-LRU accuracy at ultra-low overhead."
+  },
+  {
+    "id": "cs604-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Contiguous Memory & Fragmentation",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What is the \"50-Percent Rule\" for Dynamic First-Fit Contiguous Allocation?",
+    "o": [
+      "Frames equal 50 bytes",
+      "Half of RAM must always stay empty",
+      "Under statistical equilibrium, for every N allocated blocks, ~0.5 N unusable fragmented free holes accumulate (~1/3 of total memory wasted)",
+      "50% of jobs crash"
+    ],
+    "a": 2,
+    "e": "Knuth’s 50-Percent Rule proves variable contiguous allocation inevitably fragments ~1/3 of RAM unless paged or compacted."
+  },
+  {
+    "id": "cs604-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "File Systems & Booting",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Trace the UNIX/Linux File System disk layout components from Sector 0 upward inside a mounted partition:",
+    "o": [
+      "Data Blocks -> Boot Block -> Superblock",
+      "Boot Block (Sector 0) -> Superblock (block counts, free lists, magic number) -> Inode Array -> Data Blocks",
+      "Inode Array -> Swap -> Kernel",
+      "FAT -> TLB -> MBR"
+    ],
+    "a": 1,
+    "e": "The Superblock stores critical filesystem metadata (size, free inodes/blocks), replicated in backups so fsck recovers crashed volumes cleanly."
+  },
+  {
+    "id": "cs604-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paging & MMU Translation",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "How does Shared Pages Paging let 50 concurrent processes share ONE physical RAM copy of a 10 MB read-only library (`libc.so`)?",
+    "o": [
+      "Every process’s Page Table points its read-only code entries to the SAME physical RAM Frame Numbers while keeping data/stack frames private",
+      "Each process duplicates 10 MB separately",
+      "Hard disks execute C code directly",
+      "By disabling virtual memory"
+    ],
+    "a": 0,
+    "e": "Setting identical Read-Only Frame pointers across multiple Page Tables saves gigabytes of RAM across multi-user systems."
+  }
+]

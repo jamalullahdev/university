@@ -1,0 +1,25 @@
+{
+  "code": "CS411",
+  "title": "Visual Programming",
+  "shortTitle": "Visual Programming",
+  "track": "prog",
+  "credits": 3,
+  "instructor": "Dr. Junaid Haroon Siddiqui (Ph.D., The University of Texas)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411",
+  "overview": "Complete Virtual University CS411 Visual Programming curriculum: Event-Driven Design, C# OOP, Interfaces, Delegates/Events & XML I/O; WPF & XAML Logical/Visual Trees, Dependency/Attached Properties, Panels & Routed Events; Commands, Resources, Data Binding, async/await & TPL Concurrency; Web DOM/jQuery/AJAX and iOS Objective-C Blocks & GCD.",
+  "midtermLectures": "Modules 1–22 / Midterm Core (Weeks 1–8)",
+  "finalLectures": "Modules 23–45 / Final Core (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "In WPF event routing, in what exact order do Tunneling (`PreviewMouseDown`) and Bubbling (`MouseDown`) routed events traverse the element tree when a Button inside a Grid is clicked?",
+    "o": [
+      "Button bubbles down to Window, then Window tunnels up to Button",
+      "Window tunnels down through Grid to Button (`PreviewMouseDown`), then Button bubbles back up through Grid to Window (`MouseDown`)",
+      "Only the Button receives the click event",
+      "Tunneling runs after Bubbling completes"
+    ],
+    "a": 1,
+    "e": "WPF Tunneling (Preview* events) travels top-down from root Window to source Button first; Bubbling then travels bottom-up from Button back to Window.",
+    "term": "midterm",
+    "topic": "Routed Events"
+  }
+}

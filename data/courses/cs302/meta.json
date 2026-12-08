@@ -1,0 +1,25 @@
+{
+  "code": "CS302",
+  "title": "Digital Logic Design",
+  "shortTitle": "Digital Logic Design",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Dr. Waseem Ikram (PhD Electrical Engineering, University of Manchester)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302",
+  "overview": "Complete Virtual University CS302 Digital Logic Design curriculum across Lectures 1–42: Binary/BCD/Gray Codes, 2s Complement, Boolean Simplification & Karnaugh Maps, Adders, Comparators, Decoders, Multiplexers, PAL/GAL16V8, Flip-Flops, 555 Timer, Synchronous/Ripple Counters, Shift Registers, Finite State Machines, Memory Expansion, FPGAs, and DAC/ADC Conversion.",
+  "midtermLectures": "Lectures 1–22 (Weeks 1–8)",
+  "finalLectures": "Lectures 23–42 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "When adding two Binary-Coded Decimal (BCD) digits produces a 4-bit binary sum between 10 (1010) and 15 (1111) or sets Carry-Out = 1, which correction must a BCD Adder add?",
+    "o": [
+      "Subtract 3 (0011)",
+      "Add 6 (0110) to skip the 6 invalid BCD states (1010–1111)",
+      "Add 10 (1010)",
+      "Invert all 4 output bits"
+    ],
+    "a": 1,
+    "e": "Adding 6 (0110) skips over the 6 illegal 4-bit Binary-Coded Decimal (BCD) codes (10–15) cleanly and generates the decimal tens Carry-Out.",
+    "term": "midterm",
+    "topic": "BCD Arithmetic & Adders"
+  }
+}

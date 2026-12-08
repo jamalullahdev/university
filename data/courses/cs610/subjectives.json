@@ -1,0 +1,576 @@
+[
+  {
+    "id": "cs610-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Framing & Byte Stuffing",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Explain why Character-Oriented Framing uses Byte Stuffing, and write the exact stuffed output frame for payload bytes: [SOH] [D1] [ESC] [D2] [EOT] [D3] when frame delimiters are SOH and EOT with escape byte ESC.",
+    "given": "Delimiters: Start of Header (SOH), End of Transmission (EOT), Escape (ESC). Raw payload = [SOH, D1, ESC, D2, EOT, D3].",
+    "formulaOrRule": "Frame = [SOH] + Stuffed(Payload) + [EOT]; prefix every SOH, EOT, or ESC inside Payload with one ESC.",
+    "steps": [
+      "Step 1 (Scan Byte 1 = SOH): Inside payload, SOH looks like a frame start flag, so stuff an ESC before it -> [ESC SOH].",
+      "Step 2 (Scan Bytes 2–4): [D1] passes unchanged; payload [ESC] must be doubled -> [ESC ESC]; [D2] passes unchanged.",
+      "Step 3 (Scan Bytes 5–6): Payload [EOT] looks like premature end of frame, so stuff ESC -> [ESC EOT]; [D3] passes unchanged.",
+      "Step 4 (Add Outer Delimiters): Wrap complete stuffed payload with outer [SOH] ... [EOT] markers."
+    ],
+    "finalAnswer": "Transmitted Stuffed Frame = [SOH] [ESC SOH] [D1] [ESC ESC] [D2] [ESC EOT] [D3] [EOT]. Receiver strips outer delimiters and removes one ESC before any escaped pair to restore the 6 original payload bytes.",
+    "examTip": "Never leave payload ESC unescaped; doubling ESC -> ESC ESC prevents receiver misinterpretation."
+  },
+  {
+    "id": "cs610-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Calculate the Cyclic Redundancy Check (CRC) transmitted codeword for message bits M = 101110 using generator polynomial G = x^3 + x + 1 (binary 1011), and show all modulo-2 division steps.",
+    "given": "Data M = 101110 (6 bits); Generator G = 1011 (4 bits, degree r = 3).",
+    "formulaOrRule": "Append r = 3 zeros to M -> divide by G using carry-free XOR subtraction -> append 3-bit Frame Check Sequence (FCS) to original M.",
+    "steps": [
+      "Step 1 (Pad Zeros): Degree of G is r = 3, so append 3 zeros to M -> Dividend = 101110000.",
+      "Step 2 (First XOR Align): Top 4 bits 1011 XOR 1011 = 0000; shift right across leading zeros to next 1-bit -> bits 4..7 = 1000.",
+      "Step 3 (Final XOR Align): Divide 1000 XOR 1011 = 0011; bring down final bit (0) -> remainder of degree < 3 equals 110.",
+      "Step 4 (Assemble & Verify): Append 3-bit remainder 110 to M = 101110 -> Codeword = 101110110 (dividing 101110110 by 1011 gives remainder 000)."
+    ],
+    "finalAnswer": "CRC Remainder (FCS) = 110; Transmitted Codeword = 101110110.",
+    "examTip": "Always check your final codeword back through modulo-2 division by G; if remainder equals 000, your answer is verified."
+  },
+  {
+    "id": "cs610-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Explain CSMA/CD operation step by step and derive the minimum frame size (in bytes) required for a 10 Mbps Ethernet spanning worst-case round-trip slot time 51.2 microseconds.",
+    "given": "Bitrate R = 10 Mbps (10^7 bps); worst-case round-trip slot time T_slot = 51.2 microseconds.",
+    "formulaOrRule": "Transmission Time >= Round-Trip Slot Time -> Minimum Frame Bits = R × T_slot",
+    "steps": [
+      "Step 1 (Carrier Sense & Collision Detect): Under Carrier Sense Multiple Access with Collision Detection (CSMA/CD), a host senses idle wire before sending and listens continuously during transmission.",
+      "Step 2 (Jam & Binary Exponential Backoff): Upon detecting a clash within T_slot = 51.2 us, both senders transmit a 32-bit Jam signal and choose a random slot in [0, 2^k - 1] before retrying.",
+      "Step 3 (Minimum Frame Derivation): Minimum Bits = 10,000,000 bps × 51.2 × 10^-6 s = 512 bits = 512 / 8 = 64 bytes."
+    ],
+    "finalAnswer": "Minimum IEEE 802.3 Ethernet frame size = 512 bits (64 bytes), enforcing 46-byte minimum payload + 18-byte header/FCS.",
+    "examTip": "Connect the 64-byte minimum directly to the 51.2-microsecond slot time at 10 Mbps."
+  },
+  {
+    "id": "cs610-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Distinguish Unicast, Broadcast, and Multicast 48-bit MAC addresses and explain how a Network Interface Card (NIC) filters incoming frames.",
+    "given": "IEEE 802.3 48-bit MAC addressing scheme (6 octets).",
+    "formulaOrRule": "I/G bit = 0 -> Unicast; FF:FF:FF:FF:FF:FF -> Broadcast; I/G bit = 1 -> Multicast",
+    "steps": [
+      "Step 1 (Unicast): Individual/Group (I/G) bit = 0 identifies one specific NIC card (e.g., 00:1A:2B:3C:4D:5E); non-matching hosts drop it in hardware.",
+      "Step 2 (Broadcast): All 48 bits = 1 (FF:FF:FF:FF:FF:FF) instructs every NIC in the broadcast domain to accept the frame (used by ARP and DHCP Discover).",
+      "Step 3 (Multicast): I/G bit = 1 targets subscribed multicast groups only (IPv4 multicast uses 01:00:5E:xx:xx:xx)."
+    ],
+    "finalAnswer": "The NIC checks Destination MAC via hardware filtering and Direct Memory Access (DMA), passing only matching Unicast, Broadcast, or subscribed Multicast frames to OS memory (unless Promiscuous mode is active).",
+    "examTip": "Explicitly cite Promiscuous mode as the exception used by Wireshark packet sniffers."
+  },
+  {
+    "id": "cs610-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Compute the 4-bit 1’s-complement Internet Checksum for two 4-bit words W1 = 1011 and W2 = 1101, and verify how the receiver validates it.",
+    "given": "W1 = 1011 (11), W2 = 1101 (13) in 4-bit 1’s-complement arithmetic.",
+    "formulaOrRule": "Sum with end-around carry -> bitwise NOT = Checksum.",
+    "steps": [
+      "Step 1 (Add Words): 1011 + 1101 = 11000 (carry out = 1, lower 4 bits = 1000).",
+      "Step 2 (End-Around Carry): Wrap carry back to Least Significant Bit (LSB): 1000 + 0001 = 1001.",
+      "Step 3 (Complement & Verify): Checksum = NOT(1001) = 0110. Receiver sums 1011 + 1101 + 0110 = 1001 + 0110 = 1111 (NOT = 0000 -> Valid!)."
+    ],
+    "finalAnswer": "Sender Checksum = 0110; Receiver sum yields 1111 (complement = 0000), confirming error-free receipt.",
+    "examTip": "Never discard the carry-out bit in 1’s-complement sums—wrap it into the rightmost bit."
+  },
+  {
+    "id": "cs610-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NIC Hardware & Transmission",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Describe all five standard fields of an IEEE 802.3 Ethernet frame (excluding physical preamble) with their byte lengths.",
+    "given": "IEEE 802.3 Data Link layer frame structure.",
+    "formulaOrRule": "6 (Dst MAC) + 6 (Src MAC) + 2 (EtherType) + 46..1500 (Payload/Pad) + 4 (CRC-32 FCS) = 64..1518 Bytes",
+    "steps": [
+      "Step 1 (Header = 14 Bytes): 6-byte Destination MAC + 6-byte Source MAC + 2-byte EtherType (0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6).",
+      "Step 2 (Payload + Pad = 46–1,500 Bytes): Carries upper-layer packet; zero-padded to 46 bytes if shorter to guarantee 64-byte minimum.",
+      "Step 3 (Trailer = 4 Bytes): Frame Check Sequence (FCS) carrying CRC-32 checksum across header and payload."
+    ],
+    "finalAnswer": "Standard Layer-2 Ethernet frames span 64 to 1,518 bytes (excluding 7-byte Preamble + 1-byte Start Frame Delimiter (SFD)).",
+    "examTip": "Distinguish 64-byte min frame cleanly from 46-byte min payload."
+  },
+  {
+    "id": "cs610-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Repeaters, Bridges & Switching",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Compare Physical Repeaters/Hubs, Layer-2 Bridges/Switches, VLANs, and Layer-3 Routers across OSI layer, Collision Domains, and Broadcast Domains.",
+    "given": "4-port Hub, 8-port Switch, 2-VLAN Switch, and 4-port Router.",
+    "formulaOrRule": "Hub (L1: 1 CD, 1 BD) | Switch (L2: N CDs, 1 BD) | VLAN Switch (L2: N CDs, V BDs) | Router (L3: N CDs, N BDs)",
+    "steps": [
+      "Step 1 (Hub/Repeater — Layer 1): Amplifies raw electrical signals to all ports; shares 1 Collision Domain and 1 Broadcast Domain.",
+      "Step 2 (Bridge/Switch — Layer 2): Backward-learns Source MAC -> Port; creates separate Collision Domain per port while sharing 1 Broadcast Domain.",
+      "Step 3 (VLAN Switch & Router): IEEE 802.1Q VLANs partition switch ports into separate Broadcast Domains; a Router segments both Collision and Broadcast Domains per interface via IP routing."
+    ],
+    "finalAnswer": "8-port Switch = 8 CDs, 1 BD; 2-VLAN Switch = 8 CDs, 2 BDs; 4-port Router = 4 CDs, 4 BDs.",
+    "examTip": "Count Broadcast Domains using Router interfaces + configured VLANs—not raw switch ports."
+  },
+  {
+    "id": "cs610-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Spanning Tree Protocol (STP)",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Explain why switching loops fail catastrophically without Spanning Tree Protocol (STP) and outline the three-step STP convergence process.",
+    "given": "Switched campus mesh with redundant fiber uplinks between S1, S2, and S3.",
+    "formulaOrRule": "Root Bridge (Lowest Bridge ID) -> Root Ports (1/switch nearest Root) -> Designated Ports -> Blocked Standby Ports",
+    "steps": [
+      "Step 1 (Why Loops Break Ethernet): Layer-2 frames have NO Time-To-Live (TTL) hop field, so broadcasts cycle endlessly around physical loops, saturating bandwidth and crashing MAC tables.",
+      "Step 2 (Root Election & Root Ports): Switches swap Bridge Protocol Data Units (BPDUs); lowest Bridge ID (Priority + lowest MAC) wins Root Bridge; every non-root switch picks its lowest-cost Root Port.",
+      "Step 3 (Designated & Blocking Ports): Each shared cable selects one Designated forwarding port; redundant loop ports remain Blocking (monitoring BPDUs for instant failover)."
+    ],
+    "finalAnswer": "STP establishes a loop-free forwarding tree automatically while preserving hardware redundancy if an active link fails.",
+    "examTip": "Mention both the missing TTL field and Bridge ID = Priority + MAC tie-breaker."
+  },
+  {
+    "id": "cs610-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Compare Distance-Vector vs Link-State routing, and update Router A's distance table when neighbor B advertises (B->B=0, B->C=2, B->D=5) given link cost c(A, B) = 3 and old A->D = 10.",
+    "given": "c(A, B) = 3; D_B(C) = 2, D_B(D) = 5; current D_A(D) = 10.",
+    "formulaOrRule": "Bellman-Ford Equation: D_A(y) = min_v { c(A, v) + D_v(y) }",
+    "steps": [
+      "Step 1 (Compare Algorithms): Distance-Vector (Bellman-Ford) shares neighbor distance estimates; Link-State floods Link-State Advertisements (LSAs) globally and runs Dijkstra Shortest Path First (SPF).",
+      "Step 2 (Evaluate A->B->C): Distance = c(A,B) + D_B(C) = 3 + 2 = 5 (next hop B).",
+      "Step 3 (Evaluate A->B->D): Distance = c(A,B) + D_B(D) = 3 + 5 = 8 < old distance 10 -> update D_A(D) = 8 via next hop B."
+    ],
+    "finalAnswer": "Router A sets Distance(A->C) = 5 via B and lowers Distance(A->D) from 10 to 8 via B.",
+    "examTip": "Always show BOTH updated cost AND updated next-hop neighbor in your routing table."
+  },
+  {
+    "id": "cs610-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Why does Asynchronous Transfer Mode (ATM) use fixed 53-byte cells? Compute how many ATM cells and wire bytes carry a 1,500-byte IP packet with an 8-byte AAL5 trailer.",
+    "given": "IPv4 packet = 1,500 B; AAL5 trailer = 8 B; ATM cell = 5 B header + 48 B payload.",
+    "formulaOrRule": "Cells = ceil((Payload + Trailer) / 48) -> Wire Bytes = Cells × 53",
+    "steps": [
+      "Step 1 (Rationale): Tiny fixed 53-byte cells switch rapidly in hardware via VPI/VCI labels and keep latency jitter low for interactive voice/video.",
+      "Step 2 (Segmentation Math): Total AAL5 bytes = 1,500 + 8 = 1,508 bytes. Divide by 48-byte cell payload = 31.42 -> 32 ATM cells.",
+      "Step 3 (Total Transmitted Bytes): 32 cells × 53 bytes/cell = 1,696 bytes on wire (including headers and final cell pad)."
+    ],
+    "finalAnswer": "32 fixed ATM cells totaling 1,696 wire bytes.",
+    "examTip": "Divide payload+trailer by 48 bytes (payload capacity), then multiply cell count by 53!"
+  },
+  {
+    "id": "cs610-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Network Service & Performance",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A 4,000-byte file traverses a 2,500 km fiber link at 20 Mbps (signal speed 2.0 × 10^8 m/s). Compute Transmission Delay, Propagation Delay, Total One-Way Latency, and Bandwidth-Delay Product.",
+    "given": "L = 4,000 B = 32,000 bits; R = 20 Mbps; d = 2,500,000 m; s = 2.0 × 10^8 m/s.",
+    "formulaOrRule": "Tx = L/R | Prop = d/s | RTT ≈ 2×Prop | BDP = R × RTT",
+    "steps": [
+      "Step 1 (Transmission Delay): 32,000 bits / 20,000,000 bps = 0.0016 s = 1.6 ms.",
+      "Step 2 (Propagation Delay): 2,500,000 m / 200,000,000 m/s = 0.0125 s = 12.5 ms.",
+      "Step 3 (Latency & BDP): Total Latency = 1.6 + 12.5 = 14.1 ms. RTT = 2 × 12.5 ms = 25 ms -> BDP = 20 Mbps × 0.025 s = 500,000 bits (62.5 KB)."
+    ],
+    "finalAnswer": "Tx = 1.6 ms | Prop = 12.5 ms | Total = 14.1 ms | BDP = 500,000 bits (62.5 KB).",
+    "examTip": "Convert file Bytes to Bits (× 8) before dividing by Mbps."
+  },
+  {
+    "id": "cs610-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Virtual LANs (VLANs)",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain how an IEEE 802.1Q VLAN Trunk carries traffic for multiple departments across one switch-to-switch cable cleanly.",
+    "given": "Switches S1 & S2 carrying HR (VLAN 10) and Engineering (VLAN 20) over one fiber uplink.",
+    "formulaOrRule": "Access Port = Untagged | Trunk Port = 4-Byte 802.1Q Tag (VID)",
+    "steps": [
+      "Step 1 (Ingress Tagging): Untagged frame arriving on an HR Access port gets tagged with VLAN ID 10 inside S1.",
+      "Step 2 (Trunk Transport): S1 inserts the 4-byte 802.1Q tag (VID=10) and updates FCS before transmitting across the Trunk port.",
+      "Step 3 (Egress Filtering): S2 reads VID=10, removes the tag cleanly, and forwards strictly to VLAN 10 Access ports."
+    ],
+    "finalAnswer": "IEEE 802.1Q isolates broadcast domains logically over shared inter-switch trunks.",
+    "examTip": "Note that the 4-byte 802.1Q tag grows standard max Ethernet size from 1,518 to 1,522 bytes on trunks."
+  },
+  {
+    "id": "cs610-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Analyze host IP 172.20.77.200/21: determine its Subnet Mask, Block Size, Network ID, First/Last Usable IPs, Broadcast IP, and Usable Host Capacity.",
+    "given": "IPv4 CIDR Address: 172.20.77.200/21.",
+    "formulaOrRule": "Mask = 255.255.248.0; Block Size = 256 - 248 = 8 in 3rd octet; Host bits h = 11.",
+    "steps": [
+      "Step 1 (Mask & Block Size): /21 has 5 network bits in 3rd octet (248) -> Mask = 255.255.248.0 -> Block = 8.",
+      "Step 2 (Find Block): Multiples of 8 in 3rd octet: ..., 72, 80. Since 77 sits inside [72, 79], Network = 172.20.72.0 and Broadcast = 172.20.79.255.",
+      "Step 3 (Usable Range & Capacity): First = 172.20.72.1; Last = 172.20.79.254; Capacity = 2^11 - 2 = 2,046 hosts."
+    ],
+    "finalAnswer": "Mask: 255.255.248.0 | Net: 172.20.72.0 | Usable: 172.20.72.1–172.20.79.254 | Bcast: 172.20.79.255 | 2,046 usable hosts.",
+    "examTip": "Notice 172.20.72.255 is a normal usable host inside /21—not a broadcast!"
+  },
+  {
+    "id": "cs610-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "VLSM Design",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Using Variable-Length Subnet Mask (VLSM), carve 192.168.40.0/24 with zero overlap for: Lab A (60 hosts), Lab B (25 hosts), Staff (12 hosts), and two WAN links (2 hosts each).",
+    "given": "Parent = 192.168.40.0/24; sorted counts = 60, 25, 12, 2, 2.",
+    "formulaOrRule": "Always assign largest host block first using smallest 2^h - 2 >= hosts.",
+    "steps": [
+      "Step 1 (Lab A, 60): 2^6 - 2 = 62 -> /26 (block 64): 192.168.40.0/26 (.1–.62, Bcast .63).",
+      "Step 2 (Lab B, 25): 2^5 - 2 = 30 -> /27 (block 32): 192.168.40.64/27 (.65–.94, Bcast .95).",
+      "Step 3 (Staff, 12): 2^4 - 2 = 14 -> /28 (block 16): 192.168.40.96/28 (.97–.110, Bcast .111).",
+      "Step 4 (WAN1 & WAN2, 2 each): 2^2 - 2 = 2 -> /30 (block 4): .112/30 (.113–.114) and .116/30 (.117–.118)."
+    ],
+    "finalAnswer": "Lab A: .0/26 | Lab B: .64/27 | Staff: .96/28 | WAN1: .112/30 | WAN2: .116/30 (.120–.255 free).",
+    "examTip": "Verify each subnet Network ID equals previous Broadcast + 1."
+  },
+  {
+    "id": "cs610-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Fragmentation Math",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "An IPv4 datagram (Total Length = 2,020 bytes, IHL = 5) enters a link with MTU = 620 bytes. Compute Total Length, Data Size, MF flag, and Fragment Offset for all fragments.",
+    "given": "Total = 2,020 B; IHL = 5 -> Header = 20 B; Data = 2,000 B; MTU = 620 B.",
+    "formulaOrRule": "Max Data = floor((MTU - 20)/8) × 8 | Offset = StartByte / 8",
+    "steps": [
+      "Step 1 (Max Fragment Data): 620 - 20 = 600 bytes (600 % 8 == 0 -> exact valid multiple of 8!).",
+      "Step 2 (Frags 1–3): Each carries 600 B data (Total 620 B), MF = 1, with Offsets 0/8=0, 600/8=75, and 1200/8=150.",
+      "Step 3 (Final Frag 4): Carries remaining 2,000 - 1,800 = 200 B data (Total 220 B), MF = 0, Offset = 1800/8 = 225."
+    ],
+    "finalAnswer": "4 fragments: Offsets 0 (620B, MF=1), 75 (620B, MF=1), 150 (620B, MF=1), and 225 (220B, MF=0).",
+    "examTip": "Sum data lengths (600+600+600+200 = 2,000) to confirm complete coverage."
+  },
+  {
+    "id": "cs610-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Aggregate 200.10.16.0/24, 200.10.17.0/24, 200.10.18.0/24, and 200.10.19.0/24 into one shortest CIDR summary route.",
+    "given": "4 contiguous /24 blocks (octets 16..19).",
+    "formulaOrRule": "Find common binary prefix bits across the 3rd octet.",
+    "steps": [
+      "Step 1 (Binary): 16=00010000, 17=00010001, 18=00010010, 19=00010011.",
+      "Step 2 (Match): Leftmost 6 bits (000100) match cleanly across all 4 blocks.",
+      "Step 3 (Prefix): 8 + 8 + 6 = /22 (Mask 255.255.252.0)."
+    ],
+    "finalAnswer": "Summary Route = 200.10.16.0/22.",
+    "examTip": "Check that starting octet (16) divides cleanly by block count (4)."
+  },
+  {
+    "id": "cs610-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain Longest Prefix Match forwarding and pick the interface chosen for destination 192.168.10.150 given routes /0 (eth0), 192.168.10.0/24 (eth1), 192.168.10.128/25 (eth2), and 192.168.10.128/26 (eth3).",
+    "given": "Destination = 192.168.10.150; four matching candidate prefixes.",
+    "formulaOrRule": "Select matching entry with the LONGEST /n prefix.",
+    "steps": [
+      "Step 1 (Verify Matches): 150 falls inside /0, /24, /25 (.128–.255), and /26 (.128–.191).",
+      "Step 2 (Compare Lengths): /26 > /25 > /24 > /0.",
+      "Step 3 (Forward): Router selects 192.168.10.128/26 via interface eth3."
+    ],
+    "finalAnswer": "Forwarded via eth3 (/26), the most specific matching route.",
+    "examTip": "Verify the host IP actually sits inside the narrowest range before picking its mask."
+  },
+  {
+    "id": "cs610-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain the distinct roles of RFC 1918 Private ranges, 169.254.0.0/16 Link-Local, and 127.0.0.0/8 Loopback.",
+    "given": "Special non-public IPv4 address spaces.",
+    "formulaOrRule": "RFC 1918 = Private LAN | 169.254/16 = DHCP failure auto-IP | 127/8 = Internal loopback",
+    "steps": [
+      "Step 1 (RFC 1918): 10/8, 172.16/12, and 192.168/16 allow limitless private LAN reuse behind NAT.",
+      "Step 2 (169.254/16 Link-Local): Auto-assigned on LAN when DHCP times out.",
+      "Step 3 (127/8 Loopback): Loops packets inside OS memory (127.0.0.1) for local testing."
+    ],
+    "finalAnswer": "Together they conserve public IPv4 space while enabling local diagnostics and private intranets.",
+    "examTip": "Remember 172.16.0.0/12 ends at 172.31.255.255."
+  },
+  {
+    "id": "cs610-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Address Resolution",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Trace MAC and IP header changes when Host H1 (192.168.1.10, AA:AA) sends a packet to Server S1 (198.51.100.5, DD:DD) across Router R1 (LAN 192.168.1.1 BB:BB; WAN 203.0.113.1 CC:CC).",
+    "given": "Path H1 -> R1 -> S1 without NAT.",
+    "formulaOrRule": "End-to-end IPs stay unchanged; Ethernet MACs rewrite at every Layer-3 router hop.",
+    "steps": [
+      "Step 1 (Subnet Check & ARP): H1 detects S1 is outside /24, broadcasts local ARP Request for Gateway 192.168.1.1, and gets Unicast reply BB:BB.",
+      "Step 2 (Hop 1 Frame): MAC [Src AA:AA -> Dst BB:BB] wrapping IP [Src 192.168.1.10 -> Dst 198.51.100.5].",
+      "Step 3 (Hop 2 Frame): R1 strips L2 header, decrements TTL, updates header checksum, ARPs DD:DD, and wraps [Src CC:CC -> Dst DD:DD] around same IP [192.168.1.10 -> 198.51.100.5]."
+    ],
+    "finalAnswer": "MAC rewrites hop-by-hop (AA->BB, then CC->DD) while IP stays 192.168.1.10->198.51.100.5 (TTL-1).",
+    "examTip": "Emphasize H1 ARPs for Gateway 192.168.1.1—never remote 198.51.100.5!"
+  },
+  {
+    "id": "cs610-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "List four architectural advantages of IPv6 over IPv4, then compress `2001:0db8:0000:0000:0800:0000:0000:004a` and expand `fd00:1::2a:0:4`.",
+    "given": "128-bit IPv6 syntax and 40-byte fixed header.",
+    "formulaOrRule": "Drop leading zeros; use :: ONCE for leftmost longest zero run; pad expanded to 8 × 4 hex.",
+    "steps": [
+      "Step 1 (4 Advantages): 128-bit huge pool; Fixed 40-byte header; No per-hop header checksum; Host-only fragmentation (Path MTU) + NDP multicast.",
+      "Step 2 (Compress): Remove leading zeros -> 2001:db8:0:0:800:0:0:4a -> compress leftmost zero pair -> 2001:db8::800:0:0:4a.",
+      "Step 3 (Expand `fd00:1::2a:0:4`): 5 blocks shown -> insert 8 - 5 = 3 zero blocks at :: -> fd00:0001:0000:0000:0000:002a:0000:0004."
+    ],
+    "finalAnswer": "(a) 2001:db8::800:0:0:4a; (b) fd00:0001:0000:0000:0000:002a:0000:0004.",
+    "examTip": "Under RFC 5952, pick leftmost tied zero run."
+  },
+  {
+    "id": "cs610-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Three-Way Handshake",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Trace a TCP session (Client ISN=400, Server ISN=7,000): 3-Way Handshake -> Client sends 250B -> Server sends 800B -> Client initiates FIN teardown.",
+    "given": "Client ISN=400, Server ISN=7000, payloads 250B & 800B.",
+    "formulaOrRule": "SYN/FIN = 1 seq; Data = Len seq; Pure ACK = 0 seq.",
+    "steps": [
+      "Step 1 (Handshake): (1) C->S SYN Seq=400; (2) S->C SYN+ACK Seq=7000, Ack=401; (3) C->S ACK Seq=401, Ack=7001.",
+      "Step 2 (Data): (4) C->S 250B Seq=401, Ack=7001; (5) S->C 800B Seq=7001, Ack=651; (6) C->S ACK Seq=651, Ack=7801.",
+      "Step 3 (Close): (7) C->S FIN+ACK Seq=651, Ack=7801; (8) S->C ACK Ack=652; (9) S->C FIN+ACK Seq=7801; (10) C->S ACK Seq=652, Ack=7802."
+    ],
+    "finalAnswer": "Handshake + 250B/800B + 4-step FIN completes cleanly at Client Seq=652, Ack=7802.",
+    "examTip": "Remember pure ACK (#3) does not advance Client's Seq=401."
+  },
+  {
+    "id": "cs610-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Trace TCP Reno cwnd in MSS across RTT 1..8 when initial ssthresh = 8 MSS and 3 Duplicate ACKs trigger at the end of RTT 4.",
+    "given": "Initial cwnd=1, ssthresh=8, 3-Dup-ACK event after RTT 4.",
+    "formulaOrRule": "Slow Start doubles/RTT; 3-Dup-ACK halves cwnd -> linear +1/RTT AIMD.",
+    "steps": [
+      "Step 1 (Slow Start RTT 1–4): cwnd = 1 -> 2 -> 4 -> 8.",
+      "Step 2 (3-Dup-ACK): ssthresh = 8/2 = 4; Fast Recovery sets cwnd = 4 (does not drop to 1).",
+      "Step 3 (AIMD RTT 5–8): Linear growth -> RTT 5: 4, RTT 6: 5, RTT 7: 6, RTT 8: 7 MSS."
+    ],
+    "finalAnswer": "cwnd sequence RTT 1..8: 1, 2, 4, 8 -> (loss) -> 4, 5, 6, 7 MSS.",
+    "examTip": "Contrast 3-Dup-ACK (halves cwnd) vs Timeout (resets cwnd to 1)."
+  },
+  {
+    "id": "cs610-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "UDP vs TCP Transport",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Contrast UDP and TCP across header overhead, reliability, connection setup, and two ideal protocols using each.",
+    "given": "Layer-4 transport comparison.",
+    "formulaOrRule": "UDP (8 B, Connectionless, Best-Effort) vs TCP (20+ B, 3-Way Handshake, Reliable Controlled Stream)",
+    "steps": [
+      "Step 1 (Header & Setup): UDP uses 8 bytes with zero setup; TCP uses 20+ bytes and 3-way handshake.",
+      "Step 2 (Reliability): UDP offers unacknowledged datagrams; TCP adds sequence numbers, ACKs, rwnd/cwnd control.",
+      "Step 3 (Uses): UDP suits DNS, DHCP, VoIP; TCP suits HTTPS, SSH, SMTP."
+    ],
+    "finalAnswer": "UDP optimizes latency; TCP guarantees ordered lossless byte delivery.",
+    "examTip": "Include exact 8 B vs 20 B minimum header numbers."
+  },
+  {
+    "id": "cs610-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "ICMP Diagnostics & Errors",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain step by step how traceroute uses IP TTL and ICMP replies to map intermediate routers.",
+    "given": "Host probing destination 4 hops away.",
+    "formulaOrRule": "Send TTL = 1, 2, 3... -> Routers drop at TTL=0 returning ICMP Type 11 Time Exceeded.",
+    "steps": [
+      "Step 1 (TTL = 1): Router 1 decrements to 0, drops, replies ICMP Type 11 revealing Router 1 IP.",
+      "Step 2 (TTL = 2, 3): Subsequent probes expose Routers 2 and 3 identically.",
+      "Step 3 (TTL = 4): Reaches target host, returning ICMP Port Unreachable (or Echo Reply) to terminate trace."
+    ],
+    "finalAnswer": "Incrementing TTL forces each router sequentially to identify itself via ICMP Time Exceeded.",
+    "examTip": "Clarify traceroute never downloads router routing tables directly."
+  },
+  {
+    "id": "cs610-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "DHCP Automated Addressing",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 5,
+    "q": "Walk through all four DHCP DORA steps (ports and IPs included) when a laptop joins Wi-Fi.",
+    "given": "DHCP Server 10.50.0.2 on UDP 67; Client on UDP 68.",
+    "formulaOrRule": "Discover -> Offer -> Request -> Acknowledge.",
+    "steps": [
+      "Step 1 (Discover): Broadcast 0.0.0.0:68 -> 255.255.255.255:67.",
+      "Step 2 (Offer): Server offers available IP, Subnet Mask, Gateway, DNS, and Lease Duration.",
+      "Step 3 (Request): Client broadcasts acceptance naming chosen Server ID so competing servers release offers.",
+      "Step 4 (ACK): Server commits lease and confirms via DHCP ACK."
+    ],
+    "finalAnswer": "Four DORA UDP steps automate IP, mask, gateway, and DNS setup without manual typing.",
+    "examTip": "Explain why Step 3 (Request) stays broadcast: to notify non-selected DHCP servers."
+  },
+  {
+    "id": "cs610-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Construct the NAPT translation table for Hosts 192.168.1.2:4100 and 192.168.1.3:4100 reaching 93.184.216.34:80 via WAN IP 203.0.113.5.",
+    "given": "Identical LAN port 4100 from two hosts via 1 public WAN IP.",
+    "formulaOrRule": "Assign unique WAN port per (LAN IP, LAN Port) pair; update IP + TCP checksums.",
+    "steps": [
+      "Step 1 (Host 1): Map [192.168.1.2:4100 <-> 203.0.113.5:5001] and update IP+TCP checksums.",
+      "Step 2 (Host 2): Assign distinct external port 5002 -> [192.168.1.3:4100 <-> 203.0.113.5:5002].",
+      "Step 3 (Return Reply to :5002): Router matches 5002, rewrites Dst -> 192.168.1.3:4100 cleanly."
+    ],
+    "finalAnswer": "External ports 5001 and 5002 keep both sessions isolated across 1 public IP.",
+    "examTip": "State clearly that BOTH IPv4 Header Checksum and TCP Checksum recompute."
+  },
+  {
+    "id": "cs610-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Compare RIP and OSPF across algorithm, transport, metric, hop cap, and convergence.",
+    "given": "Interior Gateway Protocols (IGPs) within one Autonomous System.",
+    "formulaOrRule": "RIP (Bellman-Ford / UDP 520 / Hop<=15) vs OSPF (Dijkstra / IP 89 / BW Cost / Area 0)",
+    "steps": [
+      "Step 1 (Algorithm & Updates): RIP dumps tables every 30s; OSPF floods triggered LSAs cleanly.",
+      "Step 2 (Metric & Diameter): RIP caps at 15 hops (ignoring speed); OSPF computes RefBW/LinkBW so 1 Gbps beats slow links.",
+      "Step 3 (Scaling): RIP runs on UDP 520 for tiny networks; OSPF runs on IP 89 with Area 0 hierarchy."
+    ],
+    "finalAnswer": "OSPF delivers faster convergence, bandwidth-aware paths, and loop-free hierarchical scale.",
+    "examTip": "Give a numeric OSPF cost example (100 Mbps = 1 vs 10 Mbps = 10)."
+  },
+  {
+    "id": "cs610-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Inter-Domain Routing: BGP",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Explain Autonomous Systems, Border Gateway Protocol (BGP) over TCP 179, AS-PATH loop rejection, and commercial routing policy.",
+    "given": "Multi-ISP inter-domain Internet backbone.",
+    "formulaOrRule": "BGP Path-Vector (TCP 179); discards routes containing own ASN; prefers Customer > Peer > Provider.",
+    "steps": [
+      "Step 1 (AS & Transport): Each ISP/university is an AS identified by an ASN peering reliably over TCP port 179.",
+      "Step 2 (Loop Prevention): Every update lists traversed AS-PATH; seeing local ASN rejects loops instantly.",
+      "Step 3 (Policy Routing): ISPs pick Customer -> Peer -> Transit Provider to align routes with business contracts."
+    ],
+    "finalAnswer": "BGP scales the global Internet with zero routing loops and full ISP economic policy control.",
+    "examTip": "Mention eBGP (between ASNs) vs iBGP (inside one AS)."
+  },
+  {
+    "id": "cs610-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "marks": 5,
+    "q": "Trace a cold DNS lookup for ocw.vu.edu.pk, comparing Recursive vs Iterative queries and standard Resource Records.",
+    "given": "Stub host -> Local Resolver -> Root -> .pk TLD -> vu.edu.pk.",
+    "formulaOrRule": "UDP/TCP 53; Client sends Recursive query; Resolver walks Iterative referrals.",
+    "steps": [
+      "Step 1 (Recursive Query): Client asks Local Resolver for final IP directly.",
+      "Step 2 (Iterative Chain): Resolver walks Root (.) -> .pk Top-Level Domain (TLD) -> Authoritative edu.pk / vu.edu.pk server.",
+      "Step 3 (Records & Cache): Returns A (IPv4), AAAA (IPv6), MX, CNAME, NS records cached per TTL."
+    ],
+    "finalAnswer": "Hierarchical referrals keep Root fast while TTL caching handles repeat requests locally.",
+    "examTip": "Distinguish UDP 53 (queries) from TCP 53 (zone transfers / >512B)."
+  },
+  {
+    "id": "cs610-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "End-to-End Synthesis",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Trace the exact 5-layer TCP/IP encapsulation headers and FCS around an HTTP GET request over Ethernet.",
+    "given": "HTTP GET on standard IPv4/TCP/Ethernet.",
+    "formulaOrRule": "14B Eth + 20B IPv4 + 20B TCP + Payload + 4B FCS = 58B Overhead",
+    "steps": [
+      "Step 1 (TCP Segment): Prepends 20-byte TCP header (Port 80/443, Seq/Ack, PSH+ACK).",
+      "Step 2 (IPv4 Datagram): Prepends 20-byte IP header (Protocol=6, TTL=64, Src/Dst IPs).",
+      "Step 3 (Ethernet Frame): Prepends 14-byte MAC header (Type 0x0800) and appends 4-byte CRC-32 FCS trailer."
+    ],
+    "finalAnswer": "Each outbound packet carries 58 bytes of layered control overhead, leaving 1,460 bytes max TCP MSS inside 1,500B Ethernet MTU.",
+    "examTip": "Note Maximum Segment Size (MSS) = 1500 - 20 - 20 = 1,460 bytes."
+  }
+]

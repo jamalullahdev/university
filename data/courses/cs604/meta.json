@@ -1,0 +1,25 @@
+{
+  "code": "CS604",
+  "title": "Operating Systems",
+  "shortTitle": "Operating Systems",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Dr. Syed Mansoor Sarwar (PhD Computer Engineering, Iowa State University)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604",
+  "overview": "Complete Virtual University CS604 Operating Systems curriculum spanning Lectures 1–45: Dual-mode traps, UNIX process management (fork/exec/IPC/FIFOs/threads), CPU scheduling Gantt charts, Process Synchronization (Peterson, Semaphores, Monitors), Deadlocks & Banker’s Algorithm, Paging/TLB Virtual Memory, Page Replacement, and File/Disk Systems.",
+  "midtermLectures": "Lectures 1–22 (Weeks 1–8)",
+  "finalLectures": "Lectures 23–45 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "If a counting semaphore S starts at 4 and processes perform 6 wait(S) operations and 3 signal(S) operations in sequence, what is the resulting value of S?",
+    "o": [
+      "-1 (1 process blocked)",
+      "1 (no blocked processes)",
+      "2",
+      "7"
+    ],
+    "a": 1,
+    "e": "Starting at S = 4, six wait() decrements yield 4 - 6 = -2, then three signal() increments yield -2 + 3 = +1 (positive, so zero processes remain blocked).",
+    "term": "midterm",
+    "topic": "Semaphores & Mutual Exclusion"
+  }
+}

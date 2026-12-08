@@ -1,0 +1,66 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501",
+  "handouts": [
+    {
+      "title": "Virtual University Official CS501 Handouts — Advanced Computer Architecture (Dr. Noor M. Sheikh, Lectures 1–45)",
+      "type": "Official VU Course Handout",
+      "coverage": "Complete 45-lecture syllabus covering SRC, FALCON-A, EAGLE, FALCON-E ISAs, RTL, CPU datapath & control, pipelining, I/O & DMA, disk/RAID, integer & IEEE-754 arithmetic, SRAM/DRAM, cache mapping, virtual memory/TLB, and networks.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "title": "Computer Systems Design and Architecture (Vincent P. Heuring & Harry F. Jordan) + FALSIM User Manual (Appendix A)",
+      "type": "Primary Textbook & Simulator Guide",
+      "coverage": "Reference foundation for SRC instruction encodings, structural RTL control signals, pipelined SRC, and FALCON-A .asmfa/.lstfa/.binfa assembly and simulation.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "title": "VU CS501 Audited Midterm & Final Solved Corpus (11 Midterm + 12 Final Exam Archives)",
+      "type": "Audited Past-Paper Workbook",
+      "coverage": "Technically verified numericals, RTL traces, SRC/FALCON-A coding questions, cache/TLB breakdowns, and IEEE-754 conversions across all 5 syllabus phases.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    }
+  ],
+  "videoLectures": [
+    {
+      "term": "midterm",
+      "phase": 1,
+      "title": "VU CS501 Lectures 1–11: ISA Design, SRC, FALCON-A/E, EAGLE, RTL & Performance Metrics",
+      "instructor": "Dr. Noor M. Sheikh",
+      "lectureRange": "Lectures 1–11",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "term": "midterm",
+      "phase": 2,
+      "title": "VU CS501 Lectures 12–22: Unibus Datapath, Control Unit, Reset/Exceptions, Pipelining & Microprogramming",
+      "instructor": "Dr. Noor M. Sheikh",
+      "lectureRange": "Lectures 12–22",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "term": "midterm",
+      "phase": 3,
+      "title": "VU CS501 Lectures 23–33: Parallel Ports, Programmed & Interrupt I/O, FALSIM, DMA, Disks & RAID",
+      "instructor": "Dr. Noor M. Sheikh",
+      "lectureRange": "Lectures 23–33",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "term": "final",
+      "phase": 4,
+      "title": "VU CS501 Lectures 34–36: Radix Conversion, Booth's Multiplication, Division & IEEE-754 Floating-Point",
+      "instructor": "Dr. Noor M. Sheikh",
+      "lectureRange": "Lectures 34–36",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    },
+    {
+      "term": "final",
+      "phase": 5,
+      "title": "VU CS501 Lectures 37–45: Memory Modules, Cache Mapping, Virtual Memory/TLB, I/O Performance & Networks",
+      "instructor": "Dr. Noor M. Sheikh",
+      "lectureRange": "Lectures 37–45",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501"
+    }
+  ],
+  "pastPapersNote": "Virtual University CS501 exams test exact bitfield assembly/disassembly, structural RTL step derivation, and step-by-step numerical accuracy. Midterm papers emphasize Iron Law CPU Time and Amdahl's Law calculations, SRC Type A–D encodings and rb=0 effective address rules, FALCON-A vs SRC distinctions, 1-bus control signal tables (PCout, LMAR, INC4, LPC, Cout, MRead), Hard vs Soft Reset, 5-stage pipeline RAW/load-use hazard analysis, polling CPU% overhead, 16-bit LED parallel port decoding, DMA Cycle Stealing, disk rotational latency (30,000/RPM), and RAID fault tolerance. Final papers focus on radix conversion, Booth's recoding and restoring/non-restoring division traces, IEEE-754 single-precision hex conversion (-12.625, -0.5625), DRAM row refresh and bandwidth, Direct vs Set-Associative cache address bit splits, AMAT, TLB/Page Table translation, internal vs external fragmentation, I/O server utilization, and network transmission times."
+}

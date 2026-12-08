@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301",
+  "handouts": [
+    {
+      "title": "VU Official CS301 Handouts (Dr. Sohail Aslam — Mark Allen Weiss C++ Alignment)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–15",
+      "title": "List ADTs, Linked Lists, Josephus, Stacks (Infix-Postfix) & Circular Queues",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301"
+    },
+    {
+      "range": "Lectures 16–22",
+      "title": "Binary Trees, Traversals, BST 3-Case Delete, Threaded Trees & Huffman Coding",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301"
+    },
+    {
+      "range": "Lectures 23–33",
+      "title": "AVL Tree Rotations, Binary Heaps (O(n) BuildHeap) & Disjoint Sets Union-Find",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301"
+    },
+    {
+      "range": "Lectures 34–45",
+      "title": "Skip Lists, Hashing (Probing/Double Hash), Insertion/Shell/Merge/Quick/Heap/Radix Sort",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301"
+    }
+  ],
+  "pastPapersNote": "Aligned with Dr. Sohail Aslam official CS301 Data Structures lectures (Mark Allen Weiss Data Structures & Algorithm Analysis in C++)."
+}

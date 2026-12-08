@@ -1,0 +1,235 @@
+{
+  "root": "CS101 — Introduction to Computing",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Binary, Gates, Storage & Compression",
+      "children": [
+        {
+          "label": "Gates & Number Systems",
+          "details": [
+            {
+              "label": "Boolean & Flip-Flop",
+              "keyFact": "XOR=1 when inputs differ; S-R Flip-Flop remembers 1 bit"
+            },
+            {
+              "label": "Hex & 2s Complement",
+              "keyFact": "4 bits = 1 Hex digit; 2s Comp invert+1, single zero"
+            }
+          ]
+        },
+        {
+          "label": "Memory & Storage",
+          "details": [
+            {
+              "label": "RAM vs SSD vs HDD",
+              "keyFact": "HDD waits Seek+Rotation+Transfer; SSD removes spin"
+            },
+            {
+              "label": "ASCII vs UTF-8",
+              "keyFact": "7-bit ASCII vs 1–4 byte global Unicode UTF-8"
+            }
+          ]
+        },
+        {
+          "label": "Floats & Compression",
+          "details": [
+            {
+              "label": "Sign + Exp + Mantissa",
+              "keyFact": "Excess bias exp; 0.1 repeats in binary -> Round-Off"
+            },
+            {
+              "label": "Lossless vs Lossy",
+              "keyFact": "RLE/Huffman/ZIP lossless; JPEG/MP3 discard media data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: CPU Cycle, Pipelining & Operating Systems",
+      "children": [
+        {
+          "label": "CPU Machine Cycle",
+          "details": [
+            {
+              "label": "Fetch-Decode-Execute",
+              "keyFact": "PC holds NEXT addr; IR holds active opcode; ALU computes"
+            },
+            {
+              "label": "Von Neumann & DMA",
+              "keyFact": "RAM holds code+data; DMA transfers I/O bypassing CPU"
+            }
+          ]
+        },
+        {
+          "label": "Pipelining & Flynn Taxon.",
+          "details": [
+            {
+              "label": "RISC & Pipeline Speed",
+              "keyFact": "Overlaps Fetch/Decode/Exec lifting throughput"
+            },
+            {
+              "label": "SIMD vs MIMD",
+              "keyFact": "Vector data parallelism vs independent multi-core threads"
+            }
+          ]
+        },
+        {
+          "label": "OS Boot & Synchronization",
+          "details": [
+            {
+              "label": "ROM -> Boot -> Kernel",
+              "keyFact": "ROM/BIOS bootstraps empty RAM up to OS Kernel"
+            },
+            {
+              "label": "Semaphores & Spooling",
+              "keyFact": "wait/signal guard Races; Spool disk stops print deadlocks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Networks, TCP/IP & Cybersecurity",
+      "children": [
+        {
+          "label": "Topologies & Hardware",
+          "details": [
+            {
+              "label": "Hub / Switch / Router",
+              "keyFact": "Hub floods; Switch filters MAC; Router joins IP nets"
+            },
+            {
+              "label": "CSMA/CD vs CSMA/CA",
+              "keyFact": "Wired Ethernet detects; Wi-Fi avoids hidden-node clash"
+            }
+          ]
+        },
+        {
+          "label": "TCP/IP & Addressing",
+          "details": [
+            {
+              "label": "4-Layer Stack",
+              "keyFact": "App (HTTP/DNS) -> Transport -> IP -> Link MAC"
+            },
+            {
+              "label": "TCP vs UDP & IPv6",
+              "keyFact": "TCP ACKs reliable; UDP fast stream; IPv6 = 128 bits"
+            }
+          ]
+        },
+        {
+          "label": "Malware & Cryptography",
+          "details": [
+            {
+              "label": "Virus vs Worm vs Trojan",
+              "keyFact": "Virus needs host run; Worm spreads autonomously over net"
+            },
+            {
+              "label": "Symmetric AES vs RSA",
+              "keyFact": "AES 1 shared key fast; RSA Public/Private key exchange"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Algorithms, Complexity & Halting",
+      "children": [
+        {
+          "label": "Pseudocode & Search",
+          "details": [
+            {
+              "label": "3 Loop Components",
+              "keyFact": "Initialize + Condition Test + Modification toward stop"
+            },
+            {
+              "label": "Linear vs Binary Search",
+              "keyFact": "O(n) scan vs O(log n) sorted halving (20 steps for 1M)"
+            }
+          ]
+        },
+        {
+          "label": "Sorting & Recursion",
+          "details": [
+            {
+              "label": "Insertion vs Selection",
+              "keyFact": "Insertion hits O(n) nearly-sorted; Selection stays O(n^2)"
+            },
+            {
+              "label": "Recursive Termination",
+              "keyFact": "Must reach Base Case or crash via Stack Overflow"
+            }
+          ]
+        },
+        {
+          "label": "Complexity & Computability",
+          "details": [
+            {
+              "label": "P Tractable vs Expo 2^n",
+              "keyFact": "O(n^k) scales practically; O(2^n) explodes intractably"
+            },
+            {
+              "label": "Halting Problem",
+              "keyFact": "Turing contradiction proves infinite-loop checking impossible"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Languages, SDLC, Databases & AI",
+      "children": [
+        {
+          "label": "Languages & Paradigms",
+          "details": [
+            {
+              "label": "Compiler vs Interpreter",
+              "keyFact": "Native exe upfront vs live line-by-line execution"
+            },
+            {
+              "label": "4 Paradigms",
+              "keyFact": "Imperative, OOP, Functional, Declarative (SQL/Prolog)"
+            }
+          ]
+        },
+        {
+          "label": "Software Engineering (SDLC)",
+          "details": [
+            {
+              "label": "Waterfall vs Agile",
+              "keyFact": "Maintenance costs most (~60%); Agile embraces change"
+            },
+            {
+              "label": "Cohesion & Coupling",
+              "keyFact": "Maximize High Cohesion + Minimize Low Coupling + Test"
+            }
+          ]
+        },
+        {
+          "label": "DBMS, AI & Computing Ethics",
+          "details": [
+            {
+              "label": "SQL SELECT/PROJ/JOIN",
+              "keyFact": "SELECT filters rows; PROJECT picks cols; JOIN merges"
+            },
+            {
+              "label": "Turing Test, ANN & Ethics",
+              "keyFact": "Heuristics + weighted Neural Nets + Bias/Privacy audit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

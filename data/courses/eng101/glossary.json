@@ -1,0 +1,324 @@
+[
+  {
+    "term": "International Phonetic Alphabet (IPA)",
+    "abbr": "IPA",
+    "definition": "Standardized system of phonemic symbols enclosed in slash brackets (/ /) used in dictionaries to represent exact speech sounds regardless of inconsistent English spelling.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Words Per Minute (WPM)",
+    "abbr": "WPM",
+    "definition": "Standard measure of reading speed used to distinguish Scanning (700+ WPM), Skimming (400–700 WPM), and Intensive Reading (150–250 WPM).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Phoneme",
+    "abbr": "Phoneme",
+    "definition": "Smallest contrastive unit of sound in a language that distinguishes one word from another; English has 44 phonemes (20 vowels and 24 consonants).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Diphthong",
+    "abbr": "Diphthong",
+    "definition": "Gliding vowel sound produced by moving smoothly from one vowel position to another within a single syllable; English contains 8 diphthongs alongside 12 pure vowels.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Phonetics and Phonology",
+    "abbr": "Phonetics",
+    "definition": "Phonetics studies how individual human speech sounds are produced, transmitted, and heard; Phonology studies how those sounds are organized into patterns within a specific language.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Primary Stress Mark (ˈ)",
+    "abbr": "Stress",
+    "definition": "Raised vertical tick placed immediately before the syllable pronounced with greatest vocal force in a dictionary phonetic transcription (e.g., /ɪnˈkred.ə.bəl/).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Guide Words",
+    "abbr": "Guide Words",
+    "definition": "Pair of words printed at the top corners of a dictionary page indicating the alphabetically first and last headwords on that page.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Etymology",
+    "abbr": "Etymology",
+    "definition": "Study of the historical origin and evolution of a word (such as Latin, Greek, or Old English roots), typically bracketed inside dictionary entries.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Synonym (SYN) & Antonym (ANT)",
+    "abbr": "SYN",
+    "definition": "A synonym is a word with a similar or nearly identical meaning in a given context (SYN), whereas an antonym is a word with an opposite meaning (ANT).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Antonym (ANT)",
+    "abbr": "ANT",
+    "definition": "Word expressing the opposite meaning of another word (e.g., credible vs. incredible, concise vs. verbose).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Derivative (DER)",
+    "abbr": "DER",
+    "definition": "New word formed from a base word or root by adding affixes, often changing its grammatical class (e.g., incredible -> incredibly, incredibility).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Skimming",
+    "abbr": "Skimming",
+    "definition": "Rapid reading technique (400–700 Words Per Minute) focused on headings, first sentences, and conclusions to capture the main idea or general gist of a passage.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Scanning",
+    "abbr": "Scanning",
+    "definition": "High-speed visual search strategy (700+ Words Per Minute) that sweeps across text to locate a specific date, name, figure, or keyword while ignoring unrelated prose.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Intensive Reading",
+    "abbr": "Intensive Reading",
+    "definition": "Careful, analytical word-by-word reading (150–250 Words Per Minute) used to extract complete literal and implied meaning, evidence, and nuance in exam passages.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Vocalization and Regression",
+    "abbr": "Vocalization",
+    "definition": "Two inefficient reading habits: vocalization means whispering or moving lips word-by-word, while regression means habitually glancing back to re-read already passed lines.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Id Est (i.e.) vs. Exempli Gratia (e.g.)",
+    "abbr": "i.e.",
+    "definition": "Latin abbreviation i.e. (that is / in other words) introduces an exact restatement or clarification, whereas e.g. (for example) introduces illustrative instances.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Exempli Gratia (e.g.)",
+    "abbr": "e.g.",
+    "definition": "Latin abbreviation meaning \"for example,\" used before a partial list of representative instances rather than a complete definition.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Prefix, Root (Stem), and Suffix",
+    "abbr": "Affixes",
+    "definition": "Morphological building blocks: a root/stem carries core meaning, a prefix attaches before the stem to alter meaning (un-, im-), and a suffix attaches after the stem to alter grammar class (-able, -tion).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Context Clues",
+    "abbr": "Context Clues",
+    "definition": "Textual hints surrounding an unfamiliar word—specifically definition/restatement, synonym/example, antonym/contrast, and general inference—that reveal meaning without a dictionary.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Anaphoric and Cataphoric Reference",
+    "abbr": "Reference",
+    "definition": "Cohesive links between pronouns or demonstratives and their nouns: anaphoric reference points backward to an earlier antecedent, while cataphoric reference points forward to a noun introduced later.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Fact vs. Opinion",
+    "abbr": "Fact/Opinion",
+    "definition": "A fact is a statement verifiable through objective evidence, measurement, or reliable testimony; an opinion reflects personal judgment, belief, or value and cannot be objectively proven true or false.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Inference",
+    "abbr": "Inference",
+    "definition": "Logical conclusion drawn by \"reading between the lines\"—combining explicit textual evidence with reasoned background knowledge when the author implies rather than states an idea.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Verbal and Situational Irony",
+    "abbr": "Irony",
+    "definition": "Rhetorical contrast between appearance and reality: verbal irony occurs when a speaker means the opposite of the literal words used, while situational irony occurs when an outcome reverses reasonable expectation.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Cloze Comprehension",
+    "abbr": "Cloze",
+    "definition": "Reading assessment technique in which words are systematically deleted from a passage so the reader must restore them using grammatical constraints and contextual meaning.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Independent Clause (IC)",
+    "abbr": "IC",
+    "definition": "Group of words containing a subject and a finite verb that expresses a complete thought and can stand alone as a grammatically complete sentence.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Dependent Clause (DC)",
+    "abbr": "DC",
+    "definition": "Group of words containing a subject and verb introduced by a subordinating word (e.g., because, although, when) that cannot stand alone as a complete sentence.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Coordinating Conjunctions (FANBOYS)",
+    "abbr": "FANBOYS",
+    "definition": "Mnemonic for the seven English coordinating conjunctions—For, And, Nor, But, Or, Yet, So—used after a comma to join two equal Independent Clauses (IC).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sentence Fragment",
+    "abbr": "Fragment",
+    "definition": "Incomplete word group punctuated like a sentence that lacks a subject, lacks a finite verb, or begins with a subordinating word without an Independent Clause (IC).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Fused Sentence and Comma Splice",
+    "abbr": "Run-On",
+    "definition": "Two varieties of run-on error: a fused sentence joins two Independent Clauses (IC) with zero punctuation, while a comma splice joins them using only a comma without a coordinating conjunction.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Subject-Verb Agreement (SVA)",
+    "abbr": "SVA",
+    "definition": "Grammatical rule requiring the verb to match its true grammatical subject in number and person, ignoring intervening prepositional phrases and treating singular indefinite pronouns (each, everyone) as singular.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Misplaced and Dangling Modifiers",
+    "abbr": "Modifier",
+    "definition": "A misplaced modifier sits too far from the word it describes, creating unintended humor; a dangling modifier lacks a logical subject in the main clause to perform the opening phrase's action.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Parallelism",
+    "abbr": "Parallelism",
+    "definition": "Balancing coordinate ideas in identical grammatical form (e.g., matching gerunds, infinitives, or clause patterns) to strengthen clarity and sentence unity.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Homonyms and Clichés",
+    "abbr": "Word Choice",
+    "definition": "Homonyms are words pronounced identically or nearly alike with different spellings and meanings (affect/effect); clichés are overused expressions that weaken formal academic writing.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Topic Sentence",
+    "abbr": "Topic Sentence",
+    "definition": "Single sentence stating a paragraph's subject and controlling idea, guiding every supporting sentence and unifying the paragraph.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Paragraph Unity and Coherence",
+    "abbr": "Unity/Coherence",
+    "definition": "Unity ensures every sentence in a paragraph supports one single controlling idea; coherence ensures sentences flow logically through clear ordering and transitional signals.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Transitional Signals",
+    "abbr": "Transitions",
+    "definition": "Connective words and phrases (e.g., however, consequently, furthermore, meanwhile) that act as bridges showing exact logical relationships between sentences and paragraphs.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Thesis Statement",
+    "abbr": "Thesis",
+    "definition": "Central arguable claim placed at the end of an essay's introduction funnel that declares the essay's stance and previews the body paragraphs' major points.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Pre-Writing (Brainstorming, Clustering, Freewriting)",
+    "abbr": "Pre-Writing",
+    "definition": "Initial idea-generation techniques of the writing process before outlining: brainstorming lists raw ideas, clustering maps visual branches, and freewriting writes continuously without self-editing.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Organizational Patterns (Linear, Cyclic, Spatial, Classification)",
+    "abbr": "Patterns",
+    "definition": "Macro-structures for organizing prose: Linear follows chronological time, Cyclic traces repeating loops, Spatial maps physical position, and Classification groups items under a single basis.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Précis Writing",
+    "abbr": "Précis",
+    "definition": "Formal condensation of a passage to roughly one-third (1/3) of its original word count, written in one third-person indirect-speech paragraph without personal opinions, examples, or direct copying, accompanied by a brief title.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Paraphrasing",
+    "abbr": "Paraphrasing",
+    "definition": "Restating an author's complete idea in fresh vocabulary and altered sentence architecture at roughly the original length without omitting substantive points.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Verb Tense and Aspect",
+    "abbr": "Tense/Aspect",
+    "definition": "Tense locates an action in time (Past, Present, Future), while Aspect specifies its completion or continuity (Simple, Continuous, Perfect, Perfect Continuous), forming 12 active verb patterns.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Active vs. Passive Voice",
+    "abbr": "Voice",
+    "definition": "Active voice places the doer in subject position (Subject + Verb + Object); Passive voice promotes the receiver of action to subject position (Object + form of 'be' + Past Participle + optional 'by' Agent).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Manner-Place-Time (MPT) Adverb Order",
+    "abbr": "MPT",
+    "definition": "Standard English end-position sequence when multiple adverbs modify a verb in one clause: Manner (how) comes first, Place (where) second, and Time (when) third.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Definite and Indefinite Articles",
+    "abbr": "Articles",
+    "definition": "Determiners preceding nouns: indefinite articles 'a' (before consonant sound) and 'an' (before vowel sound) introduce non-specific singular countable nouns, whereas definite article 'the' marks specific or unique nouns.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Language Forms and Functions",
+    "abbr": "Functions",
+    "definition": "Language functions represent communicative goals (defining, classifying, requesting, predicting, contrasting), whereas language forms are the specific grammatical structures used to realize them.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

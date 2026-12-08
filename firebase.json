@@ -22,16 +22,18 @@
       "**/node_modules/**"
     ],
     "redirects": [
-      { "source": "/phases", "destination": "/courses/cs601/phases", "type": 301 },
-      { "source": "/phase1", "destination": "/courses/cs601/phase1", "type": 301 },
-      { "source": "/phase2", "destination": "/courses/cs601/phase2", "type": 301 },
-      { "source": "/phase3", "destination": "/courses/cs601/phase3", "type": 301 },
-      { "source": "/phase4", "destination": "/courses/cs601/phase4", "type": 301 },
-      { "source": "/phase5", "destination": "/courses/cs601/phase5", "type": 301 },
-      { "source": "/cheatsheet", "destination": "/courses/cs601/cheatsheet", "type": 301 },
-      { "source": "/glossary", "destination": "/courses/cs601/glossary", "type": 301 },
-      { "source": "/test", "destination": "/courses/cs601/test", "type": 301 },
-      { "source": "/fast-track", "destination": "/courses/cs601/cheatsheet", "type": 301 }
+      { "source": "/dashboard", "destination": "/workspace", "type": 302 },
+      { "source": "/courses/:rest*", "destination": "/workspace", "type": 302 },
+      { "source": "/phases", "destination": "/workspace", "type": 302 },
+      { "source": "/phase1", "destination": "/workspace", "type": 302 },
+      { "source": "/phase2", "destination": "/workspace", "type": 302 },
+      { "source": "/phase3", "destination": "/workspace", "type": 302 },
+      { "source": "/phase4", "destination": "/workspace", "type": 302 },
+      { "source": "/phase5", "destination": "/workspace", "type": 302 },
+      { "source": "/cheatsheet", "destination": "/workspace", "type": 302 },
+      { "source": "/glossary", "destination": "/workspace", "type": 302 },
+      { "source": "/test", "destination": "/workspace", "type": 302 },
+      { "source": "/fast-track", "destination": "/workspace", "type": 302 }
     ],
     "headers": [
       {

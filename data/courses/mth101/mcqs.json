@@ -1,0 +1,2042 @@
+[
+  {
+    "id": "mth101-p1-01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which of the following numbers is strictly irrational?",
+    "o": [
+      "sqrt(7)",
+      "0.3333... (repeating 3)",
+      "0.375",
+      "-19/4"
+    ],
+    "a": 0,
+    "e": "Rational numbers include terminating decimals (0.375 = 3/8), repeating decimals (0.333... = 1/3), and integer ratios (-19/4). Because 7 is not a perfect square, sqrt(7) has a non-terminating, non-repeating decimal expansion and is irrational."
+  },
+  {
+    "id": "mth101-p1-02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Solve the linear inequality 4 - 3x >= 13 and express the solution set in interval notation.",
+    "o": [
+      "[-3, +infinity)",
+      "(-infinity, -3]",
+      "(-infinity, 3]",
+      "[3, +infinity)"
+    ],
+    "a": 1,
+    "e": "Subtract 4 from both sides to get -3x >= 9. Dividing both sides by the negative number -3 reverses the inequality sign to x <= -3, which corresponds to the closed ray (-infinity, -3]."
+  },
+  {
+    "id": "mth101-p1-03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "What is the solution set of the absolute value inequality |2x - 5| < 7?",
+    "o": [
+      "(-infinity, -1) U (6, +infinity)",
+      "[-1, 6]",
+      "(-1, 6)",
+      "(-6, 1)"
+    ],
+    "a": 2,
+    "e": "The bounded absolute value inequality |2x - 5| < 7 expands to -7 < 2x - 5 < 7. Adding 5 gives -2 < 2x < 12, and dividing by 2 yields -1 < x < 6, or the open interval (-1, 6)."
+  },
+  {
+    "id": "mth101-p1-04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Solve the outward absolute value inequality |x + 3| >= 4.",
+    "o": [
+      "[-7, 1]",
+      "(-7, 1)",
+      "(-infinity, -1] U [7, +infinity)",
+      "(-infinity, -7] U [1, +infinity)"
+    ],
+    "a": 3,
+    "e": "|x + 3| >= 4 splits into two rays: x + 3 <= -4 (giving x <= -7) or x + 3 >= 4 (giving x >= 1). Together these form (-infinity, -7] U [1, +infinity)."
+  },
+  {
+    "id": "mth101-p1-05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "What is the solution set of the quadratic inequality x^2 - 5x + 6 <= 0?",
+    "o": [
+      "[2, 3]",
+      "(2, 3)",
+      "(-infinity, 2] U [3, +infinity)",
+      "[-3, -2]"
+    ],
+    "a": 0,
+    "e": "Factoring yields (x - 2)(x - 3) <= 0 with roots x = 2 and x = 3. Testing x = 2.5 gives (+0.5)(-0.5) < 0, while outside intervals are positive. Including endpoints gives [2, 3]."
+  },
+  {
+    "id": "mth101-p1-06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Solve the rational inequality (x - 4) / (x + 2) >= 0.",
+    "o": [
+      "(-infinity, -2] U [4, +infinity)",
+      "(-infinity, -2) U [4, +infinity)",
+      "(-2, 4]",
+      "[-2, 4]"
+    ],
+    "a": 1,
+    "e": "Boundary points are x = 4 (included zero) and x = -2 (excluded denominator zero). The sign chart is (+) on (-inf, -2), (-) on (-2, 4), and (+) on [4, +inf), yielding (-infinity, -2) U [4, +infinity)."
+  },
+  {
+    "id": "mth101-p1-07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which inequality accurately states the Triangle Inequality for all real numbers a and b?",
+    "o": [
+      "|a + b| >= |a| + |b|",
+      "|a + b| = |a| + |b|",
+      "|a + b| <= |a| + |b|",
+      "|a - b| <= |a| - |b|"
+    ],
+    "a": 2,
+    "e": "The Triangle Inequality guarantees |a + b| <= |a| + |b| for every pair of real numbers a and b, with strict equality holding only when a and b have the same sign or at least one is zero."
+  },
+  {
+    "id": "mth101-p1-08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "For all real values of x, what is the simplified form of sqrt((x - 5)^2)?",
+    "o": [
+      "x - 5",
+      "5 - x",
+      "(x - 5)^2",
+      "|x - 5|"
+    ],
+    "a": 3,
+    "e": "The principal square root always returns a non-negative real number, so sqrt(u^2) = |u| for every real u. Hence sqrt((x - 5)^2) = |x - 5|, NOT merely x - 5."
+  },
+  {
+    "id": "mth101-p1-09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Find the Euclidean distance between the points A(-2, 1) and B(4, 9).",
+    "o": [
+      "10",
+      "8",
+      "14",
+      "sqrt(52)"
+    ],
+    "a": 0,
+    "e": "Apply the distance formula d = sqrt((x2 - x1)^2 + (y2 - y1)^2) = sqrt((4 - (-2))^2 + (9 - 1)^2) = sqrt(6^2 + 8^2) = sqrt(36 + 64) = sqrt(100) = 10."
+  },
+  {
+    "id": "mth101-p1-10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "What is the slope of any line perpendicular to the line 4x - 5y = 12?",
+    "o": [
+      "4/5",
+      "-5/4",
+      "5/4",
+      "-4/5"
+    ],
+    "a": 1,
+    "e": "Rewrite 4x - 5y = 12 in slope-intercept form y = (4/5)x - 12/5, so m1 = 4/5. A perpendicular line satisfies m1 * m2 = -1, giving the negative reciprocal m2 = -5/4."
+  },
+  {
+    "id": "mth101-p1-11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Find the equation of the line passing through (2, -3) that is parallel to y = 3x + 7.",
+    "o": [
+      "y = -(1/3)x - 7/3",
+      "y = 3x + 9",
+      "y = 3x - 9",
+      "y = 3x - 3"
+    ],
+    "a": 2,
+    "e": "Parallel lines share identical slope m = 3. Using point-slope form y - (-3) = 3(x - 2) gives y + 3 = 3x - 6, so y = 3x - 9."
+  },
+  {
+    "id": "mth101-p1-12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "A straight line has angle of inclination 135 degrees measured counterclockwise from the positive x-axis. What is its slope?",
+    "o": [
+      "1",
+      "-sqrt(3)",
+      "sqrt(3)",
+      "-1"
+    ],
+    "a": 3,
+    "e": "Slope relates to inclination angle theta via m = tan(theta). Because tan(135 deg) = tan(3*pi/4) = -1, the line falls at 45 degrees with slope -1."
+  },
+  {
+    "id": "mth101-p1-13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Determine the center (h, k) and radius r of the circle x^2 + y^2 - 8x + 6y = 0.",
+    "o": [
+      "Center (4, -3), r = 5",
+      "Center (-4, 3), r = 5",
+      "Center (4, -3), r = 25",
+      "Center (8, -6), r = 10"
+    ],
+    "a": 0,
+    "e": "Complete the square: (x^2 - 8x + 16) + (y^2 + 6y + 9) = 16 + 9 => (x - 4)^2 + (y + 3)^2 = 25. Thus center is (4, -3) and radius r = sqrt(25) = 5."
+  },
+  {
+    "id": "mth101-p1-14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "What geometric figure is represented by x^2 + y^2 + 4x - 2y + 9 = 0 in the real Cartesian plane?",
+    "o": [
+      "A circle of radius 2",
+      "No real graph (empty set)",
+      "A single point (-2, 1)",
+      "A parabola opening upward"
+    ],
+    "a": 1,
+    "e": "Completing the square gives (x + 2)^2 + (y - 1)^2 = -9 + 4 + 1 = -4. Because a sum of two real squares cannot equal -4 < 0, the equation has no real points."
+  },
+  {
+    "id": "mth101-p1-15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Find the vertex coordinates of the parabola y = 2x^2 - 8x + 5.",
+    "o": [
+      "(4, 5)",
+      "(-2, 29)",
+      "(2, -3)",
+      "(2, 3)"
+    ],
+    "a": 2,
+    "e": "For y = ax^2 + bx + c, vertex x-coordinate is x = -b/(2a) = 8/(4) = 2. Substituting x = 2 yields y = 2(4) - 8(2) + 5 = 8 - 16 + 5 = -3, so vertex is (2, -3)."
+  },
+  {
+    "id": "mth101-p1-16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "What is the natural domain of the function f(x) = sqrt(x - 3) / (x - 5)?",
+    "o": [
+      "[3, +infinity)",
+      "R - {5}",
+      "(3, 5) U (5, +infinity)",
+      "[3, 5) U (5, +infinity)"
+    ],
+    "a": 3,
+    "e": "The even square root requires x - 3 >= 0 (so x >= 3), while the denominator forbids x - 5 = 0 (so x != 5). Intersecting both rules yields [3, 5) U (5, +infinity)."
+  },
+  {
+    "id": "mth101-p1-17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which function below is strictly an odd function (symmetric about the origin)?",
+    "o": [
+      "f(x) = x^3 - 4x",
+      "f(x) = x^2 + cos(x)",
+      "f(x) = x^3 + 1",
+      "f(x) = |x|"
+    ],
+    "a": 0,
+    "e": "A function is odd when f(-x) = -f(x). For f(x) = x^3 - 4x, f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -f(x). Adding a nonzero constant (+1) destroys odd symmetry."
+  },
+  {
+    "id": "mth101-p1-18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Given f(x) = sqrt(9 - x^2) and g(x) = sqrt(x - 1), what is the exact domain of the composite function (f o g)(x)?",
+    "o": [
+      "[1, +infinity)",
+      "[1, 10]",
+      "[-3, 3]",
+      "(-infinity, 10]"
+    ],
+    "a": 1,
+    "e": "First, x in Domain(g) requires x >= 1. Second, g(x) = sqrt(x - 1) must lie in Domain(f) = [-3, 3], requiring 0 <= sqrt(x - 1) <= 3 => x - 1 <= 9 => x <= 10. Intersecting gives [1, 10]."
+  },
+  {
+    "id": "mth101-p1-19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How do the Vertical Line Test (VLT) and Horizontal Line Test (HLT) differ when analyzing a graph?",
+    "o": [
+      "Both tests check whether a graph is continuous everywhere",
+      "HLT checks whether a curve is a function; VLT checks whether a function is invertible",
+      "VLT checks whether a curve is a function; HLT checks whether a function is one-to-one and invertible",
+      "VLT checks odd symmetry while HLT checks even symmetry"
+    ],
+    "a": 2,
+    "e": "The Vertical Line Test (VLT) confirms each x has at most one y-value (valid function), whereas the Horizontal Line Test (HLT) confirms each y comes from at most one x-value (one-to-one, so f^(-1) exists)."
+  },
+  {
+    "id": "mth101-p1-20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "Find the inverse function f^(-1)(x) of f(x) = (3x - 2) / (x + 1) for x != -1.",
+    "o": [
+      "(x + 1) / (3x - 2)",
+      "(x - 2) / (3 + x)",
+      "(3x + 2) / (x - 1)",
+      "(x + 2) / (3 - x)"
+    ],
+    "a": 3,
+    "e": "Set y = (3x - 2)/(x + 1) => xy + y = 3x - 2 => y + 2 = x(3 - y) => x = (y + 2)/(3 - y). Interchanging x and y yields f^(-1)(x) = (x + 2)/(3 - x) for x != 3."
+  },
+  {
+    "id": "mth101-p1-21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How is the graph of y = f(x - 4) + 2 obtained from the graph of y = f(x)?",
+    "o": [
+      "Shift 4 units right and 2 units up",
+      "Shift 4 units left and 2 units up",
+      "Shift 4 units right and 2 units down",
+      "Shift 2 units right and 4 units up"
+    ],
+    "a": 0,
+    "e": "Replacing x by (x - 4) translates every point 4 units to the right (because x must be 4 larger to match the original input), and adding +2 outside translates the graph 2 units upward."
+  },
+  {
+    "id": "mth101-p1-22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "Find the exact domain of g(x) = ln(5 - 2x).",
+    "o": [
+      "(-infinity, 5/2]",
+      "(-infinity, 5/2)",
+      "(5/2, +infinity)",
+      "R - {5/2}"
+    ],
+    "a": 1,
+    "e": "The natural logarithm ln(u) requires a strictly positive argument u > 0. Solving 5 - 2x > 0 gives 5 > 2x, so x < 5/2, which is the open ray (-infinity, 5/2)."
+  },
+  {
+    "id": "mth101-p1-23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Simplify the exact expression e^(2 ln 5 - ln 10).",
+    "o": [
+      "0",
+      "15",
+      "5/2",
+      "25/100"
+    ],
+    "a": 2,
+    "e": "Use logarithm laws first: 2 ln 5 - ln 10 = ln(5^2) - ln(10) = ln(25/10) = ln(5/2). Applying the inverse identity e^(ln u) = u produces 5/2."
+  },
+  {
+    "id": "mth101-p1-24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "What is the exact value of sin(5*pi/6) + cos(2*pi/3)?",
+    "o": [
+      "sqrt(3)/2",
+      "1",
+      "-1",
+      "0"
+    ],
+    "a": 3,
+    "e": "In radians, 5*pi/6 (150 deg, Quadrant II) has sin(5*pi/6) = +1/2, and 2*pi/3 (120 deg, Quadrant II) has cos(2*pi/3) = -1/2. Adding them gives 1/2 + (-1/2) = 0."
+  },
+  {
+    "id": "mth101-p2-01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Evaluate the algebraic limit: lim (x -> 3) [ (x^2 - 9) / (x - 3) ].",
+    "o": [
+      "6",
+      "3",
+      "0",
+      "Does not exist"
+    ],
+    "a": 0,
+    "e": "Direct substitution gives 0/0. Factoring the difference of squares gives (x - 3)(x + 3)/(x - 3) = x + 3 for x != 3. Substituting x = 3 yields 3 + 3 = 6."
+  },
+  {
+    "id": "mth101-p2-02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Evaluate the radical limit: lim (x -> 9) [ (sqrt(x) - 3) / (x - 9) ].",
+    "o": [
+      "1/3",
+      "1/6",
+      "6",
+      "0"
+    ],
+    "a": 1,
+    "e": "Multiply numerator and denominator by the conjugate (sqrt(x) + 3): (x - 9) / [(x - 9)(sqrt(x) + 3)] = 1 / (sqrt(x) + 3). As x -> 9, this converges to 1/(3 + 3) = 1/6."
+  },
+  {
+    "id": "mth101-p2-03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Evaluate the two-sided limit: lim (x -> 2) [ |x - 2| / (x - 2) ].",
+    "o": [
+      "1",
+      "-1",
+      "Does not exist",
+      "0"
+    ],
+    "a": 2,
+    "e": "The Right-Hand Limit (RHL) for x > 2 gives (x - 2)/(x - 2) = +1, while the Left-Hand Limit (LHL) for x < 2 gives -(x - 2)/(x - 2) = -1. Since LHL != RHL, the two-sided limit does not exist."
+  },
+  {
+    "id": "mth101-p2-04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Evaluate the trigonometric limit: lim (x -> 0) [ sin(7x) / (4x) ].",
+    "o": [
+      "0",
+      "1",
+      "4/7",
+      "7/4"
+    ],
+    "a": 3,
+    "e": "Rewrite sin(7x)/(4x) as (7/4) * [sin(7x)/(7x)]. Using the fundamental radian limit lim (u -> 0) (sin u)/u = 1 with u = 7x gives (7/4) * 1 = 7/4."
+  },
+  {
+    "id": "mth101-p2-05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "Evaluate the trigonometric limit: lim (x -> 0) [ tan(6x) / sin(2x) ].",
+    "o": [
+      "3",
+      "1/3",
+      "6",
+      "0"
+    ],
+    "a": 0,
+    "e": "Write tan(6x)/sin(2x) = [sin(6x)/(6x)] * [(2x)/sin(2x)] * [1/cos(6x)] * (6/2). As x -> 0, every trigonometric factor approaches 1, leaving 1 * 1 * 1 * 3 = 3."
+  },
+  {
+    "id": "mth101-p2-06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Evaluate: lim (x -> 0) [ (1 - cos x) / x^2 ].",
+    "o": [
+      "0",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "a": 1,
+    "e": "Multiply top and bottom by (1 + cos x) to get sin^2(x) / [x^2(1 + cos x)] = [(sin x)/x]^2 * [1/(1 + cos x)]. As x -> 0, this gives 1^2 * 1/(1 + 1) = 1/2."
+  },
+  {
+    "id": "mth101-p2-07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Using the Squeeze Theorem, evaluate lim (x -> 0) [ x^2 * sin(1/x) ].",
+    "o": [
+      "1",
+      "+infinity",
+      "0",
+      "Does not exist because sin(1/x) oscillates"
+    ],
+    "a": 2,
+    "e": "Since -1 <= sin(1/x) <= 1 for all x != 0, multiplying by x^2 >= 0 yields -x^2 <= x^2 * sin(1/x) <= x^2. Both outer bounds approach 0 as x -> 0, forcing the limit to 0 by the Squeeze Theorem."
+  },
+  {
+    "id": "mth101-p2-08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Evaluate the limit at infinity: lim (x -> +infinity) [ (5x^3 - 2x + 7) / (2x^3 + 9x^2 - 1) ].",
+    "o": [
+      "0",
+      "+infinity",
+      "-7",
+      "5/2"
+    ],
+    "a": 3,
+    "e": "Divide every term in numerator and denominator by x^3: (5 - 2/x^2 + 7/x^3) / (2 + 9/x - 1/x^3). All reciprocal terms vanish as x -> +infinity, giving 5/2."
+  },
+  {
+    "id": "mth101-p2-09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Evaluate the limit as x approaches negative infinity: lim (x -> -infinity) [ (4x - 1) / sqrt(9x^2 + 2) ].",
+    "o": [
+      "-4/3",
+      "4/3",
+      "4/9",
+      "0"
+    ],
+    "a": 0,
+    "e": "As x -> -infinity, x is negative so sqrt(x^2) = |x| = -x. Dividing top and bottom by x = -sqrt(x^2) gives (4 - 1/x) / (-sqrt(9 + 2/x^2)) -> 4 / (-3) = -4/3."
+  },
+  {
+    "id": "mth101-p2-10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Evaluate lim (x -> +infinity) [ sqrt(x^2 + 6x) - x ].",
+    "o": [
+      "0",
+      "3",
+      "6",
+      "+infinity"
+    ],
+    "a": 1,
+    "e": "Multiply by conjugate [sqrt(x^2 + 6x) + x] / [sqrt(x^2 + 6x) + x] to obtain 6x / [sqrt(x^2 + 6x) + x]. Dividing by x > 0 gives 6 / (sqrt(1 + 6/x) + 1) -> 6 / 2 = 3."
+  },
+  {
+    "id": "mth101-p2-11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Identify all Vertical Asymptote (VA) lines of f(x) = (x - 2) / (x^2 - 5x + 6).",
+    "o": [
+      "x = 2 and x = 3",
+      "x = 2 only",
+      "x = 3 only",
+      "y = 0 only"
+    ],
+    "a": 2,
+    "e": "Factor the denominator: (x - 2) / [(x - 2)(x - 3)]. Canceling (x - 2) reveals a removable hole at x = 2, while the remaining zero factor (x - 3) creates a Vertical Asymptote (VA) at x = 3 only."
+  },
+  {
+    "id": "mth101-p2-12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Evaluate the one-sided infinite limit: lim (x -> 3-) [ (x + 1) / (x - 3) ].",
+    "o": [
+      "+infinity",
+      "4",
+      "0",
+      "-infinity"
+    ],
+    "a": 3,
+    "e": "As x approaches 3 from the left (e.g., x = 2.99), the numerator approaches +4 (positive) while the denominator (x - 3) approaches 0 through negative values, sending the quotient to -infinity."
+  },
+  {
+    "id": "mth101-p2-13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "For a rational function f(x) = P(x)/Q(x) where degree(P) < degree(Q), what is its Horizontal Asymptote (HA)?",
+    "o": [
+      "y = 0",
+      "y = 1",
+      "No Horizontal Asymptote (HA) exists",
+      "Ratio of leading coefficients"
+    ],
+    "a": 0,
+    "e": "When the denominator polynomial grows to a higher power than the numerator, dividing by the highest power of x makes the numerator tend to 0 and the denominator tend to a nonzero constant, yielding Horizontal Asymptote (HA) y = 0."
+  },
+  {
+    "id": "mth101-p2-14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "In the formal epsilon-delta proof that lim (x -> 2) (3x + 1) = 7, which choice of delta guarantees |(3x + 1) - 7| < epsilon?",
+    "o": [
+      "delta = 3 * epsilon",
+      "delta = epsilon / 3",
+      "delta = epsilon + 3",
+      "delta = epsilon / 7"
+    ],
+    "a": 1,
+    "e": "Simplify |(3x + 1) - 7| = |3x - 6| = 3|x - 2| < epsilon, which holds whenever |x - 2| < epsilon / 3. Choosing delta = epsilon / 3 completes the proof."
+  },
+  {
+    "id": "mth101-p2-15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Which of the following is NOT one of the three mandatory conditions for f to be continuous at x = c?",
+    "o": [
+      "f(c) is defined",
+      "lim (x -> c) f(x) exists",
+      "f'(c) exists",
+      "lim (x -> c) f(x) = f(c)"
+    ],
+    "a": 2,
+    "e": "Continuity at c requires only (1) f(c) defined, (2) two-sided limit exists, and (3) limit equals f(c). A function can be continuous without being differentiable (e.g., |x| at x = 0)."
+  },
+  {
+    "id": "mth101-p2-16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "Find the constant k so that f(x) = { 2x + k for x <= 3; x^2 - 1 for x > 3 } is continuous at x = 3.",
+    "o": [
+      "k = -2",
+      "k = 4",
+      "k = 8",
+      "k = 2"
+    ],
+    "a": 3,
+    "e": "For continuity at x = 3, equate the Left-Hand Limit (LHL) and Right-Hand Limit (RHL): LHL = f(3) = 2(3) + k = 6 + k, while RHL = 3^2 - 1 = 8. Setting 6 + k = 8 yields k = 2."
+  },
+  {
+    "id": "mth101-p2-17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How should the discontinuity of f(x) = (x^2 - 16) / (x - 4) at x = 4 be classified?",
+    "o": [
+      "Removable discontinuity",
+      "Infinite discontinuity",
+      "Jump discontinuity",
+      "Continuous at x = 4"
+    ],
+    "a": 0,
+    "e": "Although f(4) is undefined, lim (x -> 4) (x - 4)(x + 4)/(x - 4) = 8 exists and is finite. Defining f(4) = 8 fills the single hole, making x = 4 a removable discontinuity."
+  },
+  {
+    "id": "mth101-p2-18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What type of discontinuity does the greatest integer (floor) function f(x) = floor(x) exhibit at every integer x = n?",
+    "o": [
+      "Removable discontinuity",
+      "Jump discontinuity",
+      "Infinite discontinuity",
+      "Oscillating discontinuity"
+    ],
+    "a": 1,
+    "e": "At any integer n, the Left-Hand Limit (LHL) equals n - 1 while the Right-Hand Limit (RHL) equals n. Because both one-sided limits are finite yet unequal, floor(x) has a jump discontinuity at every integer."
+  },
+  {
+    "id": "mth101-p2-19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Define f(x) = sin(3x) / x for x != 0. What value must be assigned to f(0) to make f continuous at x = 0?",
+    "o": [
+      "0",
+      "1",
+      "3",
+      "1/3"
+    ],
+    "a": 2,
+    "e": "Continuity at x = 0 requires f(0) = lim (x -> 0) sin(3x)/x = 3 * lim (x -> 0) sin(3x)/(3x) = 3 * 1 = 3."
+  },
+  {
+    "id": "mth101-p2-20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "On which set is the function f(x) = sqrt(x - 1) / (x^2 - 4) continuous?",
+    "o": [
+      "[1, +infinity)",
+      "(1, 2) U (2, +infinity)",
+      "(-infinity, -2) U (-2, 2) U (2, +infinity)",
+      "[1, 2) U (2, +infinity)"
+    ],
+    "a": 3,
+    "e": "Algebraic combinations of continuous functions are continuous on their domain. The square root requires x >= 1, and x^2 - 4 != 0 excludes x = +-2; since -2 < 1, only x = 2 is excluded, giving [1, 2) U (2, +infinity)."
+  },
+  {
+    "id": "mth101-p2-21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "For f(x) = x^3 + x - 3, which closed interval guarantees a real root by the Intermediate Value Theorem (IVT)?",
+    "o": [
+      "[1, 2]",
+      "[0, 1]",
+      "[-1, 0]",
+      "[2, 3]"
+    ],
+    "a": 0,
+    "e": "Because f is a polynomial, it is continuous everywhere. Evaluating gives f(1) = 1 + 1 - 3 = -1 < 0 and f(2) = 8 + 2 - 3 = +7 > 0. By the Intermediate Value Theorem (IVT), the sign change guarantees a root in (1, 2)."
+  },
+  {
+    "id": "mth101-p2-22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 22,
+    "questionType": "scenario",
+    "q": "Consider f(x) = 1 / (x - 1) on [0, 2]. Although f(0) = -1 < 0 and f(2) = +1 > 0, there is NO root in [0, 2]. Why does this not contradict the Intermediate Value Theorem (IVT)?",
+    "o": [
+      "Because f(0) and f(2) are integers",
+      "Because f has an infinite discontinuity at x = 1 inside [0, 2], violating the continuity hypothesis",
+      "Because the Intermediate Value Theorem (IVT) applies only to polynomials",
+      "Because f is not differentiable at x = 0"
+    ],
+    "a": 1,
+    "e": "The Intermediate Value Theorem (IVT) strictly requires continuity across the ENTIRE closed interval [a, b]. Because 1/(x - 1) has a Vertical Asymptote (VA) at x = 1 in [0, 2], the theorem's hypothesis is not met."
+  },
+  {
+    "id": "mth101-p2-23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Evaluate lim (x -> 1) cos( [pi * (x^2 - 1)] / (x - 1) ) using composite continuity.",
+    "o": [
+      "0",
+      "-1",
+      "1",
+      "Does not exist"
+    ],
+    "a": 2,
+    "e": "Inside cosine, factor (x^2 - 1)/(x - 1) = x + 1, whose limit as x -> 1 is 2. Since cosine is continuous everywhere, passing the limit inside gives cos(2*pi) = 1."
+  },
+  {
+    "id": "mth101-p2-24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "For a function f to be continuous on a closed interval [a, b], what special continuity conditions must hold at the two endpoints a and b?",
+    "o": [
+      "Two-sided limits must exist at both a and b",
+      "f(a) must equal f(b)",
+      "f must be left-continuous at a and right-continuous at b",
+      "f must be right-continuous at a and left-continuous at b"
+    ],
+    "a": 3,
+    "e": "Because points outside [a, b] are excluded from the interval, endpoint continuity requires only interior approach: Right-Hand Limit (RHL) equals f(a) at a, and Left-Hand Limit (LHL) equals f(b) at b."
+  },
+  {
+    "id": "mth101-p3-01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "The limit lim (h -> 0) [ ( (2 + h)^3 - 8 ) / h ] represents the derivative f'(a) of which function at which point?",
+    "o": [
+      "f(x) = x^3 at a = 2",
+      "f(x) = x^3 at a = 8",
+      "f(x) = 3x^2 at a = 2",
+      "f(x) = (x + 2)^3 at a = 0"
+    ],
+    "a": 0,
+    "e": "Matching the difference quotient lim (h -> 0) [f(a + h) - f(a)] / h identifies f(x) = x^3 and a = 2 (since f(2) = 2^3 = 8), yielding f'(2) = 3(2)^2 = 12."
+  },
+  {
+    "id": "mth101-p3-02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which statement correctly describes the relationship between continuity and differentiability of f(x) = |x - 3| at x = 3?",
+    "o": [
+      "Differentiable and continuous at x = 3",
+      "Continuous at x = 3, but NOT differentiable at x = 3",
+      "Differentiable at x = 3, but NOT continuous at x = 3",
+      "Neither continuous nor differentiable at x = 3"
+    ],
+    "a": 1,
+    "e": "f(x) = |x - 3| is continuous everywhere, yet forms a sharp corner at x = 3 where the left derivative is -1 and the right derivative is +1. Differentiability implies continuity, but continuity does not imply differentiability."
+  },
+  {
+    "id": "mth101-p3-03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Differentiate f(x) = 4*sqrt(x) - 6/x^2 with respect to x.",
+    "o": [
+      "4/sqrt(x) + 12/x",
+      "2/sqrt(x) - 12/x^3",
+      "2/sqrt(x) + 12/x^3",
+      "2*sqrt(x) + 6/x^3"
+    ],
+    "a": 2,
+    "e": "Rewrite in power form: f(x) = 4x^(1/2) - 6x^(-2). Applying the Power Rule d/dx(x^n) = n*x^(n-1) gives 4(1/2)x^(-1/2) - 6(-2)x^(-3) = 2/sqrt(x) + 12/x^3."
+  },
+  {
+    "id": "mth101-p3-04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Using the Product Rule, find f'(1) for f(x) = (x^2 + 3x)(2x - 5).",
+    "o": [
+      "1",
+      "8",
+      "-15",
+      "-7"
+    ],
+    "a": 3,
+    "e": "By Product Rule (uv)' = u'v + uv', f'(x) = (2x + 3)(2x - 5) + (x^2 + 3x)(2). At x = 1: (5)(-3) + (4)(2) = -15 + 8 = -7."
+  },
+  {
+    "id": "mth101-p3-05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "Find the derivative dy/dx of y = (3x + 1) / (2x - 5).",
+    "o": [
+      "-17 / (2x - 5)^2",
+      "17 / (2x - 5)^2",
+      "-13 / (2x - 5)^2",
+      "3/2"
+    ],
+    "a": 0,
+    "e": "By the Quotient Rule (u/v)' = (u'v - uv')/v^2: y' = [3(2x - 5) - (3x + 1)(2)] / (2x - 5)^2 = (6x - 15 - 6x - 2) / (2x - 5)^2 = -17 / (2x - 5)^2."
+  },
+  {
+    "id": "mth101-p3-06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Find the equation of the tangent line to the curve y = x^3 - 2x + 4 at x = 2.",
+    "o": [
+      "y = 10x + 8",
+      "y = 10x - 12",
+      "y = 12x - 16",
+      "y = 8x - 8"
+    ],
+    "a": 1,
+    "e": "At x = 2, y(2) = 8 - 4 + 4 = 8. Derivative y' = 3x^2 - 2 gives tangent slope m = 3(4) - 2 = 10. Point-slope form y - 8 = 10(x - 2) simplifies to y = 10x - 12."
+  },
+  {
+    "id": "mth101-p3-07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "A particle's position along a line is s(t) = t^3 - 6t^2 + 9t meters. What is its instantaneous acceleration at t = 3 seconds?",
+    "o": [
+      "0 m/s^2",
+      "9 m/s^2",
+      "6 m/s^2",
+      "18 m/s^2"
+    ],
+    "a": 2,
+    "e": "Velocity is v(t) = s'(t) = 3t^2 - 12t + 9, and acceleration is a(t) = v'(t) = s''(t) = 6t - 12. At t = 3 s, a(3) = 6(3) - 12 = 6 m/s^2."
+  },
+  {
+    "id": "mth101-p3-08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "What is the fourth derivative d^4/dx^4 of f(x) = x^4 - 5x^3 + 7x - 9?",
+    "o": [
+      "0",
+      "4",
+      "24x - 30",
+      "24"
+    ],
+    "a": 3,
+    "e": "Differentiating successively: f' = 4x^3 - 15x^2 + 7, f'' = 12x^2 - 30x, f''' = 24x - 30, and f^(4)(x) = 24 (which equals 4! while all lower-degree terms vanish)."
+  },
+  {
+    "id": "mth101-p3-09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Differentiate y = (3x^2 - 5x + 1)^4 using the Chain Rule.",
+    "o": [
+      "4(3x^2 - 5x + 1)^3 * (6x - 5)",
+      "4(6x - 5)^3",
+      "4(3x^2 - 5x + 1)^3",
+      "12x(3x^2 - 5x + 1)^3"
+    ],
+    "a": 0,
+    "e": "By the Chain Rule d/dx[u^4] = 4u^3 * (du/dx) with u = 3x^2 - 5x + 1 and du/dx = 6x - 5, we obtain dy/dx = 4(3x^2 - 5x + 1)^3 * (6x - 5)."
+  },
+  {
+    "id": "mth101-p3-10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Find dy/dx for y = cos(4x^2).",
+    "o": [
+      "-sin(4x^2)",
+      "-8x * sin(4x^2)",
+      "8x * sin(4x^2)",
+      "-4 * sin(4x^2)"
+    ],
+    "a": 1,
+    "e": "Outer derivative d/du(cos u) = -sin u carries a minus sign; inner derivative d/dx(4x^2) = 8x. Multiplying gives dy/dx = -8x * sin(4x^2)."
+  },
+  {
+    "id": "mth101-p3-11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Differentiate f(x) = sec(5x) with respect to x.",
+    "o": [
+      "sec(5x) tan(5x)",
+      "5 sec^2(5x)",
+      "5 sec(5x) tan(5x)",
+      "-5 csc(5x) cot(5x)"
+    ],
+    "a": 2,
+    "e": "Recall d/du(sec u) = sec(u) tan(u). With inner argument u = 5x and u' = 5, the Chain Rule produces f'(x) = 5 sec(5x) tan(5x)."
+  },
+  {
+    "id": "mth101-p3-12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Find the derivative of y = sin^3(2x).",
+    "o": [
+      "3 sin^2(2x)",
+      "6 cos^2(2x)",
+      "3 sin^2(2x) cos(2x)",
+      "6 sin^2(2x) cos(2x)"
+    ],
+    "a": 3,
+    "e": "Apply the three-layer Chain Rule outside-in on [sin(2x)]^3: outer power gives 3 sin^2(2x), middle sine gives cos(2x), inner 2x gives 2, multiplying to 6 sin^2(2x) cos(2x)."
+  },
+  {
+    "id": "mth101-p3-13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Differentiate f(x) = e^(3x) * ln(x) for x > 0.",
+    "o": [
+      "e^(3x) * [ 3 ln(x) + 1/x ]",
+      "3e^(3x) / x",
+      "e^(3x) * [ ln(x) + 3/x ]",
+      "3e^(3x) ln(x) + e^(3x)"
+    ],
+    "a": 0,
+    "e": "Use Product Rule with u = e^(3x) (u' = 3e^(3x)) and v = ln(x) (v' = 1/x): f'(x) = 3e^(3x) ln(x) + e^(3x)(1/x) = e^(3x)[3 ln(x) + 1/x]."
+  },
+  {
+    "id": "mth101-p3-14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "What is the derivative of y = 7^(2x) with respect to x?",
+    "o": [
+      "2x * 7^(2x - 1)",
+      "2 * 7^(2x) * ln(7)",
+      "7^(2x) * ln(7)",
+      "2 * 7^(2x) / ln(7)"
+    ],
+    "a": 1,
+    "e": "Using the general exponential rule d/dx(a^u) = a^u * ln(a) * u' with a = 7, u = 2x, and u' = 2 gives dy/dx = 2 * 7^(2x) * ln(7)."
+  },
+  {
+    "id": "mth101-p3-15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Find dy/dx for y = ln(x^2 + 4x + 5).",
+    "o": [
+      "1 / (x^2 + 4x + 5)",
+      "ln(2x + 4)",
+      "(2x + 4) / (x^2 + 4x + 5)",
+      "(x^2 + 4x + 5) / (2x + 4)"
+    ],
+    "a": 2,
+    "e": "By the logarithmic Chain Rule d/dx[ln(g(x))] = g'(x)/g(x), differentiating g(x) = x^2 + 4x + 5 yields g'(x) = 2x + 4, so dy/dx = (2x + 4)/(x^2 + 4x + 5)."
+  },
+  {
+    "id": "mth101-p3-16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "Use logarithmic differentiation to find dy/dx for y = x^x (x > 0).",
+    "o": [
+      "x * x^(x - 1)",
+      "x^x * ln(x)",
+      "x^(x - 1) * (ln x + 1)",
+      "x^x * (ln x + 1)"
+    ],
+    "a": 3,
+    "e": "Taking natural logs gives ln y = x ln x. Differentiating both sides with respect to x gives (1/y)(dy/dx) = 1*ln x + x*(1/x) = ln x + 1, so dy/dx = x^x (ln x + 1)."
+  },
+  {
+    "id": "mth101-p3-17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Differentiate y = arctan(3x) with respect to x.",
+    "o": [
+      "3 / (1 + 9x^2)",
+      "1 / (1 + 9x^2)",
+      "3 / (1 + 3x^2)",
+      "3 / sqrt(1 - 9x^2)"
+    ],
+    "a": 0,
+    "e": "Apply d/dx[arctan u] = u' / (1 + u^2) with u = 3x and u' = 3: dy/dx = 3 / (1 + (3x)^2) = 3 / (1 + 9x^2)."
+  },
+  {
+    "id": "mth101-p3-18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Find dy/dx for y = arcsin(x^2) on |x| < 1.",
+    "o": [
+      "1 / sqrt(1 - x^4)",
+      "2x / sqrt(1 - x^4)",
+      "2x / sqrt(1 - x^2)",
+      "-2x / sqrt(1 - x^4)"
+    ],
+    "a": 1,
+    "e": "Use d/dx[arcsin u] = u' / sqrt(1 - u^2) with u = x^2 and u' = 2x to obtain dy/dx = 2x / sqrt(1 - x^4)."
+  },
+  {
+    "id": "mth101-p3-19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Find dy/dx implicitly for the ellipse 4x^2 + 9y^2 = 36.",
+    "o": [
+      "-9y / (4x)",
+      "4x / (9y)",
+      "-4x / (9y)",
+      "-4x / 9"
+    ],
+    "a": 2,
+    "e": "Differentiating both sides with respect to x gives 8x + 18y(dy/dx) = 0. Solving for dy/dx produces dy/dx = -8x / (18y) = -4x / (9y)."
+  },
+  {
+    "id": "mth101-p3-20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "Given x^2 + xy + y^2 = 7, find the tangent slope dy/dx at the point (1, 2).",
+    "o": [
+      "-5/4",
+      "4/5",
+      "-3/5",
+      "-4/5"
+    ],
+    "a": 3,
+    "e": "Differentiate implicitly using Product Rule on xy: 2x + y + x(dy/dx) + 2y(dy/dx) = 0 => dy/dx = -(2x + y)/(x + 2y). At (1, 2), dy/dx = -(2 + 2)/(1 + 4) = -4/5."
+  },
+  {
+    "id": "mth101-p3-21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "Find the slope of the NORMAL line to the circle x^2 + y^2 = 25 at the point (3, 4).",
+    "o": [
+      "4/3",
+      "3/4",
+      "-3/4",
+      "-4/3"
+    ],
+    "a": 0,
+    "e": "Implicit differentiation gives tangent slope m_t = -x/y = -3/4. Because the normal line is perpendicular to the tangent, m_n = -1/m_t = +4/3 (passing straight through the origin center)."
+  },
+  {
+    "id": "mth101-p3-22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "Use local linear approximation L(x) = f(a) + f'(a)(x - a) for f(x) = sqrt(x) at a = 16 to estimate sqrt(16.4).",
+    "o": [
+      "4.025",
+      "4.05",
+      "4.10",
+      "4.20"
+    ],
+    "a": 1,
+    "e": "At a = 16, f(16) = 4 and f'(x) = 1/(2*sqrt(x)) gives f'(16) = 1/8 = 0.125. Thus L(16.4) = 4 + (0.125)(0.4) = 4 + 0.05 = 4.05."
+  },
+  {
+    "id": "mth101-p3-23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "The radius of a circular oil ripple expands at dr/dt = 2 m/s. How fast is the circle's area A = pi*r^2 increasing when r = 5 m?",
+    "o": [
+      "10*pi m^2/s",
+      "25*pi m^2/s",
+      "20*pi m^2/s",
+      "50*pi m^2/s"
+    ],
+    "a": 2,
+    "e": "Differentiate A = pi*r^2 with respect to time t first: dA/dt = 2*pi*r*(dr/dt). Substituting r = 5 m and dr/dt = 2 m/s yields dA/dt = 2*pi*(5)(2) = 20*pi m^2/s."
+  },
+  {
+    "id": "mth101-p3-24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Air is pumped into a spherical balloon (V = (4/3)*pi*r^3) at dV/dt = 36*pi cm^3/s. Find dr/dt when r = 3 cm.",
+    "o": [
+      "1/3 cm/s",
+      "3 cm/s",
+      "4 cm/s",
+      "1 cm/s"
+    ],
+    "a": 3,
+    "e": "Differentiate V = (4/3)*pi*r^3 with respect to t: dV/dt = 4*pi*r^2*(dr/dt). Plugging dV/dt = 36*pi and r = 3 gives 36*pi = 4*pi*(9)*(dr/dt) = 36*pi*(dr/dt), so dr/dt = 1 cm/s."
+  },
+  {
+    "id": "mth101-p4-01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What two conditions guarantee that a function f attains both an absolute maximum and an absolute minimum under the Extreme Value Theorem (EVT)?",
+    "o": [
+      "f is continuous on a closed, bounded interval [a, b]",
+      "f is differentiable on an open interval (a, b)",
+      "f'(x) = 0 at least once inside (a, b)",
+      "f(a) = f(b) and f is monotonic on [a, b]"
+    ],
+    "a": 0,
+    "e": "The Extreme Value Theorem (EVT) strictly requires continuity across a closed and bounded interval [a, b]. Open intervals like (0, 1) or discontinuous curves can fail to reach an absolute max or min."
+  },
+  {
+    "id": "mth101-p4-02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Find all Critical Points (CP) of f(x) = x^3 - 27x + 4 on the real line.",
+    "o": [
+      "x = 0 only",
+      "x = -3 and x = 3",
+      "x = 3 only",
+      "x = -9 and x = 9"
+    ],
+    "a": 1,
+    "e": "Differentiate to obtain f'(x) = 3x^2 - 27 = 3(x^2 - 9) = 3(x - 3)(x + 3). Setting f'(x) = 0 yields the two Critical Points (CP) x = -3 and x = 3."
+  },
+  {
+    "id": "mth101-p4-03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "What is the absolute MINIMUM value attained by f(x) = x^3 - 27x + 4 on the closed interval [-4, 4]?",
+    "o": [
+      "-40",
+      "48",
+      "-50",
+      "58"
+    ],
+    "a": 2,
+    "e": "Critical points are x = -3 and x = 3. Evaluating f at critical points and endpoints: f(-4) = 48, f(-3) = 58, f(3) = 27 - 81 + 4 = -50, f(4) = 64 - 108 + 4 = -40. The absolute minimum is -50."
+  },
+  {
+    "id": "mth101-p4-04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Find the absolute maximum and absolute minimum values of f(x) = 4 - x^2 on [-3, 1].",
+    "o": [
+      "Max = 4, Min = 3",
+      "Max = 3, Min = -5",
+      "Max = 13, Min = 3",
+      "Max = 4, Min = -5"
+    ],
+    "a": 3,
+    "e": "f'(x) = -2x = 0 gives critical point x = 0 in (-3, 1). Checking candidates: f(-3) = 4 - 9 = -5, f(0) = 4, and f(1) = 4 - 1 = 3. Hence absolute max is 4 and absolute min is -5."
+  },
+  {
+    "id": "mth101-p4-05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "Find the number c guaranteed by Rolle's Theorem for f(x) = x^2 - 6x + 5 on the interval [1, 5].",
+    "o": [
+      "c = 3",
+      "c = 2",
+      "c = 1",
+      "c = 4"
+    ],
+    "a": 0,
+    "e": "Polynomial f is continuous on [1, 5], differentiable on (1, 5), and f(1) = 0 = f(5). Solving f'(c) = 2c - 6 = 0 produces c = 3, which lies strictly inside (1, 5)."
+  },
+  {
+    "id": "mth101-p4-06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 6,
+    "questionType": "scenario",
+    "q": "Why does Rolle's Theorem NOT apply to f(x) = 1 - |x| on [-1, 1] even though f(-1) = 0 = f(1)?",
+    "o": [
+      "Because f is discontinuous at x = 0",
+      "Because f is not differentiable at the sharp corner x = 0 inside (-1, 1)",
+      "Because f(0) = 1 is positive",
+      "Because the interval [-1, 1] is symmetric around zero"
+    ],
+    "a": 1,
+    "e": "Rolle's Theorem requires differentiability at EVERY point of the open interval (-1, 1). Because 1 - |x| has a corner at x = 0 where left and right derivatives disagree (+1 vs -1), Rolle's Theorem fails."
+  },
+  {
+    "id": "mth101-p4-07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Find the interior number c satisfying the Mean Value Theorem (MVT) for f(x) = x^2 + 2x on [1, 5].",
+    "o": [
+      "c = 2",
+      "c = 4",
+      "c = 3",
+      "c = 2.5"
+    ],
+    "a": 2,
+    "e": "By the Mean Value Theorem (MVT), f'(c) = [f(5) - f(1)] / (5 - 1) = (35 - 3) / 4 = 8. Since f'(x) = 2x + 2, solving 2c + 2 = 8 yields c = 3 in (1, 5)."
+  },
+  {
+    "id": "mth101-p4-08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Find the interior value c guaranteed by the Mean Value Theorem (MVT) for f(x) = sqrt(x) on [0, 4].",
+    "o": [
+      "c = 4",
+      "c = 2",
+      "c = 1/2",
+      "c = 1"
+    ],
+    "a": 3,
+    "e": "f(x) = sqrt(x) is continuous on [0, 4] and differentiable on (0, 4). Average slope is [f(4) - f(0)]/(4 - 0) = 2/4 = 1/2. Setting f'(c) = 1/(2*sqrt(c)) = 1/2 gives sqrt(c) = 1, so c = 1."
+  },
+  {
+    "id": "mth101-p4-09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Using Newton's Method on f(x) = x^3 - 7x - 1 = 0 with initial guess x_1 = 2, calculate the next approximation x_2.",
+    "o": [
+      "17/5",
+      "3/5",
+      "11/5",
+      "7/5"
+    ],
+    "a": 0,
+    "e": "Here f(2) = 8 - 14 - 1 = -7 and f'(x) = 3x^2 - 7 gives f'(2) = 12 - 7 = 5. By Newton's formula x_2 = x_1 - f(x_1)/f'(x_1) = 2 - (-7)/5 = 2 + 7/5 = 17/5."
+  },
+  {
+    "id": "mth101-p4-10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Apply one step of Newton's Method to approximate sqrt(5) via f(x) = x^2 - 5 = 0 starting at x_1 = 2.",
+    "o": [
+      "2.10",
+      "2.25",
+      "2.50",
+      "1.75"
+    ],
+    "a": 1,
+    "e": "With f(x) = x^2 - 5 and f'(x) = 2x, at x_1 = 2 we get f(2) = -1 and f'(2) = 4. Thus x_2 = 2 - (-1)/4 = 2 + 0.25 = 2.25."
+  },
+  {
+    "id": "mth101-p4-11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "On which open interval is the function f(x) = x^3 - 6x^2 + 9x + 2 strictly DECREASING?",
+    "o": [
+      "(-infinity, 1)",
+      "(3, +infinity)",
+      "(1, 3)",
+      "(-infinity, 2)"
+    ],
+    "a": 2,
+    "e": "Compute f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3). Testing x = 2 gives f'(2) = 3(1)(-1) = -3 < 0, while f' > 0 outside (1, 3). Hence f decreases strictly on (1, 3)."
+  },
+  {
+    "id": "mth101-p4-12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Suppose f'(c) = 0 and f''(c) = 0 at a critical point x = c. What does the Second Derivative Test (SDT) conclude?",
+    "o": [
+      "x = c must be an Inflection Point (IP)",
+      "x = c is a local minimum",
+      "x = c cannot be a local extremum",
+      "The Second Derivative Test (SDT) is inconclusive and the First Derivative Test (FDT) must be used"
+    ],
+    "a": 3,
+    "e": "When f''(c) = 0, the Second Derivative Test (SDT) yields no verdict: f(x) = x^4 has a local min at 0, f(x) = -x^4 has a local max, and f(x) = x^3 has an inflection point—always apply the First Derivative Test (FDT)."
+  },
+  {
+    "id": "mth101-p4-13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Find the x-coordinate of the Inflection Point (IP) of f(x) = x^3 - 9x^2 + 15x - 4.",
+    "o": [
+      "x = 3",
+      "x = 1",
+      "x = 5",
+      "x = 0"
+    ],
+    "a": 0,
+    "e": "f'(x) = 3x^2 - 18x + 15 and f''(x) = 6x - 18 = 6(x - 3). Because f'' changes sign from negative (x < 3) to positive (x > 3), x = 3 is the exact Inflection Point (IP)."
+  },
+  {
+    "id": "mth101-p4-14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "How many Inflection Points (IP) does f(x) = x^4 - 6x^2 + 8 possess?",
+    "o": [
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    "a": 1,
+    "e": "f'(x) = 4x^3 - 12x and f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1). Since f'' changes sign across both x = -1 (+ to -) and x = 1 (- to +), there are exactly 2 Inflection Points (IP)."
+  },
+  {
+    "id": "mth101-p4-15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Use the Second Derivative Test (SDT) to classify the stationary point x = 2 of f(x) = 3x^4 - 24x^2 + 1.",
+    "o": [
+      "Local maximum",
+      "Inflection point",
+      "Local minimum",
+      "Test inconclusive"
+    ],
+    "a": 2,
+    "e": "f'(x) = 12x^3 - 48x = 12x(x^2 - 4) confirms f'(2) = 0. Computing f''(x) = 36x^2 - 48 gives f''(2) = 144 - 48 = +96 > 0, proving a local minimum by the Second Derivative Test (SDT)."
+  },
+  {
+    "id": "mth101-p4-16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "If a twice-differentiable curve satisfies f'(x) < 0 and f''(x) > 0 on an interval (a, b), how does its graph look on (a, b)?",
+    "o": [
+      "Rising and bending upward",
+      "Falling and bending downward",
+      "Rising and bending downward",
+      "Falling and bending upward"
+    ],
+    "a": 3,
+    "e": "f'(x) < 0 means the curve is strictly decreasing (falling left to right), while f''(x) > 0 means it is concave upward (bending like the left wall of an upright bowl)."
+  },
+  {
+    "id": "mth101-p4-17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Find two positive real numbers whose sum is 30 and whose product P = x*y is as large as possible.",
+    "o": [
+      "15 and 15",
+      "10 and 20",
+      "12 and 18",
+      "5 and 25"
+    ],
+    "a": 0,
+    "e": "Constraint y = 30 - x gives objective P(x) = x(30 - x) = 30x - x^2. Solving P'(x) = 30 - 2x = 0 gives x = 15, y = 15; P''(x) = -2 < 0 confirms global maximum P = 225."
+  },
+  {
+    "id": "mth101-p4-18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "A rectangular pasture of area 100 m^2 is to be enclosed with minimum total perimeter P = 2x + 2y. What is the minimum possible perimeter?",
+    "o": [
+      "20 m",
+      "40 m",
+      "50 m",
+      "100 m"
+    ],
+    "a": 1,
+    "e": "Constraint y = 100/x yields P(x) = 2x + 200/x. Setting P'(x) = 2 - 200/x^2 = 0 gives x^2 = 100 => x = 10 m, y = 10 m (a square), with minimum perimeter P = 4(10) = 40 m."
+  },
+  {
+    "id": "mth101-p4-19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Evaluate lim (x -> 0) [ (e^(3x) - 1) / x ] using L'Hopital's Rule.",
+    "o": [
+      "0",
+      "1",
+      "3",
+      "e^3"
+    ],
+    "a": 2,
+    "e": "Direct substitution gives the indeterminate form 0/0. Differentiating numerator and denominator separately via L'Hopital's Rule gives lim (x -> 0) [ 3e^(3x) / 1 ] = 3e^0 = 3."
+  },
+  {
+    "id": "mth101-p4-20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "Evaluate lim (x -> +infinity) [ (ln x) / x ] using L'Hopital's Rule.",
+    "o": [
+      "e",
+      "1",
+      "+infinity",
+      "0"
+    ],
+    "a": 3,
+    "e": "As x -> +infinity, this is an infinity/infinity indeterminate form. Applying L'Hopital's Rule yields lim (x -> +infinity) [ (1/x) / 1 ] = lim (1/x) = 0, showing x grows far faster than ln x."
+  },
+  {
+    "id": "mth101-p4-21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "Evaluate lim (x -> 0) [ (1 - cos(2x)) / x^2 ] by applying L'Hopital's Rule twice.",
+    "o": [
+      "2",
+      "1",
+      "1/2",
+      "4"
+    ],
+    "a": 0,
+    "e": "First pass (0/0): lim [2 sin(2x) / (2x)] = lim [sin(2x)/x], still 0/0. Second pass via L'Hopital's Rule: lim [2 cos(2x) / 1] = 2 * cos(0) = 2."
+  },
+  {
+    "id": "mth101-p4-22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "Evaluate the 0 * (-infinity) indeterminate product: lim (x -> 0+) [ x * ln(x) ].",
+    "o": [
+      "-1",
+      "0",
+      "-infinity",
+      "1"
+    ],
+    "a": 1,
+    "e": "Rewrite x * ln(x) as ln(x) / (1/x) (form -infinity / +infinity). L'Hopital's Rule gives lim (x -> 0+) [ (1/x) / (-1/x^2) ] = lim (x -> 0+) (-x) = 0."
+  },
+  {
+    "id": "mth101-p4-23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Evaluate the exponential indeterminate limit (1^infinity): lim (x -> +infinity) (1 + 4/x)^x.",
+    "o": [
+      "1",
+      "4",
+      "e^4",
+      "+infinity"
+    ],
+    "a": 2,
+    "e": "Set y = (1 + 4/x)^x so ln y = ln(1 + 4/x) / (1/x) (form 0/0). L'Hopital's Rule gives [ (-4/x^2)/(1 + 4/x) ] / (-1/x^2) = 4/(1 + 4/x) -> 4. Exponentiating back gives e^4."
+  },
+  {
+    "id": "mth101-p4-24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Which of the following limit forms is NOT indeterminate and must NEVER be fed into L'Hopital's Rule?",
+    "o": [
+      "0 / 0",
+      "infinity / infinity",
+      "1^infinity",
+      "0 / infinity"
+    ],
+    "a": 3,
+    "e": "0/infinity is determinate and immediately equals 0 (tiny numerator divided by huge denominator). The seven true indeterminate forms are 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, and inf^0."
+  },
+  {
+    "id": "mth101-p5-01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Evaluate the indefinite integral: integral (6x^2 - 4/x + e^x) dx.",
+    "o": [
+      "2x^3 - 4 ln|x| + e^x + C",
+      "12x + 4/x^2 + e^x + C",
+      "2x^3 + 4/x^2 + e^x + C",
+      "3x^3 - 4 ln|x| + e^x + C"
+    ],
+    "a": 0,
+    "e": "Integrate term-by-term: integral 6x^2 dx = 2x^3, integral (-4/x) dx = -4 ln|x|, and integral e^x dx = e^x, adding the mandatory arbitrary constant + C."
+  },
+  {
+    "id": "mth101-p5-02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Evaluate the finite Sigma sum: sum(k=1 to 7) (k^2 - 6).",
+    "o": [
+      "140",
+      "98",
+      "42",
+      "134"
+    ],
+    "a": 1,
+    "e": "Split the sum: sum(k=1 to 7) k^2 - sum(k=1 to 7) 6 = [7(8)(15)/6] - 6(7) = 140 - 42 = 98."
+  },
+  {
+    "id": "mth101-p5-03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Evaluate the definite integral integral(1 to 4) (3 + 3*sqrt(x)) dx using Part 1 of the Fundamental Theorem of Calculus (FTC).",
+    "o": [
+      "18",
+      "28",
+      "23",
+      "14"
+    ],
+    "a": 2,
+    "e": "An antiderivative is F(x) = 3x + 2x^(3/2). By Fundamental Theorem of Calculus (FTC) Part 1: F(4) - F(1) = [3(4) + 2(8)] - [3(1) + 2(1)] = 28 - 5 = 23."
+  },
+  {
+    "id": "mth101-p5-04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Given integral(2 to 4) f(x) dx = -5, integral(4 to 3) f(x) dx = -3, and integral(3 to 5) f(x) dx = 4, find integral(2 to 5) f(x) dx.",
+    "o": [
+      "-12",
+      "2",
+      "4",
+      "-4"
+    ],
+    "a": 3,
+    "e": "By interval additivity of definite integrals, chain the limits directly: integral(2 to 5) f(x) dx = integral(2 to 4) f + integral(4 to 3) f + integral(3 to 5) f = (-5) + (-3) + 4 = -4."
+  },
+  {
+    "id": "mth101-p5-05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "Using Part 2 of the Fundamental Theorem of Calculus (FTC) and the Chain Rule, evaluate d/dx [ integral(1 to x^2) sin(t^3) dt ].",
+    "o": [
+      "2x * sin(x^6)",
+      "sin(x^6)",
+      "3x^2 * cos(x^6)",
+      "2x * sin(x^3)"
+    ],
+    "a": 0,
+    "e": "By Fundamental Theorem of Calculus (FTC) Part 2 with upper limit g(x) = x^2: d/dx integral(1 to g(x)) f(t) dt = f(g(x)) * g'(x) = sin((x^2)^3) * (2x) = 2x * sin(x^6)."
+  },
+  {
+    "id": "mth101-p5-06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Evaluate integral [ (1 + ln x)^3 / x ] dx by u-substitution.",
+    "o": [
+      "3(1 + ln x)^2 + C",
+      "(1 + ln x)^4 / 4 + C",
+      "ln|1 + ln x| + C",
+      "(1 + ln x)^4 + C"
+    ],
+    "a": 1,
+    "e": "Let u = 1 + ln x so du = (1/x) dx. The integral transforms cleanly into integral u^3 du = u^4 / 4 + C = (1 + ln x)^4 / 4 + C."
+  },
+  {
+    "id": "mth101-p5-07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Evaluate the trigonometric integral: integral sec(x) * (sec x + cos x) dx.",
+    "o": [
+      "tan^2(x) + x + C",
+      "sec(x) + sin(x) + C",
+      "tan(x) + x + C",
+      "sec^2(x) + 1 + C"
+    ],
+    "a": 2,
+    "e": "Expand first: sec(x)(sec x + cos x) = sec^2(x) + sec(x)*cos(x) = sec^2(x) + 1. Integrating term-by-term yields tan(x) + x + C."
+  },
+  {
+    "id": "mth101-p5-08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Evaluate integral x * cos(x) dx using Integration by Parts (IBP).",
+    "o": [
+      "x sin(x) - cos(x) + C",
+      "(x^2 / 2) sin(x) + C",
+      "-x sin(x) + cos(x) + C",
+      "x sin(x) + cos(x) + C"
+    ],
+    "a": 3,
+    "e": "Choose u = x (du = dx) and dv = cos(x) dx (v = sin x). Integration by Parts (IBP) gives uv - integral v du = x sin(x) - integral sin(x) dx = x sin(x) + cos(x) + C."
+  },
+  {
+    "id": "mth101-p5-09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Evaluate integral ln(x) dx for x > 0 using Integration by Parts (IBP).",
+    "o": [
+      "x ln(x) - x + C",
+      "x ln(x) + x + C",
+      "1/x + C",
+      "x^2 ln(x) / 2 + C"
+    ],
+    "a": 0,
+    "e": "Set u = ln(x) (du = dx/x) and dv = 1 dx (v = x). Then Integration by Parts (IBP) produces x ln(x) - integral x*(1/x) dx = x ln(x) - integral 1 dx = x ln(x) - x + C."
+  },
+  {
+    "id": "mth101-p5-10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "In Partial Fraction Decomposition (PFD) of (5x + 1) / [ (x - 1)(x + 2) ] = A/(x - 1) + B/(x + 2), what are the constants A and B?",
+    "o": [
+      "A = 3, B = 2",
+      "A = 2, B = 3",
+      "A = 2, B = -3",
+      "A = 1, B = 4"
+    ],
+    "a": 1,
+    "e": "Clearing denominators gives 5x + 1 = A(x + 2) + B(x - 1). Setting x = 1 gives 6 = 3A => A = 2; setting x = -2 gives -9 = -3B => B = 3."
+  },
+  {
+    "id": "mth101-p5-11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Find the exact area enclosed between the curves y = x and y = x^2 on [0, 1].",
+    "o": [
+      "1/2",
+      "1/3",
+      "1/6",
+      "1/4"
+    ],
+    "a": 2,
+    "e": "On [0, 1], x >= x^2, so Area = integral(0 to 1) (x - x^2) dx = [ x^2/2 - x^3/3 ]_0^1 = 1/2 - 1/3 = 1/6."
+  },
+  {
+    "id": "mth101-p5-12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Use the Disk Method to find the volume of the solid formed by revolving y = sqrt(x) on [0, 4] about the x-axis.",
+    "o": [
+      "4*pi",
+      "32*pi/3",
+      "16*pi",
+      "8*pi"
+    ],
+    "a": 3,
+    "e": "Disk Method V = pi * integral(0 to 4) [sqrt(x)]^2 dx = pi * integral(0 to 4) x dx = pi * [x^2 / 2]_0^4 = pi * (16 / 2) = 8*pi."
+  },
+  {
+    "id": "mth101-p5-13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Using the Washer Method, set up and evaluate the volume formed when the region between y = x + 1/2 and y = x over [0, 2] is revolved around the x-axis.",
+    "o": [
+      "5*pi/2",
+      "3*pi",
+      "2*pi",
+      "9*pi/2"
+    ],
+    "a": 0,
+    "e": "Outer radius R = x + 1/2 and inner radius r = x. Washer integral: V = pi * integral(0 to 2) [(x + 1/2)^2 - x^2] dx = pi * integral(0 to 2) (x + 1/4) dx = pi * [x^2/2 + x/4]_0^2 = pi * (2 + 1/2) = 5*pi/2."
+  },
+  {
+    "id": "mth101-p5-14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "Using the Cylindrical Shell Method, find the volume generated when the region under y = x^3 above the x-axis on [0, 3] is revolved about the y-axis.",
+    "o": [
+      "81*pi / 2",
+      "486*pi / 5",
+      "243*pi / 5",
+      "162*pi"
+    ],
+    "a": 1,
+    "e": "Shell formula around y-axis: V = 2*pi * integral(0 to 3) x * f(x) dx = 2*pi * integral(0 to 3) x^4 dx = 2*pi * [x^5 / 5]_0^3 = 2*pi * (243/5) = 486*pi / 5."
+  },
+  {
+    "id": "mth101-p5-15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Find the exact arc length of the curve y = (2/3)x^(3/2) over the interval [0, 3].",
+    "o": [
+      "8/3",
+      "7/3",
+      "14/3",
+      "16/3"
+    ],
+    "a": 2,
+    "e": "Compute y' = x^(1/2), so 1 + (y')^2 = 1 + x. Arc length L = integral(0 to 3) sqrt(1 + x) dx = [(2/3)(1 + x)^(3/2)]_0^3 = (2/3)(4^(3/2) - 1^(3/2)) = (2/3)(8 - 1) = 14/3."
+  },
+  {
+    "id": "mth101-p5-16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "Determine the exact value of the Type I improper integral integral(0 to +infinity) e^(-3x) dx.",
+    "o": [
+      "3",
+      "Diverges",
+      "1",
+      "1/3"
+    ],
+    "a": 3,
+    "e": "Write as lim (t -> +infinity) [ -(1/3)e^(-3x) ]_0^t = lim (t -> +infinity) [ -(1/3)e^(-3t) + 1/3 ] = 0 + 1/3 = 1/3."
+  },
+  {
+    "id": "mth101-p5-17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "For which real values of p does the improper integral integral(1 to +infinity) (1 / x^p) dx converge?",
+    "o": [
+      "p > 1",
+      "p >= 1",
+      "0 < p < 1",
+      "p < 1"
+    ],
+    "a": 0,
+    "e": "For p = 1, integral(1 to t) dx/x = ln(t) -> +infinity (diverges). For p != 1, [x^(1-p)/(1-p)]_1^t converges to 1/(p - 1) if and only if 1 - p < 0, i.e., p > 1."
+  },
+  {
+    "id": "mth101-p5-18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Find the limit of the infinite sequence a_n = (3n^2 - 5n + 1) / (6n^2 + 4) as n -> infinity.",
+    "o": [
+      "0",
+      "1/2",
+      "3",
+      "Diverges"
+    ],
+    "a": 1,
+    "e": "Dividing numerator and denominator by n^2 produces (3 - 5/n + 1/n^2) / (6 + 4/n^2) -> 3/6 = 1/2 as n -> infinity."
+  },
+  {
+    "id": "mth101-p5-19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Find the exact sum of the convergent geometric series sum(n=0 to infinity) 5 * (2/3)^n.",
+    "o": [
+      "10/3",
+      "5/3",
+      "15",
+      "Diverges"
+    ],
+    "a": 2,
+    "e": "Here first term a = 5 and common ratio r = 2/3 satisfies |r| < 1. The geometric series sum formula S = a / (1 - r) gives 5 / (1 - 2/3) = 5 / (1/3) = 15."
+  },
+  {
+    "id": "mth101-p5-20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why does the infinite series sum(n=1 to infinity) [ n / (2n + 1) ] diverge immediately?",
+    "o": [
+      "Because the Ratio Test yields L = 0",
+      "Because it is a convergent geometric series with r = 1/2",
+      "Because its terms alternate in sign",
+      "Because it fails the nth-Term Divergence Test since lim (n -> infinity) a_n = 1/2 != 0"
+    ],
+    "a": 3,
+    "e": "By the nth-Term Divergence Test, if lim (n -> infinity) a_n != 0, the series must diverge. Here lim n/(2n + 1) = 1/2 != 0, proving immediate divergence."
+  },
+  {
+    "id": "mth101-p5-21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How is the Alternating Harmonic Series sum(n=1 to infinity) [ (-1)^(n+1) / n ] classified?",
+    "o": [
+      "Conditionally convergent",
+      "Absolutely convergent",
+      "Divergent",
+      "Convergent geometric series"
+    ],
+    "a": 0,
+    "e": "By the Alternating Series Test (AST), b_n = 1/n decreases to 0 so the alternating series converges. However, sum |a_n| = sum (1/n) is the divergent Harmonic p-series (p = 1), making it conditionally convergent."
+  },
+  {
+    "id": "mth101-p5-22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "Apply the Ratio Test to determine the convergence of sum(n=1 to infinity) (3^n / n!).",
+    "o": [
+      "L = 3 > 1, so it diverges",
+      "L = 0 < 1, so it converges absolutely",
+      "L = 1, so the Ratio Test is inconclusive",
+      "L = 1/3, so it converges conditionally"
+    ],
+    "a": 1,
+    "e": "Compute L = lim (n -> infinity) | [3^(n+1)/(n+1)!] * [n!/3^n] | = lim (n -> infinity) 3/(n + 1) = 0. Because L = 0 < 1, the series converges absolutely."
+  },
+  {
+    "id": "mth101-p5-23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Find the Radius of Convergence (ROC) R of the power series sum(n=0 to infinity) [ (x - 4)^n / 5^n ].",
+    "o": [
+      "R = 1/5",
+      "R = 4",
+      "R = 5",
+      "R = +infinity"
+    ],
+    "a": 2,
+    "e": "Rewrite as geometric power series sum [(x - 4)/5]^n, which converges absolutely iff |(x - 4)/5| < 1, i.e., |x - 4| < 5. Hence the Radius of Convergence (ROC) is R = 5."
+  },
+  {
+    "id": "mth101-p5-24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What are the first three nonzero terms of the Maclaurin series expansion of sin(x)?",
+    "o": [
+      "1 - x^2/2! + x^4/4!",
+      "x + x^3/3! + x^5/5!",
+      "1 + x + x^2/2!",
+      "x - x^3/3! + x^5/5!"
+    ],
+    "a": 3,
+    "e": "Evaluating derivatives of sin(x) at a = 0 gives f(0) = 0, f'(0) = 1, f''(0) = 0, f'''(0) = -1, f^(5)(0) = 1, producing the alternating odd-power Maclaurin series x - x^3/3! + x^5/5! - ..."
+  }
+]

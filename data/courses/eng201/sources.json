@@ -1,0 +1,30 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201",
+  "handouts": [
+    {
+      "title": "Virtual University Official ENG201 Complete Handouts (Lectures 1–45)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201",
+      "coverage": "Lectures 1–45: Oral Communication, Reader-Centered Writing, Audience Analysis, Seven C's, Three-Step Process, Memos, Letters, Good/Bad/Persuasive Messages, Reports, Proposals, Instructions, 12 Visual Aids, Specifications, Grammar/Mechanics, Listening, Interviews, Meetings & Oral Presentations"
+    },
+    {
+      "title": "ENG201 Business Correspondence, Report Architecture & Technical Editing Workbook",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201",
+      "coverage": "Applied drills for Direct vs. Indirect organizational plans, Attention, Interest, Desire, Action (AIDA) persuasion, formal report pagination, Request for Proposal (RFP) structure, hazard callouts, and sentence mechanics"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–30",
+      "title": "Midterm Video Lecture Series — Audience Analysis, Seven C's, Business Messages, Reports, Proposals & Instructions",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201"
+    },
+    {
+      "range": "Lectures 31–45",
+      "title": "Final Term Video Lecture Series — 12 Visual Aids, Specifications, Language Review, Listening, Interviews & Presentations",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201"
+    }
+  ],
+  "pastPapersNote": "All 115 Multiple Choice Questions (MCQs) and 30 worked 3-mark and 5-mark business/technical writing subjective answers are freshly authored and verified against the official Virtual University ENG201 45-lecture curriculum and recurring Midterm and Final examination patterns with zero scraped watermarks or cross-course contamination."
+}

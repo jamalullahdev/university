@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "ENG101-P1-Q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What is the primary purpose of the two Guide Words printed at the top corners of a dictionary page?",
+    "o": [
+      "To show the alphabetically first and last headwords appearing on that page",
+      "To list the two most frequently misspelled words on that page",
+      "To provide the Latin and Greek root meanings of every word below",
+      "To separate formal vocabulary from informal slang on that page"
+    ],
+    "a": 0,
+    "e": "Guide words mark the alphabetically first entry (top left) and last entry (top right) on a dictionary page so readers can scan quickly to confirm whether a target word falls on that page."
+  },
+  {
+    "id": "ENG101-P1-Q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How many distinct phonemes (speech sounds) are identified in standard English despite the alphabet having only 26 letters?",
+    "o": [
+      "36 phonemes: 16 vowels and 20 consonants",
+      "52 phonemes: 24 vowels and 28 consonants",
+      "26 phonemes: 5 vowels and 21 consonants",
+      "44 phonemes: 20 vowels and 24 consonants"
+    ],
+    "a": 3,
+    "e": "Standard English maps its 26 written letters onto 44 distinct phonemes: 20 vowel sounds (12 pure monophthongs plus 8 gliding diphthongs) and 24 consonant sounds."
+  },
+  {
+    "id": "ENG101-P1-Q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "In the 20 English vowel phonemes, what distinguishes the 8 diphthongs from the 12 pure vowels?",
+    "o": [
+      "Diphthongs are silent letters dropped in modern pronunciation",
+      "Diphthongs are produced with complete closure of the lips",
+      "Diphthongs involve a smooth glide from one vowel sound to another within one syllable",
+      "Diphthongs never appear in stressed syllables of multi-syllable words"
+    ],
+    "a": 2,
+    "e": "A diphthong is a single-syllable vowel sound produced by gliding smoothly from one vowel position toward another (such as /aɪ/ in \"time\"), unlike pure monophthongs."
+  },
+  {
+    "id": "ENG101-P1-Q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What physical distinction separates consonant sounds from vowel sounds in English phonetics?",
+    "o": [
+      "Consonants are always whispered whereas vowels are shouted",
+      "Consonants are articulated with some obstruction of airflow in the vocal tract, whereas vowels flow unobstructed",
+      "Consonants only occur at the end of syllables whereas vowels occur only at the start",
+      "Consonants require two letters in spelling whereas vowels require one"
+    ],
+    "a": 1,
+    "e": "In phonetics, vowels are produced with an open vocal tract and zero airflow obstruction, whereas consonants involve partial or complete obstruction by the tongue, teeth, or lips."
+  },
+  {
+    "id": "ENG101-P1-Q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 5,
+    "questionType": "scenario",
+    "q": "A dictionary transcribes a word in International Phonetic Alphabet (IPA) symbols as /ɪnˈkred.ə.bəl/. Which syllable carries primary vocal stress?",
+    "o": [
+      "The second syllable (\"kred\") because the primary stress mark (ˈ) immediately precedes it",
+      "The third syllable (\"ə\") because it is centered in the word",
+      "The fourth syllable (\"bəl\") because stress always falls at the end",
+      "The first syllable (\"in\") because it precedes the mark"
+    ],
+    "a": 0,
+    "e": "In International Phonetic Alphabet (IPA) dictionary notation enclosed in slash brackets / /, the raised stress mark (ˈ) sits immediately BEFORE the syllable pronounced with primary stress."
+  },
+  {
+    "id": "ENG101-P1-Q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How does Phonetics differ from Phonology in language study?",
+    "o": [
+      "Phonetics applies to English only while phonology applies only to Latin",
+      "Phonetics studies word origins while phonology studies dictionary guide words",
+      "Phonetics deals only with silent reading while phonology deals with punctuation",
+      "Phonetics studies how individual human speech sounds are produced, transmitted, and heard; phonology studies how sounds are organized in a specific language"
+    ],
+    "a": 3,
+    "e": "Phonetics examines the physical production, acoustic transmission, and perception of human speech sounds, whereas phonology examines how those sounds function systematically within a particular language."
+  },
+  {
+    "id": "ENG101-P1-Q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In a dictionary entry, what do centered dots inside a bold headword (such as com·pre·hen·sion) indicate?",
+    "o": [
+      "Silent letters that must not be pronounced aloud",
+      "Historical language shifts from Old French to Modern English",
+      "Syllable division boundaries useful for end-of-line hyphenation",
+      "Alternative British and American spelling variants"
+    ],
+    "a": 2,
+    "e": "Centered dots in a dictionary headword mark official syllable breaks, showing writers exactly where a long word may properly be hyphenated across lines."
+  },
+  {
+    "id": "ENG101-P1-Q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "If a dictionary marks a word with the usage label \"obsolete\", what does that warn the writer?",
+    "o": [
+      "The word is a newly coined technical term from computing",
+      "The word is no longer in active modern use and should be avoided in current writing",
+      "The word may only be used as an adjective before plural nouns",
+      "The word is strongly recommended for formal academic essays"
+    ],
+    "a": 1,
+    "e": "The dictionary usage label \"obsolete\" indicates a word has fallen completely out of modern use, unlike current standard terms suitable for contemporary academic prose."
+  },
+  {
+    "id": "ENG101-P1-Q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why is \"NATO\" classified as a true acronym while \"FBI\" is classified as an initialism (abbreviation)?",
+    "o": [
+      "NATO is pronounced as a single spoken word (\"nay-toh\"), whereas FBI is pronounced letter by letter (\"F-B-I\")",
+      "NATO is always lowercase in dictionaries whereas FBI is capitalized",
+      "NATO has four letters whereas FBI has only three letters",
+      "NATO comes from Greek roots whereas FBI comes from Latin roots"
+    ],
+    "a": 0,
+    "e": "Both shorten multi-word names using initial letters, but an acronym (like NATO or Light Amplification by Stimulated Emission of Radiation (LASER)) is spoken as a unified word, whereas an initialism/abbreviation (like FBI or Human Immunodeficiency Virus (HIV)) is spelled out letter by letter."
+  },
+  {
+    "id": "ENG101-P1-Q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 10,
+    "questionType": "scenario",
+    "q": "Choose the sentence that uses the Latin abbreviations \"i.e.\" and \"e.g.\" accurately.",
+    "o": [
+      "Bring writing supplies, i.e., a pen, a notebook, or a pencil.",
+      "The course covers syntax, e.g., the rules governing sentence structure.",
+      "He works during the afternoon shift, i.e., Tuesdays and Fridays.",
+      "We studied marine mammals, e.g., dolphins and whales."
+    ],
+    "a": 3,
+    "e": "Exempli gratia (e.g.) means \"for example\" and introduces representative instances (\"dolphins and whales\"), whereas id est (i.e.) means \"that is\" and introduces an exact restatement or definition."
+  },
+  {
+    "id": "ENG101-P1-Q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Which section of a dictionary entry tells you that \"incredible\" stems from the Latin elements in- (\"not\") and credibilis (\"worthy of belief\")?",
+    "o": [
+      "Part-of-speech tag",
+      "Synonym cross-reference",
+      "Etymology bracket",
+      "Usage register label"
+    ],
+    "a": 2,
+    "e": "Etymology traces a word’s historical origin and source language (such as Latin, Greek, or Old English), helping learners connect related derivatives like credit, creed, and credible."
+  },
+  {
+    "id": "ENG101-P1-Q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Skills & English Phonemic System",
+    "topicOrder": 12,
+    "questionType": "scenario",
+    "q": "Which word in the following set is an exact synonym for \"tranquil\" (calm and peaceful)?",
+    "o": [
+      "Placoid",
+      "Placid",
+      "Plague",
+      "Placate"
+    ],
+    "a": 1,
+    "e": "\"Placid\" is an adjective meaning calm, serene, and undisturbed—matching \"tranquil\". \"Placate\" is a verb meaning to appease anger, and \"plague\" denotes an epidemic or nuisance."
+  },
+  {
+    "id": "ENG101-P1-Q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "A student flips quickly through a 15-page journal article, reading the title, subheadings, opening lines of paragraphs, and final summary to grasp the author’s core argument before studying it closely. Which strategy is this?",
+    "o": [
+      "Skimming",
+      "Scanning",
+      "Intensive reading",
+      "Vocalization"
+    ],
+    "a": 0,
+    "e": "Skimming (400–700 Words Per Minute) samples titles, headings, first sentences, and conclusions to capture the overall gist or main idea while leaving out minor details."
+  },
+  {
+    "id": "ENG101-P1-Q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 14,
+    "questionType": "scenario",
+    "q": "While checking a bus timetable for the departure time of the 4:15 PM coach to Multan, your eyes sweep rapidly down the \"Multan\" column ignoring all other cities. What strategy are you using?",
+    "o": [
+      "Intensive critical evaluation",
+      "Extensive pleasure reading",
+      "Skimming for general tone",
+      "Scanning for a specific piece of information"
+    ],
+    "a": 3,
+    "e": "Scanning (700+ Words Per Minute) searches visually for one specific target fact—a city name, date, phone number, or figure—without reading surrounding prose."
+  },
+  {
+    "id": "ENG101-P1-Q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "When should a student switch to Intensive Reading (150–250 Words Per Minute)?",
+    "o": [
+      "When flipping through morning headlines over breakfast",
+      "When checking whether a library book covers a broad subject",
+      "When full, precise comprehension of claims, evidence, and nuance is required—such as on an exam passage or contract",
+      "When hunting a single year inside a chronological index"
+    ],
+    "a": 2,
+    "e": "Intensive Reading trades speed (150–250 Words Per Minute) for maximum comprehension depth, analyzing every clause, connective, and implication in exam passages, contracts, or dense research."
+  },
+  {
+    "id": "ENG101-P1-Q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Which two physical reading habits most severely slow down reading speed and reduce phrase-level comprehension?",
+    "o": [
+      "Previewing headings and underlining topic sentences",
+      "Vocalization (mouthing words aloud) and habitual regression (re-reading already passed lines)",
+      "Using guide words and checking context clues",
+      "Adjusting reading pace to text difficulty and taking margin notes"
+    ],
+    "a": 1,
+    "e": "Vocalization caps reading speed at speaking pace (~150 Words Per Minute), while habitual regression breaks forward momentum by repeatedly forcing the eyes back over previously read words."
+  },
+  {
+    "id": "ENG101-P1-Q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In an optimal three-step exam comprehension workflow, in what order should Skimming, Scanning, and Intensive Reading be combined?",
+    "o": [
+      "Skim first for the overall gist, Scan second to locate question keywords, and Read Intensively around the relevant lines to confirm the exact answer",
+      "Scan randomly first, skip skimming, and guess from the title",
+      "Vocalize every paragraph twice before reading the questions",
+      "Intensive reading of the whole text first, then scanning, then skimming"
+    ],
+    "a": 0,
+    "e": "Skimming establishes the mental map first, scanning pinpoints the target evidence quickly, and intensive reading around that exact region ensures zero misinterpretation of qualifiers."
+  },
+  {
+    "id": "ENG101-P1-Q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "How does the \"Topic\" of a paragraph differ from its \"Main Idea\"?",
+    "o": [
+      "There is no difference; both terms refer to minor supporting examples",
+      "The topic is always the final sentence, whereas the main idea is the title",
+      "The topic contains statistics, whereas the main idea excludes evidence",
+      "The topic is the broad subject expressed in a word or short phrase, whereas the main idea is a complete statement expressing the author’s central claim about that topic"
+    ],
+    "a": 3,
+    "e": "A paragraph’s topic answers \"Who or what is this about?\" in 1–3 words (e.g., \"solar energy\"), while the main idea states the author’s complete point about that topic in a full sentence."
+  },
+  {
+    "id": "ENG101-P1-Q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Where can an explicit Topic Sentence appear inside a well-constructed paragraph?",
+    "o": [
+      "Only as the very first sentence of the paragraph",
+      "Only as the final sentence after all examples",
+      "At the beginning, in the middle, or at the end of the paragraph—or occasionally remain implied",
+      "Only inside parentheses at the end of a footnote"
+    ],
+    "a": 2,
+    "e": "Although the opening position is most common in academic prose, a topic sentence may appear in the middle (after introductory context), at the end (summarizing inductive evidence), or be implied."
+  },
+  {
+    "id": "ENG101-P1-Q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "Read: \"(1) Many students stay up past midnight cramming before finals. (2) However, sleep research proves that overnight memory consolidation happens primarily during deep REM sleep. (3) Students who sleep seven hours score significantly higher on recall tests than sleep-deprived peers. (4) For instance, a 2022 university study tracked 400 examinees and recorded a 14% score gap.\" Which sentence is the Topic Sentence?",
+    "o": [
+      "Sentence (4), because it cites a specific 14% score gap",
+      "Sentence (2), because it states the core scientific claim uniting the contrast and evidence",
+      "None; the paragraph has no unified topic",
+      "Sentence (1), because it introduces students staying up late"
+    ],
+    "a": 1,
+    "e": "Sentence (1) sets up a common misconception; Sentence (2) introduces the controlling main idea via \"However\" (sleep drives memory consolidation), which Sentences (3) and (4) directly substantiate."
+  },
+  {
+    "id": "ENG101-P1-Q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What distinguishes a Major Supporting Detail from a Minor Supporting Detail in a paragraph?",
+    "o": [
+      "Major details directly explain or prove the main idea, whereas minor details provide specific examples, dates, or statistics illustrating a major detail",
+      "Major details always come at the end of the essay, whereas minor details sit in the introduction",
+      "Major details appear in bold type, whereas minor details appear in italics",
+      "Major details are opinions, whereas minor details are always quotes"
+    ],
+    "a": 0,
+    "e": "Major supporting details form the primary pillars directly backing the topic sentence (reasons, causes, steps), while minor details supply concrete illustrations or data supporting those major points."
+  },
+  {
+    "id": "ENG101-P1-Q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 22,
+    "questionType": "scenario",
+    "q": "When a paragraph presents four vivid examples of declining honeybee populations without including one explicit summary sentence, how should the reader determine the Main Idea?",
+    "o": [
+      "Pick the shortest example and treat it as the topic sentence",
+      "Assume the paragraph lacks a main idea and skip it",
+      "Copy the first proper noun mentioned in the passage",
+      "Synthesize an Implied Main Idea by combining the recurring topic (\"honeybee decline\") with the common point suggested across all four details"
+    ],
+    "a": 3,
+    "e": "When no single sentence states the general claim, readers formulate an Implied Main Idea by identifying the shared subject across all sentences and generalizing what all supporting details point toward."
+  },
+  {
+    "id": "ENG101-P1-Q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "In ENG101 Lecture 5, what role do connectives (transitional markers) such as \"consequently\", \"moreover\", and \"whereas\" play in comprehension?",
+    "o": [
+      "They indicate which words in a dictionary entry are archaic",
+      "They convert active verbs into passive participles",
+      "They signal logical relationships—such as result, addition, or contrast—between ideas within a text",
+      "They replace the subject noun in complex clauses"
+    ],
+    "a": 2,
+    "e": "Connectives act as logical signposts revealing how consecutive ideas relate—indicating addition, contrast, time sequence, illustration, or cause and effect."
+  },
+  {
+    "id": "ENG101-P1-Q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "In the paragraph: \"Urban trees cool city streets in two ways. First, broad canopies block direct solar radiation on asphalt. For example, shaded pavements stay up to 12 degrees cooler at noon. Second, leaves release moisture through transpiration.\" What is the underlined sentence (\"For example, shaded pavements stay up to 12 degrees cooler at noon\")?",
+    "o": [
+      "An unrelated unity-breaking digression",
+      "A Minor Supporting Detail illustrating the first major point",
+      "The Topic of the paragraph",
+      "The Topic Sentence"
+    ],
+    "a": 1,
+    "e": "\"For example, shaded pavements stay up to 12 degrees cooler at noon\" quantifies and illustrates the first major support (canopies blocking solar radiation), making it a minor supporting detail."
+  },
+  {
+    "id": "ENG101-P1-Q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Idea, Topic Sentences & Supporting Details",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "Which of the following would serve as the BEST Topic Sentence for a paragraph listing rising textbook costs, lab fees, and commuting expenses for college students?",
+    "o": [
+      "Beyond tuition, several hidden expenses significantly strain a college student’s semester budget.",
+      "College students often buy used textbooks online.",
+      "Buses run every twenty minutes near the main campus gate.",
+      "College life is fun."
+    ],
+    "a": 0,
+    "e": "A strong topic sentence is broad enough to cover every supporting detail (textbooks, lab fees, commuting) yet focused enough to guide the paragraph cleanly—unlike narrow facts or vague statements."
+  },
+  {
+    "id": "ENG101-P2-Q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Word Formation: Prefixes, Roots & Suffixes",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "In English word formation (morphology), what is the primary grammatical role of a suffix compared to a prefix?",
+    "o": [
+      "Both prefixes and suffixes attach exclusively after adjectives",
+      "Suffixes only exist in irregular plural nouns",
+      "A suffix attaches to the front of a root to reverse meaning, whereas a prefix attaches to the end",
+      "A prefix attaches to the start of a stem to modify meaning, whereas a suffix attaches to the end and usually changes the word’s grammatical part of speech"
+    ],
+    "a": 3,
+    "e": "Prefixes precede the stem and alter semantic meaning (such as un- meaning \"not\" or re- meaning \"again\"), whereas suffixes follow the stem and typically shift grammatical class (verb -> noun or adjective)."
+  },
+  {
+    "id": "ENG101-P2-Q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Word Formation: Prefixes, Roots & Suffixes",
+    "topicOrder": 2,
+    "questionType": "scenario",
+    "q": "Dissect the word \"immeasurable\" into its exact Prefix, Stem/Root, and Suffix.",
+    "o": [
+      "Prefix: in- | Stem: measure | Suffix: -ble",
+      "Prefix: imm- | Stem: easur | Suffix: -eable",
+      "Prefix: im- | Stem: measur(e) | Suffix: -able",
+      "Prefix: immea- | Stem: sure | Suffix: -able"
+    ],
+    "a": 2,
+    "e": "In \"immeasurable\", the negative prefix im- (variant of in- before \"m\") + base stem \"measure\" + adjective-forming suffix -able yields \"not capable of being measured\" (too vast to measure)."
+  },
+  {
+    "id": "ENG101-P2-Q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Word Formation: Prefixes, Roots & Suffixes",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which set of suffixes reliably converts verbs or adjectives into abstract NOUNS?",
+    "o": [
+      "-able, -ous, -ful, -ive",
+      "-tion, -ment, -ness, -ity",
+      "-ly, -ward, -wise",
+      "-ize, -ify, -ate"
+    ],
+    "a": 1,
+    "e": "Suffixes such as -tion (comprehension), -ment (achievement), -ness (conciseness), and -ity (clarity) form abstract nouns, whereas -able/-ous form adjectives and -ize/-ify form verbs."
+  },
+  {
+    "id": "ENG101-P2-Q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Word Formation: Prefixes, Roots & Suffixes",
+    "topicOrder": 4,
+    "questionType": "scenario",
+    "q": "Using Latin root knowledge, what does the word \"benefactor\" literally mean if \"bene-\" means good/well and \"-fac-\" means to make or do?",
+    "o": [
+      "A person who does good or gives financial help to others",
+      "A person who measures distances across maps",
+      "A document written after an event concludes",
+      "A person who speaks against a public proposal"
+    ],
+    "a": 0,
+    "e": "Combining Latin bene- (\"well/good\") + fac- (\"do/make\") + agent suffix -or (\"one who\") defines a benefactor as one who does good or provides generous assistance."
+  },
+  {
+    "id": "ENG101-P2-Q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 5,
+    "questionType": "scenario",
+    "q": "Read: \"Esmerelda’s dissertation examined such an esoteric topic that even specialists in her department struggled to understand its opening chapter.\" Using context clues, what does \"esoteric\" mean?",
+    "o": [
+      "Completely lacking academic citations",
+      "Widely popular among beginners",
+      "Exceptionally brief and humorous",
+      "Intended for or understood by only a very small, specialized group"
+    ],
+    "a": 3,
+    "e": "The result clause (\"that even specialists... struggled to understand\") provides a direct inference clue showing \"esoteric\" means obscure, specialized, and intelligible to only a few."
+  },
+  {
+    "id": "ENG101-P2-Q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 6,
+    "questionType": "scenario",
+    "q": "Read: \"Unlike his loquacious roommate who chatted nonstop through dinner, Kamran remained taciturn all evening.\" Which type of context clue reveals the meaning of \"taciturn\"?",
+    "o": [
+      "Definition/Restatement clue",
+      "Example clue signaled by \"such as\"",
+      "Antonym/Contrast clue signaled by \"Unlike\"",
+      "Root etymology clue"
+    ],
+    "a": 2,
+    "e": "\"Unlike\" signals an Antonym/Contrast clue: contrasting Kamran with a roommate who \"chatted nonstop\" establishes that \"taciturn\" means habitually quiet or uncommunicative."
+  },
+  {
+    "id": "ENG101-P2-Q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 7,
+    "questionType": "scenario",
+    "q": "Read: \"A philatelist—that is, a collector and scholar of postage stamps—addressed the museum society.\" Which context clue type is illustrated here?",
+    "o": [
+      "General inference without textual explanation",
+      "Definition/Restatement clue signaled by \"—that is,\"",
+      "Cause-and-effect contrast clue",
+      "Antonym/Contrast clue"
+    ],
+    "a": 1,
+    "e": "The dash and \"that is\" directly restate the meaning of \"philatelist\" inside the same sentence, illustrating a Definition/Restatement context clue."
+  },
+  {
+    "id": "ENG101-P2-Q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 8,
+    "questionType": "scenario",
+    "q": "Read: \"After his plan restored the company to profitability, the board rewarded him for his sagacity.\" What does \"sagacity\" mean in context?",
+    "o": [
+      "Acute wisdom and sound judgment",
+      "Physical stamina",
+      "Stubborn arrogance",
+      "Careless financial extravagance"
+    ],
+    "a": 0,
+    "e": "Because the board rewarded him specifically after his plan produced profitability, the cause-effect context indicates \"sagacity\" means keen practical wisdom and foresight."
+  },
+  {
+    "id": "ENG101-P2-Q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 9,
+    "questionType": "scenario",
+    "q": "Read: \"Although coastal wetlands filter storm runoff naturally, municipal planners rarely protect them until severe flooding occurs.\" What is the exact antecedent of the pronoun \"them\"?",
+    "o": [
+      "municipal planners",
+      "storm runoff",
+      "severe flooding",
+      "coastal wetlands"
+    ],
+    "a": 3,
+    "e": "\"Them\" is plural and denotes the ecosystem that planners fail to protect. Only \"coastal wetlands\" is plural and semantically fits both \"filter runoff\" and \"protect them\" (anaphoric reference)."
+  },
+  {
+    "id": "ENG101-P2-Q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In cohesion analysis, how does a Cataphoric Reference differ from an Anaphoric Reference?",
+    "o": [
+      "Anaphoric occurs only in poetry, whereas cataphoric occurs only in footnotes",
+      "There is no difference; both point backward to the title",
+      "Anaphoric points backward to an earlier noun, whereas cataphoric points forward to a noun introduced later in the text",
+      "Anaphoric uses nouns only, whereas cataphoric uses prepositions only"
+    ],
+    "a": 2,
+    "e": "Anaphoric reference refers back to a previously mentioned antecedent (\"The report arrived; it was clear\"), whereas cataphoric reference anticipates a noun coming later (\"Before she spoke, Dr. Mir smiled\")."
+  },
+  {
+    "id": "ENG101-P2-Q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Clues & Contextual References",
+    "topicOrder": 11,
+    "questionType": "scenario",
+    "q": "Read: \"A kind of ______ seemed to occur when Tariq entered university; overnight he transformed from a distracted teenager into a disciplined researcher.\" Which word fits both context and meaning?",
+    "o": [
+      "Digression",
+      "Metamorphosis",
+      "Milieu",
+      "Epithet"
+    ],
+    "a": 1,
+    "e": "\"Metamorphosis\" denotes a striking, complete transformation in character or form, matching \"transformed from a distracted teenager into a disciplined researcher\"."
+  },
+  {
+    "id": "ENG101-P2-Q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which criterion reliably identifies a statement as a Fact rather than an Opinion?",
+    "o": [
+      "It can be objectively verified true or false through empirical evidence, records, or reliable witness",
+      "It is printed in bold letters inside a newspaper editorial",
+      "It contains persuasive adjectives such as \"wonderful\" or \"irresponsible\"",
+      "Most people on social media agree with the statement"
+    ],
+    "a": 0,
+    "e": "A fact is defined by objective verifiability through measurement, physical proof, or documented evidence—regardless of personal belief or popularity."
+  },
+  {
+    "id": "ENG101-P2-Q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Classify the following four statements and select the one that is purely an Opinion:",
+    "o": [
+      "The Indus River flows from the northern mountains toward the Arabian Sea.",
+      "Virtual University of Pakistan was established by the federal government in 2002.",
+      "Karachi lies along the Arabian Sea coast in southern Pakistan.",
+      "Coastal tourism in Sindh is the most rewarding vacation choice in South Asia."
+    ],
+    "a": 3,
+    "e": "Geographic location, river course, and founding year (2002) are objectively verifiable facts; calling one destination \"the most rewarding vacation choice\" is a subjective value judgment (opinion)."
+  },
+  {
+    "id": "ENG101-P2-Q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "According to ENG101 Lecture 12, how does Practical Writing differ from Imaginative Writing?",
+    "o": [
+      "Imaginative writing must include statistical tables and flowcharts",
+      "Practical writing avoids punctuation, whereas imaginative writing avoids paragraphs",
+      "Practical writing deals with real-world facts, instructions, reports, or arguments, whereas imaginative writing creates fictional stories, novels, or poems",
+      "Practical writing never uses verbs in the past tense"
+    ],
+    "a": 2,
+    "e": "Practical writing communicates real-world information, procedures, or arguments (reports, manuals, journalism), while imaginative writing explores fictional or artistic scenarios (stories, novels, poetry)."
+  },
+  {
+    "id": "ENG101-P2-Q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What are the three primary purposes of written communication taught in ENG101?",
+    "o": [
+      "To abbreviate, to hyphenate, and to capitalize",
+      "To inform, to persuade, and to entertain",
+      "To scan, to skim, and to vocalize",
+      "To classify, to delete, and to copy"
+    ],
+    "a": 1,
+    "e": "Authors primarily write to inform (convey neutral facts/explanations), to persuade (shape beliefs or prompt action), or to entertain (amuse or engage the imagination)."
+  },
+  {
+    "id": "ENG101-P2-Q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 16,
+    "questionType": "scenario",
+    "q": "After watching an actor deliver every line woodenly and forget two cues, a theater critic writes: \"Truly, this performance guarantees him a lifetime achievement trophy.\" What rhetorical device is the critic using?",
+    "o": [
+      "Verbal irony",
+      "Objective reporting",
+      "Literal definition clue",
+      "Situational irony"
+    ],
+    "a": 0,
+    "e": "Verbal irony occurs when a speaker or writer deliberately uses literal words whose intended meaning is the exact opposite—here praising a visibly poor performance to criticize it."
+  },
+  {
+    "id": "ENG101-P2-Q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 17,
+    "questionType": "scenario",
+    "q": "Which scenario illustrates Situational Irony rather than Verbal Irony?",
+    "o": [
+      "Defining an unfamiliar Latin prefix inside parentheses",
+      "Saying \"Wonderful timing!\" when your laptop crashes five seconds before saving an essay",
+      "Writing a factual table comparing annual rainfall across five provinces",
+      "A fire safety inspector’s own office catching fire because he left an overloaded space heater plugged in"
+    ],
+    "a": 3,
+    "e": "Situational irony arises from a stark reversal between reasonable expectation and actual outcome—a fire safety inspector causing a fire through unsafe wiring reverses his very role."
+  },
+  {
+    "id": "ENG101-P2-Q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What does \"making an inference\" mean in critical reading comprehension?",
+    "o": [
+      "Ignoring textual clues and substituting personal guesses",
+      "Copying the topic sentence word for word as the final answer",
+      "Discovering an unstated idea (\"reading between the lines\") by combining explicit passage clues with logical reasoning",
+      "Counting the syllables in the longest word of the passage"
+    ],
+    "a": 2,
+    "e": "Making an inference means deriving a logically warranted conclusion that the author implies through textual evidence without stating it explicitly."
+  },
+  {
+    "id": "ENG101-P2-Q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "Read: \"When the power failed at 8:00 PM, Nadia lit two candles, placed her phone face-down in a drawer, and opened her hardcover physics textbook.\" Which inference is MOST directly supported by the text?",
+    "o": [
+      "The power outage lasted for three consecutive days.",
+      "Nadia intentionally minimized distractions so she could keep studying despite the blackout.",
+      "Nadia’s phone battery had permanently broken.",
+      "Nadia prefers studying chemistry over physics."
+    ],
+    "a": 1,
+    "e": "Lighting candles, putting the phone out of sight, and opening a textbook directly support the inference that she deliberately avoided distraction to continue studying; the other options invent unstated facts."
+  },
+  {
+    "id": "ENG101-P2-Q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Fact vs. Opinion, Tone, Purpose & Inferences",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "An editorial states: \"While automated toll booths accelerated highway traffic by 32%, the agency dismissed 140 attendants with two weeks’ notice—raising urgent ethical questions about transition planning.\" How would you characterize the author’s tone?",
+    "o": [
+      "Measured yet ethically concerned / critical of transition planning",
+      "Purely fictional and imaginative",
+      "Playful and humorous",
+      "Indifferent and apathetic toward workers"
+    ],
+    "a": 0,
+    "e": "The writer acknowledges the factual 32% speedup (\"While...\") before spotlighting \"urgent ethical questions\", conveying a balanced, serious, and critically concerned tone."
+  },
+  {
+    "id": "ENG101-P2-Q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visual Data, Cause-Effect, Classification & Cloze",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When interpreting a line chart or bar graph inside an ENG101 reading passage, what should you inspect FIRST before comparing bar heights or slopes?",
+    "o": [
+      "The color palette chosen by the graphic designer",
+      "Only the highest data point on the far right",
+      "The author’s biography in the footnote",
+      "The chart title, horizontal/vertical axis labels, and measurement units or starting baseline"
+    ],
+    "a": 3,
+    "e": "Checking the title, axis definitions, units (percentages vs. raw counts), and baseline scale prevents misinterpreting visual proportions or mistaking a truncated axis for a massive change."
+  },
+  {
+    "id": "ENG101-P2-Q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visual Data, Cause-Effect, Classification & Cloze",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why are Flowcharts particularly effective when presenting procedural or cause-and-effect information graphically?",
+    "o": [
+      "They eliminate the need to label any steps",
+      "They display only alphabetical word definitions",
+      "They map sequential stages, decision branches, and directional cause-effect paths at a glance",
+      "They replace all verbs with Greek etymologies"
+    ],
+    "a": 2,
+    "e": "Flowcharts use directional arrows and decision/process nodes to make multi-step workflows, causal chains, and branching conditions immediately visible."
+  },
+  {
+    "id": "ENG101-P2-Q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visual Data, Cause-Effect, Classification & Cloze",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "Which sentence clearly expresses a Cause-and-Effect relationship using an accurate connective?",
+    "o": [
+      "Soil erosion worsened along the hillside; for example, bicycles have two wheels.",
+      "Soil erosion worsened along the hillside; consequently, downstream irrigation canals silted up.",
+      "Soil erosion worsened along the hillside; meanwhile, libraries extended evening hours.",
+      "Soil erosion worsened along the hillside; in contrast, wheat contains gluten."
+    ],
+    "a": 1,
+    "e": "\"Consequently\" signals a direct result linking hillside soil erosion (cause) to silted downstream canals (effect), whereas the other options pair unrelated ideas."
+  },
+  {
+    "id": "ENG101-P2-Q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visual Data, Cause-Effect, Classification & Cloze",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "In a Cloze passage: \"Although solar panels have high initial installation costs, their minimal maintenance requirements make them economically ______ over a twenty-year lifespan.\" Which word fits both grammar and meaning?",
+    "o": [
+      "viable",
+      "fragile",
+      "obsolete",
+      "redundant"
+    ],
+    "a": 0,
+    "e": "The contrast word \"Although\" sets up a positive long-term financial counterbalance to high upfront cost; \"viable\" (economically practical/sustainable) fits both adjective syntax and meaning."
+  },
+  {
+    "id": "ENG101-P2-Q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visual Data, Cause-Effect, Classification & Cloze",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "When a passage groups libraries into \"public, academic, school, and special libraries\" based on primary user community, what organizational operation is being applied?",
+    "o": [
+      "Chronological narration",
+      "Cataphoric pronoun substitution",
+      "Verbal irony",
+      "Logical classification according to a single consistent criterion"
+    ],
+    "a": 3,
+    "e": "Classification sorts a broad category (\"libraries\") into distinct, non-overlapping subclasses using one clear organizing principle (here, the primary community served)."
+  },
+  {
+    "id": "ENG101-P3-Q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Effective Sentences",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What essential structural element separates a Clause from a Phrase?",
+    "o": [
+      "A clause never contains prepositions or adjectives",
+      "A phrase always begins with a capital letter, whereas a clause does not",
+      "A clause contains both a subject and a finite verb, whereas a phrase lacks a subject-verb core",
+      "A phrase expresses two complete thoughts, whereas a clause expresses none"
+    ],
+    "a": 2,
+    "e": "A clause always pairs a grammatical subject with a finite verb (whether independent or dependent), whereas a phrase (e.g., \"across the crowded hall\") lacks a subject-verb predicate."
+  },
+  {
+    "id": "ENG101-P3-Q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Effective Sentences",
+    "topicOrder": 2,
+    "questionType": "scenario",
+    "q": "Classify this sentence structurally: \"Although the rain flooded the main road, the courier delivered every parcel on time, and the clinic opened as scheduled.\"",
+    "o": [
+      "Simple sentence",
+      "Compound-Complex sentence",
+      "Compound sentence",
+      "Complex sentence"
+    ],
+    "a": 1,
+    "e": "The sentence contains one Dependent Clause (\"Although the rain flooded the main road\") plus two Independent Clauses (\"the courier delivered...\" and \"the clinic opened...\") joined by \", and\", making it Compound-Complex."
+  },
+  {
+    "id": "ENG101-P3-Q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Effective Sentences",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which three qualities define an \"Effective Sentence\" in ENG101 Lecture 23?",
+    "o": [
+      "Unity, coherence, and emphasis",
+      "Skimming, scanning, and vocalization",
+      "Prefixing, suffixing, and hyphenation",
+      "Brevity, rhyme, and slang"
+    ],
+    "a": 0,
+    "e": "ENG101 identifies Unity (expressing one main idea), Coherence (clear logical order and pronoun/parallel links), and Emphasis (placing key ideas prominently) as the three pillars of sentence effectiveness."
+  },
+  {
+    "id": "ENG101-P3-Q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Effective Sentences",
+    "topicOrder": 4,
+    "questionType": "scenario",
+    "q": "Which sentence maintains strict Parallelism?",
+    "o": [
+      "The new syllabus emphasizes that you read critically, writing analytically, and draft editing.",
+      "The new syllabus emphasizes critical reading, analytical writing, and to edit drafts carefully.",
+      "The new syllabus emphasizes reading critically, to write analytically, and careful draft editing.",
+      "The new syllabus emphasizes critical reading, analytical writing, and careful draft editing."
+    ],
+    "a": 3,
+    "e": "Parallelism requires coordinate items in a series to share identical grammatical form; \"critical reading, analytical writing, and careful draft editing\" aligns three parallel noun phrases cleanly."
+  },
+  {
+    "id": "ENG101-P3-Q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sentence Architecture, Clauses & Effective Sentences",
+    "topicOrder": 5,
+    "questionType": "scenario",
+    "q": "Read: \"Vegetables taste good. Vegetables are easy to prepare. Vegetables are rich in fiber.\" What sentence flaw does this sequence illustrate, and how is it best fixed?",
+    "o": [
+      "Comma splice; fix by deleting all periods",
+      "Dangling modifier; fix by adding an exclamation mark",
+      "Choppy sentences with repetitive structure; combine smoothly using coordination and shared predicates",
+      "Obsolete diction; fix by replacing \"vegetables\" with Latin terms"
+    ],
+    "a": 2,
+    "e": "Short, disconnected sentences repeating the same subject sound choppy and tedious; combining them (\"Vegetables taste good, are easy to prepare, and provide rich fiber\") improves flow and unity."
+  },
+  {
+    "id": "ENG101-P3-Q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 6,
+    "questionType": "scenario",
+    "q": "Identify the structural error in: \"When the librarian locked the reading room after the evening bell rang.\"",
+    "o": [
+      "Comma splice",
+      "Dependent-word sentence fragment",
+      "Compound-complex sentence",
+      "Fused sentence"
+    ],
+    "a": 1,
+    "e": "Although the group contains subjects and verbs, the subordinating word \"When\" turns it into a Dependent Clause that leaves the thought incomplete—a classic dependent-word fragment."
+  },
+  {
+    "id": "ENG101-P3-Q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 7,
+    "questionType": "scenario",
+    "q": "Which item below is an \"Added-Detail Fragment\" rather than a complete sentence?",
+    "o": [
+      "Including detailed cost estimates, timeline charts, and staffing plans.",
+      "We archived every signed contract.",
+      "The committee reviewed three proposals before noon.",
+      "Because the budget passed, construction began in March."
+    ],
+    "a": 0,
+    "e": "Word groups opening with \"including\", \"such as\", \"for example\", or \"especially\" lack a main subject and finite verb, forming an added-detail fragment that must attach to the preceding sentence."
+  },
+  {
+    "id": "ENG101-P3-Q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 8,
+    "questionType": "scenario",
+    "q": "Diagnose the exact error in: \"My sister bakes bread every evening, we enjoy sharing it warm from the oven.\"",
+    "o": [
+      "Sentence fragment",
+      "Dangling modifier",
+      "Parallelism violation",
+      "Comma splice (two Independent Clauses joined solely by a comma)"
+    ],
+    "a": 3,
+    "e": "Both \"My sister bakes bread every evening\" and \"we enjoy sharing it warm from the oven\" are complete Independent Clauses joined by only a comma without a coordinating conjunction—a comma splice."
+  },
+  {
+    "id": "ENG101-P3-Q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 9,
+    "questionType": "scenario",
+    "q": "Which option correctly repairs the fused sentence \"Computer skills aid college study they also expand career options\" using subordination?",
+    "o": [
+      "Computer skills aid college study; therefore they also expand career options.",
+      "Computer skills aid college study they expand career options.",
+      "Because computer skills aid college study, they also expand career options.",
+      "Computer skills aid college study, they also expand career options."
+    ],
+    "a": 2,
+    "e": "Subordination turns the first Independent Clause into a Dependent Clause with \"Because\" followed by a comma before the second Independent Clause. Option A creates a comma splice."
+  },
+  {
+    "id": "ENG101-P3-Q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which list contains all seven coordinating conjunctions remembered by the acronym FANBOYS?",
+    "o": [
+      "For, Although, Nor, But, Once, Yet, So",
+      "For, And, Nor, But, Or, Yet, So",
+      "For, After, Nor, Because, Or, Yet, Since",
+      "From, And, Neither, But, Or, Yet, So"
+    ],
+    "a": 1,
+    "e": "FANBOYS stands for For, And, Nor, But, Or, Yet, and So—the only seven coordinating conjunctions capable of joining two Independent Clauses when preceded by a comma."
+  },
+  {
+    "id": "ENG101-P3-Q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Diagnosing Fragments, Fused Sentences & Comma Splices",
+    "topicOrder": 11,
+    "questionType": "scenario",
+    "q": "Why does the sentence \"The experiment succeeded, however, the sample size remained small\" STILL contain a punctuation error?",
+    "o": [
+      "\"However\" is a conjunctive adverb, not a FANBOYS conjunction, so a comma before it creates a comma splice; a semicolon is required (\"; however,\").",
+      "\"Succeeded\" cannot be used in the simple past tense.",
+      "\"Small\" is a dangling modifier.",
+      "A period must replace the word \"however\" entirely."
+    ],
+    "a": 0,
+    "e": "Conjunctive adverbs such as \"however\", \"therefore\", and \"moreover\" cannot join two Independent Clauses after a mere comma; they require a semicolon before them (\"; however,\")."
+  },
+  {
+    "id": "ENG101-P3-Q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 12,
+    "questionType": "scenario",
+    "q": "Select the grammatically correct verb: \"The stack of ungraded midterm booklets on the instructor’s desk _____ taller than yesterday.\"",
+    "o": [
+      "are looking",
+      "were",
+      "look",
+      "looks"
+    ],
+    "a": 3,
+    "e": "Ignoring the intervening prepositional phrases (\"of ungraded midterm booklets\" and \"on the instructor’s desk\") reveals the singular head subject \"stack\", requiring the singular verb \"looks\"."
+  },
+  {
+    "id": "ENG101-P3-Q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Choose the correct verb form: \"Neither the lab coordinator nor the two teaching assistants _____ arrived yet.\"",
+    "o": [
+      "was",
+      "has",
+      "have",
+      "is"
+    ],
+    "a": 2,
+    "e": "When subjects are joined by \"neither...nor\" or \"either...or\", Subject-Verb Agreement (SVA) follows the nearer subject—\"the two teaching assistants\" (plural)—which takes \"have\"."
+  },
+  {
+    "id": "ENG101-P3-Q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 14,
+    "questionType": "scenario",
+    "q": "Which verb satisfies standard Subject-Verb Agreement (SVA) with a singular indefinite pronoun: \"Everybody in the three seminar sections _____ required to bring an ID card.\"",
+    "o": [
+      "are",
+      "is",
+      "were",
+      "have been"
+    ],
+    "a": 1,
+    "e": "Indefinite pronouns ending in -body, -one, or -thing (everybody, anyone, each, neither, something) are grammatically singular and require a singular verb (\"is\"), ignoring \"in the three seminar sections\"."
+  },
+  {
+    "id": "ENG101-P3-Q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 15,
+    "questionType": "scenario",
+    "q": "Select the correct verb in inverted sentence order: \"There _____ at least four logical flaws in that editorial argument.\"",
+    "o": [
+      "are",
+      "was",
+      "remains",
+      "is"
+    ],
+    "a": 0,
+    "e": "\"There\" is an introductory expletive, not the grammatical subject. The true subject follows the verb—\"four logical flaws\" (plural)—so the plural verb \"are\" is required."
+  },
+  {
+    "id": "ENG101-P3-Q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 16,
+    "questionType": "scenario",
+    "q": "Identify the Pronoun Reference error in: \"When Tariq spoke with Bilal after class, he forgot to mention the library deadline.\"",
+    "o": [
+      "Dangling participial phrase",
+      "Pronoun case error (\"he\" should be \"him\")",
+      "Number disagreement between singular and plural nouns",
+      "Ambiguous pronoun reference: \"he\" could refer equally to either Tariq or Bilal"
+    ],
+    "a": 3,
+    "e": "Because two singular male antecedents (\"Tariq\" and \"Bilal\") precede \"he\", the reader cannot tell who forgot; clear writing names the person or uses direct speech."
+  },
+  {
+    "id": "ENG101-P3-Q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subject-Verb Agreement & Pronoun Reference",
+    "topicOrder": 17,
+    "questionType": "scenario",
+    "q": "Which pronoun matches the singular antecedent correctly in formal academic style: \"Each of the female debaters brought _____ own timer.\"",
+    "o": [
+      "their",
+      "them",
+      "her",
+      "it’s"
+    ],
+    "a": 2,
+    "e": "The antecedent is the singular indefinite pronoun \"Each\" referring to \"female debaters\", so the singular possessive pronoun \"her\" maintains strict number and gender agreement."
+  },
+  {
+    "id": "ENG101-P3-Q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "Spot the Misplaced Modifier and select the clearest revision of: \"My brother bought a used car from a local dealer with a leaking radiator.\"",
+    "o": [
+      "A local dealer bought a used car with a leaking radiator from my brother.",
+      "My brother bought a used car with a leaking radiator from a local dealer.",
+      "With a leaking radiator, a local dealer sold a car to my brother.",
+      "From a local dealer, my brother bought a used car with a leaking radiator."
+    ],
+    "a": 1,
+    "e": "Placing \"with a leaking radiator\" after \"dealer\" suggests the dealer had a leaking radiator; moving the prepositional modifier right beside \"used car\" restores intended meaning."
+  },
+  {
+    "id": "ENG101-P3-Q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "Where should the single-word modifier \"only\" be placed to mean \"one day of leave and no more\": \"I asked my supervisor for one day’s leave.\"",
+    "o": [
+      "I asked my supervisor for only one day’s leave.",
+      "I asked only my supervisor for one day’s leave.",
+      "I only asked my supervisor for one day’s leave.",
+      "Only I asked my supervisor for one day’s leave."
+    ],
+    "a": 0,
+    "e": "Single-word limiting modifiers (only, almost, nearly) must stand immediately before the word they restrict; placing \"only\" right before \"one\" restricts the duration to one day."
+  },
+  {
+    "id": "ENG101-P3-Q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "Identify the Dangling Modifier error in: \"Staring dreamily out the window, the instructor’s loud voice startled me.\" Which revision fixes it?",
+    "o": [
+      "The instructor’s loud voice startled me, staring dreamily out the window.",
+      "Staring dreamily, the window startled the instructor’s voice.",
+      "Staring dreamily out the window; the instructor’s voice startled me.",
+      "Staring dreamily out the window, I was startled by the instructor’s loud voice."
+    ],
+    "a": 3,
+    "e": "The opening participial phrase \"Staring dreamily out the window\" must modify the subject immediately following the comma (\"I\", not \"the instructor’s loud voice\")."
+  },
+  {
+    "id": "ENG101-P3-Q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 21,
+    "questionType": "scenario",
+    "q": "Choose the sentence that distinguishes the homonyms \"affect\" and \"effect\" accurately.",
+    "o": [
+      "Heavy monsoon rains will have a major affect on crop yields.",
+      "The new policy had a positive affect on student attendance.",
+      "Heavy monsoon rains will affect crop yields, creating a lasting economic effect.",
+      "Heavy monsoon rains will effect crop yields across the valley."
+    ],
+    "a": 2,
+    "e": "\"Affect\" is primarily a verb meaning \"to influence\", whereas \"effect\" is commonly a noun meaning \"a result or outcome\". Option C uses both accurately."
+  },
+  {
+    "id": "ENG101-P3-Q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why do ENG101 style guidelines advise academic writers to replace clichés (such as \"at the end of the day\" or \"beat around the bush\")?",
+    "o": [
+      "Clichés cannot be used inside compound sentences",
+      "Overuse makes clichés predictable, vague, and dull compared to precise, concrete wording",
+      "Clichés are banned by English dictionary phonetics",
+      "Clichés always create subject-verb agreement errors"
+    ],
+    "a": 1,
+    "e": "Because clichés have been repeated endlessly, they lose freshness and precision; strong academic prose substitutes specific, plain wording."
+  },
+  {
+    "id": "ENG101-P3-Q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "Which sentence uses both the apostrophe and possessive pronoun correctly?",
+    "o": [
+      "The university updated its policy on students’ laptops.",
+      "The university updated it’s policy on student’s laptops.",
+      "The university updated its’ policy on students laptops.",
+      "The university updated it’s policy on students’ laptops."
+    ],
+    "a": 0,
+    "e": "\"Its\" (no apostrophe) is the possessive pronoun (\"its policy\"), whereas \"it’s\" always contracts \"it is/has\". Plural possession for multiple students places the apostrophe after the -s (\"students’ laptops\")."
+  },
+  {
+    "id": "ENG101-P3-Q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Which of the following is one of the five core Comma Rules emphasized in ENG101 Lecture 29?",
+    "o": [
+      "Use a comma alone to join two complete sentences whenever no conjunction is present",
+      "Omit commas completely inside compound sentences",
+      "Always place a comma between a single subject and its verb",
+      "Use commas after introductory elements, around non-essential interrupters, between series items, before FANBOYS joining clauses, and with direct quotes"
+    ],
+    "a": 3,
+    "e": "ENG101 organizes comma usage into five reliable contexts: series items, introductory clauses/phrases, interrupting elements, before FANBOYS between independent clauses, and introducing direct quotations."
+  },
+  {
+    "id": "ENG101-P3-Q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Modifier Placement, Word Choice & Punctuation",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "Which revision demonstrates effective Emphasis by placing the main point in the Independent Clause rather than burying it inside a subordinate clause?",
+    "o": [
+      "Collapsing during the flood, two cyclists noticed a hairline crack.",
+      "Although the bridge collapsed during the flood, two cyclists noticed a hairline crack earlier.",
+      "Although two cyclists noticed a hairline crack earlier, the bridge collapsed during the flood.",
+      "The bridge collapsed during the flood it happened after two cyclists saw a crack."
+    ],
+    "a": 2,
+    "e": "Subordinating the minor background detail (\"Although two cyclists noticed...\") lets the decisive event (\"the bridge collapsed during the flood\") occupy the emphatic Independent Clause."
+  },
+  {
+    "id": "ENG101-P4-Q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "According to ENG101 Lecture 31, what are the five essential elements of a well-written academic paragraph?",
+    "o": [
+      "Title, footnote, glossary, bibliography, and appendix",
+      "Topic sentence, supporting sentences, concluding sentence, unity, and coherence",
+      "Hook, counterargument, thesis, abstract, and index",
+      "Skimming, scanning, regression, vocalization, and stress"
+    ],
+    "a": 1,
+    "e": "A well-constructed academic paragraph combines three structural parts (topic sentence, supporting sentences, concluding sentence) with two unifying qualities (unity and coherence)."
+  },
+  {
+    "id": "ENG101-P4-Q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "What two essential components must every strong Topic Sentence contain?",
+    "o": [
+      "The Topic (subject of the paragraph) and the Controlling Idea (specific claim or limit about that topic)",
+      "A semicolon and at least two prepositional phrases",
+      "An introduction funnel and a formal bibliography",
+      "A direct quotation and a statistical percentage"
+    ],
+    "a": 0,
+    "e": "A topic sentence names what the paragraph is about (Topic) and states the exact direction, stance, or limit the paragraph will support (Controlling Idea)."
+  },
+  {
+    "id": "ENG101-P4-Q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What does \"Paragraph Unity\" strictly require?",
+    "o": [
+      "Every supporting sentence must begin with a transitional adverb",
+      "Every sentence must contain the exact same number of words",
+      "The paragraph must end with a rhetorical question",
+      "Every sentence in the paragraph must directly relate to and develop one single main idea"
+    ],
+    "a": 3,
+    "e": "Paragraph unity means all sentences—topic sentence, supporting evidence, and concluding line—stay focused on one single unifying idea without drifting into side topics."
+  },
+  {
+    "id": "ENG101-P4-Q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 4,
+    "questionType": "scenario",
+    "q": "In a paragraph whose topic sentence states \"Public libraries strengthen digital literacy in rural towns,\" which sentence below violates Paragraph Unity?",
+    "o": [
+      "Free high-speed internet terminals allow students to submit online university assignments.",
+      "Trained librarians host weekly workshops on evaluating trustworthy health websites.",
+      "Many historic library buildings feature classical stone arches from the nineteenth century.",
+      "Senior citizens use library tablets to access government pension portals safely."
+    ],
+    "a": 2,
+    "e": "Architectural stone arches do not relate to how libraries \"strengthen digital literacy in rural towns\"; leaving that sentence in breaks paragraph unity."
+  },
+  {
+    "id": "ENG101-P4-Q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "According to ENG101 Lecture 32, what are the two primary methods for achieving Coherence (\"holding together\") in a paragraph?",
+    "o": [
+      "Writing only simple one-clause sentences and deleting all adjectives",
+      "Arranging sentences in a logical order and using transitional signals (plus consistent pronoun/keyword links)",
+      "Adding personal anecdotes at the end of every line",
+      "Using exclamation marks and repeating clichés"
+    ],
+    "a": 1,
+    "e": "Coherence flows from (1) organizing sentences in a logical sequence (chronological, spatial, or order of importance) and (2) linking ideas smoothly with transitional signals and clear pronoun chains."
+  },
+  {
+    "id": "ENG101-P4-Q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 6,
+    "questionType": "scenario",
+    "q": "Select the transitional signal that correctly bridges these two sentences: \"Hydroelectric dams generate low-carbon electricity reliably. ______, they can disrupt downstream fish migration if poorly sited.\"",
+    "o": [
+      "However",
+      "Similarly",
+      "Consequently",
+      "For instance"
+    ],
+    "a": 0,
+    "e": "The first sentence states an advantage (\"generate low-carbon electricity reliably\") while the second introduces a drawback (\"disrupt downstream fish migration\"), requiring a contrast transition (\"However\")."
+  },
+  {
+    "id": "ENG101-P4-Q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 7,
+    "questionType": "scenario",
+    "q": "Which group of Transitional Signals consists exclusively of Time Relaters (sequence markers)?",
+    "o": [
+      "Therefore, consequently, thus, as a result",
+      "Whereas, on the contrary, nevertheless, although",
+      "Furthermore, moreover, in addition, besides",
+      "Previously, meanwhile, subsequently, formerly"
+    ],
+    "a": 3,
+    "e": "Time relaters (\"previously\", \"meanwhile\", \"subsequently\", \"formerly\", \"prior to\") mark chronological sequence or temporal relations between events."
+  },
+  {
+    "id": "ENG101-P4-Q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Structure, Unity & Coherence",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "What error occurs when a writer introduces a brand-new, unsupported argument in the Concluding Sentence of a paragraph?",
+    "o": [
+      "It converts the paragraph into an essay abstract",
+      "It fixes any preceding comma splices automatically",
+      "It breaks paragraph unity and leaves the reader hanging without proof for the new claim",
+      "It improves sentence emphasis effectively"
+    ],
+    "a": 2,
+    "e": "A concluding sentence must reinforce or synthesize the paragraph’s existing point; introducing an unargued new claim undermines unity and closure."
+  },
+  {
+    "id": "ENG101-P4-Q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What are the five sequential stages of the academic Writing Process taught in ENG101 Lecture 33?",
+    "o": [
+      "Prefixing, suffixing, hyphenating, punctuating, and citing",
+      "Getting ideas (pre-writing), making an outline, writing the first draft, revising, and proofreading",
+      "Skimming, scanning, vocalizing, reading, and memorizing",
+      "Publishing, printing, binding, indexing, and distributing"
+    ],
+    "a": 1,
+    "e": "ENG101 structures writing into five stages: (1) Getting ideas (brainstorming, clustering, freewriting), (2) Outlining, (3) First draft, (4) Revising structure/content, and (5) Proofreading mechanics."
+  },
+  {
+    "id": "ENG101-P4-Q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "How does Freewriting work during the pre-writing stage?",
+    "o": [
+      "Writing continuously for a set period without stopping to worry about grammar, spelling, or self-criticism",
+      "Copying encyclopedia paragraphs word for word",
+      "Checking dictionary IPA marks for every noun",
+      "Editing punctuation marks line by line before drafting"
+    ],
+    "a": 0,
+    "e": "Freewriting unlocks idea flow by having the writer write nonstop for 5–10 minutes without pausing to fix spelling or grammar, overcoming writer’s block before organizing."
+  },
+  {
+    "id": "ENG101-P4-Q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "How does Clustering differ from Freewriting as a pre-writing strategy?",
+    "o": [
+      "Clustering requires formal Roman numerals from the start",
+      "Clustering avoids all keywords and uses full citations",
+      "Clustering occurs after proofreading only",
+      "Clustering uses visual branching bubbles around a central topic to explore subtopic connections, whereas freewriting writes continuous prose lines"
+    ],
+    "a": 3,
+    "e": "Clustering (mind-mapping) visually groups and branches related ideas outward from a core topic, letting writers see natural subtopics and paragraph groupings immediately."
+  },
+  {
+    "id": "ENG101-P4-Q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which set lists all four general principles of effective academic Note-Making from ENG101 Lecture 36?",
+    "o": [
+      "Scanning headlines, reading aloud, deleting dates, and omitting authors",
+      "Verbatim copying, single margins, colored ink, and cursive script",
+      "Clear source identification, flexible/rearrangeable layout, wide margins for comments, and a consistent abbreviation system",
+      "Memorizing page numbers, skipping editions, writing in full sentences only, and avoiding symbols"
+    ],
+    "a": 2,
+    "e": "Effective research notes record full bibliographic details (author, title, publisher, year, page), stay flexible for reordering, leave wide margins for personal commentary, and use shorthand abbreviations."
+  },
+  {
+    "id": "ENG101-P4-Q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In the Funnel structure of an Academic Essay Introduction, where does the Thesis Statement normally appear and what does it accomplish?",
+    "o": [
+      "At the very first word; it defines a Latin root",
+      "At the end of the introduction; it states the essay’s central arguable claim and previews the main body divisions",
+      "Inside the bibliography; it lists consulted authors",
+      "In the middle of the third body paragraph; it introduces a random anecdote"
+    ],
+    "a": 1,
+    "e": "A funnel introduction opens broadly with a hook, narrows down to the specific issue, and culminates in the Thesis Statement declaring the essay’s stance and roadmap."
+  },
+  {
+    "id": "ENG101-P4-Q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 14,
+    "questionType": "scenario",
+    "q": "Which of the following is the STRONGEST Thesis Statement for an academic essay?",
+    "o": [
+      "Online degree programs expand higher-education access for working adults by offering flexible schedules, lowering commuting expenses, and enabling asynchronous review of lectures.",
+      "Online education is very interesting and important today.",
+      "Many people take classes on laptops every morning.",
+      "In this essay I will write about online education."
+    ],
+    "a": 0,
+    "e": "An effective thesis makes a clear, arguable claim and maps its supporting pillars (flexible schedules, lower commuting costs, asynchronous review), unlike bare announcements (\"I will write about...\") or vague statements."
+  },
+  {
+    "id": "ENG101-P4-Q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "During the Writing Process, how does Revising (Stage 4) differ from Proofreading (Stage 5)?",
+    "o": [
+      "They are identical synonyms with zero procedural difference",
+      "Revising checks commas only, whereas proofreading invents new essay topics",
+      "Revising happens before brainstorming, whereas proofreading happens before outlining",
+      "Revising improves big-picture structure, unity, thesis clarity, and paragraph flow, whereas proofreading corrects surface errors in spelling, grammar, and punctuation"
+    ],
+    "a": 3,
+    "e": "Revision tackles macro-level logic, organization, evidence, and coherence; proofreading performs the final micro-level polish on spelling, verb agreement, and punctuation."
+  },
+  {
+    "id": "ENG101-P4-Q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why does an argumentative essay include a Counterargument and Rebuttal inside its Main Body?",
+    "o": [
+      "To inflate the word count without adding evidence",
+      "To replace the need for a conclusion paragraph",
+      "To demonstrate fair engagement with opposing views and strengthen credibility by refuting them with reasoned evidence",
+      "To switch the essay into imaginative poetry"
+    ],
+    "a": 2,
+    "e": "Addressing the strongest opposing objection fairly and answering it with evidence shows scholarly rigor and makes the essay’s thesis far more persuasive."
+  },
+  {
+    "id": "ENG101-P4-Q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which technique is an effective way to open an essay Introduction and engage the reader immediately?",
+    "o": [
+      "Listing raw bibliography publisher addresses on line one",
+      "Posing a thought-provoking question, citing an apt quotation, sketching a vivid image, or establishing historical background",
+      "Using three comma splices to accelerate pace",
+      "Starting with \"Dictionary defines happiness as...\" followed by \"In conclusion\""
+    ],
+    "a": 1,
+    "e": "ENG101 Lecture 35 recommends hooks such as a pointed question, apt quotation, striking description, historical context, controversial claim, or appeal for change."
+  },
+  {
+    "id": "ENG101-P4-Q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Process, Note-Making & Essay Architecture",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which statement accurately describes a defining characteristic of Academic Essays (Lecture 36)?",
+    "o": [
+      "They connect general concepts to particular cases, combine description with analysis, synthesize printed sources, and examine multiple aspects of a problem",
+      "They restrict every paragraph to a single simple sentence",
+      "They rely solely on personal slogans and avoid printed sources",
+      "They avoid thesis statements so readers can guess the topic"
+    ],
+    "a": 0,
+    "e": "Academic essays balance general principles with specific evidence, weave description with critical analysis, integrate authoritative sources, and explore a problem from multiple angles."
+  },
+  {
+    "id": "ENG101-P4-Q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "An essay traces the history of printing from Gutenberg’s 1440 movable type through industrial steam presses to modern digital publishing. Which organizational pattern is this?",
+    "o": [
+      "Spatial pattern",
+      "Cyclic pattern",
+      "Classification pattern",
+      "Linear (chronological) pattern"
+    ],
+    "a": 3,
+    "e": "A Linear (chronological) pattern arranges events sequentially along a straight timeline from earliest stage to latest outcome."
+  },
+  {
+    "id": "ENG101-P4-Q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "A biology passage explains evaporation, condensation, precipitation, and runoff returning to the ocean to evaporate again. Which organizational pattern best fits this process?",
+    "o": [
+      "Compare-and-Contrast pattern",
+      "Argumentative rebuttal",
+      "Cyclic pattern",
+      "Spatial pattern"
+    ],
+    "a": 2,
+    "e": "A Cyclic pattern maps a continuous, recurring loop in which the final stage feeds directly back into the opening stage (such as the water cycle or rock cycle)."
+  },
+  {
+    "id": "ENG101-P4-Q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 21,
+    "questionType": "scenario",
+    "q": "When describing the layout of a botanical conservatory starting from the glass entrance atrium, moving clockwise through the fern wing, and finishing at the cactus dome, which organizational pattern is used?",
+    "o": [
+      "Definition pattern",
+      "Spatial pattern",
+      "Cause-and-Effect pattern",
+      "Chronological sequence"
+    ],
+    "a": 1,
+    "e": "Spatial organization arranges details according to physical location or direction (front-to-back, top-to-bottom, clockwise), helping the reader visualize physical space."
+  },
+  {
+    "id": "ENG101-P4-Q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What rule must a writer obey when organizing an essay using the Classification pattern?",
+    "o": [
+      "Sort items into categories using a single, consistent dividing principle so categories do not overlap confusingly",
+      "Describe items exclusively from left to right on a shelf",
+      "Ensure every category contains an identical number of words",
+      "Avoid naming the overarching group being classified"
+    ],
+    "a": 0,
+    "e": "Logical classification divides a broad class into clear subclasses using one consistent criterion (e.g., classifying energy sources by renewability rather than mixing cost and color)."
+  },
+  {
+    "id": "ENG101-P4-Q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "In an essay outline using standard alphanumeric hierarchy (I, A, 1, a), what does keeping parallel structure at each level guarantee?",
+    "o": [
+      "That every line ends with a semicolon",
+      "That no transitional words appear in the final draft",
+      "That the essay uses no more than three sentences total",
+      "That every subpoint under \"A\" matches the grammatical pattern of its sibling subpoints and logically supports the same Roman numeral heading"
+    ],
+    "a": 3,
+    "e": "Parallelism and subordination in an alphanumeric outline keep equal ideas in equal grammatical form and verify visually that every subpoint belongs under its parent heading."
+  },
+  {
+    "id": "ENG101-P4-Q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "Which concluding strategy BEST satisfies ENG101 standards for an effective essay Conclusion?",
+    "o": [
+      "Introducing a completely new research question in the final line",
+      "Restating the exact same thesis sentence word for word without change",
+      "Synthesizing the thesis in fresh wording, reviewing key insights, and offering a resonant closing implication without adding new unargued claims",
+      "Writing \"That is all I know about this subject\""
+    ],
+    "a": 2,
+    "e": "A strong conclusion echoes the thesis in fresh language, integrates the body’s core threads, and delivers a sense of finality rather than repeating verbatim or introducing unrelated claims."
+  },
+  {
+    "id": "ENG101-P4-Q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Organizational Patterns of Academic Texts",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "An essay examines solar and wind power side by side across three criteria—installation cost, land footprint, and intermittency—discussing both sources under each criterion. Which Compare-and-Contrast arrangement is this?",
+    "o": [
+      "Block method",
+      "Point-by-Point method",
+      "Spatial clockwise method",
+      "Cyclic loop method"
+    ],
+    "a": 1,
+    "e": "Point-by-Point comparison alternates between both subjects under one shared criterion per section (Cost: Solar vs. Wind; Land: Solar vs. Wind), making direct evaluation immediate."
+  },
+  {
+    "id": "ENG101-P5-Q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What is the core difference between Paraphrasing and Summary / Précis Writing?",
+    "o": [
+      "Paraphrasing restates all ideas in fresh words and structure at roughly original length, whereas a précis condenses only core ideas to about one-third (1/3) length",
+      "Paraphrasing is always one sentence, whereas précis is always longer than the original",
+      "Paraphrasing uses indirect speech, whereas précis uses first-person opinion",
+      "Paraphrasing copies original sentences verbatim, whereas précis deletes punctuation"
+    ],
+    "a": 0,
+    "e": "Paraphrasing preserves full detail in new wording and syntax (~90–100% length), whereas a précis strips examples and padding to capture only central points at ~1/3 (33%) original length."
+  },
+  {
+    "id": "ENG101-P5-Q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Approximately what proportion of the original passage’s word count should a standard academic Précis occupy?",
+    "o": [
+      "Exactly equal length (100%)",
+      "About one-tenth (10%)",
+      "About two-thirds (67%)",
+      "About one-third (33%)"
+    ],
+    "a": 3,
+    "e": "Standard précis rules require condensing the source text to roughly one-third (1/3) of its original word count—tight enough to strip padding while retaining every essential claim."
+  },
+  {
+    "id": "ENG101-P5-Q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which perspective, speech form, and tense convention govern formal Précis Writing?",
+    "o": [
+      "First-person (\"I/we\"), direct quotations, and present continuous tense",
+      "Second-person (\"you\"), imperative commands, and rhetorical questions",
+      "Third-person, indirect (reported) speech, and consistent past tense (or uniform reporting tense) with zero personal opinion",
+      "Bullet-point fragments with exclamation marks"
+    ],
+    "a": 2,
+    "e": "A formal précis is written as a single cohesive paragraph in third-person indirect speech, maintaining consistent tense and strict objectivity without adding personal commentary."
+  },
+  {
+    "id": "ENG101-P5-Q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which elements should be REMOVED during Stage 2 (Pruning Redundancy) of writing a précis?",
+    "o": [
+      "The unifying title",
+      "Ornamental adjectives, repetitive restatements, anecdotes, direct quotations, and minor illustrative examples",
+      "Logical cause-and-effect connections between core points",
+      "The author’s central thesis and main conclusions"
+    ],
+    "a": 1,
+    "e": "Précis pruning eliminates decorative phrasing, redundant repetitions, rhetorical questions, and minor examples so only the structural skeleton of essential ideas remains."
+  },
+  {
+    "id": "ENG101-P5-Q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 5,
+    "questionType": "scenario",
+    "q": "A student is given a 150-word passage to condense into a précis. What is the target word budget, and should the brief title be counted inside that body limit?",
+    "o": [
+      "Target ~50 words; the short title sits above the paragraph and is normally excluded from the body word count",
+      "Target ~150 words; copy the original sentences",
+      "Target ~100 words; the title must be 25 words long",
+      "Target ~15 words; no title is allowed in a précis"
+    ],
+    "a": 0,
+    "e": "One-third of 150 words equals 50 words (typically ±5 words tolerance). Adding a concise 3–6 word title summarizing the central theme is standard, while the word ratio applies to the précis body."
+  },
+  {
+    "id": "ENG101-P5-Q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paraphrasing & Précis / Summary Writing",
+    "topicOrder": 6,
+    "questionType": "scenario",
+    "q": "Why is the following attempt INVALID as a paraphrase of \"Urban green spaces mitigate summer heat islands by shading pavement and releasing moisture\"?",
+    "o": [
+      "Attempt uses third-person grammar.",
+      "Attempt mentions summer heat.",
+      "Attempt is a complete independent clause.",
+      "Attempt: \"City parks reduce summer heat islands by shading asphalt and releasing moisture.\" — It merely swaps two words while keeping the exact sentence structure too close to the original."
+    ],
+    "a": 3,
+    "e": "True paraphrasing must transform both vocabulary AND sentence structure (\"Through tree canopy shade and evapotranspiration, municipal parks help cool overheated city neighborhoods\"), avoiding patchwriting."
+  },
+  {
+    "id": "ENG101-P5-Q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Matrix & Consistency",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "How many total active Verb Tense-Aspect forms exist in the standard English tense matrix (3 Time Frames x 4 Aspects)?",
+    "o": [
+      "9 forms",
+      "16 forms",
+      "12 forms",
+      "6 forms"
+    ],
+    "a": 2,
+    "e": "Crossing 3 Time Frames (Past, Present, Future) with 4 Aspects (Simple, Continuous, Perfect, Perfect Continuous) yields 12 systematic English verb tense-aspect combinations."
+  },
+  {
+    "id": "ENG101-P5-Q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Matrix & Consistency",
+    "topicOrder": 8,
+    "questionType": "scenario",
+    "q": "Choose the verb form that correctly expresses an action completed BEFORE another past event: \"By the time the proctor entered the hall, the candidates ______ all instructions.\"",
+    "o": [
+      "will read",
+      "had read",
+      "read",
+      "have read"
+    ],
+    "a": 1,
+    "e": "The Past Perfect (\"had + Past Participle\") indicates the earlier of two past events: reading instructions finished prior to the proctor entering."
+  },
+  {
+    "id": "ENG101-P5-Q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Matrix & Consistency",
+    "topicOrder": 9,
+    "questionType": "scenario",
+    "q": "Which tense-aspect form correctly highlights an action that began in the past and continues into the present: \"Dr. Mir ______ comprehension courses at the university since 2008.\"",
+    "o": [
+      "has been teaching",
+      "taught",
+      "will have taught",
+      "was teaching"
+    ],
+    "a": 0,
+    "e": "Present Perfect Continuous (\"has been teaching\") pairs naturally with \"since 2008\" to express ongoing duration extending from a past starting point right up to the present."
+  },
+  {
+    "id": "ENG101-P5-Q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Matrix & Consistency",
+    "topicOrder": 10,
+    "questionType": "scenario",
+    "q": "Spot the unnecessary Tense Shift and choose the consistent revision: \"Sana opened the old manuscript carefully and notices three missing pages.\"",
+    "o": [
+      "Sana will open the old manuscript carefully and notices three missing pages.",
+      "Sana had opened the old manuscript carefully and notices three missing pages.",
+      "Sana opens the old manuscript carefully and noticed three missing pages.",
+      "Sana opened the old manuscript carefully and noticed three missing pages."
+    ],
+    "a": 3,
+    "e": "Both actions occur in the same past narrative frame; shifting from past \"opened\" to present \"notices\" breaks tense consistency, so both verbs should be simple past (\"opened ... noticed\")."
+  },
+  {
+    "id": "ENG101-P5-Q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Verb Tense-Aspect Matrix & Consistency",
+    "topicOrder": 11,
+    "questionType": "scenario",
+    "q": "In the sentence \"Careful editing improves readability before publication,\" how does the word \"Editing\" function grammatically?",
+    "o": [
+      "As an indefinite article",
+      "As a finite past-tense verb",
+      "As a Gerund (a verbal ending in -ing functioning as a noun subject)",
+      "As a coordinating conjunction"
+    ],
+    "a": 2,
+    "e": "A gerund is formed from a verb + -ing (\"editing\") and occupies a noun slot—here serving as the singular subject taking the singular verb \"improves\"."
+  },
+  {
+    "id": "ENG101-P5-Q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "What structural elements are strictly required to transform an Active Voice sentence into Passive Voice?",
+    "o": [
+      "An intransitive verb with no object",
+      "A transitive verb with a direct object, promoted to Passive Subject + tense-matched \"be\" + Past Participle (V3)",
+      "A preposition at the start of the clause",
+      "Two coordinating conjunctions joined by a semicolon"
+    ],
+    "a": 1,
+    "e": "Only transitive verbs carrying a direct object can passivize: the active object becomes the passive subject, followed by the appropriate tense of \"be\" plus the Past Participle (V3)."
+  },
+  {
+    "id": "ENG101-P5-Q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Convert into Passive Voice while preserving the exact tense: \"The engineering team is calibrating the bridge sensors.\"",
+    "o": [
+      "The bridge sensors are being calibrated by the engineering team.",
+      "The bridge sensors have been calibrated by the engineering team.",
+      "The bridge sensors will be calibrated by the engineering team.",
+      "The bridge sensors were calibrated by the engineering team."
+    ],
+    "a": 0,
+    "e": "The active verb \"is calibrating\" is Present Continuous; its passive equivalent with plural subject \"sensors\" must retain Present Continuous aspect: \"are being calibrated\"."
+  },
+  {
+    "id": "ENG101-P5-Q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 14,
+    "questionType": "scenario",
+    "q": "Convert into Passive Voice: \"Someone had locked the archive cabinets before the inspection began.\"",
+    "o": [
+      "The archive cabinets are being locked before the inspection began.",
+      "The archive cabinets were locked before the inspection began.",
+      "The archive cabinets have been locked before the inspection began.",
+      "The archive cabinets had been locked before the inspection began."
+    ],
+    "a": 3,
+    "e": "Past Perfect active (\"had locked\") becomes Past Perfect passive (\"had been locked\"); generic agent \"by someone\" is omitted cleanly because the doer is unknown or unimportant."
+  },
+  {
+    "id": "ENG101-P5-Q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 15,
+    "questionType": "scenario",
+    "q": "Convert from Passive Voice back to clear Active Voice: \"The annual water-quality report will be published by the ministry next Tuesday.\"",
+    "o": [
+      "The ministry published the annual water-quality report next Tuesday.",
+      "The ministry has published the annual water-quality report next Tuesday.",
+      "The ministry will publish the annual water-quality report next Tuesday.",
+      "The ministry is publishing the annual water-quality report last Tuesday."
+    ],
+    "a": 2,
+    "e": "Future Simple passive (\"will be published\") maps directly to Future Simple active (\"will publish\") with \"The ministry\" moved to subject position."
+  },
+  {
+    "id": "ENG101-P5-Q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why can the sentence \"The delegates arrived at dawn\" NOT be rewritten in Passive Voice?",
+    "o": [
+      "Because \"at dawn\" is a time adverbial",
+      "Because \"arrived\" is an intransitive verb with no direct object to promote into a passive subject",
+      "Because passive voice only exists in present tense",
+      "Because \"delegates\" is plural"
+    ],
+    "a": 1,
+    "e": "Intransitive verbs (arrive, sleep, happen, vanish) take no direct object; without a receiver of the action, no passive subject can be formed."
+  },
+  {
+    "id": "ENG101-P5-Q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active vs. Passive Voice Transformations",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When is Passive Voice stylistically preferred over Active Voice in academic or technical writing?",
+    "o": [
+      "When the process, finding, or receiver of action is more important than the unknown or obvious doer (e.g., laboratory procedures)",
+      "In every informal personal narrative",
+      "Whenever the writer wants to hide a subject-verb agreement mistake",
+      "Whenever a sentence needs more wordiness"
+    ],
+    "a": 0,
+    "e": "Scientific methods and formal reports deliberately choose Passive Voice (\"The samples were heated to 80 degrees\") to keep focus on the procedure rather than the technician."
+  },
+  {
+    "id": "ENG101-P5-Q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "Which sentence follows the standard English Manner-Place-Time (MPT) order for end-position adverbs?",
+    "o": [
+      "The choir sang last night in the auditorium beautifully.",
+      "The choir sang in the auditorium last night beautifully.",
+      "The choir sang beautifully last night in the auditorium.",
+      "The choir sang beautifully in the auditorium last night."
+    ],
+    "a": 3,
+    "e": "When multiple adverbs follow a verb phrase, standard English orders them Manner (\"beautifully\") -> Place (\"in the auditorium\") -> Time (\"last night\")."
+  },
+  {
+    "id": "ENG101-P5-Q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "Where should the frequency adverb \"usually\" be positioned with a form of \"be\" versus an ordinary main verb?",
+    "o": [
+      "Only at the very end of every sentence",
+      "Only before indefinite articles",
+      "After \"be\" (\"She is usually punctual\") and before a single ordinary main verb (\"She usually arrives early\")",
+      "Before \"be\" (\"She usually is late\") and after an ordinary verb (\"She arrives usually early\")"
+    ],
+    "a": 2,
+    "e": "Mid-position frequency adverbs (always, usually, often, never) sit AFTER forms of \"be\" (\"is usually\") and BEFORE single ordinary main verbs (\"usually arrives\")."
+  },
+  {
+    "id": "ENG101-P5-Q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "Select the accurate sequence of articles: \"It took ______ hour to draft ______ uniform policy for ______ European exchange program.\"",
+    "o": [
+      "a / a / an",
+      "an / a / a",
+      "a / an / an",
+      "an / an / an"
+    ],
+    "a": 1,
+    "e": "Indefinite article choice depends on initial SPOKEN sound, not spelling: \"hour\" begins with a vowel sound (\"an hour\"), while \"uniform\" and \"European\" begin with a consonant /j/ glide (\"a uniform\", \"a European\")."
+  },
+  {
+    "id": "ENG101-P5-Q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 21,
+    "questionType": "scenario",
+    "q": "Why does the sentence \"Water is essential for agriculture\" omit the definite article \"the\" before \"water\" and \"agriculture\"?",
+    "o": [
+      "Because uncountable/abstract nouns used in a general, universal sense take the zero article rather than \"the\"",
+      "Because plural verbs never take articles",
+      "Because \"water\" starts with a consonant sound",
+      "Because \"agriculture\" is a proper noun"
+    ],
+    "a": 0,
+    "e": "Generic uncountable and abstract nouns (\"water\", \"agriculture\", \"honesty\") take no article when referring to the substance or concept in general; \"the\" appears only when specifying (\"the water in this tank\")."
+  },
+  {
+    "id": "ENG101-P5-Q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In ENG101 Lecture 45, how do \"Language Functions\" relate to \"Language Forms\"?",
+    "o": [
+      "Functions apply only to poetry, while Forms apply only to passive voice",
+      "Both terms mean irregular past participles",
+      "Functions are dictionary guide words, while Forms are punctuation marks",
+      "Functions are communicative purposes (e.g., defining, classifying, requesting, predicting), while Forms are the grammatical structures chosen to express those purposes"
+    ],
+    "a": 3,
+    "e": "Language function describes what the speaker is doing communicatively (e.g., hypothesizing or polite requesting), while language form is the exact grammatical pattern realizing that intent."
+  },
+  {
+    "id": "ENG101-P5-Q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "Which grammatical Form correctly performs the Language Function of \"Polite Academic Requesting\"?",
+    "o": [
+      "\"If archive files were lost, records vanished.\"",
+      "\"Give me the archive file right now.\"",
+      "\"Would you mind sharing the archive file before Friday’s seminar?\"",
+      "\"Archive files consist of three folders.\""
+    ],
+    "a": 2,
+    "e": "Modal interrogative framing (\"Would you mind + Verb-ing...?\") expresses polite requesting, whereas bare imperatives command and declaratives define or hypothesize."
+  },
+  {
+    "id": "ENG101-P5-Q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "Complete the Cloze sentence accurately: \"Newton hypothesized light to ______ of tiny particles emitted from luminous bodies.\"",
+    "o": [
+      "assist",
+      "consist",
+      "desist",
+      "persist"
+    ],
+    "a": 1,
+    "e": "Only \"consist\" pairs idiomatically with \"of\" to express composition (\"to be composed of tiny particles\"), matching both grammatical collocation and scientific sense."
+  },
+  {
+    "id": "ENG101-P5-Q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Adverb Word Order, Articles & Language Functions",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "Edit this sentence cleanly for Tense, Article, and Passive Voice accuracy: \"Every semester, a official schedule are distribute to students before classes begin.\"",
+    "o": [
+      "Every semester, an official schedule is distributed to students before classes begin.",
+      "Every semester, an official schedule are distributed to students before classes begin.",
+      "Every semester, the official schedules is distribute to students before classes begin.",
+      "Every semester, a official schedule is distributing to students before classes begin."
+    ],
+    "a": 0,
+    "e": "Three edits restore full correctness: \"a official\" -> \"an official\" (vowel sound), \"are\" -> \"is\" (singular subject \"schedule\"), and \"distribute\" -> \"distributed\" (Past Participle for Present Simple passive)."
+  }
+]

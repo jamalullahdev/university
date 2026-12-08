@@ -1,0 +1,25 @@
+{
+  "code": "CS610",
+  "title": "Computer Networks",
+  "shortTitle": "Computer Networks",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Mr. Hammad Khalid Khan (MS Electrical Engineering — Telecom, Oklahoma State University)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610",
+  "overview": "Complete Virtual University CS610 Computer Networks dataset spanning Lectures 1–45: framing, byte stuffing, CRC error checks, Ethernet CSMA/CD, switches, Spanning Tree Protocol, VLANs, ATM cells, IPv4 headers, fragmentation, CIDR/VLSM subnetting, ARP, ICMP, IPv6, UDP/TCP handshakes, NAT/DHCP, and RIP/OSPF/BGP routing.",
+  "midtermLectures": "Lectures 1–22 (Weeks 1–8)",
+  "finalLectures": "Lectures 23–45 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "Why does Ethernet (IEEE 802.3) enforce a minimum frame size of 64 bytes (512 bits) under Carrier Sense Multiple Access with Collision Detection (CSMA/CD)?",
+    "o": [
+      "So switches never need MAC tables",
+      "So the transmitter detects any worst-case collision before finishing the frame transmission",
+      "Because IPv4 headers are always 64 bytes long",
+      "To prevent CRC calculations on odd-length packets"
+    ],
+    "a": 1,
+    "e": "Under CSMA/CD, transmission time must be at least twice the maximum propagation delay so a collision signal travels back before the sender releases the wire.",
+    "term": "midterm",
+    "topic": "Ethernet & CSMA/CD"
+  }
+}

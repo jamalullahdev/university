@@ -1,0 +1,235 @@
+{
+  "root": "CS304 — Object-Oriented Programming",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: OOP Pillars & Object Lifecycle",
+      "children": [
+        {
+          "label": "Abstraction & Encapsulation",
+          "details": [
+            {
+              "label": "Class vs Struct",
+              "keyFact": "class defaults private; struct defaults public"
+            },
+            {
+              "label": "Links Taxonomy",
+              "keyFact": "Is-a (Inherit), Has-a (Composition/Agg), Uses-a"
+            }
+          ]
+        },
+        {
+          "label": "Constructors & Destructors",
+          "details": [
+            {
+              "label": "Default Suppression",
+              "keyFact": "Writing ANY custom Ctor drops free Default Ctor"
+            },
+            {
+              "label": "LIFO Destruction",
+              "keyFact": "~Dtor takes 0 args, no overload, fires reverse order"
+            }
+          ]
+        },
+        {
+          "label": "Shallow vs Deep Copy",
+          "details": [
+            {
+              "label": "Copy Ctor Trigger",
+              "keyFact": "T b = a; | pass-by-val | must take const T&"
+            },
+            {
+              "label": "Deep Pointer Safety",
+              "keyFact": "Allocate fresh heap memory to prevent double-free"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: `this`, `const`, `static`, Composition & Friends",
+      "children": [
+        {
+          "label": "this, const & static",
+          "details": [
+            {
+              "label": "Init List : m(v)",
+              "keyFact": "Mandatory for const members, & refs, and Sub-objects"
+            },
+            {
+              "label": "static Rules",
+              "keyFact": "Define outside class; static fn has NO this pointer"
+            }
+          ]
+        },
+        {
+          "label": "Heap & Containment",
+          "details": [
+            {
+              "label": "new[] vs delete[]",
+              "keyFact": "Match array allocs cleanly so every element destructs"
+            },
+            {
+              "label": "Composition Order",
+              "keyFact": "Parts construct BEFORE parent body, ~destroy AFTER"
+            }
+          ]
+        },
+        {
+          "label": "friend Access Laws",
+          "details": [
+            {
+              "label": "Strict Non-Symmetry",
+              "keyFact": "One-way only: A friending B grants A zero access to B"
+            },
+            {
+              "label": "No Transitive/Inherit",
+              "keyFact": "Friendship never chains and never passes to Derived"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Operator Overloading & Inheritance",
+      "children": [
+        {
+          "label": "Overloading Rules",
+          "details": [
+            {
+              "label": "Member-Only Ops",
+              "keyFact": "=, [], (), -> MUST be member; ., ::, .*, ?: forbidden"
+            },
+            {
+              "label": "Friend & Postfix ++",
+              "keyFact": "<< / >> need friend; operator++(int) marks postfix"
+            }
+          ]
+        },
+        {
+          "label": "Rule of Three & =",
+          "details": [
+            {
+              "label": "Self-Assign Guard",
+              "keyFact": "if (this == &rhs) return *this; before delete[]"
+            },
+            {
+              "label": "Ctor vs Assign",
+              "keyFact": "T b = a runs Copy Ctor; b = a runs operator="
+            }
+          ]
+        },
+        {
+          "label": "Single Inheritance",
+          "details": [
+            {
+              "label": "Access Ceilings",
+              "keyFact": "private/protected inheritance blocks external upcast"
+            },
+            {
+              "label": "Name Hiding Fix",
+              "keyFact": "using Base::fn; restores hidden Base overloads"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Diamond Problem & Virtual Polymorphism",
+      "children": [
+        {
+          "label": "Multiple & Diamond",
+          "details": [
+            {
+              "label": "Virtual Base (: virtual)",
+              "keyFact": "Collapses duplicate grandparent into 1 shared copy"
+            },
+            {
+              "label": "Init Precedence",
+              "keyFact": "Most-derived D builds virtual A once before B & C"
+            }
+          ]
+        },
+        {
+          "label": "Virtual & vtable/vptr",
+          "details": [
+            {
+              "label": "Runtime Binding",
+              "keyFact": "Needs virtual fn + call via Base* or Base& ref"
+            },
+            {
+              "label": "Object Slicing Trap",
+              "keyFact": "Passing Derived by Base value loses Derived state/vptr"
+            }
+          ]
+        },
+        {
+          "label": "Abstract & ~Virtual",
+          "details": [
+            {
+              "label": "Pure Virtual (= 0)",
+              "keyFact": "Forbids direct Base instantiation; Base* stays valid"
+            },
+            {
+              "label": "Virtual Destructor",
+              "keyFact": "virtual ~Base() mandatory when deleting via Base*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Templates, STL & Exceptions",
+      "children": [
+        {
+          "label": "Generic Templates",
+          "details": [
+            {
+              "label": "Per-Type Codegen",
+              "keyFact": "Stack<int> & Stack<double> hold separate static data"
+            },
+            {
+              "label": "Specialization",
+              "keyFact": "template <> overrides special cases like const char*"
+            }
+          ]
+        },
+        {
+          "label": "STL Containers & Iterators",
+          "details": [
+            {
+              "label": "Sequence vs Assoc",
+              "keyFact": "vector/deque/list vs sorted Red-Black set/map"
+            },
+            {
+              "label": "5 Iterator Tiers",
+              "keyFact": "std::sort needs Random-Access (fails on std::list)"
+            }
+          ]
+        },
+        {
+          "label": "Exception Unwinding",
+          "details": [
+            {
+              "label": "Catch Order & Ref",
+              "keyFact": "Derived& before Base& -> (...); zero implicit casts"
+            },
+            {
+              "label": "Stack Unwinding",
+              "keyFact": "Auto-runs local RAII ~Dtors; never throw inside ~Dtor"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

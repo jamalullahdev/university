@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs501_p1_m01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Digital Design Abstraction & ISA Taxonomy",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which level of digital system abstraction is the highest and describes components such as processors, memories, switches, and their interconnections?",
+    "o": [
+      "Processor-Memory-Switch (PMS) level",
+      "Register Transfer Language (RTL) level",
+      "Logic Design (Gate) level",
+      "Circuit and Mask level"
+    ],
+    "a": 0,
+    "e": "The Processor-Memory-Switch (PMS) level sits at the top of the design hierarchy to model system-wide hardware blocks and buses, above the Instruction Set Architecture (ISA) and Register Transfer Language (RTL) levels."
+  },
+  {
+    "id": "cs501_p1_m02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Digital Design Abstraction & ISA Taxonomy",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In digital hardware design, which abstraction level is commonly referred to as the \"gate level\"?",
+    "o": [
+      "Circuit Level",
+      "Instruction Set Level",
+      "Mask Level",
+      "Logic Design Level"
+    ],
+    "a": 3,
+    "e": "The Logic Design Level uses logic gates and flip-flops as its building blocks and is called the gate level, whereas the Circuit Level deals with transistors/resistors and Mask Level handles silicon layout."
+  },
+  {
+    "id": "cs501_p1_m03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Digital Design Abstraction & ISA Taxonomy",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "An assembly instruction sequence \"PUSH A; PUSH B; ADD; POP C\" uses implicit Top of Stack (TOS) operands. Which Instruction Set Architecture (ISA) class does it represent?",
+    "o": [
+      "3-address (Load/Store) architecture",
+      "1-address (Accumulator) architecture",
+      "0-address (Stack) architecture",
+      "2-address (Register-Memory) architecture"
+    ],
+    "a": 2,
+    "e": "Stack architectures are 0-address Instruction Set Architectures (ISAs) because arithmetic instructions like ADD implicitly pop the top two values from the Top of Stack (TOS) and push the sum back without explicit operand fields."
+  },
+  {
+    "id": "cs501_p1_m04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Digital Design Abstraction & ISA Taxonomy",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why does a 3-address Load/Store Reduced Instruction Set Computer (RISC) machine restrict memory access strictly to load and store instructions?",
+    "o": [
+      "To eliminate the need for an Arithmetic Logic Unit (ALU)",
+      "To keep ALU instructions uniform, single-cycle, and easy to pipeline",
+      "To allow variable-length instructions from 1 to 15 bytes",
+      "To eliminate all General-Purpose Registers (GPRs) from the CPU"
+    ],
+    "a": 1,
+    "e": "By separating memory traffic into explicit load/store instructions, a Reduced Instruction Set Computer (RISC) ensures Arithmetic Logic Unit (ALU) operations run strictly on General-Purpose Registers (GPRs) in uniform pipeline stages."
+  },
+  {
+    "id": "cs501_p1_m05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What are the register count, instruction word length, and byte-ordering convention of the Simple RISC Computer (SRC)?",
+    "o": [
+      "32 General-Purpose Registers, 32-bit instructions, Big-Endian",
+      "16 General-Purpose Registers, 32-bit instructions, Little-Endian",
+      "64 General-Purpose Registers, 64-bit instructions, Big-Endian",
+      "8 General-Purpose Registers, 16-bit instructions, Little-Endian"
+    ],
+    "a": 0,
+    "e": "The Simple RISC Computer (SRC) provides 32 General-Purpose Registers (GPRs) R0–R31 (each 32 bits wide), uniform 32-bit instructions, and 2^32 bytes of Big-Endian byte-aligned memory."
+  },
+  {
+    "id": "cs501_p1_m06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "In the 32-bit Simple RISC Computer (SRC) instruction register IR<31..0>, which bit slice holds the 5-bit opcode and how many bits encode each register field (ra, rb, rc)?",
+    "o": [
+      "IR<15..11> for opcode; 4 bits per register field",
+      "IR<4..0> for opcode; 5 bits per register field",
+      "IR<31..27> for opcode; 3 bits per register field",
+      "IR<31..27> for opcode; 5 bits per register field"
+    ],
+    "a": 3,
+    "e": "Because Simple RISC Computer (SRC) has 32 General-Purpose Registers (2^5 = 32), each register field (ra, rb, rc) takes 5 bits, and the 5-bit opcode sits in the top bits IR<31..27>."
+  },
+  {
+    "id": "cs501_p1_m07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 7,
+    "questionType": "code",
+    "q": "What exact action does the Simple RISC Computer (SRC) Type B instruction \"lar R3, 36\" perform?",
+    "o": [
+      "Loads R3 with memory contents M[PC + 36]",
+      "Stores R3 into memory location M[PC + 36]",
+      "Loads R3 with the computed relative address (PC + 36) itself",
+      "Loads R3 with the immediate value 36 from memory M[36]"
+    ],
+    "a": 2,
+    "e": "Unlike ldr (load register from M[PC + c1]), the Simple RISC Computer (SRC) instruction lar (load address relative) stores the Effective Address (EA) value PC + 36 directly into R3 without reading memory."
+  },
+  {
+    "id": "cs501_p1_m08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 8,
+    "questionType": "code",
+    "q": "In the Simple RISC Computer (SRC) instruction \"ld R3, 56\", the rb field is encoded as 00000. How does the CPU compute the Effective Address (EA)?",
+    "o": [
+      "It adds the Program Counter (PC) to 56",
+      "It substitutes the constant 0 (not R0) and accesses M[56]",
+      "It triggers an invalid-operand exception because rb cannot be 0",
+      "It reads register R0 and adds 56"
+    ],
+    "a": 1,
+    "e": "A fundamental Simple RISC Computer (SRC) rule states that when rb = 0 in Effective Address (EA) calculation, hardware uses constant 0 rather than R[0], yielding direct addressing M[56]."
+  },
+  {
+    "id": "cs501_p1_m09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 9,
+    "questionType": "code",
+    "q": "Which Simple RISC Computer (SRC) instruction evaluates the condition \"if R[4] == 0, branch to the address stored in R[3]\"?",
+    "o": [
+      "brzr R3, R4",
+      "brpl R3, R4",
+      "brzr R4, R3",
+      "brnz R3, R4"
+    ],
+    "a": 0,
+    "e": "In Simple RISC Computer (SRC) branch syntax \"brzr rb, rc\", rb holds the target address register (R3) and rc holds the tested register (R4); thus brzr R3, R4 sets PC <- R[3] when R[4] = 0."
+  },
+  {
+    "id": "cs501_p1_m10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Reverse-assemble the 32-bit Simple RISC Computer (SRC) hexadecimal machine word 68C2003Ah (given addi opcode = 13 = 01101_2).",
+    "o": [
+      "add R3, R1, R2",
+      "addi R6, R2, 58",
+      "ld R3, 58(R1)",
+      "addi R3, R1, 58"
+    ],
+    "a": 3,
+    "e": "Writing 68C2003Ah in binary gives 01101 (op=13, addi) | 00011 (ra=R3) | 00001 (rb=R1) | 00000000000111010 (c2=58), which decodes to addi R3, R1, 58."
+  },
+  {
+    "id": "cs501_p1_m11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Instruction Formats",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "In Simple RISC Computer (SRC) Type C instructions, how many bits are allocated for the signed immediate/displacement field c2, and what happens to c2 before 32-bit addition?",
+    "o": [
+      "22 bits; shifted left by 2 bits",
+      "8 bits; sign-extended to 16 bits",
+      "17 bits; sign-extended to 32 bits",
+      "12 bits; zero-extended to 32 bits"
+    ],
+    "a": 2,
+    "e": "Simple RISC Computer (SRC) Type C uses 5b op + 5b ra + 5b rb = 15 bits, leaving 17 bits for c2<16..0>, which is sign-extended to 32 bits before Effective Address (EA) or addi arithmetic."
+  },
+  {
+    "id": "cs501_p1_m12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "FALCON-A, EAGLE, FALCON-E & CISC vs RISC",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which pair of instructions is present in the 16-bit FALCON-A processor for Isolated Input/Output (I/O) but absent in the Simple RISC Computer (SRC)?",
+    "o": [
+      "shl and shra",
+      "in and out",
+      "push and pop",
+      "ldr and lar"
+    ],
+    "a": 1,
+    "e": "FALCON-A supports Isolated Input/Output (I/O) through dedicated \"in\" and \"out\" instructions targeting 8-bit I/O ports, whereas Simple RISC Computer (SRC) relies on Memory-Mapped I/O using ld and st."
+  },
+  {
+    "id": "cs501_p1_m13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "FALCON-A, EAGLE, FALCON-E & CISC vs RISC",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "In FALCON-A, there are 8 General-Purpose Registers (R0–R7) and a 16-bit instruction word. What is the addressable memory space size and signed range of Type II 8-bit constant c2?",
+    "o": [
+      "2^16 bytes; constant range -128 to +127",
+      "2^32 bytes; constant range -32 to +31",
+      "2^16 bytes; constant range -64 to +63",
+      "2^8 bytes; constant range -128 to +127"
+    ],
+    "a": 0,
+    "e": "FALCON-A uses 16-bit addresses (2^16 = 64 KB memory space) and 3-bit register fields; its Type II instructions allocate an 8-bit signed constant c2 spanning -2^7 to +(2^7 - 1), or -128 to +127."
+  },
+  {
+    "id": "cs501_p1_m14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "FALCON-A, EAGLE, FALCON-E & CISC vs RISC",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "How does FALCON-E differ from FALCON-A and EAGLE in the CS501 processor progression?",
+    "o": [
+      "FALCON-E removes all arithmetic instructions and supports only branches",
+      "FALCON-E is a 16-bit Complex Instruction Set Computer (CISC) without load/store instructions",
+      "FALCON-E is an 8-bit stack processor with no registers",
+      "FALCON-E extends FALCON-A to 32-bit instructions with wider constants and imul/idiv support"
+    ],
+    "a": 3,
+    "e": "FALCON-E is the 32-bit extension of 16-bit FALCON-A, retaining 3-bit register fields for 8 General-Purpose Registers (GPRs) while expanding constant fields to 17/21/24 bits and adding imul/idiv."
+  },
+  {
+    "id": "cs501_p1_m15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "FALCON-A, EAGLE, FALCON-E & CISC vs RISC",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "In the Complex Instruction Set Computer (CISC) Motorola MC68000 microprocessor studied in CS501, which register serves as the hardware Stack Pointer and how many data registers exist?",
+    "o": [
+      "R31 is the Stack Pointer; there are 8 data registers",
+      "D0 is the Stack Pointer; there are 16 data registers",
+      "A7 is the Stack Pointer; there are 8 data registers (D0–D7)",
+      "A0 is the Stack Pointer; there are 32 data registers"
+    ],
+    "a": 2,
+    "e": "The Motorola MC68000 is a Complex Instruction Set Computer (CISC) processor featuring 8 32-bit data registers (D0–D7), 8 address registers (A0–A7 with A7 as Stack Pointer), and a 16-bit external data bus."
+  },
+  {
+    "id": "cs501_p1_m16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Register Transfer Language (RTL)",
+    "topicOrder": 16,
+    "questionType": "code",
+    "q": "In Register Transfer Language (RTL), which operator is used to define an alias or name a register/bit-slice, and which symbol separates operations occurring simultaneously in one clock pulse?",
+    "o": [
+      "<- for naming; comma (,) for simultaneous operations",
+      ":= for naming; semicolon (;) or comma for simultaneous operations",
+      ":= for data transfer; colon (:) for simultaneous operations",
+      "© for naming; arrow (<-) for simultaneous operations"
+    ],
+    "a": 1,
+    "e": "In Register Transfer Language (RTL), := defines aliases/bit-slices (e.g., op<4..0> := IR<31..27>), <- denotes data transfer, and ; (semicolon, or comma in some texts) marks parallel transfers in the same clock step."
+  },
+  {
+    "id": "cs501_p1_m17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Register Transfer Language (RTL)",
+    "topicOrder": 17,
+    "questionType": "code",
+    "q": "Because Simple RISC Computer (SRC) uses Big-Endian byte-aligned memory, which Register Transfer Language (RTL) expression correctly defines a 32-bit memory word stored at byte address 56?",
+    "o": [
+      "M[56]<31..0> := M[56]©M[57]©M[58]©M[59]",
+      "M[56]<0..31> := M[56] + M[57] + M[58] + M[59]",
+      "M[56]<15..0> := M[56]©M[57]",
+      "M[56]<31..0> := M[59]©M[58]©M[57]©M[56]"
+    ],
+    "a": 0,
+    "e": "Under Big-Endian byte ordering in Simple RISC Computer (SRC), the most significant byte resides at the lowest address M[56], so M[56]<31..0> := M[56]©M[57]©M[58]©M[59] using concatenation ©."
+  },
+  {
+    "id": "cs501_p1_m18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Register Transfer Language (RTL)",
+    "topicOrder": 18,
+    "questionType": "code",
+    "q": "What does the behavioral Register Transfer Language (RTL) statement \"IR <- M[PC]; PC <- PC + 4;\" represent in Simple RISC Computer (SRC)?",
+    "o": [
+      "Interrupt return: restoring PC from the stack",
+      "Branch execution: jumping 4 words backward",
+      "Memory store: writing IR back to RAM",
+      "Instruction Fetch: reading the 32-bit instruction at M[PC] and advancing PC by 4 bytes simultaneously"
+    ],
+    "a": 3,
+    "e": "During Simple RISC Computer (SRC) Instruction Fetch, the Instruction Register (IR) receives the 4-byte word M[PC] while the Program Counter (PC) increments by 4 to point to the next 32-bit instruction."
+  },
+  {
+    "id": "cs501_p1_m19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Register Transfer Language (RTL)",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How does Structural Register Transfer Language (RTL) differ from Behavioral Register Transfer Language (RTL)?",
+    "o": [
+      "Behavioral RTL uses only binary machine opcodes, while Structural RTL uses C++ syntax",
+      "Structural RTL ignores clock steps entirely",
+      "Behavioral RTL specifies WHAT transfers an instruction performs; Structural RTL specifies HOW internal buses, latches, and control signals execute them clock by clock",
+      "Behavioral RTL is valid only for CISC processors"
+    ],
+    "a": 2,
+    "e": "Behavioral Register Transfer Language (RTL) defines the programmer-level effect of an instruction, whereas Structural RTL breaks execution into clock steps T0..Tn using internal buffers (MAR, MBR, A, C) and control signals."
+  },
+  {
+    "id": "cs501_p1_m20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "A benchmark executes 40% Data Transfer (Clocks Per Instruction (CPI) = 3), 40% ALU (CPI = 4), and 20% Control (CPI = 5) instructions. What is the overall average CPI?",
+    "o": [
+      "4.0",
+      "3.8",
+      "4.2",
+      "3.6"
+    ],
+    "a": 1,
+    "e": "Weighted Clocks Per Instruction (CPI) = (0.40 × 3) + (0.40 × 4) + (0.20 × 5) = 1.2 + 1.6 + 1.0 = 3.8 cycles per instruction."
+  },
+  {
+    "id": "cs501_p1_m21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "Processor X runs at 2.5 GHz with an average Clocks Per Instruction (CPI) of 2.0 on a program of 1 × 10^9 instructions. Processor Y runs at 2.0 GHz with CPI = 1.2 on 1.2 × 10^9 instructions. Which processor has the shorter CPU execution time?",
+    "o": [
+      "Processor Y (0.72 s) is faster than Processor X (0.80 s)",
+      "Processor X is faster because its clock frequency is higher",
+      "Processor X (0.80 s) is faster than Processor Y (0.72 s)",
+      "Both finish in exactly 0.80 s"
+    ],
+    "a": 0,
+    "e": "By the Iron Law, ET_X = (1×10^9 × 2.0)/(2.5×10^9) = 0.80 s, whereas ET_Y = (1.2×10^9 × 1.2)/(2.0×10^9) = 0.72 s. Despite a lower clock rate and higher Instruction Count (IC), Y is faster."
+  },
+  {
+    "id": "cs501_p1_m22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why is Million Instructions Per Second (MIPS) unreliable for comparing two processors with different Instruction Set Architectures (ISAs)?",
+    "o": [
+      "Because MIPS only counts floating-point instructions",
+      "Because MIPS depends exclusively on disk rotational speed",
+      "Because MIPS is always zero for pipelined processors",
+      "Because MIPS ignores Instruction Count (IC) differences—a RISC CPU may need more instructions for the same task, inflating MIPS without reducing execution time"
+    ],
+    "a": 3,
+    "e": "Million Instructions Per Second (MIPS) = IC / (ET × 10^6) varies with Instruction Count (IC) and instruction complexity across Instruction Set Architectures (ISAs), so higher MIPS does not guarantee shorter Execution Time (ET)."
+  },
+  {
+    "id": "cs501_p1_m23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "If 80% of a program's execution time can be accelerated by a factor of 4 using a hardware vector unit, what is the overall speedup according to Amdahl's Law?",
+    "o": [
+      "3.20×",
+      "4.00×",
+      "2.50×",
+      "2.00×"
+    ],
+    "a": 2,
+    "e": "Using Amdahl's Law, Speedup = 1 / ((1 - F_enh) + F_enh / S_enh) = 1 / ((1 - 0.80) + 0.80 / 4) = 1 / (0.20 + 0.20) = 1 / 0.40 = 2.50×."
+  },
+  {
+    "id": "cs501_p1_m24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Under Amdahl's Law, if 75% of a workload can be parallelized, what is the absolute theoretical upper bound on overall speedup even with infinitely many CPU cores?",
+    "o": [
+      "Unlimited",
+      "4.0×",
+      "3.0×",
+      "5.0×"
+    ],
+    "a": 1,
+    "e": "As S_enh approaches infinity, F_enh / S_enh approaches 0, leaving Max Speedup = 1 / (1 - F_enh) = 1 / (1 - 0.75) = 1 / 0.25 = 4.0× due to the 25% unenhanced serial portion."
+  },
+  {
+    "id": "cs501_p1_m25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why have Whetstone and Dhrystone synthetic benchmarks been superseded by the System Performance Evaluation Corporation (SPEC) benchmark suite?",
+    "o": [
+      "Whetstone and Dhrystone are small enough to fit inside cache, reflect obsolete instruction mixes, and invite compiler over-optimization",
+      "SPEC measures only clock frequency in MHz",
+      "Whetstone and Dhrystone cannot run on 32-bit CPUs",
+      "SPEC eliminates the need for any hardware execution"
+    ],
+    "a": 0,
+    "e": "Because Whetstone and Dhrystone are tiny synthetic programs that fit entirely in cache and are easily distorted by optimizing compilers, the System Performance Evaluation Corporation (SPEC) suite uses realistic applications and dimensionless geometric-mean ratios."
+  },
+  {
+    "id": "cs501_p2_m01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why must a 1-bus (Unibus) CPU include programmer-invisible temporary registers Latch A and Latch C around the Arithmetic Logic Unit (ALU)?",
+    "o": [
+      "To act as external memory caches",
+      "To replace the Program Counter (PC) during branches",
+      "To store 64-bit floating-point numbers permanently",
+      "Because only one register can place data onto the single internal bus per clock cycle, so one ALU operand and the ALU result must be buffered across steps"
+    ],
+    "a": 3,
+    "e": "On a 1-bus datapath, two registers cannot drive the shared internal bus simultaneously. Latch A holds the first operand while the second travels over the bus to the Arithmetic Logic Unit (ALU), and Latch C holds the result until the bus is free."
+  },
+  {
+    "id": "cs501_p2_m02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which CPU register holds the memory address generated by the processor and connects directly to the external RAM address bus?",
+    "o": [
+      "Latch A",
+      "Instruction Register (IR)",
+      "Memory Address Register (MAR)",
+      "Memory Buffer Register (MBR)"
+    ],
+    "a": 2,
+    "e": "The Memory Address Register (MAR) latches addresses from the internal CPU bus via Load Memory Address Register (LMAR) and drives the external address lines directly to main memory."
+  },
+  {
+    "id": "cs501_p2_m03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "Which set of control signals is activated during clock step T0 of Instruction Fetch in the 1-bus Simple RISC Computer (SRC) datapath?",
+    "o": [
+      "MBRout, LIR",
+      "PCout, LMAR, INC4, LC",
+      "MRead, Cout, LPC",
+      "Cout, RAin, End"
+    ],
+    "a": 1,
+    "e": "In T0 (MAR <- PC, C <- PC + 4), PCout places PC on the internal bus, LMAR loads Memory Address Register (MAR), and INC4 + LC increment PC by 4 through the Arithmetic Logic and Shift Unit (ALSU) into Latch C."
+  },
+  {
+    "id": "cs501_p2_m04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 4,
+    "questionType": "code",
+    "q": "Which control signals complete the Structural Register Transfer Language (RTL) step \"IR <- MBR\" in T2 of instruction fetch?",
+    "o": [
+      "MBRout, LIR",
+      "IRout, LMBR",
+      "Cout, LPC",
+      "PCout, LMAR"
+    ],
+    "a": 0,
+    "e": "Asserting MBRout enables the tri-state buffers from the Memory Buffer Register (MBR) onto the internal bus, while LIR latches that 32-bit instruction word into the Instruction Register (IR)."
+  },
+  {
+    "id": "cs501_p2_m05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "In the 16-bit FALCON-A 1-bus datapath, how does the Program Counter (PC) increment operation during instruction fetch differ from 32-bit Simple RISC Computer (SRC)?",
+    "o": [
+      "FALCON-A decrements the Program Counter (PC) by 2",
+      "FALCON-A uses INC8 instead of INC4",
+      "FALCON-A does not have a Program Counter (PC)",
+      "FALCON-A uses INC2 (adding 2 bytes per instruction) instead of INC4"
+    ],
+    "a": 3,
+    "e": "Because FALCON-A instructions are 16 bits (2 bytes) long while memory is byte-addressed, its Arithmetic Logic and Shift Unit (ALSU) asserts INC2 to advance the Program Counter (PC) by 2 bytes per instruction."
+  },
+  {
+    "id": "cs501_p2_m06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) CPU Datapath & Structural RTL",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What are the widths of the external address bus and external data bus on the FALCON-A processor interface?",
+    "o": [
+      "8-bit address bus, 8-bit data bus",
+      "16-bit address bus, 32-bit data bus",
+      "16-bit address bus, 16-bit data bus",
+      "32-bit address bus, 32-bit data bus"
+    ],
+    "a": 2,
+    "e": "FALCON-A presents a 16-bit external address bus (addressing 2^16 = 64 KB) and a 16-bit external data bus (transferring 2-byte words), whereas Simple RISC Computer (SRC) uses 32-bit buses."
+  },
+  {
+    "id": "cs501_p2_m07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In CPU architecture, what forms the interface between the datapath and the Control Unit?",
+    "o": [
+      "Secondary disk sectors",
+      "Control signals (such as LMAR, PCout, ADD, Rin)",
+      "Virtual page tables",
+      "Cache lines"
+    ],
+    "a": 1,
+    "e": "Control signals generated by the Control Unit drive multiplexers, register load-enables, tri-state bus drivers, and Arithmetic Logic Unit (ALU) function selectors inside the datapath."
+  },
+  {
+    "id": "cs501_p2_m08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why is a Hardwired Control Unit preferred over a Microprogrammed Control Unit for Reduced Instruction Set Computer (RISC) processors like Simple RISC Computer (SRC)?",
+    "o": [
+      "Hardwired combinational logic is faster and avoids Control Store Read-Only Memory (ROM) lookup latency for simple, uniform instructions",
+      "Hardwired control eliminates the need for a system clock",
+      "Hardwired control requires less design effort for complex 300-instruction CISC sets",
+      "Microprogrammed control cannot generate conditional branches"
+    ],
+    "a": 0,
+    "e": "A Hardwired Control Unit uses a Finite-State Machine (FSM) step counter and fast combinational gates to emit signals within a single clock cycle, matching simple Reduced Instruction Set Computer (RISC) instruction sets."
+  },
+  {
+    "id": "cs501_p2_m09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 9,
+    "questionType": "code",
+    "q": "If PCout is active during T0 of every instruction, T3 of ldr/lar/str, and T4 of brl, how is the Boolean control equation for PCout constructed in a Hardwired Control Unit?",
+    "o": [
+      "PCout = T0 · T3 · T4",
+      "PCout = T0 + LMAR + MRead",
+      "PCout = ~(T0 + T3)",
+      "PCout = T0 + T3·(ldr + lar + str) + T4·brl"
+    ],
+    "a": 3,
+    "e": "In hardwired control synthesis, each control signal is the logical OR (+) of all step-and-opcode product terms (·) in which that signal appears in the Structural Register Transfer Language (RTL) table."
+  },
+  {
+    "id": "cs501_p2_m10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In a Microprogrammed Control Unit, what stores the sequence of microinstructions and what controls the next micro-address selection?",
+    "o": [
+      "Arithmetic Logic Unit (ALU) and Latch A",
+      "Virtual Memory Page Table and Translation Lookaside Buffer (TLB)",
+      "Control Store Read-Only Memory (ROM) and Microprogram Controller (Micro-PC + branch multiplexer using M/B/C bits)",
+      "Dynamic RAM cache and Instruction Register"
+    ],
+    "a": 2,
+    "e": "A Microprogrammed Control Unit keeps microinstructions inside a Control Store Read-Only Memory (ROM); the Microprogram Controller advances the Micro-PC or selects a branch target via its multiplexer based on branch-control bits."
+  },
+  {
+    "id": "cs501_p2_m11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "In Simple RISC Computer (SRC), what is the difference between a Hard Reset (Strt signal) and a Soft Reset (rst signal)?",
+    "o": [
+      "Both perform the exact same operation on all registers",
+      "Hard Reset initializes both the Program Counter (PC) and all General-Purpose Registers (GPRs); Soft Reset initializes only the PC (plus clearing the step counter to 0)",
+      "Hard Reset clears only the step counter; Soft Reset formats main memory",
+      "Soft Reset is synchronous while Hard Reset never clears PC"
+    ],
+    "a": 1,
+    "e": "In Simple RISC Computer (SRC), an asynchronous Hard Reset (Strt) clears the step counter to 0 and initializes both PC and R0–R31, whereas Soft Reset (rst) clears the step counter and initializes PC only."
+  },
+  {
+    "id": "cs501_p2_m12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "How do internal CPU exceptions (such as divide-by-zero or illegal opcode) differ in timing from external hardware interrupts?",
+    "o": [
+      "Internal exceptions are synchronous (paced by the system clock), whereas external interrupts are asynchronous",
+      "Internal exceptions are asynchronous, whereas external interrupts are synchronous",
+      "Neither requires saving the Program Counter (PC) state",
+      "External interrupts only happen during Reset"
+    ],
+    "a": 0,
+    "e": "Internal exceptions arise directly from executing a specific instruction on a clock edge and are therefore synchronous, whereas external interrupts from I/O peripherals occur at arbitrary times (asynchronous)."
+  },
+  {
+    "id": "cs501_p2_m13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Control Unit Design, Reset & Exceptions",
+    "topicOrder": 13,
+    "questionType": "code",
+    "q": "To shift an input value left by 2 bit positions using a 4-way barrel shifter with select lines (S1, S0) encoding shift counts 00=0, 01=1, 10=2, 11=3, what values must S1 and S0 take?",
+    "o": [
+      "S1 = 1, S0 = 1",
+      "S1 = 0, S0 = 0",
+      "S1 = 0, S0 = 1",
+      "S1 = 1, S0 = 0"
+    ],
+    "a": 3,
+    "e": "Binary 2 is represented on select lines (S1, S0) as S1 = 1 and S0 = 0 (2_10 = 10_2), routing each bit two positions toward the Most Significant Bit (MSB) in one combinational delay."
+  },
+  {
+    "id": "cs501_p2_m14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "What are the five stages of the Pipelined Simple RISC Computer (SRC) in exact execution order?",
+    "o": [
+      "Fetch (IF) -> Cache Lookup -> ALU -> Bus Arbitrate -> Halt",
+      "Decode (ID) -> Fetch (IF) -> Memory (MEM) -> Execute (EX) -> Write Back (WB)",
+      "Instruction Fetch (IF) -> Instruction Decode (ID) -> Execute (EX) -> Memory Access (MEM) -> Write Back (WB)",
+      "Fetch (IF) -> Execute (EX) -> Decode (ID) -> Write Back (WB) -> Memory (MEM)"
+    ],
+    "a": 2,
+    "e": "Pipelined Simple RISC Computer (SRC) executes every instruction across five ordered stages: Instruction Fetch (IF), Instruction Decode (ID), Execute (EX), Memory Access (MEM), and Write Back (WB), separated by inter-stage latches."
+  },
+  {
+    "id": "cs501_p2_m15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "A non-pipelined processor takes 5 cycles of 2 ns each per instruction (10 ns total). A 5-stage pipeline runs at the same 2 ns clock period with zero hazards. What is the steady-state instruction throughput speedup?",
+    "o": [
+      "2.0×",
+      "5.0×",
+      "4.0×",
+      "10.0×"
+    ],
+    "a": 1,
+    "e": "Non-pipelined throughput is 1 instruction every 10 ns; an ideal 5-stage pipeline completes 1 instruction every 2 ns clock cycle, yielding a 10 ns / 2 ns = 5.0× steady-state throughput speedup."
+  },
+  {
+    "id": "cs501_p2_m16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "How many total clock cycles are required to execute 100 independent instructions in an ideal 5-stage pipeline (with no stalls)?",
+    "o": [
+      "104 cycles",
+      "105 cycles",
+      "500 cycles",
+      "100 cycles"
+    ],
+    "a": 0,
+    "e": "An ideal k-stage pipeline completes N instructions in (k + N - 1) cycles = 5 + 100 - 1 = 104 cycles, compared to 5 × 100 = 500 cycles without pipelining."
+  },
+  {
+    "id": "cs501_p2_m17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Why does a 5-stage pipelined processor require a multi-port (at least 2 read + 1 write) Register File?",
+    "o": [
+      "Because 16-bit instructions lack register address fields",
+      "So all 32 registers can be cleared in one cycle without a Reset signal",
+      "So the Memory Address Register (MAR) can connect directly to disk storage",
+      "So Instruction Decode (ID) can read two source registers while Write Back (WB) simultaneously writes a destination register in the same clock cycle without a structural hazard"
+    ],
+    "a": 3,
+    "e": "In a 5-stage pipeline, one instruction in Instruction Decode (ID) reads two source registers at the exact moment an older instruction in Write Back (WB) writes its result; separate read/write ports prevent a Structural hazard."
+  },
+  {
+    "id": "cs501_p2_m18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which pipeline hazard occurs when two overlapping instructions attempt to use the exact same hardware resource (such as a single unified memory port) during the same clock cycle?",
+    "o": [
+      "Read-After-Write (RAW) data hazard",
+      "Control (Branch) hazard",
+      "Structural hazard",
+      "Write-After-Read (WAR) hazard"
+    ],
+    "a": 2,
+    "e": "A Structural hazard arises from a hardware resource conflict—for example, Instruction Fetch (IF) and Memory Access (MEM) competing for a single memory port—resolved by separate Instruction and Data caches."
+  },
+  {
+    "id": "cs501_p2_m19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 19,
+    "questionType": "code",
+    "q": "In the sequence \"add R3, R1, R2; sub R5, R3, R4\", which specific data hazard exists between the two instructions?",
+    "o": [
+      "Write-After-Read (WAR) anti-dependency",
+      "Read-After-Write (RAW) true data dependency",
+      "Structural bus contention",
+      "Write-After-Write (WAW) output dependency"
+    ],
+    "a": 1,
+    "e": "The sub instruction attempts to read R3 in its Execute (EX) stage before add has finished Write Back (WB), creating a Read-After-Write (RAW) true data dependency."
+  },
+  {
+    "id": "cs501_p2_m20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 20,
+    "questionType": "scenario",
+    "q": "With full EX/MEM and MEM/WB hardware Data Forwarding enabled, why does a \"ld R1, 0(R2)\" followed immediately by \"add R3, R1, R4\" still incur 1 stall cycle?",
+    "o": [
+      "Because R1 is not read from data memory until the end of the Memory Access (MEM) stage, which is one cycle too late for add's Execute (EX) stage",
+      "Because the Program Counter (PC) stalls on all load instructions",
+      "Because add instructions cannot use Data Forwarding",
+      "Because ld instructions skip the Execute (EX) stage"
+    ],
+    "a": 0,
+    "e": "In a 5-stage pipeline, a load-use Read-After-Write (RAW) hazard cannot be completely hidden by forwarding because the memory word arrives only after Memory Access (MEM), requiring one stall bubble before MEM/WB forwards R1 to Execute (EX)."
+  },
+  {
+    "id": "cs501_p2_m21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "A 5-stage pipeline has a base Clocks Per Instruction (CPI) of 1.0, but 20% of instructions are branches that each cause a 2-cycle flush penalty when taken (50% taken rate). What is the effective CPI?",
+    "o": [
+      "1.10",
+      "1.40",
+      "1.50",
+      "1.20"
+    ],
+    "a": 3,
+    "e": "Branch stall contribution = Branch Frequency × Taken Rate × Penalty = 0.20 × 0.50 × 2 = 0.20 cycles/instruction. Effective Clocks Per Instruction (CPI) = 1.0 + 0.20 = 1.20."
+  },
+  {
+    "id": "cs501_p2_m22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In pipelined processors such as EAGLE or Simple RISC Computer (SRC), which instruction is inserted by the compiler or hardware bubble logic to resolve a stall without altering architectural state?",
+    "o": [
+      "reset",
+      "lar",
+      "nop (No Operation)",
+      "stop / halt"
+    ],
+    "a": 2,
+    "e": "The nop (No Operation, opcode 0 in Simple RISC Computer (SRC)) advances through the pipeline stages doing nothing, preserving register and memory state while earlier instructions resolve dependencies."
+  },
+  {
+    "id": "cs501_p2_m23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which technique resolves a Control (branch) hazard by executing one useful independent instruction immediately following the branch regardless of whether the branch is taken?",
+    "o": [
+      "Daisy-chain arbitration",
+      "Delayed branching (filling the branch delay slot)",
+      "Write-Back cache dirty-bit tracking",
+      "Cycle stealing"
+    ],
+    "a": 1,
+    "e": "Delayed branching places an independent instruction scheduled by the compiler into the branch delay slot right after the branch so the Instruction Fetch (IF) stage never wastes a cycle."
+  },
+  {
+    "id": "cs501_p2_m24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Which processor architecture relies heavily on the compiler to statically pack multiple independent operations into a single wide instruction word to exploit Instruction-Level Parallelism (ILP)?",
+    "o": [
+      "Very Long Instruction Word (VLIW)",
+      "Accumulator-based CISC",
+      "1-Bus Unibus microcontroller",
+      "0-address Stack machine"
+    ],
+    "a": 0,
+    "e": "Very Long Instruction Word (VLIW) processors shift Instruction-Level Parallelism (ILP) scheduling from hardware dispatchers to the compiler, bundling independent ALU/load/branch operations into one wide instruction."
+  },
+  {
+    "id": "cs501_p2_m25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelining & Hazards",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Which of the following is NOT an example of a superscalar processor capable of issuing multiple instructions per clock cycle?",
+    "o": [
+      "Intel P6",
+      "DEC Alpha 21164",
+      "PowerPC 601",
+      "Intel iAPX88 (8088)"
+    ],
+    "a": 3,
+    "e": "PowerPC 601, Intel P6, and DEC Alpha 21164 are multi-issue superscalar processors exploiting Instruction-Level Parallelism (ILP), whereas the classic Intel iAPX88 (8088) is a non-superscalar sequential CPU."
+  },
+  {
+    "id": "cs501_p3_m01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "I/O Subsystems, Parallel Ports & Decoding",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "How does Isolated Input/Output (I/O) differ from Memory-Mapped I/O?",
+    "o": [
+      "Memory-Mapped I/O requires dedicated I/O-only instructions",
+      "Memory-Mapped I/O cannot access peripherals",
+      "Isolated I/O reserves a separate I/O address space accessed via dedicated instructions (in/out), whereas Memory-Mapped I/O shares main memory addresses using ld/st",
+      "Isolated I/O disables all CPU registers"
+    ],
+    "a": 2,
+    "e": "Isolated Input/Output (I/O) separates peripheral ports into their own address space (as in FALCON-A's in/out), whereas Memory-Mapped I/O maps ports onto RAM addresses so standard ld/st instructions control devices."
+  },
+  {
+    "id": "cs501_p3_m02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "I/O Subsystems, Parallel Ports & Decoding",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "What is \"partial address decoding\" when interfacing an Input/Output (I/O) port to a microcomputer bus?",
+    "o": [
+      "Using an 8-bit port on a 32-bit network cable",
+      "Ignoring some upper CPU address lines at the port decoder, allowing one physical port to respond to multiple alias addresses",
+      "Decoding only odd memory addresses",
+      "Disabling the address bus during Direct Memory Access (DMA)"
+    ],
+    "a": 1,
+    "e": "Partial decoding omits one or more address lines from the port decoder to save logic gates; the trade-off is that multiple addresses (aliases) activate the same Input/Output (I/O) port."
+  },
+  {
+    "id": "cs501_p3_m03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "I/O Subsystems, Parallel Ports & Decoding",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "A 16-bit parallel Light-Emitting Diode (LED) output port is mapped at FALCON-A I/O addresses DEh–DFh (where 1 turns an LED ON). If register r5 holds BC69h and \"out r5, 222\" executes, which binary pattern appears on bits 15..0?",
+    "o": [
+      "1011 1100 0110 1001 (9 LEDs ON)",
+      "1100 1011 1001 0110 (9 LEDs ON)",
+      "1011 1100 1001 0110 (8 LEDs ON)",
+      "0100 0011 1001 0110 (7 LEDs ON)"
+    ],
+    "a": 0,
+    "e": "Converting BC69h to 16-bit binary gives B=1011, C=1100, 6=0110, 9=1001 -> 1011 1100 0110 1001_2, illuminating the nine Light-Emitting Diodes (LEDs) at bit positions 15, 13, 12, 11, 10, 6, 5, 3, and 0."
+  },
+  {
+    "id": "cs501_p3_m04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Programmed I/O & Interrupt-Driven I/O",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "A 10 Million Instructions Per Second (MIPS) CPU polls a 32-bit hard drive transferring at 1 MB/s (1,000,000 bytes/s). Each poll takes 20 instructions. What percentage of CPU time is spent polling the drive?",
+    "o": [
+      "80%",
+      "5%",
+      "25%",
+      "50%"
+    ],
+    "a": 3,
+    "e": "A 32-bit bus moves 4 bytes per transfer, requiring 1,000,000 / 4 = 250,000 polls/s. At 20 instructions/poll = 5,000,000 instructions/s, which is 50% of a 10 Million Instructions Per Second (MIPS) CPU."
+  },
+  {
+    "id": "cs501_p3_m05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Programmed I/O & Interrupt-Driven I/O",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "On the same 10 Million Instructions Per Second (MIPS) CPU (20 instructions per poll), a keyboard is polled 30 times per second. What fraction of CPU capacity does polling the keyboard use?",
+    "o": [
+      "0.06%",
+      "0.6%",
+      "0.006%",
+      "6.0%"
+    ],
+    "a": 2,
+    "e": "Polling 30 times/s × 20 instructions = 600 instructions/s. Dividing by 10,000,000 instructions/s gives 6 × 10^-5 = 0.006%, showing Programmed Input/Output (I/O) is cheap for slow human-input devices."
+  },
+  {
+    "id": "cs501_p3_m06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Programmed I/O & Interrupt-Driven I/O",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What is \"Interrupt Latency\" in an Interrupt-Driven Input/Output (I/O) system?",
+    "o": [
+      "The rotational delay of a magnetic hard disk",
+      "The time needed by the CPU to recognize an Interrupt Request (IRQ) and begin servicing it (excluding ISR body execution)",
+      "The time required to assemble a FALSIM source file",
+      "Total time to finish executing the entire Interrupt Service Routine (ISR)"
+    ],
+    "a": 1,
+    "e": "Interrupt Latency measures the interval from when a peripheral asserts an Interrupt Request (IRQ) until the CPU finishes its current instruction, saves context, and begins entering the Interrupt Service Routine (ISR)."
+  },
+  {
+    "id": "cs501_p3_m07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Interrupt Priority, FALSIM & Nested Interrupts",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In the FALCON-A Assembler and Simulator (FALSIM), what are the three standard file extensions generated from an assembly source program?",
+    "o": [
+      ".asmfa (source), .lstfa (2nd-pass listing with Symbol/Instruction Tables), and .binfa (executable binary)",
+      ".hex, .rom, and .iso",
+      ".c, .obj, and .exe",
+      ".src, .rtl, and .vhd"
+    ],
+    "a": 0,
+    "e": "The FALCON-A Assembler and Simulator (FALSIM) two-pass assembler reads .asmfa source files, generates a Symbol Table in Pass 1, and outputs .lstfa listing files plus .binfa binary files in Pass 2."
+  },
+  {
+    "id": "cs501_p3_m08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Interrupt Priority, FALSIM & Nested Interrupts",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which hardware interrupt priority scheme connects the Interrupt Acknowledge (INTA) line serially through devices so the device physically closest to the CPU receives highest priority?",
+    "o": [
+      "Software Polling",
+      "Direct-Mapped Caching",
+      "Store-and-Forward Packet Switching",
+      "Daisy-Chaining Priority"
+    ],
+    "a": 3,
+    "e": "In Daisy-Chaining Priority, Interrupt Acknowledge (INTA) passes sequentially from device to device; the first requesting device intercepts INTA, blocks downstream devices, and places its vector onto the bus."
+  },
+  {
+    "id": "cs501_p3_m09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Interrupt Priority, FALSIM & Nested Interrupts",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "In which method does the CPU read status registers in a loop after an interrupt arrives to identify which module raised the Interrupt Request (IRQ) before branching to its Interrupt Service Routine (ISR)?",
+    "o": [
+      "DMA Burst Transfer",
+      "Parallel Priority Vectoring",
+      "Software Polling",
+      "Daisy-Chain Hardware Arbitration"
+    ],
+    "a": 2,
+    "e": "Under Software Polling, an interrupt triggers a common handler that queries each device's status bit in software priority order until the interrupting device is found and its Interrupt Service Routine (ISR) is called."
+  },
+  {
+    "id": "cs501_p3_m10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Interrupt Priority, FALSIM & Nested Interrupts",
+    "topicOrder": 10,
+    "questionType": "scenario",
+    "q": "How do Nested Interrupts enable a high-priority device (like a timer or disk) to preempt an ongoing low-priority Interrupt Service Routine (ISR)?",
+    "o": [
+      "By switching from Isolated I/O to Booth's algorithm",
+      "By selectively unmasking higher-priority Interrupt Requests (IRQs) and saving the current ISR's return address and status onto the stack",
+      "By disabling the stack permanently",
+      "By halting the CPU until the low-priority device finishes"
+    ],
+    "a": 1,
+    "e": "Nested Interrupts re-enable higher-priority Interrupt Requests (IRQs) inside a lower-priority Interrupt Service Routine (ISR) so urgent events preempt immediately after pushing the previous context onto the stack."
+  },
+  {
+    "id": "cs501_p3_m11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Memory Access (DMA)",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What is \"Cycle Stealing\" in Direct Memory Access (DMA)?",
+    "o": [
+      "The DMA controller taking control of the system bus for one or a few bus cycles at a time, briefly suspending CPU memory access without invoking an ISR",
+      "A software virus stealing CPU registers",
+      "Running the CPU clock at double frequency",
+      "Sharing an L1 cache line across two cores"
+    ],
+    "a": 0,
+    "e": "During Cycle Stealing, the Direct Memory Access (DMA) controller becomes Bus Master for a single memory cycle to move a word directly to/from RAM, pausing the CPU briefly with higher priority than interrupts."
+  },
+  {
+    "id": "cs501_p3_m12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Memory Access (DMA)",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "How does a Selector Channel Direct Memory Access (DMA) controller differ from a Multiplexer Channel DMA controller?",
+    "o": [
+      "Selector Channel cannot access main memory",
+      "Multiplexer Channel forces the CPU to poll every byte",
+      "Selector Channel works only with keyboards; Multiplexer Channel works only with monitors",
+      "Selector Channel handles block transfers for several devices but only one device at a time; Multiplexer Channel interleaves transfers for multiple devices concurrently"
+    ],
+    "a": 3,
+    "e": "A Selector Channel serves high-speed block devices one at a time until a block finishes, whereas a Multiplexer Channel time-slices bus service across multiple slower Input/Output (I/O) devices simultaneously."
+  },
+  {
+    "id": "cs501_p3_m13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Memory Access (DMA)",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Why does Direct Memory Access (DMA) disturb the normal relationship between the CPU, Cache Memory, and Virtual Memory?",
+    "o": [
+      "Because DMA locks the Arithmetic Logic Unit (ALU) permanently",
+      "Because DMA erases the Operating System Page Table on every transfer",
+      "Because DMA transfers read/write physical RAM directly, bypassing CPU address translation and cache updates, which can leave stale data in cache",
+      "Because DMA requires floating-point alignment"
+    ],
+    "a": 2,
+    "e": "Since Direct Memory Access (DMA) bypasses the CPU's cache and Memory Management Unit (MMU), main memory and cache can disagree (cache incoherence), solved via cache flushing, non-cacheable DMA buffers, or bus snooping."
+  },
+  {
+    "id": "cs501_p3_m14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Memory Access (DMA)",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "What is the distinction between an \"I/O Channel / I/O Processor\" and a basic Direct Memory Access (DMA) controller?",
+    "o": [
+      "A basic DMA controller executes C programs directly",
+      "An I/O Processor can fetch and execute its own specialized I/O instruction program in memory autonomously without CPU step-by-step setup",
+      "An I/O Processor cannot access RAM",
+      "There is no difference; both terms refer to the ALU"
+    ],
+    "a": 1,
+    "e": "While a simple Direct Memory Access (DMA) controller moves one block using CPU-loaded base/count registers, an Input/Output (I/O) Channel or Processor executes a dedicated channel program of I/O instructions independently."
+  },
+  {
+    "id": "cs501_p3_m15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Magnetic Disk Drives & Error Control",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What are the three structural parts of every sector on a magnetic hard disk track?",
+    "o": [
+      "Header (sector address), Data Section (payload), and Trailer (error-control bits)",
+      "Opcode, Operand, and Condition Code",
+      "Start bit, Parity bit, and Stop bit",
+      "Tag, Index, and Offset"
+    ],
+    "a": 0,
+    "e": "Each physical disk sector consists of a Header identifying the track/sector address, the Data payload section, and a Trailer storing Error-Correcting Code (ECC) or Cyclic Redundancy Check (CRC) bits."
+  },
+  {
+    "id": "cs501_p3_m16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Magnetic Disk Drives & Error Control",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "What is the average rotational latency of a magnetic hard disk spinning at 15,000 Revolutions Per Minute (RPM)?",
+    "o": [
+      "4.0 ms",
+      "1.0 ms",
+      "1.5 ms",
+      "2.0 ms"
+    ],
+    "a": 3,
+    "e": "One full revolution takes 60,000 ms / 15,000 = 4.0 ms. Average rotational latency is half a revolution = 30,000 / Revolutions Per Minute (RPM) = 30,000 / 15,000 = 2.0 ms."
+  },
+  {
+    "id": "cs501_p3_m17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Magnetic Disk Drives & Error Control",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "How many single-sided platters are required for a 40 GB hard disk if each platter has 4096 tracks, 2048 sectors per track, and 1024 bytes per sector?",
+    "o": [
+      "4 platters",
+      "8 platters",
+      "5 platters",
+      "10 platters"
+    ],
+    "a": 2,
+    "e": "One platter holds 4096 × 2048 × 1024 = 2^12 × 2^11 × 2^10 = 2^33 bytes = 8 GB. Therefore, 40 GB / 8 GB per platter = 5 platters."
+  },
+  {
+    "id": "cs501_p3_m18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Magnetic Disk Drives & Error Control",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "How does Cyclic Redundancy Check (CRC) compare with Hamming Error-Correcting Code (ECC) in error control?",
+    "o": [
+      "Hamming ECC cannot detect single-bit errors",
+      "CRC has lower bit overhead for error detection across large blocks, whereas Hamming ECC adds more check bits to locate and correct bit errors",
+      "Parity bits correct more errors than Hamming ECC",
+      "CRC corrects any 8-bit error automatically without overhead"
+    ],
+    "a": 1,
+    "e": "Cyclic Redundancy Check (CRC) provides strong burst-error detection with minimal trailer overhead, whereas Hamming Error-Correcting Code (ECC) requires log2-scale parity bits to correct single-bit errors."
+  },
+  {
+    "id": "cs501_p3_m19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What is the minimum number of physical disks required to form a Redundant Array of Independent Disks (RAID) Level 0 volume, and what is its fault tolerance?",
+    "o": [
+      "Minimum 2 disks; tolerates 0 disk failures (any single failure destroys the array)",
+      "Minimum 4 disks; tolerates 2 disk failures",
+      "Minimum 2 disks; tolerates 1 disk failure",
+      "Minimum 3 disks; tolerates 1 disk failure"
+    ],
+    "a": 0,
+    "e": "Redundant Array of Independent Disks (RAID) Level 0 stripes data across at least 2 drives for maximum throughput and 100% usable capacity, but provides zero redundancy—any single disk failure causes total data loss."
+  },
+  {
+    "id": "cs501_p3_m20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "A storage server uses four 2 TB drives configured in Redundant Array of Independent Disks (RAID) Level 5. What is the total usable storage capacity and maximum simultaneous drive failures tolerated?",
+    "o": [
+      "4 TB usable; tolerates 2 failures",
+      "8 TB usable; tolerates 1 failure",
+      "6 TB usable; tolerates 2 failures",
+      "6 TB usable; tolerates 1 failure"
+    ],
+    "a": 3,
+    "e": "Redundant Array of Independent Disks (RAID) Level 5 distributes 1 drive's worth of parity across N = 4 disks, yielding usable capacity (N - 1) × 2 TB = 6 TB and surviving 1 drive failure."
+  },
+  {
+    "id": "cs501_p3_m21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which Redundant Array of Independent Disks (RAID) level uses dual independent distributed parity (P + Q) to survive any two simultaneous drive failures?",
+    "o": [
+      "RAID 3",
+      "RAID 5",
+      "RAID 6",
+      "RAID 1"
+    ],
+    "a": 2,
+    "e": "Redundant Array of Independent Disks (RAID) Level 6 (minimum 4 drives) computes two independent parity blocks per stripe, giving usable capacity (N - 2)/N and surviving any 2 simultaneous disk failures."
+  },
+  {
+    "id": "cs501_p3_m22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How does Redundant Array of Independent Disks (RAID) Level 2 differ from RAID Level 3?",
+    "o": [
+      "RAID 2 is block-striped while RAID 3 is unstriped",
+      "RAID 2 calculates Hamming Error-Correcting Code (ECC) across corresponding bits on multiple ECC disks, whereas RAID 3 computes a single parity bit stored on one dedicated parity disk",
+      "RAID 2 uses mirroring while RAID 3 uses striping without parity",
+      "RAID 3 requires 8 parity disks while RAID 2 requires none"
+    ],
+    "a": 1,
+    "e": "Redundant Array of Independent Disks (RAID) Level 2 stripes at bit level with multi-disk Hamming Error-Correcting Code (ECC), whereas RAID 3 uses byte-level striping with just one dedicated parity drive."
+  },
+  {
+    "id": "cs501_p3_m23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "If six 1 TB drives are arranged in Redundant Array of Independent Disks (RAID) Level 10 (1+0: striping across mirrored pairs), what is the usable capacity?",
+    "o": [
+      "3 TB",
+      "2 TB",
+      "4 TB",
+      "5 TB"
+    ],
+    "a": 0,
+    "e": "Redundant Array of Independent Disks (RAID) Level 10 mirrors every drive (50% capacity efficiency), so 6 × 1 TB = 6 TB raw yields 3 TB usable across three mirrored pairs striped together."
+  },
+  {
+    "id": "cs501_p3_m24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels (0, 1, 2, 3, 5, 6, 10)",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "Why does Redundant Array of Independent Disks (RAID) Level 5 eliminate the write bottleneck of RAID Level 4?",
+    "o": [
+      "RAID 5 uses 100% mirroring on all writes",
+      "RAID 5 bypasses the disk controller via the ALU",
+      "RAID 5 removes parity completely",
+      "RAID 5 distributes parity blocks evenly across all drives instead of writing every stripe's parity to one dedicated parity disk"
+    ],
+    "a": 3,
+    "e": "In Redundant Array of Independent Disks (RAID) Level 4, every write updates one dedicated parity disk, creating a bottleneck; RAID 5 rotates parity across all N drives so parity writes parallelize."
+  },
+  {
+    "id": "cs501_p3_m25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "I/O Subsystems, Parallel Ports & Decoding",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Which of the following is NOT one of the three fundamental Input/Output (I/O) data transfer techniques between a CPU and peripheral devices?",
+    "o": [
+      "Direct Memory Access (DMA)",
+      "Programmed I/O (Polling)",
+      "Virtual Memory Paging",
+      "Interrupt-Driven I/O"
+    ],
+    "a": 2,
+    "e": "The three Input/Output (I/O) transfer mechanisms are Programmed I/O, Interrupt-Driven I/O, and Direct Memory Access (DMA); Virtual Memory manages RAM-to-disk address space rather than peripheral I/O transfer protocols."
+  },
+  {
+    "id": "cs501_p4_m01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Using the repeated-division radix conversion algorithm, what is the hexadecimal (base 16) equivalent of decimal 392_10?",
+    "o": [
+      "186h",
+      "188h",
+      "198h",
+      "208h"
+    ],
+    "a": 1,
+    "e": "392 ÷ 16 = 24 remainder 8 (digit 0 = 8); 24 ÷ 16 = 1 remainder 8 (digit 1 = 8); 1 ÷ 16 = 0 remainder 1 (digit 2 = 1). Reading remainders bottom-up gives 188_16 (1×256 + 8×16 + 8 = 392)."
+  },
+  {
+    "id": "cs501_p4_m02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Convert the decimal fraction 0.625_10 to base 2 using repeated multiplication by 2.",
+    "o": [
+      "0.101_2",
+      "0.110_2",
+      "0.1001_2",
+      "0.011_2"
+    ],
+    "a": 0,
+    "e": "0.625 × 2 = 1.25 (bit 1); 0.25 × 2 = 0.50 (bit 0); 0.50 × 2 = 1.00 (bit 1). Reading integer parts top-down yields 0.101_2 (0.5 + 0.125 = 0.625)."
+  },
+  {
+    "id": "cs501_p4_m03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Given an m-digit base-b number x, which formula defines its Radix Complement versus its Diminished Radix Complement?",
+    "o": [
+      "Both equal (b^m - x) / 2",
+      "Radix Complement = b^m - 1 - x; Diminished Radix Complement = b^m - x",
+      "Radix Complement = x + 1; Diminished Radix Complement = x - 1",
+      "Radix Complement = (b^m - x) mod b^m; Diminished Radix Complement = b^m - 1 - x"
+    ],
+    "a": 3,
+    "e": "For base b and m digits, the Diminished Radix Complement (1's complement in base 2) is (b^m - 1) - x, while the Radix Complement (2's complement in base 2) adds 1 to yield (b^m - x) mod b^m."
+  },
+  {
+    "id": "cs501_p4_m04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What is the primary architectural purpose of a Carry-Lookahead Adder (CLA) compared to a Ripple-Carry Adder?",
+    "o": [
+      "To multiply two floating-point numbers in 1 cycle",
+      "To convert Sign-Magnitude numbers into IEEE-754",
+      "To speed up addition by computing carry bits in parallel rather than waiting for carries to ripple sequentially stage by stage",
+      "To reduce gate count below a single half-adder"
+    ],
+    "a": 2,
+    "e": "A Ripple-Carry Adder feeds carry-out serially from bit i to i+1 causing O(n) delay; a Carry-Lookahead Adder (CLA) uses generate (G_i) and propagate (P_i) logic to compute carries in parallel."
+  },
+  {
+    "id": "cs501_p4_m05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which signed integer representation is conceptually simplest (sign bit plus magnitude) yet complicates hardware addition and has two representations for zero (+0 and -0)?",
+    "o": [
+      "Biased Exponent form",
+      "Sign-Magnitude form",
+      "Booth Bit-Pair form",
+      "Two's Complement"
+    ],
+    "a": 1,
+    "e": "Sign-Magnitude form appends a sign bit to the magnitude's Most Significant Bit (MSB), making sign inspection easy but complicating ALU add/subtract circuits and producing both +0 and -0."
+  },
+  {
+    "id": "cs501_p4_m06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In Booth's signed multiplication algorithm, what actions correspond to the scanned bit pair (Q_0, Q_-1) equal to 01 and 10?",
+    "o": [
+      "01 -> A <- A + M; 10 -> A <- A - M (both followed by arithmetic shift right)",
+      "01 -> A <- 0; 10 -> M <- 0",
+      "01 -> A <- A - M; 10 -> A <- A + M",
+      "01 -> Shift only; 10 -> Shift left"
+    ],
+    "a": 0,
+    "e": "In Booth's algorithm, (Q_0, Q_-1) = 10 marks the beginning of a run of 1s (A <- A - M), 01 marks the end of a run (A <- A + M), and 00/11 perform no add/subtract before Arithmetic Shift Right."
+  },
+  {
+    "id": "cs501_p4_m07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why must Booth's algorithm use Arithmetic Shift Right (ASR) rather than Logical Shift Right (LSR) on the combined (A, Q, Q_-1) register?",
+    "o": [
+      "To clear A to zero after every cycle",
+      "To double the multiplier value each cycle",
+      "To convert two's complement into Sign-Magnitude",
+      "To preserve the sign bit (Most Significant Bit (MSB) of A) when shifting negative partial products"
+    ],
+    "a": 3,
+    "e": "Arithmetic Shift Right (ASR) replicates the Most Significant Bit (MSB) of accumulator register A into the vacated leftmost bit, keeping negative two's-complement partial products properly sign-extended."
+  },
+  {
+    "id": "cs501_p4_m08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Applying Booth's recoding to the binary number 00111100101_2 (485_10), which signed power-of-2 sum represents the Booth-recoded form?",
+    "o": [
+      "+512 - 64 + 16 - 1",
+      "+1024 - 512 - 32 + 5",
+      "+512 - 32 + 8 - 4 + 2 - 1",
+      "+256 + 128 + 64 + 32 + 4 + 1"
+    ],
+    "a": 2,
+    "e": "Scanning 00111100101(0) right-to-left gives -1 (at 2^0), +1 (2^1), -1 (2^2), +1 (2^3), 0 (2^4), -1 (2^5), 0,0,0, +1 (2^9): +512 - 32 + 8 - 4 + 2 - 1 = 485."
+  },
+  {
+    "id": "cs501_p4_m09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What is the key speed advantage of Bit-Pair (Modified Booth) Recoding over standard 1-bit Booth multiplication for an n-bit multiplier?",
+    "o": [
+      "It increases the number of cycles from n to 2n",
+      "It reduces the maximum number of addition/subtraction operations from n down to n/2",
+      "It eliminates all shift hardware",
+      "It works only on odd numbers"
+    ],
+    "a": 1,
+    "e": "Bit-Pair Recoding groups multiplier bits in pairs (using {-2, -1, 0, +1, +2} × M), halving the number of partial-product cycles from n to n/2."
+  },
+  {
+    "id": "cs501_p4_m10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What hardware multiplier architecture combines sequential shift-add registers with parallel adders to balance chip area and speed?",
+    "o": [
+      "Series-Parallel Multiplier",
+      "Ripple-Carry Divider",
+      "Direct-Mapped Multiplier",
+      "Flash Memory Array"
+    ],
+    "a": 0,
+    "e": "A Series-Parallel Multiplier processes multiplier bits sequentially across clock steps while adding entire multiplicand words in parallel each step, balancing silicon area and throughput."
+  },
+  {
+    "id": "cs501_p4_m11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Multiplication & Bit-Pair Recoding",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "In 5-bit Booth multiplication of M = +13 (01101) by Q = -6 (11010) initialized with Q_-1 = 0, what operation occurs during Cycle 1 and Cycle 2?",
+    "o": [
+      "Cycle 1: Subtract M then shift (1,0); Cycle 2: Add M then shift (0,1)",
+      "Both cycles perform A <- A + M",
+      "Cycle 1: Add M then shift (0,1); Cycle 2: Shift only (1,1)",
+      "Cycle 1: Shift only (0,0); Cycle 2: Subtract M then shift (1,0)"
+    ],
+    "a": 3,
+    "e": "Initially Q_0 = 0 and Q_-1 = 0, so Cycle 1 sees (0,0) and only shifts right (Q becomes 01101, Q_-1 = 0). Cycle 2 sees (Q_0, Q_-1) = (1,0), triggering A <- A - M before shifting."
+  },
+  {
+    "id": "cs501_p4_m12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Restoring & Non-Restoring Division",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In Restoring Integer Division, what happens immediately after computing A <- A - M if the resulting accumulator A is negative (A < 0)?",
+    "o": [
+      "Shift A right without updating Q",
+      "Set quotient bit Q_0 = 1 and continue to next shift",
+      "Set quotient bit Q_0 = 0 and immediately restore A <- A + M before the next cycle",
+      "Halt division with an overflow error"
+    ],
+    "a": 2,
+    "e": "If A - M < 0, divisor M did not fit into the shifted dividend portion, so Restoring Division sets Q_0 = 0 and immediately adds M back (A <- A + M) to restore A."
+  },
+  {
+    "id": "cs501_p4_m13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Restoring & Non-Restoring Division",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "How does Non-Restoring Division avoid performing a separate restore addition inside every failed trial subtraction step?",
+    "o": [
+      "It skips negative remainders permanently without ever correcting A",
+      "When A < 0 after a shift, it performs A <- A + M in the next step instead of A <- A - M, deferring any final correction to a single A <- A + M if A < 0 at the end",
+      "It multiplies Q by 2 at the end instead of shifting",
+      "It converts both operands to IEEE-754 first"
+    ],
+    "a": 1,
+    "e": "Because shifting left and adding M (2A + M) equals restoring then subtracting (2(A + M) - M), Non-Restoring Division uses exactly one add/subtract per bit cycle plus at most one final A <- A + M correction if A < 0."
+  },
+  {
+    "id": "cs501_p4_m14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Restoring & Non-Restoring Division",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "In 4-bit Non-Restoring Division of dividend Q = 11 (1011_2) by divisor M = 3 (0011_2), after 4 iterations the registers hold Q = 0011 and A = 0010. Is a final correction needed, and what are Quotient and Remainder?",
+    "o": [
+      "No final correction needed since A >= 0; Quotient = 3, Remainder = 2",
+      "Yes, add M; Quotient = 3, Remainder = 5",
+      "No correction needed; Quotient = 2, Remainder = 5",
+      "Yes, subtract M; Quotient = 3, Remainder = -1"
+    ],
+    "a": 0,
+    "e": "Since final remainder A = 0010_2 (+2) is non-negative (A >= 0), no final A <- A + M restoration is required; Quotient Q = 0011_2 = 3 and Remainder A = 2 (3 × 3 + 2 = 11)."
+  },
+  {
+    "id": "cs501_p4_m15",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What are the exact bit-field widths and exponent bias of the IEEE-754 Single-Precision (32-bit) floating-point format?",
+    "o": [
+      "2 Sign bits, 8 Exponent bits (bias 128), 22 Fraction bits",
+      "1 Sign bit, 11 Exponent bits (bias 1023), 20 Fraction bits",
+      "1 Sign bit, 7 Exponent bits (bias 63), 24 Fraction bits",
+      "1 Sign bit, 8 Exponent bits (bias 127), 23 Fraction bits"
+    ],
+    "a": 3,
+    "e": "Institute of Electrical and Electronics Engineers (IEEE) 754 Single Precision allocates 1 Sign bit, 8 Biased Exponent bits (bias = 127), and 23 Fraction bits (with an implicit leading 1 before the binary point)."
+  },
+  {
+    "id": "cs501_p4_m16",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In the IEEE-754 Double-Precision (64-bit) floating-point format, how many bits are allocated to the Fraction (mantissa) field and what is the exponent bias?",
+    "o": [
+      "23 fraction bits; bias 127",
+      "48 fraction bits; bias 511",
+      "52 fraction bits; bias 1023",
+      "53 fraction bits; bias 1024"
+    ],
+    "a": 2,
+    "e": "IEEE-754 Double Precision uses 1 Sign bit + 11 Exponent bits (bias = 1023) + 52 explicit Fraction bits (representing 53 bits of significand precision with the implicit leading 1)."
+  },
+  {
+    "id": "cs501_p4_m17",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Convert the decimal number -12.625_10 into its 32-bit IEEE-754 Single-Precision hexadecimal representation.",
+    "o": [
+      "C1460000h",
+      "C14A0000h",
+      "C0CA0000h",
+      "414A0000h"
+    ],
+    "a": 1,
+    "e": "12.625 = 1100.101_2 = 1.100101_2 × 2^3. Sign S = 1 (negative), biased exponent e = 3 + 127 = 130 (10000010_2), fraction f = 1001010...0_2. Grouping nibbles yields 1100 0001 0100 1010 0000... = C14A0000h."
+  },
+  {
+    "id": "cs501_p4_m18",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "What is the 32-bit IEEE-754 Single-Precision hexadecimal value of -0.5625_10?",
+    "o": [
+      "BF100000h",
+      "BE100000h",
+      "3F100000h",
+      "BF900000h"
+    ],
+    "a": 0,
+    "e": "0.5625 = 1/2 + 1/16 = 0.1001_2 = 1.001_2 × 2^-1. Thus S = 1, biased exponent e = -1 + 127 = 126 (01111110_2), fraction = 001000...0_2 -> 1011 1111 0001 0000... = BF100000h."
+  },
+  {
+    "id": "cs501_p4_m19",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "For the decimal scientific expression -7 × 10^-4, what are the Sign, Significand, Exponent, and Base?",
+    "o": [
+      "Sign = 7, Significand = -1, Exponent = 10, Base = -4",
+      "Sign = -1, Significand = 4, Exponent = -7, Base = 10",
+      "Sign = +1, Significand = 7, Exponent = 4, Base = 2",
+      "Sign = -1, Significand = 7, Exponent = -4, Base = 10"
+    ],
+    "a": 3,
+    "e": "In floating-point notation (-1)^S × M × B^E, -7 × 10^-4 has negative Sign (-1), Significand M = 7, Exponent E = -4, and Base B = 10."
+  },
+  {
+    "id": "cs501_p4_m20",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In IEEE-754 Single-Precision floating point, what do the special encodings (e = 255, f = 0) and (e = 255, f != 0) represent respectively?",
+    "o": [
+      "1.0 and -1.0",
+      "Underflow and Normalized zero",
+      "±Infinity and Not a Number (NaN)",
+      "±0 and Denormalized numbers"
+    ],
+    "a": 2,
+    "e": "When all 8 exponent bits are 1 (e = 255), a zero fraction encodes ±Infinity, whereas any non-zero fraction encodes Not a Number (NaN) for invalid operations such as 0/0."
+  },
+  {
+    "id": "cs501_p4_m21",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When adding two IEEE-754 floating-point numbers with unequal exponents, what must the hardware do before adding their significands?",
+    "o": [
+      "Swap the sign bits of both numbers",
+      "Shift the significand of the number with the smaller exponent to the right until both exponents match (alignment)",
+      "Multiply both biased exponents together",
+      "Truncate the larger exponent to 0"
+    ],
+    "a": 1,
+    "e": "Before adding significands, floating-point adders align the binary points by shifting the smaller-exponent significand right by |E_1 - E_2| places so both operands share the larger exponent."
+  },
+  {
+    "id": "cs501_p4_m22",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What is \"scaling\" (normalization) in floating-point arithmetic, and how does overflow occur?",
+    "o": [
+      "Scaling shifts the radix point left or right while adjusting the exponent; overflow occurs when the true exponent is too large to fit in the exponent field",
+      "Scaling converts binary to hexadecimal; overflow occurs when the fraction is zero",
+      "Scaling divides the exponent by 2; overflow occurs only in negative numbers",
+      "Scaling disables rounding; overflow means dividing by 1"
+    ],
+    "a": 0,
+    "e": "Shifting the radix point left or right with a compensating exponent adjustment is called scaling/normalization; floating-point overflow happens when the resulting exponent exceeds the maximum representable biased exponent (+127 in single precision)."
+  },
+  {
+    "id": "cs501_p4_m23",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Decode the 32-bit IEEE-754 Single-Precision hexadecimal number 41200000h back to decimal.",
+    "o": [
+      "-10.0",
+      "+20.0",
+      "+5.0",
+      "+10.0"
+    ],
+    "a": 3,
+    "e": "41200000h = 0100 0001 0010 0000..._2 -> S = 0 (+), e = 10000010_2 = 130 so E = 130 - 127 = 3, f = 0100..._2 so significand = 1.01_2 = 1.25. Value = +1.25 × 2^3 = +10.0."
+  },
+  {
+    "id": "cs501_p4_m24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems, Complements & Fast Adders",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "In 8-bit two's-complement arithmetic, adding 01111111_2 (+127) and 00000001_2 (+1) gives 10000000_2. How does hardware detect that signed overflow occurred?",
+    "o": [
+      "Carry-out from the MSB is 1",
+      "Both operands are negative and the result is zero",
+      "The carry-in to the Most Significant Bit (MSB) equals 1 while the carry-out from the MSB equals 0 (C_in != C_out)",
+      "The Least Significant Bit (LSB) is zero"
+    ],
+    "a": 2,
+    "e": "Signed two's-complement overflow occurs whenever Carry-in to the sign bit differs from Carry-out of the sign bit (equivalently, adding two positives yields a negative Most Significant Bit (MSB) 10000000_2)."
+  },
+  {
+    "id": "cs501_p4_m25",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Arithmetic",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What is the purpose of Guard, Round, and Sticky bits in an IEEE-754 floating-point arithmetic unit?",
+    "o": [
+      "They store the virtual page number inside the Translation Lookaside Buffer (TLB)",
+      "They retain extra low-order bits shifted out during alignment so the final normalized significand rounds accurately to nearest even",
+      "They encode the sign of the exponent",
+      "They replace the 8-bit exponent field during multiplication"
+    ],
+    "a": 1,
+    "e": "Guard, Round, and Sticky bits preserve precision during right-shift alignment and post-addition normalization so IEEE-754 rounding produces the exact nearest representable binary value."
+  },
+  {
+    "id": "cs501_p5_m01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What are the four basic interface functions provided by an elementary memory cell?",
+    "o": [
+      "Select, DataIn, DataOut, and Read/Write",
+      "Tag, Index, Offset, and Valid",
+      "Request, Grant, Clock, and Reset",
+      "Fetch, Decode, Execute, and Write Back"
+    ],
+    "a": 0,
+    "e": "Every elementary memory cell provides Select (chip/word activation), DataIn (write input), DataOut (read output), and Read/Write (direction control when Select is active)."
+  },
+  {
+    "id": "cs501_p5_m02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Why does Dynamic Random-Access Memory (DRAM) require periodic refresh cycles whereas Static Random-Access Memory (SRAM) does not?",
+    "o": [
+      "DRAM lacks an address decoder",
+      "DRAM is non-volatile magnetic storage",
+      "SRAM is built from ultraviolet Erasable Programmable Read-Only Memory (EPROM)",
+      "DRAM stores bits as charge on leaky capacitors that discharge in ~2–20 ms, whereas SRAM uses bistable flip-flops that hold state as long as power is applied"
+    ],
+    "a": 3,
+    "e": "Dynamic Random-Access Memory (DRAM) cells store charge on tiny capacitors that leak over milliseconds and must be refreshed row by row; Static Random-Access Memory (SRAM) uses cross-coupled latches needing no refresh."
+  },
+  {
+    "id": "cs501_p5_m03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "If a Dynamic Random-Access Memory (DRAM) chip has 512 rows and a maximum refresh window of 9 ms, on average how often must one row-refresh operation occur?",
+    "o": [
+      "Every 4.61 seconds",
+      "Every 9.00 ms",
+      "Every 1.76 × 10^-5 seconds (17.58 microseconds)",
+      "Every 5.68 × 10^-4 seconds"
+    ],
+    "a": 2,
+    "e": "All 512 rows must be refreshed within 9 ms (9 × 10^-3 s), so one row-refresh interval is (9 × 10^-3) / 512 = 1.758 × 10^-5 seconds (~17.6 microseconds)."
+  },
+  {
+    "id": "cs501_p5_m04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Calculate the bandwidth of a memory system that has a latency of 30 ns, a precharge time of 10 ns, and transfers 3 bytes of data per access.",
+    "o": [
+      "1.0 × 10^8 bytes/sec",
+      "7.5 × 10^7 bytes/sec",
+      "1.2 × 10^8 bytes/sec",
+      "3.0 × 10^7 bytes/sec"
+    ],
+    "a": 1,
+    "e": "Cycle time between accesses = 30 ns + 10 ns = 40 ns. Throughput = 1 / (40 × 10^-9 s) = 2.5 × 10^7 accesses/sec. Bandwidth = 3 bytes × 2.5 × 10^7 = 7.5 × 10^7 bytes/sec (75 MB/s)."
+  },
+  {
+    "id": "cs501_p5_m05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why do large semiconductor memory chips use 2D or tree/matrix address decoders instead of a single 1-level decoder?",
+    "o": [
+      "To reduce gate fan-in (e.g., keeping gate fan-in around 6–8 inputs instead of n inputs) and simplify silicon layout",
+      "To eliminate row and column pins",
+      "To double the DRAM discharge rate",
+      "To convert Static RAM (SRAM) into Read-Only Memory (ROM)"
+    ],
+    "a": 0,
+    "e": "A 1-level decoder for n address bits requires gates with fan-in n, which becomes impractical as n grows; 2D/matrix decoders split address lines into rows and columns to keep fan-in small."
+  },
+  {
+    "id": "cs501_p5_m06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory Modules (SRAM, DRAM, ROM) & Bandwidth",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which non-volatile memory type can be written electrically only once in the field, and which can be erased electrically in fast multi-byte blocks?",
+    "o": [
+      "SRAM and DRAM",
+      "EPROM (write once) and PROM (ultraviolet erase)",
+      "Cache and Latch A",
+      "PROM (write once) and Flash Memory (fast block erase)"
+    ],
+    "a": 3,
+    "e": "Programmable Read-Only Memory (PROM) is field-programmable once, whereas Flash Memory erases electrically in seconds (far faster than ultraviolet Erasable PROM (EPROM)) and Electrically Erasable PROM (EEPROM) allows byte-level rewrites."
+  },
+  {
+    "id": "cs501_p5_m07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "A loop accesses array elements sequentially at addresses 1000, 1004, 1008, 1012 and repeats the loop 50 times. Which two locality principles justify placing a cache block containing multiple words?",
+    "o": [
+      "Circuit and Packet Switching",
+      "Restoring and Non-Restoring Division",
+      "Spatial Locality (nearby sequential addresses) and Temporal Locality (repeatedly reusing the same addresses soon)",
+      "Internal and External Fragmentation"
+    ],
+    "a": 2,
+    "e": "Spatial Locality predicts that neighbors of a referenced address (1004, 1008) will be accessed soon—justifying multi-byte cache lines—while Temporal Locality predicts the recently used address itself will be reused shortly."
+  },
+  {
+    "id": "cs501_p5_m08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Consider a 64 KB Direct-Mapped cache with a line length of 32 bytes on a 32-bit byte-addressed machine. How many bits are used for Byte Offset, Line Index, and Tag?",
+    "o": [
+      "4-bit Offset, 12-bit Line Index, 16-bit Tag",
+      "5-bit Offset, 11-bit Line Index, 16-bit Tag",
+      "5-bit Offset, 10-bit Line Index, 17-bit Tag",
+      "6-bit Offset, 11-bit Line Index, 15-bit Tag"
+    ],
+    "a": 1,
+    "e": "Byte Offset = log2(32) = 5 bits. Number of cache lines = (64 × 1024) / 32 = 2,048 lines -> Line Index = log2(2,048) = 11 bits. Remaining Tag bits = 32 - 11 - 5 = 16 bits."
+  },
+  {
+    "id": "cs501_p5_m09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Consider a 256 KB 4-way Set-Associative cache with 32-byte lines. How many sets exist in the cache, and how many address bits select a set?",
+    "o": [
+      "2,048 sets; 11 set bits",
+      "8,192 sets; 13 set bits",
+      "1,024 sets; 10 set bits",
+      "4,096 sets; 12 set bits"
+    ],
+    "a": 0,
+    "e": "Total lines = (256 × 1024) / 32 = 8,192 lines. Dividing by 4-way associativity gives 8,192 / 4 = 2,048 sets, requiring log2(2,048) = 11 address bits to select a set."
+  },
+  {
+    "id": "cs501_p5_m10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What is the primary advantage and primary disadvantage of a Direct-Mapped cache compared to Set-Associative or Fully Associative caches?",
+    "o": [
+      "Advantage: needs no Tag bits; Disadvantage: requires disk refresh",
+      "Advantage: infinite capacity; Disadvantage: works only for Write-Back",
+      "Advantage: zero conflict misses; Disadvantage: requires 1,000 parallel comparators",
+      "Advantage: simplicity and fast 1-location lookup; Disadvantage: rigidity causing conflict misses when two active blocks map to the same line"
+    ],
+    "a": 3,
+    "e": "Direct Mapping places each memory block into a single fixed cache line, making hardware simple and fast, but suffers conflict misses whenever two frequently used blocks share that line index."
+  },
+  {
+    "id": "cs501_p5_m11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Under the Write-Through cache policy, what are \"Write Stalls\", and which status bit replaces immediate RAM updates in a Write-Back cache?",
+    "o": [
+      "Write-Through never accesses main memory",
+      "Write Stalls occur only on reads; Write-Back uses a Parity bit",
+      "Write Stalls occur when the CPU waits for main memory writes to finish; Write-Back uses a Dirty bit to track modified lines for deferred write-on-eviction",
+      "Write Stalls occur when the Translation Lookaside Buffer (TLB) hits; Write-Back uses a Stop bit"
+    ],
+    "a": 2,
+    "e": "Write-Through updates RAM on every write (causing CPU Write Stalls unless buffered), whereas Write-Back writes only to cache and sets a Dirty bit so RAM is updated only when that line is evicted."
+  },
+  {
+    "id": "cs501_p5_m12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Find the Average Memory Access Time (AMAT) of a cache level if Hit Rate is 80%, a hit takes 12 ns, and a miss takes 100 ns total access time.",
+    "o": [
+      "22.4 ns",
+      "29.6 ns",
+      "32.0 ns",
+      "82.4 ns"
+    ],
+    "a": 1,
+    "e": "Average Memory Access Time (AMAT) = (Hit Rate × Hit Time) + (Miss Rate × Miss Access Time) = (0.80 × 12 ns) + (0.20 × 100 ns) = 9.6 ns + 20.0 ns = 29.6 ns."
+  },
+  {
+    "id": "cs501_p5_m13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache Mapping, Write Policies & AMAT",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "A cache has a Hit Time of 2 ns, a Miss Rate of 5% (0.05), and an extra Miss Penalty of 80 ns on top of the lookup. What is the Average Memory Access Time (AMAT)?",
+    "o": [
+      "6.0 ns",
+      "5.9 ns",
+      "10.0 ns",
+      "4.0 ns"
+    ],
+    "a": 0,
+    "e": "Using Average Memory Access Time (AMAT) = Hit Time + (Miss Rate × Miss Penalty) = 2 ns + (0.05 × 80 ns) = 2 ns + 4 ns = 6.0 ns."
+  },
+  {
+    "id": "cs501_p5_m14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Virtual Memory, Page Tables & TLB",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why is the Translation Lookaside Buffer (TLB) placed inside the CPU's Memory Management Unit (MMU), and what cache mapping organization does it typically use?",
+    "o": [
+      "To buffer UART serial frames",
+      "To replace the L1 instruction cache using direct mapping",
+      "To store magnetic disk sector headers",
+      "To speed up virtual-to-physical address translation by caching recent Page Table Entries (PTEs) using a small fully associative organization"
+    ],
+    "a": 3,
+    "e": "Because walking large Page Tables in RAM doubles memory latency, the Translation Lookaside Buffer (TLB) caches recent Page Table Entries (PTEs) with Valid/Dirty/Protection bits inside the Memory Management Unit (MMU) via fully associative lookup."
+  },
+  {
+    "id": "cs501_p5_m15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Virtual Memory, Page Tables & TLB",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "A 32-bit virtual address space uses 4 KB (4,096-byte) pages. How many bits form the Page Offset (which passes unchanged during translation), and how many bits form the Virtual Page Number?",
+    "o": [
+      "10-bit Page Offset, 22-bit Virtual Page Number",
+      "16-bit Page Offset, 16-bit Virtual Page Number",
+      "12-bit Page Offset, 20-bit Virtual Page Number",
+      "8-bit Page Offset, 24-bit Virtual Page Number"
+    ],
+    "a": 2,
+    "e": "Page size 4 KB = 2^12 bytes, so the lower 12 bits form the invariant Page Offset, leaving 32 - 12 = 20 bits for the Virtual Page Number translated by the Translation Lookaside Buffer (TLB) / Page Table."
+  },
+  {
+    "id": "cs501_p5_m16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Virtual Memory, Page Tables & TLB",
+    "topicOrder": 16,
+    "questionType": "scenario",
+    "q": "A 9 KB program is loaded into fixed 2 KB virtual memory pages, leaving 1 KB unused in its 5th page. What is this wasted space called, and how does it differ from External Fragmentation?",
+    "o": [
+      "Page Fault thrashing",
+      "Internal Fragmentation (wasted space inside a fixed partition/page); External Fragmentation is unused gaps left between variable-sized partitions",
+      "Write-Through stall",
+      "External Fragmentation (inside a page); Internal Fragmentation is between variable segments"
+    ],
+    "a": 1,
+    "e": "Fixed-size paging eliminates External Fragmentation (gaps between variable-sized segments) at the cost of Internal Fragmentation—unused bytes left inside the final allocated fixed page."
+  },
+  {
+    "id": "cs501_p5_m17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Virtual Memory, Page Tables & TLB",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What is the consequence of choosing an excessively large Virtual Memory page size?",
+    "o": [
+      "Increased Internal Fragmentation and higher page-swap access time from disk",
+      "Elimination of Translation Lookaside Buffer (TLB) hardware",
+      "Zero Page Faults on first program startup",
+      "Smaller Page Offset field"
+    ],
+    "a": 0,
+    "e": "While larger pages shrink the Page Table, each Page Fault transfers a much larger block from disk (increasing access time) and wastes more space inside partially filled pages (Internal Fragmentation)."
+  },
+  {
+    "id": "cs501_p5_m18",
+    "term": "final",
+    "phase": 5,
+    "topic": "I/O Performance & Serial Communication",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "A single-disk Input/Output (I/O) system receives an average of 200 requests per second, and each request requires 4 ms of disk service time. What is the I/O server utilization?",
+    "o": [
+      "0.20 (20%)",
+      "0.50 (50%)",
+      "1.25 (125%)",
+      "0.80 (80%)"
+    ],
+    "a": 3,
+    "e": "Server Utilization U = Arrival Rate × Service Time = 200 req/s × 0.004 s = 0.80 (80%). Valid stable queueing requires 0 <= U < 1."
+  },
+  {
+    "id": "cs501_p5_m19",
+    "term": "final",
+    "phase": 5,
+    "topic": "I/O Performance & Serial Communication",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "In serial Universal Asynchronous Receiver-Transmitter (UART) communication, which error occurs when a 0 bit is received instead of the expected 1 stop bit, and which occurs when an unread byte is overwritten?",
+    "o": [
+      "Overrun error (bad stop bit) and Underrun error (overwritten byte)",
+      "CRC error and Page Fault",
+      "Framing error (0 instead of stop bit 1) and Overrun error (unread prior byte overwritten)",
+      "Parity error (bad stop bit) and Framing error (overwritten byte)"
+    ],
+    "a": 2,
+    "e": "A Universal Asynchronous Receiver-Transmitter (UART) flags a Framing error if the expected stop bit (always 1) reads 0, a Parity error on check mismatch, and an Overrun error if a new byte overwrites an unread byte."
+  },
+  {
+    "id": "cs501_p5_m20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "How does Connection-Oriented (Circuit Switching) communication differ from Connectionless (Packet Switching) communication?",
+    "o": [
+      "Connectionless communication does not attach destination addresses to packets",
+      "Circuit Switching reserves a fixed path and bandwidth for the whole session; Packet Switching splits data into addressed packets that may travel different routes via Store-and-Forward",
+      "Packet Switching reserves dedicated copper wires before sending any bit",
+      "Circuit Switching is used exclusively by Internet TCP/IP Store-and-Forward routers"
+    ],
+    "a": 1,
+    "e": "Circuit Switching establishes and reserves a single dedicated path (like telephone exchanges), whereas connectionless Packet Switching attaches headers/trailers to packets routed independently across links."
+  },
+  {
+    "id": "cs501_p5_m21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In a network packet protocol using a 2-bit header field, how many distinct message types (such as Request, Reply, Acknowledge Request, Acknowledge Reply) can be encoded?",
+    "o": [
+      "4 message types",
+      "2 message types",
+      "8 message types",
+      "16 message types"
+    ],
+    "a": 0,
+    "e": "An n-bit packet header encodes 2^n distinct message types; therefore, a 2-bit header encodes 2^2 = 4 message types (00, 01, 10, 11)."
+  },
+  {
+    "id": "cs501_p5_m22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why does Single-Mode (Mono-mode) optical fiber achieve much higher data rates over longer distances than Multimode optical fiber?",
+    "o": [
+      "Multimode fiber cannot transmit digital signals",
+      "Single-mode fiber operates at 4 kHz telephone voice bandwidth",
+      "Single-mode fiber uses copper twisted pairs inside",
+      "Single-mode fiber has a very narrow core that minimizes modal light dispersion, whereas multimode fiber's wider core disperses light pulses"
+    ],
+    "a": 3,
+    "e": "Multimode fiber's large core lets light rays bounce at multiple angles causing pulse dispersion that limits bit rate, whereas Single-Mode fiber's tiny core keeps dispersion negligible for multi-Gbps transmission."
+  },
+  {
+    "id": "cs501_p5_m23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "If a Local Area Network (LAN) built with a shared Bus topology is upgraded by replacing the shared bus with a Network Switch, what is the primary performance effect?",
+    "o": [
+      "Switch topologies require all hosts to use 4 kHz modems",
+      "Throughput drops by 50% because switches serialize every packet onto one wire",
+      "Data transfer throughput improves dramatically because multiple non-conflicting node pairs can communicate simultaneously without shared-bus collisions",
+      "Every node loses its MAC address"
+    ],
+    "a": 2,
+    "e": "Replacing a shared Local Area Network (LAN) bus with a switch eliminates single-wire contention and allows concurrent dedicated point-to-point paths, greatly increasing aggregate throughput."
+  },
+  {
+    "id": "cs501_p5_m24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What are \"Sender Overhead\" and \"Receiver Overhead\" in network message latency analysis?",
+    "o": [
+      "Sender Overhead is cable length in meters; Receiver Overhead is fiber dispersion",
+      "Sender Overhead is processor time to inject a message into the network; Receiver Overhead is processor time to pull the message from the network",
+      "Sender Overhead is RAM precharge time; Receiver Overhead is cache tag width",
+      "Both refer solely to TCP/IP header checksum bytes"
+    ],
+    "a": 1,
+    "e": "Total network latency equals Sender Overhead (CPU time to prepare/inject packet) + Time-of-Flight + Transmission Time (Size / Bandwidth) + Receiver Overhead (CPU time to extract packet)."
+  },
+  {
+    "id": "cs501_p5_m25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks & Topologies",
+    "topicOrder": 25,
+    "questionType": "numerical",
+    "q": "Ten magnetic tapes each store 20 GB (20 × 10^9 bytes). How long does it take to transmit all 200 GB over a Single-Mode fiber link running at 3,000 Mbps (3 × 10^9 bits/sec), ignoring propagation delay?",
+    "o": [
+      "533.3 seconds",
+      "266.7 seconds",
+      "16,000 seconds",
+      "66.7 seconds"
+    ],
+    "a": 0,
+    "e": "Total bits = 10 × 20 × 10^9 bytes × 8 bits/byte = 1.6 × 10^12 bits. Dividing by 3 × 10^9 bps gives 1,600 / 3 = 533.3 seconds (~8.9 minutes), versus 16,000 s on a 100 Mbps copper link."
+  }
+]

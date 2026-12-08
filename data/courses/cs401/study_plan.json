@@ -1,0 +1,224 @@
+{
+  "midterm": {
+    "title": "Midterm Examination Plan (Phases 1–3 · Weeks 1–8)",
+    "lectureRange": "Lectures 1–22",
+    "focus": "8088 registers, 20-bit segmented physical addressing, addressing modes, FLAGS register, conditional branching, bitwise masking, shifts/rotates, and extended arithmetic.",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Basic Computer Architecture, Buses & 8088 Register File",
+        "lectureRange": "Lectures 1–3",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish the Address Bus (unidirectional), Data Bus (bidirectional), and Control Bus.",
+          "Map all 14 Intel 8088 16-bit registers across the Execution Unit (EU) and Bus Interface Unit (BIU).",
+          "Identify byte-splittable general registers (AX, BX, CX, DX into High/Low halves) versus non-splittable pointers and indices (IP, SP, BP, SI, DI).",
+          "Write and trace a minimal .COM program starting at [org 0x0100] with proper DOS exit INT 21h AH=4Ch."
+        ],
+        "checkpoint": "Trace AX, AH, and AL after MOV AX, 1234h followed by MOV AL, 7Fh and explain why CS/DS cannot take immediate values directly."
+      },
+      {
+        "week": 2,
+        "title": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Order",
+        "lectureRange": "Lectures 4–5",
+        "phaseId": 1,
+        "goals": [
+          "Compute 20-bit physical addresses from Segment:Offset pairs using (Segment * 16) + Offset.",
+          "Prove how overlapping segments spaced 16 bytes (one paragraph) apart alias the exact same physical byte.",
+          "Trace 20-bit address wraparound on the 8088 when Segment*16 + Offset exceeds FFFFFh.",
+          "Decode Little-Endian multi-byte storage (Least Significant Byte at the lowest memory address)."
+        ],
+        "checkpoint": "Compute physical address for 2B30h:041Ch, find two alternate Segment:Offset aliases, and show how 0x4A9C is stored at DS:0200h."
+      },
+      {
+        "week": 3,
+        "title": "Data Declarations & 8088 Addressing Modes Matrix",
+        "lectureRange": "Lectures 6–7",
+        "phaseId": 1,
+        "goals": [
+          "Reserve 8-bit (db), 16-bit (dw), and 32-bit (dd) variables in Netwide Assembler (NASM).",
+          "Apply Immediate, Register, Direct, Register Indirect, and Base+Index+Displacement addressing modes.",
+          "Enforce legal Effective Address (EA) register combinations: {BX or BP} + {SI or DI} + Displacement.",
+          "Resolve memory-operand size ambiguity with explicit byte/word prefixes and apply segment overrides (ES:[SI])."
+        ],
+        "checkpoint": "Classify legal versus illegal 8088 instructions among MOV AX, [BX+SI+4], MOV AX, [BX+BP], MOV [num1], [num2], and MOV byte [bx], 5."
+      },
+      {
+        "week": 4,
+        "title": "The 16-Bit FLAGS Register & Comparison (CMP) Mechanics",
+        "lectureRange": "Lectures 8–10",
+        "phaseId": 2,
+        "goals": [
+          "Locate all 6 Status Flags (CF, PF, AF, ZF, SF, OF) and 3 Control Flags (TF, IF, DF) in the 16-bit FLAGS register.",
+          "Trace Carry Flag (CF) for unsigned overflow/borrow versus Overflow Flag (OF) for signed two's-complement overflow.",
+          "Explain how CMP dst, src performs dst - src internally to update FLAGS without modifying either operand.",
+          "Distinguish Zero Flag (ZF), Sign Flag (SF), and Parity Flag (PF) after arithmetic and logical instructions."
+        ],
+        "checkpoint": "Trace CF, ZF, SF, OF, and PF after SUB AL, BL for AL = 05h, BL = 09h and after ADD AL, BL for AL = 7Fh, BL = 01h."
+      },
+      {
+        "week": 5,
+        "title": "Conditional/Unconditional Branching, Relative Addressing & Sorting",
+        "lectureRange": "Lectures 11–13",
+        "phaseId": 2,
+        "goals": [
+          "Select correct unsigned jumps (JA, JAE, JB, JBE) based on CF and ZF versus signed jumps (JG, JGE, JL, JLE) based on SF, OF, and ZF.",
+          "Distinguish Short (-128 to +127 bytes), Near (+-32 KB, 16-bit relative), and Far (absolute CS:IP) jumps.",
+          "Use LOOP (decrementing CX without changing FLAGS) and conditional loops for array traversal.",
+          "Trace an assembly Bubble Sort routine exchanging out-of-order array elements."
+        ],
+        "checkpoint": "Given AL = FFh and BL = 01h after CMP AL, BL, determine whether JA and JG branch, and explain why they give opposite outcomes."
+      },
+      {
+        "week": 6,
+        "title": "Bitwise Logical Operations & Bit Masking",
+        "lectureRange": "Lectures 14–16",
+        "phaseId": 3,
+        "goals": [
+          "Clear selected bits using AND with 0s, set bits using OR with 1s, and toggle bits using XOR with 1s.",
+          "Test specific bit patterns non-destructively using TEST (bitwise AND updating FLAGS without writing destination).",
+          "Use XOR reg, reg as an idiomatic, fast instruction to zero a register and clear CF and OF.",
+          "Build bit-masking routines to inspect hardware status bytes and convert ASCII digits or case."
+        ],
+        "checkpoint": "Write a 3-instruction sequence to clear bits 0–1, set bit 7, and toggle bit 3 of AL without disturbing bits 2, 4, 5, or 6."
+      },
+      {
+        "week": 7,
+        "title": "Shift & Rotate Instructions (SHL, SHR, SAR, ROL, RCL)",
+        "lectureRange": "Lectures 17–19",
+        "phaseId": 3,
+        "goals": [
+          "Trace bit movement into the Carry Flag (CF) during SHL/SAL, SHR (0-fill MSB), and SAR (sign-preserving MSB).",
+          "Distinguish unsigned power-of-two division (SHR) from signed two's-complement division (SAR).",
+          "Use ROL/ROR (8/16-bit rotation) versus RCL/RCR (9/17-bit rotation through CF).",
+          "Use CL to specify multi-bit variable shift counts on the 8088."
+        ],
+        "checkpoint": "Trace AL = 10110100b (B4h) and CF = 1 through SHR AL, 1, SAR AL, 1, and RCL AL, 1."
+      },
+      {
+        "week": 8,
+        "title": "Extended Arithmetic, MUL/DIV & Midterm Review",
+        "lectureRange": "Lectures 20–22",
+        "phaseId": 3,
+        "goals": [
+          "Implement shift-and-add multiplication in assembly without the MUL opcode.",
+          "Execute unsigned MUL/DIV and signed IMUL/IDIV with implicit AX and DX:AX operands.",
+          "Combine ADD with ADC and SHL with RCL to perform 32-bit and multi-precision arithmetic on a 16-bit CPU.",
+          "Complete a timed Midterm simulation covering Phases 1–3."
+        ],
+        "checkpoint": "Write a 32-bit addition routine adding DX:AX to BX:CX and explain how DIV BX raises Divide Overflow (INT 0)."
+      }
+    ]
+  },
+  "final": {
+    "title": "Final Examination Plan (Phases 4–5 · Weeks 9–16)",
+    "lectureRange": "Lectures 23–45",
+    "focus": "Stack operations, BP stack frames, subroutines, software/hardware interrupts, IVT hooking, TSRs, VGA display memory, string instructions, 8259 PIC, BIOS/DOS services, multitasking, and protected mode.",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Stack Architecture (SS:SP), PUSH/POP & Subroutines",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 4,
+        "goals": [
+          "Trace the downward-growing Last-In First-Out (LIFO) stack at SS:SP during PUSH and POP.",
+          "Compare Near CALL/RET (saving/restoring IP) with Far CALL/RETF (saving/restoring CS and IP).",
+          "Preserve caller register state cleanly using symmetric PUSH/POP prologues and epilogues.",
+          "Verify why unbalanced PUSH/POP inside a subroutine corrupts the return address."
+        ],
+        "checkpoint": "Given SS = 2000h, SP = 0100h, and AX = 4B12h, compute exact memory bytes and final SP after PUSH AX followed by CALL near_proc."
+      },
+      {
+        "week": 10,
+        "title": "BP Stack Frames, Parameter Passing & Local Variables",
+        "lectureRange": "Lectures 26–27",
+        "phaseId": 4,
+        "goals": [
+          "Anchor stack frames using PUSH BP / MOV BP, SP so parameter offsets remain constant even as SP changes.",
+          "Locate pushed arguments at positive offsets [BP+4], [BP+6] and local variables at negative offsets [BP-2], [BP-4].",
+          "Compare C calling convention (right-to-left push, caller cleans stack) with Pascal convention (left-to-right push, callee cleans via RET n).",
+          "Write re-entrant subroutines using local stack variables instead of global memory."
+        ],
+        "checkpoint": "Trace a subroutine receiving two 16-bit words and allocating two local words on the stack, using RET 4 for cleanup."
+      },
+      {
+        "week": 11,
+        "title": "Software Interrupts (INT n), IVT & Debug Interrupts",
+        "lectureRange": "Lectures 28–29",
+        "phaseId": 4,
+        "goals": [
+          "Explain the 1 KB Interrupt Vector Table (IVT) at 0000:0000–0000:03FF storing 256 4-byte far pointers (Offset then Segment).",
+          "Trace the exact 6-step hardware sequence of INT n (push FLAGS, clear IF/TF, push CS, push IP, load IVT[n]) and IRET.",
+          "Distinguish INT 0 (Divide Error), INT 1 (Single-Step via Trap Flag TF), INT 2 (Non-Maskable Interrupt NMI), and INT 3 (1-byte 0xCC Breakpoint).",
+          "Design a basic single-step debugger using INT 1 and stack-frame FLAGS manipulation."
+        ],
+        "checkpoint": "Calculate the IVT physical address for INT 21h and trace how INT 1 clears/sets TF on the stack."
+      },
+      {
+        "week": 12,
+        "title": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR)",
+        "lectureRange": "Lectures 30–31",
+        "phaseId": 4,
+        "goals": [
+          "Hook an Interrupt Service Routine (ISR) safely using CLI/STI (or DOS INT 21h AH=25h/35h) to prevent torn pointers.",
+          "Chain to the original ISR using FAR JMP [cs:oldisr] or simulated CALL FAR (PUSHF + CALL FAR).",
+          "Keep code resident in memory using INT 21h AH=31h (setting DX paragraphs) or INT 27h.",
+          "Build a keyboard (IRQ 1 / INT 9) or timer (IRQ 0 / INT 8) TSR hook."
+        ],
+        "checkpoint": "Write the safe IVT patching and residency sequence for hooking INT 8 while preserving the old handler."
+      },
+      {
+        "week": 13,
+        "title": "VGA Text-Mode Video Memory (0xB800:0000) & Attribute Byte",
+        "lectureRange": "Lectures 32–34",
+        "phaseId": 5,
+        "goals": [
+          "Map the 80x25 Video Graphics Array (VGA) text buffer at 0xB800:0000 (4,000 bytes = 2,000 word cells).",
+          "Calculate byte offset = (row * 80 + col) * 2 where the even byte is ASCII and the odd byte is the attribute.",
+          "Encode the 8-bit attribute byte: bit 7 Blink, bits 6–4 Background RGB, bit 3 Intensity, bits 2–0 Foreground RGB.",
+          "Write assembly routines for number printing (hex/decimal via DIV 10 + stack) and screen positioning."
+        ],
+        "checkpoint": "Compute the offset at ES=0xB800 and attribute byte for printing bright yellow on blue background at row 12, column 30."
+      },
+      {
+        "week": 14,
+        "title": "String Instructions (MOVS, LODS, STOS, SCAS, CMPS) & REP",
+        "lectureRange": "Lectures 35–37",
+        "phaseId": 5,
+        "goals": [
+          "Use DS:SI as source and ES:DI as destination, controlled by the Direction Flag (CLD increments, STD decrements).",
+          "Load segment+offset pairs efficiently using LDS and LES.",
+          "Apply REP STOSW to clear the screen, LODSB for string printing, REPNE SCASB for strlen, and REPE CMPSB for string comparison.",
+          "Implement screen scrolling up/down using REP MOVSW with overlapping direction control."
+        ],
+        "checkpoint": "Write a 6-instruction routine using REPNE SCASB to compute the length of a null-terminated string at ES:DI."
+      },
+      {
+        "week": 15,
+        "title": "8259 PIC, PIT, BIOS/DOS Services & Parallel/Serial Ports",
+        "lectureRange": "Lectures 38–41",
+        "phaseId": 5,
+        "goals": [
+          "Explain the 8259 Programmable Interrupt Controller (PIC) ports 0x20 (control/EOI) and 0x21 (Interrupt Mask Register IMR) and IRQ 0–7 priority.",
+          "Send End of Interrupt (EOI = 0x20 to port 0x20) inside hardware ISRs so lower/equal IRQs are not blocked.",
+          "Program the Programmable Interval Timer (PIT) port 0x40 (default ~55 ms / 18.2 Hz tick) and inspect Parallel/Serial port DB-9 pins.",
+          "Compare raw BIOS services (INT 10h video, INT 13h disk, INT 14h serial) with logical DOS services (INT 21h)."
+        ],
+        "checkpoint": "Write the OUT 0x20, AL End-of-Interrupt sequence and distinguish INT 13h AH=02h (BIOS raw disk) from INT 21h AH=3Fh/4Bh (DOS logical)."
+      },
+      {
+        "week": 16,
+        "title": "Preemptive Multitasking (PCB), Protected Mode & Processor Comparison",
+        "lectureRange": "Lectures 42–45",
+        "phaseId": 5,
+        "goals": [
+          "Design a Process Control Block (PCB) linked list saving thread registers (AX..DI, CS, IP, FLAGS, SS, SP) on IRQ 0 timer ticks.",
+          "Explain how setting bit 0 (PE) of Control Register 0 (CR0) switches to 32-bit Protected Mode (4 GB flat/segmented memory).",
+          "Distinguish Segment Selectors (RPL, Table Indicator TI = 0 for GDT / 1 for LDT, Index) from 8-byte Segment Descriptors and IDT/IDTR.",
+          "Understand VESA VBE 2.0 (5:6:5 16-bit color), NASM GLOBAL/EXTERN interfacing with C, and Motorola 68K / Sun SPARC differences."
+        ],
+        "checkpoint": "Trace a timer-driven context switch between two PCBs and explain how a Selector indexes the Global Descriptor Table (GDT)."
+      }
+    ]
+  }
+}

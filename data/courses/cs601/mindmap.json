@@ -1,0 +1,235 @@
+{
+  "root": "CS601 · Data Communication",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1 · Layering, Signals & Limits",
+      "children": [
+        {
+          "label": "Topologies & Duplex Flow",
+          "details": [
+            {
+              "label": "Full-Mesh Links",
+              "keyFact": "n(n-1)/2 duplex links with n-1 NIC ports per node"
+            },
+            {
+              "label": "Simplex / Half / Full",
+              "keyFact": "1-way vs alternating 2-way vs simultaneous 2-way"
+            }
+          ]
+        },
+        {
+          "label": "OSI 7-Layer vs TCP/IP",
+          "details": [
+            {
+              "label": "Encapsulation Path",
+              "keyFact": "Segment -> Packet -> Frame (Header+Trailer) -> Bits"
+            },
+            {
+              "label": "Router vs Switch Scope",
+              "keyFact": "Switch filters MAC (L2); Router forwards IP (L3)"
+            }
+          ]
+        },
+        {
+          "label": "Nyquist, Shannon & Delay",
+          "details": [
+            {
+              "label": "Nyquist & Shannon",
+              "keyFact": "Noiseless 2B log2(L) vs Noisy B log2(1 + 10^(dB/10))"
+            },
+            {
+              "label": "Prop + Trans + BDP",
+              "keyFact": "BDP = BW * (Dist / Speed) tracks bits in flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2 · Digital Coding & PCM",
+      "children": [
+        {
+          "label": "Line & Block Coding",
+          "details": [
+            {
+              "label": "NRZ vs Manchester",
+              "keyFact": "Mid-bit clock kills DC drift at 2x bandwidth cost"
+            },
+            {
+              "label": "Bipolar AMI & 4B/5B",
+              "keyFact": "Alternates +V/-V on 1s; 4B/5B adds just 20% overhead"
+            }
+          ]
+        },
+        {
+          "label": "Scrambling Long Zeros",
+          "details": [
+            {
+              "label": "B8ZS (000VB0VB)",
+              "keyFact": "Replaces 8 zeros preserving zero net DC polarity"
+            },
+            {
+              "label": "HDB3 (000V / B00V)",
+              "keyFact": "Replaces 4 zeros matching non-zero parity cleanly"
+            }
+          ]
+        },
+        {
+          "label": "PCM & Transmission Modes",
+          "details": [
+            {
+              "label": "Nyquist Sampling & SNR",
+              "keyFact": "fs >= 2*fmax; Bitrate = fs*n; SNR = 6.02n+1.76 dB"
+            },
+            {
+              "label": "Parallel vs Serial",
+              "keyFact": "Sync serial avoids wire skew and byte start/stop overhead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3 · Modulation, MUX & Switching",
+      "children": [
+        {
+          "label": "Carrier Modulation",
+          "details": [
+            {
+              "label": "ASK, FSK, PSK & QAM",
+              "keyFact": "S = N / log2(L) baud; 64-QAM packs 6 bits/symbol"
+            },
+            {
+              "label": "Analog AM, FM & PM",
+              "keyFact": "AM BW = 2B; FM BW = 2(1+beta)B resists noise"
+            }
+          ]
+        },
+        {
+          "label": "Multiplexing & Spread Spectrum",
+          "details": [
+            {
+              "label": "FDM, WDM & TDM",
+              "keyFact": "Spectrum/Color bands (+ guards) vs Time slots"
+            },
+            {
+              "label": "FHSS vs DSSS",
+              "keyFact": "Hopping carrier vs wide orthogonal chip spreading"
+            }
+          ]
+        },
+        {
+          "label": "Media & Network Switching",
+          "details": [
+            {
+              "label": "UTP/STP, Coax & Fiber",
+              "keyFact": "Optical Total Internal Reflection beats copper EMI"
+            },
+            {
+              "label": "Circuit vs Packet",
+              "keyFact": "Dedicated path vs statistical Datagram/VC links"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4 · ARP, CRC & DLC ARQ",
+      "children": [
+        {
+          "label": "ARP & Error Detection",
+          "details": [
+            {
+              "label": "ARP Broadcast / Reply",
+              "keyFact": "Resolves LAN IP into 48-bit MAC via Broadcast req"
+            },
+            {
+              "label": "Hamming Distance Bounds",
+              "keyFact": "Detect s: d_min >= s+1; Correct t: d_min >= 2t+1"
+            }
+          ]
+        },
+        {
+          "label": "CRC & Checksum Verification",
+          "details": [
+            {
+              "label": "CRC Modulo-2 XOR",
+              "keyFact": "Append deg(G) zeros, XOR divide; syndrome 0 passes"
+            },
+            {
+              "label": "1s-Complement Checksum",
+              "keyFact": "Sums fixed words with end-around carry & complements"
+            }
+          ]
+        },
+        {
+          "label": "DLC Framing & ARQ Windows",
+          "details": [
+            {
+              "label": "Bit & Byte Stuffing",
+              "keyFact": "Insert 0 after five 1s (HDLC) or ESC before Flag"
+            },
+            {
+              "label": "GBN vs Selective Repeat",
+              "keyFact": "GBN Ws <= 2^m - 1 (Wr=1); SR Ws = Wr <= 2^(m-1)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5 · MAC, Ethernet, SONET & WLAN",
+      "children": [
+        {
+          "label": "Random Access & CDMA",
+          "details": [
+            {
+              "label": "ALOHA & CSMA/CD Min",
+              "keyFact": "Pure 18.4% / Slotted 36.8%; T_fr >= 2*T_prop"
+            },
+            {
+              "label": "CSMA/CA & CDMA Math",
+              "keyFact": "RTS/CTS + NAV fights Hidden Nodes; dot(S,Ck)/N"
+            }
+          ]
+        },
+        {
+          "label": "Switched Ethernet & STP",
+          "details": [
+            {
+              "label": "10M -> 10G Evolution",
+              "keyFact": "Full-duplex switches eliminate wire collisions"
+            },
+            {
+              "label": "Spanning Tree (STP)",
+              "keyFact": "Deactivates redundant bridge ports preventing loops"
+            }
+          ]
+        },
+        {
+          "label": "WAN Backbones & WLAN/FTTC",
+          "details": [
+            {
+              "label": "SONET & ATM Specs",
+              "keyFact": "STS-1 = 51.84 Mbps (8000 fps); ATM = 5B + 48B cell"
+            },
+            {
+              "label": "802.11 BSS/ESS & FTTC",
+              "keyFact": "Wi-Fi roaming AP sets + optical fiber-to-the-curb"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

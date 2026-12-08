@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>Study Workspace — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="/css/workspace.css?v=13" />
+</head>
+<body>
+  <header class="ws-topbar">
+    <div class="ws-topbar-inner">
+      <div class="ws-left">
+        <a class="vp-brand" href="/">
+          <img class="logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
+          <img class="logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
+          <span>VU PrepHub<span class="vp-brand-dot">.</span></span>
+        </a>
+        <select class="ws-course-select" id="wsCourseSelect" aria-label="Switch active VU course">
+          <option value="">Loading courses...</option>
+        </select>
+        <span class="vp-badge vp-badge-emerald" id="wsProgressPill">0 / 5 Phases</span>
+      </div>
+      <div class="vp-topbar-actions">
+        <span class="mono" id="wsUserLabel" style="font-size:0.78rem;color:var(--ink-muted);"></span>
+        <button type="button" class="vp-icon-btn" id="wsThemeBtn" title="Toggle light or dark theme">&#9790;</button>
+        <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="wsSignOutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <nav class="ws-tabs" role="tablist" aria-label="Workspace sections">
+      <button type="button" class="ws-tab is-active" data-ws-tab="study" role="tab" aria-selected="true">Study Plan</button>
+      <button type="button" class="ws-tab" data-ws-tab="mindmap" role="tab" aria-selected="false">Mind Map</button>
+      <button type="button" class="ws-tab" data-ws-tab="exam" role="tab" aria-selected="false">Exam Portal</button>
+      <button type="button" class="ws-tab" data-ws-tab="glossary" role="tab" aria-selected="false">Glossary &amp; Sources</button>
+    </nav>
+  </header>
+
+  <main class="ws-main" id="wsMain">
+    <div class="vp-panel vp-glass" style="max-width:620px;margin:40px auto;text-align:center;">
+      <h2 style="font-size:1.5rem;margin-bottom:8px;">Loading Study Workspace...</h2>
+      <p style="margin:0;color:var(--ink-muted);">Connecting securely to your enrolled VU courses.</p>
+    </div>
+  </main>
+
+  <script type="module" src="/js/workspace-app.js?v=12"></script>
+</body>
+</html>

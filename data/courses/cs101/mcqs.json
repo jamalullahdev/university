@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs101-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Binary & Hexadecimal",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Convert 12-bit binary sequence `1011_0011_1110` cleanly into Hexadecimal:",
+    "o": [
+      "**`0xB3E`** (`1011=B`, `0011=3`, `1110=E`)",
+      "`0xA3D`",
+      "`0xC4F`",
+      "`0xB4E`"
+    ],
+    "a": 0,
+    "e": "Each group of 4 binary bits maps directly to 1 Hex symbol (`1011=11=B`, `0011=3`, `1110=14=E`)."
+  },
+  {
+    "id": "cs101-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Boolean XOR Gate",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which fundamental Boolean logic gate outputs **`1`** strictly when its two inputs **DIFFER** (`0,1` or `1,0`) and outputs `0` when identical?",
+    "o": [
+      "`AND`",
+      "**`XOR` (Exclusive OR)**",
+      "`OR`",
+      "`NAND`"
+    ],
+    "a": 1,
+    "e": "`XOR` outputs `1` iff inputs differ (`1^1 = 0`, unlike inclusive `OR` where `1+1 = 1`)."
+  },
+  {
+    "id": "cs101-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Flip-Flop Storage Bit",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "How many bits of binary state does a single S-R **Flip-Flop** digital circuit store?",
+    "o": [
+      "1 Byte (`8` bits)",
+      "`4` bits (1 nibble)",
+      "**Strictly `1` single Bit** (`0` or `1`)",
+      "`1` Word (`32` bits)"
+    ],
+    "a": 2,
+    "e": "A Flip-Flop forms a basic bistable 1-bit memory latch holding either `0` or `1` until pulsed to flip."
+  },
+  {
+    "id": "cs101-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Main Memory Bytes",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "How many exact bytes equal `1 Kilobyte (KB)` in Main Memory (`RAM`) binary addressing (`2^10`)?",
+    "o": [
+      "`1,000` bytes",
+      "`2,048` bytes",
+      "`512` bytes",
+      "**`1,024` bytes** (`2^10`)"
+    ],
+    "a": 3,
+    "e": "Computer main-memory sizing uses binary powers of 2 (`1 KB = 2^10 = 1,024 B`, `1 MB = 2^20 B`)."
+  },
+  {
+    "id": "cs101-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "RAM Volatility & Access",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why is Main Memory (`RAM`) described as **Volatile** yet faster than a mechanical Hard Disk (`HDD`)?",
+    "o": [
+      "`RAM` loses stored contents when power switches off, while electronic cell access takes nanoseconds in any random order (`O(1)`) without spinning arms!",
+      "`RAM` keeps files permanently offline",
+      "`HDD` uses no platters",
+      "`RAM` reads sequentially only"
+    ],
+    "a": 0,
+    "e": "RAM gives uniform nanosecond random reads/writes anywhere while powered, losing charge/state when power turns off."
+  },
+  {
+    "id": "cs101-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "HDD Latency Components",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which three time delays combine to determine total read/write delay on a spinning magnetic Hard Disk (`HDD`)?",
+    "o": [
+      "Compile + Link + Execute",
+      "**Seek Time** (arm to track) + **Rotational Latency** (sector spins under head) + **Transfer Time**",
+      "Fetch + Decode + Store",
+      "Compression + Hashing + Parity"
+    ],
+    "a": 1,
+    "e": "Mechanical arm radial Seek Time and disk platter Rotational Delay dominate HDD millisecond access lag."
+  },
+  {
+    "id": "cs101-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SSD Flash Advantage",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "How do Solid-State Drives (`SSD` / USB Flash) eliminate mechanical Seek and Rotational delays?",
+    "o": [
+      "Spin platters at 100,000 RPM",
+      "Store bits in optical spiral pits",
+      "Store bits electronically inside floating-gate semiconductor Flash chips with **zero moving mechanical parts**!",
+      "Run inside `ROM` only"
+    ],
+    "a": 2,
+    "e": "Flash SSDs access non-volatile pages electronically in microseconds, surviving physical drops silently."
+  },
+  {
+    "id": "cs101-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Optical Track Geometry",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Contrast track geometry on a Magnetic Hard Disk (`HDD`) versus an Optical `CD/DVD`:",
+    "o": [
+      "Both use concentric circles",
+      "Optical uses rectangular grids",
+      "Magnetic uses a spiral track",
+      "Magnetic HDDs divide into discrete **concentric Tracks** (outer & inner equal sectors), whereas `CD/DVD` uses **one continuous spiral track** from center outward!"
+    ],
+    "a": 3,
+    "e": "CDs spin along a single spiral groove maintaining constant linear data density (`CLV`), unlike concentric HDD cylinders."
+  },
+  {
+    "id": "cs101-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ASCII vs Unicode UTF-8",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why did global software replace 7-bit `ASCII` (`128` symbols) with **Unicode (`UTF-8`)**?",
+    "o": [
+      "`ASCII` supports English letters only, whereas **Unicode (`UTF-8`)** encodes over 1 million global characters (Urdu, Arabic, Chinese, Emojis) cleanly using 1–4 bytes backward-compatible with `ASCII`!",
+      "`ASCII` lacks numbers `0–9`",
+      "`UTF-8` uses strictly 1 bit per letter",
+      "`ASCII` forbids punctuation"
+    ],
+    "a": 0,
+    "e": "UTF-8 preserves identical 1-byte codes for ASCII `0..127` while smoothly scaling multi-byte prefixes for all world scripts."
+  },
+  {
+    "id": "cs101-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement Range & Conversion",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Encode **`-6`** using **5-bit 2’s Complement** representation:",
+    "o": [
+      "`10110`",
+      "**`11010`** (`+6 = 00110`; invert `11001`; add `1 -> 11010`)",
+      "`11001`",
+      "`00110`"
+    ],
+    "a": 1,
+    "e": "Negate `+6 (00110)` by flipping bits (`11001`) and adding `1` -> `11010` (`-16 + 8 + 2 = -6`)."
+  },
+  {
+    "id": "cs101-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Excess Notation Bias",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "In 4-bit **Excess-8 Notation** (adding bias `8 = 1000` to every signed value `-8..+7`), which bit pattern represents **`0`** and **`+3`**?",
+    "o": [
+      "`0000` and `0011`",
+      "`0111` and `1011`",
+      "**`1000`** (`0 + 8 = 8`) and **`1011`** (`+3 + 8 = 11`)!",
+      "`1111` and `1100`"
+    ],
+    "a": 2,
+    "e": "Excess-8 shifts `-8..+7` upward by `+8` into `0000..1111` (`0` sits cleanly at `1000`, simplifying exponent comparisons!)."
+  },
+  {
+    "id": "cs101-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CS101 8-Bit Floating Point",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Decode CS101’s 8-bit Floating-Point byte (`1` Sign, `3` Excess-4 Exponent, `4` Mantissa `0.xxxx`): **`1 101 1000`** (`Sign=1`, `Exp=101`, `Mantissa=.1000`):",
+    "o": [
+      "`+1.0`",
+      "`+2.0`",
+      "`-0.5`",
+      "**`-1.0`** (`Sign 1` = negative; `Exp 5 - 4 = +1` shifts `.1000` right 1 bit -> `-1.000_2 = -1.0`)"
+    ],
+    "a": 3,
+    "e": "Sign `1` (-); Exponent `5 - 4 = +1` shifts binary fraction `.1000` right once to `1.000_2 = 1.0` -> `-1.0`!"
+  },
+  {
+    "id": "cs101-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Floating-Point Round-Off Trap",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why does adding decimal `0.1 + 0.1 + 0.1` in binary Floating-Point slightly miss exact `0.3` (`Round-Off Error`)?",
+    "o": [
+      "Base-10 `1/10` is a non-terminating **infinite repeating binary fraction** (`0.000110011...`), which finite Mantissa bits must chop/truncate!",
+      "CPUs cannot add 3 floats",
+      "Exponents cannot be negative",
+      "Binary converts decimals to Hex first"
+    ],
+    "a": 0,
+    "e": "Just like `1/3` cannot terminate in base 10 (`0.333...`), `1/10` cannot terminate in base 2—creating small truncation error."
+  },
+  {
+    "id": "cs101-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Run-Length Encoding (RLE)",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which **Lossless** compression method shrinks images or fax lines containing long runs of identical values (`WWWWWWBBWWW -> 6W2B3W`)?",
+    "o": [
+      "Lossy `JPEG` DCT",
+      "**Run-Length Encoding (`RLE`)**",
+      "Parity Checksum",
+      "AES Encryption"
+    ],
+    "a": 1,
+    "e": "Run-Length Encoding replaces consecutive repeating bytes with `(count, symbol)` pairs reversibly."
+  },
+  {
+    "id": "cs101-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Lossless vs Lossy Choice",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why MUST compressed executable `.exe` programs, Word documents, and `.zip` archives use **Lossless** compression (`LZ77 / Huffman`) instead of **Lossy** compression (`JPEG / MP3`)?",
+    "o": [
+      "Lossless compresses photos 100x smaller than JPEG",
+      "Lossy refuses binary integers",
+      "Flipping or dropping even ONE single instruction bit in `.exe` or financial records **breaks or corrupts the program completely**—Lossless guarantees 100% bit-exact recovery!",
+      "Lossless runs without CPU"
+    ],
+    "a": 2,
+    "e": "Human eyes forgive minor dropped color nuances in JPEG photos, whereas executables and text require exact lossless reconstruction."
+  },
+  {
+    "id": "cs101-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dictionary Compression LZ77/LZW",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How does **Dictionary-Based Compression (`LZ77 / ZIP / GIF`)** shrink text files cleanly?",
+    "o": [
+      "Drops every vowel `a, e, i, o, u`",
+      "Encrypts with RSA",
+      "Converts text into 24-bit RGB pixels",
+      "Builds a lookup table / sliding window replacing repeated substrings with short back-reference codes (`offset, length`)!"
+    ],
+    "a": 3,
+    "e": "Sliding-window dictionary encoders store repeating phrases once and reference earlier occurrences compactly."
+  },
+  {
+    "id": "cs101-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Parity Bit Error Detection",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Under **Even Parity** (total `1`s in byte + parity bit must be EVEN), what 9th Parity bit attaches to byte `10110101` (five `1`s)?",
+    "o": [
+      "**`1`** (five `1`s + `1` parity = six `1`s, Even!)",
+      "`0`",
+      "`2`",
+      "Cannot encode"
+    ],
+    "a": 0,
+    "e": "`10110101` contains 5 ones (odd); setting parity = `1` makes total ones `6` (even), catching single-bit flips cleanly."
+  },
+  {
+    "id": "cs101-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "MIDI vs Sampled Audio",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why is a 3-minute **`MIDI`** music file orders of magnitude smaller than an uncompressed **`WAV`** or even `MP3` recording?",
+    "o": [
+      "`MIDI` deletes treble frequencies",
+      "**`MIDI` stores symbolic musical instructions** (\"Play Piano C4 for 0.5s\") rather than thousands of raw acoustic waveform samples per second!",
+      "`WAV` records 1 sample/minute",
+      "`MIDI` uses Lossy JPEG"
+    ],
+    "a": 1,
+    "e": "MIDI acts like sheet music commands for synthesizers rather than PCM sampled audio waveforms."
+  },
+  {
+    "id": "cs101-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Pixel RGB Color Depth",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "How many total distinct colors can standard **24-bit True-Color RGB** (`8 bits Red + 8 bits Green + 8 bits Blue`) represent per pixel?",
+    "o": [
+      "`256` colors",
+      "`65,536` colors",
+      "**`16,777,216` colors (`2^24` ~ 16.7 million)**",
+      "`24` colors"
+    ],
+    "a": 2,
+    "e": "Three 8-bit channels yield `256 * 256 * 256 = 2^24 = 16,777,216` distinct RGB hues."
+  },
+  {
+    "id": "cs101-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Binary Search Speed Intuition",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "Approximately how many comparisons does **Binary Search** take in the worst case on a sorted catalog of **`4,096`** items (`2^12`) vs Sequential Search?",
+    "o": [
+      "`2,048` vs `4,096`",
+      "`1` vs `4,096`",
+      "`64` vs `4,096`",
+      "**`~12–13` comparisons (`log2 4096 = 12`) vs `4,096`**!"
+    ],
+    "a": 3,
+    "e": "Binary Search halves the sorted interval at every probe (`12` halvings reduce 4,096 to 1)."
+  },
+  {
+    "id": "cs101-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Binary Addition Overflow",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "Using 4-bit signed 2’s Complement (`range -8 .. +7`), what occurs when computing `(+5) + (+4)` (`0101 + 0100`)?",
+    "o": [
+      "`1001` (`-7`!) — triggers **Signed Overflow** because `+9` exceeds 4-bit signed max `+7`!",
+      "Clean answer `+9`",
+      "`0001`",
+      "`0111`"
+    ],
+    "a": 0,
+    "e": "Summing two positive 4-bit numbers flipped MSB to `1` (`-7`), signaling overflow past `+7`."
+  },
+  {
+    "id": "cs101-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "History: ENIAC & Transistor Shift",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which landmark invention replaced bulky hot glass **Vacuum Tubes** (`ENIAC`, 1st Gen) to trigger the smaller, cooler, vastly more reliable 2nd Generation computers?",
+    "o": [
+      "Punched paper cards",
+      "**Semiconductor Transistor** (Bell Labs, 1947)",
+      "Abacus beads",
+      "Magnetic floppy disk"
+    ],
+    "a": 1,
+    "e": "Transistors shrank switching components dramatically before Integrated Circuits (3rd Gen) and Microprocessors (4th Gen)."
+  },
+  {
+    "id": "cs101-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement Sign Bit Weight",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "In any **2’s Complement** signed binary number, how do you recognize immediately whether the integer is Negative (`< 0`)?",
+    "o": [
+      "Rightmost bit (`LSB`) equals `1`",
+      "All middle bits equal `0`",
+      "Leftmost Sign bit (**Most Significant Bit `MSB`**) equals **`1`**!",
+      "Odd count of `1`s"
+    ],
+    "a": 2,
+    "e": "In 2s Complement, `MSB = 0` denotes non-negative (`0..+max`), and `MSB = 1` denotes negative (`-min..-1`)."
+  },
+  {
+    "id": "cs101-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "MPEG Video Compression",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does **`MPEG` / `H.264` Video Compression** compress movies far tighter than saving 30 separate `JPEG` images per second?",
+    "o": [
+      "Drops audio silently",
+      "Compresses strictly via RLE",
+      "Uses 1-bit monochrome only",
+      "**Temporal Inter-Frame Compression**: stores full keyframe occasionally and encodes ONLY small **frame-to-frame changes** (motion vectors) in between!"
+    ],
+    "a": 3,
+    "e": "Adjacent video frames stay 95% identical—encoding differences (`P/B-frames`) slashes video size dramatically."
+  },
+  {
+    "id": "cs101-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Byte vs Bit Capacity Trap",
+    "topicOrder": 25,
+    "questionType": "numerical",
+    "q": "A file is `4 Megabytes (MB)` (`4 * 1024 * 1024` bytes) and transfers over a `1 Megabit per second (Mbps)` link (`10^6 bits/sec`, note Bytes vs bits!). Roughly how many **seconds** does transfer take?",
+    "o": [
+      "**`~33.5 seconds`** (`4 MB = 32 Megabits` = `~33.55 million bits / 1 Mbps`!)",
+      "`4` seconds (`confusing MB with Mb`!)",
+      "`0.5` seconds",
+      "`8` seconds"
+    ],
+    "a": 0,
+    "e": "Never confuse Byte (`B = 8 bits`) with bit (`b`): `4 MB = 32+ million bits`, taking ~8x longer in seconds than MB count at 1 Mbps!"
+  },
+  {
+    "id": "cs101-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CPU Three Components",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which three hardware functional units compose a classic Central Processing Unit (`CPU`)?",
+    "o": [
+      "Keyboard, Mouse, Monitor",
+      "**Arithmetic/Logic Unit (`ALU`)**, **Control Unit (`CU`)**, and high-speed **Register Unit**",
+      "HDD, SSD, DVD",
+      "Router, Switch, Modem"
+    ],
+    "a": 1,
+    "e": "The ALU computes math/logic, Control Unit decodes & orchestrates signals, and Registers hold immediate operands/PC/IR."
+  },
+  {
+    "id": "cs101-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "PC vs IR Register Roles",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Distinguish **Program Counter (`PC`)** from **Instruction Register (`IR`)** inside the Control Unit:",
+    "o": [
+      "Both hold identical values",
+      "`IR` points to hard disk only",
+      "`PC` stores the **RAM address of the NEXT instruction** to fetch, whereas `IR` stores the **current instruction opcode/operands being decoded**!",
+      "`PC` adds floating-point numbers"
+    ],
+    "a": 2,
+    "e": "During Fetch, CPU uses `PC` to pull the next machine code word from RAM into `IR`, then advances `PC`!"
+  },
+  {
+    "id": "cs101-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Von Neumann Stored-Program",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What core architectural breakthrough defined John von Neumann’s **Stored-Program** computer?",
+    "o": [
+      "Hardwiring programs permanently on external plugboards",
+      "Connecting printers directly to ALU",
+      "Removing the CPU clock",
+      "Storing BOTH **executable Program Instructions AND Data** together in writable Main Memory (`RAM`), making machines instantly reprogrammable!"
+    ],
+    "a": 3,
+    "e": "Encoding instructions identically to data in RAM meant changing software required loading new bytes into RAM rather than rewiring switches!"
+  },
+  {
+    "id": "cs101-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "JUMP Instruction Effect on PC",
+    "topicOrder": 4,
+    "questionType": "trace",
+    "q": "What exact hardware action does a Conditional `JUMP` instruction (`if R1 == 0 jump to 0x50`) perform during its **Execute** phase when `R1 == 0`?",
+    "o": [
+      "**Overwrites Program Counter (`PC`) with target address `0x50`** so the very next Fetch pulls from `0x50`!",
+      "Erases all RAM",
+      "Halts CPU permanently",
+      "Modifies `IR` back to `0`"
+    ],
+    "a": 0,
+    "e": "Branching and Loops work simply by writing target address `0x50` into `PC` during Execute instead of leaving `PC` incremented sequentially."
+  },
+  {
+    "id": "cs101-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "RISC vs CISC Design",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Contrast Reduced Instruction Set Computer (`RISC`) with Complex Instruction Set Computer (`CISC`):",
+    "o": [
+      "`CISC` executes uniform 1-cycle instructions only",
+      "**`RISC`** uses minimal fixed-length simple instructions optimized for fast single-cycle **Pipelining**; **`CISC`** provides rich variable-length multi-step hardware instructions",
+      "`RISC` lacks registers",
+      "Both execute identically"
+    ],
+    "a": 1,
+    "e": "ARM/RISC relies on Load/Store uniformity and deep registers for clean pipelining, whereas x86/CISC executes rich microcoded ops."
+  },
+  {
+    "id": "cs101-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Instruction Pipelining Benefit",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How does **Instruction Pipelining** dramatically raise CPU instruction **Throughput**?",
+    "o": [
+      "Shrinks single-instruction latency to zero ns",
+      "Removes Cache memory",
+      "Overlaps consecutive instructions like an assembly line (`Fetch Inst 3` while `Decoding Inst 2` and `Executing Inst 1`)!",
+      "Eliminates Control Unit"
+    ],
+    "a": 2,
+    "e": "While one instruction completes every clock tick in steady state, Pipelining overlaps Fetch, Decode, and Execute stages concurrently."
+  },
+  {
+    "id": "cs101-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Flynn SIMD vs MIMD",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which Flynn parallel architecture applies **ONE single instruction simultaneously across arrays of pixels (`GPU`)** versus **independent instruction streams across multiple CPU cores**?",
+    "o": [
+      "`MIMD` = GPUs; `SIMD` = multi-core CPUs",
+      "Both describe 1-core CPUs",
+      "`SISD` handles 64 parallel cores",
+      "**`SIMD`** (`Single Instruction, Multiple Data` = GPU vectors) vs **`MIMD`** (`Multiple Instruction, Multiple Data` = modern multi-core CPUs)!"
+    ],
+    "a": 3,
+    "e": "`SIMD` broadcasts identical operations across vector lanes cleanly; `MIMD` runs separate threads on independent cores."
+  },
+  {
+    "id": "cs101-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Memory Access (DMA)",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why does **Direct Memory Access (`DMA`)** improve overall system throughput during large SSD or Network transfers?",
+    "o": [
+      "Lets I/O Controllers stream blocks directly into `RAM` over the System Bus (**freeing the `CPU` to run other threads until an Interrupt signals done!**)",
+      "Doubles clock frequency temporarily",
+      "Compresses bytes automatically on the bus",
+      "Stores files in CPU Registers"
+    ],
+    "a": 0,
+    "e": "Without DMA, the CPU wastes millions of cycles copying bytes one-by-one between I/O ports and RAM."
+  },
+  {
+    "id": "cs101-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memory-Mapped I/O Concept",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "How does **Memory-Mapped I/O** let a CPU control peripheral devices without specialized `IN/OUT` opcodes?",
+    "o": [
+      "Wires peripherals straight into ALU",
+      "Assigns reserved **RAM address ranges** directly to device controllers so normal `LOAD`/`STORE` instructions read/write hardware ports!",
+      "Runs I/O strictly on HDD",
+      "Disables interrupts"
+    ],
+    "a": 1,
+    "e": "Mapping device registers into specific addresses lets the CPU converse with printers/GPUs using unified memory bus instructions."
+  },
+  {
+    "id": "cs101-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Masking & Unmasking Bits",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Which Boolean bitwise operation clears ONLY the upper 4 bits of byte `1011_0110` while keeping the lower 4 bits unchanged (`0000_0110`)?",
+    "o": [
+      "`OR` with `0000_1111`",
+      "`XOR` with `1111_1111`",
+      "**`AND` with mask `0000_1111`** (`1011_0110 & 0000_1111 = 0000_0110`)!",
+      "`AND` with `1111_0000`"
+    ],
+    "a": 2,
+    "e": "Masking with `0`s via `AND` forces target positions to `0`, while `1`s preserve original bit values."
+  },
+  {
+    "id": "cs101-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Batch vs Interactive Time-Sharing",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "How did **Interactive Time-Sharing (`Multiprogramming`)** solve the idle-CPU bottleneck of early **Batch Operating Systems**?",
+    "o": [
+      "Queued jobs on paper cards only",
+      "Removed printers",
+      "Banned multiple programs in RAM",
+      "Divided CPU time into tiny millisecond **Time Slices** rapidly context-switching across jobs (immediately running another job whenever one waits on slow I/O!)"
+    ],
+    "a": 3,
+    "e": "Time-sharing keeps multiple programs loaded in RAM and rapidly swaps CPU turns so interactive users feel instant continuous execution."
+  },
+  {
+    "id": "cs101-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "OS Bootstrapping Sequence",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why can’t a powered-off computer load its Operating System directly from SSD without first running firmware in **`ROM` (`BIOS/UEFI`)**?",
+    "o": [
+      "Volatile **`RAM` starts completely empty** at power-on—so permanent **`ROM` firmware** must run first to load the **Boot Loader** which then loads the OS **Kernel** into RAM!",
+      "SSDs lock encrypted partitions",
+      "CPUs only read Optical CDs",
+      "ROM runs every user app"
+    ],
+    "a": 0,
+    "e": "Bootstrapping pulls the system up step-by-step: Permanent `ROM` -> Boot Loader -> RAM-resident OS Kernel."
+  },
+  {
+    "id": "cs101-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "OS Kernel vs Shell",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Distinguish the **OS Shell** from the **OS Kernel**:",
+    "o": [
+      "Shell manages disk sectors directly; Kernel draws desktop icons",
+      "**Shell** (`GUI` or terminal `CLI`) communicates with users & launches apps; **Kernel** contains privileged File, Memory, Device, and Process Managers!",
+      "Both sit inside ROM forever",
+      "Kernel is optional in Windows/Linux"
+    ],
+    "a": 1,
+    "e": "Different Linux/macOS shells (`bash`, `zsh`, desktop GUI) can run atop the same protected privileged OS Kernel."
+  },
+  {
+    "id": "cs101-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Program vs Process",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "In Operating Systems terminology, what distinguishes a **Program** from a **Process**?",
+    "o": [
+      "Program runs in CPU; Process sits on USB drive",
+      "Both mean identical file",
+      "**Program** is a passive executable file stored on disk; **Process** is an active executing instance (Code + RAM + Open Files + Program Counter `Process State`)!",
+      "Only 1 Process can exist per Program? No—10 Chrome Processes can run 1 Chrome Program!"
+    ],
+    "a": 2,
+    "e": "Opening Notepad twice creates TWO distinct active Processes (each with its own Process State & RAM) from ONE passive Program file!"
+  },
+  {
+    "id": "cs101-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Virtual Memory & Paging",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "How does **Virtual Memory (Paging)** let a `12 GB` video editor run smoothly on a laptop holding only `8 GB` of physical `RAM`?",
+    "o": [
+      "Compresses CPU registers",
+      "Deletes background OS drivers",
+      "Doubles RAM frequency",
+      "Divides memory into fixed-size **Pages**, keeping active Pages in physical `RAM` while swapping inactive Pages safely back and forth to disk **Swap/Pagefile**!"
+    ],
+    "a": 3,
+    "e": "OS Memory Manager + MMU transparently map virtual addresses across physical RAM frames and SSD swap space."
+  },
+  {
+    "id": "cs101-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Context Switch State Save",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "When a timer interrupt pauses Process `P1` to give the CPU slice to Process `P2`, what MUST the OS Dispatcher save inside `P1`’s Process Control Block (`PCB`)?",
+    "o": [
+      "`P1`’s **`Program Counter (PC)`, CPU Registers, and Memory State** so `P1` resumes seamlessly later!",
+      "Entire hard drive copy",
+      "User login password",
+      "All `ROM` instructions"
+    ],
+    "a": 0,
+    "e": "Saving `PC` and active registers during a Context Switch restores `P1` cleanly right where its time slice ended."
+  },
+  {
+    "id": "cs101-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Critical Section & Semaphores",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How does an OS **Semaphore** prevent two concurrent threads from corrupting a shared bank balance (`Critical Section Race Condition`)?",
+    "o": [
+      "Deletes both threads",
+      "Acts as an atomic **permission flag (`wait/signal`)** ensuring at most ONE process modifies the Critical Section at any instant while others sleep cleanly!",
+      "Forces threads onto separate PCs",
+      "Turns RAM into ROM"
+    ],
+    "a": 1,
+    "e": "Semaphores guarantee Mutual Exclusion around shared updates so concurrent read-modify-write sequences never overwrite each other."
+  },
+  {
+    "id": "cs101-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Deadlock Four Conditions",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which condition is **NOT** one of the four necessary conditions for OS **Deadlock** (`P1` and `P2` frozen forever)?",
+    "o": [
+      "Non-shareable / Mutually Exclusive resources",
+      "Hold-and-Wait (holding one while waiting on another)",
+      "**Preemptible Sharing (resources freely taken away anytime)**",
+      "Circular Wait cycle (`P1 -> P2 -> P1`)"
+    ],
+    "a": 2,
+    "e": "Deadlock requires (1) Competition for Non-Shareable resource, (2) Partial Allocation / Hold-Wait, (3) **No Preemption**, and (4) Circular Wait!"
+  },
+  {
+    "id": "cs101-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Printer Spooling Fix",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why does **Print Spooling** eliminate printer deadlocks when 10 students click \"Print\" concurrently?",
+    "o": [
+      "Buys 10 hardware printers",
+      "Clears printer RAM",
+      "Halts 9 students until paper empties",
+      "Intercepts print streams into independent **Disk Spool Files** (virtualizing the printer so jobs finish immediately and print serially cleanly!)"
+    ],
+    "a": 3,
+    "e": "Spooling removes competition over the physical non-shareable printer by buffering complete outputs onto shared disk."
+  },
+  {
+    "id": "cs101-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "User Privilege Modes",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why do CPUs enforce **User Mode (Non-Privileged)** vs **Supervisor / Kernel Mode (Privileged)**?",
+    "o": [
+      "Prevents buggy or malicious user applications from wiping OS memory, bypassing file permissions, or corrupting hardware devices directly!",
+      "User mode doubles clock speed",
+      "Allows games direct disk-sector format",
+      "Only used during boot"
+    ],
+    "a": 0,
+    "e": "Privileged Mode traps keep applications safely isolated behind controlled OS system calls."
+  },
+  {
+    "id": "cs101-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "L1 Cache Purpose",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why do CPUs embed tiny, ultra-fast **`L1/L2` Cache** (`SRAM`) right beside CPU registers instead of fetching everything from main `RAM` (`DRAM`)?",
+    "o": [
+      "Cache is non-volatile like SSD",
+      "Main `DRAM` is dozens of CPU cycles slower; keeping hot recently-used instructions & data inside on-chip Cache slashes memory wait stalls!",
+      "RAM stores only text files",
+      "Cache compresses hard drives"
+    ],
+    "a": 1,
+    "e": "On-die SRAM Cache exploits temporal/spatial locality so 95%+ of reads complete in 1–4 clock cycles instead of ~100+ RAM cycles."
+  },
+  {
+    "id": "cs101-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Hardware Interrupt Signal",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What does a **Hardware Interrupt** (such as a key press or SSD read-complete signal) cause the CPU to do cleanly?",
+    "o": [
+      "Reboot Windows/Linux immediately",
+      "Erase RAM",
+      "Finish current instruction, save `PC`/state, jump to OS **Interrupt Service Routine (`ISR`)**, handle event, and resume interrupted program!",
+      "Disable ALU"
+    ],
+    "a": 2,
+    "e": "Interrupts replace wasteful CPU polling loops with event-driven OS responsiveness."
+  },
+  {
+    "id": "cs101-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Endianness Byte Ordering",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "If 32-bit hex `0x12345678` stores lowest-value byte `0x78` at the lowest memory address `0x1000` (Intel x86 style), name that byte ordering:",
+    "o": [
+      "Big-Endian",
+      "ASCII Encoding",
+      "Excess-Endian",
+      "**Little-Endian** (\"little end\" LSB `0x78` sits first at lowest RAM address!)"
+    ],
+    "a": 3,
+    "e": "Little-Endian puts LSB at lowest address (`78 56 34 12`); Big-Endian / Network Byte Order puts MSB first (`12 34 56 78`)."
+  },
+  {
+    "id": "cs101-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CPU Clock Speed Unit",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What does a **`3.2 GHz`** CPU clock specification directly measure?",
+    "o": [
+      "**3.2 Billion clock timing pulses (cycles) per second** synchronizing internal CPU logic steps!",
+      "3.2 Gigabytes of RAM",
+      "3.2 GB/s SSD speed",
+      "Exact instructions completed per hour"
+    ],
+    "a": 0,
+    "e": "GHz measures clock oscillation frequency (`10^9` cycles/sec); real performance also depends on Cache, Pipelining, and core count."
+  },
+  {
+    "id": "cs101-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "USB & Serial vs Parallel Port",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why did high-speed serial interfaces (`USB`, `SATA`, `PCIe`) replace bulky multi-wire **Parallel** cables (`IDE` / old printer ports)?",
+    "o": [
+      "Parallel wires hold zero voltage",
+      "At GHz speeds, parallel wires suffer **Signal Skew & Crosstalk** arriving unevenly—differential serial lanes clock far faster and cleaner!",
+      "Serial sends 100 bits per wire simultaneously",
+      "USB uses analog audio only"
+    ],
+    "a": 1,
+    "e": "Eliminating cross-wire skew lets single high-speed differential serial pairs outperform wide parallel ribbons cleanly."
+  },
+  {
+    "id": "cs101-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "LAN vs MAN vs WAN",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "A bank interconnects its branches across Karachi, Lahore, and Islamabad via fiber backbones and ISP routers. What network scope is this?",
+    "o": [
+      "`PAN` (Personal Area)",
+      "`LAN` (Single room/building)",
+      "**`WAN` (Wide Area Network)**",
+      "Single Bus cable"
+    ],
+    "a": 2,
+    "e": "Networks spanning cities, countries, or continents classify as Wide Area Networks (`WAN`s); single-city metro grids are `MAN`s."
+  },
+  {
+    "id": "cs101-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bus vs Star Topology Failure",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In an office using a **Star Topology** wired to a central Switch, what happens if ONE employee accidentally cuts their own drop cable?",
+    "o": [
+      "Entire building network crashes offline",
+      "All IP addresses erase",
+      "Reverts to Ring topology",
+      "**ONLY that single employee disconnects**; all other PCs communicate normally through the central Switch!"
+    ],
+    "a": 3,
+    "e": "Unlike a shared Bus backbone (where one backbone break downs everyone), Star isolates individual node cable faults cleanly."
+  },
+  {
+    "id": "cs101-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Switch vs Router Boundary",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which networking device operates at the Network Layer forwarding packets **across DIFFERENT networks/subnets** using **`IP` addresses** rather than `MAC` addresses?",
+    "o": [
+      "**Router**",
+      "Hub",
+      "Link-Layer Switch",
+      "Repeater"
+    ],
+    "a": 0,
+    "e": "Switches forward Ethernet frames strictly inside one LAN via `MAC`; Routers connect separate LANs/WANs via `IP` routing tables."
+  },
+  {
+    "id": "cs101-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Ethernet CSMA/CD vs Wi-Fi CSMA/CA",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why does IEEE 802.11 Wi-Fi use **`CSMA/CA` (Collision Avoidance)** with `ACK`s/`RTS-CTS` instead of Ethernet’s **`CSMA/CD` (Collision Detection)**?",
+    "o": [
+      "Wi-Fi never drops packets",
+      "Wireless stations suffer the **Hidden Terminal Problem** and cannot hear remote collisions while transmitting, forcing pre-send **Avoidance** instead of post-send **Detection**!",
+      "Wi-Fi uses 100V cables",
+      "Ethernet cannot connect Routers"
+    ],
+    "a": 1,
+    "e": "Two laptops behind opposite walls cannot detect each other colliding at the Access Point—making `CSMA/CA` avoidance essential."
+  },
+  {
+    "id": "cs101-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Client-Server vs Peer-to-Peer",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Contrast **Client-Server** (`Web / Bank / VULMS`) against **Peer-to-Peer (`P2P`)** architecture:",
+    "o": [
+      "`P2P` relies strictly on one central datacenter",
+      "`P2P` forbids file sharing",
+      "**Client-Server** centralizes data & auth on dedicated servers serving passive clients; **`P2P`** lets every node act BOTH as requester and provider directly!",
+      "Client-Server uses zero `TCP/IP`"
+    ],
+    "a": 2,
+    "e": "Client-Server simplifies centralized authority/backups; P2P distributes load across equal peers (BitTorrent, VoIP signaling)."
+  },
+  {
+    "id": "cs101-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "TCP/IP 4-Layer Order",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "List the four layers of the Internet **`TCP/IP` Protocol Suite** cleanly from **Top (User App)** down to **Bottom (Hardware Wire)**:",
+    "o": [
+      "Link -> Network -> Transport -> Application",
+      "HTML -> DNS -> Switch -> Fiber",
+      "Transport -> Application -> Link -> IP",
+      "**Application -> Transport -> Network (Internet) -> Link**"
+    ],
+    "a": 3,
+    "e": "Application (`HTTP/DNS/SMTP`) -> Transport (`TCP/UDP`) -> Network (`IP`) -> Link (`Ethernet/Wi-Fi MAC`)."
+  },
+  {
+    "id": "cs101-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "TCP vs UDP Selection",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why do live online video calls (`Zoom/Meet`) and real-time voice streaming prefer **`UDP`** over **`TCP`**, whereas downloading a banking PDF uses **`TCP`**?",
+    "o": [
+      "**`TCP`** guarantees ordered zero-loss delivery (`ACKs` + retries, causing lag spikes); **`UDP`** streams fast minimal-header packets skipping stale frame retries!",
+      "`UDP` guarantees 100% retransmission",
+      "`TCP` drops packets intentionally",
+      "`UDP` encrypts automatically"
+    ],
+    "a": 0,
+    "e": "Retrying a lost 50ms-old voice frame stalls live audio—`UDP` chooses low latency while `TCP` guarantees exact intact files."
+  },
+  {
+    "id": "cs101-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "DNS Name Resolution",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "What critical Internet role does the **Domain Name System (`DNS`)** perform when you type `vu.edu.pk`?",
+    "o": [
+      "Encrypts passwords with AES",
+      "Translates human-readable hostnames (`vu.edu.pk`) into numeric **`IP` addresses** for routers!",
+      "Compresses HTML pages",
+      "Assigns hardware `MAC` serial numbers"
+    ],
+    "a": 1,
+    "e": "Routers forward packets strictly by IP address—DNS acts as the distributed lookup directory mapping domain names to IPs."
+  },
+  {
+    "id": "cs101-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 vs IPv6 Bit Width",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Compare IP address lengths in **`IPv4`** versus modern **`IPv6`**:",
+    "o": [
+      "`IPv4 = 16 bits`, `IPv6 = 64 bits`",
+      "`IPv4 = 64 bits`, `IPv6 = 128 bits`",
+      "**`IPv4 = 32 bits` (~4.3 billion addrs), `IPv6 = 128 bits` (~3.4 x 10^38 addrs!)**",
+      "`IPv4 = 32 bits`, `IPv6 = 64 bits`"
+    ],
+    "a": 2,
+    "e": "IPv6 quadruples bit length from `32` to `128` bits (`8` hex groups), providing virtually inexhaustible global device addressing."
+  },
+  {
+    "id": "cs101-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Email Protocols SMTP vs IMAP",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which standard Internet protocol **SENDS** outgoing email between mail servers, vs fetching & syncing inbox folders onto your phone?",
+    "o": [
+      "`FTP` sends; `DNS` fetches",
+      "`UDP` stores mail offline",
+      "`HTTP` sends mail between servers natively",
+      "**`SMTP`** pushes outgoing mail; **`IMAP` / `POP3`** retrieves incoming mail (`IMAP` keeps synced server folders!)"
+    ],
+    "a": 3,
+    "e": "`SMTP` (Simple Mail Transfer Protocol) handles outgoing delivery; `IMAP` syncs multi-device inbox folders seamlessly."
+  },
+  {
+    "id": "cs101-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "URL vs HTML vs HTTP",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "On the World Wide Web, cleanly distinguish `HTTP`, `URL`, and `HTML`:",
+    "o": [
+      "**`URL`** = resource address (`https://...`), **`HTTP`** = client-server request/response protocol, and **`HTML`** = markup language structuring page content!",
+      "All three mean web browser software",
+      "`HTML` routes IP packets",
+      "`URL` renders CSS animations"
+    ],
+    "a": 0,
+    "e": "Browser resolves `URL`, fetches content using `HTTP`/`HTTPS`, and parses/renders the returned `HTML` document."
+  },
+  {
+    "id": "cs101-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Packet Switching Advantage",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why did the Internet adopt **Packet Switching** instead of classical telephone **Circuit Switching**?",
+    "o": [
+      "Circuit switching never works for voice",
+      "Packet switching slices messages into small packets sharing routers dynamically with zero idle reserved wires—surviving link cuts cleanly!",
+      "Packet switching bans headers",
+      "Circuit switching doubles download speeds"
+    ],
+    "a": 1,
+    "e": "Independent IP packets reroute dynamically around failed links and pack bursty web traffic densely onto shared fiber."
+  },
+  {
+    "id": "cs101-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Malware Virus vs Worm",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What primary spreading behavior separates a computer **Worm** from a classic **Virus**?",
+    "o": [
+      "Worms infect hardware BIOS only",
+      "Viruses spread automatically with zero files",
+      "**Viruses attach inside host files/programs requiring user execution**; **Worms self-replicate autonomously across network vulnerabilities** without a host file!",
+      "Worms require USB drives only"
+    ],
+    "a": 2,
+    "e": "A Worm propagates standalone from machine to machine across networks, whereas a Virus piggybacks on an infected host program/document."
+  },
+  {
+    "id": "cs101-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trojan Horse vs Phishing",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "A fake `\"Free Exam Notes Installer.exe\"` tricks students into running a hidden keylogger, while a fake email asks you to verify your login at `vulms-login-fake.xyz`. Name both attacks cleanly:",
+    "o": [
+      "Worm & Firewall",
+      "Proxy & DNS Cache",
+      "DoS &Symmetric AES",
+      "**Trojan Horse** (disguised useful program) & **Phishing** (deceptive social-engineering credential theft)!"
+    ],
+    "a": 3,
+    "e": "Trojans disguise malicious payloads inside seemingly benign software; Phishing impersonates trusted sites to steal passwords/OTP."
+  },
+  {
+    "id": "cs101-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Denial of Service (DoS/DDoS)",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What is the primary goal of a **Distributed Denial-of-Service (`DDoS`)** cyberattack?",
+    "o": [
+      "Overwhelm a target server or network bandwidth with millions of spoofed/botnet requests so legitimate users cannot access the service!",
+      "Silently read encrypted AES keys",
+      "Fix server SQL tables",
+      "Upgrade IPv4 to IPv6"
+    ],
+    "a": 0,
+    "e": "DDoS targets **Availability** (the `A` in CIA security) by saturating CPU, connections, or bandwidth via compromised botnets."
+  },
+  {
+    "id": "cs101-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Public-Key RSA Encryption",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In **Public-Key Cryptography (`RSA`)**, if Alice wants ONLY Bob to read a confidential message, WHICH key must Alice use to **encrypt** it?",
+    "o": [
+      "Alice’s own Public Key",
+      "**Bob’s Public Key** (so strictly **Bob’s secret Private Key** can decrypt it!)",
+      "Alice’s Private Key",
+      "A shared plaintext password"
+    ],
+    "a": 1,
+    "e": "To ensure Confidentiality for Bob, anyone encrypts using **Bob’s openly published Public Key**, unlocking strictly with Bob’s Private Key!"
+  },
+  {
+    "id": "cs101-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Digital Signature Verification",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In contrast, how does a **Digital Signature** prove that Alice authentically sent and signed a contract without tampering?",
+    "o": [
+      "Alice encrypts hash with Bob’s Public Key",
+      "Alice sends plaintext MD5 only",
+      "Alice signs the document hash using **Alice’s own secret Private Key**, and anyone verifies it using **Alice’s Public Key**!",
+      "Alice shares her Private Key publicly"
+    ],
+    "a": 2,
+    "e": "Signing with Alice’s Private Key proves ONLY Alice could have created that signature (`Authentication + Integrity + Non-Repudiation`)."
+  },
+  {
+    "id": "cs101-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Firewall Filtering Role",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What security function does a **Network Firewall** perform at an organization’s Internet gateway?",
+    "o": [
+      "Replaces antivirus inside `.exe` files",
+      "Replaces `DNS` completely",
+      "Doubles Wi-Fi range",
+      "Inspects & filters incoming/outgoing packets against security rules (blocking unauthorized ports, IPs, and suspicious connections)!"
+    ],
+    "a": 3,
+    "e": "Firewalls sit at trust boundaries enforcing allowed traffic policies (`allow HTTPS 443, block external DB port 3306`)."
+  },
+  {
+    "id": "cs101-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Proxy Server Benefits",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why do universities place a **Proxy Server** between campus computers and external websites?",
+    "o": [
+      "Acts as an intermediary shielding internal client IPs, enforcing content policies, and **caching** frequently requested pages locally!",
+      "Assigns new MAC addresses physically",
+      "Deletes `TCP` headers",
+      "Replaces OS kernels"
+    ],
+    "a": 0,
+    "e": "Proxies mask internal topology, filter malicious destinations, and cut external bandwidth via shared caching."
+  },
+  {
+    "id": "cs101-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Cookie Purpose on Web",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Because `HTTP` itself is **Stateless** (forgets previous requests immediately), how do websites remember your logged-in session or shopping cart across page clicks?",
+    "o": [
+      "Inside DNS routers",
+      "Via small browser-stored **HTTP Cookies** (`Session Tokens`) sent back automatically on subsequent requests!",
+      "Via `CPU` Program Counter",
+      "Via `UDP` broadcasts"
+    ],
+    "a": 1,
+    "e": "Cookies carry signed session tokens across stateless HTTP requests (secured via `HttpOnly` and `Secure` flags on HTTPS)."
+  },
+  {
+    "id": "cs101-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Symmetric AES vs Asymmetric RSA",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why does `HTTPS` use **Public-Key (`RSA/ECC`)** strictly during the initial TLS handshake and then switch to **Symmetric (`AES`)** for page data?",
+    "o": [
+      "`AES` lacks security",
+      "`RSA` works only on UDP",
+      "**Symmetric (`AES`) runs hundreds of times faster** on megabytes of data, while `RSA` solves the safe initial shared-key exchange over untrusted wires!",
+      "`AES` requires zero keys"
+    ],
+    "a": 2,
+    "e": "Hybrid TLS combines Asymmetric key exchange/certificates with hardware-accelerated Symmetric `AES` bulk encryption."
+  },
+  {
+    "id": "cs101-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Search Engine Crawler & Indexer",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How do web Search Engines (`Google` / `Bing`) return results in milliseconds instead of crawling live websites during your search?",
+    "o": [
+      "Scans 10 billion pages live per query",
+      "Reads local `RAM` cache",
+      "Queries user browser cookies only",
+      "Automated **Web Crawlers (Spiders)** pre-fetch links continuously and build an inverted keyword **Index** queried instantly!"
+    ],
+    "a": 3,
+    "e": "Crawlers follow hyperlinks ahead of time, indexing words -> matching document rankings for instant lookup."
+  },
+  {
+    "id": "cs101-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Mesh Topology Resilience",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which physical network topology provides dedicated redundant point-to-point routes so multiple cable cuts still leave alternative paths across nodes (used inside ISP backbones)?",
+    "o": [
+      "**Mesh Topology**",
+      "Pure Star",
+      "Single Bus",
+      "Unidirectional Ring"
+    ],
+    "a": 0,
+    "e": "Mesh interconnects critical routers redundantly (`N*(N-1)/2` links in full mesh) for maximum fault tolerance."
+  },
+  {
+    "id": "cs101-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Port Numbers Routing App",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "When ONE computer runs a browser (`HTTPS`), an email client (`IMAP`), and a game concurrently over the SAME single `IP` address, how does the Transport Layer deliver each packet to the right app?",
+    "o": [
+      "By checking CPU temperature",
+      "Using unique **16-bit Port Numbers** (e.g., `443` for HTTPS, `993` for IMAP)!",
+      "By MAC address per app",
+      "By alphabetical filename"
+    ],
+    "a": 1,
+    "e": "IP identifies the host machine globally; TCP/UDP **Port Numbers** demultiplex traffic cleanly to specific applications on that host."
+  },
+  {
+    "id": "cs101-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIA Triad Security Core",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What are the three foundational pillars of Information Security (`CIA Triad`)?",
+    "o": [
+      "Compile, Inspect, Audit",
+      "Cookies, Internet, Access",
+      "**Confidentiality** (authorized eyes only), **Integrity** (untampered data), and **Availability** (accessible when needed)",
+      "Cache, Index, Array"
+    ],
+    "a": 2,
+    "e": "Encryption safeguards Confidentiality, Hashes/Signatures protect Integrity, and Firewalls/Redundancy preserve Availability."
+  },
+  {
+    "id": "cs101-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Formal Algorithm Definition",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which condition MUST hold true for a set of steps to qualify formally as a Computer Science **Algorithm**?",
+    "o": [
+      "Written strictly in Python",
+      "Allows vague human guessing (\"add a pinch\")",
+      "Can run infinitely forever",
+      "Ordered sequence of **unambiguous, executable** steps that **MUST terminate** cleanly in finite time!"
+    ],
+    "a": 3,
+    "e": "Every valid Algorithm requires unambiguous primitives, deterministic order, and guaranteed finite termination (non-terminating loops are processes, not algorithms!)."
+  },
+  {
+    "id": "cs101-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Algorithm vs Program",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How does an **Algorithm** differ from a **Computer Program**?",
+    "o": [
+      "An **Algorithm** is the abstract step-by-step logical recipe (independent of language/hardware); a **Program** is a formal encoding of an algorithm in a specific language like C++!",
+      "Programs need no precision",
+      "Both mean identical files",
+      "Algorithms cannot contain loops"
+    ],
+    "a": 0,
+    "e": "One abstract Algorithm (like Binary Search) can be expressed as pseudocode or implemented as Programs in C++, Python, or Java."
+  },
+  {
+    "id": "cs101-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Polya Problem-Solving Phases",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Arrange George Polya’s classic 4-phase problem-solving sequence applied to Algorithm Discovery:",
+    "o": [
+      "Code first -> Debug -> Read problem -> Submit",
+      "**1. Understand problem -> 2. Devise a plan -> 3. Carry out plan -> 4. Evaluate solution accuracy & edge cases**",
+      "Test -> Guess -> Compile -> Plan",
+      "Deploy -> Plan -> Code"
+    ],
+    "a": 1,
+    "e": "Polya stresses fully understanding inputs/goals and sketching a clear strategy BEFORE writing code, then testing edge cases carefully."
+  },
+  {
+    "id": "cs101-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Three Structured Control Constructs",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Bohm-Jacopini proved EVERY computable algorithm can be written using strictly which three structured pseudocode primitives (zero `goto` needed!)?",
+    "o": [
+      "Recursion, Pointers, Macros",
+      "Classes, Inheritance, Templates",
+      "**Sequence** (top-to-bottom), **Selection** (`if/else`), and **Repetition** (`while/for`)",
+      "Disk, RAM, Bus"
+    ],
+    "a": 2,
+    "e": "Sequence, Selection, and Loop Repetition suffice to express all Turing-computable logic cleanly without spaghetti `goto`s."
+  },
+  {
+    "id": "cs101-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Three Mandatory Loop Elements",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What three structural components MUST every terminating `while` repetition loop contain?",
+    "o": [
+      "Pointer, Stack, Array",
+      "Input, Output, Comment",
+      "Class, Return, Break",
+      "**Initialization** (starting state), **Condition Test** (continuation check), and **Modification** (updating state toward termination!)"
+    ],
+    "a": 3,
+    "e": "Missing or faulty Modification leaves the condition permanently `true`, causing an infinite non-terminating loop."
+  },
+  {
+    "id": "cs101-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Pre-Test vs Post-Test Pseudocode",
+    "topicOrder": 6,
+    "questionType": "trace",
+    "q": "Compare pseudocode `while (X > 10) do ( ... )` against `repeat ( ... ) until (X <= 10)`:",
+    "o": [
+      "When `X = 5`: `while` runs **0 times** (pre-test), whereas `repeat ... until` runs **at least 1 time** before checking the termination test at the bottom!",
+      "Both run 0 times if `X = 5`",
+      "Both loop infinitely",
+      "`until` checks BEFORE body"
+    ],
+    "a": 0,
+    "e": "Post-test loops (`repeat-until` / `do-while`) execute body statements once unconditionally before evaluating termination."
+  },
+  {
+    "id": "cs101-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sequential Search Failure Case",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "How many element comparisons does **Sequential Search** execute when searching an unsorted array of `N = 250` names for a name that is **NOT present**?",
+    "o": [
+      "`1` comparison",
+      "**All `250` comparisons** (must inspect every single item before concluding absent!)",
+      "`8` comparisons",
+      "`125` comparisons"
+    ],
+    "a": 1,
+    "e": "An unsuccessful Sequential Search in an unsorted array scans all `N` elements (`O(n)` worst-case)."
+  },
+  {
+    "id": "cs101-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Binary Search Trace Steps",
+    "topicOrder": 8,
+    "questionType": "trace",
+    "q": "Trace Binary Search probing sorted array `[10, 20, 30, 40, 50, 60, 70]` (`indices 0..6`) for target **`20`**. List the indices checked in exact sequence:",
+    "o": [
+      "`0 -> 1`",
+      "`3 -> 5 -> 4`",
+      "**`mid = 3 (40 > 20)` -> `mid = 1 (20 == 20, Found!)`**",
+      "`6 -> 3 -> 1`"
+    ],
+    "a": 2,
+    "e": "Probe 1: `mid = floor((0+6)/2) = 3` (`40 > 20`, search `0..2`); Probe 2: `mid = floor((0+2)/2) = 1` (`20 == 20` -> Found!)."
+  },
+  {
+    "id": "cs101-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Insertion Sort Pass Trace",
+    "topicOrder": 9,
+    "questionType": "trace",
+    "q": "In CS101’s **Insertion Sort**, after the first 2 passes sort prefix `[3, 8, 12]` leaving `[3, 8, 12, 5, 1]`, what does the array look like immediately AFTER inserting **`5`** cleanly?",
+    "o": [
+      "`[1, 3, 5, 8, 12]`",
+      "`[5, 3, 8, 12, 1]`",
+      "`[3, 8, 5, 12, 1]`",
+      "`[3, 5, 8, 12, 1]`"
+    ],
+    "a": 3,
+    "e": "`5` shifts left past `12` and `8` (`> 5`) and inserts right after `3` -> `[3, 5, 8, 12, 1]`."
+  },
+  {
+    "id": "cs101-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Recursive Base Case Requirement",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What happens if a Recursive function omits its **Base Case** (or recursive step fails to shrink toward it)?",
+    "o": [
+      "Loops endlessly pushing activation frames until crashing with **Stack Overflow**!",
+      "Returns `0` gracefully",
+      "Runs in `O(1)` time",
+      "Converts automatically to Insertion Sort"
+    ],
+    "a": 0,
+    "e": "Infinite recursion exhausts finite call-stack RAM unless every call shrinks strictly toward a terminating Base Case."
+  },
+  {
+    "id": "cs101-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Recursive Factorial Trace",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Trace `fact(n) = (n <= 1) ? 1 : n * fact(n - 1)` for `fact(4)`: how many total calls to `fact` run (`fact(4)` down to base) and what returns?",
+    "o": [
+      "3 calls, returns 12",
+      "**4 calls (`4, 3, 2, 1`), returns `24`** (`4 * 3 * 2 * 1`)",
+      "5 calls, returns 120",
+      "2 calls, returns 8"
+    ],
+    "a": 1,
+    "e": "`fact(4) -> fact(3) -> fact(2) -> fact(1) returns 1`, unwinding `2 -> 6 -> 24` across 4 invocations."
+  },
+  {
+    "id": "cs101-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Loop Invariant Purpose",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why do computer scientists state a **Loop Invariant** (\"at start of iteration `k`, `arr[0..k-1]` is sorted\") when analyzing algorithms?",
+    "o": [
+      "To eliminate `while` keywords",
+      "To speed up `CPU` clock rate",
+      "To **formally prove mathematical correctness** (Precondition -> Preserved per iteration -> Correct Postcondition on termination)!",
+      "To compress pseudocode files"
+    ],
+    "a": 2,
+    "e": "Loop invariants work like mathematical induction (Base Initialization, Inductive Maintenance, and Termination Correctness proof)."
+  },
+  {
+    "id": "cs101-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Worst vs Average Complexity",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "When benchmarking an algorithm for mission-critical avionics or safety control, why do engineers prioritize **Worst-Case Big-O** over Best-Case complexity?",
+    "o": [
+      "Best-Case takes longer",
+      "**Worst-Case guarantees an unbreakable performance ceiling** regardless of adversarial or unlucky input ordering!",
+      "Worst-Case ignores input size `n`",
+      "Best-Case always dominates"
+    ],
+    "a": 3,
+    "e": "Guaranteeing Worst-Case bounds ensures real-time deadlines hold even on maximally scrambled or adversarial inputs."
+  },
+  {
+    "id": "cs101-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Order of Growth Comparison",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "At `n = 1,000`, compare rough operation counts of an **`O(n log2 n)`** algorithm (~10,000 ops) vs an **`O(n^2)`** algorithm:",
+    "o": [
+      "`10,000` vs **`1,000,000`** (`100x` slower for quadratic!)",
+      "`10,000` vs `20,000`",
+      "`10,000` vs `1,000`",
+      "Identical"
+    ],
+    "a": 0,
+    "e": "As `n` hits `1,000`, `n^2 = 10^6` exceeds `n log n ≈ 10^4` by 100x (and at `1,000,000`, by ~50,000x!)."
+  },
+  {
+    "id": "cs101-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Euclidean GCD Algorithm",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Trace Euclid’s Remainder Algorithm **`GCD(a, b) = (b == 0) ? a : GCD(b, a % b)`** on **`GCD(48, 18)`**:",
+    "o": [
+      "`12`",
+      "**`6`** (`(48, 18) -> (18, 12) -> (12, 6) -> (6, 0) -> 6`)",
+      "`3`",
+      "`9`"
+    ],
+    "a": 1,
+    "e": "`48 % 18 = 12` -> `18 % 12 = 6` -> `12 % 6 = 0` -> returns **`6`** in just 3 steps!"
+  },
+  {
+    "id": "cs101-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "P vs NP Complexity Classes",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What distinguishes complexity class **`P`** (Polynomial Time) from **`NP`** (Nondeterministic Polynomial Time)?",
+    "o": [
+      "`P` is impossible; `NP` is easy",
+      "`NP` strictly means Non-Polynomial",
+      "**`P`** = problems **SOLVED** efficiently in `O(n^k)` polynomial time; **`NP`** = decision problems whose candidate answers **VERIFY** in polynomial time (`e.g., Sudoku / Traveling Salesperson`)!",
+      "Both guarantee `O(1)`"
+    ],
+    "a": 2,
+    "e": "Verifying a filled Sudoku or Hamiltonian route takes polynomial checks (`NP`), yet finding it fast (`P = NP?`) remains the #1 open CS mystery!"
+  },
+  {
+    "id": "cs101-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Intractable Exponential Problems",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What does it mean when a problem like exact Traveling Salesperson across 100 cities (`O(2^n)` / `O(n!)`) is classified as **Intractable**?",
+    "o": [
+      "Mathematically undecidable (`impossible to solve`)",
+      "Solved in 1 ms",
+      "Runs in `O(n^2)`",
+      "**Algorithm exists in theory**, yet requires exponential steps exceeding the age of the universe for modest `n` (requiring fast **Heuristic** approximations instead!)"
+    ],
+    "a": 3,
+    "e": "Intractable means solvable in principle yet practically unfeasible by brute force—motivating greedy/heuristic approximations."
+  },
+  {
+    "id": "cs101-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Turing Halting Problem Status",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What did Alan Turing prove in 1936 regarding the **Halting Problem** (`determining whether ANY arbitrary program + input ever terminates or loops forever`)?",
+    "o": [
+      "**Mathematically Undecidable / Unsolvable** — NO general algorithm can EVER solve it across all possible programs!",
+      "Solvable only in Python/Java",
+      "Solvable with `O(n^2)` loop",
+      "Solved if RAM exceeds 64 GB"
+    ],
+    "a": 0,
+    "e": "By self-referential diagonal contradiction, Turing established a permanent theoretical boundary on what any computer can compute."
+  },
+  {
+    "id": "cs101-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Turing Machine Power Thesis",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "According to the **Church-Turing Thesis**, how does a simple theoretical **Turing Machine** (infinite tape + read/write head + finite rules) compare in computability to a modern supercomputer?",
+    "o": [
+      "Supercomputers compute uncomputable problems",
+      "Both compute the **exact same class of computable functions** (ignoring speed & memory size limits—making languages like C++/Python **\"Turing Complete\"**)!",
+      "Turing Machines only add integers",
+      "Turing Machines fail recursion"
+    ],
+    "a": 1,
+    "e": "Every general-purpose CPU/language (Turing Complete) shares identical theoretical computing power—differences are strictly speed/ergonomics."
+  },
+  {
+    "id": "cs101-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Top-Down Stepwise Refinement",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "How does **Top-Down Design (Stepwise Refinement)** tackle complex problems during Algorithm Discovery?",
+    "o": [
+      "Write random assembly lines from bottom",
+      "Skip pseudocode completely",
+      "Start with the big overall problem goal and repeatedly split it into smaller, simpler, well-defined sub-tasks until primitive steps emerge!",
+      "Copy code without planning"
+    ],
+    "a": 2,
+    "e": "Decomposing complex logic top-down into crisp sub-problems prevents cognitive overload and yields modular functions."
+  },
+  {
+    "id": "cs101-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Swapping Variables Correctly",
+    "topicOrder": 21,
+    "questionType": "trace",
+    "q": "Why does `A = B; B = A;` FAIL to swap `A = 5, B = 9`, leaving both equal `9`, and what fixes it?",
+    "o": [
+      "`A` cannot equal `B`",
+      "Needs a loop",
+      "Must reverse to `B = A; A = B;`",
+      "`A = B;` immediately **overwrites `5` with `9`** before saving it—you MUST save **`Temp = A;`** first (`Temp = A; A = B; B = Temp;`)!"
+    ],
+    "a": 3,
+    "e": "Saving `A` into temporary variable `Temp` preserves `5` cleanly before `A = B` overwrites `A`."
+  },
+  {
+    "id": "cs101-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Algorithmic Efficiency Verification",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When validating a newly written algorithm (`Review/Evaluate` phase), which test case MUST always be checked specifically?",
+    "o": [
+      "**Boundary / Edge Cases** (empty input `N=0`, single item `N=1`, negative/duplicate values, already-sorted & reverse-sorted!)",
+      "Only average mid-sized numbers",
+      "Only positive even integers",
+      "Comments only"
+    ],
+    "a": 0,
+    "e": "Most off-by-one bugs hide at boundary extremes (`empty`, `1 element`, `first/last index`, `zero divisors`)."
+  },
+  {
+    "id": "cs101-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Time-Space Tradeoff Example",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What does a **Time-Space Tradeoff** describe in Algorithm Design?",
+    "o": [
+      "Converting `HDD` to `ROM`",
+      "Paying extra RAM (`Space`)—such as caching precomputed lookup tables or Hash indices—to achieve dramatically faster runtime (`Time`), or vice versa!",
+      "Buying faster monitors",
+      "Writing shorter variable names"
+    ],
+    "a": 1,
+    "e": "Memoization, Hash Tables, and Database Indexes deliberately trade extra memory to slash search time from `O(n)` down to `O(1)` / `O(log n)`."
+  },
+  {
+    "id": "cs101-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Infinite Loop Cause",
+    "topicOrder": 24,
+    "questionType": "trace",
+    "q": "Spot why `float x = 0.0; while (x != 1.0) x += 0.1;` risks looping **forever** in real binary floating-point:",
+    "o": [
+      "`0.1` is `0`",
+      "`while` forbids `float`",
+      "Because binary `0.1` has slight **Round-Off Error**, adding `0.1` ten times yields `0.9999999999... != 1.0`—ALWAYS write **`while (x < 1.0)`** instead of exact `!= 1.0`!",
+      "`x` overflows immediately"
+    ],
+    "a": 2,
+    "e": "Never test floating-point loops for exact equality `==`/`!=` (`0.1` accumulates tiny representation error); use `<` / `<=` bounds!"
+  },
+  {
+    "id": "cs101-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Pseudocode Variable Assignment",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In CS101 Brookshear pseudocode (`count <- count + 1`), what does the left arrow **`<-`** unambiguously clarify compared to mathematical equality `=`?",
+    "o": [
+      "Equals algebraic assertion `count = count + 1` (impossible!)",
+      "Compares two pointers",
+      "Sorts an array",
+      "Clearly denotes **Destructive Variable Assignment** (compute right side first, then store new value into `count`)!"
+    ],
+    "a": 3,
+    "e": "Using `<-` eliminates math students’ confusion between symmetric equality (`x = y`) and imperative memory update (`x <- x + 1`)."
+  },
+  {
+    "id": "cs101-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Language Generations",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Match Machine Language, Assembly Language, and High-Level Languages (`C++/Python`) cleanly:",
+    "o": [
+      "**Machine** = raw CPU `0/1` opcodes (`1GL`); **Assembly** = human mnemonics like `ADD, MOV` (`2GL`); **High-Level** = portable structured logic (`3GL`)!",
+      "Machine uses `if/else`; Python uses raw binary",
+      "Assembler translates C++ to Python",
+      "Assembly runs directly without translation"
+    ],
+    "a": 0,
+    "e": "Assemblers convert 2GL mnemonics 1-to-1 into machine binary; Compilers/Interpreters translate portable 3GL languages."
+  },
+  {
+    "id": "cs101-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Compiler vs Interpreter",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Compare a **Compiler** (`C++`) with an **Interpreter** (`Python`):",
+    "o": [
+      "Interpreters execute faster native CPU loops",
+      "**Compiler** translates the entire program upfront into a fast standalone machine `.exe`; **Interpreter** parses & executes source statements live one-by-one (easier debugging, slower tight loops)!",
+      "Compilers run zero syntax checks",
+      "Interpreters skip variables"
+    ],
+    "a": 1,
+    "e": "Compiled binaries execute natively at full hardware speed; Interpreters offer rapid interactive prototyping across platforms."
+  },
+  {
+    "id": "cs101-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Programming Paradigms Classification",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which programming paradigm do **`SQL`** (`SELECT * FROM...`) and **`Prolog`** (`facts + rules`) belong to because programmers state **WHAT** answer is sought rather than coding step-by-step `for` loops?",
+    "o": [
+      "Imperative / Procedural",
+      "Object-Oriented Programming (`OOP`)",
+      "**Declarative Paradigm**",
+      "Assembly Machine Paradigm"
+    ],
+    "a": 2,
+    "e": "Declarative languages describe the logical properties/constraints of desired output while the engine chooses execution steps."
+  },
+  {
+    "id": "cs101-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Lexical & Syntax Parsing",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "During compilation, how does **Lexical Analysis** differ from **Syntax Parsing (`Parse Tree`)**?",
+    "o": [
+      "Both run after Linking",
+      "Parser deletes comments only",
+      "Lexer optimizes CPU cache",
+      "**Lexical Analyzer (Scanner)** groups raw characters into **Tokens** (`keyword, identifier, +`); **Parser** verifies Tokens obey Context-Free Grammar building a **Parse Tree**!"
+    ],
+    "a": 3,
+    "e": "Compilation flows cleanly: Lexical Scanning (tokens) -> Parsing (grammar syntax tree) -> Semantic Type Checking -> Code Generation."
+  },
+  {
+    "id": "cs101-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "OOP Core Encapsulation Benefit",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "In Object-Oriented Programming (`OOP`), why does encapsulating `private` fields inside Classes speed large-team software development?",
+    "o": [
+      "Isolates internal data structures behind stable public methods so one team can rewrite internals without breaking other teams’ code!",
+      "Eliminates RAM completely",
+      "Forces global variables everywhere",
+      "Replaces compilers with browsers"
+    ],
+    "a": 0,
+    "e": "Modular encapsulation localizes maintenance changes cleanly inside one class boundary."
+  },
+  {
+    "id": "cs101-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "SDLC Most Expensive Phase",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Across the traditional Software Development Life Cycle (**`SDLC`**: Requirements -> Design -> Implementation -> Testing -> Maintenance), which phase historically consumes the **LARGEST percentage (~60%+)** of total lifecycle budget?",
+    "o": [
+      "Initial Requirements gathering",
+      "**Software Maintenance** (long-term bug fixes, OS upgrades, & evolving feature additions after launch!)",
+      "Coding / Implementation",
+      "UI sketch prototyping"
+    ],
+    "a": 1,
+    "e": "Clean modular Design upfront cuts costs dramatically because post-release Maintenance spans years and consumes most lifetime effort!"
+  },
+  {
+    "id": "cs101-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Waterfall vs Iterative Agile SDLC",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "When client requirements are likely to evolve frequently after seeing early screens, why do modern software teams choose **Incremental / Agile Prototyping** over strict **Waterfall**?",
+    "o": [
+      "Agile skips writing tests altogether",
+      "Waterfall forbids documentation",
+      "**Waterfall locks specs rigidly upfront** before any working demo exists; **Agile delivers rapid working increments** gathering early continuous user feedback!",
+      "Agile never writes design"
+    ],
+    "a": 2,
+    "e": "Iterative Agile shortens feedback loops so shifting requirements are caught cheaply in week 2 rather than month 12!"
+  },
+  {
+    "id": "cs101-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "High Cohesion & Low Coupling",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Good modular Software Architecture ALWAYS aims for what exact combination of **Cohesion** and **Coupling**?",
+    "o": [
+      "Low Cohesion + High Coupling",
+      "Zero Cohesion + Zero Functions",
+      "High Cohesion + High Coupling",
+      "**High Cohesion** (each module focuses tightly on ONE clear task) + **Low Coupling** (minimal inter-module dependencies)!"
+    ],
+    "a": 3,
+    "e": "High Cohesion makes modules easy to reason about; Low Coupling stops a small edit in Module A from breaking Modules B, C, and D!"
+  },
+  {
+    "id": "cs101-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Glass-Box vs Black-Box Testing",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Distinguish **Glass-Box (White-Box) Testing** from **Black-Box Testing**:",
+    "o": [
+      "**Glass-Box** inspects internal source code to exercise every branch/path (`Basis Path`); **Black-Box** tests strictly input/output specs without reading internal code (`Boundary Value Analysis`)!",
+      "Both hide source code completely",
+      "Black-Box compiles without linking",
+      "Glass-Box tests only monitors"
+    ],
+    "a": 0,
+    "e": "Both complement each other: White-Box catches unreachable dead branches; Black-Box verifies real user specs and boundary inputs."
+  },
+  {
+    "id": "cs101-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Pareto 80/20 Bug Principle",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In Software Testing Quality Assurance, what does the empirical **Pareto Principle (80/20 Rule)** observe?",
+    "o": [
+      "80% of lines must be comments",
+      "Roughly **80% of software defects cluster inside ~20% of the complex modules** (guiding focused deep testing & refactoring)!",
+      "80% of programs never compile",
+      "20% of RAM stays empty"
+    ],
+    "a": 1,
+    "e": "Concentrating rigorous Glass-Box and Integration tests on high-complexity bottleneck modules catches most defects swiftly."
+  },
+  {
+    "id": "cs101-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Copyright vs Patent vs Open Source",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Contrast software **Copyright**, **Patents**, and **Open-Source (`GPL / MIT`)** licensing:",
+    "o": [
+      "Copyright hides all source permanently",
+      "MIT forbids commercial use",
+      "**Copyright** protects original expression/source code automatically; **Patents** protect novel technical inventions/methods; **Open-Source** permits copying/modification under shared license terms!",
+      "Patents last forever without filing"
+    ],
+    "a": 2,
+    "e": "Open-Source licenses (`MIT`, `Apache`, `GPL`) actively use copyright law to grant transparent reuse freedoms cleanly."
+  },
+  {
+    "id": "cs101-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Relational SELECT vs PROJECT",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In Relational Database (`DBMS`) algebra, compare **`SELECT`** and **`PROJECT`**:",
+    "o": [
+      "`SELECT` picks columns; `PROJECT` picks rows",
+      "Both erase keys",
+      "Both multiply two tables together",
+      "**`SELECT`** extracts a horizontal subset of **Rows (Tuples)** matching a condition; **`PROJECT`** extracts a vertical subset of **Columns (Attributes)**!"
+    ],
+    "a": 3,
+    "e": "Beware SQL syntax (`SELECT name FROM emp WHERE id=5`): SQL `SELECT cols` executes Relational `PROJECT`, while `WHERE` executes Relational `SELECT`!"
+  },
+  {
+    "id": "cs101-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Relational JOIN Operation",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why do Relational Databases split `Customers` and `Orders` into separate normalized tables and recombine them with **`JOIN`** rather than packing everything in 1 flat sheet?",
+    "o": [
+      "Avoids massive **Update Anomalies & Duplicated customer addresses**, letting `JOIN` reconnect matching Foreign Keys cleanly on demand!",
+      "Joining slows SSDs intentionally",
+      "SQL forbids > 5 columns",
+      "Flat tables need zero memory"
+    ],
+    "a": 0,
+    "e": "Normalized tables eliminate duplicate storage inconsistency while Foreign-Key `JOIN`s reassemble related rows flexibly."
+  },
+  {
+    "id": "cs101-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Data Mining vs Plain SQL",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "How does **Data Mining** (`Association Rules / Clustering`) go beyond standard `SQL` queries on a Data Warehouse?",
+    "o": [
+      "Deletes old transaction logs",
+      "Standard SQL retrieves explicit known conditions (`WHERE city = \"Lahore\"`); **Data Mining** automatically discovers previously **unknown hidden patterns & correlations** (\"bread buyers also buy butter\")!",
+      "Replaces Primary Keys",
+      "Runs only on 10 rows"
+    ],
+    "a": 1,
+    "e": "Data Mining applies statistical/ML clustering, classification, and association discovery across massive historical datasets."
+  },
+  {
+    "id": "cs101-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Turing Test Criterion",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "According to Alan Turing’s 1950 **Turing Test (Imitation Game)**, when is a machine judged to exhibit intelligent behavior?",
+    "o": [
+      "When it solves arithmetic faster than humans",
+      "When its CPU exceeds 10 GHz",
+      "When a human interrogator conversing blindly over text **cannot reliably distinguish the machine’s responses from a human’s**!",
+      "When it draws 3D polygons"
+    ],
+    "a": 2,
+    "e": "Turing bypassed metaphysical consciousness debates via a practical conversational indistinguishability benchmark."
+  },
+  {
+    "id": "cs101-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Heuristic Search Motivation",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why do Chess and Route-Finding **`AI`** programs rely on **Heuristics (`A*`, positional evaluation)** instead of checking 100% of every future game state?",
+    "o": [
+      "Brute force is always faster",
+      "Computers dislike chess pawns",
+      "Heuristics guarantee infinite loops",
+      "Chess has `~10^120` game paths (combinatorial explosion!)—**Heuristics** use smart domain rules of thumb to explore promising branches first cleanly!"
+    ],
+    "a": 3,
+    "e": "Heuristics make massive exponential state-spaces searchable within seconds by prioritizing high-promise branches."
+  },
+  {
+    "id": "cs101-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Artificial Neural Networks (ANN)",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How do **Artificial Neural Networks (`Machine Learning ML`)** improve accuracy during training instead of programmers manually coding thousands of `if/else` rules?",
+    "o": [
+      "Adjusts numerical **Synaptic Connection Weights** across neuron layers iteratively until outputs match labeled training examples cleanly!",
+      "Hardcodes `switch` statements",
+      "Compresses RAM into JPEG",
+      "Uses `ROM` firmware only"
+    ],
+    "a": 0,
+    "e": "Neural networks learn distributed statistical patterns from data by adjusting numerical edge weights (`Backpropagation`)."
+  },
+  {
+    "id": "cs101-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "AI Dataset Bias Risk",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What ethical risk occurs when a Machine Learning (`ML`) hiring or loan-approval model trains strictly on biased historical records without auditing?",
+    "o": [
+      "CPU slows down 2x",
+      "**Algorithmic Bias**: the model learns and amplifies historical discrimination invisibly while appearing mathematically objective!",
+      "Model deletes SQL tables",
+      "Password leaks automatically"
+    ],
+    "a": 1,
+    "e": "\"Garbage in, garbage out\": skewed training datasets produce unfair systematic predictions unless actively audited and balanced."
+  },
+  {
+    "id": "cs101-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Digital Privacy & Informed Consent",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Which core Data Ethics principle requires apps collecting location, health, or telemetry data to disclose clear usage terms and store **only minimal necessary fields**?",
+    "o": [
+      "Maximal Scraping",
+      "Open Global Broadcast",
+      "**Data Minimization & Informed Consent** (plus encryption at rest/transit)",
+      "Unrestricted Cookies"
+    ],
+    "a": 2,
+    "e": "Ethical software engineering limits PII collection strictly to stated purposes with explicit user consent and deletion rights."
+  },
+  {
+    "id": "cs101-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Digital Divide Meaning",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "What socio-technical inequality does the term **\"Digital Divide\"** describe?",
+    "o": [
+      "Separating RAM from SSD",
+      "Splitting 32-bit floats into Mantissa",
+      "Partitioning hard drives in Windows",
+      "Economic & educational gap separating communities with reliable high-speed Internet/computing access from underserved regions lacking connectivity!"
+    ],
+    "a": 3,
+    "e": "Bridging the Digital Divide requires affordable broadband, accessible UI design, and computer literacy across regions."
+  },
+  {
+    "id": "cs101-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Software Coupling Types",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Between **Data Coupling** (passing strictly clean explicit parameters `calc(tax, price)`) and **Common / Global Coupling** (dozens of modules mutating shared `globalTotal`), which achieves **LOWEST (best) Coupling**?",
+    "o": [
+      "**Data Coupling** (clean minimal parameter passing with zero hidden global side effects!)",
+      "Common / Global Coupling",
+      "Content Coupling (modifying another module’s code)",
+      "No Coupling possible"
+    ],
+    "a": 0,
+    "e": "Passing explicit minimal arguments keeps interfaces transparent, testable, and decoupled from global state."
+  },
+  {
+    "id": "cs101-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Breadth-First Game/Puzzle Search",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In an AI State-Space Graph (`8-puzzle`), which traversal expands all 1-move states before 2-move states to guarantee finding the **fewest-moves** path first?",
+    "o": [
+      "Blind Random Walk",
+      "**Breadth-First Search (`BFS` using a Queue)**",
+      "Depth-First Search (`DFS`) down infinite branch",
+      "Bubble Sort"
+    ],
+    "a": 1,
+    "e": "BFS explores state-space layers level-by-level, finding minimum-step solutions on unweighted state transitions."
+  },
+  {
+    "id": "cs101-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Strong vs Weak AI Focus",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Contrast Narrow (**Weak `AI`**) with General (**Strong `AI`**):",
+    "o": [
+      "Weak AI beats humans at everything; Strong AI plays chess only",
+      "Both mean identical chatbots",
+      "**Narrow/Weak AI** excels at ONE bounded task (spam filters, translation, medical imaging); **Strong/General AI** aims at broad human-like general reasoning across arbitrary domains!",
+      "Weak AI uses no math"
+    ],
+    "a": 2,
+    "e": "All deployed modern AI systems (search, vision, LLMs) excel at bounded/task intelligence compared to hypothetical human-level AGI."
+  },
+  {
+    "id": "cs101-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Software Documentation Purpose",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does Software Engineering maintain three distinct documentation layers (**User**, **System/Architecture**, and **Technical/Code**)?",
+    "o": [
+      "To waste disk space",
+      "Compilers require User manuals to link `.obj`",
+      "Only Legal departments read docs",
+      "End-users learn workflows (`User Docs`), admins deploy/configure (`System Docs`), and future engineers modify bugs cleanly during Maintenance (`Technical Docs`)!"
+    ],
+    "a": 3,
+    "e": "Clear architectural & code documentation dramatically slashes Maintenance onboarding time years after original authors leave."
+  },
+  {
+    "id": "cs101-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Abstraction Unifying All CS",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Looking back across all CS101 layers (`Transistors -> Logic Gates -> CPU -> OS -> High-Level Languages -> Internet -> AI`), what ONE recurring CS principle allows humans to build billions-of-transistor systems without drowning in complexity?",
+    "o": [
+      "**Layered Abstraction** (hiding low-level transistor/packet details cleanly behind reliable upper-layer interfaces!)",
+      "Hardcoding machine binary manually everywhere",
+      "Disabling subroutines",
+      "Putting everything in 1 file"
+    ],
+    "a": 0,
+    "e": "Abstraction stacks clean layer boundaries—letting web/AI engineers write Python without wiring NAND gates or routing IP hops manually!"
+  }
+]

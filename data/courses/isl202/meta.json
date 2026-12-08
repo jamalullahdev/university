@@ -1,0 +1,25 @@
+{
+  "code": "ISL202",
+  "title": "Islamic Studies",
+  "shortTitle": "Islamic Studies",
+  "track": "allied",
+  "credits": 2,
+  "instructor": "Virtual University Department of Islamic Studies",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202",
+  "overview": "Complete Midterm and Final Term preparation for VU ISL202 (Islamic Studies), covering Articles of Faith (Iman), Taqwa and Sincerity, Obedience and Worship (Ibadat), Sciences of the Holy Quran and Hadith, Islamic Jurisprudence (Fiqh), Knowledge (Ilm), Seerah of the Holy Prophet Peace Be Upon Him (PBUH), Islamic Social, Moral, Political, and Economic Systems, and the Four Rightly Guided Caliphs (Khulafa-e-Rashideen).",
+  "midtermLectures": "Lectures 1-15",
+  "finalLectures": "Lectures 16-30",
+  "sampleMcq": {
+    "q": "In Surah An-Nisa (4:59), why is the command \"Obey\" repeated before Allah and before the Messenger Peace Be Upon Him (PBUH), but omitted before \"those in authority\" (Ulul Amr)?",
+    "o": [
+      "Because obedience to Allah and His Messenger is absolute, whereas obedience to human authority is conditional upon compliance with Shariah",
+      "Because citizens are exempt from obeying lawful public officials in civil matters",
+      "Because executive authority is only symbolic and holds no administrative duty",
+      "Because obedience to the Messenger applies only to religious rituals and not social disputes"
+    ],
+    "a": 0,
+    "e": "Repeating \"Obey\" establishes independent, unconditional authority for the Quran and Sunnah, while omitting it before Ulul Amr (those in authority) shows their commands are binding only when aligned with Islamic law, as confirmed by the Hadith that there is no obedience to creation in disobedience to the Creator.",
+    "term": "midterm",
+    "topic": "Obedience to Allah, Prophet & Executive Authority"
+  }
+}

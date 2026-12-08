@@ -1,0 +1,25 @@
+{
+  "code": "MTH101",
+  "title": "Calculus & Analytical Geometry",
+  "shortTitle": "Calculus & Analyt. Geom",
+  "track": "allied",
+  "credits": 3,
+  "instructor": "Dr. Faisal Shah Khan (PhD Mathematical Sciences, Portland State University)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101",
+  "overview": "MTH101 builds single-variable differential and integral calculus alongside two-dimensional analytical geometry across 45 official Virtual University lectures. The Midterm curriculum (Lectures 1–22) establishes real-number intervals, coordinate lines, circles, functions, two-sided and infinite limits, continuity, and complete differentiation techniques including the Chain Rule, implicit differentiation, and related rates. The Final curriculum (Lectures 23–45) applies derivatives to extrema, curve sketching, optimization, and L'Hopital's Rule before developing Riemann sums, the Fundamental Theorem of Calculus (FTC), integration methods, areas and volumes of revolution, improper integrals, and infinite series convergence.",
+  "midtermLectures": "Lectures 1–22",
+  "finalLectures": "Lectures 23–45",
+  "sampleMcq": {
+    "q": "Evaluate the trigonometric limit: lim (x -> 0) [sin(5x) / (3x)].",
+    "o": [
+      "0",
+      "3/5",
+      "5/3",
+      "1"
+    ],
+    "a": 2,
+    "e": "Rewrite sin(5x)/(3x) as (5/3) * [sin(5x)/(5x)]. Letting u = 5x -> 0 and applying the fundamental limit lim (u -> 0) (sin u)/u = 1 gives (5/3) * 1 = 5/3.",
+    "term": "midterm",
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem"
+  }
+}

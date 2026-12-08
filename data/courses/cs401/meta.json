@@ -1,0 +1,25 @@
+{
+  "code": "CS401",
+  "title": "Computer Architecture and Assembly Language Programming",
+  "shortTitle": "Assembly Language",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Mr. Belal Muhammad Hashmi (B.Sc. Electrical Engineering, UET Lahore)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401",
+  "overview": "CS401 builds low-level mastery of computer organization and Intel 8088/iAPX88 assembly language programming using Netwide Assembler (NASM) across 45 official Virtual University lectures. The Midterm curriculum (Lectures 1–22) covers CPU register architecture, 20-bit segmented physical addressing, Little-Endian storage, addressing modes, the 16-bit FLAGS register, signed versus unsigned conditional branching, bitwise masking, shift/rotate instructions, and multi-precision arithmetic. The Final curriculum (Lectures 23–45) develops stack frames and Base Pointer (BP) parameter passing, software and hardware interrupts, the Interrupt Vector Table (IVT), Terminate and Stay Resident (TSR) hooking, Video Graphics Array (VGA) text-mode display memory, string instructions, the 8259 Programmable Interrupt Controller (PIC), BIOS and DOS services, preemptive multitasking with a Process Control Block (PCB), Protected Mode descriptors, and high-level language interfacing.",
+  "midtermLectures": "Lectures 1–22",
+  "finalLectures": "Lectures 23–45",
+  "sampleMcq": {
+    "q": "Given DS = 1A40h and BX = 0320h in an Intel 8088 processor, what is the 20-bit physical memory address accessed by MOV AL, [BX]?",
+    "o": [
+      "1D600h",
+      "1A720h",
+      "1A72h",
+      "4C400h"
+    ],
+    "a": 1,
+    "e": "In 8088 segmented addressing, Physical Address = (Segment * 16) + Offset. Shifting DS = 1A40h left by 4 bits (appending 0h) yields 1A400h. Adding Offset BX = 0320h produces 1A400h + 0320h = 1A720h.",
+    "term": "midterm",
+    "topic": "Segmented Memory Model & 20-Bit Physical Addressing"
+  }
+}

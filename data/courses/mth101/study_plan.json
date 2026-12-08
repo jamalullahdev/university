@@ -1,0 +1,224 @@
+{
+  "midterm": {
+    "title": "Midterm Examination Plan (Phases 1–3 · Weeks 1–8)",
+    "lectureRange": "Lectures 1–22",
+    "focus": "Analytical geometry foundations, function behavior, limits, continuity, and complete differentiation mastery.",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Real Numbers, Intervals & Absolute Value Inequalities",
+        "lectureRange": "Lectures 1–2",
+        "phaseId": 1,
+        "goals": [
+          "Classify natural, integer, rational, irrational, and real numbers on the real coordinate line.",
+          "Convert seamlessly between set-builder notation, interval notation, and number-line graphs.",
+          "Solve linear, quadratic, and rational inequalities using critical-point sign charts.",
+          "Apply the distance meaning of absolute value |x - a| < r and the Triangle Inequality."
+        ],
+        "checkpoint": "Solve |2x - 5| <= 7 and (x - 3)/(x + 1) >= 0 without flipping inequality signs incorrectly."
+      },
+      {
+        "week": 2,
+        "title": "Coordinate Plane, Lines, Circles & Quadratic Graphs",
+        "lectureRange": "Lectures 3–4",
+        "phaseId": 1,
+        "goals": [
+          "Compute Euclidean distance, midpoints, and slopes between arbitrary coordinate pairs.",
+          "Write line equations in point-slope, slope-intercept, and standard forms using parallel (m1 = m2) and perpendicular (m1 * m2 = -1) criteria.",
+          "Complete the square on x^2 + y^2 + Dx + Ey + F = 0 to identify the circle center (h, k) and radius r.",
+          "Determine parabola vertices, axes of symmetry, and discriminant root counts."
+        ],
+        "checkpoint": "Convert x^2 + y^2 - 6x + 4y - 12 = 0 to standard circle form and find the perpendicular line through (3, 1)."
+      },
+      {
+        "week": 3,
+        "title": "Functions, Operations, Inverses & Transcendental Families",
+        "lectureRange": "Lectures 5–8",
+        "phaseId": 1,
+        "goals": [
+          "Determine natural domains and ranges while enforcing denominator, even-root, and logarithm restrictions.",
+          "Test graphs for Vertical Line Test (VLT), Horizontal Line Test (HLT), and even/odd symmetry.",
+          "Construct composite functions (f o g)(x) and compute exact composite domains.",
+          "Derive inverse functions f^(-1)(x) and review trigonometric, exponential, and logarithmic identities."
+        ],
+        "checkpoint": "Compute (f o g)(x) with domain for f(x) = sqrt(4 - x^2) and g(x) = sqrt(3 - x), and invert f(x) = (2x + 1)/(x - 3)."
+      },
+      {
+        "week": 4,
+        "title": "Two-Sided Limits, Limit Laws, Squeeze Theorem & Asymptotes",
+        "lectureRange": "Lectures 9–12",
+        "phaseId": 2,
+        "goals": [
+          "Evaluate Left-Hand Limit (LHL) and Right-Hand Limit (RHL) for piecewise and rational expressions.",
+          "Resolve 0/0 indeterminate forms using factoring, conjugate rationalization, and common denominators.",
+          "Apply the Squeeze Theorem and the standard limits lim (x -> 0) (sin x)/x = 1 and lim (x -> 0) (1 - cos x)/x = 0.",
+          "Determine Vertical Asymptote (VA) and Horizontal Asymptote (HA) lines via infinite limits."
+        ],
+        "checkpoint": "Evaluate lim (x -> 0) (tan 4x)/(2x), lim (x -> 4) (sqrt(x) - 2)/(x - 4), and lim (x -> inf) (3x^2 - x)/(5x^2 + 7)."
+      },
+      {
+        "week": 5,
+        "title": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+        "lectureRange": "Lectures 13–14",
+        "phaseId": 2,
+        "goals": [
+          "Verify all three criteria of continuity at a point x = c and one-sided continuity on [a, b].",
+          "Classify removable, jump, and infinite discontinuities from formulas and graphs.",
+          "Determine unknown constants that make a piecewise function continuous everywhere.",
+          "Apply the Intermediate Value Theorem (IVT) to prove a real root exists in a closed interval."
+        ],
+        "checkpoint": "Find k so f(x) = { kx^2 - 1 for x <= 2; 3x + k for x > 2 } is continuous at x = 2, and prove x^3 + x - 1 = 0 has a root in [0, 1]."
+      },
+      {
+        "week": 6,
+        "title": "Tangent Lines, Derivative Definition & Basic Differentiation Rules",
+        "lectureRange": "Lectures 15–17",
+        "phaseId": 3,
+        "goals": [
+          "Compute f'(x) from first principles using lim (h -> 0) [f(x + h) - f(x)]/h.",
+          "Distinguish between continuity and differentiability at corners, cusps, and vertical tangents.",
+          "Master Constant, Power, Sum/Difference, Product, and Quotient differentiation rules.",
+          "Calculate higher-order derivatives f''(x), f'''(x), and instantaneous velocity/acceleration."
+        ],
+        "checkpoint": "Derive f'(x) for f(x) = 1/sqrt(x) via first principles and differentiate y = (x^2 + 1)/(3x - 2) using the Quotient Rule."
+      },
+      {
+        "week": 7,
+        "title": "Chain Rule & Transcendental Derivatives",
+        "lectureRange": "Lectures 18–20",
+        "phaseId": 3,
+        "goals": [
+          "Apply the Chain Rule dy/dx = (dy/du)(du/dx) to deeply nested composite functions.",
+          "Memorize and apply derivatives of all six trigonometric functions and inverse trigonometric functions.",
+          "Differentiate exponential (e^x, a^x) and logarithmic (ln x, log_a x) functions fluently.",
+          "Use logarithmic differentiation to differentiate variable-power expressions such as y = x^(sin x)."
+        ],
+        "checkpoint": "Differentiate y = ln(sec(3x) + tan(3x)), y = arctan(e^(2x)), and y = x^x without sign errors."
+      },
+      {
+        "week": 8,
+        "title": "Implicit Differentiation, Linearization, Related Rates & Midterm Drill",
+        "lectureRange": "Lectures 21–22",
+        "phaseId": 3,
+        "goals": [
+          "Compute dy/dx and d^2y/dx^2 implicitly for curves like x^3 + y^3 = 6xy.",
+          "Construct tangent lines, normal lines, and local linear approximations L(x) = f(a) + f'(a)(x - a).",
+          "Solve multi-variable Related Rates problems by differentiating geometric relations with respect to time t.",
+          "Complete a full timed Midterm simulation covering Phases 1–3 (60 MCQs + 18 Subjectives)."
+        ],
+        "checkpoint": "Score >= 85% on a timed Midterm mock covering Phases 1–3, including a full 5-mark Related Rates sliding-ladder derivation."
+      }
+    ]
+  },
+  "final": {
+    "title": "Final Examination Plan (Phases 4–5 · Weeks 9–16)",
+    "lectureRange": "Lectures 23–45",
+    "focus": "Derivative applications, Riemann integration, geometric areas and volumes, improper integrals, and infinite series.",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Extrema, Rolle's Theorem, Mean Value Theorem (MVT) & Newton's Method",
+        "lectureRange": "Lectures 23–24",
+        "phaseId": 4,
+        "goals": [
+          "Locate all Critical Points (CP) and apply the Closed Interval Method under the Extreme Value Theorem (EVT).",
+          "Verify hypotheses and find guaranteed interior points c for Rolle's Theorem and the Mean Value Theorem (MVT).",
+          "Execute iterations of Newton's Method x_(n+1) = x_n - f(x_n)/f'(x_n) to approximate real roots.",
+          "Identify failure cases where Newton's Method stalls or diverges (f'(x_n) = 0)."
+        ],
+        "checkpoint": "Find absolute extrema of f(x) = x^3 - 27x + 4 on [-4, 4] and compute x_2 for x^3 - 7x - 1 = 0 starting at x_1 = 2."
+      },
+      {
+        "week": 10,
+        "title": "First & Second Derivative Tests, Concavity & Curve Sketching",
+        "lectureRange": "Lectures 25–26",
+        "phaseId": 4,
+        "goals": [
+          "Determine increasing and decreasing intervals using the sign chart of f'(x).",
+          "Classify local maxima and minima via the First Derivative Test (FDT) and Second Derivative Test (SDT).",
+          "Locate concave-up, concave-down intervals and genuine Inflection Points (IP) from f''(x).",
+          "Combine domain, intercepts, symmetry, asymptotes, f', and f'' into a complete curve sketch."
+        ],
+        "checkpoint": "Perform a complete 7-step curve sketch for f(x) = x^3 - 3x^2 - 9x + 5 identifying all extrema and the exact inflection point."
+      },
+      {
+        "week": 11,
+        "title": "Applied Optimization & L'Hopital's Rule",
+        "lectureRange": "Lectures 27–28",
+        "phaseId": 4,
+        "goals": [
+          "Translate word problems into objective functions, geometric constraints, and feasible domains.",
+          "Verify global optimality in fencing, open-top box, cylinder, and shortest-distance problems.",
+          "Apply L'Hopital's Rule cleanly to 0/0 and infinity/infinity indeterminate quotients.",
+          "Transform secondary indeterminate forms (0 * infinity, infinity - infinity, 1^infinity, 0^0, infinity^0) into quotients."
+        ],
+        "checkpoint": "Optimize the dimensions of a 1000 cm^3 closed cylinder for minimum surface area and evaluate lim (x -> 0+) x^x."
+      },
+      {
+        "week": 12,
+        "title": "Antiderivatives, Sigma Notation, Riemann Sums & Fundamental Theorem of Calculus (FTC)",
+        "lectureRange": "Lectures 29–31",
+        "phaseId": 5,
+        "goals": [
+          "Compute indefinite integrals using standard antiderivative rules and initial-value conditions.",
+          "Evaluate finite sums with Sigma notation identities for sum(k), sum(k^2), and sum(k^3).",
+          "Express areas as limits of Riemann Sums and transition to the Definite Integral.",
+          "Apply both Part 1 (evaluation) and Part 2 (differentiation of integral) of the Fundamental Theorem of Calculus (FTC)."
+        ],
+        "checkpoint": "Compute the area under y = x^2 on [0, 2] using Riemann Sums and evaluate d/dx integral from 1 to x^2 of cos(t) dt."
+      },
+      {
+        "week": 13,
+        "title": "Integration by Substitution, Integration by Parts (IBP) & Partial Fractions",
+        "lectureRange": "Lectures 32–34",
+        "phaseId": 5,
+        "goals": [
+          "Execute u-substitution for indefinite and definite integrals, updating integration bounds accurately.",
+          "Apply Integration by Parts (IBP) using LIATE priority, including tabular and cyclic cases.",
+          "Decompose proper rational integrands via Partial Fraction Decomposition (PFD) into linear and irreducible quadratic terms.",
+          "Recognize algebraic rearrangements and trigonometric identities that simplify complex integrands."
+        ],
+        "checkpoint": "Evaluate integral of x*e^(2x) dx, integral of (1 + ln x)^3 / x dx, and integral of (5x - 3)/((x - 1)(x + 3)) dx."
+      },
+      {
+        "week": 14,
+        "title": "Area Between Curves & Volumes of Revolution (Disk, Washer & Shell)",
+        "lectureRange": "Lectures 35–37",
+        "phaseId": 5,
+        "goals": [
+          "Find intersection limits and integrate vertical (dx) or horizontal (dy) strips for area between curves.",
+          "Set up Disk and Washer volume integrals around the x-axis, y-axis, and shifted lines.",
+          "Apply the Cylindrical Shell Method V = 2*pi * integral(a to b) x * f(x) dx when slicing parallel to the axis.",
+          "Decide rapidly whether Washer or Cylindrical Shell avoids splitting or inverting the integrand."
+        ],
+        "checkpoint": "Find the area enclosed by y = x + 1 and y = x^2 - 6x - 7, and revolve y = 4x and y = x^3 about the y-axis using cylindrical shells."
+      },
+      {
+        "week": 15,
+        "title": "Arc Length, Surface Area of Revolution, Improper Integrals & Sequences",
+        "lectureRange": "Lectures 38–40",
+        "phaseId": 5,
+        "goals": [
+          "Compute exact arc lengths using L = integral(a to b) sqrt(1 + [f'(x)]^2) dx.",
+          "Set up surface areas of revolution S = 2*pi * integral(a to b) f(x)*sqrt(1 + [f'(x)]^2) dx.",
+          "Evaluate Type I (infinite limit) and Type II (infinite discontinuity) improper integrals using limit notation.",
+          "Determine convergence or divergence of infinite sequences {a_n} via limits, monotonicity, and boundedness."
+        ],
+        "checkpoint": "Test convergence of integral(1 to inf) 1/x^p dx, compute arc length of y = (2/3)x^(3/2) on [0, 3], and test a_n = (3n^2 + 1)/(2n^2 - 5)."
+      },
+      {
+        "week": 16,
+        "title": "Infinite Series Convergence Tests, Power Series & Final Exam Simulation",
+        "lectureRange": "Lectures 41–45",
+        "phaseId": 5,
+        "goals": [
+          "Sum Geometric and Telescoping series and immediately filter divergent series via the nth-Term Test.",
+          "Select the fastest convergence test among Integral, p-Series, Comparison, Alternating Series, Ratio, and Root tests.",
+          "Distinguish absolute convergence from conditional convergence and determine Power Series intervals of convergence.",
+          "Generate Taylor and Maclaurin series expansions and complete a full timed Final Term mock exam."
+        ],
+        "checkpoint": "Score >= 85% on a comprehensive Final Term simulation covering Phases 4–5 plus cumulative derivative/limit checkpoints."
+      }
+    ]
+  }
+}

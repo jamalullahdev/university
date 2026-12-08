@@ -3,81 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Browse all 18 Virtual University courses on VU PrepHub — CS601, CS401, CS411, CS501, CS101–CS610, ENG101, ENG201, MTH101, MGT101, PAK301, ISL202." />
+  <meta name="description" content="Explore all 18 Virtual University of Pakistan courses supported on VU PrepHub across Systems, Programming, and Allied Humanities." />
   <link rel="canonical" href="https://vu-prephub.web.app/catalog" />
-  <title>VU PrepHub — 18 VU Courses Catalog</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>18 VU Courses Catalog — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <div id="lpHeaderHost"></div>
+  <div data-chrome="header"></div>
 
-  <main class="lp-page-wrap">
-    <div class="lp-page-head">
-      <div class="lp-overline">Official Handouts &amp; Past-Paper Repository</div>
-      <h1>18 Virtual University Courses</h1>
-      <p>Every course is backed by official VU OpenCourseWare outlines, updated handouts, 4-level Mind Maps, and verified midterm/final past papers.</p>
+  <main class="vp-section">
+    <div class="vp-container">
+      <div class="vp-section-head">
+        <span class="vp-badge">Full Academic Directory</span>
+        <h1>All 18 Virtual University Courses</h1>
+        <p>Browse course scope, official instructor metadata, and full Midterm (Weeks 1–8) &amp; Final (Weeks 9–16) syllabi before enrolling.</p>
+      </div>
+
+      <div class="vp-filter-bar">
+        <div class="vp-demo-tabs" style="margin-bottom:0;" id="trackFilters">
+          <button type="button" class="vp-pill is-active" data-track="all">All (18)</button>
+          <button type="button" class="vp-pill" data-track="arch">Systems &amp; Architecture</button>
+          <button type="button" class="vp-pill" data-track="prog">Programming &amp; Data</button>
+          <button type="button" class="vp-pill" data-track="allied">Math, English &amp; Allied</button>
+        </div>
+        <input type="search" class="vp-search-input" id="catalogSearch" placeholder="Search course code or title (e.g. CS601, Calculus)..." aria-label="Search courses" />
+      </div>
+
+      <div class="vp-catalog-grid" id="catalogGrid"></div>
     </div>
-
-    <div class="lp-filter-tabs" id="catTabs">
-      <button type="button" class="lp-filter-btn active" data-track="all">All (18)</button>
-      <button type="button" class="lp-filter-btn" data-track="arch">Systems &amp; Networks</button>
-      <button type="button" class="lp-filter-btn" data-track="prog">Programming &amp; Data</button>
-      <button type="button" class="lp-filter-btn" data-track="allied">Math, Mgmt &amp; English</button>
-    </div>
-
-    <input type="text" id="catSearch" class="lp-search" placeholder="Search course code or title (e.g., CS601, Visual, Architecture, Accounting)..." />
-    <div class="lp-grid-2" id="catGrid"></div>
   </main>
 
-  <div id="lpFooterHost"></div>
+  <div data-chrome="footer"></div>
 
-  <script src="/public-chrome.js?v=11"></script>
-  <script src="/courses-meta.js?v=11"></script>
-  <script>
-    let activeTrack = 'all';
-    const grid = document.getElementById('catGrid');
-    const inp = document.getElementById('catSearch');
-    const isSignedInHint = Boolean(sessionStorage.getItem('vu_ui_session'));
+  <script src="/js/public-catalog.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
+  <script type="module">
+    const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
+    const TRACK_LABELS = {
+      arch: "Systems & Architecture",
+      prog: "Programming & Data",
+      allied: "Core & Allied Studies"
+    };
 
-    function render() {
-      const q = inp.value.trim().toLowerCase();
-      grid.innerHTML = '';
-      (window.VU_COURSES || [])
-        .filter(x => (activeTrack === 'all' || x.tr === activeTrack) && (!q || x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)))
-        .forEach(x => {
-          const card = document.createElement('div');
-          card.className = 'lp-card';
-          card.style.padding = '18px 20px';
-          const actions = isSignedInHint
-            ? `<a class="lp-open-pill" href="${x.phases}">Mind Map &rarr;</a><a class="lp-open-pill" href="${x.sources}">Videos &amp; Notes</a><a class="lp-open-pill" href="${x.exam}">Exam Bank</a>`
-            : `<a class="lp-open-pill" href="/login?next=${encodeURIComponent(x.phases)}">Enroll / Unlock &rarr;</a><a class="lp-open-pill" href="/pricing">Pricing</a>`;
-          card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+    let selectedTrack = "all";
+    let queryText = "";
+
+    const gridEl = document.getElementById("catalogGrid");
+
+    function renderCatalog() {
+      const q = queryText.trim().toLowerCase();
+      const filtered = catalog.filter((c) => {
+        if (selectedTrack !== "all" && c.track !== selectedTrack) return false;
+        if (!q) return true;
+        return (
+          c.code.toLowerCase().includes(q) ||
+          c.title.toLowerCase().includes(q) ||
+          c.instructor.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="vp-panel vp-glass" style="grid-column:1/-1;">No matching VU courses found for "<strong>${q}</strong>".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((c) => `
+        <article class="vp-course-card vp-glass">
+          <div class="vp-course-top">
+            <span class="vp-badge">${c.code} · ${c.credits} Credits</span>
+            <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">${TRACK_LABELS[c.track] || c.track}</span>
+          </div>
+          <div>
+            <h3>${c.title}</h3>
+            <div class="vp-course-meta">${c.instructor}</div>
+          </div>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-body);">${c.overview}</p>
+          <details>
+            <summary>View Midterm &amp; Final Curriculum</summary>
+            <div style="margin-top:10px;font-size:0.84rem;display:grid;gap:10px;">
               <div>
-                <div class="lp-overline" style="color:var(--accent);">${x.c}</div>
-                <strong style="font-size:1rem;">${x.t}</strong>
-                <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${x.s}</div>
+                <strong style="color:var(--ink-primary);">${c.midtermLectures}</strong>
+                <ul style="margin:4px 0 0;padding-left:18px;color:var(--ink-muted);">
+                  ${(c.midtermTopics || []).slice(0, 4).map((t) => `<li>${t}</li>`).join("")}
+                </ul>
               </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">${actions}</div>
-            </div>`;
-          grid.appendChild(card);
-        });
+              <div>
+                <strong style="color:var(--ink-primary);">${c.finalLectures}</strong>
+                <ul style="margin:4px 0 0;padding-left:18px;color:var(--ink-muted);">
+                  ${(c.finalTopics || []).slice(0, 4).map((t) => `<li>${t}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </details>
+          <div style="margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <a class="vp-btn vp-btn-primary vp-btn-sm" href="/checkout?courses=${encodeURIComponent(c.code)}">Enroll ${c.code} &rarr;</a>
+          </div>
+        </article>
+      `).join("");
     }
 
-    document.querySelectorAll('#catTabs .lp-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeTrack = btn.dataset.track;
-        document.querySelectorAll('#catTabs .lp-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        render();
+    document.querySelectorAll("#trackFilters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trackFilters button").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        selectedTrack = btn.getAttribute("data-track") || "all";
+        renderCatalog();
       });
     });
-    inp.addEventListener('input', render);
-    render();
+
+    document.getElementById("catalogSearch").addEventListener("input", (e) => {
+      queryText = e.target.value || "";
+      renderCatalog();
+    });
+
+    renderCatalog();
   </script>
 </body>
 </html>

@@ -1,0 +1,177 @@
+[
+  {
+    "term": "Abstract Data Type (ADT)",
+    "abbr": "ADT",
+    "definition": "Logical model defining operations cleanly separately from array or pointer memory storage.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Asymptotic Big-O Notation",
+    "abbr": null,
+    "definition": "Worst-case growth upper bound dropping constant factors and lower-order polynomial terms.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Doubly Linked List",
+    "abbr": null,
+    "definition": "Linked chain holding both prev and next pointers per node enabling O(1) tail deletion.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Circular Linked List & Josephus",
+    "abbr": null,
+    "definition": "Pointer chain tying tail->next to head; eliminates nodes every M steps cleanly until 1 survivor.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sentinel / Dummy Node",
+    "abbr": null,
+    "definition": "Dedicated empty guard node at list head/tail simplifying insertion and deletion boundary logic.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Last-In, First-Out Stack (LIFO)",
+    "abbr": "LIFO",
+    "definition": "Linear ADT performing O(1) push and pop strictly at the top end.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "First-In, First-Out Queue (FIFO)",
+    "abbr": "FIFO",
+    "definition": "Linear ADT inserting at rear and dequeuing oldest element from front in O(1).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Postfix / Reverse Polish Notation (RPN)",
+    "abbr": "RPN",
+    "definition": "Parenthesis-free arithmetic placing operators right after operands for single-pass stack evaluation.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Double-Ended Queue (Deque)",
+    "abbr": "Deque",
+    "definition": "Generalized queue permitting O(1) insertion and removal at both front and rear ends.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Breadth-First Search (BFS)",
+    "abbr": "BFS",
+    "definition": "Level-by-level tree/graph traversal driven by a FIFO Queue.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Depth-First Search (DFS)",
+    "abbr": "DFS",
+    "definition": "Branch-deep traversal (Preorder, Inorder, Postorder) driven by Recursion or an explicit LIFO Stack.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Binary Search Tree (BST)",
+    "abbr": "BST",
+    "definition": "Binary tree preserving Left < Root < Right ordering so Inorder traversal yields ascending keys.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Threaded Binary Tree",
+    "abbr": null,
+    "definition": "Binary tree reusing its N + 1 empty NULL pointers as Inorder predecessor/successor threads.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Huffman Prefix Tree",
+    "abbr": null,
+    "definition": "Greedy variable-length compression tree placing every symbol strictly at leaves for unambiguous decoding.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "AVL Self-Balancing Tree (AVL)",
+    "abbr": "AVL",
+    "definition": "Height-balanced BST keeping |Height(L) - Height(R)| <= 1 via LL, RR, LR, RL rotations.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Binary Min/Max Heap",
+    "abbr": null,
+    "definition": "Complete tree stored in 1-based array (2i, 2i+1) giving O(1) extremum peek and O(n) Floyd buildHeap.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Disjoint Sets (Union-Find)",
+    "abbr": null,
+    "definition": "Equivalence partition structure combining Union-by-Rank with Path Compression for O(alpha(n)) speed.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Skip List",
+    "abbr": null,
+    "definition": "Multi-level probabilistic sorted linked list achieving O(log n) expected search/insert/delete.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Load Factor (lambda)",
+    "abbr": null,
+    "definition": "Hash occupancy ratio N / M kept <= 0.5 in Open Addressing (Quadratic Probing) and <= 1.0 in Chaining.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Primary & Secondary Clustering",
+    "abbr": null,
+    "definition": "Linear probing contiguous runs (Primary) vs shared-initial-hash probe chains in Quadratic Probing (Secondary).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Double Hashing",
+    "abbr": null,
+    "definition": "Open addressing using non-zero second hash h2(k) = R - (k mod R) to eliminate clustering.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Lazy Deletion (Tombstone)",
+    "abbr": null,
+    "definition": "Marking removed Open Addressing slots DELETED rather than EMPTY so downstream probe lookups survive.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Minimum Spanning Tree (MST)",
+    "abbr": "MST",
+    "definition": "Connected acyclic graph edge subset linking all vertices at minimum total edge weight (Kruskal / Prim).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Stable & In-Place Sorting",
+    "abbr": null,
+    "definition": "Stable preserves relative order of duplicate keys; In-Place sorts with O(1) or O(log n) extra memory.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Median-of-Three Quick Sort",
+    "abbr": null,
+    "definition": "Selecting median of {left, center, right} as pivot to avoid O(n^2) sorted-input degeneration.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

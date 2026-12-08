@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Computing Foundations, Binary Search & Boolean Gates",
+        "lectureRange": "Topics 1–15",
+        "phaseId": 1,
+        "goals": [
+          "Contrast Linear Search O(n) vs Binary Search O(log n) sorted speed.",
+          "Build Truth Tables for AND, OR, NOT, XOR and understand 1-bit Flip-Flop storage."
+        ],
+        "checkpoint": "Trace Binary Search midpoint probes across a 16-word list."
+      },
+      {
+        "week": 2,
+        "title": "Hexadecimal, Mass Storage (HDD/SSD), Signed Ints & Floating-Point",
+        "lectureRange": "Topics 16–40",
+        "phaseId": 1,
+        "goals": [
+          "Convert Binary <-> Hexadecimal (4 bits/nibble) and encode integers in 2s Complement & Excess Notation.",
+          "Trace Sign-Exponent-Mantissa Floating-Point and Lossless vs Lossy Compression (Huffman/RLE/JPEG)."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and binary/compression numericals."
+      },
+      {
+        "week": 3,
+        "title": "CPU Architecture, Machine Cycle, Pipelining & DMA I/O",
+        "lectureRange": "Topics 41–58",
+        "phaseId": 2,
+        "goals": [
+          "Trace Program Counter (PC), Instruction Register (IR), and Fetch-Decode-Execute steps.",
+          "Compare Direct Memory Access (DMA) transfers, Pipelining, and RISC vs CISC tradeoffs."
+        ],
+        "checkpoint": "Explain how Program Counter increments automatically during Fetch."
+      },
+      {
+        "week": 4,
+        "title": "Operating Systems: Booting, Processes, Semaphores & Deadlocks",
+        "lectureRange": "Topics 59–78",
+        "phaseId": 2,
+        "goals": [
+          "Trace power-on Bootstrapping from ROM/BIOS into Boot Loader and OS Kernel.",
+          "Spot Critical Section Races fixed by Semaphores and the 4 Deadlock conditions."
+        ],
+        "checkpoint": "Complete Phase 2 25-MCQ drill and CPU/OS worked traces."
+      },
+      {
+        "week": 5,
+        "title": "Computer Networks: Topologies, Hardware & CSMA Protocols",
+        "lectureRange": "Topics 79–92",
+        "phaseId": 3,
+        "goals": [
+          "Compare Bus, Star, Ring, Mesh topologies and Repeater/Bridge/Switch/Router layers.",
+          "Contrast Ethernet CSMA/CD collision detection against Wi-Fi CSMA/CA collision avoidance."
+        ],
+        "checkpoint": "Identify why Switches isolate collision domains while Routers isolate broadcast networks."
+      },
+      {
+        "week": 6,
+        "title": "TCP/IP Stack, Internet Addressing (DNS/IP) & Cybersecurity",
+        "lectureRange": "Topics 93–108",
+        "phaseId": 3,
+        "goals": [
+          "Trace TCP reliable stream vs UDP fast datagrams, IPv4 vs 128-bit IPv6, and DNS resolution.",
+          "Contrast Symmetric (AES) vs Asymmetric Public-Key (RSA) cryptography & Phishing/Malware defenses."
+        ],
+        "checkpoint": "Complete Phase 3 25-MCQ drill and Network/Security worked solutions."
+      },
+      {
+        "week": 7,
+        "title": "Midterm Synthesis: Bits, Machine Cycle & Internet Protocols",
+        "lectureRange": "Midterm Consolidation",
+        "phaseId": 3,
+        "goals": [
+          "Unify binary storage, Fetch-Decode-Execute, OS Deadlocks, and TCP/IP security.",
+          "Verify all uncommon acronym expansions (`DMA`, `RISC`, `CISC`, `BIOS`, `RSA`)."
+        ],
+        "checkpoint": "Score >= 85% across Midterm Phases 1–3."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Simulation & Timed Portal Assessment",
+        "lectureRange": "Midterm Exam Review",
+        "phaseId": 3,
+        "goals": [
+          "Run timed Midterm Exam Portal tests across both Topic Sequence and Random modes.",
+          "Confirm readiness across Phases 1–3."
+        ],
+        "checkpoint": "Phases 1–3 ticked complete."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Algorithms, Polya Problem Solving & Pseudocode Primitives",
+        "lectureRange": "Topics 109–135",
+        "phaseId": 4,
+        "goals": [
+          "Verify precision, finiteness, and unambiguous steps defining an Algorithm.",
+          "Trace Sequential & Binary Search pseudocode loops and Termination conditions."
+        ],
+        "checkpoint": "Spot missing termination updates causing infinite `while` loops."
+      },
+      {
+        "week": 10,
+        "title": "Iterative vs Recursive Algorithms & Complexity / Halting Problem",
+        "lectureRange": "Topics 136–165",
+        "phaseId": 4,
+        "goals": [
+          "Trace Insertion Sort vs Selection Sort passes and Recursive Binary Search.",
+          "Classify P vs NP tractability and understand Turing’s undecidable Halting Problem."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and Algorithm/Complexity traces."
+      },
+      {
+        "week": 11,
+        "title": "Programming Languages: Machine to High-Level & Paradigms",
+        "lectureRange": "Topics 166–188",
+        "phaseId": 5,
+        "goals": [
+          "Compare Compilers vs Interpreters and Imperative, OOP, Declarative (Prolog), & Functional paradigms.",
+          "Understand Parsing tokens, Parse Trees, and Variable Binding / Data Types."
+        ],
+        "checkpoint": "Match SQL & Prolog to Declarative programming cleanly."
+      },
+      {
+        "week": 12,
+        "title": "Software Engineering (SDLC), Agile, Coupling/Cohesion & Testing",
+        "lectureRange": "Topics 189–208",
+        "phaseId": 5,
+        "goals": [
+          "Contrast Waterfall vs Agile Iterative sprints and High Cohesion / Low Coupling design.",
+          "Differentiate Glass-Box (White-Box) path coverage vs Black-Box boundary testing."
+        ],
+        "checkpoint": "Explain why good design targets HIGH Cohesion + LOW Coupling."
+      },
+      {
+        "week": 13,
+        "title": "Data Abstractions, Relational Databases (SQL) & AI / Ethics",
+        "lectureRange": "Topics 209–234",
+        "phaseId": 5,
+        "goals": [
+          "Compare Stacks, Queues, Trees, and Relational Select/Project/Join SQL queries.",
+          "Explain Turing Test, Heuristic State-Space Search, Artificial Neural Networks, and Digital Privacy Ethics."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ drill and SDLC/DB/AI worked problems."
+      },
+      {
+        "week": 14,
+        "title": "Full-Term Computing Concepts Synthesis",
+        "lectureRange": "Final Synthesis",
+        "phaseId": 5,
+        "goals": [
+          "Review connections from Bits & CPU -> Networks -> Algorithms -> Software -> Databases & AI.",
+          "Practice full mixed topic & random exam sessions."
+        ],
+        "checkpoint": "Score >= 90% on Phase 4 & 5 drills."
+      },
+      {
+        "week": 15,
+        "title": "Timed Full-Term Portal Simulation (1–50 min)",
+        "lectureRange": "Exam Readiness",
+        "phaseId": 5,
+        "goals": [
+          "Run timed Final Term simulations calibrating speed on multi-concept MCQs.",
+          "Review every subjective framework answer thoroughly."
+        ],
+        "checkpoint": "Sustained >= 85% Final accuracy."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Mastery Sign-Off",
+        "lectureRange": "Course Complete",
+        "phaseId": 5,
+        "goals": [
+          "Final check of Binary/Floating-Point, TCP/UDP, Halting Problem, Cohesion/Coupling, and SQL/AI.",
+          "Tick all 5 CS101 phases complete."
+        ],
+        "checkpoint": "All 5 CS101 phases verified complete."
+      }
+    ]
+  }
+}

@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs304-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "OOP Foundations",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "How does Object-Oriented Programming (OOP) eliminate global data vulnerability seen in procedural C programs?",
+    "o": [
+      "By encapsulating private data and public methods together inside class boundaries with controlled access",
+      "By placing every variable in global heap memory",
+      "By forbidding loops and branches",
+      "By converting all arrays into text strings"
+    ],
+    "a": 0,
+    "e": "Encapsulation hides private state inside objects so external code interacts strictly through validated public member methods."
+  },
+  {
+    "id": "cs304-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Class vs Struct Access",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "If no access specifier (`public`, `private`, `protected`) is written at the top of a C++ `class` versus a `struct`, what defaults apply?",
+    "o": [
+      "Both default to `public`",
+      "`class` defaults to `private`; `struct` defaults to `public`",
+      "`class` defaults to `protected`; `struct` defaults to `private`",
+      "Both fail compilation"
+    ],
+    "a": 1,
+    "e": "In C++, the sole syntactic difference between `class` and `struct` is default access/inheritance: `private` for `class`, `public` for `struct`."
+  },
+  {
+    "id": "cs304-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Abstraction vs Encapsulation",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Distinguish Abstraction from Information Hiding in an Abstract Data Type (ADT) such as `Stack`:",
+    "o": [
+      "Abstraction drops all member functions",
+      "Both delete constructors",
+      "Abstraction exposes essential operations (`push/pop`) while hiding irrelevant noise; Information Hiding conceals internal array/linked-node representation via `private`",
+      "Information Hiding forces all variables `public`"
+    ],
+    "a": 2,
+    "e": "Abstraction focuses on WHAT essential behaviors an object offers, whereas Information Hiding locks HOW they work internally behind `private`."
+  },
+  {
+    "id": "cs304-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Generalization & Specialization",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which Object-Oriented modeling relationship correctly connects `Person` (general concept) and `Student` (specialized role)?",
+    "o": [
+      "Composition (`Has-a`)",
+      "Static Polymorphism",
+      "Friend Asymmetry (`Uses-a`)",
+      "Generalization / Inheritance (`Is-a`)"
+    ],
+    "a": 3,
+    "e": "Every `Student` IS-A `Person`, sharing common person attributes while adding student-specific fields like RollNo and CGPA."
+  },
+  {
+    "id": "cs304-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Constructor Rules",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why does writing `void Student() { roll = 0; }` inside `class Student` fail to behave as a C++ Constructor?",
+    "o": [
+      "Constructors MUST have NO return type (not even `void`)—adding `void` turns it into an ordinary member method",
+      "Constructors must be marked `static`",
+      "Constructors require 3 arguments minimum",
+      "Constructors cannot initialize integers"
+    ],
+    "a": 0,
+    "e": "A C++ constructor bears the exact class name and forbids any return type—even `void` changes its grammar to a normal method."
+  },
+  {
+    "id": "cs304-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Default Constructor Suppression",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Suppose `class Box` defines ONLY `Box(int w)` (no zero-argument constructor). What happens when `main()` executes `Box b;`?",
+    "o": [
+      "Compiler still generates a free Default Constructor automatically",
+      "Compilation FAILS because declaring ANY explicit constructor suppresses automatic synthesis of the default constructor",
+      "`b` initializes `w` to 999",
+      "`b` turns into a pointer"
+    ],
+    "a": 1,
+    "e": "Once you declare any constructor, C++ suppresses the implicit zero-argument constructor—write `Box() = default;` or default parameter `Box(int w = 0)`."
+  },
+  {
+    "id": "cs304-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Copy Constructor Signature",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why MUST a C++ Copy Constructor take its parameter by `const` Reference (`Box(const Box& other)`) rather than by value (`Box(Box other)`)?",
+    "o": [
+      "Passing by value runs faster",
+      "References occupy zero bytes forever",
+      "Passing by value would copy `other`, invoking the Copy Constructor recursively in an infinite loop (`compile error`)",
+      "C++ forbids `const` parameters"
+    ],
+    "a": 2,
+    "e": "Call-by-value copies its argument using the Copy Constructor itself—making `Box(Box other)` infinitely self-recursive and illegal."
+  },
+  {
+    "id": "cs304-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Copy Constructor vs Assignment",
+    "topicOrder": 8,
+    "questionType": "trace",
+    "q": "Given `Student a(\"Ali\");`, which statement invokes the **Copy Constructor** vs the **Copy Assignment Operator (`operator=`)**?",
+    "o": [
+      "`Student b = a;` calls `operator=`; `b = a;` calls Copy Constructor",
+      "Neither runs any constructor",
+      "Both invoke Default Constructor only",
+      "`Student b = a;` calls **Copy Constructor** (creating new `b`); `Student c; c = a;` calls **`operator=`** on existing `c`"
+    ],
+    "a": 3,
+    "e": "Initialization syntax (`Student b = a;`) constructs brand-new memory via Copy Constructor; assigning into already-built `c` (`c = a;`) calls `operator=`."
+  },
+  {
+    "id": "cs304-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Shallow vs Deep Copy",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Class `Text` stores `char* buf = new char[50];` and uses the compiler-generated default Copy Constructor. If `Text b = a;`, what crash occurs at scope exit?",
+    "o": [
+      "Shallow Copy copies the raw `buf` address so BOTH `~a()` and `~b()` execute `delete[]` on the exact same heap address (Double-Free corruption!)",
+      "Infinite loop in `new`",
+      "Memory leaks silently without deleting anything",
+      "`const` prevents destruction"
+    ],
+    "a": 0,
+    "e": "Member-wise Shallow Copy leaves both objects pointing at one shared buffer—destroying the second object corrupts/crashes via double `delete[]`."
+  },
+  {
+    "id": "cs304-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Destructor Rules",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which statement accurately summarizes C++ Destructor (`~ClassName`) restrictions?",
+    "o": [
+      "Destructors take 1 `int` parameter and can be overloaded",
+      "Destructors take ZERO parameters, have NO return type, and CANNOT be overloaded (at most one per class)",
+      "Destructors run before constructors",
+      "Destructors must return `bool`"
+    ],
+    "a": 1,
+    "e": "Each class has at most ONE destructor (`~T()`) accepting zero arguments and zero return type."
+  },
+  {
+    "id": "cs304-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Destruction Order LIFO",
+    "topicOrder": 11,
+    "questionType": "trace",
+    "q": "Objects are created inside `main()` in order: `T a(1); { T b(2); T c(3); } T d(4);`. In what exact order do their Destructors execute?",
+    "o": [
+      "`~a -> ~b -> ~c -> ~d`",
+      "`~b -> ~c -> ~a -> ~d`",
+      "`~c -> ~b -> ~d -> ~a` (inner scope unwinds `c` then `b` in LIFO, then `d` then `a` at outer exit)",
+      "`~d -> ~c -> ~b -> ~a`"
+    ],
+    "a": 2,
+    "e": "Automatic stack objects destroy in reverse order within their enclosing scope: inner `{b, c}` unwinds `~c, ~b`, then `d` constructs, and outer exit runs `~d, ~a`."
+  },
+  {
+    "id": "cs304-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Static Local Object Lifetime",
+    "topicOrder": 12,
+    "questionType": "trace",
+    "q": "Inside `void f() { static Logger log; }` called 3 times from `main()`, how many times do `Logger()` and `~Logger()` execute?",
+    "o": [
+      "Constructed 3 times, destroyed 3 times",
+      "Destroyed before `f()` returns first time",
+      "Constructed 0 times",
+      "Constructed ONCE on the first call to `f()`, and destroyed ONCE when `main()` exits program termination"
+    ],
+    "a": 3,
+    "e": "`static` local objects persist across function calls for the rest of program execution, constructing once on first entry and destructing at exit."
+  },
+  {
+    "id": "cs304-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Inline vs Outline Methods",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What happens automatically when a member function body is defined directly INSIDE the `class { ... }` declaration block?",
+    "o": [
+      "It acts as an implicit `inline` request to the compiler (whereas `Class::fn()` outside requires explicit `inline` if desired)",
+      "It becomes `static` automatically",
+      "It becomes `private` even inside `public:`",
+      "It disables constructors"
+    ],
+    "a": 0,
+    "e": "Functions defined right inside the class body are treated implicitly as `inline` candidates, avoiding call overhead for trivial getters/setters."
+  },
+  {
+    "id": "cs304-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Explicit Conversion Constructors",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why does marking a single-argument constructor `explicit Array(int size);` prevent accidental bugs in `void print(Array a); print(5);`?",
+    "o": [
+      "`explicit` forbids calling `Array(5)` completely",
+      "`explicit` blocks implicit single-arg conversion from `int 5` into temporary `Array(5)` while still allowing explicit `Array x(5);`",
+      "`explicit` makes `size` constant",
+      "`explicit` turns constructors virtual"
+    ],
+    "a": 1,
+    "e": "`explicit` disables unintended silent type conversions like passing an integer `5` where an `Array` parameter is expected."
+  },
+  {
+    "id": "cs304-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Array of Objects Initialization",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "If `Student` has ONLY constructor `Student(int id, string name)` (with NO default/zero-arg form), what occurs on `Student roster[10];`?",
+    "o": [
+      "All 10 initialize to 0 and empty string",
+      "Runtime null crash",
+      "Compilation error unless `Student()` default constructor exists OR braced list `Student roster[2] = {Student(1,\"A\"), Student(2,\"B\")}` is supplied",
+      "Constructs 1 object only"
+    ],
+    "a": 2,
+    "e": "Default-initializing an array `T arr[N];` invokes the zero-arg constructor `N` times—failing compile if none exists."
+  },
+  {
+    "id": "cs304-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Message Passing in OOP",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In Object-Oriented Modeling terminology, how does an object request service from another object (`acc.withdraw(500)`)?",
+    "o": [
+      "Direct memory pointer overwrite",
+      "Modifying `struct` offsets manually",
+      "Deleting encapsulation",
+      "Message Passing (invoking a public method on the receiver object)"
+    ],
+    "a": 3,
+    "e": "Objects collaborate via Message Passing—sending method calls (`withdraw(500)`) without reaching into hidden `private` internals."
+  },
+  {
+    "id": "cs304-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Overloaded Constructor Ambiguity",
+    "topicOrder": 17,
+    "questionType": "trace",
+    "q": "Class `Timer` defines BOTH `Timer() {}` and `Timer(int s = 0) {}`. What happens when declaring `Timer t;`?",
+    "o": [
+      "Compilation ERROR: Ambiguous overloaded constructor call (both match 0 arguments!)",
+      "Calls `Timer(int s = 0)` cleanly",
+      "Calls `Timer()` cleanly",
+      "Calls both in sequence"
+    ],
+    "a": 0,
+    "e": "A constructor whose parameters ALL carry defaults acts as a default constructor, colliding ambiguously with an explicit zero-arg `Timer()`."
+  },
+  {
+    "id": "cs304-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Pass by Value vs Const Reference",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why should read-only functions accept large objects as `const Matrix& m` instead of `Matrix m`?",
+    "o": [
+      "References force Deep Copy twice",
+      "By-value copies every byte via Copy Constructor and later destroys the temp copy; `const Matrix&` passes zero-copy alias while blocking accidental mutation",
+      "By-value modifies original caller object",
+      "`const&` creates a new heap array"
+    ],
+    "a": 1,
+    "e": "`const T&` combines pointer-level zero-copy speed with compiler-checked immutability."
+  },
+  {
+    "id": "cs304-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Mutators & Invariants",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why do classes prefer `private int age;` paired with `setAge(int a)` instead of making `age` a `public` field?",
+    "o": [
+      "Private variables take fewer bytes in RAM",
+      "Public variables cannot hold integers",
+      "Mutators enforce validation rules (e.g., rejecting `a < 0`) so objects can never enter invalid state",
+      "Mutators disable constructors"
+    ],
+    "a": 2,
+    "e": "Getters and validating Setters guard class invariants cleanly and decouple internal field storage from public callers."
+  },
+  {
+    "id": "cs304-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Copy Constructor Heap Check",
+    "topicOrder": 20,
+    "questionType": "trace",
+    "q": "When passing object `vec` by value (`void inspect(Vector v); inspect(myVec);`) and returning from `inspect`, how many times do Copy Constructor and `~Vector()` fire for parameter `v`?",
+    "o": [
+      "0 Copy Ctors, 0 Dtors",
+      "1 Default Ctor, 2 Dtors",
+      "2 Copy Ctors, 0 Dtors",
+      "1 Copy Constructor on call entry (creating local `v`) + 1 Destructor on `inspect()` exit"
+    ],
+    "a": 3,
+    "e": "Passing by value constructs the parameter copy via Copy Constructor before entry and destroys it via `~Vector()` when returning."
+  },
+  {
+    "id": "cs304-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Header Guard Best Practice",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why should every C++ class header file (`Student.h`) wrap its definition inside `#ifndef STUDENT_H ... #define STUDENT_H ... #endif`?",
+    "o": [
+      "To prevent multiple-inclusion redefinition compiler errors when two `.cpp`/`.h` files include `Student.h`",
+      "To encrypt source code",
+      "To force dynamic linking",
+      "To bypass constructors"
+    ],
+    "a": 0,
+    "e": "Include guards guarantee the preprocessor inserts `class Student` at most once per translation unit."
+  },
+  {
+    "id": "cs304-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "State Separation",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In C++ Object-Oriented Modeling, which concept represents `attributes + current values` (state), `operations` (behavior), and unique `identity`?",
+    "o": [
+      "Namespace only",
+      "Object (concrete runtime instance of a Class blueprint)",
+      "Preprocessor Macro",
+      "Linker Map"
+    ],
+    "a": 1,
+    "e": "Every Object combines distinct Identity (memory address/handle), State (member values), and Behavior (class member methods)."
+  },
+  {
+    "id": "cs304-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Default Constructor Rule",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What initializes a `private int count;` data member if a class uses the compiler-synthesized implicit Default Constructor without specifying `: count(0)`?",
+    "o": [
+      "Always guaranteed zero",
+      "Negative one",
+      "Uninitialized indeterminate garbage value for primitive local objects (until explicitly initialized!)",
+      "NULL pointer"
+    ],
+    "a": 2,
+    "e": "Compiler-generated default constructors leave uninitialized primitive fields (`int`, `double`, raw pointers) containing indeterminate stack/heap bits."
+  },
+  {
+    "id": "cs304-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Delegation vs Separation",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "When defining class methods outside `class Student` in `Student.cpp`, which operator connects `setId` cleanly to its class scope?",
+    "o": [
+      "Arrow operator `->`",
+      "Ternary `?:`",
+      "Bitwise OR `|`",
+      "Scope Resolution operator `Student::setId(int id)`"
+    ],
+    "a": 3,
+    "e": "Class-qualified definition `void Student::setId(int id)` tells the compiler `setId` belongs to `Student` rather than a free global function."
+  },
+  {
+    "id": "cs304-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Abstract Data Type Separation",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Suppose `Queue` changes internally from a fixed circular array to a dynamic linked list while keeping `enqueue()` and `dequeue()` signatures identical. Which OOP benefit prevents rewriting caller files?",
+    "o": [
+      "Interface-Implementation Separation (Information Hiding)",
+      "Multiple Diamond Inheritance",
+      "Operator Precedence Override",
+      "Global Variables"
+    ],
+    "a": 0,
+    "e": "Decoupling private storage from public interface lets developers swap internal algorithms freely without breaking client callers."
+  },
+  {
+    "id": "cs304-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "this Pointer Type",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Inside a non-`const` member function of `class Account`, what is the exact data type of implicit pointer `this`?",
+    "o": [
+      "`Account*` (modifiable pointer address)",
+      "`Account* const` (constant pointer—cannot rebind `this = other;`—pointing to modifiable object)",
+      "`const Account* const`",
+      "`void*` untyped pointer"
+    ],
+    "a": 1,
+    "e": "Inside regular methods `this` is `Account* const` (cannot point elsewhere); inside `const` methods it becomes `const Account* const`."
+  },
+  {
+    "id": "cs304-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Method Chaining with *this",
+    "topicOrder": 2,
+    "questionType": "trace",
+    "q": "How does `Builder& setA(int x)` enable fluent method chaining like `obj.setA(5).setB(10);`?",
+    "o": [
+      "Returns `void`",
+      "Returns a copied temporary object by value",
+      "Assigns `a = x;` and returns **`*this` by Reference (`Builder&`)** so the next dot call mutates the SAME object",
+      "Uses `static` pointer"
+    ],
+    "a": 2,
+    "e": "Returning `*this` by `Builder&` yields the original object lvalue so `.setB(10)` modifies `obj` directly rather than a discarded copy."
+  },
+  {
+    "id": "cs304-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "const Data Member Init",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which syntax MUST be used to initialize a `const int id;` or reference `int& ref;` data member inside a class constructor?",
+    "o": [
+      "Assignment inside constructor body `{ id = x; }`",
+      "Inside destructor `~Student()`",
+      "Using `static` keyword inside body",
+      "Member Initialization List before `{`: `Student(int x, int& r) : id(x), ref(r) {}`"
+    ],
+    "a": 3,
+    "e": "`const` variables and `&` references cannot be reassigned after birth—they MUST initialize via the Member Initialization List before constructor body entry."
+  },
+  {
+    "id": "cs304-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "const Object & Method Permissions",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Given `const Book b(\"C++\", 500);`, which member function call will the C++ compiler PERMIT on `b`?",
+    "o": [
+      "`b.getTitle();` ONLY if declared `string getTitle() const;`",
+      "`b.setPrice(600);` (non-const)",
+      "Any non-const getter that happens not to write fields",
+      "None—`const` objects call nothing"
+    ],
+    "a": 0,
+    "e": "The compiler strictly blocks ANY non-`const` method on a `const` object regardless of whether its body mutates fields—only `const`-qualified methods run!"
+  },
+  {
+    "id": "cs304-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Member Initialization List Order",
+    "topicOrder": 5,
+    "questionType": "trace",
+    "q": "In `class Pair { int a, b; public: Pair(int v) : b(v), a(b + 1) {} };`, what subtle trap corrupts `a`?",
+    "o": [
+      "Syntax error—cannot use `+ 1`",
+      "Members initialize strictly in **Class Declaration Order** (`a` FIRST, then `b`), so `a` reads UNINITIALIZED garbage `b` before `b` gets `v`!",
+      "Both equal `v`",
+      "`b` initializes first as written in `: b(v), a(b+1)`"
+    ],
+    "a": 1,
+    "e": "C++ ignores the order written in the `: ...` init list and always initializes members top-to-bottom as declared inside `class { ... }` (`a` before `b`)."
+  },
+  {
+    "id": "cs304-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "static Data Member Definition",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Where MUST a non-`const` `static int totalStudents;` declared inside `class Student` allocate storage and receive its initial value?",
+    "o": [
+      "Inside constructor `Student()`",
+      "Inside destructor",
+      "Outside the class in one `.cpp` file using scope resolution: `int Student::totalStudents = 0;`",
+      "Automatically zeroed inside every object instance"
+    ],
+    "a": 2,
+    "e": "Declaring `static` inside `class` only announces it; memory is allocated once via out-of-line definition `int Student::totalStudents = 0;`."
+  },
+  {
+    "id": "cs304-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "static Member Function Limit",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why does calling `Student::getCount()` inside a `static` function fail if it attempts to read `this->cgpa` or `cgpa`?",
+    "o": [
+      "`cgpa` must be `double`",
+      "`getCount()` cannot return `int`",
+      "Static functions run after exit",
+      "`static` member functions belong to the class as a whole and receive **NO `this` pointer**, so they cannot access per-object non-static members"
+    ],
+    "a": 3,
+    "e": "Because `Student::getCount()` can run even when zero `Student` objects exist, it has no `this` pointer and can only touch `static` members or parameters."
+  },
+  {
+    "id": "cs304-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "mutable Keyword",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which C++ keyword allows a single internal cache counter (`int accessCount;`) to increment cleanly inside a `const` member function?",
+    "o": [
+      "`mutable`",
+      "`volatile`",
+      "`static`",
+      "`friend`"
+    ],
+    "a": 0,
+    "e": "`mutable` marks an implementation-detail member (e.g., cache hit count or mutex) modifiable even through `const` methods on `const` objects."
+  },
+  {
+    "id": "cs304-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "new vs malloc",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Compare C++ `new Student(\"Sana\")` against C `malloc(sizeof(Student))`:",
+    "o": [
+      "Identical memory behavior",
+      "`new` is type-safe, auto-computes byte size, AND automatically invokes `Student` constructor (unlike raw uninitialized bytes from `malloc`)",
+      "`malloc` calls constructors faster",
+      "`new` returns `void*` requiring cast"
+    ],
+    "a": 1,
+    "e": "Unlike `malloc()`, `new` allocates raw space AND runs object initialization via constructors (and `delete` triggers destructors before freeing)."
+  },
+  {
+    "id": "cs304-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "new[] & delete[] Pairing",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "After allocating `Box* list = new Box[20];`, what error occurs if you release it with `delete list;` (omitting `[]`)?",
+    "o": [
+      "Frees all 20 safely",
+      "Calls Copy Constructor 20 times",
+      "Undefined behavior—only `list[0]` runs `~Box()` (or heap corrupts), leaking destructors for `list[1..19]`; MUST use `delete[] list;`",
+      "Deletes `nullptr` gracefully"
+    ],
+    "a": 2,
+    "e": "Array allocation `new T[N]` MUST always pair with `delete[] ptr` so C++ calls the destructor on all `N` elements cleanly."
+  },
+  {
+    "id": "cs304-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Composition vs Aggregation",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Compare Composition (`class Car { Engine e; };`) vs Aggregation (`class Dept { Teacher* t; };`) when the Master object (`Car`/`Dept`) is destroyed:",
+    "o": [
+      "Both delete their sub-objects automatically",
+      "Composition requires pointers only",
+      "Aggregation owns stronger lifetime than Composition",
+      "In Composition, destroying `Car` automatically destroys its owned `Engine e`; in Aggregation, external `Teacher` outlives `Dept`"
+    ],
+    "a": 3,
+    "e": "Composition represents exclusive lifecycle ownership (part dies with whole); Aggregation merely references independent external peers."
+  },
+  {
+    "id": "cs304-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Composition Construction Sequence",
+    "topicOrder": 12,
+    "questionType": "trace",
+    "q": "`class CPU` is a value member inside `class Laptop`. When instantiating `Laptop pc;`, in what order do constructors and destructors execute?",
+    "o": [
+      "`CPU()` (member first) -> `Laptop()` -> `~Laptop()` (parent body first) -> `~CPU()` (member last)",
+      "`Laptop()` -> `CPU()` -> `~Laptop()` -> `~CPU()`",
+      "`Laptop()` -> `CPU()` -> `~CPU()` -> `~Laptop()`",
+      "`CPU()` twice"
+    ],
+    "a": 0,
+    "e": "Embedded parts must be ready BEFORE parent constructor body uses them (`CPU -> Laptop`), and tear down AFTER parent finishes (`~Laptop -> ~CPU`)."
+  },
+  {
+    "id": "cs304-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Composition Arguments",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "If composed member `Engine eng;` inside `Car` ONLY has constructor `Engine(int hp)` (no default constructor), how MUST `Car` construct `eng`?",
+    "o": [
+      "Call `eng = Engine(hp);` inside `Car` body `{}`",
+      "Pass arguments directly in `Car` Member Initialization List: `Car(int h) : eng(h) {}`",
+      "Mark `eng` `static`",
+      "Cannot compose `Engine`"
+    ],
+    "a": 1,
+    "e": "C++ constructs `eng` before entering `Car`’s `{}` body—requiring `: eng(h)` in the Member Initialization List."
+  },
+  {
+    "id": "cs304-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "friend Function Access",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why does declaring `friend void display(const Box& b);` inside `class Box` NOT take a `this` pointer inside `display`?",
+    "o": [
+      "`friend` disables private fields everywhere",
+      "`friend` functions automatically turn `static` inside class",
+      "`display` is a regular non-member free function granted access to `Box` private fields via `b` parameter—NOT a member of `Box`",
+      "All arguments vanish"
+    ],
+    "a": 2,
+    "e": "A `friend` declaration simply grants privilege to an external non-member function; callers invoke `display(box)` directly without `box.display()`."
+  },
+  {
+    "id": "cs304-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Friendship Asymmetry",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Class `Audit` is declared `friend class Audit;` inside `class Bank`. If `Bank` tries to read a `private` field inside `Audit`, what happens?",
+    "o": [
+      "Succeeds because friendship is mutual",
+      "Fails only on `const` fields",
+      "Runs at runtime only",
+      "Compilation ERROR—Friendship is ONE-WAY (NOT symmetric): `Bank` trusts `Audit`, NOT vice-versa!"
+    ],
+    "a": 3,
+    "e": "Friendship is explicitly granted, never symmetric—unless `Audit` also declares `friend class Bank;`, `Bank` has zero special access to `Audit`."
+  },
+  {
+    "id": "cs304-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Friendship Non-Transitivity",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Class `A` declares `friend class B;`, and class `B` declares `friend class C;`. Can `C` read `private` data inside `A`?",
+    "o": [
+      "NO—Friendship is NOT Transitive (`A->B` and `B->C` grants zero access from `C` into `A`)",
+      "Yes, always transitive",
+      "Yes, if `A` uses `const`",
+      "Only in global functions"
+    ],
+    "a": 0,
+    "e": "Friendship never chains transitively (\"a friend of my friend is NOT automatically my friend\" in C++)."
+  },
+  {
+    "id": "cs304-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Friendship Non-Inheritance",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "If `friend class Helper;` sits inside `class Base`, and `class SubHelper : public Helper`, can `SubHelper` access `Base` private variables?",
+    "o": [
+      "Yes—friendship inherits down subclasses automatically",
+      "NO—Friendship is NOT Inherited (`SubHelper` must be explicitly befriended by `Base` if needed)",
+      "Yes, under `public` inheritance",
+      "Only for static fields"
+    ],
+    "a": 1,
+    "e": "Derived classes do NOT inherit `friend` privileges granted to their Base class (and derived `Derived` classes do NOT inherit `Base`’s friends)."
+  },
+  {
+    "id": "cs304-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dangling Pointer Fix",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "After executing `delete ptr;`, why is setting `ptr = nullptr;` immediately recommended?",
+    "o": [
+      "Reclaims extra RAM twice",
+      "Prevents destructors running",
+      "Eliminates Dangling Pointer risks—calling `delete nullptr;` later is harmlessly ignored instead of corrupting heap memory",
+      "Converts heap pointer to stack"
+    ],
+    "a": 2,
+    "e": "Zeroing freed pointers (`ptr = nullptr`) turns accidental double-deletes into guaranteed safe no-ops and prevents reading freed memory."
+  },
+  {
+    "id": "cs304-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "sizeof Empty & Static Class",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "If `class Metric { int x; static int count; public: void fn(); };` where `sizeof(int) = 4`, what does `sizeof(Metric)` measure on a standard platform?",
+    "o": [
+      "`8` bytes (`x` + `count`)",
+      "`0` bytes",
+      "`12` bytes",
+      "`4` bytes (instance `x` ONLY—`static` data lives in global class segment and normal methods take zero per-object bytes!)"
+    ],
+    "a": 3,
+    "e": "`static` variables and non-virtual member functions are NOT stored inside each object instance, so `sizeof(Metric)` counts only non-static `int x` (`4` bytes)."
+  },
+  {
+    "id": "cs304-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Constant Object Construction",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why can a Constructor STILL assign non-`const` fields inside a `const Student s(\"Zain\", 101);` object even though `s` is `const`?",
+    "o": [
+      "`const`-ness activates ONLY AFTER the object’s constructor completes—during construction, fields are still unsealed",
+      "Constructors skip type checks permanently",
+      "Strings ignore `const`",
+      "Destructors override `const`"
+    ],
+    "a": 0,
+    "e": "In C++, an object becomes immutable (`const`) only once its constructor finishes initializing it (and loses `const` once its destructor starts)."
+  },
+  {
+    "id": "cs304-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Destructor on Const Object",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Can you declare a Destructor as `const` (`~Student() const`)?",
+    "o": [
+      "Yes, mandatory for `const` objects",
+      "NO—Constructors and Destructors CANNOT carry `const`, `volatile`, or `static` qualifiers in C++",
+      "Yes, when heap pointers exist",
+      "Yes, inside `struct` only"
+    ],
+    "a": 1,
+    "e": "Syntax forbids `const` on constructors and destructors (`~Student()` always runs seamlessly on `const` objects at scope exit)."
+  },
+  {
+    "id": "cs304-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "static Initialization Before Objects",
+    "topicOrder": 22,
+    "questionType": "trace",
+    "q": "Given `static int count;` initialized to `10` in `class Counter`, when zero `Counter` objects exist in `main()`, what does `cout << Counter::getCount();` print?",
+    "o": [
+      "Compile error—needs at least 1 object",
+      "`0` uninitialized",
+      "`10` (static members exist independently throughout program execution even before object instantiation!)",
+      "Segmentation fault"
+    ],
+    "a": 2,
+    "e": "`static` data initializes at program startup and `static` methods invoke cleanly via `ClassName::Method()` with zero instances."
+  },
+  {
+    "id": "cs304-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dynamic Single Object Dtor",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "If `Car* c = new Car();` is allocated dynamically inside a function and you forget `delete c;` before returning, what happens to `~Car()`?",
+    "o": [
+      "`~Car()` runs automatically when pointer `c` leaves stack scope",
+      "Copy Constructor clears heap",
+      "OS calls `~Car()` every second",
+      "`~Car()` NEVER executes (`Memory Leak`!) because raw pointers falling off stack do NOT destroy heap allocations"
+    ],
+    "a": 3,
+    "e": "Raw pointers exiting scope vanish without invoking `delete`—causing both memory and destructor leaks unless freed or wrapped in RAII smart pointers."
+  },
+  {
+    "id": "cs304-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Friend vs Member Encapsulation",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "When two classes `Matrix` and `Vector` must multiply together efficiently without slow element-by-element getters, why is a shared `friend` function used?",
+    "o": [
+      "A single `friend Vector multiply(const Matrix&, const Vector&);` receives direct private access to BOTH classes cleanly while maintaining modularity",
+      "It deletes both classes private bounds permanently",
+      "It makes all methods `public` globally",
+      "It bypasses header files"
+    ],
+    "a": 0,
+    "e": "Cross-class operations spanning two distinct encapsulations (such as `Matrix * Vector`) justify targeted `friend` functions cleanly."
+  },
+  {
+    "id": "cs304-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Null Pointer Delete Safety",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What does standard C++ guarantee if you run `int* p = nullptr; delete p;`?",
+    "o": [
+      "Immediate crash / Segmentation Fault",
+      "Safe guaranteed No-Op (`delete` checks for `nullptr` automatically without crashing)",
+      "Deletes address `0x0000` in kernel",
+      "Throws `bad_alloc`"
+    ],
+    "a": 1,
+    "e": "C++ explicitly defines `delete nullptr;` and `delete[] nullptr;` as safe zero-effect no-ops."
+  },
+  {
+    "id": "cs304-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Non-Overloadable Operators",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which C++ operator group CANNOT be overloaded under any circumstances?",
+    "o": [
+      "`+`, `-`, `*`, `/`",
+      "`<<`, `>>`, `[]`, `()`",
+      "`.`, `.*`, `::`, `?:`, and `sizeof`",
+      "`==`, `!=`, `++`, `--`"
+    ],
+    "a": 2,
+    "e": "Dot (`.`), pointer-to-member (`.*`), scope (`::`), ternary (`?:`), and `sizeof` are strictly locked against overloading."
+  },
+  {
+    "id": "cs304-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Member-Only Operators",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which four operators MUST be overloaded strictly as non-static **Member Functions** (and are illegal as non-member `friend`s)?",
+    "o": [
+      "`+`, `-`, `*`, `%`",
+      "`!`, `&&`, `||`, `^`",
+      "`<<`, `>>`, `==`, `<`",
+      "`=` (assignment), `[]` (subscript), `()` (function call), and `->` (member arrow)"
+    ],
+    "a": 3,
+    "e": "C++ prohibits `=`, `[]`, `()`, and `->` outside class membership so they never convert or bind unexpectedly on built-in left operands."
+  },
+  {
+    "id": "cs304-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Stream Insertion << Rule",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Why MUST `operator<<` (`cout << studentObj;`) be implemented as a Non-Member (`friend`) function rather than a member of `Student`?",
+    "o": [
+      "Because the left operand is `std::ostream` (`cout`), whose standard library class definition you cannot modify to add `ostream::operator<<(Student)`",
+      "Member functions cannot print strings",
+      "Member `<<` fails compilation for integers too",
+      "`cout` is a `struct`"
+    ],
+    "a": 0,
+    "e": "Binary member `a.operator<<(b)` requires left operand `a` to be your class; since `cout` sits on the left, `operator<<` MUST be non-member `(ostream&, const T&)`. "
+  },
+  {
+    "id": "cs304-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chained Stream Return",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why MUST overloaded `operator<<` return **`ostream&`** (`return out;`) rather than `void`?",
+    "o": [
+      "To compile faster",
+      "So chained calls like `cout << s1 << endl << s2;` pass the same `cout` stream left-to-right seamlessly",
+      "To duplicate `cout` by value",
+      "Because `ostream` has no constructors—Wait, actually both chaining & non-copyable stream!"
+    ],
+    "a": 1,
+    "e": "`std::ostream` forbids copying anyway, and returning `ostream&` enables `(cout << s1) << s2` chaining fluently."
+  },
+  {
+    "id": "cs304-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Prefix vs Postfix ++ Signature",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "How does the C++ compiler differentiate overloaded Prefix `++c` from Postfix `c++` inside `class Counter`?",
+    "o": [
+      "By return type alone",
+      "Postfix uses `operator++post()`",
+      "Prefix takes zero args `Counter& operator++()`; Postfix declares a dummy unused `int` parameter `Counter operator++(int)`",
+      "Both share identical signature"
+    ],
+    "a": 2,
+    "e": "Adding dummy `int` (`operator++(int)`) tells C++ to invoke that overload on postfix `c++`, returning old saved value while prefix returns `*this` ref."
+  },
+  {
+    "id": "cs304-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Self-Assignment Guard =",
+    "topicOrder": 6,
+    "questionType": "trace",
+    "q": "Inside `Array& Array::operator=(const Array& rhs)`, what catastrophic bug happens on `arr = arr;` if you omit `if (this == &rhs) return *this;`?",
+    "o": [
+      "Works normally",
+      "Allocates double RAM safely",
+      "Triggers infinite constructor recursion",
+      "`delete[] data;` frees `arr`’s ONLY buffer BEFORE copying from `rhs.data` (which IS `this->data`!), copying freed garbage!"
+    ],
+    "a": 3,
+    "e": "On self-assignment `arr = arr`, `this` and `&rhs` point to the same object—deleting `this->data` wipes `rhs.data` before copying!"
+  },
+  {
+    "id": "cs304-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Rule of Three",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Whenever a C++ class manually manages dynamic heap pointers via `new`/`new[]`, which three methods compose the **Rule of Three**?",
+    "o": [
+      "Destructor (`~T`), Copy Constructor (`T(const T&)`), and Copy Assignment (`operator=`)",
+      "Default Ctor, Setter, Getter",
+      "Friend, Static, Inline",
+      "Constructor, Virtual, Template"
+    ],
+    "a": 0,
+    "e": "Rule of Three protects Deep-Copy heap integrity across initialization copies (`Copy Ctor`), reassignments (`operator=`), and cleanup (`~Destructor`)."
+  },
+  {
+    "id": "cs304-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Binary Friend Overload Args",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "When overloading binary `+` for `Complex` as a class **Member** vs a Non-Member **`friend`**, how many explicit parameters does each declare?",
+    "o": [
+      "Member takes 2 params; Friend takes 1",
+      "Member takes **1** param (left operand is implicit `this`); Friend takes **2** explicit params `(lhs, rhs)`",
+      "Both take 2 params",
+      "Both take 0 params"
+    ],
+    "a": 1,
+    "e": "Non-static member `operator+` receives left operand via `this`, needing 1 argument; free `friend` receives both operands explicitly."
+  },
+  {
+    "id": "cs304-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Subscript [] Const Overload",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why does a clean `SafeArray` class provide TWO overloads of `operator[]`: `int& operator[](int i)` AND `const int& operator[](int i) const`?",
+    "o": [
+      "For faster CPU loops",
+      "To double array size",
+      "Non-`const` returns writable reference (`arr[2] = 9;`), while `const` overload allows safe read-only `arr[2]` inside `const` objects",
+      "One handles negative sizes automatically"
+    ],
+    "a": 2,
+    "e": "Returning `int&` allows array assignment on the left (`a[0]=5`), while the `const` version works cleanly on read-only `const SafeArray&` arguments."
+  },
+  {
+    "id": "cs304-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Commutative Scalar Operator",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "If `Complex` defines member `Complex operator+(double d);`, why does `c1 + 2.5` compile while `2.5 + c1` fails unless you add a `friend` overload?",
+    "o": [
+      "C++ forbids scalar addition",
+      "`2.5` must be cast to `int`",
+      "Member `+` rejects decimals",
+      "`2.5` is a built-in `double` without member `operator+(Complex)`; only non-member `friend Complex operator+(double, const Complex&)` supports scalar on the left"
+    ],
+    "a": 3,
+    "e": "Built-in primitives never look up user class members on their right—commutative `scalar + obj` expressions require a non-member `friend` function."
+  },
+  {
+    "id": "cs304-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Operator Preservation Laws",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Which constraint MUST be respected whenever overloading operators in C++?",
+    "o": [
+      "You CANNOT alter an operator’s Precedence, Associativity, or Arity (operand count)",
+      "You can invent a brand new `**` power operator",
+      "You can change `int + int` behavior",
+      "Unary `!` can become binary"
+    ],
+    "a": 0,
+    "e": "Overloading strictly keeps original syntax grammar (same precedence, associativity, and operand count) and requires at least one user-defined class/enum operand."
+  },
+  {
+    "id": "cs304-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Inheritance Access Ceilings",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "When `class Derived : private Base`, how do `Base`’s `public` and `protected` members appear inside `Derived` AND to outside callers?",
+    "o": [
+      "Both stay `public` everywhere",
+      "Both become `private` inside `Derived` (still usable inside `Derived` methods, completely inaccessible to grandchildren and outside `main()`)",
+      "Both turn `protected` for grandchildren",
+      "Base `private` turns `public`"
+    ],
+    "a": 1,
+    "e": "`private` inheritance lowers every inherited non-private member to `private`, hiding `Base`’s interface cleanly from external clients and sub-derived classes."
+  },
+  {
+    "id": "cs304-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Base Private Access Rule",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Does a `public` Derived class inherit its Base class’s `private` data members (`sizeof`), and can Derived code read them directly by name?",
+    "o": [
+      "NOT inherited in memory; accessible anyway",
+      "Turn `protected` automatically",
+      "YES inherited in object memory (`sizeof(Derived)` includes them), yet **NEVER directly accessible** by name inside Derived without Base getters/`friend`",
+      "Dropped at compile time"
+    ],
+    "a": 2,
+    "e": "Every Derived object embeds Base’s private bytes in RAM, yet C++ strictly enforces Base encapsulation by blocking direct Derived access to `Base::private`."
+  },
+  {
+    "id": "cs304-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Public Inheritance & Upcasting",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why does `Base* ptr = &derivedObj;` compile cleanly under `public` inheritance yet FAILS compilation under `private` inheritance?",
+    "o": [
+      "Compiler bans pointers on `Derived`",
+      "`private` inheritance shrinks pointer size",
+      "`Base*` needs `static`",
+      "Pointers forbid `private` inheritance syntax completely unless inside `Derived` friends—because `private` breaks public `Is-a` substitutability!"
+    ],
+    "a": 3,
+    "e": "Public inheritance models true `Is-a` substitution (Liskov), letting external code treat `Derived*` as `Base*`; private inheritance hides that relationship."
+  },
+  {
+    "id": "cs304-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Base Ctor Chaining Order",
+    "topicOrder": 15,
+    "questionType": "trace",
+    "q": "If `Student` publicly inherits from `Person`, what executes when `Student s;` creates and then leaves scope?",
+    "o": [
+      "`Person()` (Base FIRST) -> `Student()` -> `~Student()` (Derived FIRST) -> `~Person()` (Base LAST)",
+      "`Student()` -> `Person()` -> `~Student()` -> `~Person()`",
+      "`Student()` -> `~Student()` -> `Person()` -> `~Person()`",
+      "`Person()` only"
+    ],
+    "a": 0,
+    "e": "Inheritance always constructs Top-Down (`Base` before `Derived`) and destructs strictly Bottom-Up (`Derived` before `Base`)."
+  },
+  {
+    "id": "cs304-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Base Non-Default Arguments",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "If `Person` has ONLY `Person(string name)` (no default zero-arg constructor), how MUST `Student`’s constructor initialize the inherited `Person` sub-object?",
+    "o": [
+      "Call `Person(n);` inside `Student` `{}` body",
+      "Invoke it explicitly in `Student`’s Member Initialization List: `Student(string n, int r) : Person(n), roll(r) {}`",
+      "Declare `using Person::Person` inside `main`",
+      "Skip `Person` initialization"
+    ],
+    "a": 1,
+    "e": "Calling `Person(n)` inside `{}` merely builds a temporary unnamed object—the actual Base sub-object must receive arguments in `: Person(n)` init list."
+  },
+  {
+    "id": "cs304-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Derived Member Copy Constructor",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "If you write a custom Copy Constructor inside `Derived(const Derived& rhs)` WITHOUT `: Base(rhs)`, what does C++ call for the `Base` half?",
+    "o": [
+      "Base Copy Constructor automatically",
+      "Throws compile exception",
+      "Base’s **Default** zero-arg constructor (losing Base’s copied values!) unless you explicitly write `: Base(rhs)`!",
+      "Shallow copies automatically"
+    ],
+    "a": 2,
+    "e": "Custom Derived Copy Constructors MUST pass `rhs` up via `: Base(rhs)`, otherwise `Base()` runs default initialization and silently drops `Base` data!"
+  },
+  {
+    "id": "cs304-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Overriding vs Overloading",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Contrast Function Overloading vs Function Overriding clearly:",
+    "o": [
+      "Overloading uses same signature across two classes; Overriding changes parameters inside same class",
+      "Neither compiles without `static`",
+      "Both happen only with pointers",
+      "Overloading keeps same function name with DIFFERENT parameter lists inside same scope; Overriding redefines IDENTICAL signature in a Derived class"
+    ],
+    "a": 3,
+    "e": "Overloading varies parameter list (compile-time resolution); Overriding matches identical Base signature inside Derived to replace/extend behavior."
+  },
+  {
+    "id": "cs304-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Name Hiding Trap",
+    "topicOrder": 19,
+    "questionType": "trace",
+    "q": "`Base` defines `void f()` and `void f(int)`. `Derived : public Base` defines `void f(string s)`. What happens when `Derived d; d.f(10);` compiles?",
+    "o": [
+      "Compilation FAILS (`Derived::f(string)` HIDES all Base `f` overloads unless `using Base::f;` is added!)",
+      "Calls `Base::f(int)` seamlessly",
+      "Calls `f(string)` converting `10`",
+      "Infinite recursion"
+    ],
+    "a": 0,
+    "e": "In C++, declaring ANY function named `f` in Derived shadows ALL `Base::f` signatures—restore Base overloads cleanly with `using Base::f;`."
+  },
+  {
+    "id": "cs304-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Calling Hidden Base Method",
+    "topicOrder": 20,
+    "questionType": "trace",
+    "q": "Inside `Derived::print()`, how do you cleanly reuse `Base`’s overridden `print()` logic WITHOUT causing infinite recursion?",
+    "o": [
+      "Write `print();`",
+      "Qualify explicitly with Scope Resolution: `Base::print();`",
+      "Write `this->print();`",
+      "Call `super.print();`"
+    ],
+    "a": 1,
+    "e": "C++ lacks a `super` keyword—use `Base::print();` explicitly so `print()` does not recursively invoke `Derived::print()` forever."
+  },
+  {
+    "id": "cs304-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Protected vs Private Base",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why does `Base` declare certain helper fields `protected` instead of `private`?",
+    "o": [
+      "To expose them publicly to `main()`",
+      "To remove them from `sizeof(Base)`",
+      "To grant subclasses (`Derived`) direct read/write access while still blocking outside `main()` code",
+      "To make them `static`"
+    ],
+    "a": 2,
+    "e": "`protected` grants Derived subclasses direct access while keeping external client functions blocked (though getters/setters stay tighter encapsulation)."
+  },
+  {
+    "id": "cs304-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Relational Overloading Return",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What return type should overloaded comparison operators (`operator==`, `operator<`, `operator!=`) ALWAYS return?",
+    "o": [
+      "`Complex&` reference",
+      "`ostream&`",
+      "`void`",
+      "`bool` (`true` / `false`)"
+    ],
+    "a": 3,
+    "e": "Relational/comparison operators evaluate predicates cleanly into `bool` (`true`/`false`) for `if`, `while`, and STL sorting."
+  },
+  {
+    "id": "cs304-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Type Conversion Operator",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What syntax inside `class Fraction` defines an implicit conversion FROM `Fraction` TO primitive `double` (`double d = frac;`)?",
+    "o": [
+      "`operator double() const { return (double)num / den; }` (note: NO explicit return type before `operator`)",
+      "`double convert() const;`",
+      "`Fraction(double)` constructor",
+      "`friend double operator()()`"
+    ],
+    "a": 0,
+    "e": "Type conversion operators (`operator TargetType() const`) omit a separate return type because `TargetType` itself dictates return type."
+  },
+  {
+    "id": "cs304-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Inherited Friend Access",
+    "topicOrder": 24,
+    "questionType": "trace",
+    "q": "If `void audit(Base&)` is declared a `friend` of `Base`, can `audit` access new private members declared solely inside `Derived : public Base`?",
+    "o": [
+      "Yes, automatically inherited",
+      "NO—Friendship is NOT inherited; `audit` sees ONLY `Base`’s members unless `Derived` also declares `friend`",
+      "Yes if `Derived` overrides `Base`",
+      "Yes for integers only"
+    ],
+    "a": 1,
+    "e": "Subclasses grant zero automatic friendship to parent friends—`audit` only reads the `Base` portion unless explicitly befriended by `Derived`."
+  },
+  {
+    "id": "cs304-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Private Inheritance vs Composition",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "When modeling \"Implemented-In-Terms-Of\" (not true `Is-a`), why is **Composition** generally preferred over **`private` Inheritance** unless you need to override `virtual` methods or access `protected` members?",
+    "o": [
+      "Composition forbids destructors",
+      "Private inheritance leaks private variables publicly",
+      "Composition compiles faster & lowers coupling cleanly without exposing Base virtual slots or causing multiple-base ambiguity",
+      "Private inheritance doubles RAM"
+    ],
+    "a": 2,
+    "e": "Favor Composition (`Has-a`) over `private` Inheritance for looser coupling and multiple instances, using `private` inheritance only when `protected` override hooks are needed."
+  },
+  {
+    "id": "cs304-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Multiple Inheritance Order",
+    "topicOrder": 1,
+    "questionType": "trace",
+    "q": "Given `class C : public A, public B`, in what exact order do constructors and destructors execute for `C obj;` (non-virtual bases)?",
+    "o": [
+      "`B -> A -> C` then `~C -> ~A -> ~B`",
+      "`A() -> C() -> B()`",
+      "`C() -> A() -> B()`",
+      "`A() -> B() -> C()` (left-to-right base decl order) then `~C() -> ~B() -> ~A()`"
+    ],
+    "a": 3,
+    "e": "Non-virtual base classes construct strictly left-to-right as written in the inheritance list (`A` then `B`), then Derived (`C`), and destruct strictly reverse."
+  },
+  {
+    "id": "cs304-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Multiple Inheritance Ambiguity",
+    "topicOrder": 2,
+    "questionType": "trace",
+    "q": "Both unrelated Base classes `Printer` and `Scanner` define `void reset()`. `class AllInOne : public Printer, public Scanner`. What happens on `AllInOne aio; aio.reset();`?",
+    "o": [
+      "Compilation ERROR: Ambiguous request for member `reset` (must qualify `aio.Printer::reset()` or override in `AllInOne`)",
+      "Calls `Printer::reset()` first",
+      "Calls `Scanner::reset()`",
+      "Executes both silently"
+    ],
+    "a": 0,
+    "e": "Without scope qualification or an overriding `AllInOne::reset()`, two identical inherited parent names cause compile-time ambiguity."
+  },
+  {
+    "id": "cs304-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Diamond Problem Cause",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "In Diamond Inheritance (`A` -> `B`, `A` -> `C`, `B + C` -> `D`) WITHOUT `virtual`, what structural flaw appears inside `D` objects?",
+    "o": [
+      "`D` refuses to inherit from `A`",
+      "`D` inherits **TWO duplicate copies** of grandparent `A` (`B::A` and `C::A`), wasting memory and breaking `d.aMember` with ambiguity",
+      "`D` deletes `A` at runtime",
+      "`B` loses `A` access"
+    ],
+    "a": 1,
+    "e": "Standard non-virtual Diamond embeds two separate `A` sub-objects inside `D`—creating ambiguity and split state updates."
+  },
+  {
+    "id": "cs304-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Virtual Base Solution",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which exact inheritance headers solve the Diamond Problem cleanly (`A <- B, C <- D`) so `D` embeds strictly ONE shared `A` sub-object?",
+    "o": [
+      "Mark `D` as `virtual public B, virtual public C` only",
+      "Mark `A` as `virtual class A`",
+      "Mark BOTH intermediate parents `B` and `C` as `: virtual public A`",
+      "Make `A` constructor `private`"
+    ],
+    "a": 2,
+    "e": "Both `B` and `C` must inherit `virtual public A` so the compiler merges `A` into a single shared virtual base offset inside `D`."
+  },
+  {
+    "id": "cs304-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Virtual Base Init Rule",
+    "topicOrder": 5,
+    "questionType": "trace",
+    "q": "Given `class B : virtual public A`, `class C : virtual public A`, `class D : public B, public C`: if `D(int x) : B(x), C(x)` omits `: A(x)`, which constructor initializes `A` inside `D`?",
+    "o": [
+      "`B`’s call to `: A(x)` wins",
+      "`C`’s call to `: A(x)` wins",
+      "Compiler crashes at runtime",
+      "**Most-Derived `D`** owns virtual base `A` construction—calling `A()` default (ignoring `: A(x)` inside `B` & `C`) unless `D` explicitly writes `: A(x)`!"
+    ],
+    "a": 3,
+    "e": "In Virtual Inheritance, intermediate `B` and `C` constructor calls to `A` are suppressed when building `D`; most-derived `D` directly constructs shared `A`!"
+  },
+  {
+    "id": "cs304-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Virtual Base Precedence",
+    "topicOrder": 6,
+    "questionType": "trace",
+    "q": "In `class D : public NonVirt, virtual public VirtA` (notice `VirtA` is listed SECOND!), which constructor runs FIRST when building `D`?",
+    "o": [
+      "**`VirtA()` ALWAYS runs FIRST** (Virtual Bases construct before ALL non-virtual bases regardless of declaration order!)",
+      "`NonVirt()` because listed first",
+      "`D()` body runs first",
+      "Alphabetical order"
+    ],
+    "a": 0,
+    "e": "Virtual base classes always take highest precedence—constructing before any non-virtual parent classes regardless of their order in `: ...`."
+  },
+  {
+    "id": "cs304-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Static vs Dynamic Binding",
+    "topicOrder": 7,
+    "questionType": "trace",
+    "q": "Given non-virtual `void Base::show(){cout<<\"B\";}` and `void Der::show(){cout<<\"D\";}`, what does `Base* p = new Der(); p->show();` output?",
+    "o": [
+      "`D`",
+      "`B` (Static Early Binding inspects declared pointer type `Base*` at compile time because `virtual` was omitted!)",
+      "Compiler error",
+      "Both `B` and `D`"
+    ],
+    "a": 1,
+    "e": "Without the `virtual` keyword, C++ uses fast Static Binding based strictly on the pointer’s declared type (`Base*`), calling `Base::show()`."
+  },
+  {
+    "id": "cs304-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Dynamic Dispatch Requirements",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which TWO conditions MUST BOTH hold simultaneously for C++ Runtime Polymorphism (Dynamic Binding) to dispatch to Derived?",
+    "o": [
+      "Static method + value variable",
+      "`friend` function + value copy",
+      "`virtual` method in Base + invoked through a **Base Pointer (`Base*`) or Base Reference (`Base&`)**",
+      "Private inheritance + `new[]`"
+    ],
+    "a": 2,
+    "e": "Calling a `virtual` method via a plain value (`Base b = d;`) still binds statically to `Base` (`Object Slicing`); you MUST call via `Base*` or `Base&`!"
+  },
+  {
+    "id": "cs304-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Object Slicing Hazard",
+    "topicOrder": 9,
+    "questionType": "trace",
+    "q": "Function `void render(Shape s) { s.draw(); }` takes `Shape` by value (`draw()` is `virtual`). Calling `Circle c; render(c);` draws:",
+    "o": [
+      "`Circle::draw()` dynamically",
+      "Pure virtual exception",
+      "Compile error",
+      "`Shape::draw()` because **Object Slicing** copies ONLY the `Shape` sub-object by value, dropping `Circle` fields and resetting `vptr` to `Shape`!"
+    ],
+    "a": 3,
+    "e": "Passing a subclass by Base value triggers Object Slicing, truncating Derived data and resetting `vptr` to `Shape`; pass `const Shape&` instead!"
+  },
+  {
+    "id": "cs304-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "vtable & vptr Mechanics",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "How do C++ compilers implement runtime dispatch (`p->draw()`) behind the scenes?",
+    "o": [
+      "Each polymorphic class has one static Virtual Function Table (`vtable`) of function pointers, and each object stores a hidden Virtual Pointer (`vptr`) pointing to its real class `vtable`",
+      "Recompiling code at runtime",
+      "Searching string names via hash map",
+      "Checking `sizeof()` on every call"
+    ],
+    "a": 0,
+    "e": "`vtable` (per class) + `vptr` (1 hidden pointer per object) resolve virtual calls in constant `O(1)` double-indirection lookup."
+  },
+  {
+    "id": "cs304-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Polymorphic Memory Size",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "On a 64-bit platform (pointers = 8 bytes), adding a `virtual` function to a small `class Point { double x, y; };` increases `sizeof(Point)` from 16 bytes to:",
+    "o": [
+      "Stays 16 bytes",
+      "**24 bytes** (`16` bytes data + `8` bytes hidden `vptr` inside every `Point` instance!)",
+      "16 bytes plus 8 bytes per virtual function",
+      "64 bytes"
+    ],
+    "a": 1,
+    "e": "Regardless of whether a class has 1 or 50 virtual functions, each instance stores strictly ONE hidden `vptr` (+8 bytes on 64-bit)."
+  },
+  {
+    "id": "cs304-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Abstract Class & Pure Virtual",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "What makes a C++ class an **Abstract Class**, and what can you still declare using its name?",
+    "o": [
+      "Contains zero data members; cannot declare anything",
+      "Uses `abstract class` keyword explicitly",
+      "Declares >= 1 Pure Virtual Function (`virtual void area() = 0;`); you CANNOT instantiate `Shape s;` directly, YET CAN declare `Shape*` / `Shape&` pointers!",
+      "Forbids all constructors"
+    ],
+    "a": 2,
+    "e": "Even one `= 0` pure virtual method makes a class Abstract—preventing direct `new Shape()` while supporting polymorphic `Shape*` arrays."
+  },
+  {
+    "id": "cs304-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Unimplemented Pure Virtual",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "If `Shape` declares `virtual double area() = 0;` and subclass `Polygon : public Shape` does NOT override `area()`, what happens?",
+    "o": [
+      "`Polygon` compiles as concrete anyway",
+      "Linker fills `area()` randomly",
+      "Compiler supplies default `return 0`",
+      "`Polygon` AUTOMATICALLY stays an Abstract Class too (cannot instantiate `Polygon p;` directly)!"
+    ],
+    "a": 3,
+    "e": "Any derived class failing to implement ALL inherited pure virtual methods remains Abstract itself."
+  },
+  {
+    "id": "cs304-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Virtual Destructor Necessity",
+    "topicOrder": 14,
+    "questionType": "trace",
+    "q": "`Base* ptr = new Derived();` where `Derived` allocates a heap array in its constructor. If `~Base()` is NOT `virtual`, what occurs on `delete ptr;`?",
+    "o": [
+      "Static binding calls ONLY `~Base()`, skipping `~Derived()` and leaking `Derived`’s heap resources!",
+      "Both `~Derived()` and `~Base()` execute cleanly",
+      "Compiler auto-adds `virtual` to `~Base()`",
+      "`delete` fails compile"
+    ],
+    "a": 0,
+    "e": "Non-virtual destructor deletion via Base pointer triggers undefined behavior / skipped `~Derived()` cleanup—ALWAYS mark polymorphic base destructors `virtual`!"
+  },
+  {
+    "id": "cs304-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Why No Virtual Constructors",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why does C++ strictly forbid declaring a Constructor as `virtual`?",
+    "o": [
+      "Constructors take no arguments",
+      "Virtual dispatch relies on an existing object’s `vptr`, which DOES NOT EXIST yet until the constructor executes!",
+      "Virtual functions cannot allocate RAM",
+      "It violates `const`"
+    ],
+    "a": 1,
+    "e": "Before construction finishes, there is no initialized object `vptr` to dispatch through—and creating an object always names a concrete type anyway."
+  },
+  {
+    "id": "cs304-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Calling Virtual Inside Constructor",
+    "topicOrder": 16,
+    "questionType": "trace",
+    "q": "Inside `Base::Base()` constructor, if you invoke a virtual function `init()`, which version executes while constructing a `Derived` object?",
+    "o": [
+      "`Derived::init()`",
+      "Compilation error",
+      "**`Base::init()`** — because while `Base()` runs, `Derived` has NOT been built yet and `vptr` still points to `Base`’s `vtable`!",
+      "Skips `init()`"
+    ],
+    "a": 2,
+    "e": "Inside Base constructor/destructor, `vptr` points strictly to Base’s `vtable` so Derived’s uninitialized/already-destroyed members are never touched."
+  },
+  {
+    "id": "cs304-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "override & final Specifiers",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How does appending C++11 `override` (`void draw() const override;`) prevent subtle polymorphism bugs?",
+    "o": [
+      "Turns static calls into heap allocs",
+      "Makes private methods public",
+      "Deletes `vtable` entries",
+      "Forces compiler error if signature (`const`, return, params) accidentally mismatches the Base `virtual` function instead of silently hiding it!"
+    ],
+    "a": 3,
+    "e": "`override` makes the compiler verify an exact Base virtual match—catching silent typos like missing `const` or `int` vs `double` immediately."
+  },
+  {
+    "id": "cs304-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Heterogeneous Container Pattern",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "How can a single C++ `vector` store `Circle`, `Square`, and `Triangle` objects together without Object Slicing and invoke each subclass `area()`?",
+    "o": [
+      "`vector<Shape*>` (Base pointers) calling `ptr->area()` dynamically on each virtual `Shape` subclass",
+      "`vector<Shape>` (by value)",
+      "`vector<int>`",
+      "Global switch statement only"
+    ],
+    "a": 0,
+    "e": "Storing Base pointers (`vector<Shape*>`) preserves full dynamic object types and enables clean `for (Shape* s : shapes) s->area();` polymorphism."
+  },
+  {
+    "id": "cs304-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Downcasting with dynamic_cast",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Given `Animal* a = getPet();`, which C++ cast safely verifies at runtime whether `a` truly points to a `Dog` (returning `nullptr` if `a` is a `Cat`)?",
+    "o": [
+      "C-style `(Dog*)a`",
+      "`dynamic_cast<Dog*>(a)` (requires polymorphic Base with >= 1 `virtual` function)",
+      "`static_cast<Dog*>(a)`",
+      "`reinterpret_cast<Dog*>(a)`"
+    ],
+    "a": 1,
+    "e": "`dynamic_cast<Dog*>(a)` checks Runtime Type Info (RTTI) via `vtable`, returning `nullptr` safely on invalid downcast (or throwing `bad_cast` for refs)."
+  },
+  {
+    "id": "cs304-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Pure Virtual Destructor Edge Case",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "If you mark a destructor pure virtual (`virtual ~Base() = 0;`) to make an empty base class Abstract, what MUST you still provide?",
+    "o": [
+      "Nothing—drop body completely",
+      "Mark `Derived` friend",
+      "You MUST still provide an empty out-of-line implementation `Base::~Base() {}` because Derived destructors ALWAYS invoke `~Base()` during teardown!",
+      "Add `const`"
+    ],
+    "a": 2,
+    "e": "Even a pure virtual destructor requires a defined body `Base::~Base() {}`, otherwise linking any Derived object fails with unresolved symbol!"
+  },
+  {
+    "id": "cs304-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Abstract Interface Convention",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In C++ OOP design, what defines a pure **Interface Class** (analogous to Java/C# `interface`)?",
+    "o": [
+      "Has only private data and static fields",
+      "Uses Multiple Non-Virtual Diamonds",
+      "Inherits privately from `int`",
+      "Contains zero non-static data members, ONLY pure virtual (`= 0`) public methods + a `virtual ~Interface() = default;`"
+    ],
+    "a": 3,
+    "e": "Stateless C++ Interface classes (only `= 0` public operations + virtual destructor) avoid Diamond state duplication completely under multiple inheritance."
+  },
+  {
+    "id": "cs304-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Overriding Return Covariance",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When overriding `virtual Base* clone() const;` in `class Derived`, what specialized return type is valid in C++?",
+    "o": [
+      "`Derived*` (Covariant Return Type when `Derived` publicly inherits `Base`)",
+      "`int`",
+      "`void`",
+      "`string`"
+    ],
+    "a": 0,
+    "e": "C++ permits Covariant Return Types (`Derived*` or `Derived&` replacing `Base*` / `Base&`) on overridden virtual methods."
+  },
+  {
+    "id": "cs304-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Default Args on Virtual Methods",
+    "topicOrder": 23,
+    "questionType": "trace",
+    "q": "`Base` declares `virtual void f(int x = 10)` and `Derived` overrides `void f(int x = 99)`. Calling `Base* p = new Derived(); p->f();` passes which value of `x` to `Derived::f`?",
+    "o": [
+      "`99` dynamically",
+      "**`10`** — because virtual function bodies bind **dynamically**, whereas default parameter values bind **statically** from `Base*`!",
+      "Compile error",
+      "`0`"
+    ],
+    "a": 1,
+    "e": "Classic C++ pitfall: `Derived::f` runs dynamically, yet default argument `10` is substituted statically from pointer type `Base*`!"
+  },
+  {
+    "id": "cs304-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Static vs Dynamic Speed Tradeoff",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does Dynamic Polymorphism (`virtual`) incur a tiny runtime overhead compared to Function Overloading or Templates?",
+    "o": [
+      "Allocates 1 MB heap per object",
+      "Re-reads `.cpp` source files on every call",
+      "Requires storing 1 `vptr` per object, dereferencing `vptr -> vtable[slot]`, and usually prevents compile-time inlining",
+      "Breaks CPU caches permanently"
+    ],
+    "a": 2,
+    "e": "Templates and overloading resolve statically at compile time (inlineable, zero `vptr`), while `virtual` needs indirect `vtable` dispatch."
+  },
+  {
+    "id": "cs304-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Private Virtual Override Rule",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Can `Derived` still override a `virtual` function declared in `Base` if `Base` marks that virtual method `private` (Template Method Pattern)?",
+    "o": [
+      "NO—virtual must always be `public`",
+      "Only in `struct`",
+      "Only with `friend`",
+      "YES! Access control (`public`/`private`) is checked strictly at compile-time on the call expression (`Base::play()`), NOT on `Derived` overriding it!"
+    ],
+    "a": 3,
+    "e": "Public non-virtual wrapper calling `private virtual` hooks (Non-Virtual Interface idiom) lets `Derived` override behavior while `Base` controls pre/post invariants!"
+  },
+  {
+    "id": "cs304-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Function Template Deduction",
+    "topicOrder": 1,
+    "questionType": "trace",
+    "q": "Given `template <typename T> T add(T a, T b) { return a + b; }`, what happens when calling `add(5, 3.2);` without template brackets?",
+    "o": [
+      "Compilation ERROR: Ambiguous template deduction (`T` matches `int` for arg 1 vs `double` for arg 2—fix with `add<double>(5, 3.2)`)",
+      "Auto-converts `5` to `double 5.0` cleanly",
+      "Returns `int 8` truncating `.2`",
+      "Converts both to string"
+    ],
+    "a": 0,
+    "e": "Template argument deduction does NOT perform implicit arithmetic conversions (`int` -> `double`) when two args bind the same single type `T`."
+  },
+  {
+    "id": "cs304-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Class Template Instantiation",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "When defining a Class Template member function outside the class header (`template <typename T> class Stack`), what header syntax is required?",
+    "o": [
+      "`void Stack::push(T val)`",
+      "`template <typename T> void Stack<T>::push(T val)`",
+      "`void template<T> Stack::push(T)`",
+      "`inline Stack::push`"
+    ],
+    "a": 1,
+    "e": "Out-of-line Class Template methods must repeat `template <typename T>` and qualify class type as `Stack<T>::`."
+  },
+  {
+    "id": "cs304-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Templates & static Members",
+    "topicOrder": 3,
+    "questionType": "trace",
+    "q": "Class template `Box<T>` defines `static int objectsCreated;`. After declaring `Box<int> a, b; Box<double> c;`, what are `Box<int>::objectsCreated` and `Box<double>::objectsCreated`?",
+    "o": [
+      "Both share `3` globally",
+      "Both stay `0`",
+      "`Box<int>::objectsCreated == 2` and `Box<double>::objectsCreated == 1` (each unique instantiation receives its OWN independent `static` variable!)",
+      "Compilation fails"
+    ],
+    "a": 2,
+    "e": "Each distinct template instantiation generates an independent class (`Box<int>` vs `Box<double>`), isolating their `static` data cleanly."
+  },
+  {
+    "id": "cs304-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Explicit Template Specialization",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Suppose generic `maxVal(T a, T b)` uses `>` (which compares raw pointer addresses on `const char*`!). Which syntax writes an Explicit Full Specialization for `const char*`?",
+    "o": [
+      "`template <const char*> const char* maxVal(...)`",
+      "`override maxVal(char*)`",
+      "`virtual const char* maxVal(...)`",
+      "`template <> const char* maxVal<const char*>(const char* a, const char* b) { ... strcmp ... }`"
+    ],
+    "a": 3,
+    "e": "Empty `template <>` announces an Explicit Full Specialization replacing generic code specifically for `const char*`."
+  },
+  {
+    "id": "cs304-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Non-Type Template Parameters",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What restriction governs non-type template arguments such as `SIZE` in `template <typename T, int SIZE> class FixedArr`?",
+    "o": [
+      "Must be a **compile-time constant expression** (cannot pass runtime user variable `int n; FixedArr<int, n>`)",
+      "Can read `cin >> n` at runtime",
+      "Must be `float` or `double`",
+      "Only `0` is valid"
+    ],
+    "a": 0,
+    "e": "Templates instantiate completely during compilation, so non-type parameters (`int SIZE`) require compile-time constants (`10`, `constexpr`)."
+  },
+  {
+    "id": "cs304-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Template Header Compilation Rule",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why are C++ template definitions normally placed directly inside `.h` header files rather than split into a separate `.cpp` file?",
+    "o": [
+      "To hide source code",
+      "The compiler needs full template implementation visible at every `#include` instantiation site (`Linker error` if hidden in `.cpp`!)",
+      "`.cpp` files forbid `< >` brackets",
+      "Templates only compile in `main.cpp`"
+    ],
+    "a": 1,
+    "e": "Because templates only instantiate concrete code when concrete types like `<int>` are requested, hiding definitions in `.cpp` causes unresolved linker symbols."
+  },
+  {
+    "id": "cs304-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "STL Pillars",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which three decoupled components form the architecture of the C++ Standard Template Library (STL)?",
+    "o": [
+      "Classes, Macros, Pointers",
+      "Virtual Tables, Threads, Exceptions",
+      "**Containers** (data storage), **Iterators** (traversal glue), and **Generic Algorithms** (sorting/searching logic)",
+      "Files, Streams, Regex"
+    ],
+    "a": 2,
+    "e": "Iterators bridge `N` STL Containers with `M` generic STL Algorithms so only `N + M` implementations are needed instead of `N * M`."
+  },
+  {
+    "id": "cs304-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "STL Sequence Containers",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "When building an application requiring `O(1)` Random-Access `arr[i]` indexing and cache-friendly contiguous memory (even if middle inserts cost `O(n)`), pick which STL container?",
+    "o": [
+      "`std::list<int>`",
+      "`std::map<int, int>`",
+      "`std::set<int>`",
+      "`std::vector<int>`"
+    ],
+    "a": 3,
+    "e": "`std::vector` stores contiguous heap memory delivering `O(1)` indexing `[]` and amortized `O(1)` `push_back`, unlike linked `std::list`."
+  },
+  {
+    "id": "cs304-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "std::list vs std::vector",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which STL Sequence Container supports `O(1)` insertion and deletion anywhere given an iterator WITHOUT invalidating other elements’ iterators—at the cost of losing `[]` random indexing?",
+    "o": [
+      "`std::list` (Doubly Linked List)",
+      "`std::deque`",
+      "`std::vector`",
+      "`std::array`"
+    ],
+    "a": 0,
+    "e": "`std::list` provides bidirectional linked nodes for `O(1)` splicing/erasure without memory relocation, omitting `operator[]`."
+  },
+  {
+    "id": "cs304-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "STL Associative Containers",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "How do `std::map` and `std::set` maintain sorted keys and `O(log n)` lookup/insertion performance internally?",
+    "o": [
+      "Unsorted array with Bubble Sort",
+      "Balanced Binary Search Tree (typically **Red-Black Tree**) storing unique sorted keys (or key-value pairs)",
+      "Linked queue only",
+      "Random linear scan"
+    ],
+    "a": 1,
+    "e": "Ordered associative STL containers (`set`, `multiset`, `map`, `multimap`) use balanced Red-Black Trees guaranteeing `O(log n)` worst-case operations."
+  },
+  {
+    "id": "cs304-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "std::map Operator[] Subtlety",
+    "topicOrder": 11,
+    "questionType": "trace",
+    "q": "Suppose `map<string, int> ages;` does NOT contain `\"Zara\"`. What happens when evaluating `int x = ages[\"Zara\"];`?",
+    "o": [
+      "Throws `out_of_range` exception",
+      "Returns `-1`",
+      "Silently **INSERTS a brand-new key `\"Zara\"`** paired with default-initialized value `0`! (Use `find()` or `.at()` for read-only lookup)",
+      "Fails compile"
+    ],
+    "a": 2,
+    "e": "`map::operator[]` inserts a default-value entry whenever the key is absent (making it unusable on `const map`); use `.find()` or `.at()` to avoid accidental insertion."
+  },
+  {
+    "id": "cs304-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "STL Container Adapters",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why can you NOT iterate with `begin()` / `end()` across `std::stack`, `std::queue`, or `std::priority_queue`?",
+    "o": [
+      "Because they store no elements",
+      "Because they reject templates",
+      "Because C++ forgot to write them",
+      "Because they are restricted **Container Adapters** intentionally hiding iterators to enforce LIFO/FIFO/Heap access discipline"
+    ],
+    "a": 3,
+    "e": "Container Adapters wrap underlying sequence containers (`deque`/`vector`) and restrict access strictly to `push/pop/top/front` without iterators."
+  },
+  {
+    "id": "cs304-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "STL Half-Open Ranges",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What does `container.end()` point to in the Standard Template Library (STL) half-open range `[begin(), end())`?",
+    "o": [
+      "One past-the-end sentinel position (NEVER dereference `*c.end()`!)",
+      "The final valid element `arr[n-1]`",
+      "The middle element",
+      "`c.begin() - 1`"
+    ],
+    "a": 0,
+    "e": "`end()` marks one-past-the-last element (`empty()` holds iff `begin() == end()`); dereferencing `*end()` causes undefined behavior."
+  },
+  {
+    "id": "cs304-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Iterator Categories & std::sort",
+    "topicOrder": 14,
+    "questionType": "trace",
+    "q": "Why does `std::sort(myList.begin(), myList.end());` FAIL compilation on `std::list<int> myList`, while `myList.sort();` succeeds?",
+    "o": [
+      "`std::list` stores strings only",
+      "`std::sort` requires **Random-Access Iterators** (`+ n`, `<`), whereas `std::list` provides only Bidirectional Iterators (`++`, `--`)",
+      "`std::sort` deletes linked pointers",
+      "`list` is read-only"
+    ],
+    "a": 1,
+    "e": "`std::sort` uses IntroSort needing `O(1)` iterator jumps (`+ n`); `std::list` exposes member `list::sort()` which relinks pointers in-place."
+  },
+  {
+    "id": "cs304-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Iterator Invalidation",
+    "topicOrder": 15,
+    "questionType": "trace",
+    "q": "You save `auto it = vec.begin();` on a `std::vector` and then call `vec.push_back(99);`, triggering capacity growth. What happens if you dereference `*it` afterward?",
+    "o": [
+      "Safely prints updated element",
+      "Auto-updates `it` cleanly",
+      "**Undefined Behavior (Dangling Iterator)** because `vector` reallocated a larger contiguous heap buffer and freed old memory!",
+      "Returns `nullptr`"
+    ],
+    "a": 2,
+    "e": "Capacity reallocation frees the old contiguous array, invalidating ALL previously saved `vector` iterators, pointers, and references."
+  },
+  {
+    "id": "cs304-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Exception Matching Strictness",
+    "topicOrder": 16,
+    "questionType": "trace",
+    "q": "Inside `try { throw 10; } catch (double d) { cout << \"D\"; } catch (...) { cout << \"Any\"; }`, which handler runs?",
+    "o": [
+      "`catch (double d)` prints `D` via numeric promotion",
+      "Calls `terminate()` skipping both",
+      "Both run sequentially",
+      "**`catch (...)` prints `Any`** because exception handlers NEVER perform implicit primitive conversions (`int` does NOT cast to `double`)!"
+    ],
+    "a": 3,
+    "e": "Unlike normal function calls, `catch` rejects `int -> double` promotions; only exact types, `const` additions, or Derived->Base conversions match."
+  },
+  {
+    "id": "cs304-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Derived Before Base Catch Order",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When `class NetworkErr : public AppErr`, in what strict sequence MUST multiple `catch` clauses appear?",
+    "o": [
+      "**Most-Derived First**: `catch (const NetworkErr&)` -> `catch (const AppErr&)` -> `catch (...)` last",
+      "`catch (...)` -> `catch (AppErr&)` -> `catch (NetworkErr&)`",
+      "Alphabetical order",
+      "Base BEFORE Derived always"
+    ],
+    "a": 0,
+    "e": "`catch` tests top-to-bottom; putting Base `AppErr` first greedily matches every `NetworkErr` and leaves the `NetworkErr` handler unreachable!"
+  },
+  {
+    "id": "cs304-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Catch by Reference vs Value",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why should custom exception hierarchies ALWAYS be thrown by temporary value (`throw FileErr();`) and caught by **`const` Reference (`catch (const AppErr& e)`)**?",
+    "o": [
+      "Pointers automatically delete stack objects",
+      "Catching by value triggers **Object Slicing**, stripping Derived data & virtual overrides (`e.what()`); `const&` preserves runtime polymorphism with zero copy!",
+      "References skip Stack Unwinding",
+      "Value catching throws twice"
+    ],
+    "a": 1,
+    "e": "Throwing by value avoids dangling heap allocations, while catching by `const Base&` prevents Object Slicing so `virtual what()` dispatches properly."
+  },
+  {
+    "id": "cs304-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Stack Unwinding Mechanics",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "When an exception thrown inside function `f3()` jumps up past `f2()` to a handler in `f1()`, what happens to local automatic class objects inside `f3()` and `f2()`?",
+    "o": [
+      "They leak until OS process exit",
+      "Constructors re-run on exit",
+      "**Stack Unwinding** automatically executes destructors (`~Class()`) for EVERY fully constructed local object in reverse order while exiting `f3` and `f2`",
+      "Only `static` objects destroy"
+    ],
+    "a": 2,
+    "e": "Stack Unwinding cleans up every fully constructed stack frame object cleanly via RAII (`Resource Acquisition Is Initialization`) destructors during exception propagation."
+  },
+  {
+    "id": "cs304-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Destructor During Unwinding",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "What catastrophic failure occurs if a stack object’s Destructor throws an unhandled exception WHILE Stack Unwinding is already active for an earlier exception?",
+    "o": [
+      "Second exception overwrites the first cleanly",
+      "Compiler converts it into a warning",
+      "Both pause until `main()` finishes",
+      "C++ runtime immediately invokes **`std::terminate()`** crashing the program (because two active exceptions cannot propagate together!)"
+    ],
+    "a": 3,
+    "e": "Never allow exceptions to escape a destructor—throwing during active Stack Unwinding halts the application immediately via `std::terminate()`."
+  },
+  {
+    "id": "cs304-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Uncaught Exception Handling",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "If `throw runtime_error(\"fail\");` bubbles out past `main()` with zero matching `catch` blocks anywhere on the call stack, which standard function terminates the process?",
+    "o": [
+      "`std::terminate()` (which calls `abort()`)",
+      "`std::exit(0)` gracefully",
+      "`malloc_reset()`",
+      "`return 0;`"
+    ],
+    "a": 0,
+    "e": "An uncaught exception reaching top-level stack unwind calls `std::terminate()` cleanly aborting execution."
+  },
+  {
+    "id": "cs304-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Rethrowing Exceptions",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Inside a `catch (const AppErr& e)` block that logs the error locally and wants to pass the ORIGINAL exception unchanged to an outer caller, which statement preserves original Derived type?",
+    "o": [
+      "`throw e;` (copies and SLICES object to static type `AppErr`!)",
+      "Bare **`throw;`** statement (rethrows exact active exception object without slicing!)",
+      "`return e;`",
+      "`throw new AppErr();`"
+    ],
+    "a": 1,
+    "e": "Writing `throw;` (with no operand) rethrows the exact original exception object cleanly without slicing off Derived subtype details."
+  },
+  {
+    "id": "cs304-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partial Constructor Exception",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "If an object’s **Constructor** throws an exception halfway through `{ ... }` BEFORE finishing, does C++ invoke that object’s own `~Destructor()`?",
+    "o": [
+      "Yes, full `~Destructor()` runs",
+      "Runs twice",
+      "NO—its own destructor does NOT run (only destructors of any already-constructed sub-objects/base classes run!); use RAII members so heap allocations do not leak!",
+      "Delays until `catch` ends"
+    ],
+    "a": 2,
+    "e": "Destructors only run on fully constructed objects—if a constructor throws, previously built sub-objects clean up, making smart RAII members vital!"
+  },
+  {
+    "id": "cs304-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "RAII Pattern Benefit",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "How does **Resource Acquisition Is Initialization (RAII)** prevent file-handle and heap-memory leaks even when functions exit early or throw exceptions?",
+    "o": [
+      "By banning `try/catch` blocks",
+      "By disabling constructors",
+      "By using global arrays",
+      "By wrapping raw pointers/files/mutexes inside stack-allocated wrapper objects whose Destructors release the resource automatically during Stack Unwinding"
+    ],
+    "a": 3,
+    "e": "RAII leverages deterministic C++ stack destructors (`unique_ptr`, `fstream`, `lock_guard`) so resources ALWAYS close regardless of `return` or `throw`."
+  },
+  {
+    "id": "cs304-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Function Objects / Functors",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What makes a C++ class a **Functor (Function Object)** usable cleanly inside STL algorithms like `std::sort(v.begin(), v.end(), comp)`?",
+    "o": [
+      "Overloading the function-call operator **`operator()`** so object instances can be invoked like functions `comp(a, b)` while holding state",
+      "Declaring a static array",
+      "Inheriting from `std::vector`",
+      "Making constructors private"
+    ],
+    "a": 0,
+    "e": "Classes overloading `operator()` behave like stateful functions (`Functors`) that STL algorithms inline rapidly without function-pointer indirection."
+  }
+]

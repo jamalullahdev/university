@@ -1,0 +1,235 @@
+{
+  "root": "ENG101 — English Comprehension (Full-Term 45-Lecture Syllabus)",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Dictionary Skills, Reading Strategies & Main Ideas (Lectures 1–6)",
+      "children": [
+        {
+          "label": "Dictionary Entry Anatomy & Phonetics",
+          "details": [
+            {
+              "label": "Reference Elements",
+              "keyFact": "Guide words locate pages; headword dots mark syllables; usage labels (formal, archaic, obsolete) prevent register errors; etymology traces Latin/Greek origins."
+            },
+            {
+              "label": "44 English Phonemes (IPA)",
+              "keyFact": "26 alphabet letters map to 44 phonemes inside slash brackets / /: 20 vowels (12 pure + 8 gliding diphthongs) and 24 consonants; ˈ precedes the stressed syllable."
+            }
+          ]
+        },
+        {
+          "label": "Reading Speed & Strategy Matrix",
+          "details": [
+            {
+              "label": "Skimming vs. Scanning",
+              "keyFact": "Skimming (400–700 Words Per Minute) extracts general gist via titles and topic lines; Scanning (700+ Words Per Minute) hunts a specific date, name, or number."
+            },
+            {
+              "label": "Intensive Reading & Traps",
+              "keyFact": "Intensive reading (150–250 Words Per Minute) achieves deep exam mastery; vocalization (mouthing words) and habitual regression drastically reduce speed."
+            }
+          ]
+        },
+        {
+          "label": "Main Ideas & Supporting Details",
+          "details": [
+            {
+              "label": "Topic vs. Topic Sentence",
+              "keyFact": "Topic is a 1–3 word subject; Main Idea is the author's complete assertion expressed in a Topic Sentence (start, middle, end, or implied)."
+            },
+            {
+              "label": "Major vs. Minor Support",
+              "keyFact": "Major details directly prove or explain the main idea (reasons/pillars), while minor details supply concrete examples, dates, or illustrations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Contextual Vocabulary, Referents, Tone & Inferences (Lectures 7–22)",
+      "children": [
+        {
+          "label": "Word Formation & Context Clues",
+          "details": [
+            {
+              "label": "Morphological Dissection",
+              "keyFact": "Prefix (at start) shifts meaning (un-, im-, re-); Root/Stem carries core meaning; Suffix (at end) shifts grammatical part of speech (-tion, -able, -ly)."
+            },
+            {
+              "label": "Four Context Clue Engines",
+              "keyFact": "Definition/Restatement (is, i.e., commas), Synonym/Example (such as, e.g., or), Antonym/Contrast (however, unlike, whereas), and General Inference."
+            }
+          ]
+        },
+        {
+          "label": "Contextual References & Visual Data",
+          "details": [
+            {
+              "label": "Pronoun Referents",
+              "keyFact": "Anaphoric references point backward to an earlier antecedent; cataphoric references point forward; demonstratives and substitutions link ideas cohesively."
+            },
+            {
+              "label": "Interpreting Visuals & Cloze",
+              "keyFact": "Flowcharts, tables, and graphs encode sequence, cause-effect, and classification; Cloze comprehension tests both grammar fit and paragraph meaning."
+            }
+          ]
+        },
+        {
+          "label": "Critical Assessment: Fact, Opinion, Tone & Inference",
+          "details": [
+            {
+              "label": "Fact vs. Opinion & Text Types",
+              "keyFact": "Facts are objectively verifiable via evidence or witness; Opinions express beliefs or value judgments. Practical texts inform/instruct; imaginative texts create fiction."
+            },
+            {
+              "label": "Purpose, Tone, Irony & Inference",
+              "keyFact": "Three purposes: Inform, Persuade, Entertain. Verbal irony means the opposite of words spoken; situational irony reverses expected outcomes; inferences read between the lines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Effective Sentences, Errors, Agreement & Mechanics (Lectures 23–29)",
+      "children": [
+        {
+          "label": "Sentence Architecture & Clause Types",
+          "details": [
+            {
+              "label": "Four Sentence Structures",
+              "keyFact": "Simple (1 Independent Clause), Compound (2+ Independent Clauses via FANBOYS or semicolon), Complex (1 Independent + 1+ Dependent Clause), Compound-Complex (2+ IC + 1+ DC)."
+            },
+            {
+              "label": "Unity, Coherence & Emphasis",
+              "keyFact": "Unity keeps one main thought; Coherence orders clauses logically with parallelism; Emphasis places key ideas in main clauses or climactic final position."
+            }
+          ]
+        },
+        {
+          "label": "Diagnosing & Repairing Sentence Errors",
+          "details": [
+            {
+              "label": "Fragments, Fused & Comma Splices",
+              "keyFact": "Fragments lack a subject, finite verb, or complete thought; Fused sentences join Independent Clauses with zero punctuation; Comma Splices join them with only a comma."
+            },
+            {
+              "label": "Three Universal Run-On Fixes",
+              "keyFact": "Separate with a period (or semicolon), insert a comma plus a coordinating conjunction (for, and, nor, but, or, yet, so), or subordinate one clause."
+            }
+          ]
+        },
+        {
+          "label": "Agreement, Modifiers & Punctuation",
+          "details": [
+            {
+              "label": "Subject-Verb & Pronoun Agreement",
+              "keyFact": "Ignore intervening prepositional phrases; singular indefinite pronouns (each, everyone, neither) take singular verbs; 'neither...nor' matches the closer subject."
+            },
+            {
+              "label": "Modifiers, Homonyms & Punctuation",
+              "keyFact": "Place single-word modifiers (only, almost) directly before target words; fix dangling modifiers by supplying the doer; use commas for series/intro clauses and apostrophes for possession/contractions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Paragraphs, Transitions & Essay Organization (Lectures 30–39)",
+      "children": [
+        {
+          "label": "Paragraph Architecture, Unity & Coherence",
+          "details": [
+            {
+              "label": "Five Elements of a Paragraph",
+              "keyFact": "Topic Sentence (topic + controlling idea), Supporting Sentences, Concluding Sentence, Unity (all sentences serve one idea), and Coherence (smooth logical flow)."
+            },
+            {
+              "label": "Six Transitional Signal Groups",
+              "keyFact": "Addition (furthermore), Contrast (however, whereas), Cause-Effect (consequently, therefore), Time/Sequence (meanwhile, subsequently), Illustration (for instance), Summary (in conclusion)."
+            }
+          ]
+        },
+        {
+          "label": "Writing Process, Research & Essay Blueprint",
+          "details": [
+            {
+              "label": "Five Writing Stages & Note-Making",
+              "keyFact": "Prewriting (brainstorming, clustering, freewriting) -> Outlining -> First Draft -> Revising -> Proofreading. Note-making uses clear source ID, flexibility, wide margins, and abbreviations."
+            },
+            {
+              "label": "Intro Funnel, Thesis & Conclusion",
+              "keyFact": "Introduction moves from broad hook to specific Thesis Statement; Body paragraphs develop one claim each (plus counterargument/rebuttal); Conclusion synthesizes without new claims."
+            }
+          ]
+        },
+        {
+          "label": "Organizational Patterns of Academic Texts",
+          "details": [
+            {
+              "label": "Linear, Cyclic & Spatial",
+              "keyFact": "Linear traces step-by-step chronology; Cyclic maps repeating natural/industrial loops; Spatial arranges physical description (top-to-bottom, left-to-right)."
+            },
+            {
+              "label": "Cause-Effect, Compare & Classification",
+              "keyFact": "Cause-Effect links triggers to outcomes; Compare-Contrast uses block or point-by-point structure; Classification groups items using one consistent sorting principle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Précis, Summary Writing, Tenses, Voice & Usage (Lectures 40–45)",
+      "children": [
+        {
+          "label": "Paraphrasing & Précis Compression",
+          "details": [
+            {
+              "label": "Paraphrasing vs. Summarizing",
+              "keyFact": "Paraphrasing restates every idea in fresh words and structure at roughly original length; Summarizing/Précis condenses only core ideas to ~1/3 length."
+            },
+            {
+              "label": "Strict Précis Rules",
+              "keyFact": "Write in single paragraph using third-person indirect speech, consistent past tense, zero personal opinions or examples, and add an informative title."
+            }
+          ]
+        },
+        {
+          "label": "Verb Tense-Aspect Matrix & Voice",
+          "details": [
+            {
+              "label": "12 Tense-Aspect Combinations",
+              "keyFact": "3 Time Frames (Past, Present, Future) x 4 Aspects (Simple, Continuous, Perfect, Perfect Continuous); preserve tense consistency across clauses."
+            },
+            {
+              "label": "Active vs. Passive Voice",
+              "keyFact": "Active highlights the doer (S + V + O); Passive promotes the object to subject (Object + be + past participle V3 + [by Agent]) for scientific or formal neutrality."
+            }
+          ]
+        },
+        {
+          "label": "Adverb Order, Articles & Language Functions",
+          "details": [
+            {
+              "label": "Adverbs & Articles (a / an / the)",
+              "keyFact": "End-position adverb order follows Manner-Place-Time (MPT); 'a' vs. 'an' depends on initial phonetic sound (an honest hour, a university); 'the' marks specific or unique nouns."
+            },
+            {
+              "label": "Language Forms & Functions",
+              "keyFact": "Language functions express communicative intent (defining, classifying, predicting, persuading, hypothesizing) using distinct grammatical structures and modals."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

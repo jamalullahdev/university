@@ -1,14 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /workspace
 Disallow: /dashboard
+Disallow: /checkout
 Disallow: /courses/
-Disallow: /phases
-Disallow: /phase1
-Disallow: /phase2
-Disallow: /phase3
-Disallow: /phase4
-Disallow: /phase5
-Disallow: /cheatsheet
-Disallow: /glossary
-Disallow: /test
 Sitemap: https://vu-prephub.web.app/sitemap.xml

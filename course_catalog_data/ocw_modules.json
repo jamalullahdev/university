@@ -1,0 +1,107 @@
+{
+  "CS101": {
+    "code": "CS101",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101",
+    "title": "CS101",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS201": {
+    "code": "CS201",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201",
+    "title": "CS201",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS403": {
+    "code": "CS403",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403",
+    "title": "CS403",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS601": {
+    "code": "CS601",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601",
+    "title": "CS601",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS604": {
+    "code": "CS604",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604",
+    "title": "CS604",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS610": {
+    "code": "CS610",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS610",
+    "title": "CS610",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS302": {
+    "code": "CS302",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302",
+    "title": "CS302",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS301": {
+    "code": "CS301",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301",
+    "title": "CS301",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS401": {
+    "code": "CS401",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401",
+    "title": "CS401",
+    "pdfs": [],
+    "modules": []
+  },
+  "CS304": {
+    "code": "CS304",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304",
+    "title": "CS304",
+    "pdfs": [],
+    "modules": []
+  },
+  "ENG201": {
+    "code": "ENG201",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201",
+    "title": "ENG201",
+    "pdfs": [],
+    "modules": []
+  },
+  "ENG101": {
+    "code": "ENG101",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101",
+    "title": "ENG101",
+    "pdfs": [],
+    "modules": []
+  },
+  "MTH101": {
+    "code": "MTH101",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101",
+    "title": "MTH101",
+    "pdfs": [],
+    "modules": []
+  },
+  "PAK301": {
+    "code": "PAK301",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301",
+    "title": "PAK301",
+    "pdfs": [],
+    "modules": []
+  },
+  "MGT101": {
+    "code": "MGT101",
+    "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101",
+    "title": "MGT101",
+    "pdfs": [],
+    "modules": []
+  }
+}

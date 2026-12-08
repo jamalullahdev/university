@@ -1,0 +1,42 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604",
+  "handouts": [
+    {
+      "title": "VU Official CS604 Handouts (Lectures 1–45, Dr. Syed Mansoor Sarwar)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–12",
+      "title": "OS Architecture, Processes, fork(), UNIX IPC & Threads",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    },
+    {
+      "range": "Lectures 13–16",
+      "title": "CPU Scheduling Algorithms, Gantt Metrics & MLFQ",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    },
+    {
+      "range": "Lectures 17–22",
+      "title": "Critical Section, Peterson, Semaphores & Monitors",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    },
+    {
+      "range": "Lectures 23–28",
+      "title": "Deadlocks, RAG Cycle Analysis & Banker’s Algorithm",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    },
+    {
+      "range": "Lectures 29–45",
+      "title": "Paging/TLB Virtual Memory, Page Replacement & File/Disk Systems",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS604"
+    }
+  ],
+  "pastPapersNote": "Built cleanly against Dr. Syed Mansoor Sarwar’s official CS604 syllabus (Silberschatz OS Concepts alignment) with verified Gantt, Semaphore, Banker, TLB EAT, Page-Fault & Disk Seek numericals."
+}

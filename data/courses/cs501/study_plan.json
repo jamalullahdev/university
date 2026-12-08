@@ -1,0 +1,224 @@
+{
+  "midterm": {
+    "title": "Midterm Examination Plan (Phases 1–3 · Weeks 1–8)",
+    "lectureRange": "Lectures 1–33",
+    "focus": "ISA design (SRC, FALCON-A, EAGLE, FALCON-E), Register Transfer Language (RTL), CPU performance laws, Unibus datapath, hardwired & microprogrammed control, 5-stage pipelining, I/O subsystems, DMA, magnetic disks, and RAID.",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Digital Abstraction Levels, ISA Taxonomy & Performance Equations",
+        "lectureRange": "Lectures 1–3",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish Processor-Memory-Switch (PMS), Instruction Set, Register Transfer Language (RTL), Logic Design, Circuit, and Mask levels.",
+          "Classify 0-address (Stack), 1-address (Accumulator), 2-address (Register-Memory), and 3-address (Load/Store RISC) ISAs.",
+          "Apply the Iron Law: CPU Time = Instruction Count (IC) × Clocks Per Instruction (CPI) × Clock Cycle Time (T).",
+          "Evaluate MIPS, MFLOPS, SPEC ratios, and Amdahl's Law speedup bounds for partial hardware improvements."
+        ],
+        "checkpoint": "Compute CPU Time and weighted CPI for two instruction mixes and determine maximum Amdahl speedup when 75% of execution is accelerated by 5×."
+      },
+      {
+        "week": 2,
+        "title": "SRC Architecture, Instruction Formats, Hand Assembly & RTL",
+        "lectureRange": "Lectures 4–6",
+        "phaseId": 1,
+        "goals": [
+          "Memorize SRC attributes: 32 General-Purpose Registers (R0–R31), 32-bit instructions, 2^32 × 8 byte-aligned Big-Endian memory.",
+          "Encode and reverse-assemble SRC Type A, Type B (relative), Type C (17-bit c2), and Type D (3-register/branch) instructions.",
+          "Apply the SRC rb = 0 rule (meaning constant 0, not R0) during Effective Address (EA) calculation.",
+          "Write behavioral Register Transfer Language (RTL) descriptions using := (naming), <- (transfer), and ; (simultaneous micro-operations)."
+        ],
+        "checkpoint": "Hand-assemble addi R3, R1, 58 into 68C2003Ah and write behavioral RTL for ldr, lar, and brzr."
+      },
+      {
+        "week": 3,
+        "title": "FALCON-A, EAGLE, FALCON-E ISAs & RISC vs CISC Design",
+        "lectureRange": "Lectures 7–11",
+        "phaseId": 1,
+        "goals": [
+          "Contrast 16-bit FALCON-A (8 General-Purpose Registers R0–R7, 2^16 bytes, Types I–IV, dedicated in/out I/O) with 32-bit SRC.",
+          "Trace EAGLE and modified EAGLE accumulator-plus-register formats alongside 32-bit FALCON-E (imul/idiv support).",
+          "Write FALCON-A and SRC assembly programs for arithmetic expressions using shifts for power-of-2 multiplication.",
+          "Compare Complex Instruction Set Computer (CISC) and Reduced Instruction Set Computer (RISC) hardware/software trade-offs."
+        ],
+        "checkpoint": "Translate z = 16(a + b) - 32(c - 58) into SRC assembly without a mul instruction and verify FALCON-A Type II constant bounds (-128 to +127)."
+      },
+      {
+        "week": 4,
+        "title": "Unibus Datapath, Structural RTL & External CPU Interface",
+        "lectureRange": "Lectures 12–14",
+        "phaseId": 2,
+        "goals": [
+          "Trace data flow across the single internal 32-bit Unibus connecting PC, IR, MAR, MBR, Register File, Latch A, ALU, and Latch C.",
+          "Explain why Latch A and Latch C are mandatory programmer-invisible buffers on a 1-bus datapath.",
+          "Convert behavioral RTL of SRC/FALCON-A fetch, add, ld, st, and br into step-by-step Structural RTL (T0..T7).",
+          "Identify FALCON-A external 16-bit address/data bus pins and memory read/write timing signals."
+        ],
+        "checkpoint": "Write the complete Structural RTL and active control signals (PCout, LMAR, INC4, LC, Cout, LPC, LMBR, MRead, IRin) for instruction fetch and add R1, R2, R3."
+      },
+      {
+        "week": 5,
+        "title": "Control Unit Design, Hardwired Logic, Reset & Exceptions",
+        "lectureRange": "Lectures 15–17",
+        "phaseId": 2,
+        "goals": [
+          "Derive Boolean equations for control signals such as PCout = T0 + T3·br + ... from structural RTL tables.",
+          "Construct the Finite-State Machine (FSM) step counter and decoder logic for a Hardwired Control Unit.",
+          "Differentiate SRC Hard Reset (start signal: resets PC and all GPRs) from Soft Reset (rst signal: resets PC only).",
+          "Trace synchronous internal exceptions versus asynchronous external interrupts and context-saving sequences."
+        ],
+        "checkpoint": "Distinguish synchronous arithmetic/illegal-opcode exceptions from asynchronous external resets and derive the LMAR control equation."
+      },
+      {
+        "week": 6,
+        "title": "5-Stage Pipelined SRC, Hazards, Forwarding & Microprogramming",
+        "lectureRange": "Lectures 18–22",
+        "phaseId": 2,
+        "goals": [
+          "Map instructions through the 5 pipeline stages: IF (Fetch), ID (Decode), EX (Execute), MEM (Memory), WB (Write Back) with inter-stage latches.",
+          "Compute ideal pipeline speedup and effective CPI with stall penalties.",
+          "Classify Structural, Data (RAW, WAR, WAW), and Control (branch) hazards and resolve them via Forwarding, Stalls, and Branch Prediction.",
+          "Design a Microprogrammed Control Unit using Control Store ROM, Micro-PC, and 4-to-1 branch multiplexer (M/B/C bits)."
+        ],
+        "checkpoint": "Identify all Read-After-Write (RAW) hazards in a 4-instruction SRC sequence and show how EX/MEM and MEM/WB forwarding eliminate stalls except load-use."
+      },
+      {
+        "week": 7,
+        "title": "I/O Subsystems, Parallel Ports, Programmed I/O & Interrupts",
+        "lectureRange": "Lectures 23–28",
+        "phaseId": 3,
+        "goals": [
+          "Contrast Isolated I/O (separate I/O address space with in/out) against Memory-Mapped I/O (shared address space with ld/st).",
+          "Design full vs partial address decoding logic for 8-bit and 16-bit parallel input/output ports driving LEDs.",
+          "Compute CPU polling overhead percentage under Programmed I/O for disk, floppy, and keyboard devices.",
+          "Explain Interrupt-Driven I/O hardware handshaking (IRQ, INTA), Interrupt Latency, and Interrupt Service Routine (ISR) flow."
+        ],
+        "checkpoint": "Determine which LEDs light up for out r5, 201 when r5 = BC69h and calculate polling CPU percentage on a 10 MIPS CPU."
+      },
+      {
+        "week": 8,
+        "title": "FALSIM, Nested Interrupts, DMA, Magnetic Disks & RAID",
+        "lectureRange": "Lectures 29–33",
+        "phaseId": 3,
+        "goals": [
+          "Trace the two-pass FALSIM assembler (.asmfa -> .lstfa, .binfa) and interrupt simulation workflow.",
+          "Compare Daisy-Chain hardware priority, Parallel priority encoder, Software Polling, and Nested Interrupt masking.",
+          "Contrast Direct Memory Access (DMA) Burst Mode, Cycle Stealing, Selector/Multiplexer channels, and DMA cache coherence.",
+          "Calculate disk capacity, average rotational latency (30,000 / RPM ms), and evaluate RAID 0, 1, 2, 3, 5, 6, 10 plus Parity/CRC/Hamming ECC."
+        ],
+        "checkpoint": "Compute disk capacity and average rotational latency at 15,000 RPM, and compare fault tolerance and usable capacity of RAID 1, 5, 6, and 10."
+      }
+    ]
+  },
+  "final": {
+    "title": "Final Examination Plan (Phases 4–5 · Weeks 9–16)",
+    "lectureRange": "Lectures 34–45",
+    "focus": "Radix conversion, integer multiplication (Booth's & bit-pair recoding), restoring/non-restoring division, IEEE-754 floating-point arithmetic, SRAM/DRAM memory modules, cache mapping & AMAT, virtual memory & TLB, I/O queueing, and interconnection networks.",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Number Systems, Radix Conversion & Sign Representations",
+        "lectureRange": "Lecture 34",
+        "phaseId": 4,
+        "goals": [
+          "Convert integers via repeated division and fractions via repeated multiplication between bases 2, 8, 10, and 16.",
+          "Distinguish Sign-Magnitude, Diminished Radix Complement (1's complement: b^m - 1 - x), and Radix Complement (2's complement: b^m - x).",
+          "Analyze Carry-Lookahead Adder (CLA) generate/propagate logic versus Ripple-Carry Adder propagation delay.",
+          "Detect signed two's-complement overflow by comparing carry-in and carry-out of the Most Significant Bit (MSB)."
+        ],
+        "checkpoint": "Convert 392.23_10 to base 16 and base 2, and compute 8-bit 1's and 2's complements of -54."
+      },
+      {
+        "week": 10,
+        "title": "Booth's Signed Multiplication & Bit-Pair Recoding",
+        "lectureRange": "Lecture 35 (Part 1)",
+        "phaseId": 4,
+        "goals": [
+          "Execute standard shift-and-add unsigned multiplication with n-bit A, Q, and M registers.",
+          "Apply Booth's recoding rule (scanning pairs Q0, Q-1: 01 -> +M, 10 -> -M, 00/11 -> 0) for signed 2's-complement operands.",
+          "Compress Booth runs using Bit-Pair (Modified Booth) recoding to halve the maximum number of additions to n/2.",
+          "Compare Series-Parallel sequential multipliers with high-speed Array multipliers."
+        ],
+        "checkpoint": "Trace Booth's algorithm step by step for (+13) × (-6) in 5-bit two's complement and recode 485_10."
+      },
+      {
+        "week": 11,
+        "title": "Restoring & Non-Restoring Integer Division",
+        "lectureRange": "Lecture 35 (Part 2)",
+        "phaseId": 4,
+        "goals": [
+          "Trace Restoring Division: shift left (A, Q), compute A <- A - M; if A < 0, set Q0 = 0 and restore A <- A + M.",
+          "Trace Non-Restoring Division: avoid immediate restoration by choosing A <- A - M (if A >= 0) or A <- A + M (if A < 0) in the next cycle.",
+          "Apply the final remainder correction step in Non-Restoring Division when A < 0 after n iterations.",
+          "Compare hardware cycle counts and ALU operations between Restoring and Non-Restoring division."
+        ],
+        "checkpoint": "Divide 11 (1011_2) by 3 (0011_2) using both Restoring and Non-Restoring 4-bit division and verify Quotient = 3, Remainder = 2."
+      },
+      {
+        "week": 12,
+        "title": "IEEE-754 Single & Double Precision Floating-Point Arithmetic",
+        "lectureRange": "Lecture 36",
+        "phaseId": 4,
+        "goals": [
+          "Encode and decode IEEE-754 Single-Precision (1 Sign, 8 Exponent bias 127, 23 Fraction) and Double-Precision (1/11 bias 1023/52) formats.",
+          "Normalize binary fractions to 1.ffff × 2^E with the implicit leading 1 bit.",
+          "Identify special IEEE-754 encodings: ±0, Denormalized numbers, ±Infinity (E=255, F=0), and NaN (E=255, F≠0).",
+          "Execute floating-point addition/subtraction (exponent alignment, significand add, normalization, guard/round/sticky rounding) and exponent overflow/underflow checks."
+        ],
+        "checkpoint": "Convert -12.625 and -0.5625 into 32-bit IEEE-754 hexadecimal representations (C14A0000h and BF100000h)."
+      },
+      {
+        "week": 13,
+        "title": "Memory Hierarchy, SRAM/DRAM Cells & Memory Modules",
+        "lectureRange": "Lectures 37–38 & 41 (Part 1)",
+        "phaseId": 5,
+        "goals": [
+          "Explain the 4 functions of a memory cell (Select, DataIn, DataOut, Read/Write) and Static RAM (SRAM) vs Dynamic RAM (DRAM) capacitor refresh.",
+          "Calculate DRAM row-refresh period (e.g., 9 ms / 512 rows) and memory bandwidth from latency + precharge time.",
+          "Contrast 1D vs 2D/matrix decoders to reduce gate fan-in in large memory arrays.",
+          "Combine multiple memory chips (e.g., 16K × 4) in parallel/series to build larger word widths and capacities, and compute memory system cost per byte."
+        ],
+        "checkpoint": "Compute total cost, cost per byte, DRAM row refresh interval, and bandwidth for a 30 ns latency + 10 ns precharge memory transferring 3 bytes/access."
+      },
+      {
+        "week": 14,
+        "title": "Cache Mapping Strategies, Write Policies & AMAT",
+        "lectureRange": "Lectures 39 & 41 (Part 2)",
+        "phaseId": 5,
+        "goals": [
+          "Apply Temporal Locality and Spatial Locality principles to cache block sizing.",
+          "Decompose physical addresses into Tag, Line/Set Index, and Byte Offset bits for Direct-Mapped, k-Way Set-Associative, and Fully Associative caches.",
+          "Evaluate Write-Through (with write stalls / write buffer) versus Write-Back (with Dirty Bit) policies and LRU/FIFO/Random replacement.",
+          "Calculate Average Memory Access Time (AMAT) = Hit Time + (Miss Rate × Miss Penalty) across multi-level caches."
+        ],
+        "checkpoint": "Break down 32-bit addresses for a 64 KB Direct-Mapped cache and a 256 KB 4-Way Set-Associative cache with 32-byte lines, and compute AMAT."
+      },
+      {
+        "week": 15,
+        "title": "Virtual Memory, Page Tables, TLB & Fragmentation",
+        "lectureRange": "Lecture 40",
+        "phaseId": 5,
+        "goals": [
+          "Translate Virtual Addresses (Virtual Page Number + Page Offset) into Physical Addresses (Page Frame Number + Offset) via the Page Table.",
+          "Explain how the Translation Lookaside Buffer (TLB) caches recent Page Table Entries (PTEs) using fully associative lookup.",
+          "Distinguish TLB Hit, TLB Miss (page table walk), and Page Fault (disk swap handled by OS).",
+          "Contrast Internal Fragmentation (wasted space inside fixed pages) against External Fragmentation (gaps between variable segments)."
+        ],
+        "checkpoint": "Compute Page Table size for a 32-bit virtual address space with 4 KB pages and trace Effective Access Time with a 95% TLB hit rate."
+      },
+      {
+        "week": 16,
+        "title": "I/O Performance, Networks, Media & Topologies (Course Review)",
+        "lectureRange": "Lectures 42–45",
+        "phaseId": 5,
+        "goals": [
+          "Calculate I/O Server Utilization U = Arrival Rate × Service Time and recognize saturation when U approaches 1.",
+          "Compare Serial versus Parallel communication, UART Framing/Parity/Overrun errors, and Sender/Receiver overhead.",
+          "Contrast Circuit Switching (connection-oriented) versus Store-and-Forward Packet Switching (connectionless) and Twisted-Pair vs Multimode/Single-Mode Fiber.",
+          "Compare Bus, Ring, Star, Mesh, Crossbar, and Hypercube interconnection topologies and complete full-term review."
+        ],
+        "checkpoint": "Compute I/O utilization for 200 req/s at 4 ms service time and calculate transmission time for 10 × 20 GB tapes over 100 Mbps, 1.5 Gbps, and 3 Gbps links."
+      }
+    ]
+  }
+}

@@ -1,0 +1,620 @@
+[
+  {
+    "id": "mth101-s1-01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Solve the rational inequality (2x - 3) / (x + 1) <= 1 and write the exact solution set in interval notation.",
+    "given": "Rational inequality (2x - 3) / (x + 1) <= 1 with domain restriction x != -1.",
+    "formulaOrRule": "Move all terms to one side against zero (never multiply across by a variable denominator whose sign is unknown) and apply a sign chart over boundary zeros.",
+    "steps": [
+      "Step 1: Subtract 1 from both sides to get zero on the Right-Hand Side (RHS): (2x - 3)/(x + 1) - 1 <= 0.",
+      "Step 2: Combine over the common denominator (x + 1): [(2x - 3) - (x + 1)] / (x + 1) <= 0 => (x - 4) / (x + 1) <= 0.",
+      "Step 3: Identify boundary points: numerator zero x = 4 (included because of <=) and denominator zero x = -1 (strictly excluded).",
+      "Step 4: Partition R into (-inf, -1), (-1, 4], and (4, +inf) and test interior values: at x = -2, (-6)/(-1) = +6 > 0 (reject); at x = 0, (-4)/(1) = -4 <= 0 (accept); at x = 5, (1)/(6) > 0 (reject)."
+    ],
+    "finalAnswer": "Solution set in interval notation: (-1, 4].",
+    "examTip": "Always keep an open parenthesis at any denominator zero (x = -1), even when the inequality sign is <= or >=."
+  },
+  {
+    "id": "mth101-s1-02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Real Numbers, Intervals & Absolute Value Inequalities",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Solve the absolute value inequality |3x - 4| > 8 and represent the solution geometrically on the real number line using interval notation.",
+    "given": "Absolute value inequality |3x - 4| > 8 with right-hand constant c = 8 > 0.",
+    "formulaOrRule": "For c > 0, |u| > c splits into two disjoint linear inequalities: u < -c OR u > c.",
+    "steps": [
+      "Step 1: Split |3x - 4| > 8 into two outward branches: (Branch A) 3x - 4 < -8  OR  (Branch B) 3x - 4 > 8.",
+      "Step 2: Solve Branch A by adding 4: 3x < -4 => x < -4/3.",
+      "Step 3: Solve Branch B by adding 4: 3x > 12 => x > 4.",
+      "Step 4: Express both disjoint open rays as a union: (-infinity, -4/3) U (4, +infinity), represented by hollow circles at -4/3 and 4 shaded outward."
+    ],
+    "finalAnswer": "x in (-infinity, -4/3) U (4, +infinity).",
+    "examTip": "Remember: 'less than' (|u| < c) creates one bounded 'AND' interval, while 'greater than' (|u| > c) creates two outward 'OR' rays."
+  },
+  {
+    "id": "mth101-s1-03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Convert the general circle equation 3x^2 + 3y^2 - 18x + 12y - 36 = 0 into standard form, state its center and radius, and find the equation of the line perpendicular to 2x + 5y = 7 passing through the circle's center.",
+    "given": "General circle equation 3x^2 + 3y^2 - 18x + 12y - 36 = 0; reference line 2x + 5y = 7.",
+    "formulaOrRule": "Standard Circle Equation: (x - h)^2 + (y - k)^2 = r^2; Perpendicular Slopes: m1 * m2 = -1; Point-Slope Line: y - y1 = m(x - x1).",
+    "steps": [
+      "Step 1: Divide the entire circle equation by 3 to make the leading coefficients of x^2 and y^2 equal to 1: x^2 + y^2 - 6x + 4y - 12 = 0.",
+      "Step 2: Group x-terms and y-terms and move the constant: (x^2 - 6x) + (y^2 + 4y) = 12.",
+      "Step 3: Complete both squares by adding (-6/2)^2 = 9 and (4/2)^2 = 4 to both sides: (x - 3)^2 + (y + 2)^2 = 12 + 9 + 4 = 25.",
+      "Step 4: Read standard circle properties: Center (h, k) = (3, -2) and radius r = sqrt(25) = 5.",
+      "Step 5: Rewrite 2x + 5y = 7 as y = -(2/5)x + 7/5, giving slope m1 = -2/5. The perpendicular slope is m2 = -1/m1 = +5/2.",
+      "Step 6: Apply point-slope form through (3, -2): y - (-2) = (5/2)(x - 3) => y + 2 = (5/2)x - 15/2 => y = (5/2)x - 19/2 (or 5x - 2y - 19 = 0)."
+    ],
+    "finalAnswer": "Standard form: (x - 3)^2 + (y + 2)^2 = 25; Center (3, -2), Radius r = 5; Perpendicular line: 5x - 2y - 19 = 0.",
+    "examTip": "Always divide out any common coefficient on x^2 and y^2 BEFORE completing the square, otherwise your center and radius will be off by a factor of 3."
+  },
+  {
+    "id": "mth101-s1-04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cartesian Plane, Distance, Slope, Lines & Circles",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Show analytically whether the three points A(1, 2), B(5, 5), and C(2, 9) form a right triangle, and find the midpoint of its hypotenuse.",
+    "given": "Three coordinate vertices A(1, 2), B(5, 5), and C(2, 9) in the Cartesian plane.",
+    "formulaOrRule": "Distance Formula d = sqrt((x2 - x1)^2 + (y2 - y1)^2); Perpendicularity Criterion m1 * m2 = -1; Midpoint M = ((x1 + x2)/2, (y1 + y2)/2).",
+    "steps": [
+      "Step 1: Compute the squared lengths of all three sides: AB^2 = (5 - 1)^2 + (5 - 2)^2 = 16 + 9 = 25; BC^2 = (2 - 5)^2 + (9 - 5)^2 = 9 + 16 = 25; AC^2 = (2 - 1)^2 + (9 - 2)^2 = 1 + 49 = 50.",
+      "Step 2: Verify the Pythagorean identity: AB^2 + BC^2 = 25 + 25 = 50 = AC^2, confirming a right angle at vertex B (and an isosceles right triangle).",
+      "Step 3: Cross-check with slopes: m_AB = (5 - 2)/(5 - 1) = 3/4 and m_BC = (9 - 5)/(2 - 5) = -4/3; since (3/4)(-4/3) = -1, AB is perpendicular to BC.",
+      "Step 4: Find the midpoint of hypotenuse AC: M = ((1 + 2)/2, (2 + 9)/2) = (3/2, 11/2)."
+    ],
+    "finalAnswer": "Triangle ABC is an isosceles right triangle with the right angle at B(5, 5); hypotenuse AC midpoint is (3/2, 11/2).",
+    "examTip": "Working with squared distances (AB^2, BC^2, AC^2) eliminates unnecessary square-root arithmetic and verifies Pythagoras cleanly."
+  },
+  {
+    "id": "mth101-s1-05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Given f(x) = sqrt(4 - x^2) and g(x) = sqrt(3 - x), find the explicit formula for the composite function (f o g)(x) and determine its exact domain.",
+    "given": "Outer function f(x) = sqrt(4 - x^2) and inner function g(x) = sqrt(3 - x).",
+    "formulaOrRule": "Composite Function (f o g)(x) = f(g(x)) with exact domain { x in Domain(g) : g(x) in Domain(f) }.",
+    "steps": [
+      "Step 1: Determine individual natural domains: for f(x), 4 - x^2 >= 0 gives Domain(f) = [-2, 2]; for g(x), 3 - x >= 0 gives Domain(g) = (-infinity, 3].",
+      "Step 2: Compute the algebraic composition: (f o g)(x) = f(sqrt(3 - x)) = sqrt(4 - (sqrt(3 - x))^2) = sqrt(4 - (3 - x)) = sqrt(1 + x).",
+      "Step 3: Impose Condition 1 (x must belong to Domain(g)): x <= 3.",
+      "Step 4: Impose Condition 2 (g(x) must belong to Domain(f)): -2 <= sqrt(3 - x) <= 2. Since sqrt(3 - x) >= 0 automatically, we need sqrt(3 - x) <= 2 => 3 - x <= 4 => x >= -1.",
+      "Step 5: Intersect both inequalities (x >= -1 AND x <= 3) to obtain the exact composite domain [-1, 3]."
+    ],
+    "finalAnswer": "(f o g)(x) = sqrt(1 + x) with exact domain [-1, 3].",
+    "examTip": "Never read the domain of f o g solely from the simplified expression sqrt(1 + x); any x excluded by the inner function g (here x > 3) stays excluded forever."
+  },
+  {
+    "id": "mth101-s1-06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Functions, Domain, Operations, Inverses & Transcendentals",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Consider f(x) = (x - 2)^2 + 3 restricted to the domain x >= 2. Verify that f is invertible, derive its inverse function f^(-1)(x) with domain and range, and verify f(f^(-1)(x)) = x.",
+    "given": "Quadratic function f(x) = (x - 2)^2 + 3 with restricted domain [2, +infinity).",
+    "formulaOrRule": "A function is invertible iff it is one-to-one (passes the Horizontal Line Test (HLT)); Domain(f^(-1)) = Range(f) and Range(f^(-1)) = Domain(f).",
+    "steps": [
+      "Step 1: Verify one-to-one property on x >= 2: the parabola vertex sits at (2, 3), so on [2, +infinity) the function is strictly increasing and passes the Horizontal Line Test (HLT). Its range is y >= 3, i.e., [3, +infinity).",
+      "Step 2: Write y = (x - 2)^2 + 3 and solve for x: y - 3 = (x - 2)^2 => x - 2 = +sqrt(y - 3) (choosing the positive root because x >= 2 implies x - 2 >= 0).",
+      "Step 3: Isolate x = 2 + sqrt(y - 3), then interchange x and y to obtain f^(-1)(x) = 2 + sqrt(x - 3).",
+      "Step 4: State swapped sets: Domain(f^(-1)) = Range(f) = [3, +infinity), and Range(f^(-1)) = Domain(f) = [2, +infinity).",
+      "Step 5: Verify composition identity: f(f^(-1)(x)) = ([2 + sqrt(x - 3)] - 2)^2 + 3 = (sqrt(x - 3))^2 + 3 = (x - 3) + 3 = x for all x >= 3."
+    ],
+    "finalAnswer": "f^(-1)(x) = 2 + sqrt(x - 3), Domain = [3, +infinity), Range = [2, +infinity).",
+    "examTip": "Always justify why you select the '+' rather than '-' square root using the restricted domain x >= 2."
+  },
+  {
+    "id": "mth101-s2-01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Evaluate the indeterminate radical limit: lim (x -> 1) [ (sqrt(x + 3) - 2) / (x^2 - 1) ].",
+    "given": "Limit expression [sqrt(x + 3) - 2] / (x^2 - 1) as x approaches 1.",
+    "formulaOrRule": "For 0/0 radical indeterminate forms, multiply numerator and denominator by the radical conjugate and cancel the common factor (x - c).",
+    "steps": [
+      "Step 1: Test direct substitution at x = 1: numerator is sqrt(4) - 2 = 0 and denominator is 1^2 - 1 = 0, confirming the indeterminate form 0/0.",
+      "Step 2: Multiply numerator and denominator by the conjugate (sqrt(x + 3) + 2): [(x + 3) - 4] / [(x - 1)(x + 1)(sqrt(x + 3) + 2)].",
+      "Step 3: Simplify numerator to (x - 1) and cancel the common zero factor (x - 1) for x != 1, leaving 1 / [(x + 1)(sqrt(x + 3) + 2)].",
+      "Step 4: Substitute x = 1 cleanly into the reduced continuous expression: 1 / [(1 + 1)(sqrt(4) + 2)] = 1 / (2 * 4) = 1/8."
+    ],
+    "finalAnswer": "lim (x -> 1) [ (sqrt(x + 3) - 2) / (x^2 - 1) ] = 1/8.",
+    "examTip": "Do NOT expand the denominator after multiplying by the conjugate; keep factors separate so (x - 1) cancels immediately."
+  },
+  {
+    "id": "mth101-s2-02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Evaluate both trigonometric limits without using L'Hopital's Rule: (a) lim (x -> 0) [ (1 - cos(4x)) / (x * sin(2x)) ], and (b) lim (x -> 0) [ sin(5x) / (3x + tan(2x)) ].",
+    "given": "Two radian trigonometric 0/0 limits as x -> 0.",
+    "formulaOrRule": "Fundamental Radian Limit: lim (u -> 0) (sin u)/u = 1; Double-Angle Identity: 1 - cos(2A) = 2 sin^2(A).",
+    "steps": [
+      "Step 1: For Part (a), apply the trigonometric identity 1 - cos(4x) = 2 sin^2(2x) to rewrite the fraction as [2 sin^2(2x)] / [x * sin(2x)].",
+      "Step 2: Cancel one factor of sin(2x) (valid near x = 0, x != 0): lim (x -> 0) [2 sin(2x) / x] = lim (x -> 0) 4 * [sin(2x) / (2x)] = 4 * 1 = 4.",
+      "Step 3: For Part (b), divide both numerator and denominator by x: [sin(5x)/x] / [3 + tan(2x)/x].",
+      "Step 4: Match angles: numerator = 5 * [sin(5x)/(5x)] -> 5; denominator = 3 + 2 * [sin(2x)/(2x)] * [1/cos(2x)] -> 3 + 2(1)(1) = 5.",
+      "Step 5: Divide the finite limits: 5 / 5 = 1."
+    ],
+    "finalAnswer": "(a) lim (x → 0) (1 − cos 4x) / (x sin 2x) = 4;   (b) lim (x → 0) sin 5x / (3x + tan 2x) = 1.",
+    "examTip": "On Midterm exams, L'Hopital's Rule has not yet been taught; always resolve trigonometric limits using (sin u)/u -> 1 and double-angle identities."
+  },
+  {
+    "id": "mth101-s2-03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Find all Horizontal Asymptote (HA) and Vertical Asymptote (VA) equations of the function f(x) = (2x - 3) / sqrt(4x^2 + 9) and justify using exact limits.",
+    "given": "Algebraic function f(x) = (2x - 3) / sqrt(4x^2 + 9).",
+    "formulaOrRule": "Vertical Asymptote (VA) occurs where denominator vanishes while numerator is nonzero; Horizontal Asymptote (HA) comes from lim (x -> +infinity) and lim (x -> -infinity) using sqrt(x^2) = |x|.",
+    "steps": [
+      "Step 1: Check for Vertical Asymptotes (VA): set denominator sqrt(4x^2 + 9) = 0 => 4x^2 = -9, which has no real solutions. Hence f(x) is continuous everywhere and has NO Vertical Asymptote (VA).",
+      "Step 2: Compute right-hand Horizontal Asymptote (HA) as x -> +infinity: since x > 0, sqrt(x^2) = +x. Divide numerator and denominator by x = sqrt(x^2): (2 - 3/x) / sqrt(4 + 9/x^2).",
+      "Step 3: Let x -> +infinity: reciprocal terms vanish, giving (2 - 0) / sqrt(4 + 0) = 2 / 2 = +1. Thus y = 1 is a Horizontal Asymptote (HA) to the right.",
+      "Step 4: Compute left-hand Horizontal Asymptote (HA) as x -> -infinity: since x < 0, sqrt(x^2) = |x| = -x, so x = -sqrt(x^2). Dividing numerator and denominator by x yields (2 - 3/x) / [-sqrt(4 + 9/x^2)].",
+      "Step 5: Let x -> -infinity: this approaches 2 / (-2) = -1. Thus y = -1 is a second distinct Horizontal Asymptote (HA) to the left."
+    ],
+    "finalAnswer": "No Vertical Asymptotes (VA); two distinct Horizontal Asymptotes (HA): y = 1 (as x -> +infinity) and y = -1 (as x -> -infinity).",
+    "examTip": "Functions containing sqrt(ax^2 + c) paired with a linear term almost always have TWO distinct Horizontal Asymptotes (HA) because |x| flips sign for negative x."
+  },
+  {
+    "id": "mth101-s2-04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Two-Sided Limits, Algebraic Evaluation, Infinite Limits & Squeeze Theorem",
+    "topicOrder": 4,
+    "questionType": "derivation",
+    "marks": 3,
+    "q": "Use the formal epsilon-delta definition of a limit to prove rigorously that lim (x -> 3) (4x - 5) = 7.",
+    "given": "Linear function f(x) = 4x - 5, target point c = 3, proposed limit L = 7.",
+    "formulaOrRule": "Epsilon-Delta Limit Definition: for every epsilon > 0, find delta > 0 such that 0 < |x - 3| < delta implies |(4x - 5) - 7| < epsilon.",
+    "steps": [
+      "Step 1: Begin with the desired output bound |(4x - 5) - 7| < epsilon and simplify algebraically: |4x - 12| < epsilon.",
+      "Step 2: Factor out the positive slope constant 4: 4|x - 3| < epsilon, which is equivalent to |x - 3| < epsilon / 4.",
+      "Step 3: Given any epsilon > 0, choose delta = epsilon / 4 > 0.",
+      "Step 4: Formal verification: whenever 0 < |x - 3| < delta = epsilon / 4, multiplying by 4 yields |(4x - 5) - 7| = 4|x - 3| < 4(epsilon / 4) = epsilon, proving lim (x -> 3) (4x - 5) = 7."
+    ],
+    "finalAnswer": "Choosing delta = epsilon / 4 guarantees |(4x - 5) - 7| < epsilon whenever 0 < |x - 3| < delta, proving the limit equals 7.",
+    "examTip": "Always show BOTH the scratchwork linking |f(x) - L| to |x - c| and the explicit final choice 'Let delta = epsilon / 4' for full marks."
+  },
+  {
+    "id": "mth101-s2-05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Find the real constants a and b that make the piecewise function f(x) = { 2x + 1 for x < 1; ax + b for 1 <= x <= 3; x^2 + 2 for x > 3 } continuous everywhere on R.",
+    "given": "Three-branch piecewise function with transition boundaries at x = 1 and x = 3.",
+    "formulaOrRule": "Continuity at each boundary c requires Left-Hand Limit (LHL) = Right-Hand Limit (RHL) = f(c).",
+    "steps": [
+      "Step 1: Each individual branch is a polynomial and is automatically continuous on its open interval; we only need to enforce continuity at x = 1 and x = 3.",
+      "Step 2: At x = 1, compute Left-Hand Limit (LHL) = lim (x -> 1-) (2x + 1) = 3, and Right-Hand Limit (RHL) = f(1) = a(1) + b = a + b. Equating yields Equation (1): a + b = 3.",
+      "Step 3: At x = 3, compute Left-Hand Limit (LHL) = f(3) = 3a + b, and Right-Hand Limit (RHL) = lim (x -> 3+) (x^2 + 2) = 9 + 2 = 11. Equating yields Equation (2): 3a + b = 11.",
+      "Step 4: Subtract Equation (1) from Equation (2): (3a + b) - (a + b) = 11 - 3 => 2a = 8 => a = 4.",
+      "Step 5: Substitute a = 4 into Equation (1): 4 + b = 3 => b = -1. Check both junctions: at x = 1, 4(1) - 1 = 3; at x = 3, 4(3) - 1 = 11."
+    ],
+    "finalAnswer": "a = 4 and b = -1 make f(x) continuous on all of R.",
+    "examTip": "Always plug your final values (a = 4, b = -1) back into BOTH boundary junctions as a 5-second arithmetic check."
+  },
+  {
+    "id": "mth101-s2-06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Continuity, Discontinuities & Intermediate Value Theorem (IVT)",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Use the Intermediate Value Theorem (IVT) to prove that the equation cos(x) = x has at least one real solution inside the closed interval [0, pi/2].",
+    "given": "Transcendental equation cos(x) = x on closed interval [0, pi/2].",
+    "formulaOrRule": "Intermediate Value Theorem (IVT): if g is continuous on [a, b] and g(a) * g(b) < 0, there exists c in (a, b) with g(c) = 0.",
+    "steps": [
+      "Step 1: Rewrite the equation with zero on one side by defining g(x) = cos(x) - x.",
+      "Step 2: Verify the continuity hypothesis: both cos(x) and x are continuous everywhere on R, so their difference g(x) is continuous on the closed interval [0, pi/2].",
+      "Step 3: Evaluate g at both endpoints: g(0) = cos(0) - 0 = 1 - 0 = +1 > 0, and g(pi/2) = cos(pi/2) - pi/2 = 0 - pi/2 = -pi/2 < 0.",
+      "Step 4: Since 0 lies strictly between g(pi/2) = -pi/2 and g(0) = +1, the Intermediate Value Theorem (IVT) guarantees at least one number c in (0, pi/2) with g(c) = 0, i.e., cos(c) = c."
+    ],
+    "finalAnswer": "By the Intermediate Value Theorem (IVT) applied to continuous g(x) = cos(x) - x on [0, pi/2], at least one real root c exists in (0, pi/2).",
+    "examTip": "VU graders deduct marks if you forget to explicitly state WHY g(x) is continuous on the closed interval [0, pi/2]."
+  },
+  {
+    "id": "mth101-s3-01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 1,
+    "questionType": "derivation",
+    "marks": 5,
+    "q": "Using ONLY the first-principles limit definition of the derivative, compute f'(x) for f(x) = sqrt(2x + 1), and then find the equation of the tangent line at x = 4.",
+    "given": "Function f(x) = sqrt(2x + 1) and point of tangency at x = 4.",
+    "formulaOrRule": "Limit Definition: f'(x) = lim (h -> 0) [ f(x + h) - f(x) ] / h; Point-Slope Tangent Line: y - f(a) = f'(a)(x - a).",
+    "steps": [
+      "Step 1: Set up the difference quotient: f'(x) = lim (h -> 0) [ sqrt(2(x + h) + 1) - sqrt(2x + 1) ] / h.",
+      "Step 2: Multiply numerator and denominator by the radical conjugate [sqrt(2x + 2h + 1) + sqrt(2x + 1)]: numerator becomes (2x + 2h + 1) - (2x + 1) = 2h.",
+      "Step 3: Cancel the common factor h != 0: f'(x) = lim (h -> 0) [ 2 / (sqrt(2x + 2h + 1) + sqrt(2x + 1)) ].",
+      "Step 4: Take the limit as h -> 0: f'(x) = 2 / (2 * sqrt(2x + 1)) = 1 / sqrt(2x + 1).",
+      "Step 5: Evaluate at x = 4: y-coordinate f(4) = sqrt(9) = 3, and slope m = f'(4) = 1 / sqrt(9) = 1/3. Tangent line: y - 3 = (1/3)(x - 4) => y = (1/3)x + 5/3."
+    ],
+    "finalAnswer": "f'(x) = 1 / sqrt(2x + 1); Tangent line at (4, 3): y = (1/3)x + 5/3.",
+    "examTip": "Always cross-check a first-principles answer mentally with the Chain Rule ((1/2)(2x+1)^(-1/2) * 2 = 1/sqrt(2x+1)) to guarantee zero algebra errors."
+  },
+  {
+    "id": "mth101-s3-02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tangent Lines, Derivative Definition & Basic Rules",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Differentiate y = (x^2 * sin x) / (2x + 1) using the Quotient Rule combined with the Product Rule.",
+    "given": "Quotient function y = u(x)/v(x) with u(x) = x^2 * sin(x) and v(x) = 2x + 1.",
+    "formulaOrRule": "Quotient Rule: (u/v)' = (u'v - uv') / v^2; Product Rule: (f*g)' = f'g + fg'.",
+    "steps": [
+      "Step 1: Identify numerator u(x) = x^2 * sin(x) and denominator v(x) = 2x + 1 (so v'(x) = 2).",
+      "Step 2: Differentiate numerator u(x) using the Product Rule: u'(x) = (2x)(sin x) + (x^2)(cos x).",
+      "Step 3: Substitute u, u', v, and v' into the Quotient Rule: dy/dx = [ (2x sin x + x^2 cos x)(2x + 1) - (x^2 sin x)(2) ] / (2x + 1)^2.",
+      "Step 4: Expand and combine like sin(x) terms in the numerator: [ (4x^2 + 2x - 2x^2) sin x + x^2(2x + 1) cos x ] / (2x + 1)^2 = [ (2x^2 + 2x) sin x + (2x^3 + x^2) cos x ] / (2x + 1)^2."
+    ],
+    "finalAnswer": "dy/dx = [ 2x(x + 1) sin(x) + x^2(2x + 1) cos(x) ] / (2x + 1)^2.",
+    "examTip": "Write out u, u', v, and v' cleanly in a side column before plugging into the Quotient Rule to prevent dropped factors."
+  },
+  {
+    "id": "mth101-s3-03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Use logarithmic differentiation to find dy/dx for y = [ (x + 1)^3 * sqrt(2x - 1) ] / (x^2 + 4)^5 and simplify your setup cleanly.",
+    "given": "Composite product-quotient-power function y = [(x + 1)^3 * (2x - 1)^(1/2)] / (x^2 + 4)^5.",
+    "formulaOrRule": "Logarithmic Differentiation: take ln of both sides, expand using log laws (ln(AB) = ln A + ln B, ln(A/B) = ln A - ln B, ln(A^k) = k ln A), differentiate implicitly, and multiply by y.",
+    "steps": [
+      "Step 1: Take the natural logarithm of both sides: ln |y| = ln [ (x + 1)^3 * (2x - 1)^(1/2) / (x^2 + 4)^5 ].",
+      "Step 2: Expand completely using logarithm properties BEFORE differentiating: ln |y| = 3 ln|x + 1| + (1/2) ln|2x - 1| - 5 ln(x^2 + 4).",
+      "Step 3: Differentiate term-by-term with respect to x via d/dx[ln u] = u'/u: (1/y)(dy/dx) = 3/(x + 1) + (1/2) * [2/(2x - 1)] - 5 * [2x / (x^2 + 4)].",
+      "Step 4: Simplify coefficients: (1/y)(dy/dx) = 3/(x + 1) + 1/(2x - 1) - 10x/(x^2 + 4).",
+      "Step 5: Multiply both sides by the original expression y to isolate dy/dx explicitly in terms of x."
+    ],
+    "finalAnswer": "dy/dx = [ (x + 1)^3 * sqrt(2x - 1) / (x^2 + 4)^5 ] * [ 3/(x + 1) + 1/(2x - 1) - 10x/(x^2 + 4) ].",
+    "examTip": "Logarithmic differentiation avoids massive Quotient+Product expansions; remember to multiply back by the full original y at the very end!"
+  },
+  {
+    "id": "mth101-s3-04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Chain Rule & Transcendental Derivatives",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Find dy/dx for y = (sin x)^x (where sin x > 0) using logarithmic differentiation.",
+    "given": "Variable-base, variable-exponent function y = (sin x)^x with sin x > 0.",
+    "formulaOrRule": "Logarithmic Differentiation converts y = [f(x)]^g(x) into ln y = g(x) * ln(f(x)), then applies Product Rule and Chain Rule.",
+    "steps": [
+      "Step 1: Take the natural logarithm of both sides: ln y = ln[(sin x)^x] = x * ln(sin x).",
+      "Step 2: Differentiate both sides with respect to x using the Product Rule on the right: (1/y)(dy/dx) = (1) * ln(sin x) + x * [ cos(x) / sin(x) ].",
+      "Step 3: Simplify cos(x)/sin(x) to cot(x): (1/y)(dy/dx) = ln(sin x) + x * cot(x).",
+      "Step 4: Multiply through by y = (sin x)^x to isolate dy/dx."
+    ],
+    "finalAnswer": "dy/dx = (sin x)^x * [ ln(sin x) + x * cot(x) ].",
+    "examTip": "Whenever the variable x appears in BOTH the base and the exponent, NEVER use the Power Rule—logarithmic differentiation is mandatory."
+  },
+  {
+    "id": "mth101-s3-05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Given the implicit curve x^3 + y^3 = 9xy (Folium of Descartes), compute dy/dx and find the equations of BOTH the tangent line and the normal line at the point (2, 4).",
+    "given": "Implicit relation x^3 + y^3 = 9xy and verified point (2, 4) on the curve (8 + 64 = 72 = 9*2*4).",
+    "formulaOrRule": "Implicit Differentiation with Product Rule on xy; Tangent y - y0 = m(x - x0); Normal y - y0 = (-1/m)(x - x0).",
+    "steps": [
+      "Step 1: Differentiate x^3 + y^3 = 9xy term-by-term with respect to x: 3x^2 + 3y^2(dy/dx) = 9[ (1)y + x(dy/dx) ] = 9y + 9x(dy/dx).",
+      "Step 2: Collect all dy/dx terms on the left and non-dy/dx terms on the right: (3y^2 - 9x)(dy/dx) = 9y - 3x^2.",
+      "Step 3: Divide out common factor 3 and isolate dy/dx: dy/dx = (3y - x^2) / (y^2 - 3x).",
+      "Step 4: Evaluate tangent slope at (2, 4): m_t = [3(4) - 2^2] / [4^2 - 3(2)] = (12 - 4) / (16 - 6) = 8 / 10 = 4/5.",
+      "Step 5: Build tangent line: y - 4 = (4/5)(x - 2) => y = (4/5)x + 12/5. Normal slope is m_n = -5/4, giving normal line: y - 4 = -(5/4)(x - 2) => y = -(5/4)x + 13/2."
+    ],
+    "finalAnswer": "dy/dx = (3y - x^2)/(y^2 - 3x); Tangent: y = (4/5)x + 12/5; Normal: y = -(5/4)x + 13/2.",
+    "examTip": "Always verify first that the given point (2, 4) satisfies the original equation (2^3 + 4^3 = 72 = 9*2*4) and check that m_t * m_n = -1."
+  },
+  {
+    "id": "mth101-s3-06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Implicit Differentiation, Linearization & Related Rates",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Water pours into an inverted right circular conical tank (top radius R = 4 m, total height H = 12 m) at a constant rate of 6 m^3/min. How fast is the water level rising when the water depth h is 6 m?",
+    "given": "Conical tank with R = 4 m, H = 12 m; constant inflow rate dV/dt = +6 m^3/min; target snapshot h = 6 m.",
+    "formulaOrRule": "Cone Volume V = (1/3)*pi*r^2*h; Similar Triangles eliminate r in terms of h before differentiating with respect to time t.",
+    "steps": [
+      "Step 1: Relate water surface radius r to water depth h using similar right triangles: r / h = R / H = 4 / 12 = 1/3, so r = h / 3 for all times t.",
+      "Step 2: Substitute r = h/3 into the cone volume formula to obtain a single-variable relation: V = (1/3)*pi*(h/3)^2*h = (pi / 27) * h^3.",
+      "Step 3: Differentiate both sides with respect to time t BEFORE plugging in h = 6: dV/dt = (pi / 27) * 3h^2 * (dh/dt) = (pi / 9) * h^2 * (dh/dt).",
+      "Step 4: Substitute snapshot values dV/dt = 6 and h = 6: 6 = (pi / 9) * (36) * (dh/dt) = 4*pi * (dh/dt).",
+      "Step 5: Solve for dh/dt: dh/dt = 6 / (4*pi) = 3 / (2*pi) m/min (~0.477 m/min)."
+    ],
+    "finalAnswer": "The water level is rising at dh/dt = 3 / (2*pi) m/min (approximately 0.48 m/min).",
+    "examTip": "In conical tank Related Rates problems, ALWAYS use similar triangles (r/h = R/H) to eliminate the unneeded variable r BEFORE differentiating with respect to t."
+  },
+  {
+    "id": "mth101-s4-01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Find the absolute maximum and absolute minimum values of f(x) = x^3 + 3x^2 - 9x on the closed interval [-4, 3].",
+    "given": "Cubic polynomial f(x) = x^3 + 3x^2 - 9x on closed bounded interval [-4, 3].",
+    "formulaOrRule": "Extreme Value Theorem (EVT) and Closed Interval Method: evaluate f at all interior Critical Points (CP) where f'(x) = 0 and at both endpoints a = -4, b = 3.",
+    "steps": [
+      "Step 1: Verify continuity: f(x) is a polynomial, hence continuous on closed [-4, 3], guaranteeing absolute extrema by the Extreme Value Theorem (EVT).",
+      "Step 2: Differentiate and locate Critical Points (CP): f'(x) = 3x^2 + 6x - 9 = 3(x^2 + 2x - 3) = 3(x + 3)(x - 1) = 0, giving x = -3 and x = 1 (both inside (-4, 3)).",
+      "Step 3: Evaluate f at all critical points and endpoints: f(-4) = (-4)^3 + 3(-4)^2 - 9(-4) = -64 + 48 + 36 = 20; f(-3) = -27 + 27 + 27 = 27; f(1) = 1 + 3 - 9 = -5; f(3) = 27 + 27 - 27 = 27.",
+      "Step 4: Compare all four candidate values {20, 27, -5, 27}: the largest value is 27 (attained at both x = -3 and x = 3) and the smallest value is -5 (attained at x = 1)."
+    ],
+    "finalAnswer": "Absolute maximum = 27 (at x = -3 and x = 3); Absolute minimum = -5 (at x = 1).",
+    "examTip": "Always test BOTH endpoints (-4 and 3) alongside every interior critical point; here the endpoint x = 3 tied the interior peak at x = -3."
+  },
+  {
+    "id": "mth101-s4-02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Extrema, Critical Points, Rolle's Theorem, MVT & Newton's Method",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "(a) Verify all hypotheses of the Mean Value Theorem (MVT) for f(x) = x^3 - 3x on [0, 2] and determine the exact interior point c. (b) Use two iterations of Newton's Method starting from x_1 = 1 to approximate the real root of x^3 + x - 1 = 0.",
+    "given": "Part (a): f(x) = x^3 - 3x on [0, 2]. Part (b): g(x) = x^3 + x - 1 = 0 with initial guess x_1 = 1.",
+    "formulaOrRule": "Mean Value Theorem (MVT): f'(c) = [f(b) - f(a)] / (b - a) for c in (a, b); Newton's Method: x_(n+1) = x_n - g(x_n) / g'(x_n).",
+    "steps": [
+      "Step 1: Part (a) — Polynomial f(x) = x^3 - 3x is continuous on closed [0, 2] and differentiable on open (0, 2), satisfying both Mean Value Theorem (MVT) hypotheses.",
+      "Step 2: Compute average secant slope: f(0) = 0 and f(2) = 8 - 6 = 2, so [f(2) - f(0)] / (2 - 0) = 2 / 2 = 1.",
+      "Step 3: Solve f'(c) = 3c^2 - 3 = 1 => 3c^2 = 4 => c = +-2/sqrt(3). Reject c = -2/sqrt(3) outside (0, 2); accept c = 2/sqrt(3) (~1.155) strictly inside (0, 2).",
+      "Step 4: Part (b) — For g(x) = x^3 + x - 1, g'(x) = 3x^2 + 1. Iteration 1 from x_1 = 1: g(1) = 1, g'(1) = 4 => x_2 = 1 - 1/4 = 3/4 = 0.75.",
+      "Step 5: Iteration 2 from x_2 = 0.75: g(0.75) = 0.421875 + 0.75 - 1 = 0.171875, g'(0.75) = 3(0.5625) + 1 = 2.6875 => x_3 = 0.75 - 0.171875/2.6875 = 0.75 - 11/172 = 118/172 = 59/86 (~0.6860)."
+    ],
+    "finalAnswer": "(a) c = 2 / sqrt(3) in (0, 2);  (b) x_2 = 0.75 and x_3 = 59/86 (approximately 0.6860).",
+    "examTip": "In MVT problems, ALWAYS check that your final value of c lies strictly INSIDE the open interval (a, b) and explicitly cross out any extraneous root outside (a, b)."
+  },
+  {
+    "id": "mth101-s4-03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Derivative Tests, Concavity, Inflection Points & Curve Sketching",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Perform a complete derivative curve analysis of f(x) = x^4 - 4x^3 + 10: find all intervals of increase/decrease, classify all local extrema using the First Derivative Test (FDT) and Second Derivative Test (SDT), find concavity intervals, and identify every Inflection Point (IP).",
+    "given": "Quartic polynomial f(x) = x^4 - 4x^3 + 10 defined on (-infinity, +infinity).",
+    "formulaOrRule": "First Derivative Test (FDT) sign chart of f'(x); Second Derivative Test (SDT) via f''(c); Inflection Point (IP) requires genuine sign change of f''(x).",
+    "steps": [
+      "Step 1: Compute first and second derivatives: f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3), and f''(x) = 12x^2 - 24x = 12x(x - 2).",
+      "Step 2: Solve f'(x) = 0 to get critical points x = 0 and x = 3. Sign chart of f'(x) = 4x^2(x - 3): since 4x^2 >= 0 everywhere, f'(x) < 0 on (-inf, 0) and (0, 3), and f'(x) > 0 on (3, +inf). Thus f decreases on (-inf, 3) and increases on (3, +inf).",
+      "Step 3: Classify extrema: at x = 3, f' changes (-) to (+) (and f''(3) = 36 > 0), confirming a Local Minimum at (3, f(3)) = (3, 81 - 108 + 10) = (3, -17). At x = 0, f''(0) = 0 makes SDT inconclusive, and FDT shows (-) to (-) (no sign change), so x = 0 is NOT an extremum.",
+      "Step 4: Solve f''(x) = 12x(x - 2) = 0 to get concavity candidates x = 0 and x = 2. Test intervals: f''(-1) = +36 > 0 (concave up on (-inf, 0)), f''(1) = -12 < 0 (concave down on (0, 2)), f''(3) = +36 > 0 (concave up on (2, +inf)).",
+      "Step 5: Because f'' genuinely flips sign at BOTH x = 0 and x = 2, evaluate y-coordinates: f(0) = 10 and f(2) = 16 - 32 + 10 = -6, giving two Inflection Points (IP): (0, 10) and (2, -6)."
+    ],
+    "finalAnswer": "Dec (-inf, 3), Inc (3, +inf); Local Min (3, -17); Concave Up (-inf, 0) U (2, +inf), Concave Down (0, 2); Inflection Points (0, 10) and (2, -6).",
+    "examTip": "f(x) = x^4 - 4x^3 + 10 is a classic VU exam trap because x = 0 has f'(0) = 0 AND f''(0) = 0—proving why FDT is indispensable when SDT is inconclusive."
+  },
+  {
+    "id": "mth101-s4-04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "An open-top rectangular box is made from a 12 cm by 12 cm square sheet of cardboard by cutting identical x by x squares from all four corners and folding up the flaps. Find the exact cut size x that maximizes the box's volume and compute the maximum volume.",
+    "given": "Square sheet side length 12 cm; four corner cutouts of side x cm.",
+    "formulaOrRule": "Box Volume V = Length * Width * Height reduced to single variable V(x) on feasible open domain 0 < x < 6; verify global maximum using the Second Derivative Test (SDT).",
+    "steps": [
+      "Step 1: Express dimensions in terms of cut size x: after removing x from both ends, base length = 12 - 2x, base width = 12 - 2x, and folded height = x.",
+      "Step 2: State physical domain: all dimensions must be strictly positive, so x > 0 and 12 - 2x > 0 => 0 < x < 6 (with V(0) = V(6) = 0).",
+      "Step 3: Expand objective function: V(x) = x(12 - 2x)^2 = x(144 - 48x + 4x^2) = 4x^3 - 48x^2 + 144x.",
+      "Step 4: Differentiate and solve V'(x) = 0: V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6) = 0 => x = 2 or x = 6. Reject x = 6 (degenerate flat sheet of volume 0); keep x = 2 in (0, 6).",
+      "Step 5: Verify global maximum via Second Derivative Test (SDT): V''(x) = 24x - 96 => V''(2) = 48 - 96 = -48 < 0 (concave down). Compute maximum volume: V(2) = 2(12 - 4)^2 = 2 * 64 = 128 cm^3."
+    ],
+    "finalAnswer": "Cut size x = 2 cm maximizes volume, yielding dimensions 8 cm x 8 cm x 2 cm and Maximum Volume = 128 cm^3.",
+    "examTip": "Always state the feasible domain (0 < x < 6) and explicitly reject boundary roots like x = 6 that collapse the box to zero volume."
+  },
+  {
+    "id": "mth101-s4-05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Evaluate the indeterminate difference limit (infinity - infinity): lim (x -> 0+) [ 1/x - 1/sin(x) ] using L'Hopital's Rule.",
+    "given": "Limit lim (x -> 0+) [ 1/x - 1/sin(x) ] exhibiting the indeterminate form (+infinity - infinity).",
+    "formulaOrRule": "Combine infinity - infinity over a common denominator to obtain 0/0, then apply L'Hopital's Rule separately to numerator and denominator.",
+    "steps": [
+      "Step 1: Verify form as x -> 0+: 1/x -> +infinity and 1/sin(x) -> +infinity, giving indeterminate form (infinity - infinity).",
+      "Step 2: Combine into a single fraction over common denominator x * sin(x): [ sin(x) - x ] / [ x * sin(x) ], which has form 0/0 as x -> 0+.",
+      "Step 3: Apply L'Hopital's Rule (1st pass): lim (x -> 0+) [ (cos x - 1) / (sin x + x * cos x) ]. Check form: (1 - 1) / (0 + 0) = 0/0, so a second pass is valid.",
+      "Step 4: Apply L'Hopital's Rule (2nd pass): lim (x -> 0+) [ (-sin x) / (cos x + cos x - x * sin x) ] = lim (x -> 0+) [ (-sin x) / (2 cos x - x sin x) ] = 0 / (2 - 0) = 0."
+    ],
+    "finalAnswer": "lim (x -> 0+) [ 1/x - 1/sin(x) ] = 0.",
+    "examTip": "Remember to use the Product Rule when differentiating the denominator x * sin(x) -> sin(x) + x*cos(x) during L'Hopital's Rule."
+  },
+  {
+    "id": "mth101-s4-06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Applied Optimization & L'Hopital's Rule",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Evaluate the exponential indeterminate limit (1^infinity): lim (x -> 0+) (1 + sin(3x))^(1/x) using logarithms and L'Hopital's Rule.",
+    "given": "Limit of y = (1 + sin(3x))^(1/x) as x approaches 0+.",
+    "formulaOrRule": "For exponential indeterminate forms (1^infinity, 0^0, infinity^0), compute L = lim ln(y) via L'Hopital's Rule, then exponentiate back: lim y = e^L.",
+    "steps": [
+      "Step 1: Verify indeterminate form as x -> 0+: base 1 + sin(3x) -> 1 and exponent 1/x -> +infinity, confirming the 1^infinity indeterminate form.",
+      "Step 2: Take the natural logarithm: ln y = (1/x) * ln(1 + sin(3x)) = ln(1 + sin(3x)) / x, which has form ln(1)/0 = 0/0.",
+      "Step 3: Apply L'Hopital's Rule to lim (x -> 0+) ln y: lim (x -> 0+) [ (3 cos(3x) / (1 + sin(3x))) / 1 ] = 3 * cos(0) / (1 + 0) = 3.",
+      "Step 4: Exponentiate back from ln y -> 3 to y: lim (x -> 0+) (1 + sin(3x))^(1/x) = e^3."
+    ],
+    "finalAnswer": "lim (x -> 0+) (1 + sin(3x))^(1/x) = e^3.",
+    "examTip": "NEVER leave the answer as 3—the limit of ln(y) is 3, so the limit of y itself is ALWAYS e^3."
+  },
+  {
+    "id": "mth101-s5-01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 1,
+    "questionType": "derivation",
+    "marks": 5,
+    "q": "Compute the exact area under the parabola y = x^2 over the interval [0, 2] directly as the limit of right-endpoint Riemann Sums, and verify your answer using Part 1 of the Fundamental Theorem of Calculus (FTC).",
+    "given": "Non-negative function f(x) = x^2 on closed interval [0, 2].",
+    "formulaOrRule": "Right-Endpoint Riemann Sum: Area = lim (n -> infinity) sum(k=1 to n) f(a + k*Delta x) * Delta x, using sum(k=1 to n) k^2 = n(n+1)(2n+1)/6.",
+    "steps": [
+      "Step 1: Partition [0, 2] into n equal subintervals of width Delta x = (2 - 0)/n = 2/n. The right endpoint of the kth subinterval is x_k^* = 0 + k(2/n) = 2k/n.",
+      "Step 2: Compute the height and area of the kth rectangle: f(x_k^*) = (2k/n)^2 = 4k^2 / n^2, so kth rectangle area = (4k^2 / n^2)(2/n) = 8k^2 / n^3.",
+      "Step 3: Sum from k = 1 to n and factor out constants independent of k: S_n = (8/n^3) * sum(k=1 to n) k^2 = (8/n^3) * [ n(n + 1)(2n + 1) / 6 ].",
+      "Step 4: Expand and simplify in powers of 1/n: S_n = (4/3) * [ (n/n) * (1 + 1/n) * (2 + 1/n) ] = (4/3)(1 + 1/n)(2 + 1/n).",
+      "Step 5: Take lim (n -> infinity) S_n = (4/3)(1 + 0)(2 + 0) = 8/3. Verification by Fundamental Theorem of Calculus (FTC) Part 1: integral(0 to 2) x^2 dx = [x^3 / 3]_0^2 = 8/3 - 0 = 8/3."
+    ],
+    "finalAnswer": "Exact area = 8/3 square units (verified by both Riemann Sum limit and FTC Part 1).",
+    "examTip": "Always factor n-expressions outside the Sigma sum (since Sigma only sums over index k) and cross-check your Riemann limit with FTC Part 1."
+  },
+  {
+    "id": "mth101-s5-02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Antiderivatives, Riemann Sums, FTC & Integration Techniques",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Evaluate BOTH integrals using the appropriate technique: (a) integral x^2 * e^x dx by Integration by Parts (IBP), and (b) integral [ (5x - 3) / ((x - 1)(x + 3)) ] dx by Partial Fraction Decomposition (PFD).",
+    "given": "Part (a): product x^2 * e^x. Part (b): proper rational fraction (5x - 3) / [(x - 1)(x + 3)].",
+    "formulaOrRule": "Integration by Parts (IBP): integral(u dv) = uv - integral(v du) with LIATE; Partial Fraction Decomposition (PFD) into A/(x - 1) + B/(x + 3).",
+    "steps": [
+      "Step 1: Part (a) — First IBP pass with u = x^2 (du = 2x dx) and dv = e^x dx (v = e^x): integral x^2 e^x dx = x^2 e^x - 2 * integral x e^x dx.",
+      "Step 2: Second IBP pass on integral x e^x dx with u = x (du = dx), dv = e^x dx (v = e^x): integral x e^x dx = x e^x - e^x. Substituting back gives x^2 e^x - 2(x e^x - e^x) + C = e^x(x^2 - 2x + 2) + C.",
+      "Step 3: Part (b) — Set (5x - 3)/[(x - 1)(x + 3)] = A/(x - 1) + B/(x + 3). Clear denominators: 5x - 3 = A(x + 3) + B(x - 1).",
+      "Step 4: Solve for A and B by root substitution: at x = 1, 5(1) - 3 = 4A => 2 = 4A => A = 1/2; at x = -3, 5(-3) - 3 = -4B => -18 = -4B => B = 9/2.",
+      "Step 5: Integrate term-by-term: integral [ (1/2)/(x - 1) + (9/2)/(x + 3) ] dx = (1/2) ln|x - 1| + (9/2) ln|x + 3| + C."
+    ],
+    "finalAnswer": "(a) e^x(x^2 - 2x + 2) + C;  (b) (1/2) ln|x - 1| + (9/2) ln|x + 3| + C.",
+    "examTip": "Always differentiate your final antiderivative mentally to verify you recover the exact original integrand."
+  },
+  {
+    "id": "mth101-s5-03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Find the exact area of the finite region enclosed between the parabola y = x^2 - 6x - 7 and the straight line y = x + 1.",
+    "given": "Two curves y = x^2 - 6x - 7 and y = x + 1 in the Cartesian plane.",
+    "formulaOrRule": "Area Between Curves: A = integral(a to b) [ f_top(x) - g_bottom(x) ] dx where a and b solve f(x) = g(x).",
+    "steps": [
+      "Step 1: Find intersection limits by equating both y-expressions: x^2 - 6x - 7 = x + 1 => x^2 - 7x - 8 = 0 => (x - 8)(x + 1) = 0, giving x = -1 and x = 8.",
+      "Step 2: Determine top vs bottom curve on [-1, 8] using test point x = 0: line gives y = 1 while parabola gives y = -7, so y = x + 1 lies strictly above y = x^2 - 6x - 7.",
+      "Step 3: Set up and simplify the area integral: A = integral(-1 to 8) [ (x + 1) - (x^2 - 6x - 7) ] dx = integral(-1 to 8) (-x^2 + 7x + 8) dx.",
+      "Step 4: Evaluate via Fundamental Theorem of Calculus (FTC) Part 1: [ -x^3/3 + (7/2)x^2 + 8x ]_(-1)^8 = (-512/3 + 224 + 64) - (1/3 + 7/2 - 8) = (-512/3 + 288) - (1/3 - 9/2) = -513/3 + 288 + 9/2 = -171 + 288 + 4.5 = 121.5 = 243/2."
+    ],
+    "finalAnswer": "Exact enclosed area A = 243 / 2 = 121.5 square units.",
+    "examTip": "Double-check quadratic area integrals with the parabola chord shortcut A = |a|(b - a)^3 / 6 = 1 * (8 - (-1))^3 / 6 = 729 / 6 = 243 / 2!"
+  },
+  {
+    "id": "mth101-s5-04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Let R be the region bounded by y = x^2 and y = 2x in the first quadrant. Compute the volume of the solid generated when R is revolved (a) about the x-axis using the Washer Method, and (b) about the y-axis using the Cylindrical Shell Method.",
+    "given": "Planar region R enclosed by y = 2x and y = x^2 in Quadrant I.",
+    "formulaOrRule": "Washer Method (x-axis): V = pi * integral(a to b) (R^2 - r^2) dx; Cylindrical Shell Method (y-axis): V = 2*pi * integral(a to b) x * [f_top(x) - g_bottom(x)] dx.",
+    "steps": [
+      "Step 1: Locate intersection limits: solve x^2 = 2x => x(x - 2) = 0 => x = 0 and x = 2. On [0, 2], test x = 1: 2(1) = 2 > 1^2 = 1, so top curve is y = 2x and bottom curve is y = x^2.",
+      "Step 2: Part (a) — Washer Method about the x-axis with outer radius R(x) = 2x and inner radius r(x) = x^2: V_x = pi * integral(0 to 2) [ (2x)^2 - (x^2)^2 ] dx = pi * integral(0 to 2) (4x^2 - x^4) dx.",
+      "Step 3: Evaluate V_x = pi * [ (4/3)x^3 - (1/5)x^5 ]_0^2 = pi * (32/3 - 32/5) = pi * (160 - 96)/15 = 64*pi / 15.",
+      "Step 4: Part (b) — Cylindrical Shell Method about the y-axis with shell radius = x and height = 2x - x^2: V_y = 2*pi * integral(0 to 2) x(2x - x^2) dx = 2*pi * integral(0 to 2) (2x^2 - x^3) dx.",
+      "Step 5: Evaluate V_y = 2*pi * [ (2/3)x^3 - (1/4)x^4 ]_0^2 = 2*pi * (16/3 - 4) = 2*pi * (4/3) = 8*pi / 3."
+    ],
+    "finalAnswer": "(a) About x-axis (Washer): V = 64*pi / 15;  (b) About y-axis (Cylindrical Shell): V = 8*pi / 3.",
+    "examTip": "Notice how both methods integrated cleanly in dx without solving for x in terms of y: use Washer perpendicular to the axis and Shell parallel to the axis!"
+  },
+  {
+    "id": "mth101-s5-05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Area, Volumes (Disk/Washer/Shell), Arc Length & Improper Integrals",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Determine whether each improper integral converges or diverges, and evaluate if convergent: (a) integral(0 to +infinity) [ 1 / (1 + x^2) ] dx, and (b) integral(0 to 4) [ 1 / sqrt(4 - x) ] dx.",
+    "given": "Part (a): Type I infinite-interval integral. Part (b): Type II improper integral with Vertical Asymptote (VA) at right endpoint x = 4.",
+    "formulaOrRule": "Type I replaces +infinity by lim (t -> +infinity); Type II replaces singular endpoint x = 4 by lim (t -> 4-).",
+    "steps": [
+      "Step 1: Part (a) — Rewrite as a limit: lim (t -> +infinity) integral(0 to t) dx / (1 + x^2) = lim (t -> +infinity) [ arctan(x) ]_0^t.",
+      "Step 2: Evaluate limit: lim (t -> +infinity) [ arctan(t) - arctan(0) ] = pi/2 - 0 = pi/2 (convergent).",
+      "Step 3: Part (b) — Notice integrand 1/sqrt(4 - x) blows up at x = 4. Rewrite as a one-sided limit: lim (t -> 4-) integral(0 to t) (4 - x)^(-1/2) dx.",
+      "Step 4: Integrate with u = 4 - x (du = -dx): antiderivative is -2*sqrt(4 - x). Evaluate lim (t -> 4-) [ -2*sqrt(4 - t) - (-2*sqrt(4)) ] = 0 + 4 = 4 (convergent)."
+    ],
+    "finalAnswer": "(a) Converges to pi / 2;  (b) Converges to 4.",
+    "examTip": "Always explicitly write the limit notation lim (t -> infinity) or lim (t -> 4-) in your steps—VU grading rubrics award marks specifically for proper limit setup."
+  },
+  {
+    "id": "mth101-s5-06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sequences, Series Convergence Tests & Taylor / Maclaurin Series",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "(a) Find the Radius of Convergence (ROC) and full Interval of Convergence of the power series sum(n=1 to infinity) [ (-1)^n * (x - 3)^n / (n * 2^n) ]. (b) Derive the Maclaurin polynomial of degree 4 for f(x) = cos(2x).",
+    "given": "Part (a): Power series centered at a = 3. Part (b): f(x) = cos(2x) centered at a = 0.",
+    "formulaOrRule": "Ratio Test L = lim |u_(n+1)/u_n| < 1 gives open interval of convergence (test BOTH endpoints separately); Maclaurin series f(x) = sum [f^(n)(0)/n!] x^n.",
+    "steps": [
+      "Step 1: Part (a) — Apply the Ratio Test to u_n = (-1)^n (x - 3)^n / (n * 2^n): L = lim (n -> infinity) | [(x - 3)^(n+1) / ((n + 1)*2^(n+1))] * [(n * 2^n) / (x - 3)^n] | = (|x - 3| / 2) * lim [n / (n + 1)] = |x - 3| / 2.",
+      "Step 2: Require L < 1 for absolute convergence: |x - 3| / 2 < 1 => |x - 3| < 2 => 1 < x < 5. Hence Radius of Convergence (ROC) is R = 2.",
+      "Step 3: Test left endpoint x = 1: (-1)^n (-2)^n / (n * 2^n) = (+2)^n / (n * 2^n) = 1/n, giving the divergent Harmonic Series sum(1/n) (exclude x = 1).",
+      "Step 4: Test right endpoint x = 5: (-1)^n (2)^n / (n * 2^n) = (-1)^n / n, giving the convergent Alternating Harmonic Series by the Alternating Series Test (AST) (include x = 5). Full Interval of Convergence: (1, 5].",
+      "Step 5: Part (b) — Substitute u = 2x into the standard Maclaurin series cos(u) = 1 - u^2/2! + u^4/4! - ... up to degree 4: P_4(x) = 1 - (2x)^2 / 2 + (2x)^4 / 24 = 1 - 2x^2 + (2/3)x^4."
+    ],
+    "finalAnswer": "(a) ROC R = 2, Interval of Convergence = (1, 5];  (b) P_4(x) = 1 - 2x^2 + (2/3)x^4.",
+    "examTip": "At endpoints of a power series, ALWAYS substitute x explicitly into the series and simplify (-1)^n * (-1)^n = +1 carefully so you do not swap the open and closed brackets!"
+  }
+]

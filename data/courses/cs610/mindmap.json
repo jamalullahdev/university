@@ -1,0 +1,235 @@
+{
+  "root": "CS610 — Computer Networks",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Framing, CRC & Ethernet",
+      "children": [
+        {
+          "label": "Framing & Error Control",
+          "details": [
+            {
+              "label": "Byte Stuffing",
+              "keyFact": "ESC prefix protects embedded SOH/EOT/ESC bytes in data"
+            },
+            {
+              "label": "CRC Polynomials",
+              "keyFact": "Modulo-2 XOR division remainder appended as FCS"
+            }
+          ]
+        },
+        {
+          "label": "CSMA/CD Arbitration",
+          "details": [
+            {
+              "label": "Listen & Jam",
+              "keyFact": "Sense carrier; transmit 32-bit Jam + Binary Exponential Backoff on collision"
+            },
+            {
+              "label": "64-Byte Rule",
+              "keyFact": "Min 64B (512 bits) guarantees round-trip collision detect"
+            }
+          ]
+        },
+        {
+          "label": "Ethernet 802.3 & MAC",
+          "details": [
+            {
+              "label": "48-bit Addressing",
+              "keyFact": "24-bit OUI vendor + 24-bit card ID; FF:FF:FF:FF:FF:FF = Broadcast"
+            },
+            {
+              "label": "Switch Isolation",
+              "keyFact": "Dedicated collision domain per port; full-duplex removes CSMA/CD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Switching, STP, Routing & ATM",
+      "children": [
+        {
+          "label": "Bridges, STP & VLANs",
+          "details": [
+            {
+              "label": "STP Election",
+              "keyFact": "Lowest Bridge ID wins Root; blocks redundant loop ports"
+            },
+            {
+              "label": "802.1Q VLANs",
+              "keyFact": "4-byte tag divides one switch into separate broadcast domains"
+            }
+          ]
+        },
+        {
+          "label": "Routing Paradigms",
+          "details": [
+            {
+              "label": "Distance-Vector",
+              "keyFact": "Bellman-Ford shares neighbor estimates; needs Split Horizon"
+            },
+            {
+              "label": "Link-State",
+              "keyFact": "Dijkstra SPF floods LSAs to build global topology graph"
+            }
+          ]
+        },
+        {
+          "label": "ATM WAN & Performance",
+          "details": [
+            {
+              "label": "53-Byte ATM Cell",
+              "keyFact": "5-byte VPI/VCI header + 48-byte SAR payload"
+            },
+            {
+              "label": "Delay Formulas",
+              "keyFact": "Tx = L/R, Prop = d/s, BDP = R * RTT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: IPv4, Fragmentation & Subnetting",
+      "children": [
+        {
+          "label": "IPv4 Header Mechanics",
+          "details": [
+            {
+              "label": "20-Byte Base",
+              "keyFact": "IHL=5 (32-bit words); TTL drops 1/hop; Proto 6=TCP, 17=UDP"
+            },
+            {
+              "label": "Fragmentation Math",
+              "keyFact": "Payload % 8 == 0 except final (MF=0); Offset = byte / 8"
+            }
+          ]
+        },
+        {
+          "label": "Classful & Private IPs",
+          "details": [
+            {
+              "label": "Classes A/B/C/D",
+              "keyFact": "A (1-126 /8), B (128-191 /16), C (192-223 /24), D (Multicast)"
+            },
+            {
+              "label": "RFC 1918 Private",
+              "keyFact": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+            }
+          ]
+        },
+        {
+          "label": "CIDR & VLSM Design",
+          "details": [
+            {
+              "label": "Host Formula",
+              "keyFact": "Usable hosts = 2^(host bits) - 2"
+            },
+            {
+              "label": "VLSM Ordering",
+              "keyFact": "Assign largest host subnet first; WAN links use /30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: ARP, ICMP, IPv6 & TCP/UDP",
+      "children": [
+        {
+          "label": "ARP & ICMP Diagnostics",
+          "details": [
+            {
+              "label": "ARP Scope",
+              "keyFact": "Broadcast Request + Unicast Reply inside local LAN only"
+            },
+            {
+              "label": "ICMP Messages",
+              "keyFact": "Ping Types 8/0; Traceroute TTL Exceeded Type 11"
+            }
+          ]
+        },
+        {
+          "label": "IPv6 Protocol",
+          "details": [
+            {
+              "label": "128-Bit Syntax",
+              "keyFact": "8 hex groups; \"::\" allowed once; NDP replaces ARP"
+            },
+            {
+              "label": "40-Byte Fixed Header",
+              "keyFact": "Zero checksum; host-only Path MTU fragmentation"
+            }
+          ]
+        },
+        {
+          "label": "UDP & TCP Transport",
+          "details": [
+            {
+              "label": "UDP vs TCP",
+              "keyFact": "UDP = fast 8B; TCP = reliable stream + SYN/SYN-ACK/ACK"
+            },
+            {
+              "label": "Window Control",
+              "keyFact": "Send limit = min(cwnd congestion, rwnd receiver window)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: DHCP, NAT, BGP/OSPF & DNS",
+      "children": [
+        {
+          "label": "DHCP & NAPT",
+          "details": [
+            {
+              "label": "DHCP DORA",
+              "keyFact": "Discover, Offer, Request, ACK on UDP ports 67/68"
+            },
+            {
+              "label": "NAPT Port Rewrite",
+              "keyFact": "Maps multiple private LAN hosts onto one public IP via ports"
+            }
+          ]
+        },
+        {
+          "label": "IGP vs EGP Routing",
+          "details": [
+            {
+              "label": "RIP vs OSPF",
+              "keyFact": "RIP max 15 hops (UDP 520); OSPF Dijkstra Areas (IP 89)"
+            },
+            {
+              "label": "BGP Path-Vector",
+              "keyFact": "TCP 179; rejects own ASN in AS-PATH to stop global loops"
+            }
+          ]
+        },
+        {
+          "label": "DNS & App Ports",
+          "details": [
+            {
+              "label": "DNS Hierarchy",
+              "keyFact": "Root -> TLD -> Authoritative via UDP/TCP port 53"
+            },
+            {
+              "label": "Socket 5-Tuple",
+              "keyFact": "HTTP 80, HTTPS 443, SSH 22, SMTP 25, FTP 20/21"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

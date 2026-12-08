@@ -1,0 +1,25 @@
+{
+  "code": "ENG201",
+  "title": "Business and Technical English Writing",
+  "shortTitle": "Bus. & Tech. English",
+  "track": "allied",
+  "credits": 3,
+  "instructor": "Saima Asghar (MA ELT, University of Warwick)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG201",
+  "overview": "Complete Midterm and Final Term preparation for Virtual University (VU) ENG201 (Business and Technical English Writing) across all 45 official lectures. Phases 1–3 (Midterm Track, Weeks 1–8, Lectures 1–30) cover oral versus written communication, reader-centered writing, audience analysis (Primary, Secondary, Gatekeeper, and Phantom readers), defining explicit and implicit objectives, accuracy, clarity, coherence, the Seven C's of effective communication, the Three-Step writing process (Plan, Compose, Revise), memorandums, meeting documents, business letters, direct good-news messages, indirect bad-news buffers, persuasive Attention, Interest, Desire, Action (AIDA) messages, short and long formal reports, empirical research and feasibility reports, progress reports, technical proposals including Request for Proposal (RFP) and Request for Quotation (RFQ), and hazard-safe user instructions. Phases 4–5 (Final Track, Weeks 9–16, Lectures 31–45) cover selecting and designing twelve types of visual aids, writing technical specifications and analysis reports, eliminating common writing problems (wordiness, nominalizations, stacked nouns, dangling modifiers), language review of paragraphs, sentences, punctuation, and mechanics, active listening, planning and conducting interviews and meetings, and delivering effective speeches and oral presentations.",
+  "midtermLectures": "Lectures 1–30 (Weeks 1–8 · Phases 1–3; Foundations, Business Messages, Reports, Proposals & Instructions)",
+  "finalLectures": "Lectures 31–45 (Weeks 9–16 · Phases 4–5; Visual Aids, Specifications, Language Mechanics, Interviews & Oral Presentations)",
+  "sampleMcq": {
+    "q": "A warranty repair request from a customer must be declined because the device suffered liquid damage outside policy coverage. Which organizational sequence should the business writer use to preserve goodwill?",
+    "o": [
+      "Direct approach: state the refusal in the very first sentence before giving any explanation",
+      "Indirect approach: open with a neutral buffer, state objective reasons, de-emphasize the refusal, and close courteously",
+      "Persuasive AIDA sequence: open with a dramatic sales hook before mentioning the warranty terms",
+      "Chronological memorandum sequence: list repair technician timestamps without addressing the customer"
+    ],
+    "a": 1,
+    "e": "Bad-news messages require the Indirect (Inductive) approach so the reader understands the fair, objective policy reasons before encountering a softened refusal, protecting customer goodwill.",
+    "term": "midterm",
+    "topic": "Indirect Bad-News Buffer Strategy"
+  }
+}

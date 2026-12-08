@@ -4481,6 +4481,402 @@
       "pages": 3,
       "size_kb": 230.1,
       "status": "browser_ingested"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_1im4LNCq.pdf",
+      "pages": 65,
+      "size_kb": 4718.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_1N8NYIZx.pdf",
+      "pages": 8,
+      "size_kb": 340.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_1zOx73Rc.pdf",
+      "pages": 8,
+      "size_kb": 382.7,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_1V-n1PA_.pdf",
+      "pages": 10,
+      "size_kb": 696.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_101XbBvn.pdf",
+      "pages": 7,
+      "size_kb": 273.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "midterm",
+      "label": "CS411 midterm (vuapex)",
+      "file": "CS411/midterm/CS411_vuapex_1FbVOXYd.pdf",
+      "pages": 16,
+      "size_kb": 264.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1PXESsmT.pdf",
+      "pages": 10,
+      "size_kb": 33.8,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1HAou2tm.pdf",
+      "pages": 43,
+      "size_kb": 746.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1u-6Oif8.pdf",
+      "pages": 6,
+      "size_kb": 513.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1Ctnwe1f.pdf",
+      "pages": 66,
+      "size_kb": 1540.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_18EpQ4VP.pdf",
+      "pages": 43,
+      "size_kb": 1511.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_18DyH-v2.pdf",
+      "pages": 6,
+      "size_kb": 281.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1V_aWidW.pdf",
+      "pages": 10,
+      "size_kb": 439.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_18vcRk3A.pdf",
+      "pages": 2,
+      "size_kb": 256.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1e2IxwAh.pdf",
+      "pages": 20,
+      "size_kb": 516.1,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1tDp3zir.pdf",
+      "pages": 9,
+      "size_kb": 575.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1B68JH6t.pdf",
+      "pages": 10,
+      "size_kb": 696.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "final",
+      "label": "CS411 final (vuapex)",
+      "file": "CS411/final/CS411_vuapex_1q_w3xJn.pdf",
+      "pages": 7,
+      "size_kb": 275.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1LIZStlo.pdf",
+      "pages": 7,
+      "size_kb": 290.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1ERHTf-B.pdf",
+      "pages": 7,
+      "size_kb": 807.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1Q4CK0VI.pdf",
+      "pages": 17,
+      "size_kb": 1223.1,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1e5M55vf.pdf",
+      "pages": 11,
+      "size_kb": 609.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1gerpIfm.pdf",
+      "pages": 2,
+      "size_kb": 83.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1Cc-_qa4.pdf",
+      "pages": 5,
+      "size_kb": 221.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1AYnXQHc.pdf",
+      "pages": 3,
+      "size_kb": 129.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1E56vH14.pdf",
+      "pages": 2,
+      "size_kb": 113.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1BJ2lsSr.pdf",
+      "pages": 9,
+      "size_kb": 662.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1bjlARqp.pdf",
+      "pages": 21,
+      "size_kb": 425.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "midterm",
+      "label": "CS501 midterm (vuapex)",
+      "file": "CS501/midterm/CS501_vuapex_1BLICE2G.pdf",
+      "pages": 3,
+      "size_kb": 97.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1-aqCoMC.pdf",
+      "pages": 5,
+      "size_kb": 127.5,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_18bYlbgR.pdf",
+      "pages": 219,
+      "size_kb": 2123.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_18SAEN1X.pdf",
+      "pages": 3,
+      "size_kb": 76.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1lRPQdkb.pdf",
+      "pages": 2,
+      "size_kb": 49.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1iyRiQCi.pdf",
+      "pages": 3,
+      "size_kb": 50.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1NUh62TF.pdf",
+      "pages": 27,
+      "size_kb": 2092.9,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1WoZHFfQ.pdf",
+      "pages": 51,
+      "size_kb": 1669.7,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_13YEsJee.pdf",
+      "pages": 8,
+      "size_kb": 149.2,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1ilX_hx9.pdf",
+      "pages": 7,
+      "size_kb": 178.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1-gqQ52u.pdf",
+      "pages": 39,
+      "size_kb": 890.0,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1dj2Lzo2.pdf",
+      "pages": 3,
+      "size_kb": 127.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "final",
+      "label": "CS501 final (vuapex)",
+      "file": "CS501/final/CS501_vuapex_1-jbxQB6.pdf",
+      "pages": 3,
+      "size_kb": 157.4,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS411",
+      "term": "handout",
+      "label": "CS411 handout (vu_updated)",
+      "file": "CS411/handout/CS411_vu_updated_1ETUUq2u.pdf",
+      "pages": 259,
+      "size_kb": 6427.6,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "handout",
+      "label": "CS501 handout (vu_updated)",
+      "file": "CS501/handout/CS501_vu_updated_1H-UF1W7.pdf",
+      "pages": 359,
+      "size_kb": 16571.3,
+      "status": "downloaded"
+    },
+    {
+      "course": "CS501",
+      "term": "handout",
+      "label": "CS501 handout (vu_highlighted)",
+      "file": "CS501/handout/CS501_vu_highlighted_1VLkyZf-.pdf",
+      "pages": 189,
+      "size_kb": 12874.2,
+      "status": "downloaded"
     }
   ],
   "failed": [

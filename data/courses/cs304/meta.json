@@ -1,0 +1,25 @@
+{
+  "code": "CS304",
+  "title": "Object Oriented Programming",
+  "shortTitle": "Object-Oriented Prog.",
+  "track": "prog",
+  "credits": 3,
+  "instructor": "Mr. Shafiq-ur-Rehman (M.Sc. Electrical Engineering, George Washington University, USA)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304",
+  "overview": "Complete Virtual University CS304 Object-Oriented Programming (OOP) curriculum across Lectures 1–31: Abstraction, Encapsulation, Classes, Constructors/Destructors, this/const/static, Composition vs Aggregation, Operator Overloading, Inheritance, Multiple Inheritance & Diamond Problem, Virtual vtable Polymorphism, Templates, Standard Template Library (STL), and Exception Handling.",
+  "midtermLectures": "Lectures 1–19 (Weeks 1–8)",
+  "finalLectures": "Lectures 20–31 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "What happens if a Base class pointer deletes a derived object (`delete basePtr;`) when the Base destructor is NOT marked `virtual`?",
+    "o": [
+      "Both Derived and Base destructors run in reverse order cleanly",
+      "Only Base destructor executes (`Static Binding`), skipping Derived destructor and leaking Derived heap resources",
+      "C++ compiler rejects compilation automatically",
+      "Virtual Function Table repairs the leak at runtime"
+    ],
+    "a": 1,
+    "e": "Without a virtual destructor on the Base class, `delete basePtr` binds statically to Base::~Base(), skipping Derived cleanup and leaking resources.",
+    "term": "final",
+    "topic": "Virtual Destructors"
+  }
+}

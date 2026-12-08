@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Software Categories, C/C++ Build Pipeline & Data Types",
+        "lectureRange": "Lectures 1–4",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish System Software (OS/Compiler/Linker) from Application Software.",
+          "Trace Preprocessor -> Compiler -> Linker steps and integer division vs floating promotion."
+        ],
+        "checkpoint": "Predict output of mixed `int / int` vs `static_cast<double>` expressions."
+      },
+      {
+        "week": 2,
+        "title": "Decisions (`if/else`, `switch`) & Repetition Loops",
+        "lectureRange": "Lectures 5–8",
+        "phaseId": 1,
+        "goals": [
+          "Trace `switch` `break` omissions (fall-through) and `=` assignment-in-condition traps.",
+          "Compare pre-test `while`/`for` vs guaranteed single-pass post-test `do-while` loops."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and loop output predictions."
+      },
+      {
+        "week": 3,
+        "title": "Functions, Call-by-Value vs Reference & Variable Scope",
+        "lectureRange": "Lectures 9–10",
+        "phaseId": 2,
+        "goals": [
+          "Compare Call-by-Value copies against Call-by-Reference (`int&`) alias parameters.",
+          "Trace `auto` local vs `static` local vs `global` storage duration."
+        ],
+        "checkpoint": "Trace `swap(int&, int&)` vs broken `swap(int, int)` accurately."
+      },
+      {
+        "week": 4,
+        "title": "1D/2D Arrays, Pointer Arithmetic & Array-Pointer Equivalence",
+        "lectureRange": "Lectures 11–13",
+        "phaseId": 2,
+        "goals": [
+          "Trace `arr[i] == *(arr + i)` scaling by `sizeof(type)` and passing arrays to functions (`size` param!).",
+          "Contrast `const int* p` (data locked) vs `int* const p` (pointer locked)."
+        ],
+        "checkpoint": "Complete Phase 2 25-MCQ drill and 6 pointer/array worked traces."
+      },
+      {
+        "week": 5,
+        "title": "C-Strings (`'\\0'`), File I/O (`fstream`) & `struct` Records",
+        "lectureRange": "Lectures 14–16",
+        "phaseId": 3,
+        "goals": [
+          "Count null-terminator `'\\0'` buffer sizing (`char s[6] = \"Hello\";`) and `strcmp` zero-match rule.",
+          "Read/write sequential files cleanly via `ifstream`/`ofstream` and avoid the trailing `while(!in.eof())` double-read bug."
+        ],
+        "checkpoint": "Write a clean `struct` record append/search file loop."
+      },
+      {
+        "week": 6,
+        "title": "Bitwise Operators, Bit-Masking & `#define` Macro Traps",
+        "lectureRange": "Lectures 17–19",
+        "phaseId": 3,
+        "goals": [
+          "Use Bitwise `&`, `|`, `^`, `~`, `<<`, `>>` to set, clear, test, and toggle individual flag bits.",
+          "Spot missing-parentheses evaluation bugs inside `#define SQ(x) x*x`."
+        ],
+        "checkpoint": "Complete Phase 3 25-MCQ drill and C-string/bitwise problems."
+      },
+      {
+        "week": 7,
+        "title": "Midterm Code-Tracing & Bug-Hunting Synthesis",
+        "lectureRange": "Midterm Review",
+        "phaseId": 3,
+        "goals": [
+          "Predict outputs across loops, pointer arithmetic, `static` locals, `strcmp`, and bitmasks.",
+          "Eliminate off-by-one array and `switch` fall-through errors."
+        ],
+        "checkpoint": "Score >= 85% across Midterm Phases 1–3."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Simulation & Timed Portal Check",
+        "lectureRange": "Midterm Exam Ready",
+        "phaseId": 3,
+        "goals": [
+          "Run timed Midterm Exam Portal drills in both Topic Sequence and Random modes.",
+          "Verify all worked solutions cleanly."
+        ],
+        "checkpoint": "Phases 1–3 ticked complete."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Dynamic Memory: C (`malloc/calloc/free`) vs C++ (`new/delete`)",
+        "lectureRange": "Lectures 20–24",
+        "phaseId": 4,
+        "goals": [
+          "Compare `malloc`/`calloc` raw untyped allocation against type-safe `new`/`delete[]` invoking constructors.",
+          "Prevent Memory Leaks and Dangling Pointers cleanly (`ptr = nullptr`)."
+        ],
+        "checkpoint": "Allocate and free a dynamic 2D matrix cleanly row-by-row."
+      },
+      {
+        "week": 10,
+        "title": "Structured Programming -> C++ Classes, Objects & Friends",
+        "lectureRange": "Lectures 25–30",
+        "phaseId": 4,
+        "goals": [
+          "Design classes with `private` invariants, Constructors, Destructors, `friend` helpers, and Arrays of Objects.",
+          "Compare References (`int&`: non-null alias) against Pointers (`int*`: reassignable, nullable)."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and Dynamic Memory / Class traces."
+      },
+      {
+        "week": 11,
+        "title": "C++ I/O Streams, Manipulators & `<<` / `>>` Overloading",
+        "lectureRange": "Lectures 31–36",
+        "phaseId": 5,
+        "goals": [
+          "Format tables using `<iomanip>` (`setw`, `setprecision`, `fixed`, `left/right`, sticky vs non-sticky!).",
+          "Write non-member `friend ostream& operator<<` and User-Defined Manipulators."
+        ],
+        "checkpoint": "Identify which manipulators reset after 1 output (`setw`) vs stay persistent (`fixed`)."
+      },
+      {
+        "week": 12,
+        "title": "Deep Copy Constructor & Copy Assignment Operator (`operator=`)",
+        "lectureRange": "Lectures 37–40",
+        "phaseId": 5,
+        "goals": [
+          "Distinguish `MyVec b = a;` (Copy Constructor) from `b = a;` (Assignment `operator=`).",
+          "Implement deep pointer cloning with self-assignment guard (`if (this == &rhs) return *this;`)."
+        ],
+        "checkpoint": "Spot double-free crashes caused by compiler default Shallow Copy."
+      },
+      {
+        "week": 13,
+        "title": "Generic Programming: Function Templates & Class Templates",
+        "lectureRange": "Lectures 41–45",
+        "phaseId": 5,
+        "goals": [
+          "Write `template <typename T>` functions and generic container classes (`Stack<T>`, `Matrix<T>`).",
+          "Handle mixed-type template calls explicitly (`maxVal<double>(5, 3.2)`)."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ drill and Stream/Deep-Copy/Template answers."
+      },
+      {
+        "week": 14,
+        "title": "Integrated C-to-C++ Program Tracing Practice",
+        "lectureRange": "Final Synthesis",
+        "phaseId": 5,
+        "goals": [
+          "Trace combined pointer, dynamic class, `setw`, `operator=`, and template code.",
+          "Verify all Phase 4 & 5 past subjective answers."
+        ],
+        "checkpoint": "Achieve >= 90% on Phase 4 & 5 drills."
+      },
+      {
+        "week": 15,
+        "title": "Timed Full-Term Portal Simulation (1–50 min)",
+        "lectureRange": "Exam Readiness",
+        "phaseId": 5,
+        "goals": [
+          "Run timed Final Term simulations across both Topic Sequence and Random modes.",
+          "Review every missed C/C++ precedence and memory rule."
+        ],
+        "checkpoint": "Final score >= 85% sustained."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Mastery Sign-Off",
+        "lectureRange": "Course Complete",
+        "phaseId": 5,
+        "goals": [
+          "Quick final revision of Bitwise masks, Pointer scaling, `operator=`, and Templates.",
+          "Mark all 5 CS201 phases verified complete."
+        ],
+        "checkpoint": "All 5 CS201 phases ticked complete."
+      }
+    ]
+  }
+}

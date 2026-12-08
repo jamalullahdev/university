@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VU PrepHub Canonical Course Package Schema",
+  "version": "2.0.0",
+  "files": {
+    "meta.json": {
+      "required": [
+        "code",
+        "title",
+        "shortTitle",
+        "track",
+        "credits",
+        "instructor",
+        "ocwUrl",
+        "overview",
+        "midtermLectures",
+        "finalLectures",
+        "sampleMcq"
+      ],
+      "tracks": ["arch", "prog", "allied"],
+      "sampleMcqRequired": ["q", "o", "a", "e", "term", "topic"]
+    },
+    "study_plan.json": {
+      "required": ["midterm", "final"],
+      "midtermWeeks": [1, 2, 3, 4, 5, 6, 7, 8],
+      "finalWeeks": [9, 10, 11, 12, 13, 14, 15, 16],
+      "weekRequired": ["week", "title", "lectureRange", "phaseId", "goals", "checkpoint"]
+    },
+    "modules.json": {
+      "required": ["phases"],
+      "phaseCount": 5,
+      "midtermPhaseIds": [1, 2, 3],
+      "finalPhaseIds": [4, 5],
+      "phaseRequired": ["id", "term", "title", "lectureRange", "foundation", "sections"],
+      "foundationRequired": ["title", "plainBase", "prerequisiteTerms"],
+      "sectionRequired": [
+        "topicId",
+        "topicOrder",
+        "heading",
+        "foundationNote",
+        "explanation",
+        "termsUsed",
+        "keyPoints",
+        "workedExample",
+        "visual",
+        "examFocus"
+      ],
+      "minSectionsPerPhase": 2,
+      "minSvgLength": 1400,
+      "minSvgElements": 10
+    },
+    "mindmap.json": {
+      "required": ["root", "branches"],
+      "minBranches": 5,
+      "branchRequired": ["phaseId", "term", "label", "children"],
+      "minChildrenPerBranch": 3,
+      "minDetailsPerChild": 2
+    },
+    "mcqs.json": {
+      "minTotal": 100,
+      "minPerPhase": 20,
+      "allowedTerms": ["midterm", "final"],
+      "allowedTypes": ["conceptual", "numerical", "code", "scenario"],
+      "requiredFields": ["id", "term", "phase", "topic", "topicOrder", "questionType", "q", "o", "a", "e"],
+      "optionCount": 4,
+      "minExplanationLength": 45,
+      "maxExplanationLength": 460
+    },
+    "subjectives.json": {
+      "minTotal": 25,
+      "minPerPhase": 5,
+      "allowedTerms": ["midterm", "final"],
+      "allowedTypes": ["conceptual", "numerical", "code", "derivation", "analysis"],
+      "allowedMarks": [3, 5],
+      "requiredFields": ["id", "term", "phase", "topic", "topicOrder", "questionType", "marks", "q", "formulaOrRule", "steps", "finalAnswer", "examTip"],
+      "minSteps": 3,
+      "minTotalAnswerLength": 220
+    },
+    "glossary.json": {
+      "minTotal": 25,
+      "requiredFields": ["term", "definition", "phase", "termScope"]
+    },
+    "sources.json": {
+      "required": ["ocwUrl", "handouts", "videoLectures", "pastPapersNote"],
+      "minHandouts": 1,
+      "minVideoLectures": 2
+    }
+  }
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "term": "Peace Be Upon Him (PBUH)",
+    "abbr": "PBUH",
+    "definition": "Honorific salutation (\"Sallallahu Alayhi wa Sallam\") pronounced whenever the name of Prophet Muhammad is mentioned.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Subhanahu wa Ta-ala (SWT)",
+    "abbr": "SWT",
+    "definition": "Honorific phrase meaning \"Glory be to Him, the Exalted,\" used after mentioning the name of Allah.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Radiyallahu Anhu / Anha (RA)",
+    "abbr": "RA",
+    "definition": "Honorific blessing meaning \"May Allah be pleased with him/her,\" used for the Companions (Sahabah) of the Holy Prophet (PBUH).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Alayhis-Salam (AS)",
+    "abbr": "AS",
+    "definition": "Honorific salutation meaning \"Peace be upon him,\" used after mentioning earlier Prophets and noble Angels.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "After Hijrah (AH)",
+    "abbr": "AH",
+    "definition": "Islamic lunar calendar epoch starting from the Prophet Muhammad (PBUH) migration from Makkah to Madinah in 622 Common Era (CE), instituted formally by Hazrat Umar (RA).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Common Era (CE)",
+    "abbr": "CE",
+    "definition": "Standard international solar calendar notation used alongside After Hijrah (AH) dates to anchor historical Seerah and Caliphate timelines.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Islam",
+    "abbr": "Islam",
+    "definition": "Derived from the Arabic root S-L-M (peace and submission), technically meaning willful surrender and obedience to the commands of One Almighty Allah.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Iman (Faith)",
+    "abbr": "Iman",
+    "definition": "Heartfelt conviction, verbal affirmation, and practical commitment to the fundamental Articles of Faith taught by the Prophets of Allah.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Tawheed (Oneness of Allah)",
+    "abbr": "Tawheed",
+    "definition": "Pure Islamic monotheism affirming that Allah alone is the Creator and Sustainer (Rububiyyah), sole worthy object of worship (Uluhiyyah), and peerless in His Names and Attributes (Asma was-Sifat).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shirk (Polytheism / Associating Partners)",
+    "abbr": "Shirk",
+    "definition": "Associating any partner with Allah in His Divinity, worship, or exclusive attributes; the gravest spiritual violation in Islam.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Ihsan (Spiritual Excellence)",
+    "abbr": "Ihsan",
+    "definition": "The highest state of faith defined by the Prophet (PBUH) as worshipping Allah as though you see Him, knowing that even if you do not see Him, He surely sees you.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Malaika (Angels)",
+    "abbr": "Malaika",
+    "definition": "Noble, sinless spiritual beings created by Allah from Noor (light) who execute His cosmic commands without disobedience.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Risalat & Nubuwwat (Prophethood)",
+    "abbr": "Risalat",
+    "definition": "Divine office through which chosen human messengers receive Revelation (Wahi) from Allah to guide humanity toward truth and morality.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Khatm-e-Nubuwwat (Finality of Prophethood)",
+    "abbr": "Khatm",
+    "definition": "Core Islamic creed affirming that Prophet Muhammad (PBUH) is the final Messenger and Seal of all Prophets (Al-Ahzab 33:40), after whom no new prophet will appear.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Barzakh (Intermediate Realm)",
+    "abbr": "Barzakh",
+    "definition": "The transitional stage between physical death and the Day of Resurrection where souls await final judgment.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Taqdeer (Divine Decree / Qada wal-Qadr)",
+    "abbr": "Taqdeer",
+    "definition": "Belief in Allah eternal foreknowledge, written decree, supreme will, and creation of all events while preserving human moral choice (Ikhtiyar) and accountability.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Taqwa (God-Consciousness / Piety)",
+    "abbr": "Taqwa",
+    "definition": "Active inner awareness of Allah that shields a believer from sin, inspires obedience, and grants Furqan (ability to distinguish right from wrong).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Ikhlas (Sincerity / Lillahiyat)",
+    "abbr": "Ikhlas",
+    "definition": "Purifying intention so that worship and righteous deeds are performed solely to seek Allah pleasure, free from worldly vanity or human applause.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Riya (Ostentation / Showing Off)",
+    "abbr": "Riya",
+    "definition": "Performing acts of worship or charity to gain praise and admiration from people rather than Allah; classified in Hadith as hidden or minor shirk.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Ulul Amr (Executive Authority)",
+    "abbr": "Ulul Amr",
+    "definition": "Lawful rulers, scholars, and administrative authorities within an Islamic polity whose obedience is binding only so long as their directives conform to the Quran and Sunnah.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Ibadat (Comprehensive Worship)",
+    "abbr": "Ibadat",
+    "definition": "Complete humble submission and obedience to Allah encompassing formal rituals (Salah, Sawm, Zakah, Hajj) as well as every lawful daily action done with sincere intention.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Nisab (Zakah Threshold)",
+    "abbr": "Nisab",
+    "definition": "Minimum amount of surplus Zakatable wealth (7.5 tola / 87.48g gold or 52.5 tola / 612.36g silver or cash equivalent) held for one lunar year (Hawl) before 2.5% Zakah becomes obligatory.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Masarif-e-Zakah (Recipients of Zakah)",
+    "abbr": "Masarif",
+    "definition": "The eight specific beneficiary categories fixed in Surah At-Tawbah (9:60): Fuqara, Masakin, Amilin, Mu-allafat-ul-Qulub, Fi-Riqab, Gharimin, Fi-Sabilillah, and Ibn-us-Sabil.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Wuquf-e-Arafat (Standing at Arafat)",
+    "abbr": "Wuquf",
+    "definition": "The indispensable central rite of Hajj performed on the 9th of Dhul-Hijjah on the plain of Arafat; as the Prophet (PBUH) declared, \"Hajj is Arafat.\"",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Wahi (Divine Revelation)",
+    "abbr": "Wahi",
+    "definition": "Direct or angelic communication from Allah to His Prophets, divided into Wahi Matlu (recited verbatim revelation, the Holy Quran) and Wahi Ghayr Matlu (inspired prophetic teachings, the Sunnah).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Makki & Madani Surahs",
+    "abbr": "Makki/Madani",
+    "definition": "Chronological division of Quranic chapters revealed before Hijrah (86 Makki Surahs emphasizing creed and Akhirah) and after Hijrah (28 Madani Surahs emphasizing Shariah legislation and statehood).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Mushaf (Compiled Quranic Codex)",
+    "abbr": "Mushaf",
+    "definition": "Physical bound manuscript containing the complete text of the Holy Quran, first unified into a single volume under Hazrat Abu Bakr (RA) and standardized into official copies under Hazrat Usman (RA).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Hadith & Sunnah",
+    "abbr": "Hadith",
+    "definition": "Hadith denotes the documented reports of the Prophet (PBUH) sayings (Qawli), deeds (Fi-li), and tacit approvals (Taqriri); Sunnah denotes his established normative example and legal methodology.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sihah Sittah (Six Canonical Hadith Books)",
+    "abbr": "Sihah Sittah",
+    "definition": "The six most authoritative Sunni Hadith compilations: Sahih Bukhari, Sahih Muslim, Jami at-Tirmidhi, Sunan Abu Dawud, Sunan an-Nasa-i, and Sunan Ibn Majah.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sanad (Isnad) & Matn",
+    "abbr": "Sanad/Matn",
+    "definition": "The two structural halves of every Hadith: Sanad is the unbroken chain of narrators transmitting the report, and Matn is the actual wording or content attributed to the Prophet (PBUH).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Sahih, Hasan & Daif Hadith",
+    "abbr": "Hadith Grades",
+    "definition": "Authenticity tiers of Hadith: Sahih meets all five strict criteria (unbroken chain, narrator integrity, exact memory, no anomaly, no hidden defect); Hasan has slightly lighter precision; Daif lacks one or more conditions.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Mutawatir & Ahad Hadith",
+    "abbr": "Mutawatir",
+    "definition": "Classification by narrator count: Mutawatir is mass-transmitted at every generation making fabrication impossible, whereas Ahad has fewer chains (Mashhur, Aziz, or Gharib).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Asma-ur-Rijal (Science of Narrator Biographies)",
+    "abbr": "Asma-ur-Rijal",
+    "definition": "Specialized historical discipline documenting the character, piety, memory, lifespan, and travels of over 500,000 Hadith narrators to verify authenticity through Al-Jarh wat-Tadil.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Fiqh (Islamic Jurisprudence)",
+    "abbr": "Fiqh",
+    "definition": "Deep systematic knowledge of practical Shariah rulings derived from detailed scriptural evidences (Quran, Sunnah, Ijma, and Qiyas).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Ijma (Scholarly Consensus)",
+    "abbr": "Ijma",
+    "definition": "Third agreed source of Islamic law: unanimous agreement of qualified Muslim jurists (Mujtahidun) of a given era after the Prophet (PBUH) on a Shariah ruling.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Qiyas (Analogical Deduction)",
+    "abbr": "Qiyas",
+    "definition": "Fourth agreed source of Islamic law: extending a ruling from an established textual case (Asl) to a new case (Far) because both share the same effective legal cause (Illah).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Mithaq-e-Madinah (Charter of Madinah)",
+    "abbr": "Mithaq",
+    "definition": "The 1 AH constitutional pact drafted by Prophet Muhammad (PBUH) uniting Muhajirun, Ansar, and Jewish tribes of Madinah under shared defense, religious freedom, and equal rule of law.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Mawakhat (Brotherhood Pact)",
+    "abbr": "Mawakhat",
+    "definition": "Historic social-economic bond established in Madinah pairing each Makkan immigrant (Muhajir) with a local helper (Ansari) to share shelter, trade, and livelihood.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Uswa-e-Hasana (Exemplary Conduct)",
+    "abbr": "Uswa",
+    "definition": "Quranic designation (Al-Ahzab 33:21) for the noble life, ethics, and balanced leadership of Prophet Muhammad (PBUH) as the universal practical model for humanity.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Ukhuwwah (Islamic Brotherhood)",
+    "abbr": "Ukhuwwah",
+    "definition": "Faith-based solidarity among believers (Al-Hujurat 49:10) that transcends tribe, ethnicity, and class through mutual care, reconciliation, and respect.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Amanah (Trust & Stewardship)",
+    "abbr": "Amanah",
+    "definition": "Moral obligation to safeguard entrusted property, public offices, secrets, covenants, and divine responsibilities with complete integrity (An-Nisa 4:58).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Shura (Mutual Consultation)",
+    "abbr": "Shura",
+    "definition": "Core Islamic governance principle (Ash-Shura 42:38) requiring leaders to consult qualified representatives and citizens in public decision-making rather than exercising autocracy.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Riba (Usury / Interest)",
+    "abbr": "Riba",
+    "definition": "Any guaranteed excess charged on a loan solely for time extension without sharing risk or productive effort; categorically prohibited in Surah Al-Baqarah (2:275-279).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Mudarabah & Musharakah",
+    "abbr": "Profit-Sharing",
+    "definition": "Shariah-compliant Islamic finance contracts replacing Riba: Mudarabah pairs capital provider with an entrepreneur, while Musharakah is joint equity partnership sharing both profits and losses.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Khulafa-e-Rashideen (Rightly Guided Caliphs)",
+    "abbr": "Khulafa",
+    "definition": "The first four Caliphs of Islam (11-40 AH) — Hazrat Abu Bakr (RA), Hazrat Umar (RA), Hazrat Usman (RA), and Hazrat Ali (RA) — who governed strictly by the Quran, Sunnah, and Shura.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

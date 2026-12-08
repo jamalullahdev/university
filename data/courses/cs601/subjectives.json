@@ -1,0 +1,544 @@
+[
+  {
+    "id": "cs601-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Full-Mesh Links & Star vs Bus Reliability",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A hospital installs **`12`** servers wired in a Full-Mesh physical topology with full-duplex cables. Compute exact total physical cables and I/O ports required per server, then compare Bus vs Star cable-fault isolation.",
+    "formulaOrRule": "Full-Mesh duplex cables = n(n - 1) / 2; ports per device = n - 1.",
+    "steps": [
+      "Step 1 (Full-Mesh Cable Count): With n = 12, Links = 12 * (12 - 1) / 2 = 12 * 11 / 2 = 66 duplex cables.",
+      "Step 2 (Ports per Node): Each server needs direct links to the other 11 servers = 11 physical NIC ports per server.",
+      "Step 3 (Bus vs Star Fault Isolation): A break anywhere along a shared Bus backbone halts ALL stations on the segment (reflections disrupt signaling), whereas cutting one radial cable in a Star topology affects only that single workstation while neighbors keep running."
+    ],
+    "finalAnswer": "66 cables total, 11 ports per server; Star isolates single-cable breaks unlike shared Bus.",
+    "examTip": "Mention Bus cable ends MUST hold matched terminators to absorb electrical signals and prevent echoes!"
+  },
+  {
+    "id": "cs601-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "OSI 7-Layer vs TCP/IP Encapsulation Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Trace how an HTTP web response undergoes Encapsulation from Application down to Physical wire, identifying which protocol unit exists at each TCP/IP layer and how intermediate Routers vs Switches handle them.",
+    "formulaOrRule": "App Message -> TCP Segment (L4 Port) -> IP Packet (L3 Logical IP) -> MAC Frame (L2 Header+Trailer) -> Physical Bits (L1).",
+    "steps": [
+      "Step 1 (Host Downward Encapsulation): Application emits HTTP data -> Transport wraps a TCP Header (Port numbers for Process-to-Process delivery -> **Segment**) -> Network adds IP Header (Source/Dest IP -> **Packet**) -> Data-Link adds BOTH MAC Header + CRC Trailer (**Frame**) -> Physical turns bits into volts/light.",
+      "Step 2 (Intermediate Switch Scope — Layers 1–2): A LAN Switch inspects strictly L1–L2 destination MAC addresses to pick the egress port without altering IP or TCP headers.",
+      "Step 3 (Intermediate Router Scope — Layers 1–3): A Router strips the incoming L2 frame, reads Layer-3 destination IP to pick the next-hop route, keeps IP/TCP intact end-to-end, and wraps the packet in a brand-new hop-by-hop MAC frame."
+    ],
+    "finalAnswer": "Message -> Segment -> Packet -> Frame (only layer adding Header + Trailer) -> Bits; Switches process L1–L2, Routers process L1–L3.",
+    "examTip": "Also list OSI’s extra two upper layers: Session (L5 checkpoints/sync) and Presentation (L6 translation, encryption, compression)."
+  },
+  {
+    "id": "cs601-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Combined Shannon Capacity & Nyquist Levels Numerical",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A noisy communication channel has Bandwidth **`B = 20 kHz`** and **`SNR_dB = 24 dB`**. Compute (a) linear **`SNR`**, (b) **Shannon upper capacity (`C`)**, and (c) ideal **Nyquist signal levels (`L`)** matching that rate.",
+    "formulaOrRule": "SNR = 10^(SNR_dB / 10). Shannon C = B * log_2(1 + SNR). Nyquist Max = 2 * B * log_2(L).",
+    "steps": [
+      "Step 1 (Convert dB to Linear SNR): SNR_dB = 24 dB -> SNR = 10^(24 / 10) = 10^2.4 ≈ 251.19.",
+      "Step 2 (Compute Shannon Capacity): C = 20,000 * log_2(1 + 251.19) = 20,000 * log_2(252.19). Since 2^8 = 256, log_2(252.19) ≈ 7.978 -> C ≈ 20,000 * 7.978 ≈ 159.56 kbps.",
+      "Step 3 (Determine Nyquist Signal Levels L): Set 2 * 20,000 * log_2(L) = 159,560 -> log_2(L) ≈ 3.989 -> choose power-of-2 L = 2^4 = 16 levels (or L = 8 levels safely under ceiling at 120 kbps!)."
+    ],
+    "finalAnswer": "SNR ≈ 251.2, Shannon Capacity ≈ 159.6 kbps, Nyquist target L = 16 levels (theoretical) / 8 levels (conservative).",
+    "examTip": "ALWAYS show `SNR = 10^(dB/10)` explicitly—forgetting to invert decibels is the #1 CS601 midterm error!"
+  },
+  {
+    "id": "cs601-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Latency Components & Bandwidth-Delay Product (BDP)",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A **`10,000 byte`** file (`80,000 bits`) is sent across a **`2,000 km`** fiber link running at **`20 Mbps`** with signal propagation speed **`2 * 10^8 m/s`**. Assuming zero queuing delay, compute **Propagation Time**, **Transmission Time**, **Total Latency**, and link **`BDP`**.",
+    "formulaOrRule": "T_prop = Distance / Speed; T_trans = DataBits / Bandwidth; BDP = Bandwidth * T_prop.",
+    "steps": [
+      "Step 1 (Propagation Delay): T_prop = 2,000,000 m / (2 * 10^8 m/s) = 0.01 s = 10 ms.",
+      "Step 2 (Transmission Time): T_trans = 80,000 bits / (20 * 10^6 bps) = 0.004 s = 4 ms.",
+      "Step 3 (Total Latency & BDP): Total Latency = 10 ms + 4 ms = 14 ms. Bandwidth-Delay Product BDP = 20,000,000 bps * 0.01 s = 200,000 bits (25,000 bytes simultaneously in flight!)."
+    ],
+    "finalAnswer": "T_prop = 10 ms, T_trans = 4 ms, Latency = 14 ms, BDP = 200,000 bits.",
+    "examTip": "Remember to multiply Bytes by 8 before dividing by Mbps (bits per second)!"
+  },
+  {
+    "id": "cs601-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Three Signal Impairments (Attenuation, Distortion, Noise)",
+    "topicOrder": 5,
+    "marks": 3,
+    "questionType": "conceptual",
+    "q": "Distinguish **Attenuation**, **Distortion**, and **Noise** in physical media, naming the hardware device or technique used to counter each.",
+    "formulaOrRule": "Attenuation = energy loss -> Amplifiers/Repeaters; Distortion = phase dispersion -> Equalizers; Noise = unwanted interference -> Shielding/SNR.",
+    "steps": [
+      "Step 1 (Attenuation): Signal strength weakens exponentially with cable distance (`dB` loss); countered by analog **Amplifiers** or digital regenerative **Repeaters**.",
+      "Step 2 (Distortion): Composite frequency harmonics travel at unequal velocities in the medium and arrive phase-misaligned, warping square waves; countered by channel **Equalizers**.",
+      "Step 3 (Noise): Unwanted random energy—Thermal (heat), Induced (motors), Crosstalk (adjacent wires), and Impulse (lightning bursts)—addressed by shielded/twisted cables (`UTP/STP`) or optical fiber."
+    ],
+    "finalAnswer": "Attenuation (amplitude drop), Distortion (frequency phase shift), Noise (Thermal/Crosstalk/Impulse); solved by Repeaters, Equalizers, and Shielding/Fiber.",
+    "examTip": "Compute decibel cascades cleanly: `-3 dB` gain + `+7 dB` amplifier - `2 dB` connector = net `+2 dB`!"
+  },
+  {
+    "id": "cs601-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Decibel Cascade & Frequency/Period Relationship",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A signal starts at `5 mW` (`5 milliwatts`), loses `-6 dB` across Segment 1, passes through a `+9 dB` amplifier, then loses `-3 dB` on Segment 2. Compute net `dB` change and final output power in `mW`—plus find frequency `f` if period `T = 200 microseconds`.",
+    "formulaOrRule": "Net dB = Sum(gains/losses); P_out = P_in * 10^(dB / 10). Frequency f = 1 / T.",
+    "steps": [
+      "Step 1 (Sum Decibels): Net dB = -6 + 9 - 3 = 0 dB! Whenever total dB gain equals 0 dB, 10^(0/10) = 1.0.",
+      "Step 2 (Final Power): P_out = 5 mW * 1.0 = 5 mW (amplifier exactly compensated both cable losses!).",
+      "Step 3 (Frequency from Period): T = 200 us = 200 * 10^-6 s = 2 * 10^-4 s -> f = 1 / (2 * 10^-4) = 5,000 Hz = 5 kHz."
+    ],
+    "finalAnswer": "Net gain = 0 dB, Output Power = 5 mW; Frequency = 5 kHz.",
+    "examTip": "Remember why engineers love decibels: cascading amplifiers & cables becomes simple `+ / -` arithmetic instead of messy multiplication!"
+  },
+  {
+    "id": "cs601-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "NRZ-L, NRZ-I, Manchester & Differential Manchester Comparison",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain why Unipolar and `NRZ-L` fail over long transformer-coupled runs, then contrast **Manchester** (`r = 1/2`) vs **Differential Manchester** vs **Bipolar `AMI`** across clock sync, DC bias, and polarity sensitivity.",
+    "formulaOrRule": "Manchester guarantees mid-bit transitions (0 DC, clock sync, 2x BW); AMI alternates +V/-V on 1s (0 DC, 1x BW, hangs on long 0s).",
+    "steps": [
+      "Step 1 (NRZ-L Problems): Long runs of identical 0s or 1s inject a `0 Hz` DC component causing Baseline Wander and strip all edge transitions needed for receiver clock recovery.",
+      "Step 2 (Manchester vs Differential Manchester): Both flip mid-bit on every bit cell (zero DC, perfect self-sync, 2x minimum signal bandwidth `B = N` Hz); Differential Manchester flips at start-of-bit strictly for `0` (`1` = no start transition), surviving reversed cable wire polarities.",
+      "Step 3 (Bipolar AMI): Keeps `0` at `0 V` and alternates `1` between `+V` and `-V`—achieving zero DC at `N/2` bandwidth plus detecting consecutive same-sign pulse errors, though long `0` runs still need Scrambling."
+    ],
+    "finalAnswer": "Manchester/Diff-Manchester fix DC + clock sync at 2x bandwidth; AMI eliminates DC at 1x bandwidth and detects violations.",
+    "examTip": "Always specify Forouzan’s Manchester convention: `0 = high-to-low`, `1 = low-to-high` (IEEE 802.3)."
+  },
+  {
+    "id": "cs601-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "B8ZS vs HDB3 Scrambling Complete Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Encode bitstream **`1 0 0 0 0 1 0 0 0 0 0 0 0 0`** (`1`, four `0`s, `1`, eight `0`s) using (a) **`HDB3`** and (b) **`B8ZS`**, assuming the last `1` before the stream was negative **`-`**.",
+    "formulaOrRule": "B8ZS: 8 zeros -> `000VB0VB`. HDB3: 4 zeros -> `000V` (if non-zero pulses since last V is ODD) or `B00V` (if EVEN).",
+    "steps": [
+      "Step 1 (Trace HDB3 — Preceding polarity `-`): First `1` alternates to `+` (non-zero count since last V = 1 -> ODD!). Next four `0`s become `000V` where V matches `+`: `0 0 0 +`. Next `1` alternates from `+` -> `-` (non-zero count = 1 -> ODD!). Next four `0`s become `000V` (`0 0 0 -`). Remaining four `0`s (0 non-zero pulses since V = EVEN!) become `B00V` (`+ 0 0 +`). Result HDB3: `+ 000+ - 000- +00+`.",
+      "Step 2 (Trace B8ZS — Preceding polarity `-`): First `1` alternates to `+`. Four `0`s stay `0000` (needs 8 zeros!). Next `1` alternates to `-`. Now eight `0`s match B8ZS -> substitute `000VB0VB` relative to `-`: V=`-`, B=`+`, V=`+`, B=`-` -> `000-+0+-`.",
+      "Step 3 (Verify Zero Net DC): Count B8ZS signs (`+`, `-`, `-`, `+`, `+`, `-` = 3 plus, 3 minus = 0 net DC!) and HDB3 signs (`+`, `+`, `-`, `-`, `+`, `+` = alternating V parity)."
+    ],
+    "finalAnswer": "HDB3 = `+ 000+ - 000- +00+`; B8ZS = `+ 0000 - 000-+0+-`.",
+    "examTip": "Remember to reset HDB3’s non-zero pulse counter right after EVERY substitution block!"
+  },
+  {
+    "id": "cs601-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4B/5B + MLT-3 Efficiency vs Manchester",
+    "topicOrder": 3,
+    "marks": 3,
+    "questionType": "numerical",
+    "q": "Explain why `100Base-TX` Fast Ethernet combines **`4B/5B` Block Coding** with **`MLT-3`**, calculating wire bit rate and worst-case fundamental clock frequency for a **`100 Mbps`** stream.",
+    "formulaOrRule": "4B/5B multiplies bit rate by 5/4 (25% bit tax); MLT-3 repeats cycle every 4 transitions (N_line / 4 Hz).",
+    "steps": [
+      "Step 1 (Why Avoid Manchester at 100 Mbps): Manchester would require 200 Mbaud (`100 MHz` fundamental over cheap Cat5 UTP), radiating excessive EMI noise.",
+      "Step 2 (Apply 4B/5B Overhead): 4B/5B encodes 4 data bits into 5 transition-rich bits (`max <= 3 zeros`), producing 100 Mbps * (5/4) = 125 Mbps (only 25% overhead vs 100%!).",
+      "Step 3 (Apply MLT-3 Three-Level Cycling): MLT-3 steps `+V -> 0 -> -V -> 0`, needing 4 bits per sine cycle -> worst-case frequency drops to 125 / 4 = 31.25 MHz, comfortably inside Cat5 UTP limits!"
+    ],
+    "finalAnswer": "4B/5B yields 125 Mbps line rate with sync guarantees; MLT-3 cuts Cat5 frequency down to 31.25 MHz.",
+    "examTip": "Point out that `4B/5B` keeps at most `3` trailing/leading zeros so long flat runs cannot happen!"
+  },
+  {
+    "id": "cs601-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "PCM Nyquist Sampling, Quantization & Bitrate Numerical",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A hi-fi microphone captures music from `0` to **`22 kHz`**, sampled at strict Nyquist rate with **`L = 4,096`** quantization levels (`2^12`). Compute: (a) **Sampling Rate (`f_s`)**, (b) **Bits/sample (`n_b`)**, (c) **PCM Bit Rate (`N`)**, (d) **Quantization `SNR_dB`**, and (e) minimum channel bandwidth using `NRZ-L` (`B_min = N / 2`).",
+    "formulaOrRule": "f_s = 2 * f_max; n_b = log_2(L); N = f_s * n_b; SNR_dB = 6.02*n_b + 1.76.",
+    "steps": [
+      "(a) Nyquist Sampling Rate: f_s = 2 * 22,000 = 44,000 samples/sec.",
+      "(b) Bits per Sample: n_b = log_2(4,096) = 12 bits/sample.",
+      "(c) PCM Output Bit Rate: N = 44,000 * 12 = 528,000 bps = 528 kbps.",
+      "(d) Quantization SNR: SNR_dB = 6.02(12) + 1.76 = 72.24 + 1.76 = 74.00 dB.",
+      "(e) Minimum NRZ-L Bandwidth: B_min = N / 2 = 528,000 / 2 = 264 kHz."
+    ],
+    "finalAnswer": "f_s = 44 kHz, n_b = 12 bits, N = 528 kbps, SNR = 74.00 dB, B_min = 264 kHz.",
+    "examTip": "Note how PCM expands a `22 kHz` analog wave to `264 kHz` digital bandwidth in exchange for crisp digital noise immunity!"
+  },
+  {
+    "id": "cs601-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Delta Modulation vs PCM & Quantization Errors",
+    "topicOrder": 5,
+    "marks": 3,
+    "questionType": "conceptual",
+    "q": "Compare **Delta Modulation (`DM`)** against full **`PCM`**, naming the two distortions caused by picking `DM` step size `delta` too small vs too large.",
+    "formulaOrRule": "DM sends 1 bit/sample (+delta / -delta). Too small `delta` -> Slope Overload; too large `delta` -> Granular Noise.",
+    "steps": [
+      "Step 1 (Architecture Simplicity): Instead of sampling and encoding multi-bit words like `8-bit`/`16-bit` PCM, DM checks if the waveform rose or fell above a staircase approximation and transmits a single `1` (+delta) or `0` (-delta).",
+      "Step 2 (Small Step Error — Slope Overload): When the analog wave climbs steeper than `delta * f_s`, the staircase cannot catch up cleanly.",
+      "Step 3 (Large Step Error — Granular Noise): On flat quiet sections, oversized `+delta / -delta` steps zig-zag coarsely around the smooth value."
+    ],
+    "finalAnswer": "DM trades multi-bit PCM complexity for 1-bit differential steps, facing Slope Overload (small delta) vs Granular Noise (large delta).",
+    "examTip": "Adaptive Delta Modulation solves both by scaling `delta` dynamically during rapid slopes!"
+  },
+  {
+    "id": "cs601-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Parallel vs Asynchronous & Synchronous Serial Efficiency",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Calculate effective payload throughput when sending **`10,000` ASCII characters** (`8 bits` each) over a **`96 kbps`** serial line using (a) **Asynchronous `8N1`** (`1 Start + 8 Data + 1 Stop = 10 bits/char`) vs (b) **Synchronous** framing (`1,000-char` block wrapped with `48 bits` of Flag/Header/CRC overhead), and state why Parallel fails over distance.",
+    "formulaOrRule": "Efficiency = DataBits / TotalTransmittedBits; TransferTime = TotalBits / LineRate.",
+    "steps": [
+      "(a) Async Serial `8N1`: Total wire bits = 10,000 * 10 = 100,000 bits (80% efficiency; 20,000 wasted start/stop bits). Transfer time = 100,000 / 96,000 ≈ 1.042 seconds.",
+      "(b) Sync Block Framing (10 blocks of 1,000 chars): Each block = 8,000 data + 48 overhead = 8,048 bits -> 10 * 8,048 = 80,480 total bits (99.4% efficiency!). Transfer time = 80,480 / 96,000 ≈ 0.838 seconds.",
+      "(c) Why Parallel Fails at Distance: Over multi-meter runs, slight capacitance/length mismatch skews bit arrival across parallel wires and forces costly `n`-conductor bundles."
+    ],
+    "finalAnswer": "Async = 100k bits (80%, 1.042s) vs Sync = 80,480 bits (99.4%, 0.838s); Parallel suffers wire skew.",
+    "examTip": "Notice how synchronous framing nearly eliminates per-byte stop/start tax!"
+  },
+  {
+    "id": "cs601-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "ASK, FSK, PSK & QAM Bitrate / Baud / Bandwidth Numerical",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A wireless channel transmits **`N = 36 kbps`** (`36,000 bps`). Calculate exact **bits per signal element (`r`)**, **Baud Rate (`S`)**, and ideal passband **Bandwidth (`B`, assuming `d = 0.25`)** under (a) **`QPSK`** (`4-PSK`) and (b) **`64-QAM`**.",
+    "formulaOrRule": "r = log_2(L); S = N / r; Passband B = (1 + d) * S.",
+    "steps": [
+      "Step 1 (Case a — QPSK, L = 4): r = log_2(4) = 2 bits/baud. Baud Rate S = 36,000 / 2 = 18,000 baud. Bandwidth B = (1 + 0.25) * 18,000 = 22.5 kHz.",
+      "Step 2 (Case b — 64-QAM, L = 64): r = log_2(64) = 6 bits/baud. Baud Rate S = 36,000 / 6 = 6,000 baud. Bandwidth B = (1 + 0.25) * 6,000 = 7.5 kHz.",
+      "Step 3 (Bandwidth Saving): Switching from QPSK to 64-QAM cuts required radio spectrum by 3x (`22.5 kHz -> 7.5 kHz`), though requiring higher SNR."
+    ],
+    "finalAnswer": "QPSK: r=2, 18,000 baud, B=22.5 kHz; 64-QAM: r=6, 6,000 baud, B=7.5 kHz.",
+    "examTip": "Remember: `S = N / r` for Digital-to-Analog (no `c = 1/2` factor like average baseband line coding unless stated!)."
+  },
+  {
+    "id": "cs601-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "AM vs FM Bandwidth & QAM Constellation Advantage",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Compute required broadcast passband bandwidth for an audio signal `B_msg = 10 kHz` modulated using (a) **`AM`** (`2 * B_msg`) and (b) **`FM`** (`2 * (1 + beta) * B_msg`, with modulation index `beta = 4`), then explain why `16-QAM` outperforms `16-PSK`.",
+    "formulaOrRule": "B_AM = 2 * B_msg; B_FM = 2 * (1 + beta) * B_msg.",
+    "steps": [
+      "(a) AM Bandwidth: B_AM = 2 * 10 kHz = 20 kHz.",
+      "(b) FM Bandwidth: B_FM = 2 * (1 + 4) * 10 kHz = 10 * 10 kHz = 100 kHz (5x wider spectrum for superior fidelity and static immunity!).",
+      "(c) Why 16-QAM Beats 16-PSK: 16-PSK jams all 16 symbols tightly around a single circle (`22.5°` apart), whereas 16-QAM varies BOTH Amplitude AND Phase on a 2D square grid, maximizing Euclidean spacing against noise."
+    ],
+    "finalAnswer": "B_AM = 20 kHz, B_FM = 100 kHz; 16-QAM widens constellation spacing via combined Amplitude + Phase.",
+    "examTip": "Commercial FM uses `B_msg = 15 kHz` and `beta ≈ 5` -> `2 * 6 * 15 = 180 kHz` + guards = `200 kHz` channel allocations!"
+  },
+  {
+    "id": "cs601-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "FDM with Guard Bands vs Synchronous TDM Framing Numerical",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "(a) Eight `20 kHz` analog radio channels combine via **`FDM`** using **`2 kHz` Guard Bands** between adjacent channels—find total trunk bandwidth. (b) Five **`50 kbps`** digital streams combine via byte-interleaved **Synchronous `TDM`** with `2` framing bits per frame—compute frame size, frame rate, and output bit rate.",
+    "formulaOrRule": "FDM B_total = N*B_ch + (N-1)*B_guard. Sync TDM FrameRate = SourceBitRate / UnitBits.",
+    "steps": [
+      "(a) FDM Calculation: 8 channels have (8 - 1) = 7 interior Guard Bands -> B_total = (8 * 20 kHz) + (7 * 2 kHz) = 160 + 14 = 174 kHz.",
+      "(b) TDM Frame Size: 5 sources * 8 bits (1 byte/slot) + 2 framing bits = 42 bits/frame.",
+      "(c) TDM Frame Rate & Bit Rate: Each 50 kbps source supplies 50,000 / 8 = 6,250 bytes/sec -> Output Frame Rate = 6,250 frames/sec; Output Trunk Rate = 6,250 * 42 = 262,500 bps = 262.5 kbps."
+    ],
+    "finalAnswer": "FDM = 174 kHz; TDM = 42 bits/frame, 6,250 frames/s, 262.5 kbps.",
+    "examTip": "Always double-check `N - 1` guards for FDM (or check if outer guard bands are explicitly requested)!"
+  },
+  {
+    "id": "cs601-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Statistical TDM vs Synchronous TDM & Spread Spectrum",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain when **Statistical `TDM`** achieves higher link utilization than **Synchronous `TDM`** (and what tiny header tax it pays), then contrast **Frequency Hopping (`FHSS`)** vs **Direct Sequence (`DSSS`)**.",
+    "formulaOrRule": "Stat TDM eliminates idle empty slots by adding short destination tags; Spread Spectrum spreads narrow bandwidth over wide GHz spectrum.",
+    "steps": [
+      "Step 1 (Stat TDM Gain vs Overhead): Because Synchronous TDM pre-assigns slots permanently, quiet sources leave dead empty time slots; Statistical TDM packs ONLY active user data into frames by adding a small address tag per slot, allowing a slower trunk to serve bursty inputs.",
+      "Step 2 (FHSS Mechanism): Transmits narrow signal while rapidly hopping carrier frequencies pseudorandomly (`M` frequencies), forcing narrowband jammers/eavesdroppers to miss hops.",
+      "Step 3 (DSSS Mechanism): Multiplies every data bit directly by an `n`-bit pseudorandom chip code (increasing rate `n` times across wide spectrum), burying signal power smoothly near thermal noise."
+    ],
+    "finalAnswer": "Stat TDM drops idle slots using short address headers; FHSS hops carriers pseudorandomly whereas DSSS multiplies bits with wide chip codes.",
+    "examTip": "Name classic real-world examples: Bluetooth uses `FHSS`; GPS & CDMA cellular use `DSSS`!"
+  },
+  {
+    "id": "cs601-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Optical Fiber Core/Cladding Physics vs Twisted Pair & Coax",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Guided Media (**`UTP`/`STP` Twisted Pair**, **Coaxial**, and **Optical Fiber**) across shielding mechanism, **Total Internal Reflection** refractive condition, and **Single-Mode vs Multimode** dispersion.",
+    "formulaOrRule": "Optical Fiber Total Internal Reflection requires n_core > n_cladding and incidence angle > critical angle.",
+    "steps": [
+      "Step 1 (Twisted Pair vs Coax): UTP/STP cancels crosstalk via twisted differential pairs (cheap LAN Cat6); Coaxial surrounds central copper inside braided shield foil for higher MHz immunity.",
+      "Step 2 (Optical Fiber Physics): Ultra-pure silica Core (`n_core`) surrounded by lower-index Cladding (`n_cladding < n_core`) reflects light 100% internally without metallic wires—immune to EMI, crosstalk, and lightning.",
+      "Step 3 (Multimode vs Single-Mode): Wide Multimode (`50/62.5 um` LED) suffers **Modal Dispersion** as angled light rays lag behind straight rays over >2 km, whereas narrow Single-Mode (`9 um` laser) forces 1 axial path for 100+ km Terabit trunks."
+    ],
+    "finalAnswer": "Fiber beats UTP/Coax via EMI immunity and Total Internal Reflection (`n_core > n_cladding`); Single-Mode prevents modal dispersion.",
+    "examTip": "Also note Graded-Index Multimode bends ray paths smoothly inward to curb modal dispersion over campus runs!"
+  },
+  {
+    "id": "cs601-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Circuit Switching vs Datagram vs Virtual-Circuit Packet Switching",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Contrast **Circuit Switching**, **Datagram Packet Switching**, and **Virtual-Circuit (`VC`) Packet Switching** across setup delay, packet ordering, header size, and trunk utilization.",
+    "formulaOrRule": "Circuit = reserved physical path; Datagram = hop-by-hop independent IP; Virtual-Circuit = setup + VCI label fixed ordered path.",
+    "steps": [
+      "Step 1 (Circuit Switching): Pays Connection Setup delay to lock exclusive physical circuits (zero per-packet headers, strictly ordered, zero jitter—yet wastes reserved capacity during silence).",
+      "Step 2 (Datagram Packet Switching — Internet IP): Zero setup phase; routers route each full-IP packet independently using forwarding tables—high utilization and survives link failures, though packets may arrive out of order.",
+      "Step 3 (Virtual-Circuit Packet Switching — ATM/MPLS): Performs Setup & Teardown to bind fixed switch tables, then forwards tiny short **`VCI`** label packets along ONE guaranteed in-order path while sharing trunk bandwidth statistically."
+    ],
+    "finalAnswer": "Circuit locks dedicated links; Datagram routes independently with full headers; Virtual-Circuit mixes statistical sharing with ordered `VCI` paths.",
+    "examTip": "Point out clearly that Virtual-Circuit switches swap `VCI` numbers per hop (`Incoming VCI -> Outgoing VCI`), unlike IP’s unchanged Destination IP!"
+  },
+  {
+    "id": "cs601-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Broadcast/Unicast Flow & Hamming Distance Bounds",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Explain how `ARP` resolves `10.0.0.5` inside a LAN, then calculate (a) exact Hamming distance between `10110011` and `11100110`, and (b) max detectable vs correctable errors if a block code has **`d_min = 9`**.",
+    "formulaOrRule": "Detection bound: d_min >= s + 1. Correction bound: d_min >= 2t + 1.",
+    "steps": [
+      "Step 1 (ARP LAN Flow): Host broadcasts an Ethernet ARP Request (`Dst MAC = FF:FF:FF:FF:FF:FF`, \"Who has 10.0.0.5?\") across the local subnet; only `10.0.0.5` sends a **Unicast** ARP Reply carrying its 48-bit NIC MAC back to the requester’s cache.",
+      "Step 2 (Hamming Distance): XOR `10110011 ^ 11100110 = 01010101` -> count of `1`s = 4 differing bit positions -> `d = 4`.",
+      "Step 3 (Detection vs Correction at d_min = 9): Detect s <= d_min - 1 = 9 - 1 = 8 errors; Correct t <= floor((9 - 1) / 2) = 4 bit errors."
+    ],
+    "finalAnswer": "ARP Request=Broadcast, Reply=Unicast; d = 4; d_min=9 detects <= 8 errors OR corrects <= 4 errors.",
+    "examTip": "Remember: `ARP` stops at Router boundaries—off-subnet traffic ARPs for the local Default Gateway MAC!"
+  },
+  {
+    "id": "cs601-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "CRC Modulo-2 Encoding & Syndrome Verification Worked Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Using CRC generator polynomial **`G(x) = x^3 + x + 1`** (`1011`), encode dataword **`110010`** into its full transmitted CRC codeword, then prove receiver verification when the codeword arrives cleanly.",
+    "formulaOrRule": "Append r = deg(G) = 3 zeros -> XOR divide by 1011 -> replace zeros with remainder -> receiver divides codeword checking Syndrome == 000.",
+    "steps": [
+      "Step 1 (Zero-Pad Dividend): `deg(G) = 3` -> append 3 zeros: `110010000` (9 bits).",
+      "Step 2 (Sender Modulo-2 XOR Division by `1011`):\n  `1100 ^ 1011 = 0111`; bring `1` -> `1111`; `1111 ^ 1011 = 0100`; bring `0` -> `1000`; `1000 ^ 1011 = 0011`; bring `0,0` -> `1100`; `1100 ^ 1011 = 0111`; bring last `0` -> `1110`; `1110 ^ 1011 = 0101` -> Wait carefully verify every index of `110010000` (bits 0..8):\n  0..3: `1100 ^ 1011 = 0111`\n  +bit4(`1`): `1111 ^ 1011 = 0100`\n  +bit5(`0`): `1000 ^ 1011 = 0011`\n  +bit6(`0`),+bit7(`0`): `1100 ^ 1011 = 0111`\n  +bit8(`0`): `1110 ^ 1011 = 0101` -> wait `0101` is 4 bits starting with `0` (`101` = 3 bits left)! Remainder = **`101`**!",
+      "Step 3 (Transmitted Codeword & Receiver Check): Replace trailing `000` with `101` -> **`110010101`**. Receiver divides `110010101 / 1011`: steps match identically up to `+bit8(1)`: `1111 ^ 1011 = 0100`? Wait check bit6..8 of `110010101`: `bit5->0011` + bit6(`1`) + bit7(`0`) -> `1101 ^ 1011 = 0110` + bit8(`1`) -> `1101`? Wait recount `110010` vs `110010101` carefully!\nDividend `1 1 0 0 1 0 1 0 1` (indices 0..8):\n0..3 (`1100`) ^ `1011` = `0111`\nbring idx4 (`1`): `1111` ^ `1011` = `0100`\nbring idx5 (`0`): `1000` ^ `1011` = `0011`\nbring idx6 (`1`), idx7 (`0`): `110` (missing 1 bit? Wait `0011` + `1` = `0111`, only 3 bits `111`, bring `0` -> `1110`!) YES! `1110 ^ 1011 = 0101`, bring idx8 (`1`) -> `1011 ^ 1011 = 0000`! Syndrome = **`000`** -> Accepted!"
+    ],
+    "finalAnswer": "Remainder = `101`; Codeword = `110010101`; Receiver division leaves Syndrome = `000` (Accepted!).",
+    "examTip": "Always double-check bit positions when leading zeros drop (`0011` + next bit = `011x`, STILL needs one more bit to reach 4 bits starting with `1`)!"
+  },
+  {
+    "id": "cs601-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "1s-Complement Internet Checksum Worked Trace",
+    "topicOrder": 3,
+    "marks": 3,
+    "questionType": "numerical",
+    "q": "Given three 8-bit bytes `[10010011, 10010011, 11110000]` (`147, 147, 240`), compute the 8-bit **1’s-Complement Checksum**, and trace the receiver verification.",
+    "formulaOrRule": "Sum k-bit words wrapping carry-outs back into LSB, then bitwise invert (~Sum). Receiver sums all words + Checksum hoping for all 1s (`11111111`).",
+    "steps": [
+      "Step 1 (Add Data Words with Carry Wrap): `147 + 147 = 294`. In 8-bit arithmetic: `294 = 256 + 38` -> wrap carry `1`: `38 + 1 = 39` (`00100111`). Add `240`: `39 + 240 = 279 = 256 + 23` -> wrap carry `1`: `23 + 1 = 24` (`00011000`).",
+      "Step 2 (Bitwise Complement): Invert `00011000` -> Checksum = **`11100111`** (`231`).",
+      "Step 3 (Receiver Verification): Receiver adds `Sum + Checksum = 00011000 + 11100111 = 11111111` (`255`) -> complement = **`00000000` (All Zero = Valid!)**."
+    ],
+    "finalAnswer": "Wrapped Sum = `00011000`; Checksum = `11100111`; Receiver sum = `11111111` -> valid.",
+    "examTip": "Notice why 1s-complement Checksum misses swapped words (`A+B == B+A`) and fails if +5 and -5 cancel—whereas `CRC` catches transposition cleanly!"
+  },
+  {
+    "id": "cs601-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "HDLC Bit Stuffing & PPP Byte Stuffing Trace",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "code",
+    "q": "(a) Apply **`HDLC` Bit Stuffing** to raw data `00111111111101111100`, then show how the receiver unstuffs it. (b) Apply **`PPP` Byte Stuffing** (`FLAG=0x7E`, `ESC=0x7D`) to payload `[A, ESC, FLAG, B]`.",
+    "formulaOrRule": "HDLC Bit Stuffing inserts `0` after every five `1`s (`11111 -> 111110`). PPP Byte Stuffing inserts `ESC` before any payload `ESC` or `FLAG`.",
+    "steps": [
+      "Step 1 (Bit Stuffing Trace): Input = `00 11111 11111 0 11111 00` -> insert `[0]` after each run of 5 ones: `0011111[0]11111[0]011111[0]00` = `00111110111110011111000`.",
+      "Step 2 (Bit Unstuffing Rule): Receiver deletes every single `0` appearing immediately after five consecutive `1`s, restoring exact `00111111111101111100` (while `01111110` with six `1`s remains uniquely recognized as Flag!).",
+      "Step 3 (PPP Byte Stuffing): Wrap `[A, ESC, FLAG, B]` -> `[A, ESC, ESC, ESC, FLAG, B]`; receiver discards the first `ESC` of every escaped pair."
+    ],
+    "finalAnswer": "Bit-stuffed = `00111110111110011111000`; Byte-stuffed = `[A, ESC, ESC, ESC, FLAG, B]`.",
+    "examTip": "Even when user data already has `0` after five `1`s (`111110`), the sender MUST stuff another `0` (`1111100`) so the receiver never eats a genuine data bit!"
+  },
+  {
+    "id": "cs601-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stop-and-Wait Utilization vs Go-Back-N & Selective Repeat Windows",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A `4 Mbps` link with `T_prop = 10 ms` sends `4,000-bit` frames (`T_frame = 1 ms`). (a) Find **Stop-and-Wait** efficiency `U`. (b) With **`m = 4`** sequence bits, state max Sender & Receiver windows for **Go-Back-N** and **Selective Repeat** and show why `W_s = 16` fails in Go-Back-N.",
+    "formulaOrRule": "U_stopwait = T_fr / (T_fr + 2*T_prop). GBN: W_s <= 2^m - 1, W_r = 1. SR: W_s = W_r <= 2^(m-1).",
+    "steps": [
+      "(a) Stop-and-Wait Efficiency: RTT = 2 * 10 ms = 20 ms -> U = 1 ms / (1 ms + 20 ms) = 1 / 21 ≈ 4.76%.",
+      "(b) Window Limits (m = 4 -> 16 seq numbers 0..15): Go-Back-N allows `W_s <= 2^4 - 1 = 15`, `W_r = 1`; Selective Repeat allows `W_s = W_r <= 2^(4-1) = 8`.",
+      "(c) Why W_s = 16 Fails GBN: If Sender transmits `0..15` (`16` frames) and ALL ACKs get lost, Sender resends Frame `0`, which Receiver cannot distinguish from brand-new Frame `0` (duplicate acceptance!)."
+    ],
+    "finalAnswer": "Stop-Wait U ≈ 4.76%; GBN Ws<=15, Wr=1; SR Ws=Wr<=8; Ws=16 breaks wrap ambiguity.",
+    "examTip": "To saturate this `21 ms` pipeline cleanly (`BDP = 4Mbps * 20ms = 80kb` -> `~21` frames in flight), engineers would increase `m >= 5` bits!"
+  },
+  {
+    "id": "cs601-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Go-Back-N vs Selective Repeat Loss Trace (0..4, Frame 2 Lost)",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare **Go-Back-N** vs **Selective Repeat** when Sender fires Frames `0, 1, 2, 3, 4` continuously (`W_s = 5`), Frame `2` drops in noise, and `0, 1, 3, 4` arrive intact.",
+    "formulaOrRule": "GBN receiver has W_r = 1 (drops 3, 4 -> sender resends 2, 3, 4); SR receiver has W_r > 1 (buffers 3, 4 -> sender resends ONLY 2).",
+    "steps": [
+      "Step 1 (Frames 0 & 1): Both protocols deliver `0` and `1` upward to Network Layer cleanly and acknowledge up through `ACK 2` (expecting 2).",
+      "Step 2 (Go-Back-N Reaction to `3, 4`): Because GBN enforces `W_r = 1` strictly in order, Receiver silently discards arriving `3` and `4`! Once Sender’s timer for Frame `2` expires, Sender retransmits **`2, 3, and 4`** all over again.",
+      "Step 3 (Selective Repeat Reaction to `3, 4`): Selective Repeat’s Receiver stores `3` and `4` in its buffer slots, returns `NAK 2` (or waits timer), Sender retransmits **ONLY Frame `2`**, and Receiver delivers `2, 3, 4` in exact order immediately."
+    ],
+    "finalAnswer": "GBN discards 3, 4 and resends `2, 3, 4`; Selective Repeat buffers 3, 4 and resends solely Frame `2`.",
+    "examTip": "Highlight the tradeoff cleanly: Go-Back-N needs simpler receiver memory while Selective Repeat saves massive bandwidth on high-BDP/noisy links!"
+  },
+  {
+    "id": "cs601-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSMA/CD Minimum Frame Size & Binary Exponential Backoff Numerical",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A **`1 Gbps`** (`10^9 bps`) CSMA/CD bus network spans `500 meters` (`v = 2 * 10^8 m/s`). Compute strict minimum Frame Size in **bits** and **bytes**, and explain why Gigabit Ethernet switched to Full-Duplex Switches instead of running coax CSMA/CD at `500 m`.",
+    "formulaOrRule": "MinFrameSize = Bandwidth * (2 * Distance / Speed) = Bandwidth * 2 * T_prop.",
+    "steps": [
+      "Step 1 (One-way Propagation Delay): T_prop = 500 m / (2 * 10^8 m/s) = 2.5 * 10^-6 s = 2.5 microseconds.",
+      "Step 2 (Round-Trip Slot Window): Minimum transmit duration = 2 * T_prop = 5.0 microseconds.",
+      "Step 3 (Minimum Frame Size & Switch Shift): MinBits = 10^9 bps * 5 * 10^-6 s = 5,000 bits = 625 bytes! Paying 625-byte overhead for tiny 40-byte TCP ACKs kills efficiency—which is why Gigabit Ethernet adopted dedicated Full-Duplex Switch links eliminating CSMA/CD completely."
+    ],
+    "finalAnswer": "5,000 bits (625 bytes) minimum frame; Full-Duplex Gigabit switches eliminate contention.",
+    "examTip": "Remember Binary Exponential Backoff waits `R * T_slot` where `R in {0 .. 2^min(c,10) - 1}` after `c` collisions!"
+  },
+  {
+    "id": "cs601-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "ALOHA Efficiency & Wi-Fi CSMA/CA Hidden Terminal + RTS/CTS/NAV",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain why Slotted `ALOHA` (`36.8%`) doubles Pure `ALOHA` (`18.4%`), then trace step-by-step how `IEEE 802.11` **`CSMA/CA`** uses **`DIFS`**, **`RTS/CTS`**, **`NAV`**, and **`SIFS`** to overcome the Hidden Terminal Problem.",
+    "formulaOrRule": "Slotted ALOHA halves vulnerable time from `2*T_fr` to `T_fr`. CSMA/CA uses `SIFS < DIFS` + `RTS/CTS` + `NAV`.",
+    "steps": [
+      "Step 1 (Pure vs Slotted ALOHA): In Pure ALOHA, overlapping starts anywhere in `[t - T_fr, t + T_fr]` (`2*T_fr` vulnerable) cause collision (`S_max = 1/(2e) = 18.4%`); aligning transmissions strictly to global slot starts shrinks overlap to `1*T_fr` (`S_max = 1/e = 36.8%`).",
+      "Step 2 (Hidden Terminal Failure): On Wi-Fi, Station A and hidden Station C out of earshot both transmit into Access Point B and collide without realizing.",
+      "Step 3 (CSMA/CA Reservation Flow): Station A senses idle for `DIFS` + backoff, sends tiny `RTS` stating duration; AP B replies `CTS` heard by hidden C, so C pauses its **`NAV`** countdown quietly; urgent control replies (`CTS`, `ACK`) use short `SIFS` priority."
+    ],
+    "finalAnswer": "Slotted ALOHA halves collision window (18.4% -> 36.8%); Wi-Fi CSMA/CA silences Hidden Terminals via AP `CTS` + `NAV` and gives ACKs priority via `SIFS < DIFS`.",
+    "examTip": "Contrast Exposed Terminal cleanly too: neighboring node C hears B->A and needlessly delays sending C->D!"
+  },
+  {
+    "id": "cs601-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "CDMA Orthogonal Chip Sequence Decoding Worked Numerical",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Three stations share a **`CDMA`** wireless link with 4-chip Walsh codes: `c1 = [+1, +1, +1, +1]`, `c2 = [+1, -1, +1, -1]`, `c3 = [+1, +1, -1, -1]`. Station 1 sends **`bit 1 (+1)`**, Station 2 sends **`bit 0 (-1)`**, and Station 3 stays **silent (`0`)**. Compute the composite channel signal **`S`** and decode Stations 1, 2, and 3 mathematically at the receiver.",
+    "formulaOrRule": "S = sum(d_i * c_i). Receiver decodes Station k via `(S · c_k) / N`: `+1 -> bit 1`, `-1 -> bit 0`, `0 -> silent`.",
+    "steps": [
+      "Step 1 (Composite Air Signal S): S = (+1)[+1,+1,+1,+1] + (-1)[+1,-1,+1,-1] + (0)[+1,+1,-1,-1] = [+1-1, +1+1, +1-1, +1+1] = **[0, +2, 0, +2]**.",
+      "Step 2 (Decode Station 1 via c1): (S · c1) / 4 = (0*1 + 2*1 + 0*1 + 2*1) / 4 = +4 / 4 = +1 -> **bit 1**!",
+      "Step 3 (Decode Stations 2 & 3): Station 2: (0*1 + 2*(-1) + 0*1 + 2*(-1)) / 4 = -4 / 4 = -1 -> **bit 0**! Station 3: (0*1 + 2*1 + 0*(-1) + 2*(-1)) / 4 = 0 / 4 = 0 -> **silent**!"
+    ],
+    "finalAnswer": "S = [0, +2, 0, +2]; Decoded: S1 = 1 (+1), S2 = 0 (-1), S3 = Silent (0).",
+    "examTip": "Check orthogonality first: any dot product `c_i · c_j` for `i != j` MUST equal `0` (`[+1,+1,+1,+1] · [+1,-1,+1,-1] = 1-1+1-1 = 0`)!"
+  },
+  {
+    "id": "cs601-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Spanning Tree Protocol (STP), VLANs & Switched Ethernet",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain how a **Learning Switch** builds its forwarding table dynamically, why redundant switches create **Broadcast Storms** solved by **Spanning Tree Protocol (`STP`)**, and how **`VLAN`s** isolate departments on one switch.",
+    "formulaOrRule": "Learning inspects SrcMAC; Forwarding checks DstMAC; STP blocks redundant loop ports cleanly; 802.1Q VLAN isolates broadcast domains.",
+    "steps": [
+      "Step 1 (Backward Learning): Whenever a frame arrives on Port `P`, the Switch records `(SrcMAC -> Port P)`; it forwards known DstMACs strictly out their learned port, flooding only unknown/broadcast addresses.",
+      "Step 2 (Bridge Loop Problem & STP Fix): Two interconnected redundant switches cycle flooded Broadcast/ARP frames forever (`Broadcast Storm`) and corrupt MAC tables. IEEE `802.1D` **STP** elects a Root Bridge and puts redundant loop ports into Blocked standby until an active link fails.",
+      "Step 3 (VLAN Logical Segmentation): `802.1Q` Virtual LANs partition switch ports into separate Layer-2 Broadcast Domains (e.g., Lab vs Admin) requiring a Layer-3 Router to cross between VLANs."
+    ],
+    "finalAnswer": "Switch learns SrcMAC -> Port; STP blocks redundant bridge ports to halt broadcast loops; VLANs isolate broadcast domains per switch.",
+    "examTip": "Also verify MAC address type: check the `I/G` (least significant bit of the FIRST octet)—`0 = Unicast`, `1 = Multicast/Broadcast`!"
+  },
+  {
+    "id": "cs601-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "SONET STS Frame Calculations & ATM 53-Byte Cell Rationale",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Verify **`STS-1`** (`51.84 Mbps`) and **`STS-3` (`OC-3`)** bandwidths from SONET’s `9 x 90`-byte frame structure (`8,000 frames/s`), then explain why **`ATM`** mandates tiny fixed **53-byte cells (`5B header + 48B payload`)** and compute ATM’s payload efficiency.",
+    "formulaOrRule": "STS-n = n * (9 * 90 * 8 * 8,000 bps) = n * 51.84 Mbps. ATM Efficiency = 48 / 53.",
+    "steps": [
+      "Step 1 (SONET STS-1 & STS-3 Math): 1 STS-1 frame = 9 rows * 90 cols = 810 bytes = 6,480 bits. At 8,000 frames/s (`125 us/frame`), `STS-1 = 6,480 * 8,000 = 51.84 Mbps`; `STS-3 = 3 * 51.84 = 155.52 Mbps`.",
+      "Step 2 (Why ATM Fixed 53-Byte Cells): Variable giant frames block delay-sensitive real-time voice/video behind bursty files (`jitter`); small uniform 53-byte cells switch rapidly in ASIC hardware for predictable Quality of Service (QoS).",
+      "Step 3 (ATM Efficiency): 48 payload bytes / 53 total bytes = **90.57% efficiency** (9.43% fixed header tax)."
+    ],
+    "finalAnswer": "STS-1 = 51.84 Mbps, STS-3 = 155.52 Mbps; ATM locks 53-byte cells (5+48, 90.57% payload) for low-jitter hardware switching.",
+    "examTip": "Notice how `OC-1, OC-3, OC-12, OC-48` optical rates map 1:1 onto electrical `STS-1, STS-3, STS-12, STS-48`!"
+  },
+  {
+    "id": "cs601-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "IEEE 802.11 WLAN (BSS/ESS) & Modern Broadband (ADSL, HFC, FTTC)",
+    "topicOrder": 6,
+    "marks": 3,
+    "questionType": "conceptual",
+    "q": "Contrast **`BSS`** vs **`ESS`** in `IEEE 802.11` Wi-Fi, then compare **Asymmetric `DSL` (`ADSL`)**, **Cable `HFC`**, and **Fiber To The Curb (`FTTC`)** across medium and shared congestion.",
+    "formulaOrRule": "BSS = single AP cell; ESS = multi-AP roaming network. ADSL = dedicated phone pair; Cable HFC = shared street coax; FTTC = fiber to street cabinet.",
+    "steps": [
+      "Step 1 (802.11 BSS vs ESS): A Basic Service Set (`BSS`) groups stations around one Access Point; linking multiple BSS Access Points across an Ethernet Distribution System creates an Extended Service Set (`ESS`) supporting seamless campus roaming.",
+      "Step 2 (ADSL vs Cable HFC): ADSL splits each home’s dedicated telephone twisted pair into voice (`0–4 kHz`) plus wider downstream FDM bins, whereas Cable HFC shares a single street coaxial drop among neighbors (evening slowdown).",
+      "Step 3 (FTTC Broadband Upgrade): Fiber To The Curb terminates optical fiber at neighborhood street cabinets, shortening noisy copper legs dramatically for high-speed broadband."
+    ],
+    "finalAnswer": "BSS=1 AP cell vs ESS=linked multi-AP network; ADSL=dedicated asymmetric phone line, HFC=shared street coax, FTTC=fiber right to neighborhood cabinets.",
+    "examTip": "Going one step beyond `FTTC` brings fiber all the way into homes (`FTTH` = Fiber To The Home)!"
+  }
+]

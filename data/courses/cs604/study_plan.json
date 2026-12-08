@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "OS Architecture, Dual-Mode Traps & System Calls",
+        "lectureRange": "Lectures 1–4",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish Batch, Time-Sharing, Real-Time, and Distributed Operating Systems.",
+          "Trace how User-mode system calls cross hardware mode bits cleanly into Kernel space."
+        ],
+        "checkpoint": "Diagram the User Mode (1) -> Syscall Trap -> Kernel Mode (0) round-trip."
+      },
+      {
+        "week": 2,
+        "title": "Processes, PCB, fork()/exec() & Context Switching",
+        "lectureRange": "Lectures 5–6",
+        "phaseId": 1,
+        "goals": [
+          "List all fields saved/restored inside a Process Control Block (PCB) during Context Switch.",
+          "Predict process counts and PID return values across multi-fork() C snippets."
+        ],
+        "checkpoint": "Trace nested fork() trees accurately and identify Zombie vs Orphan states."
+      },
+      {
+        "week": 3,
+        "title": "UNIX IPC Tools, Pipes, FIFOs & Threads",
+        "lectureRange": "Lectures 7–12",
+        "phaseId": 1,
+        "goals": [
+          "Compare anonymous UNIX pipes, named mkfifo streams, message queues, and zero-copy Shared Memory.",
+          "Compare Many-to-One, One-to-One, and Many-to-Many thread models and shared/private state."
+        ],
+        "checkpoint": "Complete Phase 1 20-MCQ and 6-subjective drill."
+      },
+      {
+        "week": 4,
+        "title": "Short-Term Dispatchers & FCFS / SJF / SRTF",
+        "lectureRange": "Lectures 13–14",
+        "phaseId": 2,
+        "goals": [
+          "Draw exact Gantt timelines for FCFS, non-preemptive SJF, and preemptive SRTF.",
+          "Compute Completion, Turnaround, Waiting, and Response Times cleanly."
+        ],
+        "checkpoint": "Verify why FCFS suffers Convoy Effect while SRTF minimizes Average Waiting Time."
+      },
+      {
+        "week": 5,
+        "title": "Priority, Round Robin, MLFQ & Scheduling Evaluation",
+        "lectureRange": "Lectures 14–16",
+        "phaseId": 2,
+        "goals": [
+          "Solve Round Robin Gantt charts with varying time quantums.",
+          "Explain Aging, Multi-Level Feedback Queues (MLFQ), and Exponential Burst Prediction."
+        ],
+        "checkpoint": "Complete Phase 2 20-MCQ and 6-subjective scheduling numericals."
+      },
+      {
+        "week": 6,
+        "title": "Critical Section Problem, Peterson’s Solution & Hardware Locks",
+        "lectureRange": "Lectures 17–19",
+        "phaseId": 3,
+        "goals": [
+          "Identify Race Conditions in non-atomic count++ increments.",
+          "Verify Mutual Exclusion, Progress, and Bounded Waiting across Peterson and TestAndSet locks."
+        ],
+        "checkpoint": "Trace how two concurrent threads interleave assembly load/add/store to lose updates."
+      },
+      {
+        "week": 7,
+        "title": "Semaphores, Classic Sync Problems & Monitors",
+        "lectureRange": "Lectures 20–22",
+        "phaseId": 3,
+        "goals": [
+          "Trace blocking wait(S)/signal(S) queues and semaphore arithmetic.",
+          "Solve Producer-Consumer, Readers-Writers, Dining Philosophers, and Hoare vs Mesa Monitor rules."
+        ],
+        "checkpoint": "Spot why swapping wait(mutex) before wait(empty) deadlocks Bounded Buffer."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Synthesis & Timed Exam Simulation",
+        "lectureRange": "Lectures 1–22 Review",
+        "phaseId": 3,
+        "goals": [
+          "Unify Processes, IPC, CPU Gantt Charts, and Synchronization problems.",
+          "Run timed 35–45 min Midterm Exam Portal sessions in both Topic and Random orders."
+        ],
+        "checkpoint": "Achieve >= 85% across Midterm Phases 1–3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Deadlock Characterization & Static Prevention",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 4,
+        "goals": [
+          "Identify the 4 simultaneous Coffman conditions and map prevention tactics per condition.",
+          "Interpret Resource-Allocation Graphs (RAG) with single vs multi-instance resources."
+        ],
+        "checkpoint": "Explain why hierarchical resource IDs statically forbid Circular Wait."
+      },
+      {
+        "week": 10,
+        "title": "Deadlock Avoidance: Banker’s Safety & Request Algorithms",
+        "lectureRange": "Lectures 26–28",
+        "phaseId": 4,
+        "goals": [
+          "Compute Need = Max - Allocation matrices without arithmetic error.",
+          "Execute full Safety and Resource-Request traces identifying exact Safe Sequences."
+        ],
+        "checkpoint": "Pass Phase 4 20-MCQ and 6-subjective Banker numericals."
+      },
+      {
+        "week": 11,
+        "title": "Contiguous Allocation, Paging & TLB Hardware",
+        "lectureRange": "Lectures 29–32",
+        "phaseId": 5,
+        "goals": [
+          "Contrast First/Best/Worst Fit external fragmentation against Paging’s internal fragmentation.",
+          "Split logical addresses into Page + Offset and compute TLB Effective Access Time (EAT)."
+        ],
+        "checkpoint": "Compute exact physical RAM addresses and multi-level page table sizes."
+      },
+      {
+        "week": 12,
+        "title": "Segmentation, Virtual Memory & Demand Paging",
+        "lectureRange": "Lectures 33–35",
+        "phaseId": 5,
+        "goals": [
+          "Explain Page Fault handling from Invalid Valid-Bit trap through disk swap-in and instruction restart.",
+          "Derive Effective Access Time under Page Fault rate p."
+        ],
+        "checkpoint": "Verify why even p = 0.001 disk fault rate slows RAM execution dramatically."
+      },
+      {
+        "week": 13,
+        "title": "Page Replacement Algorithms & Thrashing Control",
+        "lectureRange": "Lectures 35–37",
+        "phaseId": 5,
+        "goals": [
+          "Trace FIFO, Optimal (OPT), and Least Recently Used (LRU) frame tables and count Page Faults.",
+          "Explain Belady’s Anomaly in FIFO vs Working Set thrashing mitigation."
+        ],
+        "checkpoint": "Trace a 12-reference string across 3 and 4 frames for FIFO, OPT, and LRU."
+      },
+      {
+        "week": 14,
+        "title": "File Systems, Directories & Block Allocation Methods",
+        "lectureRange": "Lectures 38–41",
+        "phaseId": 5,
+        "goals": [
+          "Contrast Contiguous, Linked/FAT, and UNIX Multi-Level Indexed (i-node) file allocation.",
+          "Calculate maximum file size addressed by direct, single-, double-, and triple-indirect pointers."
+        ],
+        "checkpoint": "Compute exact max UNIX file size for 4 KB blocks and 4-byte block pointers."
+      },
+      {
+        "week": 15,
+        "title": "Free-Space Management & Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN)",
+        "lectureRange": "Lectures 42–45",
+        "phaseId": 5,
+        "goals": [
+          "Compare Bit-Vector vs Linked free-block lists and Disk Arm Head movement distances.",
+          "Solve total cylinder seek counts across FCFS, SSTF, SCAN, LOOK, and C-SCAN."
+        ],
+        "checkpoint": "Complete Phase 5 20-MCQ and 6-subjective memory/disk drills."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Simulation & Mastery Verification",
+        "lectureRange": "Final Term Review",
+        "phaseId": 5,
+        "goals": [
+          "Consolidate Deadlocks, Banker matrices, Paging/TLB math, LRU traces, and File i-nodes.",
+          "Complete Final Term timed exam simulations with step-by-step review."
+        ],
+        "checkpoint": "Tick all 5 phases complete with >= 85% Final Exam score."
+      }
+    ]
+  }
+}

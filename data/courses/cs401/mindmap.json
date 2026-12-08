@@ -1,0 +1,271 @@
+{
+  "root": "CS401 · Computer Architecture & Assembly Language",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "1. Registers, Segmented Memory & Addressing Modes",
+      "children": [
+        {
+          "label": "8088 Registers & Buses",
+          "details": [
+            {
+              "label": "General Registers (EU)",
+              "keyFact": "AX, BX, CX, DX (16-bit) each split into High/Low 8-bit halves (AH/AL..DH/DL)."
+            },
+            {
+              "label": "Segment Registers (BIU)",
+              "keyFact": "CS, DS, SS, ES define 64 KB windows; cannot load immediates directly."
+            },
+            {
+              "label": "Pointers & Buses",
+              "keyFact": "IP, SP, BP, SI, DI hold 16-bit offsets; 20-bit Address Bus reaches 1 MB via 8-bit Data Bus."
+            }
+          ]
+        },
+        {
+          "label": "Segmented Physical Addressing",
+          "details": [
+            {
+              "label": "20-Bit Formula",
+              "keyFact": "Physical Address = (Segment * 16) + Offset = (Segment << 4) + Offset."
+            },
+            {
+              "label": "Paragraphs & Aliasing",
+              "keyFact": "Segments start every 16 bytes (10h); multiple Seg:Off pairs map to one physical byte."
+            },
+            {
+              "label": "Little-Endian & Wraparound",
+              "keyFact": "LSB stored at lowest address (db/dw/dd); carry past FFFFFh wraps to 00000h."
+            }
+          ]
+        },
+        {
+          "label": "Addressing Modes & Rules",
+          "details": [
+            {
+              "label": "Legal EA Formula",
+              "keyFact": "Effective Address = {BX|BP} + {SI|DI} + Disp; [BX+BP] and [SI+DI] are illegal."
+            },
+            {
+              "label": "Default Segments",
+              "keyFact": "BP and SP default to SS; BX, SI, DI, and Direct [disp] default to DS (override with ES:)."
+            },
+            {
+              "label": "Size & Operand Limits",
+              "keyFact": "Max one memory operand per instruction; disambiguate constants with byte/word."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "2. FLAGS Register, CMP & Branching",
+      "children": [
+        {
+          "label": "16-Bit FLAGS Anatomy",
+          "details": [
+            {
+              "label": "Arithmetic Status Flags",
+              "keyFact": "CF (unsigned carry/borrow), OF (signed overflow), ZF (zero), SF (MSB sign), PF (low-byte even parity), AF (BCD nibble carry)."
+            },
+            {
+              "label": "Control Flags",
+              "keyFact": "TF (bit 8 single-step), IF (bit 9 CLI/STI interrupts), DF (bit 10 CLD/STD string direction) — untouched by math."
+            },
+            {
+              "label": "Flag Preservation",
+              "keyFact": "MOV, JMP, CALL, PUSH, POP, and LOOP leave all flags unchanged; INC/DEC preserve CF."
+            }
+          ]
+        },
+        {
+          "label": "CMP & Conditional Jumps",
+          "details": [
+            {
+              "label": "CMP Semantics",
+              "keyFact": "CMP dst, src computes dst - src internally to update FLAGS without modifying either operand."
+            },
+            {
+              "label": "Unsigned vs Signed",
+              "keyFact": "Unsigned uses Above/Below (JA/JAE/JB/JBE via CF, ZF); Signed uses Greater/Less (JG/JGE/JL/JLE via SF, OF, ZF)."
+            },
+            {
+              "label": "Equality Jumps",
+              "keyFact": "JE/JZ (ZF=1) and JNE/JNZ (ZF=0) apply identically to signed and unsigned values."
+            }
+          ]
+        },
+        {
+          "label": "Jump Distances & Loops",
+          "details": [
+            {
+              "label": "Short, Near & Far",
+              "keyFact": "Short (-128..+127 relative, all conditionals), Near (+-32 KB relative), Far (absolute CS:IP)."
+            },
+            {
+              "label": "LOOP Instruction",
+              "keyFact": "Decrements CX and jumps if CX != 0 without modifying FLAGS; ideal for array passes and Bubble Sort."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "3. Bitwise Logic, Shifts & Extended Arithmetic",
+      "children": [
+        {
+          "label": "Bitwise Logic & Masking",
+          "details": [
+            {
+              "label": "Mask Operations",
+              "keyFact": "AND with 0 clears bits; OR with 1 sets bits; XOR with 1 toggles bits; TEST checks bits non-destructively."
+            },
+            {
+              "label": "Flag Effects",
+              "keyFact": "AND, OR, XOR, and TEST always clear CF = 0 and OF = 0 while updating SF, ZF, PF."
+            }
+          ]
+        },
+        {
+          "label": "Shifts & Rotates",
+          "details": [
+            {
+              "label": "SHL/SAL vs SHR vs SAR",
+              "keyFact": "SHL/SAL multiply by 2; SHR inserts 0 at MSB (unsigned div); SAR preserves MSB sign bit (signed div)."
+            },
+            {
+              "label": "ROL/ROR vs RCL/RCR",
+              "keyFact": "ROL/ROR rotate 8/16 bits copying edge to CF; RCL/RCR rotate 9/17 bits through CF; counts > 1 require CL."
+            }
+          ]
+        },
+        {
+          "label": "Extended Math, MUL & DIV",
+          "details": [
+            {
+              "label": "32-Bit Carry Chains",
+              "keyFact": "ADD + ADC (3 operands incl. CF) and SHL + RCL chain 16-bit operations to arbitrary precision."
+            },
+            {
+              "label": "MUL / IMUL",
+              "keyFact": "8-bit: AL * src -> AX; 16-bit: AX * src -> DX:AX (high word DX, low word AX)."
+            },
+            {
+              "label": "DIV / IDIV & Traps",
+              "keyFact": "8-bit: AX / src -> AL(Q), AH(R); 16-bit: DX:AX / src -> AX(Q), DX(R); overflow raises INT 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "4. Stack Frames, Interrupts & TSR Hooking",
+      "children": [
+        {
+          "label": "Stack & Subroutines",
+          "details": [
+            {
+              "label": "SS:SP Downward Stack",
+              "keyFact": "LIFO 16-bit stack: PUSH does SP -= 2 then write; POP reads then SP += 2."
+            },
+            {
+              "label": "CALL / RET / RETF",
+              "keyFact": "Near CALL/RET pushes/pops IP; Far CALL/RETF pushes/pops CS and IP; RET n frees n parameter bytes."
+            },
+            {
+              "label": "BP Stack Frames",
+              "keyFact": "PUSH BP; MOV BP, SP fixes [BP+4]+ for params, [BP+2] for return IP, and [BP-2]- for locals."
+            }
+          ]
+        },
+        {
+          "label": "Interrupt Vector Table (IVT)",
+          "details": [
+            {
+              "label": "1 KB Directory",
+              "keyFact": "0000:0000–0000:03FF holds 256 4-byte far pointers; vector n lives at 0000:(n*4) [IP then CS]."
+            },
+            {
+              "label": "INT n & IRET",
+              "keyFact": "INT pushes FLAGS, clears IF/TF, pushes CS then IP; IRET pops IP, CS, and FLAGS."
+            },
+            {
+              "label": "Debug Vectors",
+              "keyFact": "INT 0 Divide Error, INT 1 Single-Step (TF=1), INT 2 NMI, INT 3 1-byte Breakpoint (0xCC)."
+            }
+          ]
+        },
+        {
+          "label": "TSR Hooking & Chaining",
+          "details": [
+            {
+              "label": "Atomic Patching",
+              "keyFact": "Save old vector in dd oldisr, then wrap IVT writes inside CLI and STI."
+            },
+            {
+              "label": "Chaining & Residency",
+              "keyFact": "Chain via JMP FAR [cs:oldisr] or PUSHF+CALL FAR; stay resident via INT 21h AH=31h (DX paragraphs)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "5. VGA Display, Strings, PIC, Services & Multitasking",
+      "children": [
+        {
+          "label": "VGA Video & String Ops",
+          "details": [
+            {
+              "label": "0xB800 Text Buffer",
+              "keyFact": "80x25 = 4,000 bytes; offset = (row*80+col)*2; even = ASCII, odd = Attribute (Blink|Bg|I|Fg)."
+            },
+            {
+              "label": "String Instructions",
+              "keyFact": "DS:SI -> ES:DI (CLD/STD); REP STOSW clears screen, REPNE SCASB finds length, REP MOVSW scrolls."
+            }
+          ]
+        },
+        {
+          "label": "8259 PIC, PIT, Ports & Services",
+          "details": [
+            {
+              "label": "8259 PIC & IRQs",
+              "keyFact": "8 IRQs -> 1 CPU pin; IRQ0 Timer (55ms), IRQ1 Kbd, IRQ3/4 COM2/1, IRQ6 Floppy; send EOI 0x20 to port 0x20."
+            },
+            {
+              "label": "BIOS vs DOS Services",
+              "keyFact": "BIOS INT 10h (video), INT 13h (raw disk), INT 14h (DB-9 serial) vs DOS INT 21h (logical files/echo)."
+            }
+          ]
+        },
+        {
+          "label": "Multitasking, Protected Mode & Comparisons",
+          "details": [
+            {
+              "label": "PCB & Scheduler",
+              "keyFact": "Dynamic threads register Process Control Blocks (PCBs) in a linked list switched on IRQ 0 / INT 80h."
+            },
+            {
+              "label": "32-Bit Protected Mode",
+              "keyFact": "CR0 PE bit enables 4 GB; Selectors (TI=0 GDT) index Descriptors; IDTR points to IDT; VESA 5:6:5."
+            },
+            {
+              "label": "C Linking & Other CPUs",
+              "keyFact": "NASM GLOBAL/EXTERN links with C; Motorola 68K (16 32-bit regs, 32-bit PC) & Sun SPARC compared."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

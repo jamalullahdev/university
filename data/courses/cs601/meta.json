@@ -1,0 +1,25 @@
+{
+  "code": "CS601",
+  "title": "Data Communication",
+  "shortTitle": "Data Communication",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Mr. Hammad Khalid Khan (M.S. Electrical Engineering / Telecommunication, Oklahoma State University USA)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS601",
+  "overview": "Complete Virtual University CS601 Data Communication curriculum: OSI vs TCP/IP Layering, Nyquist & Shannon Limits, Line/Block Coding & Scrambling, PCM Digitization, ASK/FSK/PSK/QAM Modulation, FDM/WDM/TDM Multiplexing & Switching, ARP, Hamming Distance & CRC Error Control, Stop-and-Wait/Go-Back-N/Selective Repeat ARQ, CSMA/Ethernet, SONET, ATM & IEEE 802.11 WLAN.",
+  "midtermLectures": "Modules 1–115 / Midterm Core (Weeks 1–8)",
+  "finalLectures": "Modules 116–220 / Final Core (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "Why does Ethernet (802.3) use Manchester or Differential Manchester encoding rather than raw Non-Return-to-Zero (`NRZ`) over copper wires?",
+    "o": [
+      "Because `NRZ` sends 10 bits per Hertz",
+      "Because a mid-bit voltage transition on every bit embeds **self-synchronizing Clock Timing** and prevents **DC baseline drift** during long `0`/`1` runs!",
+      "Because Manchester skips the Physical Layer",
+      "Because `NRZ` requires optical fiber"
+    ],
+    "a": 1,
+    "e": "Every bit period in Manchester carries a guaranteed mid-bit transition, keeping sender/receiver clocks locked and eliminating DC bias.",
+    "term": "midterm",
+    "topic": "Line Coding"
+  }
+}

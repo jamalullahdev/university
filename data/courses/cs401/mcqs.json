@@ -1,0 +1,2552 @@
+[
+  {
+    "id": "cs401-p1-01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which statement accurately describes the internal and external bus widths of the Intel 8088 processor?",
+    "o": [
+      "16-bit internal registers, 8-bit external data bus, and 20-bit address bus",
+      "8-bit internal registers, 16-bit external data bus, and 16-bit address bus",
+      "16-bit internal registers, 16-bit external data bus, and 24-bit address bus",
+      "32-bit internal registers, 8-bit external data bus, and 20-bit address bus"
+    ],
+    "a": 0,
+    "e": "The Intel 8088 is an iAPX88 16-bit processor internally (16-bit registers and Arithmetic Logic Unit (ALU)) paired with an 8-bit external data bus and a 20-bit address bus capable of accessing 1 MB of memory."
+  },
+  {
+    "id": "cs401-p1-02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which group of Intel 8088 registers can be split individually into 8-bit High and Low byte registers?",
+    "o": [
+      "SI, DI, BP, and SP",
+      "IP, SP, AX, and BX",
+      "CS, DS, SS, and ES",
+      "AX, BX, CX, and DX"
+    ],
+    "a": 3,
+    "e": "Only the four general-purpose registers (AX, BX, CX, DX) split into 8-bit halves (AH/AL, BH/BL, CH/CL, DH/DL). Segment, pointer, and index registers are strictly 16-bit."
+  },
+  {
+    "id": "cs401-p1-03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "After executing MOV AX, 0x4E29 followed by MOV AL, 0x10, what value does AX hold?",
+    "o": [
+      "0x5E39",
+      "0x1029",
+      "0x4E10",
+      "0x0010"
+    ],
+    "a": 2,
+    "e": "MOV AX, 0x4E29 sets High byte AH = 4Eh and Low byte AL = 29h. Overwriting AL with 0x10 leaves AH unchanged at 4Eh, yielding AX = 0x4E10."
+  },
+  {
+    "id": "cs401-p1-04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which system bus is strictly unidirectional, carrying memory and I/O locations from the CPU to RAM and peripherals?",
+    "o": [
+      "Data Bus",
+      "Address Bus",
+      "Control Bus",
+      "Expansion Bus"
+    ],
+    "a": 1,
+    "e": "The Address Bus is unidirectional because only the Bus Interface Unit (BIU) drives target addresses out to memory and I/O devices, whereas the Data Bus is bidirectional."
+  },
+  {
+    "id": "cs401-p1-05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which register holds the 16-bit offset of the next instruction to be fetched from the Code Segment (CS)?",
+    "o": [
+      "Instruction Pointer (IP)",
+      "Base Pointer (BP)",
+      "Source Index (SI)",
+      "Stack Pointer (SP)"
+    ],
+    "a": 0,
+    "e": "The Instruction Pointer (IP) pairs with the Code Segment (CS) as CS:IP to address the next instruction byte. Software cannot target IP with MOV; only jumps, calls, returns, and interrupts modify it."
+  },
+  {
+    "id": "cs401-p1-06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why does MOV DS, 0x2000 fail to assemble on the Intel 8088?",
+    "o": [
+      "DS can only be loaded by PUSH and POP instructions",
+      "DS is a read-only register during real-mode execution",
+      "0x2000 exceeds the maximum 12-bit segment limit",
+      "Segment registers have no hardware datapath for immediate constants and must be loaded via a general-purpose register"
+    ],
+    "a": 3,
+    "e": "On the 8088, immediate values cannot be moved directly into any Segment register (CS, DS, SS, ES). You must first load a general-purpose register (MOV AX, 0x2000) and then copy it (MOV DS, AX)."
+  },
+  {
+    "id": "cs401-p1-07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In a DOS .COM executable written in Netwide Assembler (NASM), at what offset must the first instruction begin (using [org 0x0100])?",
+    "o": [
+      "0x0000",
+      "0x0010",
+      "0x0100",
+      "0x1000"
+    ],
+    "a": 2,
+    "e": "DOS places the 256-byte Program Segment Prefix (PSP) at offsets 0x0000–0x00FF of the .COM segment, so executable machine code starts at offset 0x0100."
+  },
+  {
+    "id": "cs401-p1-08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "In Netwide Assembler (NASM), which general-purpose register serves as the default loop counter for LOOP and REP string prefixes?",
+    "o": [
+      "BX",
+      "CX",
+      "DX",
+      "AX"
+    ],
+    "a": 1,
+    "e": "CX is the Counter register: LOOP and REP prefixes automatically decrement CX, while CL holds multi-bit shift and rotate counts."
+  },
+  {
+    "id": "cs401-p1-09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "How many 16-bit internal registers (excluding the 16-bit FLAGS register) make up the Intel 8088 programmer register file?",
+    "o": [
+      "13",
+      "32",
+      "8",
+      "16"
+    ],
+    "a": 0,
+    "e": "The 8088 programmer model has 13 16-bit registers: 4 General-Purpose (AX, BX, CX, DX), 4 Segment (CS, DS, SS, ES), 3 Pointers (IP, SP, BP), and 2 Index registers (SI, DI), plus the 16-bit FLAGS register (14 total)."
+  },
+  {
+    "id": "cs401-p1-10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which unit inside the Intel 8088 houses the Arithmetic Logic Unit (ALU) and decodes instructions fetched from the prefetch queue?",
+    "o": [
+      "Bus Interface Unit (BIU)",
+      "Programmable Interrupt Controller (PIC)",
+      "Memory Management Unit (MMU)",
+      "Execution Unit (EU)"
+    ],
+    "a": 3,
+    "e": "The Execution Unit (EU) contains the Arithmetic Logic Unit (ALU), general registers, pointer/index registers, and FLAGS, whereas the Bus Interface Unit (BIU) handles bus reads, writes, and 20-bit address generation."
+  },
+  {
+    "id": "cs401-p1-11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Given CS = 2400h and IP = 018Ch on an Intel 8088, what 20-bit physical address is placed on the address bus?",
+    "o": [
+      "3CC0h",
+      "24018Ch",
+      "2418Ch",
+      "258Ch"
+    ],
+    "a": 2,
+    "e": "Physical Address = (Segment * 16) + Offset. Shifting CS = 2400h left by 4 bits gives 24000h; adding Offset IP = 018Ch yields 24000h + 018Ch = 2418Ch."
+  },
+  {
+    "id": "cs401-p1-12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Which Segment:Offset pair accesses the exact same physical memory location as 1234h:0056h?",
+    "o": [
+      "1240h:0016h",
+      "1239h:0006h",
+      "1235h:0040h",
+      "1200h:0056h"
+    ],
+    "a": 1,
+    "e": "1234h:0056h maps to 12340h + 0056h = 12396h. Checking 1239h:0006h gives 12390h + 0006h = 12396h, demonstrating segment aliasing across 16-byte paragraphs."
+  },
+  {
+    "id": "cs401-p1-13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "What physical address results from FFFFh:0025h on an Intel 8088 processor due to 20-bit bus wraparound?",
+    "o": [
+      "00015h",
+      "100015h",
+      "FFFF5h",
+      "00025h"
+    ],
+    "a": 0,
+    "e": "Shifting FFFFh left by 4 bits gives FFFF0h. Adding 0025h produces 100015h, which exceeds 20 bits; the 8088 drops bit 20, wrapping around to physical address 00015h."
+  },
+  {
+    "id": "cs401-p1-14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "What is the maximum size of a single segment window in 8088 real mode, and how far apart do consecutive segment bases sit?",
+    "o": [
+      "32 KB maximum window; segments start every 4 bytes",
+      "64 KB maximum window; segments cannot overlap",
+      "1 MB maximum window; segments start every 256 bytes",
+      "64 KB maximum window; segments start every 16 bytes (1 paragraph)"
+    ],
+    "a": 3,
+    "e": "A 16-bit offset spans 0000h to FFFFh (65,536 bytes = 64 KB). Because the segment register is multiplied by 16 (10h), a new segment can begin every 16 bytes (one paragraph)."
+  },
+  {
+    "id": "cs401-p1-15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "In Netwide Assembler (NASM), which directive reserves and initializes an 8-bit (1-byte) variable in memory?",
+    "o": [
+      "dq",
+      "dw",
+      "db",
+      "dd"
+    ],
+    "a": 2,
+    "e": "The db (define byte) directive allocates 8-bit bytes, dw (define word) allocates 16-bit words, and dd (define double word) allocates 32-bit values."
+  },
+  {
+    "id": "cs401-p1-16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "If num1 is declared as \"num1: dw 0x4A9C\" starting at DS:0200h, what bytes are stored at DS:0200h and DS:0201h on x86?",
+    "o": [
+      "[0200h] = 4Ah, [0201h] = 9Ch",
+      "[0200h] = 9Ch, [0201h] = 4Ah",
+      "[0200h] = 00h, [0201h] = 4Ah",
+      "[0200h] = C9h, [0201h] = A4h"
+    ],
+    "a": 1,
+    "e": "Intel x86 uses Little-Endian byte ordering: the Least Significant Byte (LSB) 9Ch is stored at the lowest address (0200h), and the Most Significant Byte (MSB) 4Ah is stored at 0201h."
+  },
+  {
+    "id": "cs401-p1-17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "How many total bytes of physical memory can the Intel 8088 address using its 20-bit address bus?",
+    "o": [
+      "1,048,576 bytes (1 MB)",
+      "16,777,216 bytes (16 MB)",
+      "4,294,967,296 bytes (4 GB)",
+      "65,536 bytes (64 KB)"
+    ],
+    "a": 0,
+    "e": "With 20 address lines (A19..A0), the 8088 accesses 2^20 = 1,048,576 bytes (1 MB), spanning physical addresses 00000h through FFFFFh."
+  },
+  {
+    "id": "cs401-p1-18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 18,
+    "questionType": "code",
+    "q": "In a .COM program where \"data: dw 10, 20, 30\" sits at offset 0x0120, what is the byte offset of the value 30?",
+    "o": [
+      "0x0126",
+      "0x0122",
+      "0x0123",
+      "0x0124"
+    ],
+    "a": 3,
+    "e": "Each dw entry occupies 2 bytes: 10 sits at 0x0120–0x0121, 20 sits at 0x0122–0x0123, and 30 begins at 0x0124."
+  },
+  {
+    "id": "cs401-p1-19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "A program declares \"val: dd 0x12345678\" at DS:0100h and executes MOV AL, [0x0102]. What value is loaded into AL?",
+    "o": [
+      "0x56",
+      "0x78",
+      "0x34",
+      "0x12"
+    ],
+    "a": 2,
+    "e": "In Little-Endian order, 0x12345678 occupies 0100h=78h, 0101h=56h, 0102h=34h, and 0103h=12h. Reading a single byte from offset 0102h loads 0x34 into AL."
+  },
+  {
+    "id": "cs401-p1-20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In the instruction MOV AX, 5, what role does the constant 5 play?",
+    "o": [
+      "Memory offset operand",
+      "Source operand (Immediate addressing)",
+      "Segment selector operand",
+      "Destination operand"
+    ],
+    "a": 1,
+    "e": "In Netwide Assembler (NASM) syntax, the first operand (AX) is the destination and the second operand (5) is the source. Because 5 is embedded in the instruction, it uses Immediate addressing."
+  },
+  {
+    "id": "cs401-p1-21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which set of registers is legally permitted inside square brackets [ ] for indirect or indexed Effective Address (EA) calculation on the 8088?",
+    "o": [
+      "BX, BP, SI, and DI",
+      "IP, SP, SI, and DI",
+      "AX, BX, CX, and DX",
+      "CS, DS, SS, and ES"
+    ],
+    "a": 0,
+    "e": "Only two base registers (BX, BP) and two index registers (SI, DI) can participate in 8088 Effective Address (EA) computation: EA = {BX or BP} + {SI or DI} + Displacement."
+  },
+  {
+    "id": "cs401-p1-22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 22,
+    "questionType": "code",
+    "q": "Which of the following Netwide Assembler (NASM) instructions is ILLEGAL on the Intel 8088?",
+    "o": [
+      "MOV AX, [BX + SI + 4]",
+      "MOV AX, [BP + DI - 2]",
+      "MOV AX, [ES:SI]",
+      "MOV AX, [BX + BP]"
+    ],
+    "a": 3,
+    "e": "An Effective Address (EA) may include at most one base register (BX or BP) and one index register (SI or DI). Combining two base registers [BX + BP] is illegal on the 8088."
+  },
+  {
+    "id": "cs401-p1-23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "When BP is used inside memory brackets without a segment override (e.g., MOV AX, [BP + 4]), which segment register is used by default?",
+    "o": [
+      "Code Segment (CS)",
+      "Extra Segment (ES)",
+      "Stack Segment (SS)",
+      "Data Segment (DS)"
+    ],
+    "a": 2,
+    "e": "BP and SP default to the Stack Segment (SS) so subroutines can read stack frames directly, whereas BX, SI, DI, and direct offsets default to the Data Segment (DS)."
+  },
+  {
+    "id": "cs401-p1-24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Given DS = 1000h, SS = 2000h, BX = 0100h, SI = 0050h, and BP = 0200h, what 20-bit physical address does MOV AX, [BP + SI + 6] access?",
+    "o": [
+      "10156h",
+      "20256h",
+      "10256h",
+      "20156h"
+    ],
+    "a": 1,
+    "e": "Because BP is the base register, the default segment is Stack Segment (SS = 2000h). Effective Address (EA) = 0200h + 0050h + 0006h = 0256h, giving physical address 20000h + 0256h = 20256h."
+  },
+  {
+    "id": "cs401-p1-25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 25,
+    "questionType": "code",
+    "q": "Why does Netwide Assembler (NASM) reject the instruction MOV [BX], 5 with an \"operation size not specified\" error?",
+    "o": [
+      "Neither operand specifies whether 5 should be stored as an 8-bit byte or a 16-bit word",
+      "Immediate constants cannot be written to memory",
+      "BX cannot be used as a memory pointer",
+      "A segment override is mandatory with [BX]"
+    ],
+    "a": 0,
+    "e": "Because neither [BX] nor the immediate 5 implies operand width, you must add an explicit size specifier: MOV byte [BX], 5 or MOV word [BX], 5."
+  },
+  {
+    "id": "cs401-p1-26",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 26,
+    "questionType": "code",
+    "q": "What is the difference between MOV BX, num1 and MOV BX, [num1] in Netwide Assembler (NASM)?",
+    "o": [
+      "Both instructions perform the identical operation in NASM",
+      "MOV BX, [num1] is a syntax error because brackets require a register",
+      "MOV BX, num1 loads the value at num1, whereas MOV BX, [num1] loads its segment",
+      "MOV BX, num1 loads the 16-bit offset address of num1, whereas MOV BX, [num1] loads the 16-bit value stored at num1"
+    ],
+    "a": 3,
+    "e": "In Netwide Assembler (NASM), a bare label evaluates to its numeric offset (Immediate addressing), whereas brackets [num1] dereference memory (Direct addressing)."
+  },
+  {
+    "id": "cs401-p1-27",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 27,
+    "questionType": "code",
+    "q": "Which instruction fixes the illegal memory-to-memory instruction MOV [var1], [var2]?",
+    "o": [
+      "ADD [var1], [var2]",
+      "MOV byte [var1], [var2]",
+      "MOV AX, [var2] followed by MOV [var1], AX",
+      "MOV [ES:var1], [DS:var2]"
+    ],
+    "a": 2,
+    "e": "General-purpose x86 instructions allow at most one memory operand. Staging the data through a register such as AX transfers the value legally."
+  },
+  {
+    "id": "cs401-p1-28",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 28,
+    "questionType": "conceptual",
+    "q": "Which addressing mode is used by the instruction MOV AX, [BX + DI + 12]?",
+    "o": [
+      "Direct Memory Addressing",
+      "Base + Index + Displacement (Based-Indexed with Offset)",
+      "Register Indirect Addressing",
+      "Immediate Addressing"
+    ],
+    "a": 1,
+    "e": "Combining base register BX, index register DI, and constant displacement 12 inside brackets is Based-Indexed with Displacement addressing, commonly used for 2D arrays or struct fields."
+  },
+  {
+    "id": "cs401-p1-29",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 29,
+    "questionType": "code",
+    "q": "How does the instruction MOV AL, [ES:BX] override default Intel 8088 segment association?",
+    "o": [
+      "It forces the Bus Interface Unit (BIU) to use Extra Segment (ES) instead of Data Segment (DS)",
+      "It writes the value of ES into BX before reading AL",
+      "It accesses two segments simultaneously",
+      "It forces the CPU to use Stack Segment (SS) instead of Extra Segment (ES)"
+    ],
+    "a": 0,
+    "e": "BX normally defaults to Data Segment (DS); adding the ES: segment override prefix instructs the Bus Interface Unit (BIU) to compute (ES * 16) + BX instead."
+  },
+  {
+    "id": "cs401-p1-30",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 30,
+    "questionType": "numerical",
+    "q": "How many modes of memory access (addressing mechanisms returning an Effective Address (EA)) does the iAPX88 processor support?",
+    "o": [
+      "16 memory addressing modes",
+      "2 memory addressing modes",
+      "12 memory addressing modes",
+      "7 memory addressing modes"
+    ],
+    "a": 3,
+    "e": "As taught in CS401, the iAPX88 supports 7 memory-access combinations formed from Direct [disp], Base [BX/BP], Index [SI/DI], and their legal combinations with/without displacement."
+  },
+  {
+    "id": "cs401-p2-01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which three flags in the 8088 FLAGS register are Control Flags NOT updated by mathematical or logical operations?",
+    "o": [
+      "Carry Flag (CF), Interrupt Flag (IF), and Trap Flag (TF)",
+      "Direction Flag (DF), Overflow Flag (OF), and Trap Flag (TF)",
+      "Direction Flag (DF), Interrupt Flag (IF), and Trap Flag (TF)",
+      "Direction Flag (DF), Interrupt Flag (IF), and Sign Flag (SF)"
+    ],
+    "a": 2,
+    "e": "The six Status Flags (CF, PF, AF, ZF, SF, OF) reflect Arithmetic Logic Unit (ALU) outcomes, whereas the three Control Flags—Direction Flag (DF), Interrupt Flag (IF), and Trap Flag (TF)—govern string direction, interrupts, and single-step debugging."
+  },
+  {
+    "id": "cs401-p2-02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "When is the Zero Flag (ZF) set to 1 after executing CMP AX, BX or SUB AX, BX?",
+    "o": [
+      "When an unsigned borrow occurs out of bit 15",
+      "When AX equals BX, causing the subtraction result to be zero",
+      "When the Most Significant Bit (MSB) of the result is 1",
+      "When AX is strictly greater than BX"
+    ],
+    "a": 1,
+    "e": "Both SUB and CMP compute AX - BX. When the two operands are equal, the difference is 0, so the Zero Flag (ZF) is set to 1."
+  },
+  {
+    "id": "cs401-p2-03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Given AL = 0x7F and BL = 0x01, what are the values of Carry Flag (CF) and Overflow Flag (OF) after ADD AL, BL?",
+    "o": [
+      "CF = 0, OF = 1",
+      "CF = 0, OF = 0",
+      "CF = 1, OF = 0",
+      "CF = 1, OF = 1"
+    ],
+    "a": 0,
+    "e": "0x7F (+127) + 0x01 (+1) = 0x80 (128 unsigned, -128 signed). Because 128 fits in an unsigned byte (0..255), Carry Flag (CF) = 0; because adding two positive signed bytes yielded a negative sign bit (0x80), Overflow Flag (OF) = 1."
+  },
+  {
+    "id": "cs401-p2-04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Given AL = 0x05 and BL = 0x09, what are the values of Carry Flag (CF), Sign Flag (SF), and Zero Flag (ZF) after SUB AL, BL?",
+    "o": [
+      "CF = 0, SF = 1, ZF = 0",
+      "CF = 1, SF = 0, ZF = 0",
+      "CF = 0, SF = 0, ZF = 1",
+      "CF = 1, SF = 1, ZF = 0"
+    ],
+    "a": 3,
+    "e": "0x05 - 0x09 wraps in 8 bits to 0xFC (-4 signed). Because 5 < 9 required an unsigned borrow, Carry Flag (CF) = 1; the Most Significant Bit (MSB) of 0xFC is 1 so Sign Flag (SF) = 1; and 0xFC != 0 so Zero Flag (ZF) = 0."
+  },
+  {
+    "id": "cs401-p2-05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "After executing MOV AL, 0xFF followed by ADD AL, 0x01, what are the states of CF, ZF, SF, and OF?",
+    "o": [
+      "CF = 1, ZF = 0, SF = 1, OF = 1",
+      "CF = 1, ZF = 1, SF = 1, OF = 0",
+      "CF = 1, ZF = 1, SF = 0, OF = 0",
+      "CF = 0, ZF = 1, SF = 0, OF = 1"
+    ],
+    "a": 2,
+    "e": "0xFF + 0x01 = 0x100, leaving AL = 0x00 with carry-out 1. Thus Carry Flag (CF) = 1, Zero Flag (ZF) = 1, Sign Flag (SF) = 0, and signed (-1) + (+1) = 0 is valid so Overflow Flag (OF) = 0."
+  },
+  {
+    "id": "cs401-p2-06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How does the Parity Flag (PF) evaluate a 16-bit result in register AX?",
+    "o": [
+      "It is set to 1 whenever AX is divisible by 2",
+      "It checks only the low 8 bits (AL) and sets PF = 1 if the number of 1-bits is even",
+      "It checks all 16 bits of AX and sets PF = 1 if the number of 1-bits is odd",
+      "It checks only bit 15 of AX to determine signed parity"
+    ],
+    "a": 1,
+    "e": "On x86, the Parity Flag (PF) always examines only the least significant byte (low 8 bits) of the result and becomes 1 when that byte has an even number of 1-bits."
+  },
+  {
+    "id": "cs401-p2-07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which flag records a carry or borrow between bit 3 and bit 4 (the lower and upper 4-bit nibbles) for Binary Coded Decimal (BCD) arithmetic?",
+    "o": [
+      "Auxiliary Carry Flag (AF)",
+      "Carry Flag (CF)",
+      "Overflow Flag (OF)",
+      "Parity Flag (PF)"
+    ],
+    "a": 0,
+    "e": "The Auxiliary Carry Flag (AF, bit 4 of FLAGS) tracks nibble-to-nibble carry/borrow between bits 3 and 4 so instructions like DAA can adjust Binary Coded Decimal (BCD) digits."
+  },
+  {
+    "id": "cs401-p2-08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which statement is TRUE about the INC CX and DEC CX instructions regarding the FLAGS register?",
+    "o": [
+      "They leave every flag in FLAGS completely unchanged",
+      "They modify only CF and ZF",
+      "They update all six Status Flags including CF",
+      "They update ZF, SF, OF, PF, and AF, but intentionally leave the Carry Flag (CF) unchanged"
+    ],
+    "a": 3,
+    "e": "INC and DEC preserve the Carry Flag (CF) so programmers can increment array pointers or decrement loop counters inside multi-precision ADD/ADC loops without destroying the carry chain."
+  },
+  {
+    "id": "cs401-p2-09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which flag enables single-step debugging by forcing the CPU to execute Interrupt 1 after every single instruction?",
+    "o": [
+      "Overflow Flag (OF, bit 11)",
+      "Interrupt Flag (IF, bit 9)",
+      "Trap Flag (TF, bit 8)",
+      "Direction Flag (DF, bit 10)"
+    ],
+    "a": 2,
+    "e": "When the Trap Flag (TF) at bit 8 of FLAGS is set to 1, the processor automatically raises INT 1 (Single-Step Interrupt) after completing each instruction."
+  },
+  {
+    "id": "cs401-p2-10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which instruction pair directly controls the Direction Flag (DF) in the 8088 FLAGS register?",
+    "o": [
+      "CLI (clear DF = 0) and STI (set DF = 1)",
+      "CLD (clear DF = 0) and STD (set DF = 1)",
+      "CLC (clear DF = 0) and STC (set DF = 1)",
+      "CMC and SAHF"
+    ],
+    "a": 1,
+    "e": "CLD clears Direction Flag (DF = 0) for forward auto-incrementing string operations, while STD sets DF = 1 for backward auto-decrementing operations. CLI/STI control IF, and CLC/STC control CF."
+  },
+  {
+    "id": "cs401-p2-11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 11,
+    "questionType": "code",
+    "q": "Suppose CF = 1 and ZF = 0, and the CPU executes MOV AX, 0x0000. What happens to CF and ZF?",
+    "o": [
+      "Both CF = 1 and ZF = 0 remain completely unchanged",
+      "CF becomes 0 and ZF becomes 1",
+      "Both CF and ZF are cleared to 0",
+      "ZF becomes 1 because AX received zero"
+    ],
+    "a": 0,
+    "e": "Data transfer instructions such as MOV, XCHG, PUSH, and POP never modify any Status Flags. Testing a register for zero requires CMP AX, 0, OR AX, AX, or TEST AX, AX."
+  },
+  {
+    "id": "cs401-p2-12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "What are the exact bit positions of Carry Flag (CF), Zero Flag (ZF), Sign Flag (SF), and Overflow Flag (OF) inside the 16-bit FLAGS register?",
+    "o": [
+      "CF = bit 15, ZF = bit 14, SF = bit 13, OF = bit 12",
+      "CF = bit 1, ZF = bit 4, SF = bit 8, OF = bit 12",
+      "CF = bit 0, ZF = bit 2, SF = bit 6, OF = bit 10",
+      "CF = bit 0, ZF = bit 6, SF = bit 7, OF = bit 11"
+    ],
+    "a": 3,
+    "e": "In the 16-bit 8088 FLAGS layout: CF=0, PF=2, AF=4, ZF=6, SF=7, TF=8, IF=9, DF=10, and OF=11."
+  },
+  {
+    "id": "cs401-p2-13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Given AL = 0x80 and BL = 0x80, what happens to AL, CF, ZF, and OF after ADD AL, BL?",
+    "o": [
+      "AL = 0x00, CF = 1, ZF = 1, OF = 0",
+      "AL = 0x80, CF = 0, ZF = 0, OF = 1",
+      "AL = 0x00, CF = 1, ZF = 1, OF = 1",
+      "AL = 0x00, CF = 0, ZF = 1, OF = 1"
+    ],
+    "a": 2,
+    "e": "0x80 + 0x80 = 0x100, leaving AL = 0x00 (ZF = 1) with unsigned carry-out CF = 1. In signed math, (-128) + (-128) = -256 yielded positive 0, triggering Overflow Flag (OF) = 1."
+  },
+  {
+    "id": "cs401-p2-14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which characteristic accurately describes the bits inside the 8088 FLAGS register?",
+    "o": [
+      "They can only be read as a whole word by user programs via MOV AX, FLAGS",
+      "They operate independently as individual 1-bit boolean indicators rather than a single multi-bit integer",
+      "Only one flag bit may be set to 1 at any instant",
+      "They form a 16-bit signed counter of executed instructions"
+    ],
+    "a": 1,
+    "e": "Unlike data registers holding 16-bit integers, each active bit in the FLAGS register works independently and individually, and multiple flags (such as CF and ZF) can be 1 simultaneously."
+  },
+  {
+    "id": "cs401-p2-15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 15,
+    "questionType": "code",
+    "q": "Which instruction sets the Interrupt Flag (IF = 1) so the CPU responds to maskable hardware Interrupt Requests (IRQs)?",
+    "o": [
+      "STI",
+      "STC",
+      "CLI",
+      "STD"
+    ],
+    "a": 0,
+    "e": "STI (Set Interrupt Flag) sets IF = 1 to enable maskable external interrupts arriving through the Interrupt Request (IRQ) lines, whereas CLI clears IF = 0 to mask them."
+  },
+  {
+    "id": "cs401-p2-16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How does CMP AX, BX differ from SUB AX, BX?",
+    "o": [
+      "CMP compares operands without modifying FLAGS",
+      "CMP stores the result in BX while SUB stores it in AX",
+      "CMP works only on unsigned numbers whereas SUB works only on signed numbers",
+      "CMP updates FLAGS from AX - BX without altering AX or BX, whereas SUB writes the difference into AX"
+    ],
+    "a": 3,
+    "e": "CMP dst, src executes the identical internal subtraction dst - src as SUB to update Carry Flag (CF), Zero Flag (ZF), Sign Flag (SF), and Overflow Flag (OF), but discards the difference so dst stays intact."
+  },
+  {
+    "id": "cs401-p2-17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 17,
+    "questionType": "code",
+    "q": "After executing CMP AL, BL where AL = 0xFF and BL = 0x01, which pair of conditional jumps will be TAKEN?",
+    "o": [
+      "JA (Jump if Above) and JG (Jump if Greater)",
+      "JB (Jump if Below) and JL (Jump if Less)",
+      "JA (Jump if Above) and JL (Jump if Less)",
+      "JB (Jump if Below) and JG (Jump if Greater)"
+    ],
+    "a": 2,
+    "e": "FFh - 01h = FEh gives CF=0, ZF=0, SF=1, OF=0. Unsigned 255 > 1 satisfies JA (CF=0 and ZF=0), whereas signed -1 < +1 satisfies JL (SF != OF)."
+  },
+  {
+    "id": "cs401-p2-18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which conditional jump mnemonics are designed strictly for UNSIGNED comparisons?",
+    "o": [
+      "JS, JNS, JO, JNO",
+      "JA, JAE, JB, JBE",
+      "JG, JGE, JL, JLE",
+      "JE, JNE, JZ, JNZ"
+    ],
+    "a": 1,
+    "e": "Unsigned comparisons use Above/Below terminology (JA, JAE, JB, JBE) testing Carry Flag (CF) and Zero Flag (ZF), whereas signed comparisons use Greater/Less terminology (JG, JGE, JL, JLE)."
+  },
+  {
+    "id": "cs401-p2-19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What exact flag condition does the signed conditional jump JG (Jump if Greater) require?",
+    "o": [
+      "ZF = 0 AND SF = OF",
+      "CF = 0 AND ZF = 0",
+      "SF != OF",
+      "ZF = 1 OR CF = 1"
+    ],
+    "a": 0,
+    "e": "For signed dst > src, dst - src must be nonzero (Zero Flag ZF = 0) and non-negative in true signed math (Sign Flag SF equals Overflow Flag OF, because a single signed overflow flips SF)."
+  },
+  {
+    "id": "cs401-p2-20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which two flags do the instructions JC (Jump if Carry) and JNC (Jump if No Carry) test?",
+    "o": [
+      "The Overflow Flag (OF) alone",
+      "The Sign Flag (SF) and Carry Flag (CF)",
+      "Both CF and ZF",
+      "The Carry Flag (CF) alone"
+    ],
+    "a": 3,
+    "e": "JC branches when Carry Flag (CF) = 1 (equivalent to JB), and JNC branches when Carry Flag (CF) = 0 (equivalent to JAE)."
+  },
+  {
+    "id": "cs401-p2-21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What are the three types of unconditional JMP distances supported by the Intel 8088?",
+    "o": [
+      "Local, Global, and External",
+      "Byte, Word, and Double",
+      "Short, Near, and Far",
+      "Direct, Indirect, and Indexed"
+    ],
+    "a": 2,
+    "e": "The 8088 supports Short jumps (8-bit signed relative, -128 to +127 bytes), Near jumps (16-bit signed relative within the same Code Segment CS), and Far jumps (absolute 4-byte CS:IP)."
+  },
+  {
+    "id": "cs401-p2-22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How is a Far jump encoded differently from Short and Near jumps in 8088 machine code?",
+    "o": [
+      "A Far jump encodes a 32-bit relative displacement added to IP only",
+      "A Far jump is NOT position-relative; it encodes an absolute 16-bit Segment and 16-bit Offset written into CS:IP",
+      "A Far jump uses an 8-bit signed offset relative to DS",
+      "A Far jump pushes IP onto the stack before jumping"
+    ],
+    "a": 1,
+    "e": "Short and Near jumps add a signed relative displacement to the Instruction Pointer (IP) inside the current Code Segment (CS), whereas a Far jump loads absolute new values into both CS and IP."
+  },
+  {
+    "id": "cs401-p2-23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "What is the maximum forward and backward displacement range of ANY conditional jump (such as JNZ or JG) on the 8088?",
+    "o": [
+      "-128 to +127 bytes from the next instruction",
+      "-65,536 to +65,535 bytes",
+      "Unlimited within 1 MB RAM",
+      "-32,768 to +32,767 bytes within CS"
+    ],
+    "a": 0,
+    "e": "All conditional jumps on the 8088 use a single signed 8-bit displacement byte, restricting their target to -128..+127 bytes from the Instruction Pointer (IP) following the jump."
+  },
+  {
+    "id": "cs401-p2-24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 24,
+    "questionType": "code",
+    "q": "In an 8088 program at CS:0110h, a 2-byte Short jump sits at 0110h–0111h with displacement byte 0xFB (-5). Which offset does IP jump to if taken?",
+    "o": [
+      "0105h",
+      "010Bh",
+      "0117h",
+      "010Dh"
+    ],
+    "a": 3,
+    "e": "Relative offsets are always added to the Instruction Pointer (IP) of the NEXT instruction (0110h + 2 = 0112h). Adding -5 (0xFB signed) yields 0112h - 5 = 010Dh."
+  },
+  {
+    "id": "cs401-p2-25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 25,
+    "questionType": "code",
+    "q": "What does the instruction LOOP start_loop do to register CX and the FLAGS register?",
+    "o": [
+      "Decrements CX by 1, sets ZF if CX becomes 0, and jumps if ZF = 1",
+      "Increments CX by 1 and jumps while CX < 0",
+      "Decrements CX by 1 and jumps to start_loop if CX != 0, leaving all FLAGS unchanged",
+      "Decrements AX by 1 and jumps if AX != 0"
+    ],
+    "a": 2,
+    "e": "LOOP decrements CX by 1 and branches when CX != 0, intentionally leaving every bit in FLAGS untouched so prior comparison flags remain intact."
+  },
+  {
+    "id": "cs401-p2-26",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 26,
+    "questionType": "scenario",
+    "q": "In an assembly Bubble Sort comparing signed 16-bit integers stored in array [data + BX] and [data + BX + 2], which jump instruction skips swapping when the elements are already in ascending order?",
+    "o": [
+      "JG noswap (after CMP AX, [data + BX + 2])",
+      "JLE noswap (after CMP AX, [data + BX + 2])",
+      "JC noswap (after CMP AX, [data + BX + 2])",
+      "JBE noswap (after CMP AX, [data + BX + 2])"
+    ],
+    "a": 1,
+    "e": "For signed ascending order, no swap is needed when the left element AX is Less than or Equal to the right element ([data+BX+2]), so JLE (Jump if Less or Equal) skips the swap."
+  },
+  {
+    "id": "cs401-p2-27",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 27,
+    "questionType": "code",
+    "q": "If CX = 0 before executing the instruction LOOP next_item, how many times will the loop body execute on an 8088?",
+    "o": [
+      "65,536 times (CX wraps from 0000h to FFFFh and counts down)",
+      "256 times",
+      "0 times (LOOP checks CX before decrementing)",
+      "1 time"
+    ],
+    "a": 0,
+    "e": "LOOP decrements CX first (0000h - 1 = FFFFh) and then tests CX != 0. Because FFFFh != 0, the loop runs 65,536 iterations unless guarded by JCXZ beforehand."
+  },
+  {
+    "id": "cs401-p2-28",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 28,
+    "questionType": "code",
+    "q": "Suppose an instruction sequence needs to jump to a label 500 bytes away ONLY when Zero Flag (ZF) = 1. How must you write this on the 8088?",
+    "o": [
+      "Write JZ far_label directly; the 8088 encodes a 16-bit JZ",
+      "Use LOOP far_label with CX = 1",
+      "Use RET far_label",
+      "JNZ skip followed by JMP far_label (using JMP Near around a short JNZ)"
+    ],
+    "a": 3,
+    "e": "Because 8088 conditional jumps only reach +-127 bytes, exceeding that range requires inverting the condition (JNZ skip) to jump past an unconditional Near JMP far_label (+-32 KB)."
+  },
+  {
+    "id": "cs401-p2-29",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 29,
+    "questionType": "numerical",
+    "q": "After executing CMP AX, BX where AX = 0x8000 (-32768 signed) and BX = 0x7FFF (+32767 signed), what are CF, SF, and OF?",
+    "o": [
+      "CF = 0, SF = 1, OF = 1",
+      "CF = 1, SF = 0, OF = 0",
+      "CF = 0, SF = 0, OF = 1",
+      "CF = 1, SF = 1, OF = 0"
+    ],
+    "a": 2,
+    "e": "8000h - 7FFFh = 0001h. Unsigned 32768 >= 32767 gives Carry Flag (CF) = 0; result 0001h has MSB 0 so Sign Flag (SF) = 0; subtracting positive 7FFFh from negative 8000h yielded positive 0001h, so Overflow Flag (OF) = 1."
+  },
+  {
+    "id": "cs401-p2-30",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 30,
+    "questionType": "conceptual",
+    "q": "Why does JB (Jump if Below) trigger when Carry Flag (CF) = 1 after CMP dst, src?",
+    "o": [
+      "CF = 1 signals that dst is greater than src",
+      "CF = 1 signals an unsigned borrow during dst - src, proving unsigned dst < src",
+      "CF = 1 signals that dst and src are equal",
+      "CF = 1 signals signed overflow during dst - src"
+    ],
+    "a": 1,
+    "e": "In unsigned subtraction dst - src, a borrow occurs (setting Carry Flag CF = 1) if and only if dst is strictly smaller (below) than src."
+  },
+  {
+    "id": "cs401-p3-01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 1,
+    "questionType": "code",
+    "q": "Which single instruction clears bits 0 through 3 of register AL to zero while leaving bits 4 through 7 unchanged?",
+    "o": [
+      "AND AL, 0xF0",
+      "OR AL, 0x0F",
+      "XOR AL, 0x0F",
+      "TEST AL, 0xF0"
+    ],
+    "a": 0,
+    "e": "Bitwise AND with 0 forces target bits to 0, while AND with 1 preserves original bits. Mask 0xF0 (11110000b) preserves the upper nibble and clears the lower nibble."
+  },
+  {
+    "id": "cs401-p3-02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 2,
+    "questionType": "code",
+    "q": "Which bitwise instruction sets bits 6 and 7 of BL to 1 without altering bits 0 through 5?",
+    "o": [
+      "XOR BL, 0xC0",
+      "NOT BL",
+      "AND BL, 0xC0",
+      "OR BL, 0xC0"
+    ],
+    "a": 3,
+    "e": "Bitwise OR with 1 forces target bits to 1 while OR with 0 leaves existing bits unchanged. Mask 0xC0 (11000000b) sets bits 7 and 6."
+  },
+  {
+    "id": "cs401-p3-03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "Which instruction toggles (flips) bit 5 of AL (turning 0 into 1 and 1 into 0) while keeping all other bits untouched?",
+    "o": [
+      "TEST AL, 0x20",
+      "OR AL, 0x20",
+      "XOR AL, 0x20",
+      "AND AL, 0xDF"
+    ],
+    "a": 2,
+    "e": "Bitwise XOR with 1 inverts the target bit and XOR with 0 preserves all other bits. Bit 5 corresponds to 2^5 = 32 = 0x20."
+  },
+  {
+    "id": "cs401-p3-04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "How does TEST AL, 0x01 differ from AND AL, 0x01?",
+    "o": [
+      "TEST sets AL to 0x01 if bit 0 is set, whereas AND leaves AL unchanged",
+      "TEST updates ZF, SF, and PF without modifying AL, whereas AND overwrites AL with the masked result",
+      "TEST affects only CF while AND affects only ZF",
+      "TEST operates only on 16-bit registers"
+    ],
+    "a": 1,
+    "e": "TEST performs a non-destructive bitwise AND solely to update Status Flags (clearing CF and OF and setting ZF=1 if the tested bits are all zero), leaving AL intact."
+  },
+  {
+    "id": "cs401-p3-05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 5,
+    "questionType": "code",
+    "q": "Why do assembly programmers prefer XOR AX, AX over MOV AX, 0 when zeroing a register?",
+    "o": [
+      "XOR AX, AX uses fewer bytes (2 vs 3 bytes) and also clears Carry Flag (CF) and Overflow Flag (OF) and sets ZF = 1",
+      "XOR AX, AX preserves all Status Flags whereas MOV AX, 0 clears them",
+      "XOR AX, AX clears both AX and DX simultaneously",
+      "MOV AX, 0 is illegal in Netwide Assembler (NASM)"
+    ],
+    "a": 0,
+    "e": "XOR AX, AX encodes in 2 bytes instead of 3 for MOV AX, 0, executes faster, sets Zero Flag (ZF) = 1, and clears Carry Flag (CF) = 0 and Overflow Flag (OF) = 0."
+  },
+  {
+    "id": "cs401-p3-06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Suppose AL contains 5 decimal (00000101b). What value does AL hold after two left shifts (MOV CL, 2; SHL AL, CL)?",
+    "o": [
+      "5",
+      "10",
+      "15",
+      "20"
+    ],
+    "a": 3,
+    "e": "Each Left Shift (SHL) inserts 0 at the Least Significant Bit (LSB) and multiplies by 2. Shifting 5 left twice computes 5 * 2 * 2 = 20 (00010100b)."
+  },
+  {
+    "id": "cs401-p3-07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "If we want to divide a SIGNED two's-complement integer in AX by 2, which shift instruction preserves the sign bit?",
+    "o": [
+      "SHR AX, 1",
+      "SHL AX, 1",
+      "SAR AX, 1",
+      "ROR AX, 1"
+    ],
+    "a": 2,
+    "e": "Arithmetic Right Shift (SAR) replicates the original sign bit at the Most Significant Bit (MSB) on each shift, preserving negative signs, whereas Logical Right Shift (SHR) inserts 0 at the MSB."
+  },
+  {
+    "id": "cs401-p3-08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Given AL = 0xE8 (11101000b = -24 signed), what are AL and CF after executing SAR AL, 1?",
+    "o": [
+      "AL = 0xF4 (-12), CF = 1",
+      "AL = 0xF4 (-12), CF = 0",
+      "AL = 0xD0 (-48), CF = 1",
+      "AL = 0x74 (+116), CF = 0"
+    ],
+    "a": 1,
+    "e": "SAR shifts every bit right by 1, moves old bit 0 (0) into Carry Flag (CF = 0), and copies the old Most Significant Bit (MSB = 1) back into bit 7, yielding 11110100b = 0xF4 (-12)."
+  },
+  {
+    "id": "cs401-p3-09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "An 8-bit diagram shows [ 0 ] -> [ 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 ] -> [ CF ]. Which instruction does this bit-flow depict?",
+    "o": [
+      "SHR (Logical Right Shift)",
+      "RCR (Rotate Through Carry Right)",
+      "SAR (Arithmetic Right Shift)",
+      "ROR (Rotate Right)"
+    ],
+    "a": 0,
+    "e": "Shifting all bits right while feeding a 0 into the Most Significant Bit (MSB) and pushing the Least Significant Bit (LSB) into the Carry Flag (CF) is the exact hardware datapath of SHR."
+  },
+  {
+    "id": "cs401-p3-10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Given AL = 0x85 (10000101b) and CF = 0, what are AL and CF after executing RCL AL, 1?",
+    "o": [
+      "AL = 0x0B (00001011b), CF = 1",
+      "AL = 0x0A (00001010b), CF = 0",
+      "AL = 0x42 (01000010b), CF = 1",
+      "AL = 0x0A (00001010b), CF = 1"
+    ],
+    "a": 3,
+    "e": "RCL rotates 9 bits [CF, AL] left by 1: old bit 7 (1) enters Carry Flag (CF = 1), bits 6..0 shift left, and old CF (0) enters bit 0, giving AL = 00001010b (0x0A)."
+  },
+  {
+    "id": "cs401-p3-11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Given AL = 0x85 (10000101b) and CF = 0, what are AL and CF after executing ROL AL, 1 (instead of RCL)?",
+    "o": [
+      "AL = 0x0B (00001011b), CF = 0",
+      "AL = 0x42 (01000010b), CF = 0",
+      "AL = 0x0B (00001011b), CF = 1",
+      "AL = 0x0A (00001010b), CF = 1"
+    ],
+    "a": 2,
+    "e": "ROL rotates only the 8 bits of AL: old bit 7 (1) wraps directly into bit 0 AND is copied into Carry Flag (CF = 1), producing AL = 00001011b (0x0B)."
+  },
+  {
+    "id": "cs401-p3-12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 12,
+    "questionType": "code",
+    "q": "On the Intel 8088, how must you encode a shift of AX left by 4 bits?",
+    "o": [
+      "Execute SHL AX, 4h using immediate mode",
+      "MOV CL, 4 followed by SHL AX, CL",
+      "Write SHL AX, 4 directly",
+      "Write MOV CH, 4 followed by SHL AX, CH"
+    ],
+    "a": 1,
+    "e": "The Intel 8088 only accepts an immediate shift count of 1; any variable or multi-bit shift/rotate count must first be loaded into register CL (e.g., MOV CL, 4; SHL AX, CL)."
+  },
+  {
+    "id": "cs401-p3-13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 13,
+    "questionType": "code",
+    "q": "What ASCII conversion is performed by executing OR AL, 0x20 on an uppercase letter 'A'..'Z' (0x41..0x5A)?",
+    "o": [
+      "It converts the uppercase letter to lowercase ('a'..'z', 0x61..0x7A) by setting bit 5",
+      "It converts the lowercase letter to uppercase by clearing bit 5",
+      "It converts an ASCII digit to its binary integer value",
+      "It flips the parity bit of the character"
+    ],
+    "a": 0,
+    "e": "In American Standard Code for Information Interchange (ASCII), uppercase and lowercase letters differ solely at bit 5 (0x20). Setting bit 5 via OR AL, 0x20 converts 'A' (0x41) to 'a' (0x61)."
+  },
+  {
+    "id": "cs401-p3-14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which two shift instructions produce the exact same bit transformation and opcode behavior?",
+    "o": [
+      "ROL and RCL",
+      "ROR and RCR",
+      "SHR and SAR",
+      "SHL and SAL"
+    ],
+    "a": 3,
+    "e": "Because left shifting simply appends 0 at the Least Significant Bit (LSB) for both unsigned (SHL) and signed (SAL) values, SHL and SAL are synonyms."
+  },
+  {
+    "id": "cs401-p3-15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Given AL = 0x13 (00010011b) and CF = 1, what are AL and CF after executing RCR AL, 1?",
+    "o": [
+      "AL = 0x27 (00100111b), CF = 0",
+      "AL = 0x09 (00001001b), CF = 1",
+      "AL = 0x89 (10001001b), CF = 1",
+      "AL = 0x89 (10001001b), CF = 0"
+    ],
+    "a": 2,
+    "e": "RCR shifts right through Carry Flag (CF): old CF (1) enters bit 7, bits 7..1 shift right into bits 6..0 (0001001b), and old bit 0 (1) moves to CF = 1, yielding 10001001b = 0x89."
+  },
+  {
+    "id": "cs401-p3-16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 16,
+    "questionType": "code",
+    "q": "What does executing NOT AX followed by ADD AX, 1 compute?",
+    "o": [
+      "The unsigned division of AX by 2",
+      "The exact two's-complement arithmetic negation (-AX) equivalent to NEG AX",
+      "The one's complement minus 1",
+      "Zeroing AX while clearing CF"
+    ],
+    "a": 1,
+    "e": "NOT AX flips all 16 bits (one's complement) and ADD AX, 1 adds 1, producing the exact two's-complement negative of AX."
+  },
+  {
+    "id": "cs401-p3-17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How many operands (explicit plus implied) does the Add with Carry (ADC) instruction use?",
+    "o": [
+      "3 operands (destination, source, and the implied Carry Flag CF)",
+      "1 operand (destination only)",
+      "4 operands (AX, DX, source, and CF)",
+      "2 operands (destination and source only)"
+    ],
+    "a": 0,
+    "e": "Add with Carry (ADC) takes two written operands plus the implied Carry Flag (CF) as a third operand: dst = dst + src + CF, allowing multi-precision addition across 32, 64, or more bits."
+  },
+  {
+    "id": "cs401-p3-18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 18,
+    "questionType": "code",
+    "q": "To add a 32-bit value in BX:CX to a 32-bit value in DX:AX (high:low), which instruction pair is required?",
+    "o": [
+      "ADD DX, BX followed by ADC AX, CX",
+      "ADD AX, CX followed by ADD DX, BX",
+      "ADC AX, CX followed by ADD DX, BX",
+      "ADD AX, CX followed by ADC DX, BX"
+    ],
+    "a": 3,
+    "e": "You must add the low 16-bit words first with ADD AX, CX to generate any carry into Carry Flag (CF), then propagate that carry into the high words with Add with Carry (ADC DX, BX)."
+  },
+  {
+    "id": "cs401-p3-19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 19,
+    "questionType": "code",
+    "q": "Which two-instruction sequence shifts a 32-bit integer stored in DX:AX (high word in DX, low word in AX) left by 1 bit?",
+    "o": [
+      "SHL DX, 1 followed by SHL AX, 1",
+      "RCL AX, 1 followed by SHL DX, 1",
+      "SHL AX, 1 followed by RCL DX, 1",
+      "SHL AX, 1 followed by ROL DX, 1"
+    ],
+    "a": 2,
+    "e": "SHL AX, 1 shifts bit 15 of the low word into Carry Flag (CF), and RCL DX, 1 immediately rotates that CF bit into bit 0 of the high word DX."
+  },
+  {
+    "id": "cs401-p3-20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In the shift-and-add multiplication algorithm (without MUL), when is the shifted multiplicand added to the accumulator?",
+    "o": [
+      "Only when the Zero Flag (ZF = 1)",
+      "Whenever the bit shifted out of the multiplier (via SHR or RCR) sets the Carry Flag (CF = 1)",
+      "Only when the multiplier is negative",
+      "On every iteration regardless of the multiplier bit"
+    ],
+    "a": 1,
+    "e": "Each bit of the multiplier represents a power of 2. Testing the multiplier bit via right-shift into Carry Flag (CF) adds the shifted multiplicand only when CF = 1."
+  },
+  {
+    "id": "cs401-p3-21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When executing the 8-bit division instruction DIV BL, where MUST the implied 16-bit dividend be stored beforehand?",
+    "o": [
+      "AX",
+      "CL",
+      "BX",
+      "DX:AX"
+    ],
+    "a": 0,
+    "e": "For an 8-bit divisor (DIV r/m8), the 8088 always divides the 16-bit dividend in AX, placing the 8-bit quotient in AL and the 8-bit remainder in AH."
+  },
+  {
+    "id": "cs401-p3-22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When a 32-bit unsigned number in DX:AX is divided by a 16-bit divisor (DIV BX), what are the width and register of the quotient and remainder?",
+    "o": [
+      "16-bit quotient in DX and 16-bit remainder in AX",
+      "8-bit quotient in AL and 8-bit remainder in AH",
+      "32-bit quotient in DX:AX",
+      "16-bit quotient in AX and 16-bit remainder in DX"
+    ],
+    "a": 3,
+    "e": "DIV r/m16 divides the 32-bit value in DX:AX by the 16-bit operand, returning the 16-bit quotient in AX and the 16-bit remainder in DX."
+  },
+  {
+    "id": "cs401-p3-23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Given AX = 0x004B (75 decimal) and BL = 0x08, what are AL and AH after executing DIV BL?",
+    "o": [
+      "AL = 0x09 (quotient), AH = 0x00 (remainder)",
+      "AL = 0x08 (quotient), AH = 0x0B (remainder)",
+      "AL = 0x09 (quotient), AH = 0x03 (remainder)",
+      "AL = 0x03 (quotient), AH = 0x09 (remainder)"
+    ],
+    "a": 2,
+    "e": "75 divided by 8 equals 9 remainder 3. DIV BL stores the 8-bit quotient (09h) in AL and the 8-bit remainder (03h) in AH."
+  },
+  {
+    "id": "cs401-p3-24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Given AL = 0x20 and BL = 0x10, what value is stored in AX after executing MUL BL?",
+    "o": [
+      "0x0020",
+      "0x0200",
+      "0x0030",
+      "0x2010"
+    ],
+    "a": 1,
+    "e": "MUL BL multiplies unsigned AL (20h = 32) by BL (10h = 16) to produce 512 decimal = 0x0200 in 16-bit register AX (with AH = 02h, AL = 00h)."
+  },
+  {
+    "id": "cs401-p3-25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What happens when a 16-bit multiplication (MUL BX) produces a product larger than 65,535 (so DX is nonzero)?",
+    "o": [
+      "The 32-bit result sits in DX:AX, and both Carry Flag (CF) and Overflow Flag (OF) are set to 1",
+      "The CPU triggers a Divide Overflow interrupt (INT 0)",
+      "The upper 16 bits are discarded and CF is cleared",
+      "Only the Sign Flag (SF) is set to 1"
+    ],
+    "a": 0,
+    "e": "MUL r/m16 always writes the full 32-bit product into DX:AX. Whenever the upper half (DX for 16-bit, AH for 8-bit) is nonzero, MUL sets CF = 1 and OF = 1."
+  },
+  {
+    "id": "cs401-p3-26",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 26,
+    "questionType": "scenario",
+    "q": "When a large dividend in AX is divided by a very small byte divisor in BL so the quotient exceeds 255 (does not fit in AL), what occurs?",
+    "o": [
+      "The extra quotient bits spill into DX",
+      "The assembler detects it at compile time",
+      "The CPU sets Carry Flag (CF) = 1 and continues silently",
+      "The processor automatically raises a Divide Overflow error (Interrupt 0)"
+    ],
+    "a": 3,
+    "e": "If the divisor is 0 or the quotient exceeds the 8-bit (AL) or 16-bit (AX) destination range, the 8088 automatically fires INT 0 (Divide Overflow)."
+  },
+  {
+    "id": "cs401-p3-27",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 27,
+    "questionType": "code",
+    "q": "Before dividing an unsigned 16-bit number in AX by a 16-bit register BX using DIV BX, which preparation instruction is essential?",
+    "o": [
+      "MOV BX, DX",
+      "CWD (to sign-extend AX into DX)",
+      "XOR DX, DX (to zero the upper 16 bits of the DX:AX dividend)",
+      "CLC (to clear Carry Flag)"
+    ],
+    "a": 2,
+    "e": "Because DIV BX always divides the 32-bit pair DX:AX, leaving stale nonzero data in DX corrupts the dividend and frequently triggers Divide Overflow (INT 0)."
+  },
+  {
+    "id": "cs401-p3-28",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 28,
+    "questionType": "code",
+    "q": "Which instruction converts a signed 16-bit integer in AX into a signed 32-bit dividend in DX:AX prior to IDIV BX?",
+    "o": [
+      "CBW (Convert Byte to Word)",
+      "CWD (Convert Word to Doubleword)",
+      "XOR DX, DX",
+      "NEG DX"
+    ],
+    "a": 1,
+    "e": "CWD replicates bit 15 (the sign bit) of AX across all 16 bits of DX so negative dividends remain properly sign-extended before signed IDIV."
+  },
+  {
+    "id": "cs401-p3-29",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 29,
+    "questionType": "code",
+    "q": "Which instruction propagates a borrow into the upper word during a 32-bit subtraction (DX:AX minus BX:CX)?",
+    "o": [
+      "SUB AX, CX followed by SBB DX, BX",
+      "SUB DX, BX followed by SBB AX, CX",
+      "ADD AX, CX followed by SBB DX, BX",
+      "SUB AX, CX followed by SUB DX, BX"
+    ],
+    "a": 0,
+    "e": "Subtract with Borrow (SBB DX, BX) computes DX = DX - BX - CF, accurately carrying any borrow produced by SUB AX, CX into the high word."
+  },
+  {
+    "id": "cs401-p3-30",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 30,
+    "questionType": "numerical",
+    "q": "Given AX = 0xFFFE (-2 signed) and BL = 0x03 (+3 signed), what 16-bit signed product is placed in AX by IMUL BL?",
+    "o": [
+      "0xFFF4 (-12)",
+      "0x02FA (+762)",
+      "0x0006 (+6)",
+      "0xFFFA (-6)"
+    ],
+    "a": 3,
+    "e": "IMUL performs signed two's-complement multiplication: (-2) * (+3) = -6, which in 16-bit two's complement is 0xFFFA."
+  },
+  {
+    "id": "cs401-p4-01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What is a stack in Intel 8088 assembly programming, and which Segment:Offset pair yields its physical top address?",
+    "o": [
+      "A First-In First-Out (FIFO) queue addressed by DS:SI",
+      "A circular buffer addressed by ES:BP",
+      "A Last-In First-Out (LIFO) data structure addressed by SS:SP",
+      "A random-access table addressed by CS:IP"
+    ],
+    "a": 2,
+    "e": "The 8088 stack operates in Last-In First-Out (LIFO) order where the Stack Segment (SS) and Stack Pointer (SP) form the 20-bit physical address (SS * 16) + SP."
+  },
+  {
+    "id": "cs401-p4-02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "On the Intel 8088 decrementing stack, what happens to the Stack Pointer (SP) during a PUSH AX instruction?",
+    "o": [
+      "SP is decremented by 1 and only AL is pushed",
+      "SP is decremented by 2 first, and then a copy of the 16-bit AX value is written to SS:SP",
+      "AX is cleared to zero after moving into SS:SP",
+      "AX is written to SS:SP first, and then SP is incremented by 2"
+    ],
+    "a": 1,
+    "e": "The 8088 stack grows downward toward lower memory addresses: PUSH subtracts 2 from Stack Pointer (SP) first and then copies the 16-bit word onto the stack, leaving AX unchanged."
+  },
+  {
+    "id": "cs401-p4-03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "If SS = 3000h and SP = 0100h, what are SP and the 20-bit physical address written after executing PUSH BX followed by PUSH CX?",
+    "o": [
+      "SP = 00FCh, physical address = 300FCh",
+      "SP = 00F8h, physical address = 300F8h",
+      "SP = 0104h, physical address = 30104h",
+      "SP = 00FEh, physical address = 300FEh"
+    ],
+    "a": 0,
+    "e": "Each PUSH decrements Stack Pointer (SP) by 2: PUSH BX moves SP to 00FEh, and PUSH CX moves SP to 00FCh. Physical address = 30000h + 00FCh = 300FCh."
+  },
+  {
+    "id": "cs401-p4-04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "After executing a Near RET instruction at the end of a subroutine, what happens to IP and SP?",
+    "o": [
+      "Both IP and CS are popped, and SP is decremented by 4",
+      "SP is incremented by 4 while IP remains unchanged",
+      "IP is pushed onto the stack and SP is decremented by 2",
+      "The return offset is popped from SS:SP into IP, and SP is incremented by 2"
+    ],
+    "a": 3,
+    "e": "Near RET pops the 16-bit return offset saved by Near CALL back into the Instruction Pointer (IP) and increments Stack Pointer (SP) by 2."
+  },
+  {
+    "id": "cs401-p4-05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which registers does a Far Return (RETF) instruction pop from the stack, and in what order?",
+    "o": [
+      "First DS, then SI",
+      "First FLAGS, then IP and CS",
+      "First the 16-bit offset into IP, then the 16-bit segment into CS",
+      "First CS, then IP"
+    ],
+    "a": 2,
+    "e": "Far CALL pushes CS then IP onto the stack; therefore, RETF pops IP first and pops the saved segment into Code Segment (CS) second."
+  },
+  {
+    "id": "cs401-p4-06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why do subroutines copy SP into Base Pointer (BP) via \"PUSH BP; MOV BP, SP\" before reading stack parameters?",
+    "o": [
+      "Because BP is the only register preserved by CALL",
+      "Because BP stays fixed as a frame anchor even if SP changes from local variables or saved registers, and BP defaults to SS",
+      "Because SP cannot be used inside square brackets [ ] on the 8088, and BP defaults to DS",
+      "Because MOV BP, SP automatically allocates 16 bytes of local storage"
+    ],
+    "a": 1,
+    "e": "In addition to [SP] being illegal in 8088 addressing, SP moves whenever values are pushed inside the function. Anchoring Base Pointer (BP) keeps [BP+4], [BP+6], and [BP-2] constant."
+  },
+  {
+    "id": "cs401-p4-07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "A caller pushes two 16-bit parameters (P1 then P2) and executes a Near CALL to a subroutine that runs \"PUSH BP; MOV BP, SP\". At what offset is P2 (pushed second) located?",
+    "o": [
+      "[BP + 4]",
+      "[BP + 2]",
+      "[BP + 6]",
+      "[BP - 2]"
+    ],
+    "a": 0,
+    "e": "With Base Pointer (BP) at [BP+0] holding old BP, [BP+2] holds the Near return Instruction Pointer (IP), [BP+4] holds the most recently pushed parameter (P2), and [BP+6] holds P1."
+  },
+  {
+    "id": "cs401-p4-08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 8,
+    "questionType": "code",
+    "q": "If a subroutine allocates two 16-bit local variables on the stack using \"SUB SP, 4\" after \"MOV BP, SP\", at what offsets do those locals reside?",
+    "o": [
+      "[BP + 4] and [BP + 6]",
+      "[SP + 2] and [SP + 4]",
+      "[BP + 2] and [BP + 4]",
+      "[BP - 2] and [BP - 4]"
+    ],
+    "a": 3,
+    "e": "Because the stack grows downward toward lower addresses, local variables allocated below Base Pointer (BP) sit at negative offsets [BP - 2] and [BP - 4]."
+  },
+  {
+    "id": "cs401-p4-09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "How many prevalent high-level parameter-passing calling conventions are studied in CS401, and how do they differ?",
+    "o": [
+      "4 (Byte, Word, DWord, QWord)",
+      "2 (Near and Far): Near uses BX while Far uses SI",
+      "2 (C and Pascal): C pushes right-to-left with caller cleanup, whereas Pascal pushes left-to-right with callee cleanup via RET n",
+      "3 (Intel, Motorola, SPARC)"
+    ],
+    "a": 2,
+    "e": "Two prevalent calling conventions exist: C (right-to-left push, caller frees parameters via ADD SP, n) and Pascal (left-to-right push, callee frees parameters via RET n)."
+  },
+  {
+    "id": "cs401-p4-10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 10,
+    "questionType": "code",
+    "q": "What exact operation does the instruction RET 6 perform at the end of a Pascal-convention subroutine?",
+    "o": [
+      "Returns 6 bytes in AX",
+      "Pops the 16-bit return address into IP and then adds 6 to SP to discard 3 pushed word parameters",
+      "Pops 6 words off the stack into AX..SI",
+      "Subtracts 6 from SP before popping IP"
+    ],
+    "a": 1,
+    "e": "RET n pops the return Instruction Pointer (IP) (+2 to SP) and then adds n (6 bytes = 3 words) to Stack Pointer (SP), cleaning the caller's pushed arguments."
+  },
+  {
+    "id": "cs401-p4-11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What is the maximum number of parameters a subroutine can receive purely through registers on the Intel 8088?",
+    "o": [
+      "7 parameters (AX, BX, CX, DX, SI, DI, BP)",
+      "2 parameters (AX and BX only)",
+      "13 parameters (including CS, DS, SS, ES, IP, SP)",
+      "4 parameters (AX, BX, CX, DX only)"
+    ],
+    "a": 0,
+    "e": "Because CS, DS, SS, ES, IP, and SP serve dedicated architectural roles, up to 7 general/index/base registers (AX, BX, CX, DX, SI, DI, BP) can carry parameters into a subroutine."
+  },
+  {
+    "id": "cs401-p4-12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 12,
+    "questionType": "scenario",
+    "q": "A student writes \"PUSH AX\" inside a subroutine and forgets \"POP AX\" before executing RET. What happens when RET runs?",
+    "o": [
+      "The assembler rejects the unbalanced PUSH at compile time",
+      "The CPU automatically skips AX and pops the return address",
+      "AX is safely cleared to 0 on return",
+      "RET pops the saved AX value into IP instead of the return address, causing the CPU to jump to a bogus code location and crash"
+    ],
+    "a": 3,
+    "e": "RET blindly pops whatever word currently sits at SS:SP into Instruction Pointer (IP). Unbalanced PUSH/POP leaves saved register data on top of the return address."
+  },
+  {
+    "id": "cs401-p4-13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Where does the Interrupt Vector Table (IVT) reside in real-mode 8088 memory, and how large is it?",
+    "o": [
+      "Physical F000:0000 to F000:FFFF (64 KB)",
+      "Physical B800:0000 to B800:0FA0 (4,000 bytes)",
+      "Physical 0000:0000 to 0000:03FF (1,024 bytes = 1 KB, holding 256 4-byte vectors)",
+      "Physical 0100:0000 to 0100:03FF (1 KB)"
+    ],
+    "a": 2,
+    "e": "The Interrupt Vector Table (IVT) occupies the bottom 1 KB (1,024 bytes) of real-mode RAM from 0000:0000 to 0000:03FF, storing 256 4-byte CS:IP far pointers."
+  },
+  {
+    "id": "cs401-p4-14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "At which physical addresses inside the Interrupt Vector Table (IVT) are the 16-bit Offset (IP) and 16-bit Segment (CS) of INT 21h stored?",
+    "o": [
+      "CS at 0000:0084h and IP at 0000:0086h",
+      "IP at 0000:0084h (bytes 84h–85h) and CS at 0000:0086h (bytes 86h–87h)",
+      "IP at 0000:0042h and CS at 0000:0044h",
+      "IP at 0000:0021h and CS at 0000:0023h"
+    ],
+    "a": 1,
+    "e": "Each vector in the Interrupt Vector Table (IVT) is 4 bytes at n * 4 in Little-Endian order (Offset first, Segment second). For n = 21h, 21h * 4 = 84h, so IP is at 0084h and CS is at 0086h."
+  },
+  {
+    "id": "cs401-p4-15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What is the exact sequence pushed onto the stack when an INT n instruction executes?",
+    "o": [
+      "FLAGS is pushed first (then IF and TF are cleared), followed by CS, and finally IP",
+      "All general registers AX–DX are pushed automatically by hardware",
+      "IP is pushed first, followed by CS, and finally FLAGS",
+      "CS is pushed first, followed by IP only (FLAGS is not pushed)"
+    ],
+    "a": 0,
+    "e": "INT n pushes the 16-bit FLAGS register, clears Interrupt Flag (IF) and Trap Flag (TF), pushes Code Segment (CS), pushes Instruction Pointer (IP), and loads CS:IP from the Interrupt Vector Table (IVT)."
+  },
+  {
+    "id": "cs401-p4-16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why MUST an Interrupt Service Routine (ISR) terminate with IRET rather than RET or RETF?",
+    "o": [
+      "IRET also sends End of Interrupt (EOI) to the 8259 PIC automatically",
+      "RETF does not pop CS in real mode",
+      "IRET clears all general-purpose registers before returning",
+      "IRET pops IP, CS, and FLAGS in order, restoring IF and TF that INT cleared; RETF would leave FLAGS on the stack"
+    ],
+    "a": 3,
+    "e": "Because INT pushed three words (FLAGS, CS, IP), an Interrupt Service Routine (ISR) must execute IRET to pop IP, CS, and FLAGS back in reverse order."
+  },
+  {
+    "id": "cs401-p4-17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What is the generic name of the routine stored in memory and pointed to by an Interrupt Vector Table (IVT) entry?",
+    "o": [
+      "Process Control Block (PCB)",
+      "Global Descriptor Table (GDT)",
+      "Interrupt Service Routine (ISR)",
+      "Program Segment Prefix (PSP)"
+    ],
+    "a": 2,
+    "e": "The handler procedure invoked through an Interrupt Vector Table (IVT) vector is called an Interrupt Service Routine (ISR)."
+  },
+  {
+    "id": "cs401-p4-18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which interrupt is designated as the Non-Maskable Interrupt (NMI) on Intel 8088 systems?",
+    "o": [
+      "INT 3",
+      "INT 2",
+      "INT 0",
+      "INT 1"
+    ],
+    "a": 1,
+    "e": "INT 2 is the Non-Maskable Interrupt (NMI) line for critical hardware failures; it cannot be disabled even when the Interrupt Flag (IF) is cleared with CLI."
+  },
+  {
+    "id": "cs401-p4-19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How is the Single-Step Debug Interrupt (INT 1) triggered, and how is it categorized?",
+    "o": [
+      "It fires automatically after each instruction when Trap Flag (TF) = 1, just like Divide Error (INT 0) fires automatically on overflow",
+      "It is a hardware IRQ line connected to pin 1 of the 8259 PIC",
+      "It executes only when software writes INT 1 in code",
+      "It fires whenever the Direction Flag (DF) = 1"
+    ],
+    "a": 0,
+    "e": "Both INT 0 (Divide by Zero) and INT 1 (Single-Step when Trap Flag TF = 1) are internal CPU-generated interrupts that fire automatically without an explicit INT instruction."
+  },
+  {
+    "id": "cs401-p4-20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why does Intel assign INT 3 (Breakpoint Interrupt) a special 1-byte machine opcode (0xCC) instead of the normal 2-byte INT n encoding?",
+    "o": [
+      "So INT 3 runs twice as fast in Protected Mode",
+      "So INT 3 bypasses the Interrupt Vector Table (IVT)",
+      "So INT 3 skips pushing FLAGS onto the stack",
+      "So a debugger can overwrite the first byte of ANY instruction—even a 1-byte instruction—without corrupting adjacent instructions"
+    ],
+    "a": 3,
+    "e": "Because normal INT n takes 2 bytes (0xCD n), patching a 1-byte opcode like CLC or NOP would overwrite the next instruction. INT 3's 1-byte 0xCC opcode fits cleanly inside any instruction slot."
+  },
+  {
+    "id": "cs401-p4-21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 21,
+    "questionType": "code",
+    "q": "Inside an INT 1 Interrupt Service Routine (ISR) after \"PUSH BP; MOV BP, SP\", at what stack offset does the interrupted program's saved FLAGS word sit?",
+    "o": [
+      "[BP - 2]",
+      "[BP + 2]",
+      "[BP + 6]",
+      "[BP + 4]"
+    ],
+    "a": 2,
+    "e": "INT pushed FLAGS first, then CS, then IP; after PUSH BP, [BP] = old BP, [BP+2] = IP, [BP+4] = CS, and [BP+6] = saved FLAGS. Debuggers set or clear Trap Flag (TF) at [BP+6]."
+  },
+  {
+    "id": "cs401-p4-22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When a number is divided by zero (or quotient overflows), which instruction must the programmer execute to raise \"Divide by Zero\"?",
+    "o": [
+      "INT 0 must be coded after every DIV",
+      "None—the CPU generates INT 0 automatically upon DIV/IDIV error",
+      "INT 2 must be coded in the ISR",
+      "IRET triggers INT 0 automatically"
+    ],
+    "a": 1,
+    "e": "Divide-by-zero and divide-overflow traps are generated automatically by hardware into Interrupt Vector Table (IVT) entry 0 without any explicit INT 0 instruction."
+  },
+  {
+    "id": "cs401-p4-23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why MUST CLI precede and STI follow direct writes to the Interrupt Vector Table (IVT) when hooking an interrupt?",
+    "o": [
+      "To prevent a hardware interrupt from firing between writing the new IP and writing the new CS, which would jump to a torn half-updated address",
+      "To flush the CPU instruction cache before updating DS",
+      "Because CLI automatically saves the old vector into DX",
+      "Because memory segment 0000h is write-protected unless IF = 0"
+    ],
+    "a": 0,
+    "e": "Writing a 4-byte pointer takes two 16-bit writes (Offset then Segment). Clearing the Interrupt Flag (IF) via CLI guarantees atomic patching before STI re-enables interrupts."
+  },
+  {
+    "id": "cs401-p4-24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 24,
+    "questionType": "code",
+    "q": "Inside a Terminate and Stay Resident (TSR) interrupt handler that hooks the keyboard (INT 9), how should it access its own static variables like [cs:oldisr]?",
+    "o": [
+      "Using [ES:0] inside VGA memory",
+      "Using [DS:oldisr] directly because DOS preserves DS during hardware interrupts",
+      "Using [SS:oldisr] because variables sit on the stack",
+      "Using a CS: segment override (e.g., [cs:oldisr]) because DS belongs to whatever foreground program was interrupted"
+    ],
+    "a": 3,
+    "e": "When an asynchronous hardware interrupt fires, DS still points to the interrupted foreground application's data segment, whereas CS is guaranteed by the Interrupt Vector Table (IVT) to point to your resident Interrupt Service Routine (ISR)."
+  },
+  {
+    "id": "cs401-p4-25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 25,
+    "questionType": "code",
+    "q": "How does a hooked Interrupt Service Routine (ISR) perform tail-chaining so the original system handler finishes and executes IRET?",
+    "o": [
+      "Execute CALL [cs:oldisr] and then RET",
+      "Push 0x20 and execute INT 0x21",
+      "Restore all saved registers and execute JMP FAR [cs:oldisr]",
+      "Execute IRET before jumping to [cs:oldisr]"
+    ],
+    "a": 2,
+    "e": "After popping any registers it pushed, JMP FAR [cs:oldisr] transfers control directly to the original Interrupt Service Routine (ISR) with the original FLAGS, CS, and IP still on the stack for its IRET."
+  },
+  {
+    "id": "cs401-p4-26",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 26,
+    "questionType": "code",
+    "q": "If a custom Interrupt Service Routine (ISR) needs the original handler to run FIRST and then return control to the hook for post-processing, how must it call oldisr?",
+    "o": [
+      "Execute JMP FAR [cs:oldisr]",
+      "Execute PUSHF followed by CALL FAR [cs:oldisr]",
+      "Execute INT [cs:oldisr]",
+      "Execute CALL NEAR [cs:oldisr]"
+    ],
+    "a": 1,
+    "e": "Because the original Interrupt Service Routine (ISR) ends with IRET (expecting FLAGS, CS, IP on the stack), simulating an interrupt with PUSHF + CALL FAR [cs:oldisr] returns cleanly to the next instruction."
+  },
+  {
+    "id": "cs401-p4-27",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 27,
+    "questionType": "code",
+    "q": "Which DOS INT 21h service exits a Terminate and Stay Resident (TSR) program while keeping DX paragraphs of memory allocated?",
+    "o": [
+      "AH = 31h (Terminate and Stay Resident)",
+      "AH = 4Bh (Load and Execute Program)",
+      "AH = 4Ch (Standard Program Exit)",
+      "AH = 01h (Character Input with Echo)"
+    ],
+    "a": 0,
+    "e": "DOS INT 21h function AH = 31h terminates the setup phase of a Terminate and Stay Resident (TSR) program while retaining DX 16-byte paragraphs in RAM (unlike AH = 4Ch, which frees all program memory)."
+  },
+  {
+    "id": "cs401-p4-28",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 28,
+    "questionType": "numerical",
+    "q": "A Terminate and Stay Resident (TSR) program occupies 0x0640 bytes (including its 256-byte Program Segment Prefix PSP). What paragraph count must be placed in DX for INT 21h AH = 31h?",
+    "o": [
+      "0x0640 (1,600 paragraphs)",
+      "0x0032 (50 paragraphs)",
+      "0x0010 (16 paragraphs)",
+      "0x0064 (100 paragraphs)"
+    ],
+    "a": 3,
+    "e": "One paragraph equals 16 (0x10) bytes. Dividing 0x0640 by 16 (shifting right by 4 bits) gives 0x0064 (100 decimal paragraphs)."
+  },
+  {
+    "id": "cs401-p4-29",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 29,
+    "questionType": "conceptual",
+    "q": "Which two DOS INT 21h services read and update an Interrupt Vector Table (IVT) entry cleanly without manual segment 0000h writes?",
+    "o": [
+      "AH = 3Ch and AH = 3Fh",
+      "AH = 4Bh and AH = 4Ch",
+      "AH = 35h (Get Vector into ES:BX) and AH = 25h (Set Vector from DS:DX)",
+      "AH = 01h and AH = 09h"
+    ],
+    "a": 2,
+    "e": "DOS provides INT 21h AH=35h (returning the existing Interrupt Service Routine ISR pointer in ES:BX) and AH=25h (safely installing the new handler at DS:DX)."
+  },
+  {
+    "id": "cs401-p4-30",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 30,
+    "questionType": "scenario",
+    "q": "A TSR hooks the timer interrupt (INT 8) by saving oldisr and setting the new vector, but inside my_isr it executes IRET directly without chaining to oldisr or sending EOI. What fails?",
+    "o": [
+      "The stack grows upward instead of downward",
+      "System time freezes and hardware interrupts (including keyboard IRQ 1) stop firing because oldisr never runs and no EOI was sent",
+      "Only the cursor stops blinking while everything else works normally",
+      "DOS immediately unloads the TSR"
+    ],
+    "a": 1,
+    "e": "Skipping both chaining to oldisr and sending End of Interrupt (EOI) leaves the 8259 Programmable Interrupt Controller (PIC) in-service bit set, blocking timer ticks and lower-priority hardware Interrupt Requests (IRQs)."
+  },
+  {
+    "id": "cs401-p5-01",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "In standard Video Graphics Array (VGA) color text mode at segment 0xB800:0000, what are the screen dimensions and bytes per character cell?",
+    "o": [
+      "80 columns by 25 rows, with 2 bytes per screen location (4,000 bytes total)",
+      "80 rows by 25 columns, with 1 byte per screen location",
+      "40 columns by 25 rows, with 4 bytes per screen location",
+      "320 columns by 200 rows, with 2 bytes per pixel"
+    ],
+    "a": 0,
+    "e": "Standard Video Graphics Array (VGA) text mode displays 80 columns across 25 rows (2,000 cells). Each cell occupies 2 bytes (even = ASCII code, odd = color attribute), totaling 4,000 bytes."
+  },
+  {
+    "id": "cs401-p5-02",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 2,
+    "questionType": "code",
+    "q": "In VGA text memory, each screen location corresponds to a 16-bit word. What do the lower (even) byte and higher (odd) byte hold?",
+    "o": [
+      "Both bytes hold 16-bit Unicode characters",
+      "Lower byte holds the X coordinate; higher byte holds the Y coordinate",
+      "Lower byte holds the color attribute; higher byte holds the ASCII character code",
+      "Lower byte holds the ASCII character code; higher byte holds the color/blink attribute"
+    ],
+    "a": 3,
+    "e": "Because x86 is Little-Endian, writing a 16-bit word places the low byte (American Standard Code for Information Interchange ASCII code) at the even offset and the high byte (foreground/background/blink attribute) at the odd offset."
+  },
+  {
+    "id": "cs401-p5-03",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 3,
+    "questionType": "code",
+    "q": "Executing \"MOV word [ES:0], 0x0741\" (with ES = 0xB800) displays character 'A' at top-left. What are the foreground and background colors?",
+    "o": [
+      "Bright red foreground on a black background",
+      "Black foreground on a white background",
+      "Light gray (white) foreground on a black background",
+      "Blue foreground on a white background"
+    ],
+    "a": 2,
+    "e": "Attribute byte 0x07 (0000_0111b) has background 000b (black), intensity 0, and foreground 111b (red+green+blue = light gray/white), while 41h is the ASCII code for 'A'."
+  },
+  {
+    "id": "cs401-p5-04",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Executing \"MOV word [ES:160], 0x1230\" (with ES = 0xB800) displays character '0' at which screen position?",
+    "o": [
+      "Last column of the first row",
+      "First column (column 0) of the second row (row 1)",
+      "First column of the first row",
+      "Second column of the second row"
+    ],
+    "a": 1,
+    "e": "Using offset = (row * 80 + col) * 2, each row takes 80 * 2 = 160 bytes. Byte offset 160 corresponds to row 1 (second row), column 0 (first column)."
+  },
+  {
+    "id": "cs401-p5-05",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which bits of the 8-bit VGA text attribute byte represent the Red component of the foreground color and the Red component of the background color?",
+    "o": [
+      "Bit 2 (foreground Red) and Bit 6 (background Red)",
+      "Bit 3 (foreground Red) and Bit 7 (background Red)",
+      "Bit 1 (foreground Red) and Bit 5 (background Red)",
+      "Bit 0 (foreground Red) and Bit 4 (background Red)"
+    ],
+    "a": 0,
+    "e": "In the VGA attribute byte [Blink(7) | Bg R(6) G(5) B(4) | Intensity(3) | Fg R(2) G(1) B(0)], Red is bit 2 for foreground and bit 6 for background (while Blue is bit 0 / bit 4)."
+  },
+  {
+    "id": "cs401-p5-06",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which family of x86 instructions is the ONLY one capable of transferring data directly from memory to memory without an intermediate register?",
+    "o": [
+      "Stack instructions (PUSH / POP)",
+      "Arithmetic instructions (ADD / SUB)",
+      "Data movement instructions (MOV / XCHG)",
+      "String instructions (specifically MOVSB / MOVSW)"
+    ],
+    "a": 3,
+    "e": "While standard MOV [dst], [src] is illegal, string instructions such as MOVSB and MOVSW copy bytes or words directly from [DS:SI] to [ES:DI]."
+  },
+  {
+    "id": "cs401-p5-07",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In x86 string instructions, which register pairs serve as the implied source and implied destination pointers?",
+    "o": [
+      "ES:DI for source and DS:SI for destination",
+      "SS:SP for source and ES:BX for destination",
+      "DS:SI for source and ES:DI for destination",
+      "CS:IP for source and DS:DX for destination"
+    ],
+    "a": 2,
+    "e": "String instructions always read from Data Segment + Source Index (DS:SI) and write to Extra Segment + Destination Index (ES:DI)."
+  },
+  {
+    "id": "cs401-p5-08",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "In the STOSB instruction, when Direction Flag (DF) = 0 (cleared via CLD), which pointer register is incremented by 1?",
+    "o": [
+      "Base Pointer (BP)",
+      "Destination Index (DI)",
+      "Stack Pointer (SP)",
+      "Source Index (SI)"
+    ],
+    "a": 1,
+    "e": "STOSB stores AL into [ES:DI] and updates DI (+1 when DF = 0, -1 when DF = 1). Similarly, STOSW updates DI by 2. (LODS updates SI, whereas STOS/SCAS update DI.)"
+  },
+  {
+    "id": "cs401-p5-09",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 9,
+    "questionType": "code",
+    "q": "When using the REP STOSW prefix to clear the screen, what happens to CX on each repetition, and which flags does REP modify?",
+    "o": [
+      "CX is decremented by 1 per word stored, and no FLAGS bits are modified by REP",
+      "CX is decremented by 1, and CF is toggled",
+      "CX is decremented by 2, and ZF is set to 1",
+      "CX is incremented by 1, and CF is cleared"
+    ],
+    "a": 0,
+    "e": "REP counts items (words for STOSW, bytes for STOSB), decrementing CX by 1 after each iteration until CX = 0 without altering any bits in FLAGS."
+  },
+  {
+    "id": "cs401-p5-10",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which mathematical operation is executed internally by SCASB / SCASW and CMPSB / CMPSW to set flags, and how is strlen computed?",
+    "o": [
+      "Addition; REPE LODSB finds a null terminator",
+      "Bitwise XOR; REP MOVSB finds a null terminator",
+      "Multiplication; REP STOSB clears the string",
+      "Subtraction (AL/AX - [ES:DI] for SCAS, [DS:SI] - [ES:DI] for CMPS); REPNE SCASB with AL = 0 finds a null terminator"
+    ],
+    "a": 3,
+    "e": "Both SCAS and CMPS perform subtraction to update FLAGS without overwriting operands. Loading AL = 0, CX = 0xFFFF, and running REPNE SCASB scans ES:DI until the null byte sets ZF = 1."
+  },
+  {
+    "id": "cs401-p5-11",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What are the two broad categories of BIOS video services, and how does graphics mode map memory differently from text mode?",
+    "o": [
+      "Monochrome mode and Vector mode; both store ASCII codes in 0xB800",
+      "Real mode and Protected mode; BIOS supports only text mode",
+      "Text mode and Graphics mode; in graphics mode each memory location maps to a dot (pixel) on screen rather than an ASCII code",
+      "Static mode and Dynamic mode; text mode uses pixels while graphics uses fonts"
+    ],
+    "a": 2,
+    "e": "Basic Input/Output System (BIOS) video services (INT 10h) fall into text mode (memory holds ASCII + attribute rendered via font definitions) and graphics mode (memory values map directly to screen dots/pixels)."
+  },
+  {
+    "id": "cs401-p5-12",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 12,
+    "questionType": "code",
+    "q": "In BIOS video interrupt INT 10h, which value of AH selects the \"Write Graphics Pixel\" service?",
+    "o": [
+      "00h",
+      "0Ch",
+      "0Bh",
+      "13h"
+    ],
+    "a": 1,
+    "e": "Calling INT 10h with AH = 0Ch plots a single pixel at column CX, row DX using color AL (whereas AH = 00h sets video mode and AH = 13h writes a string)."
+  },
+  {
+    "id": "cs401-p5-13",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "How do BIOS disk services (INT 13h) and DOS disk services (INT 21h) differ in how they view secondary storage?",
+    "o": [
+      "BIOS sees disks as raw physical storage (cylinders, heads, sectors), whereas DOS provides a higher-level logical view (files and directories)",
+      "BIOS sees logical files while DOS sees raw magnetic sectors",
+      "Both BIOS and DOS see only raw sectors",
+      "Neither BIOS nor DOS accesses disks via software interrupts"
+    ],
+    "a": 0,
+    "e": "Basic Input/Output System (BIOS) INT 13h reads/writes raw physical sectors (returning error status in CF and AH), whereas DOS INT 21h abstracts storage into logical files, directories, and handles."
+  },
+  {
+    "id": "cs401-p5-14",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 14,
+    "questionType": "code",
+    "q": "When calling DOS INT 21h service 01h (Read Character with Echo), which register receives the typed ASCII character?",
+    "o": [
+      "BL",
+      "DX",
+      "AH",
+      "AL"
+    ],
+    "a": 3,
+    "e": "INT 21h with AH = 01h waits for a keypress, echoes it to the console, and returns its ASCII code in AL. (For buffered input AH = 0Ah, the actual count read sits in the second byte of the buffer.)"
+  },
+  {
+    "id": "cs401-p5-15",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "In an 8 x 16 bitmap font table used for text-mode rendering, how many bytes are required to store the pixel pattern of one character?",
+    "o": [
+      "2 bytes",
+      "8 bytes",
+      "16 bytes (one 8-bit row byte per each of the 16 scanlines)",
+      "128 bytes"
+    ],
+    "a": 2,
+    "e": "Each of the 16 vertical rows in an 8-pixel-wide glyph fits into 1 byte (8 bits), so one 8 x 16 font character requires exactly 16 bytes."
+  },
+  {
+    "id": "cs401-p5-16",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How many Interrupt Request (IRQ) input signals and CPU interrupt output signals does an 8259 Programmable Interrupt Controller (PIC) have?",
+    "o": [
+      "1 input signal and 8 output signals",
+      "8 input signals (IRQ 0–IRQ 7) and 1 output signal to the processor",
+      "16 input signals and 2 output signals",
+      "8 input signals and 8 output signals"
+    ],
+    "a": 1,
+    "e": "A single Intel 8259 Programmable Interrupt Controller (PIC) multiplexes eight prioritized hardware Interrupt Request (IRQ) inputs onto one interrupt output pin connected to the CPU."
+  },
+  {
+    "id": "cs401-p5-17",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "On the Intel 8259 Programmable Interrupt Controller (PIC), which I/O port is the Control/Command port used to send End of Interrupt (EOI = 0x20)?",
+    "o": [
+      "Port 0x20 (control/EOI port; port 0x21 is the Interrupt Mask Register)",
+      "Port 0x60",
+      "Port 0x378",
+      "Port 0x40"
+    ],
+    "a": 0,
+    "e": "Master 8259 Programmable Interrupt Controller (PIC) uses I/O port 0x20 for commands including End of Interrupt (EOI, byte 0x20) and port 0x21 for the Interrupt Mask Register (IMR)."
+  },
+  {
+    "id": "cs401-p5-18",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Match the standard PC hardware devices to their Interrupt Request (IRQ) lines: Timer, Keyboard, COM1 Serial, and Floppy Disk.",
+    "o": [
+      "Timer = IRQ 0, Keyboard = IRQ 2, COM1 = IRQ 4, Floppy = IRQ 5",
+      "Timer = IRQ 1, Keyboard = IRQ 0, COM1 = IRQ 3, Floppy = IRQ 7",
+      "Timer = IRQ 2, Keyboard = IRQ 1, COM1 = IRQ 6, Floppy = IRQ 4",
+      "Timer = IRQ 0, Keyboard = IRQ 1, COM1 = IRQ 4, Floppy = IRQ 6"
+    ],
+    "a": 3,
+    "e": "On the PC 8259 Programmable Interrupt Controller (PIC), IRQ 0 connects to the Programmable Interval Timer (PIT), IRQ 1 to the Keyboard, IRQ 3 to COM2, IRQ 4 to COM1, and IRQ 6 to the Floppy controller. Sharing one line causes an IRQ conflict."
+  },
+  {
+    "id": "cs401-p5-19",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "What is the default time interval between two consecutive Programmable Interval Timer (PIT) ticks on IRQ 0 (~18.2 Hz)?",
+    "o": [
+      "10 ms",
+      "100 ms",
+      "Approximately 55 ms",
+      "5 ms"
+    ],
+    "a": 2,
+    "e": "With the 1.19318 MHz clock divided by the default 65,536 count, the Programmable Interval Timer (PIT) triggers IRQ 0 roughly 18.2 times per second, or every 55 ms."
+  },
+  {
+    "id": "cs401-p5-20",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "On a 9-pin DB-9 RS-232 serial port connector, which pin numbers carry Carrier Detect (CD), Received Data (RD), Transmitted Data (TD), Signal Ground, Data Set Ready (DSR), Clear To Send (CTS), and Ring Indicator (RI)?",
+    "o": [
+      "RD=1, TD=2, CD=3, DSR=5, Ground=6, RI=8, CTS=9",
+      "CD=1, RD=2, TD=3, Ground=5, DSR=6, CTS=8, RI=9",
+      "Ground=1, CD=2, RD=3, TD=5, DSR=6, CTS=7, RI=8",
+      "TD=1, RD=2, Ground=3, CD=5, CTS=6, DSR=8, RI=9"
+    ],
+    "a": 1,
+    "e": "Standard 9-pin DB-9 assignments are Pin 1 Carrier Detect (CD), Pin 2 Received Data (RD), Pin 3 Transmitted Data (TD), Pin 5 Signal Ground, Pin 6 Data Set Ready (DSR), Pin 8 Clear To Send (CTS), and Pin 9 Ring Indicator (RI)."
+  },
+  {
+    "id": "cs401-p5-21",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In a DOS device driver's attribute word, which bit distinguishes a character device from a block device, and which parallel port pins (DB-25) are grounded?",
+    "o": [
+      "Bit 15 decides character vs block device; pins 18–25 of the DB-25 parallel connector are grounded",
+      "Bit 12 decides character vs block device; pins 25–32 are grounded",
+      "Bit 0 decides character vs block device; pins 1–8 are grounded",
+      "Bit 7 decides character vs block device; pins 10–18 are grounded"
+    ],
+    "a": 0,
+    "e": "Bit 15 of the DOS device attribute word is 1 for character devices and 0 for block devices; on a 25-pin parallel port connector, pins 18 through 25 serve as ground lines."
+  },
+  {
+    "id": "cs401-p5-22",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "In CS401 preemptive multitasking, how are threads created and how does the kernel track and switch between them?",
+    "o": [
+      "Threads are strictly static; the assembler switches them at compile time",
+      "Threads share a single stack without saving registers",
+      "Threads run sequentially without any Interrupt Service Routine (ISR)",
+      "Threads are created dynamically; registration initializes a Process Control Block (PCB) and links it so the timer-driven scheduler gives each thread CPU turns"
+    ],
+    "a": 3,
+    "e": "Dynamic thread creation allocates and initializes a Process Control Block (PCB) storing registers, stack pointer, and local/parameter state, linking it into a circular list rotated by the scheduler."
+  },
+  {
+    "id": "cs401-p5-23",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 23,
+    "questionType": "code",
+    "q": "In CS401 multitasking kernel implementations, which software interrupt vector is commonly used to register or manage threads from user programs?",
+    "o": [
+      "INT 0x03",
+      "INT 0x10",
+      "INT 0x80",
+      "INT 0x00"
+    ],
+    "a": 2,
+    "e": "The CS401 TSR multitasking kernel installs its system-call interface at INT 0x80 while using hardware timer IRQ 0 (INT 8) for preemptive time-slicing."
+  },
+  {
+    "id": "cs401-p5-24",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 24,
+    "questionType": "code",
+    "q": "Which control bit enables 32-bit Protected Mode (opening 4 GB of memory) on 80386+ processors?",
+    "o": [
+      "Bit 2 of Control Register 3 (CR3)",
+      "Bit 0 (Protection Enable, PE) of Control Register 0 (CR0)",
+      "Bit 8 (Trap Flag, TF) of FLAGS",
+      "Bit 15 of the Code Segment (CS)"
+    ],
+    "a": 1,
+    "e": "After loading a Global Descriptor Table (GDT) via LGDT, setting bit 0 (Protection Enable) of Control Register 0 (CR0) transitions the CPU into 32-bit Protected Mode."
+  },
+  {
+    "id": "cs401-p5-25",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In Protected Mode, how do a Segment Selector and a Segment Descriptor collaborate to translate an address?",
+    "o": [
+      "The Selector (with Table Indicator TI = 0 for GDT, 1 for LDT) picks an entry from the descriptor table, and the Descriptor defines the actual 32-bit base address, limit, and attributes",
+      "The Selector stores the 32-bit physical base address directly without any table",
+      "The Descriptor is stored inside AL while the Selector sits in FLAGS",
+      "TI = 1 selects the Global Descriptor Table (GDT) and TI = 0 selects the Interrupt Descriptor Table (IDT)"
+    ],
+    "a": 0,
+    "e": "In Protected Mode, segment registers hold 16-bit Selectors: setting Table Indicator (TI) = 0 selects the Global Descriptor Table (GDT), whose 8-byte Descriptor provides the segment's real base address and access rights."
+  },
+  {
+    "id": "cs401-p5-26",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 26,
+    "questionType": "conceptual",
+    "q": "Which CPU register stores the physical base address and limit of the Interrupt Descriptor Table (IDT) in Protected Mode?",
+    "o": [
+      "IVT (Interrupt Vector Table)",
+      "CR0 (Control Register 0)",
+      "GDTR (Global Descriptor Table Register)",
+      "IDTR (Interrupt Descriptor Table Register)"
+    ],
+    "a": 3,
+    "e": "Protected Mode replaces the fixed real-mode Interrupt Vector Table (IVT) with the relocatable Interrupt Descriptor Table (IDT), whose physical base and limit are held in IDTR."
+  },
+  {
+    "id": "cs401-p5-27",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 27,
+    "questionType": "conceptual",
+    "q": "What is VESA VBE 2.0 designed for, and how does it organize 16-bit high-color pixels?",
+    "o": [
+      "Floppy disk sector formatting in 5:5:5 format",
+      "Low-resolution 80x25 text modes, organizing 16-bit color in 4:4:4:4 format",
+      "High-resolution graphics modes (with linear frame buffers), organizing 16-bit color in 5:6:5 (Red:Green:Blue) format",
+      "Serial port flow control at 56,600 baud"
+    ],
+    "a": 2,
+    "e": "Video Electronics Standards Association (VESA) BIOS Extensions (VBE 2.0) standardize high-resolution linear frame buffers and pack 16-bit RGB color as 5 bits Red, 6 bits Green, and 5 bits Blue (5:6:5)."
+  },
+  {
+    "id": "cs401-p5-28",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 28,
+    "questionType": "conceptual",
+    "q": "In Netwide Assembler (NASM) when interfacing assembly with C/C++, which directives declare an imported symbol versus an exported symbol?",
+    "o": [
+      "GLOBAL declares an imported symbol; EXTERN declares an exported symbol",
+      "EXTERN (or external) declares an imported symbol; GLOBAL declares an exported symbol",
+      "PUBLIC declares an imported symbol; PRIVATE declares an exported symbol",
+      "IMPORT declares an imported symbol; EXPORT declares an exported symbol"
+    ],
+    "a": 1,
+    "e": "To link assembly modules with C, NASM uses EXTERN to import symbols defined in C files and GLOBAL to export assembly subroutine labels to the linker."
+  },
+  {
+    "id": "cs401-p5-29",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 29,
+    "questionType": "conceptual",
+    "q": "When comparing Intel 8088 against Motorola 68K processors in CS401, what register and Program Counter (PC) architecture does the Motorola 68K use?",
+    "o": [
+      "16 general-purpose 32-bit registers (eight 32-bit Data D0–D7 and eight 32-bit Address A0–A7) and a 32-bit Program Counter (PC)",
+      "32 64-bit registers and a 20-bit segmented PC",
+      "8 8-bit registers and a 16-bit unsegmented PC",
+      "4 general-purpose 16-bit registers and a 16-bit segmented IP"
+    ],
+    "a": 0,
+    "e": "Unlike the segmented 16-bit 8088, Motorola 68K processors provide 16 32-bit registers (D0–D7 and A0–A7) and a flat 32-bit Program Counter (PC) holding the current instruction address."
+  },
+  {
+    "id": "cs401-p5-30",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 30,
+    "questionType": "conceptual",
+    "q": "How does the Sun SPARC processor studied at the end of CS401 differ architecturally from the CISC Intel 8088?",
+    "o": [
+      "Sun SPARC allows memory-to-memory arithmetic in every instruction",
+      "Sun SPARC uses segmented 20-bit addressing with 4 general registers",
+      "Sun SPARC executes variable-length x86 opcodes directly in hardware",
+      "Sun SPARC is a Reduced Instruction Set Computer (RISC) load/store architecture with fixed-length instructions and sliding register windows"
+    ],
+    "a": 3,
+    "e": "Sun SPARC exemplifies Reduced Instruction Set Computer (RISC) design: only load/store instructions access RAM, instructions have uniform width, and overlapping register windows accelerate subroutine calls."
+  }
+]

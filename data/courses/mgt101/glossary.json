@@ -1,0 +1,345 @@
+[
+  {
+    "term": "Generally Accepted Accounting Principles (GAAP)",
+    "abbr": "GAAP",
+    "definition": "The foundational body of accounting concepts, conventions, and standards governing consistent and objective financial reporting.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "International Accounting Standards (IAS)",
+    "abbr": "IAS",
+    "definition": "Globally harmonized accounting standards—including IAS-2 (Inventory), IAS-7 (Cash Flows), and IAS-16 (Fixed Assets)—adopted by ICAP.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "International Financial Reporting Standards (IFRS)",
+    "abbr": "IFRS",
+    "definition": "Modern global financial reporting framework expanding and updating International Accounting Standards for corporate transparency.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Institute of Chartered Accountants of Pakistan (ICAP)",
+    "abbr": "ICAP",
+    "definition": "Statutory accountancy body regulating chartered accountants and adopting international accounting standards in Pakistan.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Business Entity Concept",
+    "abbr": "",
+    "definition": "Accounting assumption treating the business as a completely separate financial unit from its owner's personal finances.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Going Concern Concept",
+    "abbr": "",
+    "definition": "Assumption that an enterprise will continue operating for the foreseeable future rather than liquidating immediately.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Accrual Basis of Accounting",
+    "abbr": "",
+    "definition": "Accounting basis recognizing revenues when earned and expenses when incurred regardless of when cash is received or paid.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Matching Concept",
+    "abbr": "",
+    "definition": "Principle requiring expenses incurred during a period to be matched directly against the revenues they helped generate in that same period.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Prudence (Conservatism)",
+    "abbr": "",
+    "definition": "Convention instructing accountants to provide for probable losses (e.g., doubtful debts, inventory write-downs) while never recording unrealized gains.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Accounting Equation",
+    "abbr": "",
+    "definition": "Core balance identity Assets = Liabilities + Owner's Equity, expanding to Assets = Liabilities + Capital + Revenues − Expenses − Drawings.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Capital Expenditure",
+    "abbr": "",
+    "definition": "Spending to acquire, install, or upgrade long-term fixed assets delivering benefits beyond one accounting year; capitalized on the Balance Sheet.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Revenue Expenditure",
+    "abbr": "",
+    "definition": "Recurring day-to-day operating and maintenance expenses consumed within the current period and charged to the Profit & Loss Account.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Double-Entry Bookkeeping (DEAD-CLIC)",
+    "abbr": "DEAD-CLIC",
+    "definition": "System where every transaction has equal Debits and Credits: Debits increase Expenses, Assets, Drawings; Credits increase Liabilities, Income, Capital.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Debit (Dr) and Credit (Cr)",
+    "abbr": "DR",
+    "definition": "Left-hand (Debit) and right-hand (Credit) sides of every ledger T-account enforcing equal dual recording of transactions.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Credit Entry (Cr)",
+    "abbr": "CR",
+    "definition": "Right-hand side of a ledger account that increases Liabilities, Income, and Capital while decreasing Assets, Expenses, and Drawings.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Journal Voucher (JV)",
+    "abbr": "JV",
+    "definition": "Internal accounting voucher authorizing non-cash transactions such as credit purchases, depreciation, accruals, and error rectifications.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Trade Discount vs Cash Discount",
+    "abbr": "",
+    "definition": "Trade Discount is an upfront catalog reduction deducted on the invoice (never posted to ledger); Cash Discount rewards prompt settlement and is recorded in the Cash Book.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Contra Entry (C)",
+    "abbr": "C",
+    "definition": "Transfer of money between office cash till and business bank account recorded on both sides of the Cash Book with no outside ledger posting.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Imprest Petty Cash System",
+    "abbr": "",
+    "definition": "Minor expense control method starting with a fixed float and reimbursing the exact amount spent against vouchers at period-end.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Trial Balance (TB)",
+    "abbr": "TB",
+    "definition": "Two-column list of closing Debit and Credit ledger balances verifying that Total Debits equal Total Credits arithmetically.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Error of Principle",
+    "abbr": "",
+    "definition": "Conceptual error violating capital vs revenue classification (such as debiting repairs to Machinery) that does NOT break Trial Balance equality.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Suspense Account",
+    "abbr": "",
+    "definition": "Temporary ledger account inserted on the shorter side of a disagreeing Trial Balance until all one-sided posting and casting errors are rectified.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Accrued Expense",
+    "abbr": "",
+    "definition": "Expense incurred during the current period but remaining unpaid at year-end; added in Profit & Loss and shown as a Current Liability.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Prepaid Expense",
+    "abbr": "",
+    "definition": "Payment made in advance for future periods; unexpired portion is deducted from expense and reported as a Current Asset.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Unearned Revenue",
+    "abbr": "",
+    "definition": "Cash collected from customers before delivering goods or services; deferred as a Current Liability until earned.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Cost of Goods Sold (COGS)",
+    "abbr": "COGS",
+    "definition": "Direct cost of merchandise sold during the period: Opening Stock + Net Purchases + Carriage Inwards − Closing Stock.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Profit & Loss Account (PL)",
+    "abbr": "PL",
+    "definition": "Income statement section starting with Gross Profit, adding Other Income, and deducting Operating Expenses to determine Net Profit.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Balance Sheet (BS)",
+    "abbr": "BS",
+    "definition": "Statement of Financial Position capturing Assets, Liabilities, and Owner's Equity on a specific reporting date.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Working Capital",
+    "abbr": "",
+    "definition": "Short-term operating liquidity equal to Current Assets minus Current Liabilities.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bank Reconciliation Statement (BRS)",
+    "abbr": "BRS",
+    "definition": "Internal control schedule reconciling the Adjusted Cash Book bank balance with the Bank Statement (Pass Book) balance for timing differences.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Non-Sufficient Funds (NSF) Cheque",
+    "abbr": "NSF",
+    "definition": "Dishonored customer cheque returned unpaid by the bank due to inadequate funds; credited in Adjusted Cash Book and debited back to Debtor.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Property, Plant and Equipment (PPE)",
+    "abbr": "PPE",
+    "definition": "Tangible long-term operating assets governed by IAS-16, capitalized at acquisition plus directly attributable installation costs.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Capital Work in Progress (CWIP)",
+    "abbr": "CWIP",
+    "definition": "Asset account accumulating capital costs incurred on incomplete fixed assets under construction at the Balance Sheet date.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Straight-Line Method (SLM)",
+    "abbr": "SLM",
+    "definition": "Depreciation method charging an equal annual amount over useful life: (Original Cost − Residual Value) ÷ Useful Life.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Reducing Balance Method (RBM)",
+    "abbr": "RBM",
+    "definition": "Accelerated depreciation method multiplying a fixed rate by each year's declining Written Down Value; exact rate r = 1 − (RV ÷ Cost)^(1/n).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Written Down Value (WDV)",
+    "abbr": "WDV",
+    "definition": "Net carrying amount of a fixed asset equal to Original Cost minus Accumulated Depreciation (Contra-Asset).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Provision for Doubtful Debts",
+    "abbr": "",
+    "definition": "Contra-asset Credit allowance estimating probable uncollectible receivables, calculated as a percentage of Good Debtors after deducting Further Bad Debts.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "First-In First-Out (FIFO)",
+    "abbr": "FIFO",
+    "definition": "IAS-2 approved inventory method assuming earliest units are sold first so closing stock reflects latest purchase costs.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Weighted Average Cost (AVCO)",
+    "abbr": "AVCO",
+    "definition": "IAS-2 approved inventory method computing a blended unit cost by dividing Total Cost of Goods Available by Total Units Available.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Last-In First-Out (LIFO)",
+    "abbr": "LIFO",
+    "definition": "Inventory cost flow assumption selling newest stock first; strictly prohibited under International Accounting Standard 2 (IAS-2).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Net Realizable Value (NRV)",
+    "abbr": "NRV",
+    "definition": "Estimated selling price in ordinary business minus estimated completion and selling costs; IAS-2 mandates Lower of Cost or NRV.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Work-in-Process (WIP)",
+    "abbr": "WIP",
+    "definition": "Partially completed factory goods still on the production floor at period start or end, bridging Total Factory Cost to COGM.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Cost of Goods Manufactured (COGM)",
+    "abbr": "COGM",
+    "definition": "Total production cost of completed factory units: Prime Cost + Factory Overhead + Opening WIP − Closing WIP.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Memorandum of Association (MOA)",
+    "abbr": "MOA",
+    "definition": "External charter of a limited company filed at incorporation specifying name, objects, liability clause, and Authorized Share Capital.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Articles of Association (AOA)",
+    "abbr": "AOA",
+    "definition": "Internal governance rules of a limited company detailing director powers, share transfers, meetings, and dividend procedures.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Earnings Per Share (EPS)",
+    "abbr": "EPS",
+    "definition": "Profitability ratio equal to Net Profit After Tax (before dividend appropriation) divided by total issued ordinary shares.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Cash Flow (CF) Statement (IAS-7)",
+    "abbr": "CF",
+    "definition": "Financial statement under IAS-7 classifying cash movements into Operating, Investing, and Financing activities to reconcile Opening and Closing Cash & Equivalents.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Debit Expenses Assets Drawings (DEAD)",
+    "abbr": "DEAD",
+    "definition": "Mnemonic rule: Expenses, Assets, and Drawings increase on the Debit (Dr) side.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Credit Liabilities Income Capital (CLIC)",
+    "abbr": "CLIC",
+    "definition": "Mnemonic rule: Liabilities, Income (Revenue), and Capital increase on the Credit (Cr) side.",
+    "phase": 1,
+    "termScope": "midterm"
+  }
+]

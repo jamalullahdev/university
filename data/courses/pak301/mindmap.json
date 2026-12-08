@@ -1,0 +1,300 @@
+{
+  "root": "PAK301 — Pakistan Studies (Full-Term Syllabus)",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Ideology of Pakistan, Two-Nation Theory & Aligarh Movement",
+      "children": [
+        {
+          "label": "Ideology of Pakistan & Historical Evolution",
+          "details": [
+            {
+              "label": "Definition & Basis",
+              "keyFact": "Pakistan's ideology rests on Islam as a complete social order and the Two-Nation Theory, legally anchored by the March 1949 Objectives Resolution."
+            },
+            {
+              "label": "Subcontinental Roots",
+              "keyFact": "Began with Arab coastal traders and 712 Common Era (CE) Muhammad bin Qasim in Sindh, preserved from syncretism by Mujaddid Alf Sani and Shah Waliullah."
+            }
+          ]
+        },
+        {
+          "label": "Two-Nation Theory (Four Pillars)",
+          "details": [
+            {
+              "label": "Religious & Cultural Distinction",
+              "keyFact": "Islamic monotheism (Tauhid) and egalitarian justice contrasted sharply with caste hierarchy, distinct dress, diet, calendar, and Urdu Perso-Arabic script."
+            },
+            {
+              "label": "Political & Economic Survival",
+              "keyFact": "Post-1857 British confiscation and Hindu commercial dominance made constitutional safeguards and eventual sovereignty essential for Muslim survival."
+            }
+          ]
+        },
+        {
+          "label": "Quaid-e-Azam & Allama Iqbal's Ideological Statements",
+          "details": [
+            {
+              "label": "Allama Iqbal (1930)",
+              "keyFact": "Rejected European secular duality at Allahabad (Dec 1930) and envisioned Punjab, NWFP, Sindh, and Balochistan amalgamated into a single Muslim state."
+            },
+            {
+              "label": "Quaid-e-Azam Jinnah (1940)",
+              "keyFact": "Declared in March 1940 that Hindus and Muslims belong to two distinct civilizations with separate history, heroes, laws, and literature."
+            }
+          ]
+        },
+        {
+          "label": "Sir Syed Ahmad Khan & Aligarh Movement (1857-1898)",
+          "details": [
+            {
+              "label": "Reconciliation & Education",
+              "keyFact": "Authored Asbab-e-Baghawat-e-Hind (1858); founded Gulshan School (1859), Scientific Society (1864), MAO School (1875), MAO College (1877), and Educational Conference (1886)."
+            },
+            {
+              "label": "1867 Urdu-Hindi Controversy",
+              "keyFact": "Benares campaign to replace Urdu with Hindi convinced Sir Syed that Hindus and Muslims could never coexist as one political nation; advised staying out of the 1885 INC."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Political Struggle & Constitutional Mobilization (1857-1939)",
+      "children": [
+        {
+          "label": "Bengal Partition (1905), Simla (1906) & AIML Founding",
+          "details": [
+            {
+              "label": "1905 Partition & 1911 Annulment",
+              "keyFact": "Lord Curzon divided Bengal (Oct 1905) creating Muslim-majority East Bengal; Swadeshi boycott forced British annulment on Dec 12, 1911, eroding Muslim trust."
+            },
+            {
+              "label": "Simla Deputation & AIML (1906)",
+              "keyFact": "35 Muslim leaders led by Sir Aga Khan III won Viceroy Minto's sympathy for Separate Electorates (Oct 1906); AIML formed Dec 30, 1906 at Dhaka."
+            }
+          ]
+        },
+        {
+          "label": "Lucknow Pact (1916) & Khilafat Movement (1919-1924)",
+          "details": [
+            {
+              "label": "1916 Lucknow Pact",
+              "keyFact": "First and only joint AIML-INC constitutional pact: Congress accepted Separate Electorates and one-third central Muslim seats; Jinnah hailed as Ambassador of Unity."
+            },
+            {
+              "label": "Khilafat Movement",
+              "keyFact": "Led by Ali Brothers to protect Ottoman Caliphate and Muslim holy places; included 1920 Hijrat, halted after 1922 Chauri Chaura violence, ended by Ataturk in March 1924."
+            }
+          ]
+        },
+        {
+          "label": "Nehru Report (1928) vs. Jinnah's Fourteen Points (1929)",
+          "details": [
+            {
+              "label": "Nehru Report Break",
+              "keyFact": "Motilal Nehru's 1928 draft abolished Separate Electorates and one-third central representation, prompting Jinnah's remark: 'It is the parting of the ways.'"
+            },
+            {
+              "label": "Fourteen Points Charter",
+              "keyFact": "Presented March 1929 demanding true federalism with provincial autonomy, Separate Electorates, 1/3 central & cabinet seats, and separate Sindh province."
+            }
+          ]
+        },
+        {
+          "label": "Allahabad (1930), Rahmat Ali (1933), RTCs & Congress Ministries (1937-39)",
+          "details": [
+            {
+              "label": "1930-1935 Milestones",
+              "keyFact": "Iqbal's 1930 Allahabad vision, Rahmat Ali's 1933 'PAKSTAN' pamphlet (Now or Never), three London RTCs (1930-32), Communal Award (1932), and Government of India Act 1935."
+            },
+            {
+              "label": "Congress Ministries & Deliverance",
+              "keyFact": "1937-39 Congress rule imposed Bande Mataram, Wardha Scheme, and job bias (documented in Pirpur, Shareef, and Fazlul Haq Reports), ending on Dec 22, 1939 Day of Deliverance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Road to Independence & Early Statehood (1940-1949)",
+      "children": [
+        {
+          "label": "Lahore Resolution (1940) to 1945-46 Elections",
+          "details": [
+            {
+              "label": "March 23, 1940 Lahore Resolution",
+              "keyFact": "Moved by A. K. Fazlul Haq at Minto Park demanding autonomous, sovereign states in Northwestern and Eastern Muslim-majority zones; rejected 1935 Act."
+            },
+            {
+              "label": "1945-46 Electoral Mandate",
+              "keyFact": "After rejecting 1942 Cripps Mission and deadlocked 1944-45 talks, AIML swept 30/30 Central Muslim seats and 425+ provincial seats, proving sole representation."
+            }
+          ]
+        },
+        {
+          "label": "Cabinet Mission (1946), 3rd June Plan & Partition (1947)",
+          "details": [
+            {
+              "label": "Cabinet Mission & Direct Action",
+              "keyFact": "Proposed Groups A (Hindu), B (NW Muslim), C (East Muslim) with 10-year review; Nehru's unilateral rejection triggered August 16, 1946 Direct Action Day."
+            },
+            {
+              "label": "Independence & Radcliffe Award",
+              "keyFact": "3rd June Plan & July 18 Indian Independence Act created Pakistan on Aug 14, 1947; Aug 17 Radcliffe Award unfairly ceded Gurdaspur and Ferozepur tehsils to India."
+            }
+          ]
+        },
+        {
+          "label": "British Constitutional Acts & Initial Survival Crises",
+          "details": [
+            {
+              "label": "1858-1935 Constitutional Acts",
+              "keyFact": "Crown takeover (1858), Indian Councils Acts (1861, 1892), Minto-Morley (1909 Separate Electorates), Montagu-Chelmsford (1919 Diarchy), and 1935 Interim Act."
+            },
+            {
+              "label": "1947-48 Five Survival Crises",
+              "keyFact": "Faced ~7M refugee influx, withheld PKR 750M financial/military assets, Kashmir/Junagadh/Hyderabad disputes, April 1948 canal water shutoff, and ICS shortage."
+            }
+          ]
+        },
+        {
+          "label": "The Objectives Resolution (March 12, 1949)",
+          "details": [
+            {
+              "label": "Core Constitutional Pillars",
+              "keyFact": "Moved by PM Liaquat Ali Khan: Sovereignty belongs to Allah, power exercised as a sacred trust through elected representatives, Islamic social justice, and minority freedoms."
+            },
+            {
+              "label": "Long-Term Legal Status",
+              "keyFact": "Served as Preamble to the 1956, 1962, and 1973 Constitutions and became an enforceable substantive provision under Article 2A via the 1985 8th Amendment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Constitutional Evolution & Political History (1947-2003)",
+      "children": [
+        {
+          "label": "Constitutional Deadlocks & Early Formulas (1949-1955)",
+          "details": [
+            {
+              "label": "Six Constitutional Hurdles",
+              "keyFact": "Federal power-sharing, East-West seat parity, Separate vs. Joint Electorate, Urdu-Bengali language dispute, Parliamentary vs. Presidential system, and Islamic character."
+            },
+            {
+              "label": "BPC Reports, Bogra & One Unit",
+              "keyFact": "1st BPC (1950) & 2nd BPC (1952) stalled over parity; Oct 1953 Bogra Formula broke deadlock; Oct 14, 1955 One Unit merged West Pakistan's four provinces."
+            }
+          ]
+        },
+        {
+          "label": "Comparative Framework: 1956, 1962 & 1973 Constitutions",
+          "details": [
+            {
+              "label": "1956 vs. 1962 Constitutions",
+              "keyFact": "1956 (234 Arts): Parliamentary, Unicameral, Direct Vote, abrogated Oct 1958; 1962 (250 Arts): Presidential, Unicameral, Indirect 80,000 Basic Democrats, abrogated Mar 1969."
+            },
+            {
+              "label": "1973 Consensus Constitution",
+              "keyFact": "Enforced Aug 14, 1973 (280 Arts): Parliamentary, Bicameral (NA + equal-province Senate), Islam as State Religion (Art. 2), Muslim Pres & PM, Art. 6 High Treason."
+            }
+          ]
+        },
+        {
+          "label": "Political History Part I (1947-1971)",
+          "details": [
+            {
+              "label": "Instability & Ayub Decade",
+              "keyFact": "Seven PMs (1947-58) -> Ayub Khan Martial Law (1958-69), EBDO, Green Revolution, 1965 War & Tashkent, and growing East-West economic disparity."
+            },
+            {
+              "label": "1970 Elections & 1971 Tragedy",
+              "keyFact": "Yahya's 1970 LFO ended One Unit; Awami League won 160/162 East seats and PPP 81/138 West seats; failed power transfer & Indian invasion led to Dec 16, 1971 Dhaka Fall."
+            }
+          ]
+        },
+        {
+          "label": "Political History Part II (1972-2003)",
+          "details": [
+            {
+              "label": "Bhutto (1972-77) & Zia (1977-88)",
+              "keyFact": "Bhutto signed 1972 Simla Accord, framed 1973 Constitution, nationalized industries/banks; Zia imposed July 1977 Martial Law, enacted Islamization & 1985 8th Amendment (Art. 58-2b)."
+            },
+            {
+              "label": "Democracy (1988-99) & Musharraf",
+              "keyFact": "Benazir Bhutto & Nawaz Sharif alternated amid four 58(2)(b) dismissals; May 28, 1998 Chagai nuclear tests; Oct 1999 Musharraf takeover, 2002 LFO & 17th Amendment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Geography, Resources, Economy, Education & Foreign Policy",
+      "children": [
+        {
+          "label": "Physical Geography, Borders & Demographics",
+          "details": [
+            {
+              "label": "Territory & Regions",
+              "keyFact": "796,095 sq km (24-37°N, 61-75°E): Northern/Western Mountains (K2 8,611m), Balochistan Plateau (~43.6% area), fertile Indus Plain, and Deserts (Thar, Cholistan, Thal)."
+            },
+            {
+              "label": "Four Neighbors & Population",
+              "keyFact": "Borders India (~1,400 mi + LOC), Afghanistan (~1,200 mi Durand Line), Iran (~590 mi), China (~600 km) + 450 mi Arabian Sea coast; population grew from 36.2M (1951) to 130.6M (1998)."
+            }
+          ]
+        },
+        {
+          "label": "Natural Resources, Indus Basin Agriculture & Industry",
+          "details": [
+            {
+              "label": "Minerals, Water & Crops",
+              "keyFact": "Minerals include Sui gas, Thar coal, Chromite (Zhob), Uranium (DG Khan), Gypsum, Sulphur; 1960 Indus Waters Treaty gave Indus, Jhelum & Chenab to Pakistan for Rabi/Kharif crops."
+            },
+            {
+              "label": "Industrialization & CPEC",
+              "keyFact": "Evolved from 4% industrial base via PIDC (1950), IDBP (1961), 1970s nationalization, and 1990s privatization to CPEC (2015) energy, transport, Gwadar Port & SEZs."
+            }
+          ]
+        },
+        {
+          "label": "Education System & Structural Reforms",
+          "details": [
+            {
+              "label": "Core Bottlenecks",
+              "keyFact": "Low public budget, ~46% literacy (lower rural/female), high primary dropout, ghost schools, rote annual exams, and campus politicization."
+            },
+            {
+              "label": "Modernization Pathways",
+              "keyFact": "Distance learning through Allama Iqbal Open University and Virtual University (TV/Internet), plus IT, technical, and professional education."
+            }
+          ]
+        },
+        {
+          "label": "Foreign Policy Principles & Multilateral Diplomacy",
+          "details": [
+            {
+              "label": "Foundational Principles",
+              "keyFact": "Guided by Quaid-e-Azam's goodwill principle and Article 40 (1973 Constitution), balancing Cold War pacts (SEATO 1954, CENTO 1955), China partnership, and Kashmir UNSC plebiscite stance."
+            },
+            {
+              "label": "Multilateral & Muslim Blocs",
+              "keyFact": "Joined UN (Sept 30, 1947); founding member of OIC (1969 Rabat, 1974 Lahore Summit), SAARC (1985), ECO (1985 succeeding 1964 RCD), and full SCO member (June 2017)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

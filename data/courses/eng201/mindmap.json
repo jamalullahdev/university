@@ -1,0 +1,235 @@
+{
+  "root": "ENG201 — Business and Technical English Writing (Full-Term 45 Lectures)",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Oral vs. Written Communication, Audience Analysis & Seven C's (Lectures 1–11)",
+      "children": [
+        {
+          "label": "Oral Communication & Reader-Centered Writing",
+          "details": [
+            {
+              "label": "Four Oral Delivery Modes",
+              "keyFact": "Extemporaneous (outline-based, natural eye contact — preferred), Impromptu (unrehearsed), Memorization (risks robotic recall), and Manuscript Reading (for legal/policy precision)."
+            },
+            {
+              "label": "Job Application & Résumé Design",
+              "keyFact": "Define career objectives first; use Chronological résumés for steady career growth and Functional résumés to highlight transferable skills across gaps."
+            }
+          ]
+        },
+        {
+          "label": "Audience Analysis & Document Objectives",
+          "details": [
+            {
+              "label": "Four Workplace Reader Roles",
+              "keyFact": "Gatekeeper (compliance/first filter), Primary (decision-maker approving budget/action), Secondary (engineers/legal/finance implementers), and Phantom (unforeseen auditors/future readers)."
+            },
+            {
+              "label": "Expertise x Attitude Adaptation",
+              "keyFact": "Direct order for receptive experts; hard data and counter-arguments for skeptical experts; analogies/glossaries for lay readers; indirect/persuasive AIDA framing for skeptical non-experts."
+            }
+          ]
+        },
+        {
+          "label": "Accuracy, Clarity & The Seven C's",
+          "details": [
+            {
+              "label": "Seven C's Benchmarks",
+              "keyFact": "Completeness (5 W's + H), Conciseness (cut fillers), Consideration (You-Attitude), Concreteness (exact numbers/active verbs), Clarity (familiar words, 15–20 word sentences), Courtesy (tact), Correctness (grammar & verified data)."
+            },
+            {
+              "label": "Three Layers of Accuracy & Clarity",
+              "keyFact": "Accuracy spans Document, Stylistic, and Technical layers; Clarity spans Structural (headings/lists), Stylistic (plain prose), and Contextual (purpose upfront) layers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Three-Step Process, Business Correspondence & Persuasive/Bad-News Plans (Lectures 12–21)",
+      "children": [
+        {
+          "label": "Three-Step Message Process & Direct Plan",
+          "details": [
+            {
+              "label": "50 / 25 / 25 Time Split",
+              "keyFact": "Spend ~50% Planning (purpose, audience, medium), ~25% Composing (outline & draft), and ~25% Revising (edit, format, proofread)."
+            },
+            {
+              "label": "Direct (Deductive) Strategy",
+              "keyFact": "Place the main request, confirmation, or good news in Sentence 1, followed by supporting details and a deadline-specific courteous close."
+            }
+          ]
+        },
+        {
+          "label": "Memos, Letters & Goodwill Correspondence",
+          "details": [
+            {
+              "label": "Memorandums & Business Letters",
+              "keyFact": "Internal Memos use TO, FROM, DATE, SUBJECT without salutations; external Letters use Full-Block (all flush left) or Modified-Block with Open or Mixed punctuation."
+            },
+            {
+              "label": "Direct Requests & Goodwill",
+              "keyFact": "Routine inquiries, claim/adjustment approvals, and thank-you/congratulation notes lead directly with the positive action while avoiding sales pitches."
+            }
+          ]
+        },
+        {
+          "label": "Bad-News Buffer & Persuasive AIDA",
+          "details": [
+            {
+              "label": "Four-Layer Bad-News Sandwich",
+              "keyFact": "1) Neutral Buffer (common ground, no false 'yes'), 2) Objective Reasons (before the refusal), 3) De-emphasized Refusal (passive/positive alternative), 4) Courteous Forward Close."
+            },
+            {
+              "label": "AIDA Persuasive Sequence",
+              "keyFact": "Attention (hook/problem), Interest (features & evidence), Desire (reader benefits & objection handling), Action (specific, low-friction next step)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Short/Long Reports, Proposals (RFP/RFQ) & User Instructions (Lectures 22–30)",
+      "children": [
+        {
+          "label": "Short & Long Formal Report Architecture",
+          "details": [
+            {
+              "label": "Front Matter, Body & Back Matter",
+              "keyFact": "Front Matter uses lowercase Roman numerals (i, ii, iii) covering Title Page, Transmittal Letter, TOC, and Executive Summary (~10% length, written last); Body uses Arabic numerals (1, 2, 3...)."
+            },
+            {
+              "label": "Short Informal Reports",
+              "keyFact": "Formatted as internal memos or external letters without separate cover pages or Roman-numeral front matter; lead directly with findings/recommendations."
+            }
+          ]
+        },
+        {
+          "label": "Empirical, Feasibility & Progress Reports",
+          "details": [
+            {
+              "label": "Empirical Research (IMRaD) & Feasibility",
+              "keyFact": "Empirical reports follow Introduction, Methods, Results, Discussion; Feasibility reports evaluate competing options against weighted decision criteria to recommend go/no-go."
+            },
+            {
+              "label": "Progress Reports",
+              "keyFact": "Track ongoing projects using Work Completed, Work in Progress, Work Remaining, and Schedule/Budget Variance."
+            }
+          ]
+        },
+        {
+          "label": "Technical Proposals (RFP/RFQ) & Instructions",
+          "details": [
+            {
+              "label": "Solicited vs. Unsolicited Proposals",
+              "keyFact": "Solicited proposals answer a client's Request for Proposal (RFP) (distinct from price-only Request for Quotation [RFQ]); unsolicited pitches must first prove the problem exists."
+            },
+            {
+              "label": "Instructions & Hazard Hierarchy",
+              "keyFact": "Use imperative verbs and numbered steps for sequences, bullets for tools; follow ANSI/ISO hazard tiers: Note -> Caution -> Warning -> Danger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: 12 Visual Aids, Specifications & Language Mechanics (Lectures 31–40)",
+      "children": [
+        {
+          "label": "Selecting Among Twelve Visual Aids",
+          "details": [
+            {
+              "label": "Quantitative Charts & Tables",
+              "keyFact": "Tables show exact multi-variable numbers; Bar Charts compare categories; Line Graphs show continuous trends; Pie Charts show 100% part-to-whole percentages (<= 6 slices)."
+            },
+            {
+              "label": "Process, Schedule & Technical Visuals",
+              "keyFact": "Flowcharts map step-by-step decisions; Gantt Charts schedule parallel tasks over time; Organization Charts show reporting lines; Diagrams/Drawings isolate internal parts."
+            }
+          ]
+        },
+        {
+          "label": "Technical Specifications & Analysis Reports",
+          "details": [
+            {
+              "label": "Enforceable Specifications",
+              "keyFact": "State measurable tolerances, materials, test conditions, and 'shall' compliance requirements rather than subjective words like 'durable' or 'fast'."
+            },
+            {
+              "label": "Analytical Recommendation Reports",
+              "keyFact": "Combine Key Performance Indicators (KPIs) or Strengths, Weaknesses, Opportunities, Threats (SWOT) evidence with objective option comparison."
+            }
+          ]
+        },
+        {
+          "label": "Editing Problems, Sentences & Punctuation",
+          "details": [
+            {
+              "label": "Concise Technical Editing",
+              "keyFact": "Eliminate nominalizations ('conduct an analysis' -> 'analyze'), stacked noun strings, misplaced/dangling modifiers, and faulty parallelism."
+            },
+            {
+              "label": "Punctuation & Mechanics",
+              "keyFact": "Fix comma splices with periods, semicolons, or FANBOYS; place semicolons before conjunctive adverbs ('however,'); use colons only after independent clauses to introduce lists."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Active Listening, Interviews, Meetings & Oral Presentations (Lectures 41–45)",
+      "children": [
+        {
+          "label": "Active Listening & Interviewing",
+          "details": [
+            {
+              "label": "Five-Stage Listening & Barriers",
+              "keyFact": "Receiving -> Decoding -> Retaining -> Evaluating -> Responding; block prejudgment, selective hearing, defensive ego, and external noise."
+            },
+            {
+              "label": "Interview Formats & Questioning",
+              "keyFact": "Choose Structured, Unstructured, Panel, or Stress formats; combine Open-Ended questions (depth) with Closed-Ended questions (specific verification) while staying legally compliant."
+            }
+          ]
+        },
+        {
+          "label": "Meetings: Agendas & Action-Item Minutes",
+          "details": [
+            {
+              "label": "Pre-Meeting Agenda",
+              "keyFact": "Circulate time-boxed topics, presenters, and pre-read materials ahead of time to prevent unfocused drift."
+            },
+            {
+              "label": "Action-Oriented Minutes",
+              "keyFact": "Record attendance, motions/votes, exact decisions, and 'Who + What + Deadline' action items rather than verbatim transcripts."
+            }
+          ]
+        },
+        {
+          "label": "Oral Presentations & Full-Term Review",
+          "details": [
+            {
+              "label": "5-Stage Presentation Arc & Rule of 6",
+              "keyFact": "Opening Hook (10%) -> 3-Point Body (75%) -> Clean Visuals (<= 6 bullets x 6 words per slide) -> Q&A Protocol -> Memorable Close (15%)."
+            },
+            {
+              "label": "Delivery & Q&A Control",
+              "keyFact": "Speak extemporaneously at ~130 Words Per Minute with eye contact; never open with an apology; repeat audience questions before answering calmly."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

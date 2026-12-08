@@ -1,0 +1,66 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101",
+  "handouts": [
+    {
+      "title": "Virtual University Official MTH101 Handouts — Calculus & Analytical Geometry (Lectures 1–45)",
+      "type": "Official VU Course Handout",
+      "coverage": "Full Term: Lectures 1–22 (Midterm) and Lectures 23–45 (Final)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "title": "Howard Anton, Irl Bivens & Stephen Davis — Calculus (Primary Prescribed Textbook)",
+      "type": "Prescribed Textbook",
+      "coverage": "Chapters 0–11: Coordinates, Functions, Limits, Continuity, Differentiation, Applications, Integration, Geometric Volumes, Sequences & Series",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "title": "VU MTH101 Solved Practice Sets (Lectures 1–45) — Audited Problem Corpus",
+      "type": "Practice & Past-Paper Workbook",
+      "coverage": "Step-by-step worked exercises on Extrema, Mean Value Theorem (MVT), Newton's Method, Riemann Sums, Fundamental Theorem of Calculus (FTC), Disk/Washer/Shell Volumes, and Series Tests",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    }
+  ],
+  "videoLectures": [
+    {
+      "term": "midterm",
+      "phase": 1,
+      "title": "VU MTH101 Lectures 1–8: Real Numbers, Lines, Circles & Functions",
+      "instructor": "Dr. Faisal Shah Khan",
+      "lectureRange": "Lectures 1–8",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "term": "midterm",
+      "phase": 2,
+      "title": "VU MTH101 Lectures 9–14: Limits, Squeeze Theorem, Asymptotes & Continuity",
+      "instructor": "Dr. Faisal Shah Khan",
+      "lectureRange": "Lectures 9–14",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "term": "midterm",
+      "phase": 3,
+      "title": "VU MTH101 Lectures 15–22: Derivatives, Chain Rule, Transcendentals & Related Rates",
+      "instructor": "Dr. Faisal Shah Khan",
+      "lectureRange": "Lectures 15–22",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "term": "final",
+      "phase": 4,
+      "title": "VU MTH101 Lectures 23–28: Extrema, Mean Value Theorem (MVT), Curve Sketching, Optimization & L'Hopital's Rule",
+      "instructor": "Dr. Faisal Shah Khan",
+      "lectureRange": "Lectures 23–28",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    },
+    {
+      "term": "final",
+      "phase": 5,
+      "title": "VU MTH101 Lectures 29–45: Integration, Fundamental Theorem of Calculus (FTC), Areas, Volumes, Improper Integrals & Infinite Series",
+      "instructor": "Dr. Faisal Shah Khan",
+      "lectureRange": "Lectures 29–45",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Mathematics&course=MTH101"
+    }
+  ],
+  "pastPapersNote": "Virtual University MTH101 exams strongly emphasize clean symbolic computation alongside exact theorem hypotheses. The Midterm Exam (Lectures 1–22) tests inequality sign charts, circle completing-the-square, composite domains, 0/0 and trigonometric limits, continuity parameter problems, differentiation rules (Product, Quotient, Chain, Implicit), and Related Rates. The Final Exam (Lectures 23–45, with ~20% cumulative Midterm foundations) heavily tests closed-interval extrema, Rolle's Theorem and Mean Value Theorem (MVT) value of c, Newton's Method iterations, L'Hopital's Rule, Riemann sums, Fundamental Theorem of Calculus (FTC), substitution and Integration by Parts (IBP), area between curves, Disk/Washer/Cylindrical Shell volumes, improper integrals, and infinite series convergence tests. Always write the governing theorem or formula first, show intermediate algebraic steps clearly, and check endpoint/domain conditions before stating the final answer."
+}

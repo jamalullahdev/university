@@ -1,0 +1,745 @@
+{
+  "phases": [
+    {
+      "id": 1,
+      "term": "midterm",
+      "title": "Phase 1: Data Communication Models, Topologies, Layering & Limits",
+      "lectureRange": "Modules 1–52",
+      "foundation": {
+        "title": "Before You Start Phase 1",
+        "plainBase": "Moving bits across rooms or oceans is like mailing an envelope through organized post offices: each layer adds its own label (Encapsulation), and wire physics imposes two hard speed limits—noiseless step-counting (Nyquist) and noisy static-fighting (Shannon).",
+        "prerequisiteTerms": [
+          {
+            "term": "OSI vs TCP/IP Suite",
+            "meaning": "7-layer conceptual reference model vs practical 5-layer Internet protocol stack."
+          },
+          {
+            "term": "Nyquist vs Shannon Capacity",
+            "meaning": "Noiseless multilevel symbol ceiling `2B log_2(L)` vs noisy thermal ceiling `B log_2(1 + SNR)`."
+          },
+          {
+            "term": "Bandwidth-Delay Product (BDP)",
+            "meaning": "Exact number of bits simultaneously in flight filling a link (`Bandwidth * Propagation Delay`)."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "topicId": "p1_t1",
+          "topicOrder": 1,
+          "heading": "Data Flow, Physical Topologies & OSI vs TCP/IP Encapsulation",
+          "foundationNote": "Why does a Full-Mesh topology become absurd at 100 nodes? Because adding every direct cable requires `100 * 99 / 2 = 4,950` links and 99 physical ports per machine!",
+          "explanation": "Every Data Communication system comprises five components: **Message**, **Sender**, **Receiver**, **Transmission Medium**, and **Protocol**. Data flows as **Simplex** (one-way only: keyboard->CPU), **Half-Duplex** (alternating two-way: walkie-talkie), or **Full-Duplex** (simultaneous two-way). Networks connect physically as **Mesh** (`n(n-1)/2` duplex links; fault-tolerant), **Star** (central Switch; single cable break isolates just 1 host), **Bus** (shared backbone cable + terminators), or **Ring** (point-to-point unidirectional loop).\n\nBoth the 7-layer **Open Systems Interconnection (OSI)** model (Physical, Data-Link, Network, Transport, Session, Presentation, Application) and the practical **Transmission Control Protocol / Internet Protocol (TCP/IP)** suite rely on **Encapsulation**: sending hosts wrap payload downward with TCP Segments -> IP Packets -> MAC Frames -> Physical Bits, while receivers unwrap upward (**Decapsulation**).",
+          "termsUsed": [
+            {
+              "abbr": "OSI",
+              "full": "Open Systems Interconnection",
+              "plainMeaning": "ISO 7-layer standardized network communication architecture."
+            },
+            {
+              "abbr": "TCP",
+              "full": "Transmission Control Protocol",
+              "plainMeaning": "Reliable connection-oriented Transport Layer protocol segmenting application data."
+            },
+            {
+              "abbr": "IP",
+              "full": "Internet Protocol",
+              "plainMeaning": "Network Layer logical addressing protocol routing packets across networks."
+            },
+            {
+              "abbr": "MAC",
+              "full": "Media Access Control",
+              "plainMeaning": "Data-Link hardware framing sublayer using 48-bit physical NIC addresses."
+            }
+          ],
+          "keyPoints": [
+            "Full-Mesh duplex link count = `n(n-1)/2`, needing `(n-1)` physical I/O ports per device.",
+            "OSI defines 7 layers cleanly (adding Session & Presentation above Transport); TCP/IP merges top 3 into Application.",
+            "Logical hops at intermediate Routers modify Layer-2 MAC Frames per link while keeping Layer-3 IP Packets end-to-end.",
+            "Switches operate up to Data-Link Layer; Routers operate up to Network Layer."
+          ],
+          "workedExample": {
+            "problem": "Compute the exact total full-duplex cables and I/O ports per computer required to wire `8` servers in a Full-Mesh topology.",
+            "steps": [
+              "Apply Full-Mesh duplex formula: Links = `n(n - 1) / 2`.",
+              "Substitute `n = 8`: `8 * 7 / 2 = 56 / 2 = 28` duplex physical cables.",
+              "Each server connects directly to the other `n - 1 = 7` servers -> `7` NIC ports per server."
+            ],
+            "answer": "`28` cables total; `7` ports per server."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 1.1: OSI vs TCP/IP protocol layering and downward Encapsulation flow",
+            "alt": "Pipeline showing Application to Transport Segment to IP Packet to Frame to Physical Bits encapsulation",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Protocol Layering &amp; Encapsulation Stack (TCP/IP vs OSI)\">\n  <title>Protocol Layering &amp; Encapsulation Stack (TCP/IP vs OSI)</title>\n  <desc>Encapsulation pipeline wrapping user data through TCP Segment, IP Packet, MAC Frame, and Physical signal bits.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p1-layers_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p1-layers_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p1-layers_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Protocol Layering &amp; Encapsulation Stack (TCP/IP vs OSI)</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">End-to-End Logical Layers vs Hop-by-Hop Physical Wire Encapsulation</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 1–28</text>\n  \n  <rect x=\"18\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"36\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/>\n  <text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">1</text>\n  <text x=\"52\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">Application</text>\n  <text x=\"30\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">HTTP / DNS Message</text>\n  <rect x=\"28\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <text x=\"99\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#1e40af\">OSI L5-L7</text>\n  <line x1=\"182\" y1=\"134\" x2=\"194\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p1-layers_arr_b)\"/>\n  <rect x=\"198\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <circle cx=\"216\" cy=\"92\" r=\"10\" fill=\"#0d9488\"/>\n  <text x=\"216\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">2</text>\n  <text x=\"232\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#115e59\">Transport</text>\n  <text x=\"210\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">TCP/UDP Segment+Port</text>\n  <rect x=\"208\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"0.8\"/>\n  <text x=\"279\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#0f766e\">OSI L4</text>\n  <line x1=\"362\" y1=\"134\" x2=\"374\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p1-layers_arr_b)\"/>\n  <rect x=\"378\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <circle cx=\"396\" cy=\"92\" r=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"396\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">3</text>\n  <text x=\"412\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#4c1d95\">Network</text>\n  <text x=\"390\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">IP Packet (End-to-End)</text>\n  <rect x=\"388\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"0.8\"/>\n  <text x=\"459\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#5b21b6\">OSI L3</text>\n  <line x1=\"542\" y1=\"134\" x2=\"554\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p1-layers_arr_b)\"/>\n  <rect x=\"558\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <circle cx=\"576\" cy=\"92\" r=\"10\" fill=\"#d97706\"/>\n  <text x=\"576\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">4</text>\n  <text x=\"592\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#92400e\">Data-Link</text>\n  <text x=\"570\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">MAC Frame (Hop-to-Hop)</text>\n  <rect x=\"568\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <text x=\"639\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#b45309\">OSI L2</text>\n  <line x1=\"722\" y1=\"134\" x2=\"734\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p1-layers_arr_b)\"/>\n  <rect x=\"738\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"756\" cy=\"92\" r=\"10\" fill=\"#059669\"/>\n  <text x=\"756\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">5</text>\n  <text x=\"772\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#065f46\">Physical</text>\n  <text x=\"750\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Volts / Light / Radio</text>\n  <rect x=\"748\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"0.8\"/>\n  <text x=\"819\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#047857\">OSI L1</text>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#eff6ff\"/>\n  <text x=\"30\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1e3a8a\">Physical Topologies &amp; Duplex Modes</text>\n  <text x=\"30\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Mesh links = n(n-1)/2 duplex cables, n-1 ports/node.</text>\n  <text x=\"30\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Star hub/switch isolates single-cable breaks cleanly.</text>\n  <text x=\"30\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Simplex (1-way), Half (take turns), Full (both ways).</text>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.2\"/>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#f5f3ff\"/>\n  <text x=\"480\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#4c1d95\">OSI 7-Layer vs TCP/IP Mapping</text>\n  <text x=\"480\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• OSI adds Session (sync) &amp; Presentation (compress/TLS).</text>\n  <text x=\"480\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Data Link is ONLY layer adding BOTH Header + Trailer.</text>\n  <text x=\"480\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Routers examine L1-L3; end hosts process all layers.</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Data-Link adds BOTH a Header and FCS Trailer to IP packets, forming hop-by-hop Frames sent physically as bits.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">End-to-End Host</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Hop-by-Hop Link</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Physical Wire</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Know which single OSI layer wraps BOTH a Header AND a Trailer around its payload: the **Data-Link Layer** (checksum/CRC trailer).",
+            "commonMistake": "Applying `n(n-1)` without dividing by `2` for duplex cables (only simplex pairs use `n(n-1)` cables!)."
+          }
+        },
+        {
+          "topicId": "p1_t2",
+          "topicOrder": 2,
+          "heading": "Signals, Impairments, Nyquist vs Shannon Limits & Latency",
+          "foundationNote": "Why doesn’t boosting transmitter power make a clean copper wire send infinite gigabits? Because Signal-to-Noise Ratio (`SNR`) grows logarithmically under **Shannon**, while noiseless signal-level packing obeys **Nyquist**!",
+          "explanation": "A continuous **Analog Signal** takes infinite smooth values, whereas a discrete **Digital Signal** switches across finite voltage levels (decomposed via Fourier analysis into harmonic sine waves of frequency `f = 1/T` and Bandwidth `B = f_high - f_low`). Real channels degrade signals via **Attenuation** (amplitude loss countered by amplifiers, measured in decibels `dB = 10 log_10(P2/P1)`), **Distortion** (phase delay shift across frequencies), and thermal/impulse **Noise** (`SNR_dB = 10 log_10(SNR)`).\n\nTwo foundational theorems bound channel Bit Rate (`bps`): **Nyquist Bit Rate** for a **Noiseless** channel (`C_max = 2 * B * log_2(L)` where `L` = discrete signal levels) and **Shannon Capacity** for a **Noisy** channel (`C = B * log_2(1 + SNR)`—using raw ratio `SNR`, NOT `SNR_dB`!). Total network **Latency** sums **Propagation Time** (`Distance / Speed`), **Transmission Time** (`FrameSize / Bandwidth`), **Queuing Time**, and **Processing Delay**; multiplying `Bandwidth * Propagation Delay` yields the **Bandwidth-Delay Product (BDP)**.",
+          "termsUsed": [
+            {
+              "abbr": "SNR",
+              "full": "Signal-to-Noise Ratio",
+              "plainMeaning": "Ratio of average signal power to background noise power (linear ratio vs logarithmic decibels)."
+            },
+            {
+              "abbr": "BDP",
+              "full": "Bandwidth-Delay Product",
+              "plainMeaning": "Total bits fitting inside the communication pipe simultaneously (Bandwidth × Propagation Delay)."
+            }
+          ],
+          "keyPoints": [
+            "Nyquist `C = 2 B log_2(L)` bounds **Noiseless** signaling levels; Shannon `C = B log_2(1 + SNR)` bounds **Noisy** channels.",
+            "ALWAYS convert `SNR_dB` to linear ratio `SNR = 10^(SNR_dB / 10)` BEFORE plugging into Shannon’s formula!",
+            "Wait vs Push delay: **Propagation Time** = `Distance / Speed` (light speed in cable), **Transmission Time** = `MessageSize / Bandwidth`.",
+            "Bandwidth-Delay Product (`BDP = Bandwidth * Propagation Delay`) counts how many bits fill the wire in flight."
+          ],
+          "workedExample": {
+            "problem": "A `4 kHz` telephone channel has thermal `SNR_dB = 30 dB`. Find (a) Shannon theoretical max Bit Rate, and (b) minimum Nyquist signal levels `L` needed to match ~40 kbps.",
+            "steps": [
+              "Convert `SNR_dB = 30 dB` -> linear `SNR = 10^(30/10) = 10^3 = 1,000`.",
+              "Compute Shannon Capacity: `C = B * log_2(1 + 1000) = 4000 * log_2(1001) ≈ 4000 * 9.967 ≈ 39.87 kbps`.",
+              "Apply Nyquist `2 * 4000 * log_2(L) >= 39,870` -> `log_2(L) >= 4.98` -> `L = 2^5 = 32` discrete levels (or `L = 32` gives 40,000 bps)."
+            ],
+            "answer": "Shannon max `≈ 39.87 kbps`; Nyquist requires `L = 32` levels (`2 * 4000 * 5 = 40 kbps`)."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 1.2: Signal properties, dB power gain, Nyquist vs Shannon & Latency matrix",
+            "alt": "Comparison matrix covering decibels, Nyquist noiseless bound, Shannon noisy bound, and Latency components",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Physical Signal Performance &amp; Channel Capacity Formulas\">\n  <title>Physical Signal Performance &amp; Channel Capacity Formulas</title>\n  <desc>Reference matrix comparing decibel SNR conversion, Nyquist noiseless limit, Shannon capacity, and Propagation vs Transmission time.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p1-limits_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p1-limits_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p1-limits_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Physical Signal Performance &amp; Channel Capacity Formulas</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Nyquist vs Shannon Limits, Impairments &amp; Four Latency Terms</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 29–52</text>\n  <rect x=\"18\" y=\"74\" width=\"884\" height=\"28\" rx=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"28\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Concept / Law</text>\n  <text x=\"249\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Exact Equation</text>\n  <text x=\"555\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Crucial Exam Warning</text>\n  <rect x=\"18\" y=\"106\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Decibel SNR</text>\n  <text x=\"249\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">dB = 10 log10(P2 / P1)</text>\n  <text x=\"555\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Convert SNR_dB -&gt; 10^(dB/10) before Shannon!</text>\n  <rect x=\"18\" y=\"148\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Nyquist (Clean)</text>\n  <text x=\"249\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Max = 2 * B * log2(L)</text>\n  <text x=\"555\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Defines max noiseless bits for L voltage levels</text>\n  <rect x=\"18\" y=\"190\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Shannon (Noisy)</text>\n  <text x=\"249\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">C = B * log2(1 + SNR)</text>\n  <text x=\"555\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Sets true physical noise ceiling; combine w/ Nyquist</text>\n  <rect x=\"18\" y=\"232\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Latency Split</text>\n  <text x=\"249\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Prop(d/s) + Trans(Size/BW)</text>\n  <text x=\"555\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Short files wait on Prop; big files wait on Trans</text>\n  <rect x=\"18\" y=\"274\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">BDP Pipe Volume</text>\n  <text x=\"249\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">BDP = BW * PropDelay</text>\n  <text x=\"555\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Bits filling pipe in flight (sets ARQ window size)</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Use Shannon first to find noisy ceiling C, then solve Nyquist `2B log2(L) = C` to pick practical signal levels L.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Capacity Laws</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">SNR / dB</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Delay Math</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Remember `10 * log_10(2) ≈ +3 dB` doubles signal power; `-3 dB` halves signal power!",
+            "commonMistake": "Plugging `SNR_dB = 30` directly into `log_2(1 + 30)` instead of converting `10^(30/10) = 1000` first!"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "term": "midterm",
+      "title": "Phase 2: Digital Transmission — Line Coding, Scrambling & PCM",
+      "lectureRange": "Modules 53–86",
+      "foundation": {
+        "title": "Before You Start Phase 2",
+        "plainBase": "Sending `00000000` as flat `0 Volts` makes the receiver lose track of how many zeros just passed—like staring at a blank white sheet with no tick marks! Line Coding, Block Coding, and Scrambling inject steady clock ticks without DC drift.",
+        "prerequisiteTerms": [
+          {
+            "term": "Self-Synchronization",
+            "meaning": "Embedded mid-bit voltage flips (Manchester / Differential Manchester) keeping receiver clock aligned."
+          },
+          {
+            "term": "DC Component & Baseline Wander",
+            "meaning": "Low-frequency direct current buildup blocked by transformer-coupled lines when signals stay unipolar."
+          },
+          {
+            "term": "Pulse Code Modulation (PCM)",
+            "meaning": "Converting analog audio into digital bits via Sampling (`>= 2 f_max`), Quantizing, and Binary Encoding."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "topicId": "p2_t1",
+          "topicOrder": 1,
+          "heading": "Line Coding Schemes (NRZ, Manchester, AMI), 4B/5B & Scrambling",
+          "foundationNote": "Why did classic 10BaseT Ethernet pay a 2x bandwidth penalty using **Manchester** (`r = 1/2`), whereas 100BaseTX switched to `4B/5B + MLT-3`? To get clock synchronization WITHOUT doubling baud rate!",
+          "explanation": "Line Coding maps digital bits onto baseband pulses using signal ratio `r = Data Elements / Signal Elements` (`S = c * N / r` baud). Unipolar **Non-Return-to-Zero (`NRZ`)** suffers severe **DC component** and synchronization loss on long runs; Polar **`NRZ-L`** flips level by bit value while **`NRZ-I`** inverts voltage strictly on `1` (still hangs on long `0`s). **Manchester** encodes `0` as high-to-low and `1` as low-to-high mid-bit (always 1 clock edge/bit; **Differential Manchester** uses start-of-bit transition for `0`, no start transition for `1`—always mid-bit clock!), doubling baud rate (`r = 1/2`). Bipolar **Alternate Mark Inversion (`AMI`)** maps `0 -> 0V` and alternates `1 -> +V / -V`, killing DC bias cleanly.\n\n**Block Coding (`4B/5B`)** replaces 4-bit nibbles with 5-bit codes containing at most three consecutive `0`s (`20%` overhead vs Manchester’s `100%`!). **Scrambling** fixes AMI’s long-zero trap directly in place: **`B8ZS`** replaces 8 zeros using `+ -` or `- +` bipolar **Violations** (`000VB0VB`), while **`HDB3`** replaces 4 zeros (`000V` or `B00V`) keeping total pulses odd for zero net DC!",
+          "termsUsed": [
+            {
+              "abbr": "NRZ",
+              "full": "Non-Return-to-Zero",
+              "plainMeaning": "Baseband encoding staying constant through the full bit interval without returning to zero mid-bit."
+            },
+            {
+              "abbr": "RZ",
+              "full": "Return-to-Zero",
+              "plainMeaning": "Three-level encoding returning to 0V mid-bit for clock sync at 2x signal bandwidth cost."
+            },
+            {
+              "abbr": "AMI",
+              "full": "Alternate Mark Inversion",
+              "plainMeaning": "Bipolar encoding keeping 0 at zero volts while alternating 1s between +V and -V (zero DC)."
+            },
+            {
+              "abbr": "B8ZS",
+              "full": "Bipolar with 8-Zero Substitution",
+              "plainMeaning": "North American AMI scrambler replacing 8 consecutive zeros with intentional `000VB0VB` violations."
+            },
+            {
+              "abbr": "HDB3",
+              "full": "High-Density Bipolar 3-Zero",
+              "plainMeaning": "European/ITU scrambler replacing 4 consecutive zeros with `000V` or `B00V` to preserve DC balance."
+            }
+          ],
+          "keyPoints": [
+            "Baseline Wander & DC Component break transformers; AMI, Manchester, and B8ZS/HDB3 achieve zero average DC.",
+            "Manchester & Differential Manchester guarantee a mid-bit clock transition every single bit (`S = N` baud at `c=1/2, r=1/2` -> wait: `r = 1/2` => `S = N / 2 * ...` actually 2 signal elements per 1 bit -> baud = `2 * N` in worst case, `B_min = N` Hz!).",
+            "4B/5B cuts clock-sync overhead from Manchester’s 100% bandwidth increase down to only 20% extra baud.",
+            "B8ZS pattern = `000VB0VB` (always preserves zero DC); HDB3 uses `000V` if non-zero pulses since last V is ODD, `B00V` if EVEN."
+          ],
+          "workedExample": {
+            "problem": "Encode `1000000001` under **`B8ZS`** assuming the preceding `1` pulse had positive polarity **`+`**.",
+            "steps": [
+              "First `1` uses positive pulse `+` (preceding polarity = `+`). Next come eight consecutive `0`s.",
+              "B8ZS substitutes `00000000` with `000VB0VB` where `V` (Violation) matches the preceding pulse (`+`) and `B` (Bipolar) flips (`-`).",
+              "Trace: First 3 zeros stay `000`; 4th bit `V = +` (violates alternation!); 5th bit `B = -` (alternates!); 6th `0`; 7th `V = -` (violates `-` -> `-`!); 8th `B = +`; final `1` resumes bipolar alternation `-`."
+            ],
+            "answer": "`+ 0 0 0 + - 0 - + -` (net pulses: three `+`, three `-`, exact 0 DC!)."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 2.1: Digital Line Coding, Block Coding (4B/5B) & Scrambling comparison",
+            "alt": "Comparison matrix comparing NRZ-L, NRZ-I, Manchester, AMI, and B8ZS/HDB3 scrambling",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Line Coding, 4B/5B Block Coding &amp; Scrambling Comparison\">\n  <title>Line Coding, 4B/5B Block Coding &amp; Scrambling Comparison</title>\n  <desc>Comparison matrix of NRZ-L, NRZ-I, Manchester, AMI, 4B/5B, B8ZS, and HDB3 digital transmission encodings.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p2-line_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p2-line_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p2-line_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Line Coding, 4B/5B Block Coding &amp; Scrambling Comparison</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Clock Synchronization, DC Balance &amp; Required Bandwidth Tradeoffs</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 53–72</text>\n  <rect x=\"18\" y=\"74\" width=\"884\" height=\"28\" rx=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"28\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Scheme</text>\n  <text x=\"232\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Voltage Rule &amp; Sync</text>\n  <text x=\"555\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">DC Component &amp; Key Exam Trait</text>\n  <rect x=\"18\" y=\"106\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">NRZ-L / NRZ-I</text>\n  <text x=\"232\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">NRZ-I inverts strictly on 1</text>\n  <text x=\"555\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Has DC drift + hangs on long 0 strings</text>\n  <rect x=\"18\" y=\"148\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Manchester</text>\n  <text x=\"232\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Mid-bit transition every bit</text>\n  <text x=\"555\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Zero DC + self-clock, needs 2x bandwidth (r=1/2)</text>\n  <rect x=\"18\" y=\"190\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Diff. Manchester</text>\n  <text x=\"232\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Start transition = 0; none = 1</text>\n  <text x=\"555\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Noise-immune Token Ring standard (mid-bit sync)</text>\n  <rect x=\"18\" y=\"232\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Bipolar AMI</text>\n  <text x=\"232\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">0 = 0V; 1 alternates +V / -V</text>\n  <text x=\"555\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Zero DC + parity check, still stalls on long 0s</text>\n  <rect x=\"18\" y=\"274\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">B8ZS / HDB3</text>\n  <text x=\"232\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Substitutes 8 or 4 zeros w/ V</text>\n  <text x=\"555\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Injects Violation V + B pulses keeping zero DC</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Manchester doubles bandwidth for self-clocking; 4B/5B (20% overhead) and B8ZS/HDB3 fix long-zero sync cleanly.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Polar / Manchester</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Bipolar AMI</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Scrambling</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Remember HDB3 rule: count non-zero pulses since last substitution (`Odd` -> `000V`; `Even` -> `B00V`) so every `V` cancels alternating signs!",
+            "commonMistake": "Drawing `V` opposite to the preceding pulse instead of SAME polarity (Violation means breaking `+ -> -` alternation!)."
+          }
+        },
+        {
+          "topicId": "p2_t2",
+          "topicOrder": 2,
+          "heading": "PCM Analog-to-Digital Conversion, Nyquist Sampling & Serial Modes",
+          "foundationNote": "How does Spotify turn a smooth violin soundwave (up to `20 kHz` human hearing) into exact `1`s and `0`s? Sample at least `2x` its highest frequency (`>= 40,000 Hz`, CDs use `44.1 kHz`), round to discrete steps, and emit bits!",
+          "explanation": "**Pulse Code Modulation (PCM)** digitizes analog audio/telemetry across three strict steps: (1) **Sampling** (Pulse Amplitude Modulation `PAM` snapshots at interval `T_s`; **Nyquist Sampling Theorem** proves lossless reconstruction requires sampling rate **`f_s >= 2 * f_max`**—using `2 * f_max` for Low-Pass signals `0..f_max`, otherwise aliasing distorts frequency!), (2) **Quantization** (rounding continuous samples onto `L = 2^n` uniform levels, incurring Quantization Noise `SNR_dB = 6.02 n_b + 1.76 dB`), and (3) **Binary Encoding** (`Bit Rate = f_s * n_b`).\n\nContrast PCM with **Delta Modulation (DM)** (sends just `1` bit/sample `+delta` or `-delta`, risking slope overload if changes outpace step size). Once encoded as bytes, **Parallel Transmission** wires `n` lanes simultaneously (fast short distances inside PC buses, crippled by signal skew over long cables), whereas **Serial Transmission** sends 1 bit sequentially over one wire—either **Asynchronous** (`start 0 + 8 data + stop 1` overhead per byte) or **Synchronous** (continuous clocked bitstream framed together).",
+          "termsUsed": [
+            {
+              "abbr": "PCM",
+              "full": "Pulse Code Modulation",
+              "plainMeaning": "Standard 3-stage analog-to-digital codec: Sample -> Quantize -> Encode."
+            },
+            {
+              "abbr": "DM",
+              "full": "Delta Modulation",
+              "plainMeaning": "Simpler 1-bit differential digitization transmitting step changes (+/- delta) instead of full n-bit samples."
+            },
+            {
+              "abbr": "LSB",
+              "full": "Least Significant Bit",
+              "plainMeaning": "Rightmost bit representing 1 quantization step in PCM encoding."
+            },
+            {
+              "abbr": "MSB",
+              "full": "Most Significant Bit",
+              "plainMeaning": "Leftmost sign/highest-amplitude bit in serialized data bytes."
+            }
+          ],
+          "keyPoints": [
+            "Nyquist Sampling Theorem: `f_s >= 2 * f_max` (e.g., 4 kHz voice channel -> `8,000 samples/sec` * `8 bits` = **`64 kbps`** DS0!).",
+            "Quantization SNR improves by `6.02 dB` for every +1 extra bit (`n_b`) per sample (`SNR_dB = 6.02 * n_b + 1.76`).",
+            "PCM Bitrate = `f_s * n_b`; minimum Nyquist channel bandwidth needed to carry it = `N / 2` (or `c * N / r`).",
+            "Parallel breaks on long runs due to cross-wire clock skew; Synchronous Serial beats Asynchronous Serial by eliminating per-byte start/stop bits."
+          ],
+          "workedExample": {
+            "problem": "Digitize a human voice signal spanning `0–4 kHz` using standard telephone PCM with `L = 256` quantization levels. Compute (a) Nyquist sampling rate, (b) bits/sample `n_b`, (c) Bit Rate, and (d) Quantization `SNR_dB`.",
+            "steps": [
+              "(a) Sampling Rate: `f_s = 2 * f_max = 2 * 4,000 Hz = 8,000 samples/sec`.",
+              "(b) Bits per Sample: `n_b = log_2(L) = log_2(256) = 8 bits/sample`.",
+              "(c) Bit Rate: `N = f_s * n_b = 8,000 * 8 = 64,000 bps = 64 kbps`.",
+              "(d) Quantization SNR: `SNR_dB = 6.02(8) + 1.76 = 48.16 + 1.76 = 49.92 dB`."
+            ],
+            "answer": "`8,000 Hz`, `8 bits/sample`, `64 kbps`, `49.92 dB`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 2.2: Three-step PCM digitization pipeline and Serial Transmission modes",
+            "alt": "Pipeline diagram tracing Analog Wave -> Nyquist Sampling -> Quantization -> Binary Bitrate -> Serial Framing",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Pulse Code Modulation (PCM) &amp; Serial Transmission Pipeline\">\n  <title>Pulse Code Modulation (PCM) &amp; Serial Transmission Pipeline</title>\n  <desc>Pipeline showing analog input sampled at &gt;= 2 f_max, quantized to L=2^n levels, encoded at bitrate fs*n, and serialized.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p2-pcm_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p2-pcm_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p2-pcm_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Pulse Code Modulation (PCM) &amp; Serial Transmission Pipeline</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Nyquist Sampling -&gt; Quantization Noise -&gt; Encoding -&gt; Serial Line</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 73–86</text>\n  \n  <rect x=\"18\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"36\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/>\n  <text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">1</text>\n  <text x=\"52\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">Analog Input</text>\n  <text x=\"30\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Max Freq f_max</text>\n  <rect x=\"28\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <text x=\"99\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#1e40af\">Continuous</text>\n  <line x1=\"182\" y1=\"134\" x2=\"194\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p2-pcm_arr_b)\"/>\n  <rect x=\"198\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <circle cx=\"216\" cy=\"92\" r=\"10\" fill=\"#0d9488\"/>\n  <text x=\"216\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">2</text>\n  <text x=\"232\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#115e59\">1. Sampling</text>\n  <text x=\"210\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">fs &gt;= 2 * f_max</text>\n  <rect x=\"208\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"0.8\"/>\n  <text x=\"279\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#0f766e\">Nyquist PAM</text>\n  <line x1=\"362\" y1=\"134\" x2=\"374\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p2-pcm_arr_b)\"/>\n  <rect x=\"378\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <circle cx=\"396\" cy=\"92\" r=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"396\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">3</text>\n  <text x=\"412\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#4c1d95\">2. Quantize</text>\n  <text x=\"390\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Round to L = 2^n</text>\n  <rect x=\"388\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"0.8\"/>\n  <text x=\"459\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#5b21b6\">6.02n+1.76dB</text>\n  <line x1=\"542\" y1=\"134\" x2=\"554\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p2-pcm_arr_b)\"/>\n  <rect x=\"558\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <circle cx=\"576\" cy=\"92\" r=\"10\" fill=\"#d97706\"/>\n  <text x=\"576\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">4</text>\n  <text x=\"592\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#92400e\">3. Encode</text>\n  <text x=\"570\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">N = fs * n bps</text>\n  <rect x=\"568\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <text x=\"639\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#b45309\">PCM Bits</text>\n  <line x1=\"722\" y1=\"134\" x2=\"734\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p2-pcm_arr_b)\"/>\n  <rect x=\"738\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"756\" cy=\"92\" r=\"10\" fill=\"#059669\"/>\n  <text x=\"756\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">5</text>\n  <text x=\"772\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#065f46\">Serial Wire</text>\n  <text x=\"750\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Async vs Sync Frame</text>\n  <rect x=\"748\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"0.8\"/>\n  <text x=\"819\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#047857\">Transmit</text>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#eff6ff\"/>\n  <text x=\"30\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1e3a8a\">PCM vs Delta Modulation (DM)</text>\n  <text x=\"30\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• PCM: Sends full n-bit amplitude word per sample.</text>\n  <text x=\"30\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Under-sampling (&lt; 2 f_max) causes Aliasing distortion.</text>\n  <text x=\"30\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• DM: Sends 1 bit (+/- delta); risks Slope Overload.</text>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#ecfdf5\"/>\n  <text x=\"480\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#065f46\">Parallel vs Async/Sync Serial</text>\n  <text x=\"480\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Parallel: n wires (short bus, fails on long skew).</text>\n  <text x=\"480\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Async Serial: Adds Start (0) &amp; Stop (1) per byte.</text>\n  <text x=\"480\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Sync Serial: Unbroken frames w/ clock line/coding.</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Voice PCM (0–4 kHz, 256 levels) yields 8,000 samples/s * 8 bits = 64 kbps with 49.92 dB SNR.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Sampling/Quant</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Bitrate N</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Serial Wire</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Bandpass signals (`f_low` to `f_high`) require sampling at `2 * f_high` when standard Nyquist low-pass assumption is tested in CS601 (`f_s >= 2 f_max`).",
+            "commonMistake": "Forgetting to take `log_2(L)` when given `L = 256` levels (`n_b = 8`, NOT `256`!)."
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "term": "midterm",
+      "title": "Phase 3: Modulation (ASK/FSK/PSK/QAM), Multiplexing, Media & Switching",
+      "lectureRange": "Modules 87–115",
+      "foundation": {
+        "title": "Before You Start Phase 3",
+        "plainBase": "Baseband pulses only travel short wires—to fly over radio waves or pack dozens of movies down one fiber strand, you modulate high-frequency carriers (**ASK/FSK/PSK/QAM**) and share channels via frequency bands (**FDM/WDM**) or time slots (**TDM**).",
+        "prerequisiteTerms": [
+          {
+            "term": "Bit Rate vs Baud Rate",
+            "meaning": "Bits per second `N` vs Signal elements/symbols per second `S = N / r` (where `r = log_2(L)` bits/symbol)."
+          },
+          {
+            "term": "Quadrature Amplitude Modulation (QAM)",
+            "meaning": "Hybrid Amplitude + Phase constellation packing `4`, `6`, or `8` bits into every single baud symbol."
+          },
+          {
+            "term": "FDM / WDM / TDM Multiplexing",
+            "meaning": "Sharing one physical pipe by frequency bands (FDM), laser colors (WDM), or time slots (TDM)."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "topicId": "p3_t1",
+          "topicOrder": 1,
+          "heading": "Digital-to-Analog (ASK, FSK, PSK, QAM) & Analog Modulation",
+          "foundationNote": "Why do modern Wi-Fi routers use **`64-QAM`** instead of simple **ASK**? Because `64-QAM` packs **6 bits** onto EVERY single carrier wave pulse by varying both amplitude AND phase angle simultaneously!",
+          "explanation": "Bandpass modulation shifts bits onto a high-frequency sine wave carrier using **Bit Rate (`N` bps)** vs **Baud/Symbol Rate (`S = N / r` baud)**, where `r = log_2(L)` bits per signal element: (1) **Amplitude Shift Keying (`ASK` / `OOK`)** varies carrier height (`1` vs `0` voltage, simple yet vulnerable to noise spikes; bandwidth `B = (1+d) S`); (2) **Frequency Shift Keying (`FSK`)** swaps between two frequencies (`f_1, f_2`; noise-resistant, wider bandwidth `B = (1+d) S + 2 delta_f`); (3) **Phase Shift Keying (`PSK`)** shifts wave phase (`BPSK` uses `0°/180°` -> `r=1`; **`QPSK`** uses 4 phases `45°/135°/225°/315°` -> `r=2`); and (4) **Quadrature Amplitude Modulation (`QAM`)** combines multiple Amplitudes + Phases (`16-QAM` `r=4`, `64-QAM` `r=6`, `256-QAM` `r=8`) achieving massive spectral efficiency.\n\nFor **Analog-to-Analog** radio/TV broadcasting, **Amplitude Modulation (`AM`)** scales carrier height (`B_AM = 2 * B_msg`, e.g., 5 kHz audio -> 10 kHz), **Frequency Modulation (`FM`)** sweeps frequency (`B_FM = 2(1 + beta) B_msg`, crystal-clear hi-fi stereo), and **Phase Modulation (`PM`)** shifts phase proportional to message voltage.",
+          "termsUsed": [
+            {
+              "abbr": "ASK",
+              "full": "Amplitude Shift Keying",
+              "plainMeaning": "Digital-to-analog modulation representing bits by varying carrier wave amplitude."
+            },
+            {
+              "abbr": "FSK",
+              "full": "Frequency Shift Keying",
+              "plainMeaning": "Digital-to-analog modulation switching carrier frequencies between 0 and 1."
+            },
+            {
+              "abbr": "PSK",
+              "full": "Phase Shift Keying",
+              "plainMeaning": "Digital-to-analog modulation encoding bits in carrier phase angles (BPSK, QPSK)."
+            },
+            {
+              "abbr": "QAM",
+              "full": "Quadrature Amplitude Modulation",
+              "plainMeaning": "High-efficiency modulation combining Amplitude + Phase constellations (e.g., 16-QAM = 4 bits/baud)."
+            },
+            {
+              "abbr": "AM",
+              "full": "Amplitude Modulation",
+              "plainMeaning": "Analog broadcast modulation varying carrier amplitude with bandwidth `2 * B`."
+            },
+            {
+              "abbr": "FM",
+              "full": "Frequency Modulation",
+              "plainMeaning": "Noise-resistant analog broadcast modulation sweeping carrier frequency across bandwidth `2(1+beta)B`."
+            },
+            {
+              "abbr": "PM",
+              "full": "Phase Modulation",
+              "plainMeaning": "Analog angle modulation shifting carrier phase directly from input voltage."
+            }
+          ],
+          "keyPoints": [
+            "Baud Rate Formula: `S = N / r`, where `r = log_2(L)` (`QPSK`: `r=2`, `8-PSK`: `r=3`, `16-QAM`: `r=4`, `64-QAM`: `r=6`).",
+            "ASK suffers most from noise interference; QAM combines ASK + PSK orthogonally to pack maximum bits/Hz.",
+            "AM bandwidth = `2 * B_msg`; FM bandwidth = `2(1 + beta) B_msg` (much wider, far cleaner audio).",
+            "BPSK and ASK (`d=0`) share minimum ideal passband bandwidth `B = S` Hz."
+          ],
+          "workedExample": {
+            "problem": "An internet link sends **`48 kbps`** (`N = 48,000 bps`) using **`64-QAM`**. Find bits per signal element (`r`), exact **Baud Rate (`S`)**, and minimum bandwidth assuming shaping factor `d = 0`.",
+            "steps": [
+              "Identify constellation size `L = 64` -> `r = log_2(64) = 6 bits/symbol`.",
+              "Compute Baud Rate: `S = N / r = 48,000 / 6 = 8,000 baud` (signal changes per second).",
+              "Minimum ideal passband bandwidth (`d = 0`): `B = (1 + 0) * S = 8,000 Hz = 8 kHz`."
+            ],
+            "answer": "`r = 6 bits/baud`, `S = 8,000 baud`, minimum bandwidth `= 8 kHz`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 3.1: ASK, FSK, PSK, QAM & Analog Modulation baud/bandwidth matrix",
+            "alt": "Comparison matrix covering ASK, FSK, BPSK, QPSK, 16-QAM/64-QAM, and AM/FM modulation tradeoffs",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Bandpass Modulation Comparison (ASK, FSK, PSK, QAM, AM/FM)\">\n  <title>Bandpass Modulation Comparison (ASK, FSK, PSK, QAM, AM/FM)</title>\n  <desc>Comparison of ASK, FSK, PSK, QAM, AM, and FM carrier properties, bits per symbol, and bandwidth math.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p3-mod_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p3-mod_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p3-mod_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Bandpass Modulation Comparison (ASK, FSK, PSK, QAM, AM/FM)</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Bits/Symbol (r), Carrier Dimension &amp; Spectral Efficiency</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 87–98</text>\n  <rect x=\"18\" y=\"74\" width=\"884\" height=\"28\" rx=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"28\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Modulation</text>\n  <text x=\"232\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Carrier Property &amp; r</text>\n  <text x=\"538\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Noise &amp; Bandwidth Tradeoff</text>\n  <rect x=\"18\" y=\"106\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">ASK / OOK</text>\n  <text x=\"232\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Amplitude varies; r = 1+</text>\n  <text x=\"538\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Very sensitive to noise; B = (1+d)S</text>\n  <rect x=\"18\" y=\"148\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">BFSK</text>\n  <text x=\"232\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">2 Frequencies f1,f2; r = 1</text>\n  <text x=\"538\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Noise-resistant; wider B = (1+d)S + 2df</text>\n  <rect x=\"18\" y=\"190\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">BPSK / QPSK</text>\n  <text x=\"232\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">2 or 4 Phase angles; r=1, 2</text>\n  <text x=\"538\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Constant amplitude resists fading cleanly</text>\n  <rect x=\"18\" y=\"232\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">16/64-QAM</text>\n  <text x=\"232\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Amp + Phase; r = 4 or 6</text>\n  <text x=\"538\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Highest bits/Hz for Wi-Fi, 5G &amp; Cable</text>\n  <rect x=\"18\" y=\"274\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">AM vs FM (Analog)</text>\n  <text x=\"232\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Height vs Freq deviation</text>\n  <text x=\"538\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">AM = 2*B; FM = 2(1+beta)*B noise-immune</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Always compute r = log2(L) first, then divide Bitrate N by r to find Baud Rate S = N / r.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Digital Carrier</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Hybrid QAM</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Analog Radio</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Watch **Data Rate (`bps`)** vs **Baud Rate (`baud`)**: in `QPSK` (`4-PSK`), 1000 baud carries **`2,000 bps`**, NEVER 1000 bps!",
+            "commonMistake": "Multiplying `N * r` instead of dividing `S = N / r` when converting bits/sec to baud."
+          }
+        },
+        {
+          "topicId": "p3_t2",
+          "topicOrder": 2,
+          "heading": "Multiplexing (FDM, WDM, TDM), Spread Spectrum, Media & Switching",
+          "foundationNote": "Suppose 4 users sit idle 75% of the time: Synchronous **TDM** wastes empty slots anyway, while Statistical **TDM** dynamically packs active data into every slot—just add short slot destination tags!",
+          "explanation": "**Multiplexing** shares high-capacity trunks across many users cleanly: **Frequency-Division Multiplexing (`FDM`)** splits analog spectrum into parallel bands separated by unused **Guard Bands**; **Wavelength-Division Multiplexing (`WDM` / `DWDM`)** merges distinct optical laser colors through prisms over Fiber Optic strands; and **Time-Division Multiplexing (`TDM`)** interleaves fixed repeating time slots (`Synchronous TDM` with framing bits) vs demand-allocated **`Statistical TDM`** (no empty idle slots!). **Spread Spectrum** resists jamming/eavesdropping via Frequency Hopping (**`FHSS`**, Bluetooth) or Direct Sequence (**`DSSS`**, GPS/CDMA) wide chip sequences.\n\n**Transmission Media** include Guided **Twisted Pair** (`UTP`/`STP` canceling crosstalk via twist pitch), **Coaxial** (shielded central conductor), and **Optical Fiber** (total internal reflection inside glass core, immune to EMI, multi-Tbps), alongside Unguided Radio/Microwave/Infrared. Network **Switching** separates **Circuit Switching** (dedicated physical path + setup delay, zero jitter—classic PSTN phone) from **Packet Switching** (**Datagram** independent routing vs **Virtual-Circuit** fixed path labels).",
+          "termsUsed": [
+            {
+              "abbr": "FDM",
+              "full": "Frequency-Division Multiplexing",
+              "plainMeaning": "Analog spectrum sharing assigning separate carrier frequency bands plus Guard Bands."
+            },
+            {
+              "abbr": "WDM",
+              "full": "Wavelength-Division Multiplexing",
+              "plainMeaning": "Optical fiber multiplexing combining multiple laser colors onto one strand."
+            },
+            {
+              "abbr": "TDM",
+              "full": "Time-Division Multiplexing",
+              "plainMeaning": "Digital sharing assigning rotating time slots (fixed Synchronous vs dynamic Statistical)."
+            },
+            {
+              "abbr": "FHSS",
+              "full": "Frequency Hopping Spread Spectrum",
+              "plainMeaning": "Pseudorandom narrow-band carrier hopping resisting jamming and interception."
+            },
+            {
+              "abbr": "DSSS",
+              "full": "Direct Sequence Spread Spectrum",
+              "plainMeaning": "Spreading each data bit across a high-rate orthogonal chip sequence."
+            },
+            {
+              "abbr": "UTP",
+              "full": "Unshielded Twisted Pair",
+              "plainMeaning": "Standard Cat5e/Cat6 copper Ethernet cabling twisting pairs to cancel crosstalk."
+            },
+            {
+              "abbr": "STP",
+              "full": "Shielded Twisted Pair",
+              "plainMeaning": "Foil-wrapped twisted copper wire reducing electromagnetic noise interference."
+            }
+          ],
+          "keyPoints": [
+            "FDM/WDM share analog frequency/light wavelengths (needing Guard Bands); TDM shares digital time slots.",
+            "Synchronous TDM Frame Rate equals input sample/character rate, keeping empty slots when sources go quiet.",
+            "Fiber optics defeat EMI completely via Total Internal Reflection inside higher-index core glass vs lower-index cladding.",
+            "Circuit Switching reserves a dedicated physical path up front; Packet Switching queues packets dynamically for high link utilization."
+          ],
+          "workedExample": {
+            "problem": "Four `100 kbps` connections are multiplexed using byte-interleaved Synchronous **TDM** (1 byte = 8 bits per slot, plus 1 framing bit per frame). Compute: (a) output frame size, (b) frame rate, and (c) output trunk bit rate.",
+            "steps": [
+              "(a) Frame Size: 4 sources * 8 bits + 1 framing bit = `32 + 1 = 33 bits/frame`.",
+              "(b) Frame Rate: Each source contributes 8 bits at `100,000 bps` -> `100,000 / 8 = 12,500 frames/sec`.",
+              "(c) Output Bit Rate: `12,500 frames/sec * 33 bits/frame = 412,500 bps = 412.5 kbps` (notice 400k data + 12.5k framing!)."
+            ],
+            "answer": "`33 bits/frame`, `12,500 frames/s`, `412.5 kbps`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 3.2: Multiplexing (FDM/WDM/TDM), Spread Spectrum & Circuit vs Packet Switching",
+            "alt": "Pipeline comparing FDM/WDM parallel bands, Synchronous vs Statistical TDM framing, and Circuit vs Packet switching",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Multiplexing (FDM / WDM / TDM), Media &amp; Switching Architecture\">\n  <title>Multiplexing (FDM / WDM / TDM), Media &amp; Switching Architecture</title>\n  <desc>Architecture diagram of FDM/WDM spectrum splitting, Synchronous/Statistical TDM framing, Spread Spectrum, and Switching.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p3-mux_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p3-mux_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p3-mux_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Multiplexing (FDM / WDM / TDM), Media &amp; Switching Architecture</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Combining N Input Streams onto Shared Copper, Fiber, or Wireless Trunks</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 99–115</text>\n  \n  <rect x=\"18\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"36\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/>\n  <text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">1</text>\n  <text x=\"52\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">N Sources</text>\n  <text x=\"30\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Voice / Data / Video</text>\n  <rect x=\"28\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <text x=\"99\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#1e40af\">Inputs</text>\n  <line x1=\"182\" y1=\"134\" x2=\"194\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p3-mux_arr_b)\"/>\n  <rect x=\"198\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <circle cx=\"216\" cy=\"92\" r=\"10\" fill=\"#0d9488\"/>\n  <text x=\"216\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">2</text>\n  <text x=\"232\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#115e59\">MUX Combiner</text>\n  <text x=\"210\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">FDM / WDM / TDM</text>\n  <rect x=\"208\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"0.8\"/>\n  <text x=\"279\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#0f766e\">Encode</text>\n  <line x1=\"362\" y1=\"134\" x2=\"374\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p3-mux_arr_b)\"/>\n  <rect x=\"378\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <circle cx=\"396\" cy=\"92\" r=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"396\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">3</text>\n  <text x=\"412\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#4c1d95\">Shared Trunk</text>\n  <text x=\"390\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Fiber / Coax / Air</text>\n  <rect x=\"388\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"0.8\"/>\n  <text x=\"459\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#5b21b6\">Channel</text>\n  <line x1=\"542\" y1=\"134\" x2=\"554\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p3-mux_arr_b)\"/>\n  <rect x=\"558\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <circle cx=\"576\" cy=\"92\" r=\"10\" fill=\"#d97706\"/>\n  <text x=\"576\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">4</text>\n  <text x=\"592\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#92400e\">DEMUX Split</text>\n  <text x=\"570\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Filters / Sync Slot</text>\n  <rect x=\"568\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <text x=\"639\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#b45309\">Extract</text>\n  <line x1=\"722\" y1=\"134\" x2=\"734\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p3-mux_arr_b)\"/>\n  <rect x=\"738\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"756\" cy=\"92\" r=\"10\" fill=\"#059669\"/>\n  <text x=\"756\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">5</text>\n  <text x=\"772\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#065f46\">N Receivers</text>\n  <text x=\"750\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Restored Streams</text>\n  <rect x=\"748\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"0.8\"/>\n  <text x=\"819\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#047857\">Outputs</text>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#eff6ff\"/>\n  <text x=\"30\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1e3a8a\">FDM / WDM vs Sync &amp; Stat TDM</text>\n  <text x=\"30\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• FDM/WDM: Parallel freq bands or optical colors + guards.</text>\n  <text x=\"30\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Sync TDM: Equal fixed slots (empty if source idle).</text>\n  <text x=\"30\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Stat TDM: Sends only active slots + target ID tags.</text>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#ecfdf5\"/>\n  <text x=\"480\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#065f46\">Media &amp; Switching Tradeoffs</text>\n  <text x=\"480\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Fiber core &gt; cladding index -&gt; Total Internal Reflect.</text>\n  <text x=\"480\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Circuit Switch: Reserved path, Setup delay, No jitter.</text>\n  <text x=\"480\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Packet Switch: Statistical sharing (Datagram vs VC).</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Sync TDM frame rate = input unit rate + framing overhead; Fiber beats copper against EMI via Total Internal Reflection.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">MUX/DEMUX</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Shared Medium</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Switching</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "In FDM total bandwidth calculations, NEVER forget the **`(N - 1)` Guard Bands** sitting between `N` channels: `B_total = N * B_ch + (N - 1) * B_guard`!",
+            "commonMistake": "Writing `N * B_guard` instead of `(N - 1) * B_guard`, or omitting framing bits in TDM output bitrate!"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "term": "final",
+      "title": "Phase 4: ARP, Error Detection (Hamming/CRC) & Data Link Control",
+      "lectureRange": "Modules 116–168",
+      "foundation": {
+        "title": "Before You Start Phase 4",
+        "plainBase": "Physical cables always corrupt occasional bits, and fast senders easily drown slow receivers. Data-Link protocols wrap frames with **CRC** mathematical error locks and manage numbered sliding windows (**Go-Back-N / Selective Repeat ARQ**) so lost packets recover automatically.",
+        "prerequisiteTerms": [
+          {
+            "term": "Address Resolution Protocol (ARP)",
+            "meaning": "Broadcasts Layer-2 question \"Who has IP X?\" and caches the unicast MAC hardware reply."
+          },
+          {
+            "term": "Cyclic Redundancy Check (CRC)",
+            "meaning": "Modulo-2 polynomial remainder generator catching all single, double, and `<= r`-bit burst errors."
+          },
+          {
+            "term": "Automatic Repeat Request (ARQ)",
+            "meaning": "Windowed acknowledgment & retransmission protocols: Stop-and-Wait, Go-Back-N, Selective Repeat."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "topicId": "p4_t1",
+          "topicOrder": 1,
+          "heading": "ARP Resolution, Hamming Distance, Parity, CRC & Checksum",
+          "foundationNote": "Simple 1-bit **Parity** instantly fails if two noise flips happen inside the same byte (`1+1 = 0` mod 2!). **Cyclic Redundancy Check (`CRC`)** catches EVERY burst up to generator degree `r` using pure XOR division!",
+          "explanation": "Inside a LAN, hosts encapsulate IP packets inside Ethernet frames needing destination 48-bit MAC addresses via **Address Resolution Protocol (`ARP`)**: sender **broadcasts** an ARP Request (`FF:FF:FF:FF:FF:FF`), and the matching target **unicasts** back its MAC Reply. Across noisy links, **Single-Bit Errors** flip 1 bit while **Burst Errors** alter `2+` bits across span length `B`. Error coding adds redundant check bits analyzed by **Minimum Hamming Distance (`d_min`)**: guaranteeing detection of up to `s` errors requires **`d_min >= s + 1`**, while guaranteeing *correction* of `t` bits requires **`d_min >= 2t + 1`**!\n\nFour classic schemes appear on VU finals: (1) **Simple/2D Parity** (`d_min = 2`, misses even-count flips), (2) **Hamming Code** (`2^r >= m + r + 1`), (3) **Cyclic Redundancy Check (`CRC`)** (append `r = deg(G)` zeros to data, divide modulo-2 XOR by `G(x)`, transmit `Data + Remainder`; receiver rejects if non-zero **Syndrome**), and (4) **Internet Checksum** (`1s Complement` sum + bitwise invert; receiver sums all words checking for `0xFFFF / 0` complement).",
+          "termsUsed": [
+            {
+              "abbr": "ARP",
+              "full": "Address Resolution Protocol",
+              "plainMeaning": "LAN broadcast request / unicast reply protocol resolving Layer-3 IP into Layer-2 MAC."
+            },
+            {
+              "abbr": "CRC",
+              "full": "Cyclic Redundancy Check",
+              "plainMeaning": "Hardware-friendly modulo-2 XOR polynomial remainder error-detection trailer."
+            }
+          ],
+          "keyPoints": [
+            "ARP Request is always **Broadcast** (`FF:FF:FF:FF:FF:FF`); ARP Reply is always **Unicast**.",
+            "Hamming Distance bounds: Detect `s` bit errors -> **`d_min >= s + 1`**; Correct `t` bit errors -> **`d_min >= 2t + 1`**.",
+            "CRC appends `deg(G) = (len(divisor) - 1)` zeros before modulo-2 XOR division (no carries, no borrows!).",
+            "A CRC generator `G(x)` with `x^0` and `>= 2` terms catches 100% of single, double, odd-count errors, and burst errors `<= r` bits."
+          ],
+          "workedExample": {
+            "problem": "Given dataword `110101` and 4-bit CRC divisor `1011` (`deg = 3`), compute the exact transmitted **CRC Codeword**.",
+            "steps": [
+              "Divisor `1011` has degree `r = 4 - 1 = 3` -> append `3` zeros to dataword: `110101000`.",
+              "Perform Modulo-2 XOR long division by `1011`:\n  `1101` XOR `1011` = `0110` -> drop `0` -> `1100` XOR `1011` = `0111` -> drop `1` -> `1110` XOR `1011` = `0101` -> drop `0` -> `1010` XOR `1011` = `0001` -> drop `0,0` -> final 3-bit remainder = `010`? Wait carefully trace every drop!\nLet’s trace bit-by-bit cleanly: Dividend = `110101000`:\n  `1101 ^ 1011 = 0110`; bring down bit 4 (`0`) -> `1100`; `1100 ^ 1011 = 0111`; bring down bit 5 (`1`) -> `1111`; `1111 ^ 1011 = 0100`; bring down bit 6 (`0`) -> `1000`; `1000 ^ 1011 = 0011`; bring down bit 7 (`0`), bit 8 (`0`) -> `110` (only 3 bits left < 4!).",
+              "Remainder (3 bits) = **`110`**. Replace the 3 appended zeros -> Codeword = **`110101110`**."
+            ],
+            "answer": "CRC Remainder = `110`; Transmitted Codeword = `110101110`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 4.1: Hamming Distance bounds, CRC modulo-2 division & Checksum matrix",
+            "alt": "Comparison matrix for ARP, Hamming Distance bounds, CRC polynomial division, and 1s-Complement Checksum",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Error Detection &amp; Correction Strategies (Data-Link Layer)\">\n  <title>Error Detection &amp; Correction Strategies (Data-Link Layer)</title>\n  <desc>Comparison of ARP lookup, Hamming distance error bounds, Parity, CRC XOR division, and Checksum verification.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p4-crc_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p4-crc_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p4-crc_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Error Detection &amp; Correction Strategies (Data-Link Layer)</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Hamming Distance Proofs, CRC Modulo-2 &amp; 1s Complement Checksum</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 116–142</text>\n  <rect x=\"18\" y=\"74\" width=\"884\" height=\"28\" rx=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"28\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Mechanism</text>\n  <text x=\"232\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Core Rule / Formula</text>\n  <text x=\"538\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Detection / Protocol Scope</text>\n  <rect x=\"18\" y=\"106\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">ARP (IP -&gt; MAC)</text>\n  <text x=\"232\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Req = Broadcast; Rep = Unicast</text>\n  <text x=\"538\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Maps IPv4 to NIC MAC inside single subnet</text>\n  <rect x=\"18\" y=\"148\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Hamming d_min</text>\n  <text x=\"232\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Detect: s+1 | Correct: 2t+1</text>\n  <text x=\"538\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Codeword pair min differing bits sets power</text>\n  <rect x=\"18\" y=\"190\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Parity (1D/2D)</text>\n  <text x=\"232\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Even/Odd sum; d_min = 2</text>\n  <text x=\"538\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Detects odd errors; misses 2-bit burst flips</text>\n  <rect x=\"18\" y=\"232\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">CRC Polynomial</text>\n  <text x=\"232\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Append r zeros, XOR divide</text>\n  <text x=\"538\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Catches bursts &lt;= r bits in Ethernet/HDLC</text>\n  <rect x=\"18\" y=\"274\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">1s Checksum</text>\n  <text x=\"232\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Sum k-bit words + wrap carry</text>\n  <text x=\"538\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Complement sum; receiver expects all-1s valid</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Check d_min &gt;= 2t+1 for error correction; append (len(divisor)-1) zeros for CRC modulo-2 XOR division.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">ARP Lookup</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Hamming Bounds</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">CRC &amp; Checksum</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "If a question states `d_min = 5`, it can **detect up to `4` errors** (`5-1`) OR **correct up to `2` errors** (`floor((5-1)/2)`).",
+            "commonMistake": "Performing normal binary subtraction with borrows instead of bit-by-bit `XOR` during CRC division!"
+          }
+        },
+        {
+          "topicId": "p4_t2",
+          "topicOrder": 2,
+          "heading": "DLC Framing, Flow & Error Control (Stop-Wait, Go-Back-N, Selective Repeat)",
+          "foundationNote": "Why does **Go-Back-N ARQ** allow sequence window `2^m - 1`, whereas **Selective Repeat ARQ** shrinks max window strictly to `2^(m-1)`? Half the number line must stay reserved to distinguish brand-new frames from stale retransmissions!",
+          "explanation": "**Data Link Control (DLC)** frames bitstreams cleanly using Character/Byte Framing (**`ESC`** escape byte before `FLAG`/`ESC` inside data) or Bit-Oriented Framing (`HDLC`/`PPP` **`01111110`** flag using **Bit Stuffing**: whenever five consecutive `1`s appear in user payload, insert a `0`!).\n\nReliable **Flow & Error Control (`ARQ`)** spans three sliding-window protocols with `m`-bit sequence numbers (`0 .. 2^m - 1`): (1) **Stop-and-Wait ARQ** (`window = 1`; waits 1 full RTT per frame -> terrible utilization on high-BDP satellite/fiber links!), (2) **Go-Back-N ARQ** (Sender window **`<= 2^m - 1`**, Receiver window = **`1`** strictly in-order—one lost frame forces sender to retransmit that frame AND all subsequent sent frames, supporting cumulative ACKs & Piggybacking), and (3) **Selective Repeat ARQ** (Sender AND Receiver windows **`<= 2^(m-1)`**—receiver buffers out-of-order frames and sends `NAK` only for the specific missing frame!).",
+          "termsUsed": [
+            {
+              "abbr": "DLC",
+              "full": "Data Link Control",
+              "plainMeaning": "Sublayer handling framing, flow control, and error recovery across point-to-point/switched links."
+            },
+            {
+              "abbr": "ARQ",
+              "full": "Automatic Repeat Request",
+              "plainMeaning": "Feedback retransmission mechanisms (Stop-and-Wait, Go-Back-N, Selective Repeat)."
+            },
+            {
+              "abbr": "HDLC",
+              "full": "High-Level Data Link Control",
+              "plainMeaning": "Bit-oriented DLC framing standard using 01111110 flags and bit stuffing."
+            },
+            {
+              "abbr": "PPP",
+              "full": "Point-to-Point Protocol",
+              "plainMeaning": "Byte-oriented WAN link protocol carrying IP packets with LCP/NCP link negotiation."
+            }
+          ],
+          "keyPoints": [
+            "Bit Stuffing inserts `0` strictly after **5 consecutive `1`s** (`11111` -> `111110`), even if followed by `0`!",
+            "Stop-and-Wait efficiency collapses when `RTT >> Transmission Time` (`U = T_frame / (T_frame + 2*T_prop)`).",
+            "Sequence `m` bits limit: Go-Back-N `W_s <= 2^m - 1, W_r = 1`; Selective Repeat `W_s = W_r <= 2^(m-1)`.",
+            "Selective Repeat sends `NAK` once for the missing slot and buffers out-of-order frames at the receiver."
+          ],
+          "workedExample": {
+            "problem": "An `ARQ` link uses `m = 4` bit sequence numbers (`0..15`). State exact maximum Sender & Receiver window sizes under (a) Go-Back-N and (b) Selective Repeat, and apply Bit Stuffing to `01111110111110`.",
+            "steps": [
+              "(a) Go-Back-N (`m = 4`): `W_sender <= 2^4 - 1 = 15` frames; `W_receiver = 1` (strictly in-order).",
+              "(b) Selective Repeat (`m = 4`): `W_sender = W_receiver <= 2^(4-1) = 2^3 = 8` frames.",
+              "(c) Bit Stuffing `01111110111110`: Scan left-to-right; insert `0` right after every run of five `1`s -> `011111[0]1011111[0]0` -> `0111110101111100`."
+            ],
+            "answer": "GBN: Ws=15, Wr=1; SR: Ws=Wr=8; Stuffed = `0111110101111100`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 4.2: DLC Bit Stuffing and Stop-and-Wait / Go-Back-N / Selective Repeat ARQ",
+            "alt": "Pipeline showing DLC framing with Bit Stuffing and ARQ sliding window error recovery",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"Data Link Control (DLC) Framing &amp; ARQ Retransmission Flow\">\n  <title>Data Link Control (DLC) Framing &amp; ARQ Retransmission Flow</title>\n  <desc>Data-Link flow illustrating HDLC bit stuffing, sliding-window transmission, NAK/ACK feedback, and Stop-and-Wait vs GBN vs SR limits.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p4-arq_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p4-arq_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p4-arq_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">Data Link Control (DLC) Framing &amp; ARQ Retransmission Flow</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">HDLC/PPP Framing, Bit Stuffing &amp; Sliding-Window Error Recovery</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 143–168</text>\n  \n  <rect x=\"18\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"36\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/>\n  <text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">1</text>\n  <text x=\"52\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">Frame + Flag</text>\n  <text x=\"30\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Bit Stuff after 11111</text>\n  <rect x=\"28\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <text x=\"99\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#1e40af\">01111110</text>\n  <line x1=\"182\" y1=\"134\" x2=\"194\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p4-arq_arr_b)\"/>\n  <rect x=\"198\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <circle cx=\"216\" cy=\"92\" r=\"10\" fill=\"#0d9488\"/>\n  <text x=\"216\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">2</text>\n  <text x=\"232\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#115e59\">Window Send</text>\n  <text x=\"210\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Seq 0 .. 2^m - 1</text>\n  <rect x=\"208\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"0.8\"/>\n  <text x=\"279\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#0f766e\">Pipeline</text>\n  <line x1=\"362\" y1=\"134\" x2=\"374\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p4-arq_arr_b)\"/>\n  <rect x=\"378\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <circle cx=\"396\" cy=\"92\" r=\"10\" fill=\"#d97706\"/>\n  <text x=\"396\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">3</text>\n  <text x=\"412\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#92400e\">Frame Lost?</text>\n  <text x=\"390\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Timer / Syndrome Check</text>\n  <rect x=\"388\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <text x=\"459\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#b45309\">Detect</text>\n  <line x1=\"542\" y1=\"134\" x2=\"554\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p4-arq_arr_b)\"/>\n  <rect x=\"558\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <circle cx=\"576\" cy=\"92\" r=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"576\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">4</text>\n  <text x=\"592\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#4c1d95\">ACK / NAK</text>\n  <text x=\"570\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Piggybacked Feedback</text>\n  <rect x=\"568\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"0.8\"/>\n  <text x=\"639\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#5b21b6\">Control</text>\n  <line x1=\"722\" y1=\"134\" x2=\"734\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p4-arq_arr_b)\"/>\n  <rect x=\"738\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"756\" cy=\"92\" r=\"10\" fill=\"#059669\"/>\n  <text x=\"756\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">5</text>\n  <text x=\"772\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#065f46\">Re-Deliver</text>\n  <text x=\"750\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\"><tspan x=\"750\" dy=\"0\">GBN All vs SR</tspan><tspan x=\"750\" dy=\"13\">Selective</tspan></text>\n  <rect x=\"748\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"0.8\"/>\n  <text x=\"819\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#047857\">In-Order</text>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#eff6ff\"/>\n  <text x=\"30\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1e3a8a\">Three ARQ Window Limits (m bits)</text>\n  <text x=\"30\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Stop-and-Wait: Ws = 1, Wr = 1 (slow on long links).</text>\n  <text x=\"30\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Go-Back-N: Ws &lt;= 2^m - 1, Wr = 1 (discards later).</text>\n  <text x=\"30\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Selective Repeat: Ws = Wr &lt;= 2^(m-1) (buffers!).</text>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"1.2\"/>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#f0fdfa\"/>\n  <text x=\"480\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#115e59\">HDLC vs PPP Framing Tricks</text>\n  <text x=\"480\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Bit Stuffing: Injects 0 after 11111 (HDLC).</text>\n  <text x=\"480\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Byte Stuffing: Injects ESC before Flag/ESC (PPP).</text>\n  <text x=\"480\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• Piggybacking attaches ACKs onto reverse frames.</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">Keep Selective Repeat windows &lt;= 2^(m-1) (half sequence space) so fresh frames never collide with stale wraps.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Framing/Stuff</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Loss Detect</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Recovery</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Unstuffing removes the single `0` immediately following five `1`s—and notice `0111110` (flag mimic) becomes unambiguous from real `01111110` flags!",
+            "commonMistake": "Using `2^m` as Go-Back-N window (`16` instead of `15` for `m=4`)—remember `W=2^m` makes all-lost vs all-ACKed indistinguishable!"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "term": "final",
+      "title": "Phase 5: MAC Sublayer, Ethernet/STP, SONET, ATM & IEEE 802.11 WLAN",
+      "lectureRange": "Modules 169–220",
+      "foundation": {
+        "title": "Before You Start Phase 5",
+        "plainBase": "When ten computers share one copper wire or Wi-Fi frequency without bumping into each other, the **MAC Sublayer** coordinates who talks next—while wide-area optical backbones (**SONET**, **ATM**) and **FTTC** feed homes cleanly.",
+        "prerequisiteTerms": [
+          {
+            "term": "Pure vs Slotted ALOHA",
+            "meaning": "Random medium access yielding 18.4% max throughput (unsynchronized) vs 36.8% (synchronized slots)."
+          },
+          {
+            "term": "SONET & ATM",
+            "meaning": "Synchronous Optical Network (`STS-1 = 51.84 Mbps`) & fixed 53-byte Asynchronous Transfer Mode cells."
+          },
+          {
+            "term": "IEEE 802.11 Wireless LAN",
+            "meaning": "Wi-Fi MAC protocol solving Hidden Terminals via CSMA/CA `RTS/CTS` and `NAV` timers."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "topicId": "p5_t1",
+          "topicOrder": 1,
+          "heading": "MAC Protocols (ALOHA, CSMA/CD, CSMA/CA, CDMA) & Ethernet / STP",
+          "foundationNote": "Why MUST classic 10 Mbps Ethernet ban tiny 10-byte frames, forcing a **64-byte (`512-bit`) minimum frame**? So a sender is STILL transmitting when the farthest collision wave bounces back (`T_fr >= 2 * T_prop`)!",
+          "explanation": "The **Media Access Control (MAC)** sublayer regulates shared broadcast links via three families: (1) **Random Access** (`Pure ALOHA` vulnerable window `2*T_fr`, max throughput `18.4%`; `Slotted ALOHA` halving vulnerable time to `T_fr`, max `36.8%`; **`CSMA`** 1-persistent/non-persistent/p-persistent carrier sensing; Wired **`CSMA/CD`** requiring **`T_fr >= 2 * T_prop`** plus Jam + Binary Exponential Backoff; Wireless **`CSMA/CA`** avoiding Hidden Terminal crashes via `IFS` + **`RTS/CTS`** + **`NAV`** countdowns + ACKs), (2) **Controlled Access** (**Reservation**, **Polling**, **Token Passing**), and (3) **Channelization** (`FDMA`, `TDMA`, and **`CDMA`** multiplying orthogonal Walsh chip sequences `D_i · C_j = 0`).\n\nWired **Ethernet** scaled smoothly from `10 Mbps` shared coax -> switched **Fast Ethernet (`100 Mbps`)** -> **Gigabit (`1 Gbps`)** -> **`10 Gbps`**, eliminating collisions via Full-Duplex Switches while running **Spanning Tree Protocol (`STP`)** to prune redundant switch bridge loops cleanly.",
+          "termsUsed": [
+            {
+              "abbr": "ALOHA",
+              "full": "Additive Links Online Hawaii Area",
+              "plainMeaning": "Early random-access wireless protocol establishing 18.4% Pure and 36.8% Slotted throughput."
+            },
+            {
+              "abbr": "CSMA",
+              "full": "Carrier Sense Multiple Access",
+              "plainMeaning": "Listen-before-talk protocol extended into Ethernet CSMA/CD and Wi-Fi CSMA/CA."
+            },
+            {
+              "abbr": "CDMA",
+              "full": "Code-Division Multiple Access",
+              "plainMeaning": "Simultaneous multi-user channelization using orthogonal binary/bipolar chip sequences."
+            },
+            {
+              "abbr": "RTS",
+              "full": "Request to Send",
+              "plainMeaning": "Short Wi-Fi control frame announcing impending transmission duration to silence neighbors."
+            },
+            {
+              "abbr": "CTS",
+              "full": "Clear to Send",
+              "plainMeaning": "Access Point reply silencing Hidden Terminals around the receiver via NAV."
+            },
+            {
+              "abbr": "NAV",
+              "full": "Network Allocation Vector",
+              "plainMeaning": "Virtual carrier-sensing timer suppressing transmission during another station’s reserved medium time."
+            },
+            {
+              "abbr": "FDMA",
+              "full": "Frequency-Division Multiple Access",
+              "plainMeaning": "Channelization slicing bandwidth into dedicated user frequency channels."
+            },
+            {
+              "abbr": "TDMA",
+              "full": "Time-Division Multiple Access",
+              "plainMeaning": "Channelization assigning scheduled recurring transmit time slots per station."
+            },
+            {
+              "abbr": "LAN",
+              "full": "Local Area Network",
+              "plainMeaning": "Privately managed high-speed office/campus network operating switches and Ethernet MAC."
+            },
+            {
+              "abbr": "LLC",
+              "full": "Logical Link Control",
+              "plainMeaning": "Upper IEEE Data-Link sublayer above MAC framing diverse Network Layer protocols uniformly."
+            }
+          ],
+          "keyPoints": [
+            "Pure ALOHA = `18.4%` (`G = 0.5`); Slotted ALOHA = `36.8%` (`G = 1.0`); `CSMA/CD` minimum frame time **`T_fr >= 2 * T_prop`**.",
+            "Standard `10 Mbps` Ethernet requires `512 bits (64 bytes)` min frame size across max `2500 m` round-trip span.",
+            "CDMA inner product decoding: sum weighted transmitted signal `S · C_k` then divide by sequence length `N` (`+1 -> bit 1`, `-1 -> bit 0`, `0 -> silent`).",
+            "Bridges & L2 Switches run **Spanning Tree Protocol (STP)** blocking redundant loop ports to prevent infinite broadcast storms."
+          ],
+          "workedExample": {
+            "problem": "A `100 Mbps` CSMA/CD LAN spans `1 km` at propagation speed `2 * 10^8 m/s`. Calculate the strict minimum Frame Size in **bits** and **bytes** required to guarantee reliable collision detection.",
+            "steps": [
+              "Compute one-way Propagation Delay: `T_prop = Distance / Speed = 1,000 m / (2 * 10^8 m/s) = 5 * 10^-6 s = 5 us`.",
+              "Minimum frame transmission duration = `2 * T_prop = 10 * 10^-6 s = 10 us`.",
+              "Minimum Frame Size = `Bandwidth * (2 * T_prop) = 100 * 10^6 bps * 10 * 10^-6 s = 1,000 bits = 125 bytes`."
+            ],
+            "answer": "`1,000 bits` (`125 bytes`) minimum frame."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 5.1: MAC Protocols (ALOHA, CSMA/CD vs CA, CDMA) & Ethernet/STP comparison",
+            "alt": "Comparison matrix of Pure/Slotted ALOHA, CSMA/CD, CSMA/CA, CDMA, and Spanning Tree Protocol",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"MAC Sublayer Protocols &amp; CDMA / Ethernet Switch Matrix\">\n  <title>MAC Sublayer Protocols &amp; CDMA / Ethernet Switch Matrix</title>\n  <desc>Comparison matrix covering Pure/Slotted ALOHA, CSMA/CD min frame, CSMA/CA NAV/RTS, CDMA dot product, and STP.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p5-mac_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p5-mac_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p5-mac_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">MAC Sublayer Protocols &amp; CDMA / Ethernet Switch Matrix</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Random Access Efficiency, Collision Rules &amp; Orthogonal Coding</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 169–198</text>\n  <rect x=\"18\" y=\"74\" width=\"884\" height=\"28\" rx=\"6\" fill=\"#1e3a8a\"/>\n  <text x=\"28\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">MAC / Protocol</text>\n  <text x=\"232\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Key Rule / Efficiency</text>\n  <text x=\"538\" y=\"92\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#ffffff\">Primary Network Behavior</text>\n  <rect x=\"18\" y=\"106\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Pure vs Slotted</text>\n  <text x=\"232\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">18.4% (2*Tfr) vs 36.8% (Tfr)</text>\n  <text x=\"538\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Slotted halves collision window via sync</text>\n  <rect x=\"18\" y=\"148\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">CSMA/CD (Wired)</text>\n  <text x=\"232\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Min Frame &gt;= BW * 2 * T_prop</text>\n  <text x=\"538\" y=\"164\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Monitors wire while sending; exponential backoff</text>\n  <rect x=\"18\" y=\"190\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">CSMA/CA (Wi-Fi)</text>\n  <text x=\"232\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">DIFS + RTS/CTS + NAV + ACK</text>\n  <text x=\"538\" y=\"206\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Avoids Hidden Terminal clashes cleanly</text>\n  <rect x=\"18\" y=\"232\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">CDMA Orthogonal</text>\n  <text x=\"232\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Sum(S * C_k) / N = bit</text>\n  <text x=\"538\" y=\"248\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Users talk together sharing wide spectrum</text>\n  <rect x=\"18\" y=\"274\" width=\"884\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <text x=\"28\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1e3a8a\">Switched STP</text>\n  <text x=\"232\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Blocks redundant bridge ports</text>\n  <text x=\"538\" y=\"290\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" font-weight=\"400\" fill=\"#334155\">Stops infinite Ethernet L2 broadcast loops</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">CSMA/CD requires MinFrame &gt;= Bandwidth * 2 * T_prop; CSMA/CA relies on RTS/CTS + NAV + ACK.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Random Access</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Channelization</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Switch STP</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "In Wi-Fi CSMA/CA: **`SIFS`** (short wait for ACK/CTS) beats **`DIFS`** (longer wait before new data contention) so active replies never collide with fresh traffic!",
+            "commonMistake": "Forgetting the factor of **`2 * T_prop`** (round-trip!) when sizing minimum Ethernet frames."
+          }
+        },
+        {
+          "topicId": "p5_t2",
+          "topicOrder": 2,
+          "heading": "SONET Optical Framing, ATM 53-Byte Cells, IEEE 802.11 & FTTC",
+          "foundationNote": "Why did telecommunications engineers standardize **ATM** around tiny **53-byte fixed cells** (`5B header + 48B payload`) instead of variable 1500-byte packets? So voice packets never wait stuck behind a giant bulk file transfer!",
+          "explanation": "High-speed WANs and modern access backbones unify optical and wireless links: **Synchronous Optical Network (`SONET`)** defines optical carriers (`OC-1`..`OC-192`) matching electrical **Synchronous Transport Signals (`STS-1 = 51.84 Mbps`, `STS-3 = 155.52 Mbps`)**, transmitting strictly `8,000 frames/second` (`125 microseconds` per `9-row x 90-col = 810-byte` `STS-1` frame!). **Asynchronous Transfer Mode (`ATM`)** routes hardware-switched fixed **53-byte cells (`5-byte header + 48-byte payload`)** over virtual circuits (**`VPI/VCI`**) guaranteeing deterministic low-latency multimedia voice/video QoS.\n\n**IEEE `802.11` Wireless LAN (`WLAN`)** connects **Basic Service Sets (`BSS` / Access Point)** into multi-AP **Extended Service Sets (`ESS`)**, combating radio interference & Hidden/Exposed terminals via `CSMA/CA` + `RTS/CTS`. Finally, last-mile residential access evolved from **Digital Subscriber Line (`DSL` / `ADSL`)** asymmetric voice+data phone pairs and Cable hybrid-coax to **Fiber-to-the-Curb (`FTTC`)** / `FTTH`, delivering gigabit optical throughput right to street cabinets and homes.",
+          "termsUsed": [
+            {
+              "abbr": "SONET",
+              "full": "Synchronous Optical Network",
+              "plainMeaning": "Standardized TDM fiber backbone transmitting 8,000 STS frames/second (STS-1 = 51.84 Mbps)."
+            },
+            {
+              "abbr": "STS",
+              "full": "Synchronous Transport Signal",
+              "plainMeaning": "SONET electrical frame hierarchy (`STS-n = n * 51.84 Mbps`; e.g., STS-3 = 155.52 Mbps)."
+            },
+            {
+              "abbr": "ATM",
+              "full": "Asynchronous Transfer Mode",
+              "plainMeaning": "Cell-switched WAN switching uniform 53-byte cells (`5B header + 48B payload`) for voice/video QoS."
+            },
+            {
+              "abbr": "WLAN",
+              "full": "Wireless Local Area Network",
+              "plainMeaning": "IEEE 802.11 Wi-Fi architecture linking BSS Access Points across ESS campuses."
+            },
+            {
+              "abbr": "BSS",
+              "full": "Basic Service Set",
+              "plainMeaning": "Single Wi-Fi Access Point cell (or Ad-Hoc peer group) in IEEE 802.11."
+            },
+            {
+              "abbr": "ESS",
+              "full": "Extended Service Set",
+              "plainMeaning": "Two or more interconnected BSS cells forming one unified roaming Wi-Fi network."
+            },
+            {
+              "abbr": "WAN",
+              "full": "Wide Area Network",
+              "plainMeaning": "Regional or global carrier infrastructure powered by SONET rings, ATM, and routers."
+            },
+            {
+              "abbr": "DSL",
+              "full": "Digital Subscriber Line",
+              "plainMeaning": "Broadband reusing twisted-pair copper phone wires with higher upstream/downstream bands."
+            },
+            {
+              "abbr": "FTTC",
+              "full": "Fiber To The Curb",
+              "plainMeaning": "Hybrid access network running high-capacity optical fiber right to neighborhood street cabinets."
+            }
+          ],
+          "keyPoints": [
+            "SONET frame rate = exact **`8,000 frames/sec`** (`125 us/frame`); `STS-1 = 9 * 90 * 8 * 8,000 = 51.84 Mbps` (`OC-n = n * 51.84 Mbps`).",
+            "ATM fixed Cell = **`53 bytes`** (`5-byte header + 48-byte payload`), eliminating head-of-line voice jitter.",
+            "IEEE 802.11 builds BSS (1 AP) -> ESS (linked APs via Distribution System) using CSMA/CA.",
+            "FTTC brings optical fiber to neighborhood nodes, bridging the final short meters faster than pure DSL."
+          ],
+          "workedExample": {
+            "problem": "Verify mathematically why **SONET `STS-1`** (`9 rows x 90 columns` of bytes at `8,000 frames/s`) equals **`51.84 Mbps`**, and compute `STS-12` (`OC-12`) data rate.",
+            "steps": [
+              "Bytes per STS-1 frame = `9 rows * 90 cols = 810 bytes/frame` (`810 * 8 = 6,480 bits/frame`).",
+              "Multiply by SONET fixed frame rate `8,000 frames/s`: `6,480 * 8,000 = 51,840,000 bps = 51.84 Mbps`.",
+              "Multiply by 12 for `STS-12` / `OC-12`: `12 * 51.84 Mbps = 622.08 Mbps`."
+            ],
+            "answer": "`STS-1 = 51.84 Mbps` (`810B * 8b * 8000`); `STS-12 = 622.08 Mbps`."
+          },
+          "visual": {
+            "type": "svg",
+            "caption": "Figure 5.2: SONET STS framing, ATM 53-byte cells, IEEE 802.11 & FTTC access",
+            "alt": "Architecture pipeline comparing SONET STS frames, ATM 53-byte cells, 802.11 WLAN BSS/ESS, and FTTC broadband",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 420\" role=\"img\" aria-label=\"WAN Backbones &amp; Access Tech (SONET, ATM, WLAN 802.11, FTTC)\">\n  <title>WAN Backbones &amp; Access Tech (SONET, ATM, WLAN 802.11, FTTC)</title>\n  <desc>Architecture pipeline linking IEEE 802.11 WLAN and FTTC residential access into ATM 53-byte switches and SONET STS optical rings.</desc>\n  <defs>\n    <marker id=\"cs601-svg-p5-wan_arr_b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"cs601-svg-p5-wan_arr_e\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#059669\"/></marker>\n    <marker id=\"cs601-svg-p5-wan_arr_s\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,1 L7,4 L0,7 z\" fill=\"#475569\"/></marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"912\" height=\"412\" rx=\"16\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>\n  <rect x=\"14\" y=\"14\" width=\"892\" height=\"48\" rx=\"10\" fill=\"#0f172a\"/>\n  <text x=\"30\" y=\"34\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"14.5\" font-weight=\"700\" fill=\"#ffffff\">WAN Backbones &amp; Access Tech (SONET, ATM, WLAN 802.11, FTTC)</text>\n  <text x=\"30\" y=\"51\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.2\" fill=\"#cbd5e1\">Optical TDM Rings, 53-Byte QoS Cells &amp; Last-Mile Broadband</text>\n  <rect x=\"752\" y=\"24\" width=\"140\" height=\"26\" rx=\"13\" fill=\"#1e293b\" stroke=\"#60a5fa\" stroke-width=\"1\"/>\n  <text x=\"822\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#93c5fd\">MODULES 199–220</text>\n  \n  <rect x=\"18\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"36\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/>\n  <text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">1</text>\n  <text x=\"52\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">802.11 WLAN</text>\n  <text x=\"30\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">BSS -&gt; ESS Roaming</text>\n  <rect x=\"28\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <text x=\"99\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#1e40af\">Wi-Fi</text>\n  <line x1=\"182\" y1=\"134\" x2=\"194\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p5-wan_arr_b)\"/>\n  <rect x=\"198\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <circle cx=\"216\" cy=\"92\" r=\"10\" fill=\"#0d9488\"/>\n  <text x=\"216\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">2</text>\n  <text x=\"232\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#115e59\">Access Link</text>\n  <text x=\"210\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">ADSL / Cable / FTTC</text>\n  <rect x=\"208\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"0.8\"/>\n  <text x=\"279\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#0f766e\">Last Mile</text>\n  <line x1=\"362\" y1=\"134\" x2=\"374\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p5-wan_arr_b)\"/>\n  <rect x=\"378\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n  <circle cx=\"396\" cy=\"92\" r=\"10\" fill=\"#7c3aed\"/>\n  <text x=\"396\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">3</text>\n  <text x=\"412\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#4c1d95\">ATM Switch</text>\n  <text x=\"390\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">5B Header + 48B Data</text>\n  <rect x=\"388\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"0.8\"/>\n  <text x=\"459\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#5b21b6\">53B Cell</text>\n  <line x1=\"542\" y1=\"134\" x2=\"554\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p5-wan_arr_b)\"/>\n  <rect x=\"558\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <circle cx=\"576\" cy=\"92\" r=\"10\" fill=\"#d97706\"/>\n  <text x=\"576\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">4</text>\n  <text x=\"592\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#92400e\">SONET STS-n</text>\n  <text x=\"570\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">8000 Frames/s TDM</text>\n  <rect x=\"568\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <text x=\"639\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#b45309\">51.84M*n</text>\n  <line x1=\"722\" y1=\"134\" x2=\"734\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#cs601-svg-p5-wan_arr_b)\"/>\n  <rect x=\"738\" y=\"74\" width=\"162\" height=\"122\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"756\" cy=\"92\" r=\"10\" fill=\"#059669\"/>\n  <text x=\"756\" y=\"96\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#ffffff\">5</text>\n  <text x=\"772\" y=\"93\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.6\" font-weight=\"700\" fill=\"#065f46\">Core Routers</text>\n  <text x=\"750\" y=\"122\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.8\" font-weight=\"400\" fill=\"#334155\">Global IP Backbone</text>\n  <rect x=\"748\" y=\"172\" width=\"142\" height=\"18\" rx=\"4\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"0.8\"/>\n  <text x=\"819\" y=\"184\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"9.2\" font-weight=\"600\" fill=\"#047857\">L3 Core</text>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#f5f3ff\"/>\n  <text x=\"30\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#4c1d95\">SONET &amp; ATM Numbers to Memorize</text>\n  <text x=\"30\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• SONET: Always 8,000 frames/sec (125 us per frame).</text>\n  <text x=\"30\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• STS-1 = 51.84 Mbps; STS-3 = 155.52M; STS-12 = 622.08M.</text>\n  <text x=\"30\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• ATM Cell: Exactly 53 bytes (5B Header + 48B Payload).</text>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"1.2\"/>\n  <rect x=\"468\" y=\"208\" width=\"434\" height=\"24\" rx=\"8\" fill=\"#f0fdfa\"/>\n  <text x=\"480\" y=\"224\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#115e59\">WLAN 802.11 &amp; FTTC Last Mile</text>\n  <text x=\"480\" y=\"248\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• BSS = 1 AP group; ESS links multiple APs to one LAN.</text>\n  <text x=\"480\" y=\"265\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• ADSL splits copper phone pairs (faster downstream).</text>\n  <text x=\"480\" y=\"282\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"9.6\" fill=\"#334155\">• FTTC puts optical fiber right to neighborhood cabinets.</text>\n  <rect x=\"18\" y=\"328\" width=\"884\" height=\"50\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.1\"/>\n  <rect x=\"18\" y=\"328\" width=\"5\" height=\"50\" rx=\"2\" fill=\"#2563eb\"/>\n  <text x=\"34\" y=\"346\" font-family=\"IBM Plex Mono, Consolas, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\">KEY RULE &amp; FORMULA:</text>\n  <text x=\"34\" y=\"362\" text-anchor=\"start\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10.3\" font-weight=\"600\" fill=\"#1e293b\">SONET locks 8,000 frames/s (n * 51.84 Mbps); ATM locks 53-byte cells (5+48) for low-jitter real-time traffic.</text>\n  <line x1=\"20\" y1=\"385\" x2=\"900\" y2=\"385\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n  <rect x=\"36\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"53\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Wi-Fi/FTTC</text>\n  <rect x=\"251\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"268\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">ATM/SONET</text>\n  <rect x=\"466\" y=\"391\" width=\"11\" height=\"11\" rx=\"3\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"483\" y=\"400\" font-family=\"Plus Jakarta Sans, system-ui, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">Backbone</text>\n</svg>"
+          },
+          "examFocus": {
+            "testedRule": "Memorize exact `STS-1 = 51.84 Mbps`, `STS-3 = 155.52 Mbps`, `STS-12 = 622.08 Mbps`, and `ATM = 53 bytes` (`5 + 48`).",
+            "commonMistake": "Reversing ATM cell proportions (`48B header` instead of `5B header + 48B payload`)."
+          }
+        }
+      ]
+    }
+  ]
+}

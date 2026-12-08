@@ -1,0 +1,366 @@
+[
+  {
+    "term": "Accumulator High Byte",
+    "abbr": "AH",
+    "definition": "Upper 8-bit half (bits 15..8) of the 16-bit AX Accumulator register, frequently used for BIOS/DOS interrupt function codes and 8-bit DIV remainders.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Execution Unit",
+    "abbr": "EU",
+    "definition": "Half of the Intel 8088 processor containing the Arithmetic Logic Unit (ALU), general-purpose registers (AX–DX), pointer/index registers, and FLAGS register.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bus Interface Unit",
+    "abbr": "BIU",
+    "definition": "Half of the Intel 8088 processor containing the segment registers (CS, DS, SS, ES), Instruction Pointer (IP), instruction queue, and the 20-bit physical address adder.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Arithmetic Logic Unit",
+    "abbr": "ALU",
+    "definition": "Digital circuit inside the Execution Unit that performs integer arithmetic, comparisons, shifts, and bitwise logical operations while updating Status Flags.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Instruction Pointer",
+    "abbr": "IP",
+    "definition": "16-bit BIU offset register paired with the Code Segment (CS) pointing to the next instruction to fetch; modified only by jumps, calls, returns, or interrupts.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Program Segment Prefix",
+    "abbr": "PSP",
+    "definition": "256-byte (0000h–00FFh) DOS control header placed at the start of a loaded .COM program segment, placing the program entry point at offset 0x0100.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Netwide Assembler",
+    "abbr": "NASM",
+    "definition": "The x86 assembler used in CS401, characterized by destination-first syntax (MOV dst, src), explicit memory brackets [addr], and directives like db, dw, dd, GLOBAL, and EXTERN.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Effective Address",
+    "abbr": "EA",
+    "definition": "The 16-bit intra-segment memory offset computed from at most one base register (BX or BP), one index register (SI or DI), and an optional constant displacement.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Little-Endian Byte Order",
+    "abbr": "",
+    "definition": "Memory storage convention used by x86 processors where the Least Significant Byte (LSB) of a multi-byte value is stored at the lowest memory address.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Least Significant Byte",
+    "abbr": "LSB",
+    "definition": "The lowest-order 8 bits (bits 7..0) of a multi-byte integer, stored at the lowest address in Little-Endian memory.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Most Significant Byte",
+    "abbr": "MSB",
+    "definition": "The highest-order byte of a multi-byte integer (or Most Significant Bit in bit-level shifts), stored at the highest byte address in Little-Endian format.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Segment Aliasing",
+    "abbr": "",
+    "definition": "Property of 8088 segmented memory whereby multiple Segment:Offset pairs (such as 1234h:0056h and 1239h:0006h) resolve to the exact same 20-bit physical address because segments overlap every 16-byte paragraph.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "FLAGS Register",
+    "abbr": "",
+    "definition": "16-bit 8088 register holding six independent Status Flags (CF, PF, AF, ZF, SF, OF) updated by ALU instructions and three Control Flags (TF, IF, DF).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Carry Flag",
+    "abbr": "CF",
+    "definition": "Bit 0 of FLAGS; set to 1 when an unsigned addition carries out of the MSB or an unsigned subtraction borrows, or receives bits shifted out by shift/rotate instructions.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Zero Flag",
+    "abbr": "ZF",
+    "definition": "Bit 6 of FLAGS; set to 1 whenever an arithmetic, comparison, or logical result equals zero.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sign Flag",
+    "abbr": "SF",
+    "definition": "Bit 7 of FLAGS; mirrors the Most Significant Bit of the result (1 indicates negative in two's-complement arithmetic).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Overflow Flag",
+    "abbr": "OF",
+    "definition": "Bit 11 of FLAGS; set to 1 when a signed two's-complement arithmetic result exceeds the representable signed range.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Parity Flag",
+    "abbr": "PF",
+    "definition": "Bit 2 of FLAGS; set to 1 when the low 8 bits of an ALU result contain an even number of 1-bits.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Auxiliary Carry Flag",
+    "abbr": "AF",
+    "definition": "Bit 4 of FLAGS; indicates a carry out of bit 3 into bit 4, used in Binary Coded Decimal (BCD) arithmetic adjustments.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Binary Coded Decimal",
+    "abbr": "BCD",
+    "definition": "Numeric representation encoding each decimal digit (0–9) in a separate 4-bit nibble.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Trap Flag",
+    "abbr": "TF",
+    "definition": "Bit 8 of FLAGS (Control Flag); when set to 1, causes the CPU to generate single-step Interrupt 1 after executing each instruction.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Interrupt Flag",
+    "abbr": "IF",
+    "definition": "Bit 9 of FLAGS (Control Flag); enables maskable hardware interrupts when set via STI and disables them when cleared via CLI.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Direction Flag",
+    "abbr": "DF",
+    "definition": "Bit 10 of FLAGS (Control Flag); cleared by CLD so string instructions auto-increment SI/DI, or set by STD so SI/DI auto-decrement.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bit Masking",
+    "abbr": "",
+    "definition": "Using bitwise AND (with 0s to clear), OR (with 1s to set), XOR (with 1s to toggle), or TEST (to inspect without modifying) on selected bit positions.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Arithmetic Right Shift",
+    "abbr": "SAR",
+    "definition": "Right-shift instruction that preserves the sign bit (MSB) by replicating it on the left while shifting bits toward CF, dividing signed numbers by powers of 2.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Add with Carry",
+    "abbr": "ADC",
+    "definition": "Three-operand addition instruction (dst = dst + src + CF) used to propagate carries into higher words during multi-precision arithmetic.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Subtract with Borrow",
+    "abbr": "SBB",
+    "definition": "Three-operand subtraction instruction (dst = dst - src - CF) used to propagate borrows across multi-word integers.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Last-In First-Out",
+    "abbr": "LIFO",
+    "definition": "Queueing discipline of the 8088 stack (SS:SP) where the most recently pushed word is always the first word popped.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Stack Pointer",
+    "abbr": "SP",
+    "definition": "16-bit offset register paired with Stack Segment (SS) pointing to the current top word of the downward-growing stack.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Base Pointer",
+    "abbr": "BP",
+    "definition": "16-bit register defaulting to SS that anchors subroutine stack frames so parameters ([BP+4], [BP+6]) and local variables ([BP-2]) stay at constant offsets.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Interrupt Vector Table",
+    "abbr": "IVT",
+    "definition": "The first 1,024 bytes (1 KB) of real-mode memory (0000:0000–0000:03FF) storing 256 4-byte far pointers (Offset at n*4, Segment at n*4+2) to interrupt handlers.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Interrupt Service Routine",
+    "abbr": "ISR",
+    "definition": "Procedure executed when a software or hardware interrupt occurs; preserves registers, services the event, and finishes with IRET.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Non-Maskable Interrupt",
+    "abbr": "NMI",
+    "definition": "High-priority hardware interrupt routed to INT 2 that cannot be ignored by clearing the Interrupt Flag (CLI).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Terminate and Stay Resident",
+    "abbr": "TSR",
+    "definition": "DOS program that returns control to the shell via INT 21h AH=31h (or INT 27h) while keeping its hooked ISR code resident in memory.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Video Graphics Array",
+    "abbr": "VGA",
+    "definition": "PC display standard mapping 80x25 color text mode to 4,000 bytes at segment 0xB800:0000 with 2 bytes per character cell.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "American Standard Code for Information Interchange",
+    "abbr": "ASCII",
+    "definition": "Character encoding standard whose 8-bit code occupies the even (low) byte of every VGA text-mode word cell.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Basic Input/Output System",
+    "abbr": "BIOS",
+    "definition": "Firmware stored in ROM providing raw low-level hardware services such as INT 10h (video), INT 13h (raw disk), and INT 14h (serial port).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Programmable Interrupt Controller",
+    "abbr": "PIC",
+    "definition": "Intel 8259 chip funneling 8 prioritized hardware IRQ inputs (IRQ 0–IRQ 7) to one CPU interrupt pin, controlled via I/O ports 0x20 and 0x21.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Interrupt Request",
+    "abbr": "IRQ",
+    "definition": "Hardware interrupt line connected to the 8259 PIC (e.g., IRQ 0 Timer, IRQ 1 Keyboard, IRQ 3 COM2, IRQ 4 COM1, IRQ 6 Floppy).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "End of Interrupt",
+    "abbr": "EOI",
+    "definition": "Command byte 0x20 sent to 8259 PIC port 0x20 at the end of a hardware ISR to signal completion and allow subsequent interrupts.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Programmable Interval Timer",
+    "abbr": "PIT",
+    "definition": "8253/8254 timer chip wired to IRQ 0 (default ~55 ms interval / 18.2 Hz) and programmable via I/O port 0x40.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Process Control Block",
+    "abbr": "PCB",
+    "definition": "Data record storing a thread's complete register context (AX–DI, CS, IP, FLAGS, SS, SP) in a linked list for preemptive multitasking.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Global Descriptor Table",
+    "abbr": "GDT",
+    "definition": "Protected-mode memory table holding 8-byte Segment Descriptors (selected when Selector Table Indicator TI = 0) whose address is stored in GDTR.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Interrupt Descriptor Table",
+    "abbr": "IDT",
+    "definition": "Protected-mode table of interrupt gate descriptors replacing the real-mode IVT; its base physical address is held in IDTR.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Video Electronics Standards Association",
+    "abbr": "VESA",
+    "definition": "Standards organization defining VESA BIOS Extensions (VBE 2.0) for high-resolution graphics modes, linear frame buffers, and 16-bit 5:6:5 RGB color.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Reduced Instruction Set Computer",
+    "abbr": "RISC",
+    "definition": "Processor architecture family (illustrated in CS401 by Sun SPARC) emphasizing uniform instruction lengths, load/store memory access, and large register sets.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Carrier Detect / Clear To Send / Data Set Ready",
+    "abbr": "CD",
+    "definition": "RS-232 serial modem status signals on a 9-pin DB-9 connector: CD on pin 1, RD on pin 2, TD on pin 3, Signal Ground on pin 5, DSR on pin 6, CTS on pin 8, RI on pin 9.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Received Data / Transmitted Data",
+    "abbr": "RD",
+    "definition": "Serial communication data lines on a 9-pin DB-9 connector assigned to pin 2 (RD) and pin 3 (TD).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Transmitted Data",
+    "abbr": "TD",
+    "definition": "Serial port transmit line assigned to pin 3 on a 9-pin DB-9 connector.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Clear To Send",
+    "abbr": "CTS",
+    "definition": "Hardware flow-control signal assigned to pin 8 on a 9-pin DB-9 serial connector.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Data Set Ready",
+    "abbr": "DSR",
+    "definition": "Serial handshake signal assigned to pin 6 on a 9-pin DB-9 serial connector.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Ring Indicator",
+    "abbr": "RI",
+    "definition": "Modem ring-detection signal assigned to pin 9 on a 9-pin DB-9 serial connector.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

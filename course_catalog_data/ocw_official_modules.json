@@ -825,5 +825,70 @@
       "CS601_Topic009",
       "CS601_Topic010"
     ]
+  },
+  "CS411": {
+    "code": "CS411",
+    "ocw_url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411",
+    "title": "Visual Programming",
+    "credit_hours": "3",
+    "prerequisites": "CS201",
+    "instructor": "Dr. Junaid Haroon Siddiqui Ph.D The University of Texas",
+    "official_contents": [
+      "1 Introduction & Administrivia 2 Introduction to Events 3 Event-Driven Programming 4 Introduction to C# 5 Basic C# Language Constructs 6 Object Oriented Programming in C# 7 Properties, Interfaces, and Indexers 8 Delegates, C# Events, Exception Handling 9 Attributes, Enums, Operator Overloading 10 Reading and Writing XML 11 Working with Files and Directories 12 Introduction to WPF and XAML 13 Property Elements, Type Converters, Markup Extensions 14 XAML and Procedural Code 15 Logical and Visual Tree 16 Dependency Properties 17 Attached Properties and Element Display 18 Transforms and Panels 19 Grid Panel 20 Content Overflow 21 Panel Composition 22 Input Events 23 Touch Manipulation Events 24 WPF Commands 25 Deploying & Installing 26 Navigation-Base Apps 27 XAML Browser Apps 28 Resources 29 Data Binding 30 Collection View 31 Hierarchical Data Template 32 Introduction to Threads 33 Tasks & Continuations 34 Asynchronous Functions 35 Parallel Programs 36 Concurrent Collections 37 Introduction to HTML, CSS, and JavaScript 38 DOM and The jQuery Library 39 jQuery Events 40 AJAX Programming in JavaScript 41 Introduction to Objective-C 42 iOS mobile Programming 43 Delegates and CoreLocation Framework 44 Touch Events 45 Blocks and Grand Central Dispatch 46 Pre-assessment"
+    ],
+    "video_module_count": 45
+  },
+  "CS501": {
+    "code": "CS501",
+    "ocw_url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS501",
+    "title": "Advance Computer Architecture",
+    "credit_hours": "3",
+    "prerequisites": "CS401",
+    "instructor": "Dr. Noor. M. Sheikh PhD Electrical Engineering University of Engineering and Technology (UET), Lahore",
+    "official_contents": [
+      "Introduction Instruction Set Architecture Measurement of performance and Introduction to SRC Processor ISA and Instruction Formats Reverse assembly and Description of SRC in RTL RTL Using Digital Logic Circuits Design Process for ISA of FALCON-A ISA of FALCON-A (contd..) Description of FALCON-A and EAGLE using RTL FALCON-E and ISA Comparison CISC and RISC Architectures CPU Design Structural RTL Description of the FALCON-A External FALCON-A CPU Logic Design and Control Signals Generation in SRC Control Unit Design Machine Reset and Machine Exceptions Pipelining Pipelined SRC Hazards in Pipelining Data forwarding and Instruction Level Parallelism Micro Programming I/O Subsystems Designing Parallel Input and Output Ports Input Output Interface Programmed I/O Interrupt Driven I/O Interrupt Hardware and Software FALSIM Interrupt Priority and Nested Interrupts Direct Memory Access (DMA) Magnetic Disk Drives Error Control and RAID Number Systems and Radix Conversion Multiplication and Division of Integers Floating-Point Arithmetic Components of Memory Systems Memory Modules The Cache Virtual Memory Numerical Examples of DRAM and Cache Performance of I/O Subsystems Networks Communication Medium and Network Topologies"
+    ],
+    "video_module_count": 45
+  },
+  "ISL202": {
+    "code": "ISL202",
+    "ocw_url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202",
+    "title": "Islamic Studies",
+    "credit_hours": "2",
+    "prerequisites": "N/A",
+    "instructor": "VU Department of Islamic Studies",
+    "official_contents": [
+      "Lecture 01: Introduction to Islam & Fundamentals of Faith (Iman)",
+      "Lecture 02: Articles of Faith — Tawheed (Oneness of Allah) & Its Impact",
+      "Lecture 03: Faith in Angels (Malaika) & Divine Scriptures (Kutub)",
+      "Lecture 04: Faith in Prophets (Risalat) & Finality of Prophethood (Khatm-e-Nubuwwat)",
+      "Lecture 05: Faith in the Hereafter (Akhirah) & Divine Decree (Taqdeer)",
+      "Lecture 06: Taqwa (God-Consciousness) & Sincerity (Ikhlas vs Riya)",
+      "Lecture 07: Obedience to Allah, Obedience to the Prophet (PBUH) & Executive Authority",
+      "Lecture 08: Worship (Ibadat) — Concept, Philosophy & Spiritual Impact",
+      "Lecture 09: Salah (Prayer) & Sawm (Fasting) — Rules, Social & Spiritual Benefits",
+      "Lecture 10: Zakah (Obligatory Charity) — Nisab, Eight Recipients (Masarif) & Economic Role",
+      "Lecture 11: Hajj (Pilgrimage) — Rites, Universal Unity & Moral Lessons",
+      "Lecture 12: Sciences of the Holy Quran — Wahi (Revelation), Makki & Madani Surahs",
+      "Lecture 13: Compilation, Preservation & Prominent Themes of the Holy Quran",
+      "Lecture 14: Hadith & Sunnah — Literal/Technical Definitions & Legislative Authority",
+      "Lecture 15: Historical Compilation & Preservation of Hadith (Sihah Sittah)",
+      "Lecture 16: Hadith Classification (Sahih, Hasan, Daif, Mutawatir, Ahad) & Asma-ur-Rijal",
+      "Lecture 17: Introduction to Islamic Jurisprudence (Fiqh) & Its Four Sources (Quran, Sunnah, Ijma, Qiyas)",
+      "Lecture 18: Knowledge (Ilm) in Islam & Muslim Contributions to Science & Civilization",
+      "Lecture 19: Morality of the Holy Prophet (PBUH) — Uswa-e-Hasana",
+      "Lecture 20: Makki Period of Seerah — Call to Islam, Persecution, Taif, Miraj & Migration",
+      "Lecture 21: Madani Period of Seerah — Charter of Madinah, Mawakhat, Badr, Uhud & Trench",
+      "Lecture 22: Treaty of Hudaybiyyah, Conquest of Makkah & Farewell Sermon (Khutba Hajjat-ul-Wida)",
+      "Lecture 23: Islamic Social System — Family, Status of Women & Rights of Parents",
+      "Lecture 24: Islamic Brotherhood (Ukhuwwah), Rights of Neighbors & Manners of Speech",
+      "Lecture 25: Honesty (Amanah), Fulfillment of Covenants, Patience (Sabr) & Forgiveness (Afw)",
+      "Lecture 26: Human Rights in Islam & Justice (Adl) Without Discrimination",
+      "Lecture 27: Islamic Political System — Sovereignty of Allah, Shura & Rulers' Accountability",
+      "Lecture 28: Islamic Economic System — Halal Earning, Prohibition of Riba & Wealth Circulation",
+      "Lecture 29: Khulafa-e-Rashideen — Hazrat Abu Bakr (RA) & Hazrat Umar (RA)",
+      "Lecture 30: Khulafa-e-Rashideen — Hazrat Usman (RA) & Hazrat Ali (RA)"
+    ],
+    "video_module_count": 30
   }
 }

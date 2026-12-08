@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302",
+  "handouts": [
+    {
+      "title": "VU Official CS302 Handouts (Lectures 1–42, Dr. Waseem Ikram)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–8",
+      "title": "Number Systems, 2s Complement, Gray/BCD, Logic Families & K-Maps",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302"
+    },
+    {
+      "range": "Lectures 9–22",
+      "title": "BCD Adder, 74XX138 Decoder, MUX Realization, PAL/GAL16V8, Flip-Flops & 555 Timer",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302"
+    },
+    {
+      "range": "Lectures 23–35",
+      "title": "Ripple vs Synchronous Counters, Mod-N Design, Shift Registers, Ring/Johnson & FSMs",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302"
+    },
+    {
+      "range": "Lectures 36–42",
+      "title": "SRAM/DRAM/FLASH, Address Decoding Expansion, FPGAs, R-2R DAC & Flash/SAR ADC",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS302"
+    }
+  ],
+  "pastPapersNote": "Aligned with Dr. Waseem Ikram CS302 Digital Logic Design lectures (Floyd alignment) with worked K-Map, BCD +6, MUX folding, 555 Timer, Mod-10, Memory Expansion, and SAR ADC numericals."
+}

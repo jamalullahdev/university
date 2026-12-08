@@ -1,0 +1,25 @@
+{
+  "code": "PAK301",
+  "title": "Pakistan Studies",
+  "shortTitle": "Pakistan Studies",
+  "track": "allied",
+  "credits": 2,
+  "instructor": "Dr. Hassan Askari Rizvi (Ph.D., University of Pennsylvania)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=PAK301",
+  "overview": "Complete Midterm and Final Term preparation for Virtual University PAK301 (Pakistan Studies), covering the Ideology of Pakistan and Two-Nation Theory, Sir Syed Ahmad Khan and the Aligarh Movement, Muslim political mobilization (1857-1947), early state challenges and the Objectives Resolution (1949), constitutional evolution (1956, 1962, and 1973), post-independence political history (1947-2003), physical geography, agriculture, industry, education, China-Pakistan Economic Corridor (CPEC), and Pakistan's foreign policy.",
+  "midtermLectures": "Lectures 1-16",
+  "finalLectures": "Lectures 17-30",
+  "sampleMcq": {
+    "q": "Why did Quaid-e-Azam Muhammad Ali Jinnah describe the August 1928 Nehru Report as \"the parting of the ways\" between the Indian National Congress (INC) and the All-India Muslim League (AIML)?",
+    "o": [
+      "It rejected Separate Electorates, refused one-third Muslim seats in the Central Legislature, and proposed a strong unitary center",
+      "It accepted the division of British India into two sovereign Muslim and Hindu states immediately",
+      "It recommended abolishing provincial assemblies across Punjab, Bengal, Sindh, and Balochistan",
+      "It transferred all British Crown defence powers directly to the Ottoman Caliphate"
+    ],
+    "a": 0,
+    "e": "The Nehru Report (1928), chaired by Motilal Nehru, reversed the 1916 Lucknow Pact guarantees by abolishing Separate Electorates and denying one-third central Muslim representation, prompting Jinnah to issue his Fourteen Points in March 1929.",
+    "term": "midterm",
+    "topic": "Muslim Political Awakening (1857-1929)"
+  }
+}

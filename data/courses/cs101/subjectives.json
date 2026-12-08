@@ -1,0 +1,545 @@
+[
+  {
+    "id": "cs101-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "2s Complement & Overflow Detection",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Convert `-19` and `+11` into 6-bit Two’s Complement, add them binary bit-by-bit, and verify whether signed overflow occurred.",
+    "formulaOrRule": "k-bit 2s Complement range = [-2^(k-1), +2^(k-1)-1]. For 6 bits: [-32, +31]. Negate by flipping all bits and adding 1.",
+    "steps": [
+      "Step 1 (Encode +19 -> -19): +19 in 6-bit binary is 010011 (16+2+1). Invert bits -> 101100. Add 1 -> 101101 (-32 + 8 + 4 + 1 = -19).",
+      "Step 2 (Encode +11): +11 in 6-bit binary is 001011 (8+2+1).",
+      "Step 3 (Binary Addition): 101101 + 001011 = 111000 (carry out = 0; carries into bits 0..5 yield 111000).",
+      "Step 4 (Decode & Overflow Check): Sign bit = 1 (negative). Invert 111000 -> 000111, add 1 -> 001000 (+8), so result is -8 (-19 + 11 = -8). Since operands have opposite signs (-19 and +11), signed overflow is mathematically impossible."
+    ],
+    "finalAnswer": "-19 = 101101, +11 = 001011, Sum = 111000 (-8 decimal); No signed overflow.",
+    "examTip": "Always state the k-bit signed range [-32, +31] first; adding opposite-sign numbers never overflows!"
+  },
+  {
+    "id": "cs101-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Hexadecimal & Binary Conversion",
+    "topicOrder": 2,
+    "marks": 3,
+    "questionType": "numerical",
+    "q": "Convert hexadecimal `0x7A9E` into exact 16-bit binary, and explain why Hexadecimal is preferred over raw binary in memory dumps.",
+    "formulaOrRule": "1 Hex digit = 4 binary bits (Nibble): A=1010, B=1011, C=1100, D=1101, E=1110, F=1111.",
+    "steps": [
+      "Step 1 (Map each hex digit to 4 bits): 7 -> 0111, A (10) -> 1010, 9 -> 1001, E (14) -> 1110.",
+      "Step 2 (Concatenate nibbles): 0111 1010 1001 1110 (16 bits = 2 Bytes).",
+      "Step 3 (Human Readability Reason): Writing 16 bits cleanly as 4 Hex symbols cuts string length by 4x without base-10 division/remainder arithmetic."
+    ],
+    "finalAnswer": "0x7A9E = 0111_1010_1001_1110_2; preferred because 4:1 grouping eliminates reading errors across long addresses.",
+    "examTip": "Never drop leading zeros inside a nibble—write 7 as 0111, not 111!"
+  },
+  {
+    "id": "cs101-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CS101 8-Bit Floating-Point Encoding",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Encode decimal `+2.75` into CS101 8-bit Floating-Point format (`1` Sign bit, `3` Excess-4 Exponent bits, `4` Mantissa bits `0.xxxx`), and check for truncation error.",
+    "formulaOrRule": "Excess-4 Exponent = true_exp + 4; normalized Mantissa = 0.1xxx_2 (first bit after point must be 1 for nonzero normalized values).",
+    "steps": [
+      "Step 1 (Convert to binary): 2 = 10_2, 0.75 = 0.5 + 0.25 = .11_2 -> +2.75 = +10.11_2.",
+      "Step 2 (Normalize to 0.1xxx * 2^e): Shift binary point left 2 places -> +0.1011_2 * 2^2 (Sign = 0, true exponent e = +2).",
+      "Step 3 (Encode Excess-4 Exponent & 4-bit Mantissa): Biased exponent = 2 + 4 = 6 = 110_2. Mantissa bits = 1011 (all 4 fit cleanly!).",
+      "Step 4 (Assemble Byte & Truncation Check): 0 110 1011. Zero bits were dropped past bit 4, so round-off/truncation error = 0."
+    ],
+    "finalAnswer": "0 110 1011 (exact representation, 0 truncation error).",
+    "examTip": "Always verify CS101 format keeps Mantissa as 0.1xxx rather than IEEE-754 implicit 1.xxx!"
+  },
+  {
+    "id": "cs101-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Boolean Gates & Half-Adder Logic",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Draw the logic/truth-table behavior of `XOR` vs inclusive `OR` and explain how `XOR` + `AND` build a 1-bit Half-Adder.",
+    "formulaOrRule": "Sum bit S = A XOR B (1 when inputs differ); Carry bit C = A AND B (1 only when A=1 and B=1).",
+    "steps": [
+      "Step 1 (Compare Truth Tables): For inputs (0,0)->0, (0,1)->1, (1,0)->1 both agree; at (1,1), inclusive OR outputs 1 whereas XOR (Exclusive OR) outputs 0.",
+      "Step 2 (Binary 1+1 Arithmetic): Adding 1 + 1 in base-2 gives 10_2 -> Sum bit = 0, Carry bit = 1.",
+      "Step 3 (Gate Mapping): Feeding A and B into an XOR gate yields the exact Sum bit S (0 for 1+1), while feeding A and B into an AND gate yields Carry bit C (1 for 1+1)."
+    ],
+    "finalAnswer": "XOR handles Sum (differs -> 1, 1+1 -> 0) and AND generates Carry (1+1 -> 1), forming a complete Half-Adder.",
+    "examTip": "Writing the 4-row Truth Table immediately secures full marks on gate comparison questions."
+  },
+  {
+    "id": "cs101-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Lossless vs Lossy Compression",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Compress the string `\"AAAAABBBCCDDDD\"` using Run-Length Encoding (RLE), classify whether RLE is Lossless or Lossy, and explain why JPEG cannot be used for executable `.exe` files.",
+    "formulaOrRule": "Run-Length Encoding replaces k consecutive identical symbols with (count, symbol); Lossless guarantees exact bit-for-bit decompression.",
+    "steps": [
+      "Step 1 (Apply Run-Length Encoding): Count consecutive runs in \"AAAAABBBCCDDDD\" -> 5A, 3B, 2C, 4D (e.g., 5A3B2C4D: 8 chars vs 14 chars).",
+      "Step 2 (Classify RLE): RLE is strictly Lossless because expanding 5A3B2C4D reconstructs the exact original 14-character sequence without losing a single bit.",
+      "Step 3 (Why JPEG Fails for Programs): JPEG uses Lossy perceptual compression that permanently discards high-frequency details human eyes ignore; altering even 1 bit in CPU machine opcodes or bank numbers corrupts execution."
+    ],
+    "finalAnswer": "Compressed = 5A3B2C4D (14->8 chars); RLE is Lossless; JPEG is Lossy and corrupts binary/text integrity.",
+    "examTip": "Name Huffman Coding & Lempel-Ziv (ZIP) alongside RLE as Lossless, and JPEG/MP3 as Lossy."
+  },
+  {
+    "id": "cs101-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "HDD Latency vs SSD & Memory Hierarchy",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Random Access Memory (RAM), Magnetic Hard Disk (HDD), and Solid-State Drive (SSD) across volatility, physical latency components, and role in computing.",
+    "formulaOrRule": "Total HDD Access = Seek Time (radial track move) + Rotational Latency (sector spin) + Transfer Time.",
+    "steps": [
+      "Step 1 (RAM Characteristics): Electronic Volatile memory giving nanosecond O(1) random access while powered, holding the active OS kernel and running program instructions/variables.",
+      "Step 2 (HDD Mechanical Bottleneck): Non-volatile magnetic platters require physical read/write arm movement (Seek Time) plus platter spin (Rotational Delay) in milliseconds.",
+      "Step 3 (SSD Flash Advantage): Non-volatile semiconductor Flash memory removes moving arms and platters completely, delivering microsecond access and high shock resistance."
+    ],
+    "finalAnswer": "RAM = fast volatile working memory; HDD = slow mechanical millisecond bulk storage; SSD = fast electronic non-volatile Flash storage.",
+    "examTip": "Define Seek Time vs Rotational Latency separately—VU graders check that distinction!"
+  },
+  {
+    "id": "cs101-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CPU Machine Cycle Trace",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Trace one complete CPU Machine Cycle (`Fetch -> Decode -> Execute`) showing exact roles of the Program Counter (`PC`), Instruction Register (`IR`), Control Unit, and Arithmetic Logic Unit (`ALU`).",
+    "formulaOrRule": "Machine Cycle: 1) Fetch Mem[PC] -> IR & increment PC; 2) Decode opcode in Control Unit; 3) Execute in ALU/Registers/Memory.",
+    "steps": [
+      "Step 1 (Fetch Phase): The Control Unit places the memory address stored inside the Program Counter (PC) onto the address bus, copies that instruction from Main Memory (RAM) into the Instruction Register (IR), and automatically advances PC to point to the next instruction.",
+      "Step 2 (Decode Phase): Control Unit circuitry inspects the opcode and operand fields inside the Instruction Register (IR) to determine which operation (e.g., LOAD, ADD, STORE) and registers are required.",
+      "Step 3 (Execute Phase): The Control Unit activates data paths so the Arithmetic Logic Unit (ALU) or Load/Store unit performs the decoded action (for example, adding R1 + R2 and writing R3)."
+    ],
+    "finalAnswer": "Fetch (RAM[PC]->IR, PC++), Decode (Control Unit decodes IR opcode), Execute (ALU/Memory carries out action).",
+    "examTip": "Explicitly mention PC incrementing BEFORE Execute finishes, and explain JUMP overwriting PC!"
+  },
+  {
+    "id": "cs101-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Programmed I/O vs Direct Memory Access (DMA)",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Why does copying a 500 MB video from disk using Programmed I/O stall the CPU, and how do Interrupts + Direct Memory Access (`DMA`) solve this bottleneck?",
+    "formulaOrRule": "DMA Controller acts as a temporary bus master transferring block buffers directly between I/O Device and RAM.",
+    "steps": [
+      "Step 1 (Programmed I/O Polling Overhead): Under polling, the CPU wastes millions of cycles looping \"is the next byte ready?\" and manually copying every single word through CPU registers.",
+      "Step 2 (DMA Block Delegation): The CPU initializes the Direct Memory Access (DMA) controller with starting RAM address, device address, and byte count, then immediately resumes running user processes.",
+      "Step 3 (Single Completion Interrupt): The DMA controller steals spare memory bus cycles to stream all 500 MB directly into RAM and fires a single hardware Interrupt only once the entire block completes."
+    ],
+    "finalAnswer": "DMA offloads word-by-word transfer from CPU to a dedicated bus controller and interrupts the CPU once per block instead of per byte.",
+    "examTip": "Also note: DMA shares the system bus via Cycle Stealing while CPU runs from Cache."
+  },
+  {
+    "id": "cs101-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "RISC vs CISC & Pipelining / Flynn Parallelism",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Contrast `RISC` vs `CISC` architectures, and explain why uniform fixed-length `RISC` instructions simplify assembly-line Pipelining.",
+    "formulaOrRule": "RISC (Reduced Instruction Set Computer, e.g., ARM) uses uniform fixed-length Load/Store instructions; CISC (Complex Instruction Set Computer, e.g., x86) uses rich variable-length instructions.",
+    "steps": [
+      "Step 1 (Instruction Design Difference): CISC packs complex multi-step memory operations into single variable-length instructions (e.g., 1 to 15 bytes), while RISC keeps instructions simple, uniform-width (e.g., 32 bits), and restricts memory access to dedicated LOAD/STORE instructions.",
+      "Step 2 (Pipelining Synchronization): Pipelining overlaps Fetch of Instruction N+2, Decode of N+1, and Execute of N inside the same clock cycle—mirroring an assembly line.",
+      "Step 3 (Why RISC Pipelines Smoothly): Fixed-length uniform RISC instructions execute in predictable single cycles without decoding delays or variable instruction boundaries stalling downstream stages."
+    ],
+    "finalAnswer": "RISC = uniform fixed-length Load/Store instructions enabling clean single-cycle Pipelining; CISC = variable multi-cycle rich instructions.",
+    "examTip": "Remember Flynn’s taxonomy too: SIMD (vector/GPU) vs MIMD (multi-core CPU)."
+  },
+  {
+    "id": "cs101-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "OS Bootstrapping Sequence",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Resolve the Bootstrapping Paradox: If Main Memory (`RAM`) is completely empty when power turns on, how does the Operating System kernel enter `RAM`?",
+    "formulaOrRule": "Power On -> CPU PC points to non-volatile ROM BIOS/UEFI -> POST hardware check -> Disk Boot Loader -> OS Kernel in RAM.",
+    "steps": [
+      "Step 1 (Hardware Reset Vector): Because Main Memory (RAM) is volatile and empty at power-on, CPU hardware forces the initial Program Counter (PC) to jump to a permanent non-volatile Read-Only Memory (ROM) address.",
+      "Step 2 (ROM BIOS/UEFI Execution): Small permanent firmware—Basic Input/Output System (BIOS) or Unified Extensible Firmware Interface (UEFI)—runs Power-On Self-Test (POST) and locates the primary boot disk.",
+      "Step 3 (Boot Loader Chain): BIOS loads the small disk Boot Loader into RAM, and the Boot Loader in turn reads the full Operating System kernel from SSD/HDD into RAM and transfers CPU control to it."
+    ],
+    "finalAnswer": "Non-volatile ROM firmware (BIOS/UEFI) initializes hardware, loads the disk Boot Loader into empty RAM, which then loads the OS kernel.",
+    "examTip": "Always trace the exact 3-link chain: ROM Firmware -> Disk Boot Loader -> Full OS Kernel in RAM."
+  },
+  {
+    "id": "cs101-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Process Table, Time-Slicing & Semaphores",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "How does an Operating System Scheduler prevent two concurrent processes from corrupting a shared bank balance inside a Critical Region?",
+    "formulaOrRule": "Critical Region = code touching shared mutable state; Semaphore / Mutex ensures Mutual Exclusion via atomic Wait (P) and Signal (V).",
+    "steps": [
+      "Step 1 (Race Condition Root Cause): Preemptive Time-Slicing can interrupt Process A right after reading balance = 5000 before writing 4000, letting Process B read stale 5000 and overwrite A’s update.",
+      "Step 2 (Process Control Block Context Switch): During each hardware timer interrupt, the OS Dispatcher saves Process A’s Program Counter and registers inside the Process Table and loads Process B.",
+      "Step 3 (Semaphore Mutual Exclusion): Wrapping the Critical Region with atomic Wait(S) on entry and Signal(S) on exit guarantees strictly one process updates the balance at a time while others sleep cleanly until signaled."
+    ],
+    "finalAnswer": "OS saves CPU state in the Process Table across time-slices, and Semaphores enforce Mutual Exclusion across shared Critical Regions.",
+    "examTip": "State clearly that Wait/Signal checks must execute atomically (non-interruptibly) or else the lock itself races!"
+  },
+  {
+    "id": "cs101-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Four Deadlock Conditions & Spooling",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "List the conditions required for OS Deadlock, explain why Spooling solves printer deadlock, and show how Ordered Resource Allocation breaks circular wait.",
+    "formulaOrRule": "Required Conditions: 1) Mutual Exclusion / Competition for non-shareable resource; 2) Non-Preemption (Hold & Wait); 3) Circular Dependency.",
+    "steps": [
+      "Step 1 (Why Deadlock Happens): Deadlock occurs when Process P1 holds Resource R1 while waiting for R2, and Process P2 simultaneously holds R2 while waiting for R1 (Circular Wait on non-shareable, non-preemptible resources).",
+      "Step 2 (Printer Spooling Fix): Spooling turns a single physical printer into an infinitely shareable virtual disk queue—programs dump full print files to SSD/HDD and immediately release, breaking resource contention.",
+      "Step 3 (Ordered Acquisition Prevention): Assigning strict numeric ranks (e.g., must acquire Printer #1 before Tape #2) makes a cycle impossible because no process can hold #2 while requesting #1."
+    ],
+    "finalAnswer": "Deadlock needs non-shareable competition, hold-without-preemption, and circular wait; Spooling removes non-shareable contention and ordered ranks break cycles.",
+    "examTip": "Brookshear/VU CS101 highlights 3 core pillars (Competition, Non-preemption, Circularity) plus Silberschatz Hold-and-Wait—mentioning both covers every rubric!"
+  },
+  {
+    "id": "cs101-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CSMA/CD vs CSMA/CA Media Access",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Why must Wireless Wi-Fi (`802.11`) use `CSMA/CA` (Collision Avoidance) instead of Wired Ethernet’s `CSMA/CD` (Collision Detection)?",
+    "formulaOrRule": "CSMA/CD = listen while sending -> Jam + binary exponential backoff; CSMA/CA = wait clear + Request/Clear-to-Send (RTS/CTS) + ACK.",
+    "steps": [
+      "Step 1 (Wired CSMA/CD Operation): On copper Ethernet cables, a NIC can transmit voltage and measure cable voltage simultaneously; if a collision spikes signal energy, nodes send a Jam signal and back off.",
+      "Step 2 (Wireless Physical & Hidden Node Limits): Radio transceivers saturate their own local antenna while transmitting (cannot easily hear faint distant frames), and Node A + Node C out of each other’s radio range both collide at central Access Point B (\"Hidden Terminal Problem\").",
+      "Step 3 (Wi-Fi CSMA/CA Solution): Stations wait random backoff gaps, optionally exchange short RTS/CTS reservation handshakes through the Access Point, and require explicit link-layer Acknowledgments (ACKs)."
+    ],
+    "finalAnswer": "Wi-Fi radios cannot reliably detect distant collisions mid-transmit due to self-interference and Hidden Terminals, requiring RTS/CTS avoidance and ACKs (CSMA/CA).",
+    "examTip": "Mention the Hidden Terminal Problem by name—it is the #1 reason CSMA/CA exists!"
+  },
+  {
+    "id": "cs101-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Repeater, Bridge, Switch & Router Comparison",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Differentiate a Hub/Repeater, Switch, and Router across their operating network layer, forwarding decision, and effect on collision vs broadcast domains.",
+    "formulaOrRule": "Repeater/Hub = Physical signals; Bridge/Switch = Data-Link MAC addresses; Router = Network IP addresses across distinct networks.",
+    "steps": [
+      "Step 1 (Repeater / Hub): Amplifies raw electrical/optical bits blindly across every port; shares one big collision domain.",
+      "Step 2 (Bridge / Switch): Learns hardware Media Access Control (MAC) addresses inside one LAN and forwards frames strictly to the destination port, giving each port its own collision-free domain.",
+      "Step 3 (Router): Inspects Internet Protocol (IP) addresses, stops local LAN broadcasts at the gateway boundary, and picks the best next-hop path between separate networks (an internetwork)."
+    ],
+    "finalAnswer": "Hub/Repeater blasts bits physically; Switch filters MAC addresses per port inside a LAN; Router routes IP packets across separate networks.",
+    "examTip": "Remember: Switch stops collisions inside a LAN; Router stops broadcasts between LANs."
+  },
+  {
+    "id": "cs101-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "TCP vs UDP Transport Layer",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Transmission Control Protocol (`TCP`) and User Datagram Protocol (`UDP`), giving one real application best suited for each and why.",
+    "formulaOrRule": "TCP = 3-way handshake, sequence numbers, ACKs, congestion control; UDP = stateless header, minimal latency, no retransmission.",
+    "steps": [
+      "Step 1 (TCP Reliability Guarantees): Establishes a virtual connection via 3-way handshake, numbers every byte segment, acknowledges delivery, and retransmits lost packets in exact order.",
+      "Step 2 (UDP Lightweight Speed): Sends standalone datagrams immediately with zero handshake delay or head-of-line stalling when a packet drops.",
+      "Step 3 (Application Mapping): Banking/HTTPS file downloads demand TCP because missing or reordered bytes break files; live VoIP calls, online FPS games, and short DNS lookups prefer UDP because waiting to retransmit stale audio creates jitter."
+    ],
+    "finalAnswer": "TCP ensures ordered lossless delivery (Web/Banking); UDP delivers minimum-latency datagrams without retransmission stalls (Live Voice/DNS).",
+    "examTip": "Highlight \"head-of-line stalling\": retransmitting a 2-second-old audio frame hurts live voice more than skipping it!"
+  },
+  {
+    "id": "cs101-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "DNS Resolution & IPv4 vs IPv6 Addressing",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain what happens when you type `vulms.vu.edu.pk` in a browser (Domain Name System `DNS`), and why the Internet transitioned from 32-bit `IPv4` to 128-bit `IPv6`.",
+    "formulaOrRule": "IPv4 = 2^32 (~4.3 billion addresses, dotted decimal); IPv6 = 2^128 (~3.4e38 addresses, 8 hex groups).",
+    "steps": [
+      "Step 1 (DNS Lookup Chain): Because routers forward packets strictly by numeric IP addresses, your OS queries a local DNS Resolver (checking local cache -> Root `.` -> `.pk`/`.edu.pk` TLD -> authoritative `vu.edu.pk` name server) to translate `vulms.vu.edu.pk` into an IP address.",
+      "Step 2 (IPv4 Exhaustion): 32-bit IPv4 holds at most 2^32 (~4.3 billion) unique addresses, exhausted by billions of smartphones, laptops, and Internet-of-Things (IoT) devices.",
+      "Step 3 (IPv6 Scale): 128-bit IPv6 uses colon-separated hexadecimal blocks providing 2^128 addresses, simplifying routing and restoring native end-to-end addressing."
+    ],
+    "finalAnswer": "DNS maps human domain names to numeric IP addresses; 128-bit IPv6 solves 32-bit IPv4 address exhaustion (~4.3B -> 2^128).",
+    "examTip": "Write exact bit widths: IPv4 = 32 bits (4 decimal octets); IPv6 = 128 bits (hexadecimal)."
+  },
+  {
+    "id": "cs101-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Symmetric (AES) vs Asymmetric (RSA) & Digital Signatures",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain the Key Distribution Problem of Symmetric Encryption (`AES`), how Public-Key Cryptography (`RSA`) solves it, and how Digital Signatures prove sender authenticity.",
+    "formulaOrRule": "Encryption for Confidentiality = Encrypt with Receiver PUBLIC key -> Decrypt with Receiver PRIVATE key. Digital Signature = Sign hash with Sender PRIVATE key -> Verify with Sender PUBLIC key.",
+    "steps": [
+      "Step 1 (Symmetric AES Dilemma): Advanced Encryption Standard (AES) is blazing fast for bulk files, but both sender and receiver must already possess the exact same secret key—sending that key over an untrusted network invites eavesdropping.",
+      "Step 2 (Asymmetric RSA Confidentiality): In Rivest-Shamir-Adleman (RSA), everyone can read the receiver’s Public Key to encrypt a small session secret, which ONLY the receiver’s private secret Private Key can decrypt.",
+      "Step 3 (Digital Signatures for Integrity & Non-Repudiation): To prove who wrote a message, the sender encrypts a message digest using their own PRIVATE key; anyone decrypting it cleanly with the sender’s PUBLIC key confirms both identity and zero tampering."
+    ],
+    "finalAnswer": "Asymmetric RSA solves AES secret-key sharing using paired Public/Private keys; Digital Signatures encrypt a digest with the sender’s Private Key to prove authenticity.",
+    "examTip": "Never mix the two directions up: Receiver’s Public Key locks secrets; Sender’s Private Key signs authenticity!"
+  },
+  {
+    "id": "cs101-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Malware Types & Network Firewalls / Phishing",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Distinguish a Computer Virus, a Network Worm, and a Trojan Horse, and explain why TLS/HTTPS encryption alone does not stop Phishing.",
+    "formulaOrRule": "Virus = attaches to host executable; Worm = self-replicates standalone across network ports; Trojan = benign disguise hiding malicious payload.",
+    "steps": [
+      "Step 1 (Replication Mechanism Differences): A Virus inserts itself into an existing host program or document and spreads when users open/copy that host; a Worm executes independently and scans network vulnerabilities to spread automatically with zero user clicks.",
+      "Step 2 (Trojan Horse Deception): A Trojan masquerades as useful free software (e.g., fake PDF crack or game installer) without self-replicating, tricking the user into granting admin privileges.",
+      "Step 3 (Why HTTPS Cannot Block Phishing): HTTPS encrypts traffic between your browser and the destination domain—an attacker can easily obtain a valid padlock certificate for `vu1ms-login.com` and steal passwords via social engineering."
+    ],
+    "finalAnswer": "Virus needs a host file, Worm self-spreads over networks, Trojan tricks users via disguise; HTTPS secures transport privacy, not domain trustworthiness against Phishing.",
+    "examTip": "Also remember DoS/DDoS exhausts server availability rather than breaking password confidentiality."
+  },
+  {
+    "id": "cs101-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Binary Search Step-by-Step Trace",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Trace Binary Search cleanly on sorted array `A = [5, 11, 18, 24, 31, 42, 56, 63, 79]` (indices `0..8`) searching for target **`63`**, and state the precondition Binary Search requires.",
+    "formulaOrRule": "mid = floor((low + high) / 2). Precondition: Array must already be sorted in monotonic order.",
+    "steps": [
+      "Step 1 (Precondition & Probe 1): Array is sorted ascending. Initialize low = 0, high = 8. mid = floor((0 + 8)/2) = 4 -> A[4] = 31. Since 63 > 31, discard indices 0..4 and set low = 5.",
+      "Step 2 (Probe 2): Now low = 5, high = 8. mid = floor((5 + 8)/2) = 6 -> A[6] = 56. Since 63 > 56, discard 5..6 and set low = 7.",
+      "Step 3 (Probe 3): Now low = 7, high = 8. mid = floor((7 + 8)/2) = 7 -> A[7] = 63 == target! Match found at index 7 in just 3 comparisons (worst-case O(log_2 n))."
+    ],
+    "finalAnswer": "Found 63 at index 7 in 3 probes (mid=4->31, mid=6->56, mid=7->63); requires sorted input.",
+    "examTip": "Write low, high, mid, and A[mid] at each iteration—never skip the floor formula!"
+  },
+  {
+    "id": "cs101-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Insertion Sort Pass Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Trace every pass of Insertion Sort on list `[29, 14, 35, 8, 21]` showing the sorted prefix after each pass.",
+    "formulaOrRule": "Pass i picks key = A[i] and shifts larger elements in sorted prefix A[0..i-1] one slot right until placing key.",
+    "steps": [
+      "Step 1 (Pass 1, key = 14): 29 > 14 -> shift 29 right, insert 14 -> [14, 29 | 35, 8, 21].",
+      "Step 2 (Pass 2, key = 35): 29 <= 35 -> no shifts needed -> [14, 29, 35 | 8, 21].",
+      "Step 3 (Pass 3, key = 8): 35, 29, 14 all > 8 -> shift all three right, place 8 at index 0 -> [8, 14, 29, 35 | 21].",
+      "Step 4 (Pass 4, key = 21): 35 > 21 and 29 > 21 (14 <= 21 stops) -> place 21 at index 2 -> [8, 14, 21, 29, 35]."
+    ],
+    "finalAnswer": "Passes: [14,29|35,8,21] -> [14,29,35|8,21] -> [8,14,29,35|21] -> [8,14,21,29,35]. Worst-case O(n^2), nearly-sorted O(n).",
+    "examTip": "Point out that Insertion Sort achieves O(n) best-case on already-sorted data because the inner shift loop stops immediately!"
+  },
+  {
+    "id": "cs101-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Formal Definition of an Algorithm & Infinite Loop Bug",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Give the formal requirements defining an Algorithm, and spot why `count = 1; while (count != 10) count = count + 2;` fails algorithm validity.",
+    "formulaOrRule": "Algorithm = Ordered, Unambiguous, Executable steps producing a terminating result from valid inputs in finite time.",
+    "steps": [
+      "Step 1 (Required Properties): An algorithm must consist of ordered steps, every step must be unambiguous and physically executable (effective), and execution must terminate after finitely many steps.",
+      "Step 2 (Trace Variable Values): Starting at count = 1 and adding 2 generates strictly odd numbers: 1, 3, 5, 7, 9, 11, 13, ...",
+      "Step 3 (Diagnose Violation & Fix): Because even value 10 is skipped completely, `count != 10` remains true forever, violating Termination/Finiteness; changing condition to `count < 10` guarantees termination."
+    ],
+    "finalAnswer": "Violates Finiteness/Termination because stepping +2 from 1 jumps past 10 indefinitely; fix using `count < 10`.",
+    "examTip": "Exact Brookshear check: Ordered + Unambiguous + Executable + Terminating (Finite)!"
+  },
+  {
+    "id": "cs101-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Loop Invariants & Software Correctness Verification",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain how a **Loop Invariant** proves an algorithm correct mathematically, and state the Loop Invariant maintained after pass `k` of Insertion Sort.",
+    "formulaOrRule": "Loop Invariant Proof = 1) Initialization (before loop); 2) Maintenance (preserved per iteration); 3) Termination (implies goal at exit).",
+    "steps": [
+      "Step 1 (Purpose of Loop Invariant): Unlike testing a few sample inputs, proving a condition holds before the loop, stays true across every iteration step, and forces the answer at exit proves correctness for ALL valid input sizes.",
+      "Step 2 (Insertion Sort Invariant): At the start of outer iteration i, the left subarray A[0 .. i-1] always consists of the original elements of A[0 .. i-1] already arranged in sorted order.",
+      "Step 3 (Termination Guarantee): When i reaches array length n and the loop exits, A[0 .. n-1]—the entire list—must be sorted."
+    ],
+    "finalAnswer": "A Loop Invariant holds before, during every iteration, and at exit; Insertion Sort keeps subarray A[0..i-1] sorted across every pass.",
+    "examTip": "Recall CS101 calls the invariant part of Preconditions, Loop Invariants, and Postconditions in formal verification."
+  },
+  {
+    "id": "cs101-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Time Complexity Classes (P vs Exponential NP/Intractable)",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Suppose an input of size `n = 100` runs on an `O(log_2 n)` algorithm, an `O(n)` algorithm, an `O(n^2)` algorithm, and an `O(2^n)` algorithm at `1 billion` operations/sec. Compare their feasibility and classify Polynomial `P` vs Intractable problems.",
+    "formulaOrRule": "Polynomial P = O(n^k) tractable; Exponential O(2^n) explodes astronomically as n grows.",
+    "steps": [
+      "Step 1 (Evaluate n=100 Step Counts): O(log_2 100) ~ 7 steps; O(n) = 100 steps; O(n^2) = 10,000 steps—all take well under 1 millisecond (0.00001 s) at 10^9 ops/sec.",
+      "Step 2 (Evaluate Exponential 2^100): 2^100 is approximately 1.26 * 10^30 operations, taking ~4 * 10^13 years (thousands of times longer than the age of the universe).",
+      "Step 3 (P vs NP Interpretation): Problems solvable in deterministic polynomial time belong to class P (feasible); Traveling Salesperson Decision sits in NP (solutions can be VERIFIED quickly in polynomial time, though no polynomial solver is known yet)."
+    ],
+    "finalAnswer": "log n (7), n (100), n^2 (10,000) finish instantly (Class P), whereas 2^100 (~10^30) is completely intractable even on supercomputers.",
+    "examTip": "State clearly: NP means verifiable in Polynomial time (Non-deterministic Polynomial), NOT \"Non-Polynomial\"!"
+  },
+  {
+    "id": "cs101-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Recursion & Alan Turing Halting Problem Proof",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain the two mandatory parts of any valid Recursive function, then summarize Alan Turing’s self-referential contradiction proving the **Halting Problem** unsolvable.",
+    "formulaOrRule": "Recursion = Base Case (stops recursion) + Recursive Step (strictly shrinks problem toward base case). Halting Problem proves no universal HALT(P, X) decider can exist.",
+    "steps": [
+      "Step 1 (Two Recursion Pillars): Every recursive routine must define a non-recursive Base Case (e.g., `low > high` or `n == 0`) to halt cleanly, plus a Recursive Call strictly reducing distance toward that Base Case so the Call Stack never overflows.",
+      "Step 2 (Assume HALT(P, X) Exists): Suppose a universal analyzer `HALT(program, input)` always returns TRUE if `program(input)` halts and FALSE if it loops forever.",
+      "Step 3 (Construct Paradox ParadoxProg(P)): Build `Paradox(P)`: run `HALT(P, P)`; if HALT predicts it halts, deliberately enter an infinite loop; if HALT predicts infinite loop, stop immediately! Running `Paradox(Paradox)` contradicts whichever output HALT produces—proving no universal HALT program can exist."
+    ],
+    "finalAnswer": "Valid recursion requires a Base Case + shrinking step; Paradox(Paradox) proves HALT(P,X) cannot exist cleanly, making Halting undecidable.",
+    "examTip": "Keep the self-reference crystal clear: feed `Paradox` its own source code as input!"
+  },
+  {
+    "id": "cs101-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Compiler vs Interpreter & Programming Paradigms",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Contrast how a **Compiler** vs an **Interpreter** executes high-level code, and categorize `C`, `Java/C++`, `Prolog/SQL`, and `Haskell` by Programming Paradigm.",
+    "formulaOrRule": "Compiler translates entire program once to machine code before run; Interpreter translates and executes line-by-line at runtime.",
+    "steps": [
+      "Step 1 (Compiler vs Interpreter Tradeoff): A Compiler scans all source files (Lexical -> Parsing -> Code Gen) to emit fast standalone native machine binaries up front, whereas an Interpreter parses and executes statements dynamically line-by-line (easy interactive debugging, slower loop throughput).",
+      "Step 2 (Imperative & OOP): C uses Imperative step-by-step state mutation; Java/C++ use Object-Oriented Programming (OOP) bundling private attributes and methods inside reusable Class blueprints with Encapsulation and Inheritance.",
+      "Step 3 (Declarative & Functional): SQL and Prolog are Declarative—stating WHAT result or logical facts you want without coding loop mechanics; Haskell is Functional—composing pure mathematical functions without mutable side-effects."
+    ],
+    "finalAnswer": "Compilers pre-build fast machine binaries while Interpreters execute line-by-line; Paradigms split into Imperative (C), OOP (Java/C++), Declarative (SQL/Prolog), Functional (Haskell).",
+    "examTip": "Mention Java/Python hybrid bytecode + Virtual Machine if asked why portability bridges both approaches!"
+  },
+  {
+    "id": "cs101-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "SDLC: Waterfall vs Agile & Maintenance Cost",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "List the stages of the Software Development Life Cycle (`SDLC`), identify which stage dominates lifetime software cost, and explain when **Agile** outperforms **Waterfall**.",
+    "formulaOrRule": "SDLC Stages: Requirements Analysis -> Design -> Implementation -> Testing -> Deployment & Maintenance.",
+    "steps": [
+      "Step 1 (SDLC Core Flow): Software begins with Requirements Analysis (what users need), Architecture Design (modules/UI/DB), Implementation (coding), Verification Testing, and post-release Maintenance.",
+      "Step 2 (Maintenance Cost Dominance): Software Maintenance (fixing live bugs, security patches, OS upgrades, new features over years) typically consumes 60–75% of total lifetime engineering budget—far exceeding initial coding.",
+      "Step 3 (Waterfall vs Agile): Strict linear Waterfall works when requirements are legally fixed up front (medical/avionics), whereas Agile iterative 1–4 week sprints continuously release working increments and welcome shifting client needs."
+    ],
+    "finalAnswer": "SDLC spans Requirements, Design, Coding, Testing, Maintenance; Maintenance costs the most; Agile adapts fast via short customer-reviewed sprints.",
+    "examTip": "Adding High Cohesion + Low Coupling during Design is the primary engineering fix that cuts Maintenance cost!"
+  },
+  {
+    "id": "cs101-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cohesion vs Coupling & Glass-Box vs Black-Box Testing",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain why software architects pursue **High Cohesion + Low Coupling**, and distinguish **Glass-Box (White-Box)** vs **Black-Box** Testing.",
+    "formulaOrRule": "Ideal Modular Design = High internal Cohesion (focused single responsibility) + Low inter-module Coupling (minimal shared hidden state).",
+    "steps": [
+      "Step 1 (Cohesion vs Coupling): High Cohesion means every function inside a module works tightly toward one clear purpose (easy to read/test); Low Coupling ensures changing Module A’s internals rarely breaks Modules B or C because they interact solely through clean explicit interfaces.",
+      "Step 2 (Glass-Box / White-Box Testing): Testers inspect internal source code paths, loops, and `if/else` branches to ensure every execution branch is exercised (Basis Path / Branch coverage).",
+      "Step 3 (Black-Box Testing): Testers ignore source code completely, feeding valid, invalid, and Boundary Value inputs solely from the specification to verify external input/output contracts."
+    ],
+    "finalAnswer": "Aim for High Cohesion + Low Coupling; Glass-Box inspects internal code branches while Black-Box verifies external input/output specs and boundaries.",
+    "examTip": "Remember: Pareto Principle in testing notes ~80% of defects cluster in ~20% of complex coupled modules!"
+  },
+  {
+    "id": "cs101-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Stacks vs Queues & Binary Trees",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Given empty Stack `S` and Queue `Q`, execute `push/enqueue(10)`, `push/enqueue(20)`, `push/enqueue(30)`, then one `pop/dequeue`, and give the remaining order and removal value for each structure.",
+    "formulaOrRule": "Stack = Last-In, First-Out (LIFO: push/pop at Top); Queue = First-In, First-Out (FIFO: enqueue at Rear, dequeue at Front).",
+    "steps": [
+      "Step 1 (Insertions 10, 20, 30): Stack S holds [bottom: 10, 20, 30 :top]; Queue Q holds [front: 10, 20, 30 :rear].",
+      "Step 2 (Stack Pop — LIFO): Removing from the top pops the most recently pushed item `30`, leaving S = [10, 20]. Stacks power CPU function Call Stacks and Undo history.",
+      "Step 3 (Queue Dequeue — FIFO): Removing from the front dequeues the earliest item `10`, leaving Q = [20, 30]. Queues power printer spooling and scheduler waiting lines."
+    ],
+    "finalAnswer": "Stack pops 30 leaving [10, 20] (LIFO); Queue dequeues 10 leaving [20, 30] (FIFO).",
+    "examTip": "Always clearly label Top/Bottom for Stacks and Front/Rear for Queues in traces."
+  },
+  {
+    "id": "cs101-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Relational DBMS Operations (SELECT, PROJECT, JOIN)",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Given tables `STUDENTS(SID, Name, DeptID)` and `DEPTS(DeptID, DeptName)`, explain how relational **`SELECT`**, **`PROJECT`**, and **`JOIN`** combine to list only `CS` student names alongside their department name.",
+    "formulaOrRule": "SELECT filters horizontal ROWS; PROJECT extracts vertical COLUMNS; JOIN merges two tables on matching Key attributes (Primary Key = Foreign Key).",
+    "steps": [
+      "Step 1 (JOIN on DeptID): Relational `JOIN STUDENTS and DEPTS where STUDENTS.DeptID = DEPTS.DeptID` links each student row to its matching department name without duplicating department metadata inside every student row.",
+      "Step 2 (SELECT Horizontal Rows): Relational `SELECT where DeptID = \"CS\"` filters the combined relation to keep only rows belonging to Computer Science.",
+      "Step 3 (PROJECT Vertical Columns): Relational `PROJECT Name, DeptName` trims away `SID` and `DeptID`, outputting strictly the two requested columns (equivalent SQL: `SELECT Name, DeptName FROM STUDENTS JOIN DEPTS ... WHERE ...`)."
+    ],
+    "finalAnswer": "JOIN links STUDENTS & DEPTS on DeptID, SELECT filters rows where DeptID=\"CS\", PROJECT outputs vertical columns Name & DeptName.",
+    "examTip": "Careful! SQL’s keyword `SELECT col1, col2` actually performs Relational Algebra PROJECT, whereas SQL `WHERE` performs Relational Algebra SELECT!"
+  },
+  {
+    "id": "cs101-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Artificial Intelligence, Neural Networks & Digital Ethics",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain Alan Turing’s **Imitation Game (Turing Test)**, contrast Rule-Based Expert Systems vs **Artificial Neural Networks (`ANN`)**, and name two ethical risks of deployed `AI` models.",
+    "formulaOrRule": "Turing Test benchmarks conversational indistinguishability; ANN adjusts numerical edge weights across training examples rather than static IF-THEN rules.",
+    "steps": [
+      "Step 1 (Turing Test Definition): A human interrogator chats via text simultaneously with a hidden human and a machine; if the judge cannot reliably tell which responder is the machine after sustained dialogue, the machine passes behavioral intelligence.",
+      "Step 2 (Rule-Based AI vs Neural Networks): Classic AI encodes explicit human IF-THEN logic or State-Space Search heuristics, whereas an Artificial Neural Network learns patterns automatically by tuning weighted connections from massive labeled datasets (Machine Learning).",
+      "Step 3 (Ethical Risks — Bias & Privacy/Accountability): Historical hiring or loan data embeds social Bias into opaque weights, while mass scraping threatens user Privacy and raises accountability gaps when autonomous software errs."
+    ],
+    "finalAnswer": "Turing Test checks human-indistinguishable conversation; ANNs tune weights from training data unlike manual IF-THEN rules; key risks are Training Bias and Privacy/Accountability.",
+    "examTip": "Also remember Brookshear’s distinction between Performance-oriented vs Simulation-oriented AI research!"
+  }
+]

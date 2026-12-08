@@ -1,0 +1,548 @@
+[
+  {
+    "id": "cs301-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Array List vs Singly vs Doubly Linked List",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Array-backed List, Singly Linked List (`head + tail`), and Doubly Linked List (`prev + next`) across `get(i)`, `insertFront`, `deleteTail`, and memory locality.",
+    "formulaOrRule": "Contiguous indexing gives O(1) random access; Doubly Linked lists give O(1) ends including `deleteTail`, whereas Singly pays O(n) for `deleteTail`.",
+    "steps": [
+      "Random Indexing `get(i)`: ArrayList computes `base + i * sizeof(T)` in **O(1)**; both Singly and Doubly Linked Lists walk links sequentially in **O(n)**.",
+      "Front Mutate (`insertFront` / `deleteFront`): Linked Lists relink `head` in **O(1)**; ArrayList shifts all `n` items right/left in **O(n)**.",
+      "Tail Deletion (`deleteTail`): Even with a `tail` pointer, Singly Linked Lists take **O(n)** to find `tail->prev`! Doubly Linked Lists step backward via `tail->prev` in **O(1)** (and ArrayList pops back in **O(1)**).",
+      "Memory & Cache: Arrays hold zero pointer fields and enjoy tight L1 CPU cache prefetching; Doubly Linked Nodes spend 2 pointers (16 bytes on 64-bit) per node."
+    ],
+    "finalAnswer": "Pick Arrays for `O(1)` random access & cache speed, Singly Linked for low-overhead front stacks/queues, and Doubly Linked when `O(1)` removal of arbitrary/tail nodes is needed.",
+    "examTip": "Always point out why Singly `deleteTail` still costs `O(n)` even when storing a `tail` pointer!"
+  },
+  {
+    "id": "cs301-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Big-O Nested Loop Analysis",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Analyze exact Big-O time complexity of: (a) `for(i=0; i<n; i++) for(j=0; j<i; j++) sum++;` (b) `for(i=1; i<=n; i*=2) for(j=0; j<i; j++) sum++;` and (c) `for(i=0; i<n; i++) for(j=n; j>0; j/=2) sum++;`.",
+    "formulaOrRule": "Sum inner loop iterations per outer step; geometric sum `1 + 2 + 4 + ... + n = 2n - 1` simplifies cleanly to `O(n)`!",
+    "steps": [
+      "Loop (a) triangular sum: `0 + 1 + 2 + ... + (n - 1) = n(n - 1)/2` -> **`O(n^2)`**.",
+      "Loop (b) doubling `i` with `i`-length inner loop: `1 + 2 + 4 + 8 + ... + n = 2n - 1` (geometric series summing to strictly less than `2n`!) -> **`O(n)`** (NOT `O(n log n)`!).",
+      "Loop (c) linear outer `n` paired with independent `log2(n)` halving inner loop: `n * (log2(n) + 1)` -> **`O(n log n)`**."
+    ],
+    "finalAnswer": "(a) `O(n^2)`, (b) `O(n)` (geometric series!), (c) `O(n log n)`.",
+    "examTip": "Loop (b) is a famous exam trick! When inner limit `i` doubles (`1, 2, 4, ... n`) rather than staying fixed at `n`, the geometric sum collapses to `O(n)`!"
+  },
+  {
+    "id": "cs301-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Doubly Linked List Splice Code",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Write safe pointer statements to insert a new `Node* P` BEFORE interior node `cur` in a Doubly Linked List with Header/Trailer sentinels, and then delete node `cur` safely in `O(1)`.",
+    "formulaOrRule": "Wire ALL 4 links (`P->prev, P->next, cur->prev->next, cur->prev`) cleanly before destroying links; save neighbors before calling `delete`.",
+    "steps": [
+      "Insert `P` before `cur`: `(1) P->next = cur; (2) P->prev = cur->prev; (3) cur->prev->next = P; (4) cur->prev = P;` — note steps (3) and (4) MUST occur AFTER reading `cur->prev` into `P->prev`!",
+      "Delete `cur`: `(1) cur->prev->next = cur->next; (2) cur->next->prev = cur->prev; (3) delete cur; cur = nullptr;`.",
+      "Sentinel Benefit: Because Header and Trailer dummy nodes guarantee `cur->prev != nullptr` and `cur->next != nullptr`, zero boundary `if (cur == head)` checks are required!"
+    ],
+    "finalAnswer": "Safe insert sets `P->next/prev` first then updates `cur->prev->next` and `cur->prev`; delete bypasses both neighbor links before freeing `cur`.",
+    "examTip": "Draw a 3-box diagram (`Prev <-> Cur <-> Next`) and cross off old arrows one by one to verify pointer order 100%!"
+  },
+  {
+    "id": "cs301-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Josephus Circular Elimination",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Six players `[1, 2, 3, 4, 5, 6]` form a Circular Linked List starting with `cur` at `1`. Each round advances `M = 2` pointer steps (`counting 1, 2, 3` -> eliminating the 3rd player) and continues from the next player. List every elimination step and find the survivor.",
+    "formulaOrRule": "Keep `prev` trailing `cur` cleanly during `M` circular hops, relink `prev->next = cur->next`, delete `cur`, and resume at `prev->next`.",
+    "steps": [
+      "Round 1 starting at `1`: Advance 2 steps (`1 -> 2 -> 3`) -> eliminate **`3`**. Remaining: `[1, 2, 4, 5, 6]`, resume at `4`.",
+      "Round 2 starting at `4`: Advance 2 steps (`4 -> 5 -> 6`) -> eliminate **`6`**. Remaining: `[1, 2, 4, 5]`, resume at `1`.",
+      "Round 3 starting at `1`: Advance 2 steps (`1 -> 2 -> 4`) -> eliminate **`4`**. Remaining: `[1, 2, 5]`, resume at `5`.",
+      "Round 4 starting at `5`: Advance 2 steps (`5 -> 1 -> 2`) -> eliminate **`2`**. Remaining: `[1, 5]`, resume at `5`. Round 5: `5 -> 1 -> 5` -> eliminate **`5`** -> **Survivor = `1`**!"
+    ],
+    "finalAnswer": "Elimination sequence: `3 -> 6 -> 4 -> 2 -> 5`; final Josephus survivor = **Player `1`**.",
+    "examTip": "Clarify carefully on exams whether `M` passes count `M` link advances (`M=2` eliminates 3rd person) vs `M`-th count starting at 1 (`M=2` eliminates 2nd)!"
+  },
+  {
+    "id": "cs301-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "In-Place List Reversal & Cycle Check",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Write the 3-pointer iterative algorithm to reverse a Singly Linked List in-place in `O(n)` time and `O(1)` extra space, tracing `[10 -> 20 -> 30 -> NULL]`.",
+    "formulaOrRule": "Maintain `prev = nullptr`, `cur = head`, `nxt`; inside loop save `nxt = cur->next`, flip `cur->next = prev`, advance `prev = cur; cur = nxt;`.",
+    "steps": [
+      "Init `prev = nullptr`, `cur = 10`. Iter 1: `nxt = 20`, flip `10->next = nullptr`, advance `prev = 10, cur = 20`.",
+      "Iter 2: `nxt = 30`, flip `20->next = 10`, advance `prev = 20, cur = 30`.",
+      "Iter 3: `nxt = nullptr`, flip `30->next = 20`, advance `prev = 30, cur = nullptr`. Loop ends -> return **`head = prev` (`30 -> 20 -> 10 -> NULL`)**!"
+    ],
+    "finalAnswer": "`[30 -> 20 -> 10 -> NULL]` reversed cleanly in 1 pass using `O(1)` extra pointers.",
+    "examTip": "Notice saving `nxt = cur->next` FIRST mirrors the golden rule of linked-list safety: never mutate `cur->next` before saving its downstream target!"
+  },
+  {
+    "id": "cs301-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Amortized Dynamic Vector Doubling",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "numerical",
+    "q": "Prove using Accounting / Summation why resizing an ArrayList by **doubling capacity (`1 -> 2 -> 4 -> ... -> n`)** takes `O(1)` amortized per `push_back`, whereas growing by `+1` slot each time takes `O(n^2)` total.",
+    "formulaOrRule": "Geometric series `1 + 2 + 4 + ... + n/2 = n - 1 < n` vs Arithmetic series `1 + 2 + 3 + ... + n = n(n+1)/2`.",
+    "steps": [
+      "Suppose `n = 16` items append sequentially. Under `+1` linear resizing: inserting item `k` copies `k - 1` existing items -> `0 + 1 + 2 + ... + 15 = 120` copies -> `n(n - 1)/2 = Theta(n^2)` total (`Theta(n)` per append!).",
+      "Under Capacity Doubling starting at capacity 1: resizes fire ONLY at `1, 2, 4, 8` -> total copies = `1 + 2 + 4 + 8 = 15 = n - 1` copies PLUS `n = 16` direct writes = `31 < 2n` total writes!",
+      "Divide total `<= 2n` operations by `n` appends -> strictly `< 2` operations average per `push_back` = **`O(1)` amortized**."
+    ],
+    "finalAnswer": "Doubling yields `< 2n` total writes across `n` appends (`O(1)` amortized), vs `n(n-1)/2` (`O(n^2)`) under constant `+1` growth.",
+    "examTip": "Mention even multiplying capacity by `1.5x` stays `O(1)` amortized while reusing freed prior chunks better!"
+  },
+  {
+    "id": "cs301-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Shunting-Yard Infix to Postfix Trace",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Convert Infix expression **`(A + B * C) ^ D - E / (F + G)`** into **Postfix** (Reverse Polish Notation) step-by-step showing Operator Stack contents at key tokens.",
+    "formulaOrRule": "Precedence: `( )` barrier < `+ -` < `* /` < Right-Associative `^`. Pop `>=` for left-assoc ops; push directly on `(`.",
+    "steps": [
+      "Inside `(A + B * C)`: `(` pushes -> `A` out -> `+` pushes -> `B` out -> `*` (`> +`) pushes -> `C` out -> `)` pops `*`, pops `+`, discards `(` -> Output: `A B C * +` (`Stack: []`).",
+      "Next `^ D -`: `^` pushes (`Stack: [^]`) -> `D` out (`A B C * + D`) -> `-` (`< ^`) pops `^` (`A B C * + D ^`) and pushes `-` (`Stack: [-]`).",
+      "Next `E / (F + G)`: `E` out -> `/` (`> -`) pushes (`Stack: [-, /]`) -> `(` pushes -> `F` out -> `+` pushes -> `G` out -> `)` pops `+`, discards `(`. End of string pops `/` then `-`!"
+    ],
+    "finalAnswer": "Complete Postfix Output: **`A B C * + D ^ E F G + / -`**.",
+    "examTip": "Double-check every operand stays in identical left-to-right order (`A B C D E F G`) while ALL parentheses disappear!"
+  },
+  {
+    "id": "cs301-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Postfix Stack Evaluation Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Evaluate Postfix expression **`15 7 1 1 + - / 3 * 2 1 1 + + -`** step-by-step showing the Operand Stack state after every operator.",
+    "formulaOrRule": "On binary operator `op`, pop TOP as `op2` and NEXT as `op1`, compute `op1 op op2`, and push back onto stack.",
+    "steps": [
+      "Push `15, 7, 1, 1` -> `+` pops `1, 1` -> `2` -> Stack `[15, 7, 2]`. Hit `-` -> `op2=2, op1=7` (`7-2=5`) -> `[15, 5]`. Hit `/` -> `op2=5, op1=15` (`15/5=3`) -> Stack `[3]`.",
+      "Push `3` (`[3, 3]`) -> `*` pops -> `3 * 3 = 9` -> Stack `[9]`. Push `2, 1, 1` (`[9, 2, 1, 1]`).",
+      "Hit `+` (`1+1=2`, `[9, 2, 2]`) -> hit `+` (`2+2=4`, `[9, 4]`) -> hit final `-`: `op2=4, op1=9` -> `9 - 4 = 5`!"
+    ],
+    "finalAnswer": "Final Evaluated Value = **`5`** (equivalent to `((15 / (7 - (1 + 1))) * 3) - (2 + (1 + 1))`).",
+    "examTip": "Write Stack contents cleanly inside brackets `[bottom .. top]` on every step so `-` and `/` operand order never flips!"
+  },
+  {
+    "id": "cs301-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Circular Array Queue Wrap Trace",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Implement `enqueue`, `dequeue`, `isEmpty`, and `isFull` cleanly for a Circular Array Queue of capacity `CAP` using `front`, `rear`, and `count`, then trace `CAP = 4`: `enq(10), enq(20), enq(30), deq(), deq(), enq(40), enq(50), enq(60)`.",
+    "formulaOrRule": "`rear = (rear + 1) % CAP` on `enqueue`; `front = (front + 1) % CAP` on `dequeue`; Full iff `count == CAP`, Empty iff `count == 0`.",
+    "steps": [
+      "Start `front = 0, rear = 0, count = 0` (`arr[4]`). `enq(10), enq(20), enq(30)` write indices `0, 1, 2`, advancing `rear = 3, count = 3` (`[10, 20, 30, _]`).",
+      "`deq(), deq()` return `10` & `20`, moving `front` to `2`, `count = 1` (`[_, _, 30, _]`).",
+      "`enq(40)` writes `3` (`rear -> (3+1)%4 = 0, count=2`); `enq(50)` writes `0` (`rear -> 1, count=3`); `enq(60)` writes `1` (`rear -> 2, count=4`) -> Full (`count == 4`) holding logical FIFO `[30, 40, 50, 60]` starting at `front = 2`!"
+    ],
+    "finalAnswer": "Final array `[50, 60, 30, 40]` with `front = 2`, `rear = 2`, `count = 4` (Full without wasting any slot!).",
+    "examTip": "Notice how `front == rear` BOTH when Empty (`count == 0`) AND when Full (`count == CAP`)—which is why storing `count` OR sacrificing 1 empty slot is mandatory!"
+  },
+  {
+    "id": "cs301-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Queue Using Two Stacks Analysis",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Design a FIFO Queue using two LIFO Stacks (`S_in`, `S_out`) and prove via an element-move count why `N` enqueues and dequeues still run in `O(1)` amortized time per operation.",
+    "formulaOrRule": "Push onto `S_in`; pop from `S_out` (ONLY pouring `S_in -> S_out` wholly whenever `S_out` is empty!).",
+    "steps": [
+      "`enqueue(x)`: Always execute `S_in.push(x);` in strict `O(1)` time.",
+      "`dequeue()`: If `S_out.isEmpty()`, pop every element from `S_in` and push onto `S_out` (`while (!S_in.isEmpty()) S_out.push(S_in.pop());`) — reversing arrival order so oldest sits on `S_out` top! Then execute `return S_out.pop();`.",
+      "Amortized Proof: Every inserted item gets pushed onto `S_in` once (`1`), moved once to `S_out` (`<= 2` stack ops total), and popped from `S_out` once (`1`). Total <= `4` stack ops per element across lifetime = **`O(1)` amortized**!"
+    ],
+    "finalAnswer": "Lazy transfer only when `S_out` empties ensures every item crosses `S_in -> S_out` at most once -> `O(1)` amortized `enqueue` & `dequeue`.",
+    "examTip": "Warn against pouring back into `S_in` after every pop—pouring back and forth turns `dequeue()` into `O(n)`!"
+  },
+  {
+    "id": "cs301-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Recursion Call Stack vs Iteration",
+    "topicOrder": 5,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Trace the Hardware Call Stack depth and output of `void rev(int n) { if (n == 0) return; cout << n; rev(n - 1); cout << n; }` for `rev(3)`, and distinguish Head vs Tail Recursion.",
+    "formulaOrRule": "Lines BEFORE recursive call execute on Stack Winding (`down`); lines AFTER recursive call execute on Stack Unwinding (`up`).",
+    "steps": [
+      "Winding Down (`rev(3) -> rev(2) -> rev(1) -> rev(0)`): Prints `3`, then `2`, then `1`, then hits base case `n == 0` (max 4 stack frames alive at once!).",
+      "Unwinding Up (`rev(1)` resumes -> `rev(2)` -> `rev(3)`): Prints `1`, then `2`, then `3`!",
+      "Head vs Tail Recursion: **Tail Recursion** places the recursive call as the absolute final step (like loops—zero post-call prints), permitting `O(1)` Stack optimization; `rev(n)` does work both before and after, requiring `O(n)` stack memory."
+    ],
+    "finalAnswer": "Output: **`3 2 1 1 2 3`**; max frame depth = `4` (cannot tail-optimize because second `cout << n;` runs after recursion returns).",
+    "examTip": "Notice replacing `rev(n - 1)` alone as the very last line without trailing code makes Tail Call Optimization (`O(1)` stack) possible!"
+  },
+  {
+    "id": "cs301-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Balanced Brackets & Palindrome Check",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Trace how a `Stack` validates nested brackets in `[(a+b)*{c/d}]` vs rejecting `[(a+b)]}` and `((a+b)`, stating both Stack-Empty and End-of-Input error conditions.",
+    "formulaOrRule": "Push openers `( [ {`; on closer check `!isEmpty() && matches(top, ch)`; at EOF stack MUST be empty.",
+    "steps": [
+      "Valid `[(a+b)*{c/d}]`: `[` push (`[` ) -> `(` push (`[(` ) -> `)` matches `(` pop (`[` ) -> `{` push (`[{` ) -> `}` matches `{` pop (`[` ) -> `]` matches `[` pop (`[]`). At EOF stack is empty -> **VALID**.",
+      "Mismatch Case 1 (`[(a+b)]}`): After popping `[` on `]`, stack becomes empty—when trailing `}` arrives, `!isEmpty()` **FAILS (Underflow / Missing Opener)**!",
+      "Mismatch Case 2 (`((a+b)`): Loop ends at EOF with `(` still sitting on the Stack -> **`!isEmpty()` at EOF FAILS (Unclosed Opener)**!"
+    ],
+    "finalAnswer": "Checks 3 invariants: matching opener on top, non-empty stack on closer, and empty stack at EOF.",
+    "examTip": "Forgetting the final `return stack.isEmpty();` check at EOF is the #1 coding mistake on open strings like `((a+b)`!"
+  },
+  {
+    "id": "cs301-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Tree Traversal Reconstruction & Expression Eval",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Given **`Inorder = [4, 2, 5, 1, 6, 3, 7]`** and **`Postorder = [4, 5, 2, 6, 7, 3, 1]`**, reconstruct the unique Binary Tree, write its **Preorder** and **Level-Order (`BFS`)** traversals, and prove why `Pre + Post` alone fails.",
+    "formulaOrRule": "Postorder’s LAST element is Root (`1`); locate `1` in Inorder to split exact Left and Right subtrees recursively.",
+    "steps": [
+      "Last of `Postorder` is Root = **`1`**. In `Inorder`, `[4, 2, 5]` (3 nodes) sit Left of `1`, and `[6, 3, 7]` (3 nodes) sit Right of `1`.",
+      "Next split `Postorder`: first 3 `[4, 5, 2]` belong to Left -> Last is Root **`2`** (`Left=4, Right=5`). Next 3 `[6, 7, 3]` belong to Right -> Last is Root **`3`** (`Left=6, Right=7`).",
+      "Traversals: **Preorder (`N-L-R`)** = `1, 2, 4, 5, 3, 6, 7`; **Level-Order (`BFS`)** = `1, 2, 3, 4, 5, 6, 7` (Complete Binary Tree!).",
+      "Why `Preorder + Postorder` fails: A single child `B` under `A` gives identical `Pre=[A, B]` and `Post=[B, A]` whether `B` is Left or Right child!"
+    ],
+    "finalAnswer": "Preorder = `1 2 4 5 3 6 7`; Level-Order = `1 2 3 4 5 6 7`; Inorder is mandatory to separate Left vs Right single children.",
+    "examTip": "Notice Level-Order (`BFS`) visits top-down rows left-to-right via a Queue—here matching Complete Tree indices `1..7`!"
+  },
+  {
+    "id": "cs301-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "BST Insertion & 3-Case Deletion",
+    "topicOrder": 2,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Build a Binary Search Tree (`BST`) by inserting `[50, 30, 70, 20, 40, 60, 80, 35, 45]` in order, then delete **(a) `20`**, **(b) `30`** (or `40`), and finally **(c) root `50`** using Inorder Successor replacement.",
+    "formulaOrRule": "0 children -> remove leaf; 1 child -> splice child up; 2 children -> replace with min(Right Subtree) and delete that min node.",
+    "steps": [
+      "Initial BST: `50` root -> Left `30(20, 40(35, 45))`, Right `70(60, 80)`.",
+      "(a) Delete `20` (Leaf Case 1): Free `20`, set `30->left = nullptr`.",
+      "(b) Delete `30` (now has ONLY 1 Right child `40`! Case 2): Bypass `30` so `50->left` points straight to `40(35, 45)`!",
+      "(c) Delete `50` (Root with 2 children! Case 3): Find smallest key in `50->right` subtree (`70 -> go left -> 60`). Copy **`60`** into Root, then delete leaf `60` under `70->left` -> New BST root **`60` (`Left=40(35,45), Right=70(-, 80)`)**!"
+    ],
+    "finalAnswer": "After deleting `20, 30, 50`: Root `60` with `Left = 40(35, 45)` and `Right = 70(null, 80)` (Inorder prints `35, 40, 45, 60, 70, 80` sorted!).",
+    "examTip": "Check sorted Inorder after every deletion—if your tree ever breaks ascending Inorder, a subtree attachment shifted illegally!"
+  },
+  {
+    "id": "cs301-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "BST Search & C++ Node*& Delete Code",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Write clean recursive C++ `BST::remove(const int& x, Node*& t)` handling all 3 deletion cases cleanly using reference-to-pointer `Node*&`, explaining why `findMin(t->right)` is safe to delete afterward.",
+    "formulaOrRule": "Minimum node in `t->right` has `left == nullptr` ALWAYS, reducing recursive cleanup strictly to Case 0 or Case 1!",
+    "steps": [
+      "Base & Search: `if (!t) return; if (x < t->data) remove(x, t->left); else if (x > t->data) remove(x, t->right);`.",
+      "Two-Children Branch (`t->left && t->right`): `t->data = findMin(t->right)->data; remove(t->data, t->right);` — copies successor up and deletes duplicate down right subtree.",
+      "0-or-1-Child Branch (`else`): `Node* old = t; t = (t->left != nullptr) ? t->left : t->right; delete old;` — updating `t` by reference automatically updates the parent’s link cleanly!"
+    ],
+    "finalAnswer": "Recursive `remove(x, Node*& t)` handles 2 children via `findMin(t->right)` and collapses 0/1-child removals cleanly in 12 lines.",
+    "examTip": "Point out why `Node*& t` eliminates tracking a separate `parent` pointer across recursive frames!"
+  },
+  {
+    "id": "cs301-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Threaded Binary Trees & Stack-Free Inorder",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Prove why any `N`-node Binary Tree wastes `N + 1` `NULL` pointers, and explain how a **Right-Threaded Binary Tree** traverses Inorder without recursion or a Stack using `rthread`.",
+    "formulaOrRule": "Total pointer slots = `2N`; used tree edges = `N - 1`; empty slots = `2N - (N - 1) = N + 1`.",
+    "steps": [
+      "Proof: Each of `N` nodes allocates 2 child pointers (`2N` total). Every node except the single Root has exactly 1 incoming edge (`N - 1` real pointers). Remaining `2N - (N - 1) = N + 1` pointers are `NULL`!",
+      "Right Threading: Whenever `node->right == nullptr`, store a pointer directly to its **Inorder Successor** and set boolean **`rthread = true`** (false means real child!).",
+      "Stack-Free Inorder Loop: Start at `leftmost(root)`; print `cur`; if `cur->rthread == true`, step immediately `cur = cur->right` (straight to successor!); else step into `cur->right` and slide `leftmost(cur->right)` — runs `O(n)` time, **`O(1)` auxiliary space**!"
+    ],
+    "finalAnswer": "`N + 1` empty `NULL` pointers convert into Inorder Successor threads (`rthread = true`), traversing the tree in `O(n)` time and `O(1)` stack memory.",
+    "examTip": "Keep dummy header `head` on Threaded Trees so the rightmost node’s thread loops cleanly to the dummy instead of dangling `NULL`!"
+  },
+  {
+    "id": "cs301-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Huffman Tree Construction & Prefix Proof",
+    "topicOrder": 5,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Construct an optimal **Huffman Prefix Tree** for characters `E:35, T:25, A:18, O:12, I:7, N:3` (total `100`), generate their binary codes (`Left=0, Right=1`), decode bitstring `011101100`, and compute compression savings vs 3-bit fixed width.",
+    "formulaOrRule": "Always extract 2 minimum-weight roots from Min-Heap and merge (`N - 1` merges); place characters strictly at leaves.",
+    "steps": [
+      "Merges: (1) `N(3)+I(7)=NI(10)`; (2) `NI(10)+O(12)=NIO(22)`; (3) `A(18)+NIO(22)=ANIO(40)`; (4) `T(25)+E(35)=TE(60)`; (5) Root `TE(60) + ANIO(40) = 100` (if smaller subtree goes Left: `ANIO=0`, `TE=1` -> `T=10, E=11`, `A=00`, `O=011`, `I=0101`, `N=0100`; lengths `E:2, T:2, A:2, O:3, I:4, N:4`).",
+      "Wait verify depths & weighted sum: `35(2) + 25(2) + 18(2) + 12(3) + 7(4) + 3(4) = 70 + 50 + 36 + 36 + 28 + 12 = 232 bits` (vs `100 * 3 = 300 bits` fixed — saves `68` bits = `22.7%`!).",
+      "Decode `011101100` cleanly root-to-leaf: `011` (`O`), `10` (`T`), `11` (`E`), `00` (`A`) -> **`OTEA`**!"
+    ],
+    "finalAnswer": "Total Huffman bits = **`232` bits** (saving `22.7%` vs 300); sample `011101100` decodes unambiguously as **`OTEA`**.",
+    "examTip": "Even if two branches swap Left vs Right (`0` vs `1`), the weighted average bit count (`232` here) is mathematically INVARIANT and optimal!"
+  },
+  {
+    "id": "cs301-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Expression Tree Conversion & Evaluation",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Build the Expression Tree for Postfix **`5 3 + 8 2 - *`**, print its Preorder, Inorder (parenthesized), and Postorder traversals, and show how recursive Postorder evaluation computes its value.",
+    "formulaOrRule": "Operand -> push leaf; Operator `op` -> pop `right = T2`, pop `left = T1`, push `Node(op, left, right)`.",
+    "steps": [
+      "Build Tree: `5, 3` -> `+` builds `+(5, 3)`. `8, 2` -> `-` builds `-(8, 2)`. Final `*` pops right `-(8, 2)` and left `+(5, 3)` -> Root **`*`**, Left `+(5, 3)`, Right `-(8, 2)`.",
+      "Traversals: Preorder = `* + 5 3 - 8 2`; Inorder = `(5 + 3) * (8 - 2)`; Postorder = `5 3 + 8 2 - *`.",
+      "Recursive Postorder `eval(root)`: Evaluates left `eval(+) = 5 + 3 = 8`, evaluates right `eval(-) = 8 - 2 = 6`, applies `*` -> `8 * 6 = 48`."
+    ],
+    "finalAnswer": "Root `*(+(5,3), -(8,2))`; Inorder = `(5 + 3) * (8 - 2)`; Postorder evaluation returns **`48`**.",
+    "examTip": "Notice the first subtree popped off the Stack during Expression Tree construction MUST become the **RIGHT** child (`8 - 2`, never `2 - 8`!)."
+  },
+  {
+    "id": "cs301-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Full AVL Tree Insertion Trace",
+    "topicOrder": 1,
+    "marks": 7,
+    "questionType": "trace",
+    "q": "Construct an **AVL Tree** by inserting keys **`[20, 30, 40, 10, 5, 15, 12]`** sequentially, showing every Balance Factor violation (`+/- 2`) and exact rotation (`LL, RR, LR, RL`) performed.",
+    "formulaOrRule": "`BF = Height(L) - Height(R)`; trace two steps toward inserted key from lowest `+/- 2` node to pick `LL/RR/LR/RL`.",
+    "steps": [
+      "Insert `20, 30, 40`: `20` hits `BF = -2` with `30` `BF = -1` -> **`RR` Single Left Rotation** on `20` -> Root `30(20, 40)` (`BF=0`!).",
+      "Insert `10` (left of `20`), then `5` (left of `10`): `20` hits `BF = +2`, `10` has `BF = +1` -> **`LL` Single Right Rotation** on `20` -> `30(Left=10(5, 20), Right=40)` (`BF=0`!).",
+      "Insert `15` (left of `20`, balanced: `30` has `L height 2`, `R height 0` -> wait! `30` (`L=10(5, 20(15,-))` has Left height `2` (`10->20->15`) vs Right height `0` (`40`) -> **`BF(30) = +2`**!). Check child `10`: `10` has `Left=5 (h=0)`, `Right=20(15,-) (h=1)` -> **`BF(10) = -1` -> `LR` Zig-Zag Rotation at Root `30`!!**",
+      "Execute `LR` Double Rotation (Left on `10` pulling `20` up -> `20(10(5, 15), 30)`? Wait: Left rotate `10,20` moves `15` to `10->right` (`20(10(5,15), -)`), then Right rotate `30,20` makes **`20` new Root (`Left=10(5, 15)`, `Right=30(-, 40)`)**)! Finally insert `12` cleanly under `15->left` -> ALL `|BF| <= 1` (`20` has `L height 2`, `R height 1`, `BF=+1`)!"
+    ],
+    "finalAnswer": "`RR` on `20`, `LL` on `20`, and `LR` double rotation at `30` yield final balanced AVL Root **`20(Left: 10(5, 15(12, -)), Right: 30(-, 40))`**.",
+    "examTip": "Recompute ancestor heights UP TO THE ROOT after every single insert—imbalances like `BF(30) = +2` frequently strike the Root rather than the immediate parent!"
+  },
+  {
+    "id": "cs301-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "AVL Minimum Nodes & Height Bound Proof",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Compute the minimum number of nodes `S(h)` required in an AVL Tree of height `h = 0, 1, 2, 3, 4, 5` (root alone has height `0`), state the general Fibonacci recurrence, and find the **maximum valid AVL height** for **`N = 25`** nodes.",
+    "formulaOrRule": "`S(h) = S(h-1) + S(h-2) + 1` with `S(0) = 1, S(1) = 2`.",
+    "steps": [
+      "To build the sparsest valid AVL tree of height `h`, give the Root one child of height `h - 1` and the other child of height `h - 2` (`|BF| = 1`): `S(h) = S(h-1) + S(h-2) + 1`.",
+      "Compute values: `S(0) = 1`, `S(1) = 2`, `S(2) = 2 + 1 + 1 = 4`, `S(3) = 4 + 2 + 1 = 7`, `S(4) = 7 + 4 + 1 = 12`, `S(5) = 12 + 7 + 1 = 20`, `S(6) = 20 + 12 + 1 = 33`.",
+      "For `N = 25` nodes: `S(5) = 20 <= 25 < S(6) = 33`, so height `6` is impossible (needs 33+ nodes!) -> **Maximum possible AVL height = `5`**!"
+    ],
+    "finalAnswer": "`S(0..5) = [1, 2, 4, 7, 12, 20]`; a `25`-node AVL tree has maximum valid height **`h = 5`**.",
+    "examTip": "Check whether your exam counts height by edges (`S(0)=1`, leaf=0) vs levels/nodes (`S(1)=1`, leaf=1)—always write `h(leaf) = 0` explicitly!"
+  },
+  {
+    "id": "cs301-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Binary Min-Heap Build, Insert & DeleteMin",
+    "topicOrder": 3,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Given 1-indexed array `[ , 40, 15, 30, 8, 25, 10, 5]`: (a) run `O(n)` Floyd `buildHeap` to convert it into a **Min-Heap**, (b) trace `insert(6)`, and (c) trace `deleteMin()`.",
+    "formulaOrRule": "`buildHeap` percolates down from `i = floor(n/2)` down to `1`; `insert` percolates UP from `n+1`; `deleteMin` replaces `A[1] = A[n]` and percolates DOWN.",
+    "steps": [
+      "(a) Floyd `buildHeap` (`n = 7`, start `i = 3` -> `1`): `i=3`: `30` vs min child `5` -> swap `[ , 40, 15, 5, 8, 25, 10, 30]`; `i=2`: `15` vs `8` -> swap `[ , 40, 8, 5, 15, 25, 10, 30]`; `i=1`: `40` vs `5` -> swap `5` up, then `40` vs `10` -> **`[ , 5, 8, 10, 15, 25, 40, 30]`**!",
+      "(b) `insert(6)` appends at `index 8` (`parent 4 = 15 > 6` -> swap; `parent 2 = 8 > 6` -> swap; `parent 1 = 5 <= 6` stops!) -> `[ , 5, 6, 10, 8, 25, 40, 30, 15]`.",
+      "(c) `deleteMin()` removes `5`, moves last leaf `15` up to `A[1]`, swaps `15` down with smaller child `6`, then swaps `15` with `8` -> **`[ , 6, 8, 10, 15, 25, 40, 30]`**!"
+    ],
+    "finalAnswer": "(a) Built `[ , 5, 8, 10, 15, 25, 40, 30]`; (b) After `insert(6)`: `[ , 5, 6, 10, 8, 25, 40, 30, 15]`; (c) After `deleteMin()`: `[ , 6, 8, 10, 15, 25, 40, 30]`.",
+    "examTip": "Remember `percolateDown` ALWAYS swaps the parent with its **SMALLER** child (in a Min-Heap) so the new parent stays smaller than BOTH children!"
+  },
+  {
+    "id": "cs301-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Why Floyd BuildHeap Runs in O(n)",
+    "topicOrder": 4,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Prove intuitively and mathematically why Floyd’s bottom-up `buildHeap` builds an `N`-node heap in **`O(N)`** time rather than `O(N log N)`.",
+    "formulaOrRule": "Sum of node heights across a perfect binary tree `sum_{h=0}^{log N} h * (N / 2^(h+1)) <= N`.",
+    "steps": [
+      "Top-Down `N * insert` (`O(N log N)`) pays longest `log N` percolation on the bottom `N/2` leaf nodes inserted last.",
+      "Bottom-Up `buildHeap` reverses that workload: the bottom `N/2` leaves have height `0` (**0 swaps!**); `N/4` nodes at height `1` do at most **1 swap**; `N/8` at height `2` do at most **2 swaps**, and only **1 root** travels `log N`!",
+      "Exact Sum: `N * (0 + 1/4 + 2/8 + 3/16 + ...) = N * sum(k / 2^(k+1))`. Because `sum(k / 2^k) = 2`, total work is strictly bounded by **`<= 2N` (`O(N)`)**!"
+    ],
+    "finalAnswer": "Most nodes sit near the bottom leaves at tiny heights (`h = 0, 1, 2`), bounding total `percolateDown` swaps strictly below `N` (`O(N)` linear!).",
+    "examTip": "Contrast clearly: `buildHeap` takes `O(N)`, whereas **Heap Sort** still takes `O(N log N)` because `N` repeated `deleteMin()` pops run from the top root!"
+  },
+  {
+    "id": "cs301-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Disjoint Sets Union-by-Size & Path Compression",
+    "topicOrder": 5,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Eight items `0..7` begin as singletons (`parent[i] = -1` using Union-by-Size, breaking ties by making smaller index root). Trace `parent[]` after: `union(0,1), union(2,3), union(0,2), union(4,5), union(6,7), union(4,6), union(0,4)`, and then trace `find(7)` with **Path Compression**.",
+    "formulaOrRule": "Negative `parent[root] = -size`; attach smaller-size tree under larger-size root (tie -> keep smaller index root); `find(x)` flattens visited nodes straight to root.",
+    "steps": [
+      "`union(0,1)` -> `p[0]=-2, p[1]=0`; `union(2,3)` -> `p[2]=-2, p[3]=2`; `union(0,2)` (tie size 2 -> `0` stays root!) -> `p[0]=-4, p[2]=0`.",
+      "Symmetric right half: `union(4,5)` -> `p[4]=-2, p[5]=4`; `union(6,7)` -> `p[6]=-2, p[7]=6`; `union(4,6)` -> `p[4]=-4, p[6]=4`.",
+      "`union(0,4)` (tie size 4 -> `0` stays root!) -> `p[0]=-8, p[4]=0`. Deepest node `7` walks `7 -> 6 -> 4 -> 0` (depth 3 = `log2 8`!).",
+      "Execute `find(7)` with **Path Compression**: visits `7 -> 6 -> 4 -> 0`, returns root `0`, and rewires **`p[4] = 0, p[6] = 0, p[7] = 0`** directly under root `0`!"
+    ],
+    "finalAnswer": "Before Path Compression `7->6->4->0`; after `find(7)`, `parent = [-8, 0, 0, 2, 0, 4, 0, 0]` (`4, 6, 7` flattened directly to `0`!).",
+    "examTip": "Notice why Union-by-Rank never changes `rank` except on equal-rank merges (`rank++`), whereas Path Compression leaves `rank` unchanged as an upper bound!"
+  },
+  {
+    "id": "cs301-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Min-Max Heap & AVL vs Heap Selection",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Choose between an **AVL Tree** and a **Binary Heap** for these 3 real systems justifying exact Big-O costs: (1) Real-time OS Priority Job Dispatcher, (2) Sorted Student Database supporting `rangeQuery(low, high)`, and (3) Finding Top `k` largest numbers from 10 Million streaming scores.",
+    "formulaOrRule": "Heap: `O(1)` top peek + `O(log k)` pop/replace (no range); AVL: `O(log n)` sorted search + `O(log n + output)` ranges.",
+    "steps": [
+      "(1) OS Priority Dispatcher: Needs ONLY `insert()` and `deleteMin()`/`extractMax()` -> **Binary Heap** (contiguous array cache-friendly, no per-node pointers, `O(n)` build).",
+      "(2) `rangeQuery(low, high)` Database: Heap has NO sibling order (`O(n)` scan!); **AVL Tree** finds `low` in `O(log n)` and sweeps sorted Inorder up to `high` cleanly.",
+      "(3) Top `k` largest from 10M stream: Keep a tiny size-`k` **Min-Heap**! Compare each incoming score against `A[1]` (`O(1)`): if larger, replace root and `percolateDown` in `O(log k)` -> total **`O(N log k)` time and `O(k)` RAM!**"
+    ],
+    "finalAnswer": "(1) Binary Heap; (2) AVL Tree (range scans); (3) Size-`k` Min-Heap filtering stream in `O(N log k)` time & `O(k)` RAM!",
+    "examTip": "Memorize Problem (3): finding Top `k` **LARGEST** elements uses a **MIN-Heap** of size `k` (so the weakest member of the top `k` sits at root ready for instant eviction!)."
+  },
+  {
+    "id": "cs301-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Linear, Quadratic & Double Hashing Trace",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Insert keys **`[43, 21, 54, 65, 32]`** into an initially empty Hash Table of Prime size **`M = 11`** (`h1(k) = k mod 11`) using: (a) **Quadratic Probing** `(h1(k) + i^2) mod 11`, and (b) **Double Hashing** `(h1(k) + i * h2(k)) mod 11` with `h2(k) = 7 - (k mod 7)`.",
+    "formulaOrRule": "Compute `h1` first (`43->10, 21->10, 54->10, 65->10, 32->10` — deliberate heavy collision stress test!); probe `i = 1, 2, 3...`.",
+    "steps": [
+      "Notice ALL 5 keys hash to slot `10` (`43%11=10, 21%11=10, 54%11=10, 65%11=10, 32%11=10`)! Watch how Quadratic vs Double Hashing separate them:",
+      "(a) **Quadratic Probing**: `43 -> 10`; `21` (`10+1=11%11=0`) -> **`0`**; `54` (`0` full -> `10+4=14%11=3`) -> **`3`**; `65` (`0,3` full -> `10+9=19%11=8`) -> **`8`**; `32` (`0,3,8` full -> `10+16=26%11=4`) -> **`4`**! (`[21, -, -, 54, 32, -, -, -, 65, -, 43]` — Secondary Clustering still probed `10, 0, 3, 8, 4` identically!).",
+      "(b) **Double Hashing**: `43 -> 10`; `21` (`h2=7-(21%7)=7`) -> `(10+7)%11 = 6` -> **`6`**; `54` (`h2=7-(54%7=5)=2`) -> `(10+2)%11 = 1` -> **`1`**; `65` (`h2=7-(65%7=2)=5`) -> `(10+5)%11 = 4` -> **`4`**; `32` (`h2=7-(32%7=4)=3`) -> `(10+3)%11 = 2` -> **`2`** — ZERO secondary probe collisions!"
+    ],
+    "finalAnswer": "Quadratic places `[21@0, 54@3, 32@4, 65@8, 43@10]` (10 total extra probes); Double Hashing lands `[54@1, 32@2, 65@4, 21@6, 43@10]` in just 1 jump each!",
+    "examTip": "Verify Double Hashing eliminates BOTH Primary AND Secondary clustering because `h2(k)` computes a unique jump stride per key!"
+  },
+  {
+    "id": "cs301-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Separate Chaining vs Open Addressing & Rehashing",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare **Separate Chaining** vs **Open Addressing** across Load Factor limits (`lambda`), Deletion handling (`Lazy Tombstones`), Memory efficiency, and **Rehashing** triggers.",
+    "formulaOrRule": "Chaining keeps `lambda <= 1.0` with linked buckets; Open Addressing requires `lambda <= 0.5` inside one contiguous array using `DELETED` tombstones.",
+    "steps": [
+      "Load Factor (`lambda = N / M`): Chaining stores linked lists per bucket (`average length lambda`, works cleanly up to `lambda ~ 1.0` and degrades gracefully if overloaded). Open Addressing keeps all entries inside the array (`lambda` CANNOT exceed `1.0`; keep `lambda <= 0.5` for fast probes & Quadratic theorem guarantee!).",
+      "Deletion Hazard: Chaining unlinks list nodes directly in `O(1)`. Open Addressing MUST mark removed slots **`DELETED` (Lazy Deletion)** instead of `EMPTY` so downstream collided lookups never abort early (and periodic Rehash cleans accumulated tombstones!).",
+      "Rehashing: Allocate a new **Prime size >= `2 * M_old`** and re-insert all active keys cleanly in `O(n)` (`O(1)` amortized)."
+    ],
+    "finalAnswer": "Chaining tolerates `lambda ~ 1` and deletes nodes directly; Open Addressing eliminates pointer overhead at `lambda <= 0.5` using Tombstones.",
+    "examTip": "Remember when `Rehash` counts load factor for Open Addressing, accumulated `DELETED` tombstones count toward dead probe chains too—so Rehashing flushes tombstones cleanly!"
+  },
+  {
+    "id": "cs301-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Insertion Sort & Shell Sort Trace",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Trace **Shell Sort** on `[35, 12, 14, 9, 15, 45, 32, 95, 40, 5]` (`n = 10`) using gaps **`h = 5 -> 2 -> 1`**, and explain how Insertion Sort achieves `O(n)` on the final `1`-gap pass.",
+    "formulaOrRule": "Each `h`-sort insertion-sorts interleaved `h`-sublists (`indices i, i+h, i+2h...`), removing long-distance inversions early.",
+    "steps": [
+      "Pass `h = 5` (pair `(0,5), (1,6), (2,7), (3,8), (4,9)`): `(35,45)` ok; `(12,32)` ok; `(14,95)` ok; `(9,40)` ok; `(15,5)` swaps to `(5,15)` -> `[35, 12, 14, 9, 5, 45, 32, 95, 40, 15]`.",
+      "Pass `h = 2` (even indices `[35, 14, 5, 32, 40]` -> `[5, 14, 32, 35, 40]`; odd indices `[12, 9, 45, 95, 15]` -> `[9, 12, 15, 45, 95]`): Interleaved array is now `[5, 9, 14, 12, 32, 15, 35, 45, 40, 95]` — **nearly sorted!**",
+      "Final Pass `h = 1` (standard Insertion Sort): Only 3 tiny neighbor shifts (`12` past `14`, `15` past `32`, `40` past `45`) complete sorting in linear `O(n)` work -> **`[5, 9, 12, 14, 15, 32, 35, 40, 45, 95]`**!"
+    ],
+    "finalAnswer": "After `h=5` and `h=2` eliminate long-range inversions, final `h=1` finishes in linear steps -> `[5, 9, 12, 14, 15, 32, 35, 40, 45, 95]`.",
+    "examTip": "Notice why Shell’s original `n/2, n/4, ..., 1` gaps can still take `O(n^2)` on powers-of-two arrays (odd/even indices stay separated until `h=1`!), whereas **Hibbard (`2^k - 1`)** odd gaps give `O(n^(3/2))`!"
+  },
+  {
+    "id": "cs301-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Merge Sort vs Quick Sort vs Heap Sort",
+    "topicOrder": 4,
+    "marks": 6,
+    "questionType": "conceptual",
+    "q": "Compare **Merge Sort**, **Quick Sort (Median-of-Three)**, and **Heap Sort** across Time (Best/Avg/Worst), Extra RAM, Stability, Cache Efficiency, and Linked-List suitability.",
+    "formulaOrRule": "Merge = Stable + `O(n log n)` worst + `O(n)` RAM; Quick = Fastest cache average + In-Place + Unstable; Heap = `O(n log n)` worst + `O(1)` RAM + Unstable.",
+    "steps": [
+      "Time Complexity: **Merge Sort** and **Heap Sort** guarantee `Theta(n log n)` in Best, Average, AND Worst cases. **Quick Sort** hits `O(n log n)` expected/average (fastest inner loop in practice!) yet risks `O(n^2)` worst case if adversarial pivots trigger `0 vs n-1` splits.",
+      "Space & Stability: **Merge Sort** is **STABLE** (`<=` picks left tie first!) yet allocates `O(n)` temporary array (`O(1)` space on Linked Lists!). **Heap Sort** needs strictly **`O(1)`** RAM (Unstable). **Quick Sort** sorts in-place using `O(log n)` stack (Unstable).",
+      "Practical Choice: Pick Quick Sort for fast in-memory arrays (`std::sort` Introsort switches to Heap Sort if depth exceeds `2 log n`!); pick Merge Sort for Stability, Linked Lists (`std::list::sort`), and External Disk Sorting."
+    ],
+    "finalAnswer": "Merge Sort wins Stability & Linked Lists (`O(n log n)` + `O(n)` RAM); Quick Sort wins raw array speed; Heap Sort guarantees `O(n log n)` in strict `O(1)` memory.",
+    "examTip": "Explain **Introsort** (C++ `std::sort`) as a killer capstone point: Quick Sort with Median-of-3 that falls back cleanly to Heap Sort if recursion gets too deep!"
+  },
+  {
+    "id": "cs301-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Omega(n log n) Lower Bound & Radix Sort",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "(a) Prove using a **Binary Decision Tree** why EVERY comparison-based sort requires at least `Omega(n log n)` worst-case comparisons. (b) Trace **LSD Radix Sort** on `[329, 457, 657, 839, 436, 720, 355]` explaining how it finishes in `O(d * (n + k))`.",
+    "formulaOrRule": "Decision tree with `n!` distinct permutation leaves requires height `h >= ceil(log2(n!)) = Omega(n log n)`.",
+    "steps": [
+      "(a) Lower Bound Proof: A deterministic comparison sort outputs one of `n!` possible index permutations at its leaves (`<= 2^h` leaves in a binary yes/no comparison tree of height `h`). Thus `2^h >= n! => h >= log2(n!)`. By Stirling (`n! >= (n/e)^n`), `log2(n!) >= n log2(n) - n log2(e) = Omega(n log n)`!",
+      "(b) Radix Sort (`d = 3` stable passes from **Least Significant Digit (1s)** -> **10s** -> **100s** — MUST use Stable digit bucket queues!): Pass 1 (ones): `[720, 355, 436, 457, 657, 329, 839]` (notice `457` stays before `657`!).",
+      "Pass 2 (tens): `[720, 329, 436, 839, 355, 457, 657]`. Pass 3 (hundreds): **`[329, 355, 436, 457, 657, 720, 839]`** -> sorted in `3*(7+10)` steps without a single `<` key comparison!"
+    ],
+    "finalAnswer": "Comparison sorts hit Decision-Tree floor `log2(n!) = Omega(n log n)`; LSD Radix Sort runs `O(d(n+k))` using Stable FIFO digit buckets.",
+    "examTip": "Warn why Radix Sort breaks completely if the digit-bucket sort is NOT **Stable** (sorting MSD without stability or breaking ties scrambles lower digits!)."
+  },
+  {
+    "id": "cs301-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Graph Representation, BFS/DFS & Cycle Detection",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare **Adjacency Matrix** vs **Adjacency List** for a directed graph `(V, E)`, and trace how **Kahn’s Topological Sort (`BFS` in-degree Queue)** detects whether course prerequisites contain a cycle.",
+    "formulaOrRule": "Matrix: `O(V^2)` space, `O(1)` edge check; List: `O(V + E)` space & BFS/DFS time; Kahn Topological Sort visits `== V` vertices iff graph is a Directed Acyclic Graph (DAG).",
+    "steps": [
+      "Adjacency Matrix (`V x V` booleans/weights): Checks `hasEdge(u, v)` in `O(1)` yet consumes `O(V^2)` memory and `O(V^2)` full scan—ideal for dense graphs. Adjacency List (`V` linked/vector neighbor lists): Uses compact `O(V + E)` memory and runs BFS/DFS in optimal `O(V + E)` for sparse networks.",
+      "Topological Sort (Kahn’s Algorithm): Compute `inDegree[v]` for all vertices; enqueue all vertices with `inDegree == 0` into a Queue.",
+      "While Queue non-empty: dequeue `u`, append to sorted order (`count++`), and decrement `inDegree[w]--` for each neighbor `w` (enqueue `w` if `inDegree[w]` hits `0`). If `count < V` when Queue empties, remaining nodes form a **Directed Cycle** (`NOT a Directed Acyclic Graph`)!"
+    ],
+    "finalAnswer": "Lists save space/time (`O(V+E)`) on sparse graphs; Kahn’s zero-in-degree Queue outputs a valid Topological order iff all `V` vertices process (`count == V`, proving acyclic `DAG`).",
+    "examTip": "Notice BFS shortest path guarantees fewest EDGES only on **unweighted** graphs—weighted positive edges require **Dijkstra’s** (`Min-Heap`), not plain BFS!"
+  }
+]

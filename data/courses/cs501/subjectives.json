@@ -1,0 +1,600 @@
+[
+  {
+    "id": "cs501_p1_s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Two compilers generate code for the same workload on a 2.0 GHz processor. Instruction classes have CPI: Data Transfer = 3, ALU = 4, Control = 5. Program 1 executes 4 Data Transfer, 8 ALU, and 6 Control instructions (×10^6). Program 2 executes 6 Data Transfer, 7 ALU, and 9 Control instructions (×10^6). Compare both programs by (1) Instruction Count (IC), (2) Weighted CPI, and (3) Execution Time (ET).",
+    "given": "Clock f = 2.0 GHz (T = 0.5 ns). CPI_DT = 3, CPI_ALU = 4, CPI_Ctrl = 5. P1 counts = (4, 8, 6) × 10^6; P2 counts = (6, 7, 9) × 10^6.",
+    "formulaOrRule": "Total Clock Cycles = Sum(IC_i × CPI_i); Execution Time (ET) = Total Cycles / f; Weighted Clocks Per Instruction (CPI) = Total Cycles / IC.",
+    "steps": [
+      "1. Instruction Count (IC): IC_1 = (4 + 8 + 6) × 10^6 = 18 × 10^6 instructions. IC_2 = (6 + 7 + 9) × 10^6 = 22 × 10^6 instructions.",
+      "2. Total Clock Cycles: Cycles_1 = (4×3 + 8×4 + 6×5) × 10^6 = (12 + 32 + 30) × 10^6 = 74 × 10^6 cycles. Cycles_2 = (6×3 + 7×4 + 9×5) × 10^6 = (18 + 28 + 45) × 10^6 = 91 × 10^6 cycles.",
+      "3. Weighted CPI: CPI_1 = 74 / 18 = 4.11 cycles/instr. CPI_2 = 91 / 22 = 4.14 cycles/instr.",
+      "4. Execution Time (ET) at 2.0 GHz: ET_1 = (74 × 10^6) / (2.0 × 10^9) = 0.037 s (37 ms). ET_2 = (91 × 10^6) / (2.0 × 10^9) = 0.0455 s (45.5 ms)."
+    ],
+    "finalAnswer": "Program 1 is faster: IC = 18M (vs 22M), Weighted CPI = 4.11 (vs 4.14), and Execution Time = 37.0 ms (vs 45.5 ms), giving a speedup of 45.5 / 37.0 = 1.23× over Program 2.",
+    "examTip": "Always multiply each instruction class count by its own Clocks Per Instruction (CPI) first rather than averaging the three CPI values unweighted (which would wrongly give 4.0 for both)."
+  },
+  {
+    "id": "cs501_p1_s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CPU Performance Metrics & Amdahl's Law",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A scientific application spends 70% of its runtime in floating-point matrix kernels and 30% in sequential I/O setup. Hardware option A speeds up the matrix kernel by 7×, while option B speeds up the entire CPU (both parts) by 2.2×. Use Amdahl's Law to determine which option yields higher overall speedup and compute the theoretical limit if the matrix kernel took zero time.",
+    "given": "F_enh = 0.70, S_A = 7.0 (for 70% only); Option B applies S_B = 2.2 to 100% of execution time.",
+    "formulaOrRule": "Amdahl's Law: Speedup_overall = 1 / ((1 - F_enh) + F_enh / S_enh); Limit as S_enh -> infinity is 1 / (1 - F_enh).",
+    "steps": [
+      "1. Evaluate Option A: Speedup_A = 1 / ((1 - 0.70) + (0.70 / 7.0)) = 1 / (0.30 + 0.10) = 1 / 0.40 = 2.50×.",
+      "2. Evaluate Option B: Since Option B accelerates 100% of runtime, Speedup_B = 2.20×.",
+      "3. Compare options: 2.50× > 2.20×, so Option A delivers higher net performance.",
+      "4. Theoretical ceiling for accelerating only the 70% kernel (S_enh -> infinity): Max Speedup = 1 / (1 - 0.70) = 1 / 0.30 = 3.33×."
+    ],
+    "finalAnswer": "Option A wins with 2.50× overall speedup (versus 2.20× for Option B); optimizing only the 70% kernel can never exceed 3.33× overall speedup.",
+    "examTip": "Never forget the unenhanced fraction (1 - F_enh) in the denominator—that single term caps every partial hardware accelerator."
+  },
+  {
+    "id": "cs501_p1_s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC Architecture & Hand Assembly",
+    "topicOrder": 3,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a complete Simple RISC Computer (SRC) assembly program (with .ORG and .DW directives) to evaluate Z = 16(a + b) - 32(c - 58) without modifying a, b, or c, assuming SRC lacks a multiply instruction. Also hand-assemble the instruction \"addi R3, R1, -58\" or \"st R9, z\" (at address 212).",
+    "given": "Variables a, b, c, z sit at addresses 200, 204, 208, 212 (.ORG 200); code starts at .ORG 400. SRC opcodes: ld=1 (00001), st=3 (00011), addi=13 (01101), add=12, sub=14, shl=28.",
+    "formulaOrRule": "Multiply by 2^k via shl by k bits (16 = 2^4, 32 = 2^5). SRC Type C: op<31..27> | ra<26..22> | rb<21..17> | c2<16..0>; rb=0 when omitted.",
+    "steps": [
+      "1. Data & Code Assembly:\n.ORG 200\na: .DW 1\nb: .DW 1\nc: .DW 1\nz: .DW 1\n.ORG 400\nld R1, c\naddi R3, R1, -58\nshl R7, R3, 5\nld R4, a\nld R5, b\nadd R6, R4, R5\nshl R8, R6, 4\nsub R9, R8, R7\nst R9, z\nstop",
+      "2. Verify shift exponents: 32(c - 58) uses shl R7, R3, 5 (since 2^5 = 32); 16(a + b) uses shl R8, R6, 4 (since 2^4 = 16); final subtraction computes R9 = 16(a+b) - 32(c-58).",
+      "3. Hand-assemble \"st R9, z\" (Type C, z = 212): op = 00011 (3), ra = 01001 (9 = R9), rb = 00000 (unused -> 0), c2 (17-bit 212 = D4h) = 00000 0000 1101 0100.",
+      "4. Concatenate 32 bits and convert to hex: 0001 1010 0100 0000 0000 0000 1101 0100_2 = 1A4000D4h."
+    ],
+    "finalAnswer": "SRC program evaluates Z = 16(a+b) - 32(c-58) in 9 instructions using shl by 4 and 5; \"st R9, z\" at z = 212 assembles to 1A4000D4h.",
+    "examTip": "Check operand order carefully in sub R9, R8, R7 (R[9] <- R[8] - R[7]); reversing R8 and R7 flips the sign of Z!"
+  },
+  {
+    "id": "cs501_p1_s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Register Transfer Language (RTL)",
+    "topicOrder": 4,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Write the exact behavioral Register Transfer Language (RTL) descriptions for five FALCON-A / SRC instructions: (a) movi R3, 45, (b) in R3, 57, (c) out R6, 15, (d) ret R3, and (e) SRC brzr R3, R4.",
+    "given": "R[i] denotes General-Purpose Register i, IO[port] denotes Isolated I/O port space, and PC denotes the Program Counter.",
+    "formulaOrRule": "Behavioral Register Transfer Language (RTL) uses <- for register/memory/I/O transfers and (condition): for conditional execution.",
+    "steps": [
+      "1. Immediate Move: movi R3, 45 transfers constant 45 into register 3 -> R[3] <- 45.",
+      "2. Isolated Input/Output: in R3, 57 reads port 57 into R3 -> R[3] <- IO[57]; out R6, 15 writes R6 to port 15 -> IO[15] <- R[6].",
+      "3. Procedure Return: ret R3 restores the Program Counter from link register R3 -> PC <- R[3].",
+      "4. Conditional Branch (SRC): brzr R3, R4 tests R[4] and branches to R[3] if zero -> (R[4] = 0): PC <- R[3]."
+    ],
+    "finalAnswer": "(a) R[3] <- 45; (b) R[3] <- IO[57]; (c) IO[15] <- R[6]; (d) PC <- R[3]; (e) (R[4] = 0): PC <- R[3].",
+    "examTip": "In FALCON-A \"in\" and \"out\", use IO[port] rather than M[port] to distinguish Isolated Input/Output (I/O) from main memory M[]."
+  },
+  {
+    "id": "cs501_p1_s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SRC & FALCON-A ISA Comparison",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Contrast the Simple RISC Computer (SRC) and FALCON-A Instruction Set Architectures (ISAs) across instruction width, register file size, memory address space, I/O mechanism, and branch target range.",
+    "given": "Both SRC and FALCON-A are Load/Store Reduced Instruction Set Computer (RISC) teaching machines in CS501.",
+    "formulaOrRule": "Compare bitfield budgets: fixed instruction word size determines register field bits (log2 GPRs) and immediate constant widths.",
+    "steps": [
+      "1. Word & Instruction Size: SRC uses 32-bit instructions and 32-bit words; FALCON-A uses compact 16-bit instructions and 16-bit words.",
+      "2. General-Purpose Registers (GPRs): SRC provides 32 GPRs (R0–R31, 5-bit fields); FALCON-A provides 8 GPRs (R0–R7, 3-bit fields) and uses R0 implicitly in mul/div.",
+      "3. Address Space & Constants: SRC addresses 2^32 bytes (4 GB) with 17-bit c2 and 22-bit PC-relative c1; FALCON-A addresses 2^16 bytes (64 KB) with 5-bit c1 and 8-bit c2 (-128 to +127).",
+      "4. I/O & Branching: SRC uses Memory-Mapped I/O (ld/st) and register-indirect branches (br/brl); FALCON-A adds Isolated I/O (in/out) and PC-relative 8-bit displacement jumps (jump, jz, jpl, jmi)."
+    ],
+    "finalAnswer": "SRC is a 32-bit, 32-GPR, 4 GB Memory-Mapped RISC architecture, whereas FALCON-A is a 16-bit, 8-GPR, 64 KB RISC machine with dedicated Isolated I/O (in/out) and 8-bit relative branches.",
+    "examTip": "Remember that in both processors the opcode field is 5 bits wide (bits 31..27 in SRC; bits 15..11 in FALCON-A)."
+  },
+  {
+    "id": "cs501_p1_s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CISC vs RISC & Sign Extension",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Compare Complex Instruction Set Computer (CISC) and Reduced Instruction Set Computer (RISC) architectures across instruction length, memory operands, hardware vs software emphasis, and pipelining.",
+    "given": "CS501 Lecture 11 architectural comparison (e.g., MC68000 / x86 vs SRC / SPARC).",
+    "formulaOrRule": "CISC minimizes instruction count via rich multi-clock instructions; RISC minimizes Clocks Per Instruction (CPI) and cycle time via uniform single-cycle instructions.",
+    "steps": [
+      "1. Instruction Length & Complexity: CISC uses variable-length multi-clock instructions (smaller code size); RISC uses fixed-length (32-bit) single-clock instructions.",
+      "2. Memory Access Model: CISC allows memory-to-memory arithmetic (LOAD/STORE embedded inside ALU ops); RISC enforces strict Load/Store separation (ALU works only on registers).",
+      "3. Hardware vs Software & Pipelining: CISC places complexity in hardware microcode ROM, making pipelining harder; RISC shifts complexity to the compiler and spends silicon on large register files and smooth CPI ≈ 1 pipelines."
+    ],
+    "finalAnswer": "CISC emphasizes hardware complexity, compact code, and memory-to-memory instructions with high CPI, whereas RISC emphasizes compiler scheduling, fixed-length Load/Store formats, large register files, and single-cycle pipelining.",
+    "examTip": "Always state the load/store rule and hardware-vs-software emphasis explicitly, as VU grading rubrics award marks for those four exact contrasts."
+  },
+  {
+    "id": "cs501_p2_s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus (Unibus) Structural RTL & Control Signals",
+    "topicOrder": 1,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Derive the step-by-step Structural Register Transfer Language (RTL) and corresponding control signals for the Simple RISC Computer (SRC) instruction \"ld R3, 40(R1)\" (Type C indexed load) on a 1-bus datapath.",
+    "given": "1-bus SRC datapath with PC, IR, MAR, MBR, Register File, Latch A, ALSU (INC4, ADD, C=B), Latch C, and MRead.",
+    "formulaOrRule": "Only one register drives the internal bus per clock step; use Latch A and Latch C to buffer ALU inputs/outputs, and c2out to place sign-extended IR<16..0> onto the bus.",
+    "steps": [
+      "1. T0 (Fetch address & PC+4): MAR <- PC, C <- PC + 4  |  Control Signals: PCout, LMAR, INC4, LC.",
+      "2. T1 (Memory read & update PC): MBR <- M[MAR], PC <- C  |  Control Signals: MRead, Cout, LPC.",
+      "3. T2 (Load IR): IR <- MBR  |  Control Signals: MBRout, LIR.",
+      "4. T3 (Load base R1 into Latch A): A <- R[rb] (if rb=0 then 0)  |  Control Signals: Grb, Rout (or BAout), LA.",
+      "5. T4 (Compute EA = R1 + c2): C <- A + c2  |  Control Signals: c2out, ADD, LC.",
+      "6. T5 (Send EA to MAR): MAR <- C  |  Control Signals: Cout, LMAR.",
+      "7. T6 (Read memory data): MBR <- M[MAR]  |  Control Signals: MRead.",
+      "8. T7 (Write loaded word to R3): R[ra] <- MBR  |  Control Signals: MBRout, Gra, Rin, End."
+    ],
+    "finalAnswer": "Execution takes 8 steps (T0–T7): T0–T2 fetch the instruction, T3–T5 compute Effective Address R[1] + 40 via Latch A and Latch C into MAR, and T6–T7 read M[EA] via MBR into R3.",
+    "examTip": "Remember two separate memory reads occur in \"ld\": MRead in T1 fetches the instruction, and MRead in T6 fetches the data operand!"
+  },
+  {
+    "id": "cs501_p2_s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "1-Bus Structural RTL for Unary/Arithmetic Instructions",
+    "topicOrder": 2,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Write the Structural Register Transfer Language (RTL) and control signals (T3 onward, after instruction fetch) for the Simple RISC Computer (SRC) unary instruction \"not ra, rc\" (1's complement) on a 1-bus datapath.",
+    "given": "Instruction is already fetched into IR at T0–T2; ALSU supports unary bitwise NOT directly on its B-bus input.",
+    "formulaOrRule": "Structural RTL moves R[rc] onto the internal bus through the ALSU NOT operation into Latch C, then routes Latch C back to R[ra].",
+    "steps": [
+      "1. T3 (Invert R[rc] into Latch C): C <- ~R[rc]  |  Control Signals: Grc, Rout, NOT, LC.",
+      "2. T4 (Store result into R[ra] and finish): R[ra] <- C  |  Control Signals: Cout, Gra, Rin, End.",
+      "3. Verify bus rule: Only R[rc] drives the bus in T3, and only Latch C drives the bus in T4—zero bus conflicts."
+    ],
+    "finalAnswer": "T3: C <- ~R[rc] (Grc, Rout, NOT, LC); T4: R[ra] <- C (Cout, Gra, Rin, End)—completing in 5 total cycles including fetch.",
+    "examTip": "Unary instructions (not, neg) only need 1 operand, so unlike add/sub they skip Latch A and compute directly into Latch C in T3."
+  },
+  {
+    "id": "cs501_p2_s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Hardwired vs Microprogrammed Control Unit",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Compare Hardwired Control Unit design and Microprogrammed Control Unit design in terms of implementation mechanism, speed, flexibility, and micro-branching (M/B/C bits).",
+    "given": "CS501 Lectures 15, 16, and 22 on SRC Control Unit Design and Microprogramming.",
+    "formulaOrRule": "Hardwired Control synthesizes Boolean sum-of-products gates from FSM T-steps; Microprogrammed Control reads microinstruction words from a Control Store Read-Only Memory (ROM).",
+    "steps": [
+      "1. Implementation Mechanism: Hardwired uses a Finite-State Machine (FSM) step counter (T0..T7), opcode decoder, and combinational gates; Microprogrammed stores control vectors as microinstructions inside a Control Store ROM addressed by a Micro-PC.",
+      "2. Speed vs Flexibility: Hardwired control is faster (pure gate delay, ideal for RISC like SRC), whereas Microprogrammed control incurs ROM lookup delay but is easily modified/debugged by updating microcode (ideal for CISC).",
+      "3. Micro-Sequencing & Branching: A Microprogram Controller uses a 4-to-1 multiplexer driven by branch-control bits (B bits / M bits) to select Micro-PC + 1, a micro-branch address field (C bits), a mapped opcode entry, or reset (0)."
+    ],
+    "finalAnswer": "Hardwired control trades flexibility for maximum speed via FSM logic gates (RISC), while Microprogrammed control trades ROM access delay for easy extensibility via a Control Store ROM, Micro-PC, and 4-to-1 branch multiplexer.",
+    "examTip": "Mention the Control Store ROM, Micro-PC, and 4-to-1 multiplexer branch fields (B/C bits) explicitly when explaining microprogram sequencing."
+  },
+  {
+    "id": "cs501_p2_s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Machine Reset & Machine Exceptions",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain the two essential operations of a processor Reset in Simple RISC Computer (SRC), distinguish Hard Reset from Soft Reset, and explain how external vs internal exceptions differ.",
+    "given": "CS501 Lecture 17 on SRC Reset (Strt, rst) and Exception handling.",
+    "formulaOrRule": "Every reset clears the control step counter to 0 and reloads PC; exceptions save processor context before vectoring to a handler.",
+    "steps": [
+      "1. Two Essential Reset Actions: Clear the control step counter (back to T0) and reload the Program Counter (PC) to a predefined start address.",
+      "2. Hard Reset vs Soft Reset: Hard Reset (triggered by asynchronous external Strt signal) initializes both PC and all General-Purpose Registers (R0–R31); Soft Reset (rst signal) initializes PC only, preserving register data.",
+      "3. Internal vs External Exceptions: Internal exceptions (e.g., divide-by-zero, arithmetic overflow, illegal opcode) are synchronous (clock-aligned), whereas external exceptions/interrupts (e.g., I/O IRQ) are asynchronous; both save PC/status before jumping to the exception handler."
+    ],
+    "finalAnswer": "Reset clears the step counter and reloads PC (Hard Reset Strt also resets GPRs; Soft Reset rst resets PC only). Internal exceptions are synchronous to instruction execution, while external exceptions are asynchronous.",
+    "examTip": "Always note that SRC reset signals (Strt and rst) are external and asynchronous, whereas arithmetic exceptions are synchronous."
+  },
+  {
+    "id": "cs501_p2_s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "5-Stage Pipelined SRC & Speedup",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A non-pipelined processor executes instructions in 5 steps taking [12 ns, 8 ns, 10 ns, 12 ns, 8 ns] respectively. When converted into a 5-stage pipeline, inter-stage pipeline latches add 1 ns overhead per stage. Compute: (a) non-pipelined instruction time, (b) pipelined clock period, (c) ideal steady-state speedup, and (d) total time for 1,000 independent instructions.",
+    "given": "Stage delays = {12, 8, 10, 12, 8} ns; latch overhead = 1 ns; N = 1,000 instructions.",
+    "formulaOrRule": "Pipelined clock period T_pipe = max(stage_i) + latch_overhead; Pipelined total time = (k + N - 1) × T_pipe.",
+    "steps": [
+      "1. Non-pipelined time per instruction: T_seq = 12 + 8 + 10 + 12 + 8 = 50 ns.",
+      "2. Pipelined clock period (limited by slowest stage): max(12, 8, 10, 12, 8) = 12 ns. Adding 1 ns latch overhead gives T_pipe = 12 + 1 = 13 ns.",
+      "3. Ideal steady-state speedup: Speedup = T_seq / T_pipe = 50 ns / 13 ns = 3.85×.",
+      "4. Total time for N = 1,000 instructions: Cycles = 5 + 1,000 - 1 = 1,004 cycles. Total time = 1,004 × 13 ns = 13,052 ns (vs 50,000 ns unpipelined)."
+    ],
+    "finalAnswer": "Non-pipelined = 50 ns/instr; Pipelined clock = 13 ns; Steady-state speedup = 3.85×; 1,000 instructions finish in 13,052 ns (vs 50,000 ns).",
+    "examTip": "A pipeline clock period is always governed by the SLOWEST stage plus latch delay—never the average of the stage delays."
+  },
+  {
+    "id": "cs501_p2_s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Pipeline Hazards & Data Forwarding",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Classify the three categories of pipeline hazards (Structural, Data, Control), list the three Data Hazard types (RAW, WAR, WAW), and trace how forwarding and compiler scheduling resolve hazards in: \"ld R1, 0(R2); ld R3, 4(R2); add R4, R1, R3; st R4, 8(R2)\".",
+    "given": "5-stage RISC pipeline (IF, ID, EX, MEM, WB) with EX/MEM and MEM/WB forwarding paths.",
+    "formulaOrRule": "Structural = hardware conflict; Data = operand dependency; Control = branch uncertainty. Load-use RAW requires 1 stall unless an independent instruction fills the slot.",
+    "steps": [
+      "1. Hazard Taxonomy: (a) Structural (shared hardware clash, e.g., single memory or 1-port register file), (b) Data (Read-After-Write RAW true dependency, Write-After-Read WAR anti-dependency, Write-After-Write WAW output dependency), (c) Control (branch target/outcome delay).",
+      "2. Inspect sequence: \"ld R1, 0(R2)\" -> \"ld R3, 4(R2)\" -> \"add R4, R1, R3\" -> \"st R4, 8(R2)\".",
+      "3. Check Load-Use RAW on R1 & R3: R1 from instruction 1 finishes MEM two cycles before add's EX (MEM/WB forwards R1? Wait: ld R1 is at WB when add is in EX—if RF writes in 1st half and reads in 2nd half, no stall for R1). However, \"ld R3, 4(R2)\" immediately precedes \"add R4, R1, R3\", creating a 1-cycle load-use RAW stall for R3!",
+      "4. Check add -> st RAW on R4: EX/MEM forwarding supplies R4 from add EX straight to st EX/MEM -> 0 stalls."
+    ],
+    "finalAnswer": "With full forwarding, the sequence incurs only 1 stall cycle (load-use RAW hazard between ld R3 and add R4, R1, R3); inserting any independent instruction between ld R3 and add eliminates even that 1 stall.",
+    "examTip": "Always distinguish why ld followed by immediate consumer needs 1 bubble even with forwarding (data arrives after MEM, not after EX)."
+  },
+  {
+    "id": "cs501_p3_s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Programmed I/O Polling Overhead",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Three Input/Output (I/O) devices connect to a 32-bit, 10 Million Instructions Per Second (MIPS) CPU: (1) a Hard Drive transferring at 2 MB/s (2,000,000 B/s) over a 32-bit bus, (2) a Floppy Drive at 30 KB/s (30,000 B/s) over a 16-bit bus, and (3) a Keyboard polled 35 times/sec. If each polling check executes 15 instructions, calculate the CPU percentage consumed by polling each device.",
+    "given": "CPU speed = 10 MIPS = 10^7 instr/s; Poll cost = 15 instructions; Hard Drive = 2 MB/s (4 B/transfer); Floppy = 30 KB/s (2 B/transfer); Keyboard = 35 polls/s.",
+    "formulaOrRule": "Polls/sec = Transfer Rate (B/s) ÷ Bus Width (Bytes); CPU% = ((Polls/sec × Instructions/Poll) / (MIPS × 10^6)) × 100%.",
+    "steps": [
+      "1. Hard Drive (32-bit = 4 bytes/transfer): Polls/s = 2,000,000 ÷ 4 = 500,000 polls/s. Polling instr/s = 500,000 × 15 = 7,500,000. CPU% = (7.5×10^6 / 10^7) × 100 = 75.0%.",
+      "2. Floppy Drive (16-bit = 2 bytes/transfer): Polls/s = 30,000 ÷ 2 = 15,000 polls/s. Polling instr/s = 15,000 × 15 = 225,000. CPU% = (225,000 / 10^7) × 100 = 2.25%.",
+      "3. Keyboard: Polls/s = 35 polls/s. Polling instr/s = 35 × 15 = 525. CPU% = (525 / 10^7) × 100 = 0.00525%.",
+      "4. Total polling overhead = 75.0% + 2.25% + 0.00525% = 77.255%, demonstrating that high-rate devices starve the CPU under Programmed I/O."
+    ],
+    "finalAnswer": "Polling consumes 75.0% of CPU time for the hard drive, 2.25% for the floppy drive, and 0.00525% for the keyboard (77.26% total), proving Direct Memory Access (DMA) is mandatory for disks.",
+    "examTip": "Always convert bus width from bits to bytes (32 bits -> 4 bytes, 16 bits -> 2 bytes) before dividing the transfer rate!"
+  },
+  {
+    "id": "cs501_p3_s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Parallel Output Port Mapping & LED Decoding",
+    "topicOrder": 2,
+    "questionType": "code",
+    "marks": 5,
+    "q": "A 16-bit parallel output port attached to a FALCON-A CPU is mapped to I/O addresses DEh and DFh. Sixteen Light-Emitting Diodes (LEDs) sit on bits 15..0 (1 = ON, 0 = OFF). (a) Which LEDs turn ON when \"out r5, 222\" executes if r5 = BC69h? (b) What address-decoder wiring changes are required to remap this port to addresses C0h and C1h?",
+    "given": "r5 = BC69h; decimal 222 = DEh; original base address DEh (1101 1110_2), new base address C0h (1100 0000_2).",
+    "formulaOrRule": "Convert 16-bit hex register value to binary for LED bits 15..0; compare binary port addresses A7..A1 to rewire active-high/active-low NAND/AND decoder inputs.",
+    "steps": [
+      "1. Convert r5 = BC69h to 16-bit binary: B = 1011, C = 1100, 6 = 0110, 9 = 1001 -> 1011 1100 0110 1001_2.",
+      "2. Identify ON LEDs (bit indices 15 down to 0 where bit = 1): Bits 15, 13, 12, 11, 10, 6, 5, 3, and 0 are ON (9 LEDs ON; bits 14, 9, 8, 7, 4, 2, 1 are OFF).",
+      "3. Compare 8-bit port addresses (A0 selects low/high byte): Original DEh/DFh = 1101 111x_2 (A7=1, A6=1, A5=0, A4=1, A3=1, A2=1, A1=1).",
+      "4. Remap to C0h/C1h = 1100 000x_2 (A7=1, A6=1, A5=0, A4=0, A3=0, A2=0, A1=0): keep A7, A6 non-inverted and A5 inverted, and insert inverters on address lines A4, A3, A2, and A1 feeding the port-select AND/NAND decoder."
+    ],
+    "finalAnswer": "(a) LEDs 15, 13, 12, 11, 10, 6, 5, 3, 0 turn ON for BC69h. (b) Invert address lines A4, A3, A2, and A1 into the decoder (keeping A7, A6 direct and A5 inverted) to map C0h/C1h.",
+    "examTip": "Remember A0 is left out of the 16-bit port chip-select decoder (or selects odd/even byte) because a 16-bit port occupies two consecutive 8-bit I/O addresses (e.g., C0h and C1h)."
+  },
+  {
+    "id": "cs501_p3_s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Interrupt Priority & Nested Interrupts",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Compare Software Polling, Daisy-Chaining Priority, and Parallel Priority Arbitration for handling multiple interrupting devices, and explain how Nested Interrupts work.",
+    "given": "CS501 Lectures 27–30 on Interrupt Hardware, Priority, and Nesting.",
+    "formulaOrRule": "Priority schemes determine which device gets serviced first when simultaneous Interrupt Requests (IRQs) occur; nesting lets urgent IRQs preempt active low-priority ISRs.",
+    "steps": [
+      "1. Software Polling: CPU jumps to a common handler and polls each device status register sequentially—zero extra hardware, flexible priority, but slowest response.",
+      "2. Daisy-Chaining: Interrupt Acknowledge (INTA) passes serially from device 1 to N; the closest requesting device blocks downstream propagation and supplies its vector—fast hardware, fixed physical priority.",
+      "3. Parallel Priority & Nested Interrupts: A hardware priority encoder arbitrates simultaneous IRQs in 1 step; Nested Interrupts allow a higher-priority IRQ to interrupt a running lower-priority Interrupt Service Routine (ISR) by saving the first ISR's state onto the stack and masking lower priorities."
+    ],
+    "finalAnswer": "Software Polling is cheapest but slowest; Daisy-Chaining wires serial priority via INTA; Parallel Priority uses an encoder for fastest arbitration; Nested Interrupts push active ISR state onto the stack so higher-priority IRQs preempt.",
+    "examTip": "Do not confuse Daisy-Chaining (serial INTA wire through devices) with Parallel Priority (separate IRQ/priority lines into a priority encoder)."
+  },
+  {
+    "id": "cs501_p3_s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Memory Access (DMA) Modes & Memory Coherence",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Contrast Direct Memory Access (DMA) Burst Mode versus Cycle Stealing, list the disadvantages of DMA, and explain how DMA affects the CPU-cache/virtual-memory relationship.",
+    "given": "CS501 Lecture 31 on Direct Memory Access (DMA).",
+    "formulaOrRule": "DMA controller acts as temporary Bus Master to move blocks between I/O and physical RAM without CPU instruction intervention.",
+    "steps": [
+      "1. Burst Mode vs Cycle Stealing: Burst Mode transfers an entire block continuously while locking the bus (fastest I/O, stalls CPU); Cycle Stealing borrows single bus cycles one at a time, interleaving with CPU execution.",
+      "2. DMA Disadvantages: Requires an additional DMA controller hardware module (higher cost/complexity), and DMA bus requests outrank CPU interrupts (no interrupts recognized during a DMA bus cycle).",
+      "3. Cache & Virtual Memory Impact: Because DMA writes/reads physical RAM directly without traversing the CPU's Memory Management Unit (MMU) or cache, cached lines can become stale (incoherence), requiring OS cache flushing or hardware snooping."
+    ],
+    "finalAnswer": "Burst Mode locks the bus for whole blocks while Cycle Stealing takes one cycle at a time; DMA adds controller cost, delays interrupts during DMA cycles, and bypasses CPU cache/MMU requiring coherence control.",
+    "examTip": "Specifically highlight the cache-staleness / MMU-bypass problem—it is one of the most frequently tested 5-mark Final/Midterm CS501 questions."
+  },
+  {
+    "id": "cs501_p3_s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Magnetic Disk Geometry & Latency",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A hard disk drive contains 8 double-sided platters (16 recording surfaces) with 2,048 tracks per surface, 512 sectors per track, and 512 bytes per sector. The spindle rotates at 12,000 Revolutions Per Minute (RPM), average seek time is 5 ms, and transferring 1 sector takes 0.05 ms. Compute (a) total disk capacity in GB, (b) average rotational latency, and (c) total single-sector read time.",
+    "given": "Surfaces = 16, Tracks/surface = 2,048 (2^11), Sectors/track = 512 (2^9), Bytes/sector = 512 (2^9); RPM = 12,000; T_seek = 5 ms; T_transfer = 0.05 ms.",
+    "formulaOrRule": "Capacity = Surfaces × Tracks × Sectors × Bytes; Avg Rotational Latency = 30,000 / RPM ms; Total Access Time = Seek + Rotational Latency + Transfer.",
+    "steps": [
+      "1. Total Disk Capacity: 16 × 2,048 × 512 × 512 = 2^4 × 2^11 × 2^9 × 2^9 = 2^33 bytes = 8 × 2^30 bytes = 8 GB (8 GiB).",
+      "2. Average Rotational Latency: Latency = 30,000 / 12,000 = 2.5 ms (half of one 5.0 ms full revolution).",
+      "3. Total Single-Sector Read Time: T_total = 5.0 ms (seek) + 2.5 ms (rotational) + 0.05 ms (transfer) = 7.55 ms."
+    ],
+    "finalAnswer": "(a) Total capacity = 8 GB; (b) Average rotational latency = 2.5 ms; (c) Total single-sector read time = 7.55 ms.",
+    "examTip": "Read carefully whether a problem specifies \"platters\" (single-sided implied in some VU questions) vs \"double-sided platters / surfaces\"!"
+  },
+  {
+    "id": "cs501_p3_s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RAID Levels & Error Control",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "An enterprise storage server has eight 4 TB drives. Compare configuring these 8 drives as RAID 0, RAID 1 (mirror), RAID 5, RAID 6, and RAID 10 across: (a) usable capacity, (b) disk fault tolerance, and (c) primary performance/reliability trade-off.",
+    "given": "N = 8 drives, each 4 TB (32 TB raw).",
+    "formulaOrRule": "Usable capacities: RAID 0 = N; RAID 1/10 = N/2; RAID 5 = N - 1; RAID 6 = N - 2.",
+    "steps": [
+      "1. RAID 0 (Striping): 8 × 4 TB = 32 TB usable; 0 fault tolerance (any 1 failure loses all data); highest raw speed.",
+      "2. RAID 1 (Mirroring) / RAID 10 (1+0): 4 × 4 TB = 16 TB usable (50%); survives 1 failure per mirrored pair (up to 4 drives in RAID 10 if one per pair fails); high random-write speed without parity overhead.",
+      "3. RAID 5 (Distributed Single Parity): (8 - 1) × 4 TB = 28 TB usable; survives any 1 drive failure; avoids RAID 4 single-parity bottleneck, but suffers rebuild risk.",
+      "4. RAID 6 (Dual Parity P+Q): (8 - 2) × 4 TB = 24 TB usable; survives any 2 simultaneous drive failures; best reliability for large arrays with slightly higher write parity penalty."
+    ],
+    "finalAnswer": "Usable capacities & tolerances for 8×4 TB: RAID 0 (32 TB, 0 failures), RAID 5 (28 TB, 1 failure), RAID 6 (24 TB, 2 failures), RAID 10 (16 TB, 1 per pair / up to 4 failures with best random write speed).",
+    "examTip": "Always state both usable capacity formula and exact drive-failure tolerance for each RAID level."
+  },
+  {
+    "id": "cs501_p4_s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Number Systems & Radix Conversion",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Using formal radix conversion algorithms, convert (a) integer 392_10 to base 16 (hexadecimal) and (b) decimal fraction 0.23_10 to base 2 (binary, up to 6 fractional bits).",
+    "given": "Decimal integer = 392, target base b = 16; Decimal fraction = 0.23, target base b = 2.",
+    "formulaOrRule": "Integers: repeated division by b collecting remainders LSB to MSB. Fractions: repeated multiplication by b collecting integer parts left to right.",
+    "steps": [
+      "1. Convert 392_10 to Base 16: 392 ÷ 16 = 24 remainder 8 (x_0 = 8); 24 ÷ 16 = 1 remainder 8 (x_1 = 8); 1 ÷ 16 = 0 remainder 1 (x_2 = 1).",
+      "2. Verify hex: 188_16 = (1 × 256) + (8 × 16) + 8 = 256 + 128 + 8 = 392_10.",
+      "3. Convert 0.23_10 to Base 2: 0.23×2 = 0.46 (f_-1=0); 0.46×2 = 0.92 (f_-2=0); 0.92×2 = 1.84 (f_-3=1); 0.84×2 = 1.68 (f_-4=1); 0.68×2 = 1.36 (f_-5=1); 0.36×2 = 0.72 (f_-6=0).",
+      "4. Assemble binary fraction top-down: 0.001110_2 (check: 1/8 + 1/16 + 1/32 = 0.125 + 0.0625 + 0.03125 = 0.21875 ≈ 0.23)."
+    ],
+    "finalAnswer": "392_10 = 188_16 and 0.23_10 ≈ 0.001110_2.",
+    "examTip": "Read integer remainders bottom-to-top, but read fractional multiplication integer carries top-to-bottom!"
+  },
+  {
+    "id": "cs501_p4_s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth's Signed Multiplication",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Multiply signed integers M = -9 and Q = +5 using 5-bit Booth's two's-complement multiplication algorithm, showing registers A, Q, and Q_-1 after every cycle.",
+    "given": "5-bit representations: M = -9 = 10111_2, -M = +9 = 01001_2, Q = +5 = 00101_2, A = 00000_2, Q_-1 = 0.",
+    "formulaOrRule": "Scan (Q_0, Q_-1): 00/11 -> ASR only; 01 -> A <- A + M, then ASR; 10 -> A <- A - M, then ASR over (A, Q, Q_-1) for 5 cycles.",
+    "steps": [
+      "1. Cycle 1 (Q_0,Q_-1 = 1,0 -> A <- A - M): A = 00000 + 01001 = 01001. ASR -> A = 00100, Q = 10010, Q_-1 = 1.",
+      "2. Cycle 2 (0,1 -> A <- A + M): A = 00100 + 10111 = 11011. ASR -> A = 11101, Q = 11001, Q_-1 = 0.",
+      "3. Cycle 3 (1,0 -> A <- A - M): A = 11101 + 01001 = 00110. ASR -> A = 00011, Q = 01100, Q_-1 = 1.",
+      "4. Cycle 4 (0,1 -> A <- A + M): A = 00011 + 10111 = 11010. ASR -> A = 11101, Q = 00110, Q_-1 = 0.",
+      "5. Cycle 5 (0,0 -> ASR only): A = 11110, Q = 10011, Q_-1 = 0. Combined 10-bit product (A, Q) = 1111010011_2."
+    ],
+    "finalAnswer": "10-bit product (A, Q) = 1111010011_2 = -512 + 256 + 128 + 64 + 16 + 2 + 1 = -45, matching (-9) × (+5) exactly.",
+    "examTip": "Always verify your final 2n-bit product in decimal by taking its two's complement (invert + 1 = 0000101100 + 1 = 0000101101 = 45, hence -45) before moving on!"
+  },
+  {
+    "id": "cs501_p4_s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Booth Recoding & Bit-Pair Recoding",
+    "topicOrder": 3,
+    "questionType": "derivation",
+    "marks": 3,
+    "q": "Recode the decimal integer 485 using Booth's recoding procedure and explain how Bit-Pair (Modified Booth) recoding further halves the number of ALU additions.",
+    "given": "485_10 = 256 + 128 + 64 + 32 + 4 + 1 = 00111100101_2 (11-bit signed binary).",
+    "formulaOrRule": "Booth recoding replaces a run of k ones (2^i + ... + 2^j) with +2^(i+1) - 2^j; Bit-Pair pairs adjacent Booth digits (d_2i+1, d_2i) into 2·d_2i+1 + d_2i in {-2, -1, 0, +1, +2}.",
+    "steps": [
+      "1. Append trailing 0 to 00111100101 -> 0 0 1 1 1 1 0 0 1 0 1 (0).",
+      "2. Apply Booth differences (bit_i-1 - bit_i): position 0 (0-1=-1), pos 1 (1-0=+1), pos 2 (0-1=-1), pos 3 (1-0=+1), pos 4 (0), pos 5 (0-1=-1), pos 6..8 (0), pos 9 (1-0=+1) -> +512 - 32 + 8 - 4 + 2 - 1 = 485.",
+      "3. Bit-Pair Compression: Grouping pairs from LSB (0,-1)=-1, (+1,-1)=+1, (-1,0)=-2, (0,0)=0, (+1,0)=+1 compresses 10 bits into 5 paired digits (-256? Check weights: 4^0(-1) + 4^1(+1) + 4^2(-2) + 4^3(0) + 4^4(+2)? Wait: pairs (2^1,2^0): (1,-1)->+1, (2^3,2^2): (+1,-1)->+1, (2^5,2^4): (-1,0)->-2, (2^7,2^6): (0,0)->0, (2^9,2^8): (+1,0)->+2: 2(256)+0-2(16)+1(4)+1(1) = 512 - 32 + 4 + 1 = 485!), cutting max additions from n to n/2."
+    ],
+    "finalAnswer": "Booth recoding of 485_10 gives +512 - 32 + 8 - 4 + 2 - 1 = 485; Bit-Pair Recoding groups pairs into 2·256 - 2·16 + 1·4 + 1·1 = 485, reducing maximum additions to n/2.",
+    "examTip": "In Bit-Pair Recoding, each pair sits at weights 4^k = 2^(2k), using only multiples ±1M, ±2M (simple 1-bit shift), or 0."
+  },
+  {
+    "id": "cs501_p4_s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Restoring & Non-Restoring Integer Division",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Divide unsigned 4-bit dividend Q = 11 (1011_2) by divisor M = 3 (0011_2) using Non-Restoring Integer Division, showing A and Q after each of the 4 cycles.",
+    "given": "A = 00000 (5-bit with sign), Q = 1011 (11), M = 00011 (+3), -M = 11101 (-3).",
+    "formulaOrRule": "Each cycle: Shift (A, Q) left 1 bit; if A >= 0 do A <- A - M else do A <- A + M; set Q_0 = 1 if new A >= 0 else 0. At end, if A < 0 do A <- A + M.",
+    "steps": [
+      "1. Cycle 1: Shift left (00000, 1011) -> A=00001, Q=011_. Since A>=0, A <- 00001 + 11101 = 11110 (-2 < 0) -> Q_0 = 0 (Q = 0110).",
+      "2. Cycle 2: Shift left (11110, 0110) -> A=11100, Q=110_. Since A<0, A <- 11100 + 00011 = 11111 (-1 < 0) -> Q_0 = 0 (Q = 1100).",
+      "3. Cycle 3: Shift left (11111, 1100) -> A=11111, Q=100_. Since A<0, A <- 11111 + 00011 = 00010 (+2 >= 0) -> Q_0 = 1 (Q = 1001).",
+      "4. Cycle 4: Shift left (00010, 1001) -> A=00101, Q=001_. Since A>=0, A <- 00101 + 11101 = 00010 (+2 >= 0) -> Q_0 = 1 (Q = 0011). Final A = +2 >= 0, no correction needed."
+    ],
+    "finalAnswer": "Quotient Q = 0011_2 = 3 and Remainder A = 00010_2 = 2 (verified: 3 × 3 + 2 = 11).",
+    "examTip": "Always keep an extra sign bit in register A (n+1 bits for n-bit division) so A < 0 is unambiguously detected by A's MSB = 1."
+  },
+  {
+    "id": "cs501_p4_s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Single-Precision Conversion",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Convert -26.375_10 to its 32-bit IEEE-754 Single-Precision binary and hexadecimal representation.",
+    "given": "Decimal value = -26.375_10; Single-Precision format = 1 Sign + 8 Exponent (bias 127) + 23 Fraction.",
+    "formulaOrRule": "Value = (-1)^S × (1.f) × 2^(e - 127). Normalize binary magnitude to 1.ffff × 2^E.",
+    "steps": [
+      "1. Determine Sign: Number is negative, so S = 1.",
+      "2. Convert Magnitude to Binary: 26 = 16 + 8 + 2 = 11010_2. 0.375 = 0.25 + 0.125 = 0.011_2. Combined: 11010.011_2.",
+      "3. Normalize: 11010.011_2 = 1.1010011_2 × 2^4 -> True Exponent E = 4, Explicit Fraction f = 10100110000000000000000 (23 bits).",
+      "4. Compute Biased Exponent: e = E + 127 = 4 + 127 = 131 = 10000011_2.",
+      "5. Pack & Hex Convert: 1 | 10000011 | 10100110000000000000000 = 1100 0001 1101 0011 0000 0000 0000 0000_2 = C1D30000h."
+    ],
+    "finalAnswer": "-26.375_10 in 32-bit IEEE-754 Single Precision is 11000001110100110000000000000000_2 = C1D30000h.",
+    "examTip": "Always double-check bit counts before grouping into 4-bit hex nibbles: 1 (Sign) + 8 (Exp) = 9 bits (the 9th bit enters the 3rd hex digit!)."
+  },
+  {
+    "id": "cs501_p4_s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "IEEE-754 Floating-Point Addition & Special Values",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Trace the floating-point addition of A = 1.5_10 (3FC00000h) and B = 0.75_10 (3F400000h) using IEEE-754 alignment, significand addition, and normalization, and state the special encodings for ±0, ±Infinity, and NaN.",
+    "given": "A = +1.100_2 × 2^0 (e = 127); B = +1.100_2 × 2^-1 (e = 126).",
+    "formulaOrRule": "Align smaller exponent to larger exponent -> add significands -> normalize to 1.f × 2^E -> encode.",
+    "steps": [
+      "1. Exponent Alignment: A has E_A = 0, B has E_B = -1. Difference = 0 - (-1) = 1. Shift B's significand right by 1 bit: 1.100_2 × 2^-1 becomes 0.110_2 × 2^0.",
+      "2. Significand Addition: 1.100_2 + 0.110_2 = 10.010_2 × 2^0.",
+      "3. Normalization (Scaling): Shift radix point left by 1 and increment exponent: 10.010_2 × 2^0 = 1.001_2 × 2^1 (which equals 2.25_10 = 1.5 + 0.75).",
+      "4. Encode Result & Special Cases: e = 1 + 127 = 128 (10000000_2), f = 0010...0_2 -> 40100000h. Special encodings: e=0, f=0 -> ±0; e=0, f!=0 -> Denormalized; e=255, f=0 -> ±Infinity; e=255, f!=0 -> Not a Number (NaN)."
+    ],
+    "finalAnswer": "1.5 + 0.75 aligns B to 0.110 × 2^0, sums to 10.010 × 2^0, normalizes to 1.001 × 2^1 = 2.25 (40100000h). Special IEEE-754 patterns reserve e=0 and e=255.",
+    "examTip": "Remember the implicit leading 1 MUST be restored explicitly before shifting/adding significands, and dropped again after final normalization!"
+  },
+  {
+    "id": "cs501_p5_s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Memory System Cost, Bandwidth & DRAM Refresh",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A computer memory hierarchy consists of 768 KB Static RAM (SRAM) at $40/MB, 512 MB Dynamic RAM (DRAM) at $4/MB, and 4 GB Disk at $5/GB. (a) Find the total cost and average cost per byte (in decimal bytes or binary MB/GB consistently). (b) Also find the bandwidth of a memory module with 30 ns latency, 10 ns precharge time, and 4-byte transfer width.",
+    "given": "SRAM = 768 KB = 0.75 MB @ $40/MB; DRAM = 512 MB @ $4/MB; Disk = 4 GB = 4,096 MB @ $5/GB. Latency = 30 ns, Precharge = 10 ns, Width = 4 B.",
+    "formulaOrRule": "Total Cost = Sum(Size_i × Rate_i); Cost/Byte = Total Cost / Total Bytes; Bandwidth = Transfer Bytes / (Latency + Precharge).",
+    "steps": [
+      "1. Component Costs: SRAM = 0.75 MB × $40 = $30. DRAM = 512 MB × $4 = $2,048. Disk = 4 GB × $5 = $20. Total Cost = $30 + $2,048 + $20 = $2,098.",
+      "2. Total Bytes (binary): 768 KB (786,432 B) + 512 MB (536,870,912 B) + 4 GB (4,294,967,296 B) = 4,832,624,640 bytes (~4.83 × 10^9 B).",
+      "3. Cost per Byte: $2,098 / 4,832,624,640 B = $4.34 × 10^-7 per byte (≈ 0.0000434 cents/byte).",
+      "4. Memory Bandwidth: Cycle time = 30 ns + 10 ns = 40 ns. Bandwidth = 4 B / (40 × 10^-9 s) = 1.0 × 10^8 bytes/sec (100 MB/s)."
+    ],
+    "finalAnswer": "Total system cost = $2,098; cost per byte = $4.34 × 10^-7/byte; memory module bandwidth = 1.0 × 10^8 bytes/sec.",
+    "examTip": "Always convert KB to MB (768 / 1024 = 0.75 MB) before multiplying by $/MB, and add precharge time to latency before inverting for throughput."
+  },
+  {
+    "id": "cs501_p5_s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Direct-Mapped & Set-Associative Cache Address Breakdown",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "On a 32-bit byte-addressed CPU, compare a 64 KB Direct-Mapped cache (32-byte lines) with a 256 KB 4-Way Set-Associative cache (32-byte lines): find the total number of lines, number of sets/groups, and exact Tag / Index / Byte Offset bit breakdown for both caches.",
+    "given": "Address width = 32 bits; Line size = 32 bytes; Cache A = 64 KB Direct-Mapped; Cache B = 256 KB 4-Way Set-Associative.",
+    "formulaOrRule": "Offset = log2(Line Size); Lines = Cache Size / Line Size; Sets = Lines / k; Index = log2(Sets); Tag = Address Bits - Index - Offset.",
+    "steps": [
+      "1. Byte Offset (both caches): Line size = 32 B -> Offset = log2(32) = 5 bits.",
+      "2. Cache A (64 KB Direct-Mapped, k=1): Lines = (64 × 1024) / 32 = 2,048 lines. Index = log2(2,048) = 11 bits. Tag = 32 - 11 - 5 = 16 bits.",
+      "3. Cache B (256 KB 4-Way Set-Associative, k=4): Total lines = (256 × 1024) / 32 = 8,192 lines. Number of sets = 8,192 / 4 = 2,048 sets.",
+      "4. Cache B Bit Split: Set Index = log2(2,048) = 11 bits; Tag = 32 - 11 - 5 = 16 bits."
+    ],
+    "finalAnswer": "Cache A: 2,048 lines (16b Tag | 11b Line | 5b Offset). Cache B: 8,192 lines grouped into 2,048 sets (16b Tag | 11b Set | 5b Offset).",
+    "examTip": "Notice how increasing capacity 4× while increasing associativity 4× keeps the Set Index and Tag bit widths identical, while cutting conflict misses dramatically."
+  },
+  {
+    "id": "cs501_p5_s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cache AMAT & Write Policies",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "A CPU has a two-level cache hierarchy. Level 1 (L1) Cache has a 1 ns Hit Time and 5% local Miss Rate. Level 2 (L2) Cache has a 10 ns Hit Time and 20% local Miss Rate. Main Memory access takes 100 ns penalty on an L2 miss. Compute the overall Average Memory Access Time (AMAT), and contrast Write-Through vs Write-Back policies.",
+    "given": "T_L1 = 1 ns, MR_L1 = 0.05; T_L2 = 10 ns, MR_L2 = 0.20; Penalty_RAM = 100 ns.",
+    "formulaOrRule": "AMAT = T_L1 + MR_L1 × (T_L2 + MR_L2 × Penalty_RAM).",
+    "steps": [
+      "1. Compute L2 Miss Penalty handled by RAM: MR_L2 × Penalty_RAM = 0.20 × 100 ns = 20 ns.",
+      "2. Compute effective L1 Miss Penalty (AMAT seen from L2): T_L2 + 20 ns = 10 ns + 20 ns = 30 ns.",
+      "3. Compute overall AMAT: AMAT = 1 ns + (0.05 × 30 ns) = 1 ns + 1.5 ns = 2.5 ns.",
+      "4. Write Policies: Write-Through writes both cache and RAM immediately (causing Write Stalls unless buffered, simple coherence); Write-Back writes cache only and sets a Dirty bit, writing to RAM only upon eviction."
+    ],
+    "finalAnswer": "Overall AMAT = 2.5 ns. Write-Through prioritizes simplicity/coherence at the cost of Write Stalls; Write-Back reduces memory traffic using a Dirty bit.",
+    "examTip": "In multi-level AMAT formulas, multiply L2's local miss rate strictly by accesses that already missed L1 (nested parentheses)!"
+  },
+  {
+    "id": "cs501_p5_s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Virtual Memory, TLB & Fragmentation",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Explain how the Memory Management Unit (MMU) and Translation Lookaside Buffer (TLB) translate a Virtual Address into a Physical Address, compute Effective Access Time if TLB hit rate is 95% (TLB = 1 ns, RAM = 50 ns, ignore Page Faults), and distinguish Internal vs External Fragmentation.",
+    "given": "TLB hit rate = 0.95, TLB lookup = 1 ns, RAM access = 50 ns.",
+    "formulaOrRule": "On TLB Hit: T_TLB + T_RAM (1 RAM read). On TLB Miss: T_TLB + 2 × T_RAM (1 RAM read for Page Table + 1 for data).",
+    "steps": [
+      "1. Address Translation Flow: CPU splits Virtual Address into Virtual Page Number (VPN) + Page Offset. MMU searches the fully associative TLB in parallel; on a TLB Hit it gets the Physical Page Frame Number (PFN) directly and concatenates the unchanged Page Offset.",
+      "2. TLB Miss & Page Fault: On a TLB Miss, MMU walks the RAM Page Table to fetch the Page Table Entry (PTE). If the Valid bit is 0, a Page Fault traps to the Operating System to load the page from disk.",
+      "3. Effective Access Time: Hit time = 1 + 50 = 51 ns; Miss time = 1 + 50 (Page Table) + 50 (Data) = 101 ns. EAT = (0.95 × 51) + (0.05 × 101) = 48.45 + 5.05 = 53.5 ns.",
+      "4. Fragmentation Contrast: Internal Fragmentation is unused memory wasted INSIDE a fixed-size page; External Fragmentation is unusable small gaps left BETWEEN variable-sized memory partitions."
+    ],
+    "finalAnswer": "TLB caches recent PTEs in a fully associative MMU cache; EAT = 53.5 ns. Internal Fragmentation wastes space within fixed pages, whereas External Fragmentation leaves gaps between variable partitions.",
+    "examTip": "Always remember a TLB miss (still in RAM) costs TWO main memory accesses: one for the Page Table Entry (PTE) and one for the actual data word!"
+  },
+  {
+    "id": "cs501_p5_s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "I/O Queueing Performance & Serial Errors",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "(a) An Input/Output (I/O) server receives 180 disk requests per second with an average service time of 4 ms per request. Compute the Server Utilization and state whether the system is stable. (b) Briefly define Framing, Parity, and Overrun errors in Universal Asynchronous Receiver-Transmitter (UART) serial communication.",
+    "given": "Arrival rate = 180 req/s; Service time = 4 ms = 0.004 s.",
+    "formulaOrRule": "Server Utilization U = Arrival Rate × Service Time (must be < 1 for stability).",
+    "steps": [
+      "1. Compute Server Utilization: U = 180 req/s × 0.004 s = 0.72 (72%). Because 0 <= U < 1, the I/O server is stable (not saturated).",
+      "2. Framing Error: Occurs when the receiver reads a 0 bit at the expected stop-bit position (which must always be 1).",
+      "3. Parity & Overrun Errors: Parity error indicates the computed odd/even parity bit mismatches the received parity bit due to line noise; Overrun error occurs when a new incoming byte overwrites a prior byte before the CPU reads it."
+    ],
+    "finalAnswer": "Server Utilization U = 0.72 (72%, stable). UART errors: Framing (0 instead of stop bit 1), Parity (bit corruption mismatch), and Overrun (unread character overwritten).",
+    "examTip": "Convert milliseconds to seconds (4 ms = 0.004 s) before multiplying by requests/second—utilization U is always dimensionless between 0 and 1."
+  },
+  {
+    "id": "cs501_p5_s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interconnection Networks, Media & Topologies",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "We must transfer ten 20 GB magnetic tapes (using 1 GB = 10^9 bytes) over a 3 km distance. Calculate transmission time using (a) Category-5 twisted-pair at 100 Mbps, (b) Multimode fiber at 1,500 Mbps, and (c) Single-mode fiber at 3,000 Mbps, and explain why Single-mode fiber outperforms Multimode fiber and why switching beats a shared bus.",
+    "given": "10 tapes × 20 GB = 200 GB = 200 × 10^9 bytes; Bandwidths = 100 Mbps, 1500 Mbps, 3000 Mbps.",
+    "formulaOrRule": "Total Bits = Bytes × 8; Transmission Time = Total Bits / Bandwidth (bps).",
+    "steps": [
+      "1. Convert total volume to bits: 200 × 10^9 bytes × 8 bits/byte = 1.6 × 10^12 bits.",
+      "2. Cat-5 Twisted-Pair (100 Mbps = 10^8 bps): Time = (1.6 × 10^12) / 10^8 = 16,000 s (≈ 4.44 hours).",
+      "3. Multimode Fiber (1,500 Mbps = 1.5 × 10^9 bps): Time = (1.6 × 10^12) / (1.5 × 10^9) = 1,066.67 s (≈ 17.78 minutes).",
+      "4. Single-Mode Fiber (3,000 Mbps = 3.0 × 10^9 bps): Time = (1.6 × 10^12) / (3.0 × 10^9) = 533.33 s (≈ 8.89 minutes).",
+      "5. Media & Topology Insight: Single-Mode fiber's tiny core prevents modal light dispersion (unlike wider Multimode fiber), and replacing a shared Bus with a Switch gives simultaneous collision-free paths."
+    ],
+    "finalAnswer": "Transmission times: 16,000 s (Cat-5 100 Mbps), 1,066.7 s (Multimode 1.5 Gbps), and 533.3 s (Single-Mode 3 Gbps). Single-Mode minimizes dispersion; Switches eliminate bus contention.",
+    "examTip": "Multiply GB by 8 before dividing by Mbps/Gbps—forgetting bytes-to-bits (×8) is the #1 error in network numericals!"
+  }
+]

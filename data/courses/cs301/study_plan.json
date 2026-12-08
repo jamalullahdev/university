@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Algorithm Complexity & List Abstract Data Type (ADT)",
+        "lectureRange": "Lectures 1–4",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish Abstract Data Type (ADT) contracts from contiguous Array vs pointer-linked implementations.",
+          "Analyze Big-O growth (`O(1) < O(log n) < O(n) < O(n log n) < O(n^2)`)."
+        ],
+        "checkpoint": "Verify why contiguous insert/delete costs O(n) while indexing costs O(1)."
+      },
+      {
+        "week": 2,
+        "title": "Singly, Doubly & Circular Linked Lists + Josephus Problem",
+        "lectureRange": "Lectures 5–8",
+        "phaseId": 1,
+        "goals": [
+          "Trace exact pointer relinking order during Singly/Doubly head, middle, and tail mutations.",
+          "Trace Circular Linked List elimination (Josephus Problem) without dangling pointers."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and Linked List pointer traces."
+      },
+      {
+        "week": 3,
+        "title": "Stack ADT, Infix-to-Postfix Conversion & Postfix Evaluation",
+        "lectureRange": "Lectures 9–12",
+        "phaseId": 2,
+        "goals": [
+          "Convert Infix expressions to Postfix (Reverse Polish) honoring precedence + right-associative `^`.",
+          "Evaluate Postfix expressions via operand stack and trace balanced-bracket parsing."
+        ],
+        "checkpoint": "Convert `(A + B) * C ^ D - E` to Postfix without parenthesis errors."
+      },
+      {
+        "week": 4,
+        "title": "Circular Queue ADT, Simulation & Recursion Call Stack",
+        "lectureRange": "Lectures 13–15",
+        "phaseId": 2,
+        "goals": [
+          "Prevent false-full arrays using Circular Queue modulo `(rear + 1) % CAP` arithmetic.",
+          "Trace tail vs non-tail recursion stack frames cleanly."
+        ],
+        "checkpoint": "Complete Phase 2 25-MCQ drill and Stack/Queue worked traces."
+      },
+      {
+        "week": 5,
+        "title": "Binary Trees, Traversals (Pre/In/Post/BFS) & Expression Trees",
+        "lectureRange": "Lectures 16–18",
+        "phaseId": 3,
+        "goals": [
+          "Derive Preorder, Inorder, Postorder, and Level-Order (BFS) sequences on any tree.",
+          "Reconstruct a unique Binary Tree cleanly from Inorder + Preorder (or Postorder)."
+        ],
+        "checkpoint": "Trace iterative Stack-based and recursive tree traversals accurately."
+      },
+      {
+        "week": 6,
+        "title": "Binary Search Trees (BST), Threaded Trees & Huffman Coding",
+        "lectureRange": "Lectures 19–22",
+        "phaseId": 3,
+        "goals": [
+          "Execute BST Insert, Search, and all 3 Delete cases (0 children, 1 child, 2 children via Inorder Successor).",
+          "Construct optimal variable-length Huffman Prefix Codes from symbol frequencies."
+        ],
+        "checkpoint": "Complete Phase 3 25-MCQ drill and 6 BST/Huffman worked solutions."
+      },
+      {
+        "week": 7,
+        "title": "Midterm Pointer, Traversal & Compression Drills",
+        "lectureRange": "Midterm Consolidation",
+        "phaseId": 3,
+        "goals": [
+          "Verify zero pointer-order swaps in Doubly Linked Lists and 2-child BST deletions.",
+          "Compute Huffman average bits/symbol and compression ratios accurately."
+        ],
+        "checkpoint": "Score >= 85% across Midterm Phases 1–3."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Simulation & Timed Portal Assessment",
+        "lectureRange": "Midterm Exam Review",
+        "phaseId": 3,
+        "goals": [
+          "Run timed Midterm Exam Portal tests in both Topic Sequence and Random modes.",
+          "Inspect every missed trace explanation cleanly."
+        ],
+        "checkpoint": "Midterm mastery confirmed across Phases 1–3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "AVL Self-Balancing Trees (LL, RR, LR, RL Rotations)",
+        "lectureRange": "Lectures 23–26",
+        "phaseId": 4,
+        "goals": [
+          "Compute node balance factors (`Height(L) - Height(R)`) and detect `+/- 2` violations.",
+          "Execute Single (`LL`, `RR`) and Double (`LR`, `RL`) rotations preserving BST ordering."
+        ],
+        "checkpoint": "Balance an 8-key insertion stream step by step using AVL rotations."
+      },
+      {
+        "week": 10,
+        "title": "Binary Heaps, Priority Queues & O(n) BuildHeap",
+        "lectureRange": "Lectures 27–30",
+        "phaseId": 4,
+        "goals": [
+          "Index implicit array heaps cleanly (`parent = i/2`, `left = 2i`, `right = 2i+1` for 1-based).",
+          "Prove why Floyd bottom-up `buildHeap` runs in linear `O(n)` instead of `O(n log n)`."
+        ],
+        "checkpoint": "Trace `insert()` percolate-up and `deleteMin()` percolate-down."
+      },
+      {
+        "week": 11,
+        "title": "Disjoint Sets ADT: Union-by-Size/Rank & Path Compression",
+        "lectureRange": "Lectures 31–33",
+        "phaseId": 4,
+        "goals": [
+          "Maintain equivalence classes via parent arrays (`-size` or `-rank` at roots).",
+          "Apply Path Compression during `find(x)` for near-constant `O(alpha(n))` amortized speed."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and AVL/Heap/Disjoint Set solutions."
+      },
+      {
+        "week": 12,
+        "title": "Table ADT, Skip Lists & Hashing Collision Strategies",
+        "lectureRange": "Lectures 34–38",
+        "phaseId": 5,
+        "goals": [
+          "Contrast Separate Chaining vs Linear Probing, Quadratic Probing, and Double Hashing.",
+          "Track Load Factor `lambda` thresholds (`0.5` open addressing vs `1.0` chaining) and Prime-table Rehashing."
+        ],
+        "checkpoint": "Insert 6 keys under Linear, Quadratic, and Double Hashing resolving collisions."
+      },
+      {
+        "week": 13,
+        "title": "Elementary & Shell Sorting + O(n log n) Lower Bound",
+        "lectureRange": "Lectures 39–41",
+        "phaseId": 5,
+        "goals": [
+          "Compare Stability, In-Place space, and Best/Avg/Worst complexities of Selection, Insertion, Bubble, and Shell Sort.",
+          "Prove comparison-sorting decision tree lower bound `Omega(n log n)` vs linear Counting/Radix Sort."
+        ],
+        "checkpoint": "Identify which elementary sort runs `O(n)` on nearly-sorted inputs (Insertion Sort)."
+      },
+      {
+        "week": 14,
+        "title": "Divide & Conquer: Merge Sort, Quick Sort & Heap Sort",
+        "lectureRange": "Lectures 42–45",
+        "phaseId": 5,
+        "goals": [
+          "Contrast Merge Sort (`O(n log n)` worst, Stable, `O(n)` extra RAM) against Quick Sort (`O(n log n)` avg, `O(n^2)` bad pivot, In-Place).",
+          "Mitigate Quick Sort `O(n^2)` degeneration using Median-of-Three pivot selection."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ drill and Sorting/Hashing traces."
+      },
+      {
+        "week": 15,
+        "title": "Full-Term Tree, Graph Traversal (BFS/DFS) & Algorithm Synthesis",
+        "lectureRange": "Final Consolidation",
+        "phaseId": 5,
+        "goals": [
+          "Compare Breadth-First Search (`BFS` Queue) vs Depth-First Search (`DFS` Stack) and Kruskal MST + Union-Find.",
+          "Drill full 5-phase mixed numerical traces cleanly."
+        ],
+        "checkpoint": "Score >= 90% on combined Phase 4 & Phase 5 practice drills."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Simulation & Mastery Sign-Off",
+        "lectureRange": "Final Term Review",
+        "phaseId": 5,
+        "goals": [
+          "Complete Final Term Exam Portal simulations across Topic and Random sequences.",
+          "Verify all 5 CS301 study phases ticked complete."
+        ],
+        "checkpoint": "Achieve >= 85% across all 5 CS301 phases."
+      }
+    ]
+  }
+}

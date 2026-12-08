@@ -1,0 +1,235 @@
+{
+  "root": "CS201 — Introduction to Programming",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Compilation, Expressions & Control",
+      "children": [
+        {
+          "label": "Build Pipeline & Types",
+          "details": [
+            {
+              "label": "4 Translation Steps",
+              "keyFact": "Preprocess (#) -> Compile (.obj) -> Link -> RAM Load"
+            },
+            {
+              "label": "Integer Division Trap",
+              "keyFact": "5 / 2 == 2 (truncates before double cast); % ints only"
+            }
+          ]
+        },
+        {
+          "label": "Precedence & Branching",
+          "details": [
+            {
+              "label": "if (x = 0) & else",
+              "keyFact": "0=false, non-0=true; else binds nearest inner if"
+            },
+            {
+              "label": "switch Fall-Through",
+              "keyFact": "Integral/char ONLY; missing break cascades down!"
+            }
+          ]
+        },
+        {
+          "label": "Loops (Pre vs Post)",
+          "details": [
+            {
+              "label": "do-while Guarantee",
+              "keyFact": "Runs >= 1 pass and ends with ; vs while/for (>= 0)"
+            },
+            {
+              "label": "break vs continue",
+              "keyFact": "for-continue runs step; while-continue checks cond"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Functions, Scope, Arrays & Pointers",
+      "children": [
+        {
+          "label": "Functions & Scope",
+          "details": [
+            {
+              "label": "Value vs Reference &",
+              "keyFact": "Value copies safe; & mutates caller (::g hits global)"
+            },
+            {
+              "label": "static Local Persistence",
+              "keyFact": "Initialized ONCE; keeps previous value across calls"
+            }
+          ]
+        },
+        {
+          "label": "Arrays & Decay Rules",
+          "details": [
+            {
+              "label": "Decay to T*",
+              "keyFact": "Array param ALWAYS mutates caller; pass explicit size!"
+            },
+            {
+              "label": "2D Row-Major m[][C]",
+              "keyFact": "Function param MUST specify fixed column width C"
+            }
+          ]
+        },
+        {
+          "label": "Pointer Arithmetic & const",
+          "details": [
+            {
+              "label": "Scaled Offset *(p+k)",
+              "keyFact": "Jumps k * sizeof(T) bytes; q - p counts elements"
+            },
+            {
+              "label": "Read const Right-to-Left",
+              "keyFact": "const int* (locks *p) vs int* const (locks addr p)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: C-Strings, Files, Bitwise & Macros",
+      "children": [
+        {
+          "label": "C-Strings & <cstring>",
+          "details": [
+            {
+              "label": "Null Byte \\0 Sizing",
+              "keyFact": "strlen(\"Hi\")=2 vs sizeof(\"Hi\")=3; cin.ignore()! "
+            },
+            {
+              "label": "strcmp == 0 Equality",
+              "keyFact": "s1 == s2 compares addresses; !strcmp(a,b) matches!"
+            }
+          ]
+        },
+        {
+          "label": "File Streams & struct",
+          "details": [
+            {
+              "label": "while (fin >> x) & app",
+              "keyFact": "Avoid !fin.eof() double-read; ios::app prevents wipe"
+            },
+            {
+              "label": "struct Pointer Precedence",
+              "keyFact": "ptr->x == (*ptr).x (dot . beats * in *ptr.x!)"
+            }
+          ]
+        },
+        {
+          "label": "Bitmasks & #define Traps",
+          "details": [
+            {
+              "label": "Set | Clear &~ Flip ^",
+              "keyFact": "Bitwise 5 & 2 == 0 vs Logical 5 && 2 == 1!"
+            },
+            {
+              "label": "Macro Parentheses",
+              "keyFact": "#define SQ(x) ((x)*(x)); avoid SQ(i++) double-eval"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Dynamic Heap, Classes & References",
+      "children": [
+        {
+          "label": "C vs C++ Heap Memory",
+          "details": [
+            {
+              "label": "malloc / calloc vs new",
+              "keyFact": "calloc zeroes; new runs Ctors & matches delete[]"
+            },
+            {
+              "label": "2D Inside-Out Delete",
+              "keyFact": "Loop delete[] grid[r] FIRST, then delete[] grid!"
+            }
+          ]
+        },
+        {
+          "label": "C++ Classes & Arrays",
+          "details": [
+            {
+              "label": "Constructors & ~Dtor",
+              "keyFact": "0 return type; T arr[5] needs Default T() ctor"
+            },
+            {
+              "label": "friend Boundaries",
+              "keyFact": "One-way non-transitive non-inherited private access"
+            }
+          ]
+        },
+        {
+          "label": "References (&) vs Pointers",
+          "details": [
+            {
+              "label": "Permanent Alias Binding",
+              "keyFact": "int& r = x cannot be NULL or rebind (r=y sets x!)"
+            },
+            {
+              "label": "Dangling Stack Return",
+              "keyFact": "NEVER return &localVar address after function exits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Streams, Deep Copy & Templates",
+      "children": [
+        {
+          "label": "Streams & <iomanip>",
+          "details": [
+            {
+              "label": "Sticky vs Non-Sticky",
+              "keyFact": "setw(w) resets after 1 item; fixed/setprec/setfill stay"
+            },
+            {
+              "label": "Custom & friend << / >>",
+              "keyFact": "Return ostream& / istream& for chaining; no void!"
+            }
+          ]
+        },
+        {
+          "label": "Rule of Three Deep Copy",
+          "details": [
+            {
+              "label": "T b=a vs b=a",
+              "keyFact": "New var calls Copy Ctor; existing b=a calls operator="
+            },
+            {
+              "label": "Self-Assign Guard",
+              "keyFact": "if (this == &rhs) return *this; BEFORE delete[]!"
+            }
+          ]
+        },
+        {
+          "label": "Generic Templates <T>",
+          "details": [
+            {
+              "label": "No Implicit Cast Deduct",
+              "keyFact": "fn(5, 3.2) needs fn<double>(...) or 2 type params"
+            },
+            {
+              "label": "Header Placement & static",
+              "keyFact": "Keep code in .h; Box<int> vs Box<double> separate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

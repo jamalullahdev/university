@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "eng201-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What is the primary goal of reader-centered communication in workplace and technical writing?",
+    "o": [
+      "Enabling the specific audience to locate, understand, and act on information quickly",
+      "Displaying an author's extensive formal vocabulary",
+      "Writing long background histories before stating a request",
+      "Using passive voice exclusively across all organizational tiers"
+    ],
+    "a": 0,
+    "e": "Reader-centered writing focuses on the audience's immediate task and decision needs so readers can act accurately with minimal effort."
+  },
+  {
+    "id": "eng201-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which audience category consists of the individuals who actually implement your recommendations or use your document directly?",
+    "o": [
+      "General public bystanders",
+      "Historical archivists",
+      "Phantom audience",
+      "Primary audience (action-takers)"
+    ],
+    "a": 3,
+    "e": "The primary audience comprises the decision-makers or end-users for whom the communication is directly crafted and who act upon it."
+  },
+  {
+    "id": "eng201-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 3,
+    "questionType": "scenario",
+    "q": "A supervisor reviews an engineer's safety proposal for correctness before forwarding it to the Vice President for final funding approval. What role does the supervisor play?",
+    "o": [
+      "Secondary implementer",
+      "Phantom reader",
+      "Gatekeeper reader",
+      "External consumer"
+    ],
+    "a": 2,
+    "e": "A gatekeeper reader has the authority to approve, block, or edit a document before it reaches the primary decision-maker."
+  },
+  {
+    "id": "eng201-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which type of reader is affected by the decisions made in a report even though they do not sign off on it directly?",
+    "o": [
+      "Shadow reader",
+      "Secondary audience",
+      "Gatekeeper reader",
+      "Primary author"
+    ],
+    "a": 1,
+    "e": "Secondary readers (such as technicians, lawyers, or auditors) advise the decision-maker or carry out downstream tasks from the document."
+  },
+  {
+    "id": "eng201-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "When writing a technical memo for a mixed audience of software developers and finance executives, how should you structure the document?",
+    "o": [
+      "Lead with an executive summary in plain business terms and place deep technical specs in clearly labeled sections or appendices",
+      "Omit financial figures completely",
+      "Write two unrelated documents with contradictory conclusions",
+      "Place dense source code in the opening executive paragraph"
+    ],
+    "a": 0,
+    "e": "Layered structure lets busy executives read the executive summary quickly while specialists inspect detailed technical sections or appendices."
+  },
+  {
+    "id": "eng201-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Oral Communication & Purpose",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How does oral communication fundamentally differ from written business communication in most workplace settings?",
+    "o": [
+      "Oral communication requires zero audience analysis",
+      "Oral communication leaves a permanent legal audit trail automatically",
+      "Written communication cannot convey technical instructions",
+      "Oral communication enables immediate two-way feedback and nonverbal cues, whereas written communication provides precision and permanence"
+    ],
+    "a": 3,
+    "e": "Spoken dialogue supports rapid clarification and tone adjustment, while written records ensure durable legal and technical accuracy."
+  },
+  {
+    "id": "eng201-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Oral Communication & Purpose",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Before drafting any workplace document, what two clear objectives must the writer define?",
+    "o": [
+      "Word count and font family",
+      "Printing budget and binding style",
+      "General purpose (inform, persuade, collaborate) and specific desired audience action",
+      "Glossary length and color palette"
+    ],
+    "a": 2,
+    "e": "Defining both the general purpose and the exact outcome you want the reader to take prevents unfocused, meandering drafts."
+  },
+  {
+    "id": "eng201-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accuracy, Clarity & Coherence",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which term describes ensuring every sentence in a paragraph connects smoothly to its neighbors using logical order and transitional signals?",
+    "o": [
+      "Euphemism",
+      "Coherence",
+      "Telegraphic brevity",
+      "Redundancy"
+    ],
+    "a": 1,
+    "e": "Coherence binds sentences together through clear transitions, consistent pronouns, and logical sequencing so ideas flow effortlessly."
+  },
+  {
+    "id": "eng201-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accuracy, Clarity & Coherence",
+    "topicOrder": 9,
+    "questionType": "scenario",
+    "q": "Which sentence demonstrates clear technical accuracy rather than vague qualitative phrasing?",
+    "o": [
+      "Database response latency increased from 120 milliseconds to 840 milliseconds between 14:00 and 16:00",
+      "A big delay happened in our network stuff recently",
+      "The server was quite slow yesterday afternoon",
+      "Our system performed badly compared to before"
+    ],
+    "a": 0,
+    "e": "Specific measurements (120 ms to 840 ms) and exact timestamps replace subjective words like 'slow' or 'badly' with verifiable facts."
+  },
+  {
+    "id": "eng201-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accuracy, Clarity & Coherence",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What is the 'you-attitude' (Consideration) in professional correspondence?",
+    "o": [
+      "Blaming the reader repeatedly using the word 'you'",
+      "Replacing all nouns with second-person pronouns",
+      "Refusing to state negative facts politely",
+      "Viewing the situation from the reader's perspective and emphasizing mutual benefits rather than the writer's ego"
+    ],
+    "a": 3,
+    "e": "Consideration means framing facts around how they affect or benefit the reader while avoiding accusatory 'you failed' language."
+  },
+  {
+    "id": "eng201-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Answering who, what, when, where, why, and how in an inquiry response fulfills which of the Seven C's?",
+    "o": [
+      "Conciseness",
+      "Creativity",
+      "Completeness",
+      "Courtesy"
+    ],
+    "a": 2,
+    "e": "Completeness verifies that every essential fact and five-W detail is included so the reader does not need to write back for missing info."
+  },
+  {
+    "id": "eng201-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 12,
+    "questionType": "scenario",
+    "q": "Rewriting 'At this point in time, due to the fact that our budget is limited...' to 'Because our budget is limited...' primarily improves which C?",
+    "o": [
+      "Completeness",
+      "Conciseness",
+      "Courtesy",
+      "Concreteness"
+    ],
+    "a": 1,
+    "e": "Conciseness cuts wordy filler phrases without sacrificing essential meaning or polite tone."
+  },
+  {
+    "id": "eng201-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Which of the Seven C's prioritizes active verbs, specific figures, and vivid image-building words over abstract generalizations?",
+    "o": [
+      "Concreteness",
+      "Completeness",
+      "Circularity",
+      "Complexity"
+    ],
+    "a": 0,
+    "e": "Concreteness anchors claims in exact facts, numbers, and vivid active verbs rather than fuzzy adjectives like 'substantial' or 'several'."
+  },
+  {
+    "id": "eng201-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Correctness in business writing requires verifying grammar, punctuation, facts/figures, and what additional element?",
+    "o": [
+      "At least three passive verbs per paragraph",
+      "Informal text-message shorthand",
+      "Rhyming paragraph endings",
+      "Appropriate language level matching the reader's technical familiarity"
+    ],
+    "a": 3,
+    "e": "Correctness covers accurate mechanics, verified data, and choosing the right formal or accessible register for the audience."
+  },
+  {
+    "id": "eng201-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 15,
+    "questionType": "scenario",
+    "q": "Which revision best applies the principle of Courtesy?",
+    "o": [
+      "Your carelessness delayed the invoice",
+      "You obviously failed to attach your signed receipt",
+      "Our finance desk will process your refund once we receive the signed receipt",
+      "Clearly you misunderstood our clear instructions"
+    ],
+    "a": 2,
+    "e": "Courtesy replaces blunt, blaming phrases with respectful, solution-oriented wording that protects goodwill."
+  },
+  {
+    "id": "eng201-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why can extreme brevity actually harm Conciseness and Clarity?",
+    "o": [
+      "Short messages always violate grammar rules",
+      "Cutting essential context or polite transitions creates ambiguity and forces follow-up emails",
+      "Concise writing requires at least 500 words",
+      "Readers dislike bullet lists"
+    ],
+    "a": 1,
+    "e": "True conciseness eliminates only redundant words; stripping necessary context produces cryptic messages that confuse readers."
+  },
+  {
+    "id": "eng201-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 17,
+    "questionType": "scenario",
+    "q": "Which sentence replaces trite rubber-stamp phrasing with natural, clear modern English?",
+    "o": [
+      "I have attached the Q3 maintenance schedule for your review",
+      "Thanking you in anticipation of your earliest compliance",
+      "As per our prior telephonic confabulation",
+      "Per your kind perusal, please find enclosed herewith the attached file"
+    ],
+    "a": 0,
+    "e": "Clarity avoids outdated legalistic clichés ('herewith', 'perusal') in favor of direct, conversational professional language."
+  },
+  {
+    "id": "eng201-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Audience & Appropriateness",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "When writing for a cross-cultural international business audience, what practice best preserves Clarity and Courtesy?",
+    "o": [
+      "Omitting greetings entirely",
+      "Using local sports idioms and slang heavily",
+      "Writing exclusively in uppercase letters for emphasis",
+      "Using plain, literal English, explicit date formats (e.g., 15 March 2026), and neutral respectful titles"
+    ],
+    "a": 3,
+    "e": "Culturally specific idioms and ambiguous numeric dates like 03/04/26 confuse global readers; explicit phrasing guarantees shared meaning."
+  },
+  {
+    "id": "eng201-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Audience & Appropriateness",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why should jargon only be used selectively in technical documentation?",
+    "o": [
+      "Jargon is grammatically illegal in English",
+      "Jargon increases file storage size significantly",
+      "Specialized shorthand speeds up communication among peers but alienates non-specialist managers unless defined",
+      "Executives never read documents containing numbers"
+    ],
+    "a": 2,
+    "e": "Domain terminology works well among specialists in the same field, but must be translated or defined when executives or clients read the text."
+  },
+  {
+    "id": "eng201-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Audience & Appropriateness",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "What is 'bias-free language' in professional writing?",
+    "o": [
+      "Writing without adjectives or adverbs",
+      "Avoiding unnecessary references to gender, age, disability, ethnicity, or religion",
+      "Always agreeing with the customer regardless of contract terms",
+      "Removing all data comparisons between competing products"
+    ],
+    "a": 1,
+    "e": "Bias-free language uses inclusive terms (e.g., 'chairperson' instead of 'chairman') and mentions demographics only when strictly relevant."
+  },
+  {
+    "id": "eng201-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which complete set correctly lists the Seven C's of Effective Communication taught in ENG201?",
+    "o": [
+      "Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, Correctness",
+      "Clarity, Citation, Compulsion, Caution, Cost, Consistency, Charisma",
+      "Creativity, Charm, Cost, Completeness, Control, Clarity, Caution",
+      "Composure, Context, Color, Coherence, Compliance, Critique, Calibration"
+    ],
+    "a": 0,
+    "e": "The classic Seven C's framework comprises Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, and Correctness."
+  },
+  {
+    "id": "eng201-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accuracy, Clarity & Coherence",
+    "topicOrder": 22,
+    "questionType": "scenario",
+    "q": "Which opening sentence puts the main idea first for a busy reader?",
+    "o": [
+      "In 2019 our campus bought several routers from vendor A, and since then maintenance costs have evolved...",
+      "It has come to our notice after multiple team discussions that hardware issues sometimes appear...",
+      "Many people believe networking hardware is expensive when budgets are tight",
+      "Please approve PKR 85,000 by Friday to replace two failing core switches in Lab B before finals week"
+    ],
+    "a": 3,
+    "e": "Stating the exact request, cost, deadline, and justification upfront respects the reader's time and aids fast decision-making."
+  },
+  {
+    "id": "eng201-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Audience & Appropriateness",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "When assessing audience size and composition, what does 'estimating audience reactions' help the writer decide?",
+    "o": [
+      "How many staples to place in the corner",
+      "Whether to skip proofreading completely",
+      "Whether to use the Direct (front-loaded) or Indirect (buffered) organizational plan",
+      "Whether to switch from English to Latin"
+    ],
+    "a": 2,
+    "e": "Predicting whether readers will welcome, feel neutral toward, or resist your message determines whether to use the Direct or Indirect plan."
+  },
+  {
+    "id": "eng201-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's of Communication",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "Choosing 'install' instead of 'effectuate the deployment of' exemplifies what Clarity rule?",
+    "o": [
+      "Repeat synonyms three times for emphasis",
+      "Prefer short, familiar, everyday words over inflated Latinate phrases",
+      "Always write sentences under five words",
+      "Avoid verbs ending in '-ed'"
+    ],
+    "a": 1,
+    "e": "Using short, familiar, concrete words reduces cognitive friction and boosts comprehension without dumbing down technical precision."
+  },
+  {
+    "id": "eng201-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Communication",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why should technical emails use informative subject lines such as 'Action Required: Server Migration Scheduled 12 June 02:00' instead of 'Update'?",
+    "o": [
+      "Descriptive subject lines enable immediate triage, prioritization, and future archive retrieval",
+      "Email servers reject one-word subject lines",
+      "Longer subject lines increase transmission bandwidth",
+      "Vague subjects violate capitalization rules"
+    ],
+    "a": 0,
+    "e": "Specific subject lines summarize the purpose and deadline before the reader even opens the email, aiding fast inbox sorting."
+  },
+  {
+    "id": "eng201-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What are the three sequential stages of the Three-Step Business Writing Process?",
+    "o": [
+      "Brainstorming, Formatting, Translating",
+      "Editing, Presenting, Arguing",
+      "Printing, Mailing, Archiving",
+      "Planning, Writing (Composing), Completing (Revising, Producing, Proofreading)"
+    ],
+    "a": 3,
+    "e": "Every effective business message follows Planning (audience/purpose/channel), Writing (adapting & drafting), and Completing (revising & proofing)."
+  },
+  {
+    "id": "eng201-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Approximately how should a skilled business communicator split time across Planning, Writing, and Completing a high-stakes document?",
+    "o": [
+      "90% Formatting, 10% Writing",
+      "10% Planning, 85% Writing, 5% Completing",
+      "50% Planning, 25% Writing, 25% Completing",
+      "0% Planning, 50% Writing, 50% Proofreading"
+    ],
+    "a": 2,
+    "e": "Investing roughly 50% in planning and 25% in thorough revision makes drafting fast and prevents costly structural rewrites."
+  },
+  {
+    "id": "eng201-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "During the Planning stage, when should you choose a written medium (email or memo) over a quick phone call?",
+    "o": [
+      "When you want to gauge subtle vocal emotion in real time",
+      "When you need a permanent record, detailed figures, or distribution across time zones",
+      "When an urgent fire alarm is sounding",
+      "When the message has zero factual content"
+    ],
+    "a": 1,
+    "e": "Written media excel when documentation, numerical precision, asynchronous delivery, or wide distribution is required."
+  },
+  {
+    "id": "eng201-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What is the key difference between Revising and Proofreading during the Completing step?",
+    "o": [
+      "Revising evaluates content, structure, and tone; proofreading catches surface typos, punctuation, and layout glitches",
+      "Proofreading happens before drafting begins",
+      "Revising only changes page margins",
+      "They are identical terms for running a spellchecker"
+    ],
+    "a": 0,
+    "e": "Always revise macro structure and clarity first so you do not waste time polishing typos in sentences that will be cut."
+  },
+  {
+    "id": "eng201-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandums & Business Letters",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What primary distinction separates a traditional Memorandum (Memo) from a formal Business Letter?",
+    "o": [
+      "Letters lack signatures",
+      "Letters are always handwritten; memos are always oral",
+      "Memos can never exceed 50 words",
+      "Memos use a TO/FROM/DATE/SUBJECT header for internal organizational readers; letters use inside addresses and salutations for external audiences"
+    ],
+    "a": 3,
+    "e": "Memos streamline internal communication with a standard four-field header block, whereas letters formalize external communication."
+  },
+  {
+    "id": "eng201-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandums & Business Letters",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In Full Block letter format, how are all elements (date, inside address, salutation, body paragraphs, and complimentary close) aligned?",
+    "o": [
+      "Centered down the middle of the page",
+      "Right-aligned on odd-numbered pages only",
+      "Flush left along the left margin without paragraph indentation",
+      "Indented ten spaces for every new paragraph"
+    ],
+    "a": 2,
+    "e": "Full Block format aligns every element cleanly to the left margin with blank lines separating paragraphs for fast visual scanning."
+  },
+  {
+    "id": "eng201-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandums & Business Letters",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which standard letter format places the date, complimentary close, and signature block starting at the horizontal center (or right) while paragraphs remain unindented?",
+    "o": [
+      "Memorandum header format",
+      "Modified Block format",
+      "APA manuscript format",
+      "Full Block format"
+    ],
+    "a": 1,
+    "e": "Modified Block balances visual symmetry by placing the date and signature block right of center while keeping body paragraphs flush left (or optionally indented)."
+  },
+  {
+    "id": "eng201-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandums & Business Letters",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which structural elements are optional additions rather than standard parts on every basic business letter?",
+    "o": [
+      "Attention line, Subject line, Enclosure notation, and Copy (CC) notation",
+      "Sender's return address",
+      "Date and inside address",
+      "Body paragraphs and signature block"
+    ],
+    "a": 0,
+    "e": "Subject lines, enclosures ('Encl.'), and copy notations ('CC:') appear only when specific attachments, routing, or topic tags apply."
+  },
+  {
+    "id": "eng201-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Good-News Messages",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "When your audience will react favorably or neutrally to a routine request or claim approval, which structural order should you follow?",
+    "o": [
+      "Indirect Plan: extended neutral buffer -> delayed request -> apology",
+      "Persuasive AIDA plan: emotional story -> delayed topic",
+      "Chronological diary ending with the request on the final line",
+      "Direct Plan: main idea/request first -> details/justification -> courteous closing with deadline"
+    ],
+    "a": 3,
+    "e": "Routine requests and good news work best using the Direct Plan, putting the good news or exact ask in the very first sentence."
+  },
+  {
+    "id": "eng201-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Good-News Messages",
+    "topicOrder": 10,
+    "questionType": "scenario",
+    "q": "When writing a routine adjustment/claim approval letter after a shipping mistake, where should you place any brief apology and resale reassurance?",
+    "o": [
+      "Refuse to acknowledge the customer received a broken product",
+      "End with 'Never order fragile items again'",
+      "Open immediately with the grant of claim/replacement, explain briefly, and rebuild confidence before closing",
+      "Dedicate the entire first page to explaining factory failures before saying yes"
+    ],
+    "a": 2,
+    "e": "Putting the adjustment approval upfront immediately relieves customer frustration; the middle restores goodwill without overly defensive excuses."
+  },
+  {
+    "id": "eng201-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Good-News Messages",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What is the key hallmark of an effective Goodwill Message (congratulations, appreciation, or condolence)?",
+    "o": [
+      "Waiting six months after the event",
+      "Sincerity, promptness, personalized specific detail, and zero self-serving sales pitch",
+      "Attaching a sales catalog on page two",
+      "Copying a generic internet template word for word"
+    ],
+    "a": 1,
+    "e": "Goodwill notes lose all credibility if they feel automated or sneak in promotional sales material."
+  },
+  {
+    "id": "eng201-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Strategy",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In the Indirect Organizational Plan for delivering bad news, what is the correct sequence of parts?",
+    "o": [
+      "Neutral Buffer -> Logical Reasons -> Clear yet Tactful Bad News (+ Alternative) -> Positive, Forward-Looking Close",
+      "Refusal -> Blunt accusation -> Buffer -> Close",
+      "AIDA hook -> Refusal -> Technical appendix",
+      "Direct denial in bold caps -> No explanation"
+    ],
+    "a": 0,
+    "e": "Opening with a neutral buffer and giving objective reasons prepares the reader to understand the refusal before stating it clearly and moving constructively forward."
+  },
+  {
+    "id": "eng201-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Strategy",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Which sentence makes the best opening Buffer when declining a warranty repair caused by liquid immersion?",
+    "o": [
+      "Unfortunately our policies prohibit paying for careless customer damage",
+      "Great news! We received your damaged device!",
+      "We must reject your warranty claim because you dropped water on it",
+      "Thank you for choosing our Precision Laptop series and submitting your service request on 4 April"
+    ],
+    "a": 3,
+    "e": "A good buffer stays honest, appreciative, and neutral—never falsely suggesting 'good news' while avoiding abrupt blunt rejection."
+  },
+  {
+    "id": "eng201-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Strategy",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "How can you de-emphasize negative news ethically in the Indirect Plan without leaving the reader confused?",
+    "o": [
+      "Blame 'company computer rules' without giving any real reason",
+      "Never state the refusal at all so the reader guesses",
+      "Embed the refusal smoothly in a subordinate clause or passive structure paired with what you CAN offer",
+      "Bold and underline the refusal in 18pt red type"
+    ],
+    "a": 2,
+    "e": "Subordination and stating what can be done softens the blow while still keeping the decision unambiguous and clear."
+  },
+  {
+    "id": "eng201-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Strategy",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "When should a writer deliver bad news using the DIRECT plan instead of the Indirect plan?",
+    "o": [
+      "Never—every bad message requires a long buffer",
+      "When an urgent safety warning applies, when company policy prefers blunt speed, or when the reader overlooks indirect hints",
+      "Only when writing congratulations letters",
+      "Whenever rejecting a loyal long-term client gently"
+    ],
+    "a": 1,
+    "e": "Urgent operational hazards, repeated overdue collection notices, or executives who explicitly want immediate bottom-line answers favor the Direct plan."
+  },
+  {
+    "id": "eng201-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Persuasive AIDA Messages",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What does the acronym AIDA stand for in persuasive business messages?",
+    "o": [
+      "Attention, Interest, Desire, Action",
+      "Audience, Intent, Draft, Assessment",
+      "Accuracy, Integrity, Directness, Authority",
+      "Analyze, Inform, Decide, Archive"
+    ],
+    "a": 0,
+    "e": "The AIDA (Attention, Interest, Desire, Action) sequence hooks the reader, explains relevant benefits, overcomes objections, and prompts an easy next step."
+  },
+  {
+    "id": "eng201-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Persuasive AIDA Messages",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "During the 'Desire' stage of an AIDA (Attention, Interest, Desire, Action) message, what must the writer accomplish?",
+    "o": [
+      "End abruptly without stating what action to take",
+      "Tell an unrelated personal joke",
+      "Leave the contact address off the page",
+      "Reduce perceived risk and resistance by offering evidence, trials, or reader-specific benefits"
+    ],
+    "a": 3,
+    "e": "To build genuine desire, anticipate objections (budget, time, training) and answer them with concrete proof and risk-free benefits."
+  },
+  {
+    "id": "eng201-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Persuasive AIDA Messages",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "How does a persuasive message close effectively in its 'Action' paragraph?",
+    "o": [
+      "Wait until next quarter to ask for anything",
+      "Threaten the reader with legal penalties",
+      "State one easy, concrete next step with a clear deadline and easy response link/contact",
+      "Apologize for bothering the reader"
+    ],
+    "a": 2,
+    "e": "Making the action simple and time-bound ('Reply YES by Thursday 17:00 to schedule the 15-minute demo') dramatically raises conversion."
+  },
+  {
+    "id": "eng201-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Good-News Messages",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "When writing a letter of recommendation for a former intern, what must you maintain to stay ethically and legally sound?",
+    "o": [
+      "Omit the applicant's name entirely",
+      "Include verifiable specific dates, duties, and observed strengths without unsubstantiated defamation",
+      "Use vague clichés like 'a very nice person'",
+      "Exaggerate achievements beyond reality to help them"
+    ],
+    "a": 1,
+    "e": "Specific, truthful, evidence-backed examples protect your professional credibility and help evaluators fairly judge the candidate."
+  },
+  {
+    "id": "eng201-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Strategy",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In the closing paragraph of an Indirect bad-news message, which sentence should you strictly AVOID?",
+    "o": [
+      "Again, we deeply regret that we must decline your request",
+      "Please contact our support desk if you have any questions about this alternative",
+      "We appreciate your interest and wish your team every success",
+      "You may find our free workshop series helpful this May"
+    ],
+    "a": 0,
+    "e": "Never reopen or repeat the refusal in the final paragraph; keep the closing positive, forward-looking, and free of needless apologies."
+  },
+  {
+    "id": "eng201-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Persuasive AIDA Messages",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How do 'emotional appeals' differ from 'logical appeals' when persuading business executives?",
+    "o": [
+      "Executives reject all data; use only emotional stories",
+      "Logical appeals never use numbers",
+      "Emotional appeals prohibit mentioning benefits",
+      "Logical appeals rely on cost/ROI data and case evidence, while emotional appeals align with pride, safety, or peace of mind"
+    ],
+    "a": 3,
+    "e": "Strong persuasive writing blends credible Return on Investment (ROI) logic with human motivation while keeping claims factual."
+  },
+  {
+    "id": "eng201-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "During the Writing step, what is 'conversational yet professional tone'?",
+    "o": [
+      "Writing exclusively in legal Latin phrases",
+      "Using exclamation marks after every sentence",
+      "Clear, respectful, natural voice free from both pompous jargon and overly casual slang",
+      "Using emojis and texting abbreviations in formal contracts"
+    ],
+    "a": 2,
+    "e": "Business style sounds human and direct without losing organizational dignity or descending into street slang."
+  },
+  {
+    "id": "eng201-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandums & Business Letters",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "In business emails and memos, why should complex multi-question requests use numbered bullets rather than dense prose?",
+    "o": [
+      "Numbered lists hide unclear requests",
+      "Numbers ensure each distinct question gets answered rather than overlooked in a long paragraph",
+      "Bullet lists reduce the need for punctuation",
+      "Email software prohibits paragraphs over three lines"
+    ],
+    "a": 1,
+    "e": "Numbered items make every required answer visually distinct so busy recipients respond completely point-by-point."
+  },
+  {
+    "id": "eng201-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Good-News Messages",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "If a supplier ships 50 defective keyboards, what belongs in the middle paragraph of a Direct Claim Letter?",
+    "o": [
+      "Objective invoice numbers, serial batches, defect descriptions, and exact financial/replacement losses",
+      "Angry insults directed at factory staff",
+      "A summary of the supplier's 20-year history",
+      "Unrelated complaints from five years ago"
+    ],
+    "a": 0,
+    "e": "Claim letters win quick refunds when they present calm, verifiable invoice/order evidence and clearly state the requested remedy."
+  },
+  {
+    "id": "eng201-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Writing Process",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why is 'parallel structure' valuable in headings, lists, and action steps?",
+    "o": [
+      "It eliminates the need for an introduction",
+      "It increases word count artificially",
+      "It forces all items onto a single line",
+      "Using consistent grammatical forms (e.g., all imperative verbs) boosts scannability and comprehension"
+    ],
+    "a": 3,
+    "e": "Consistent grammatical rhythm (like 'Plan... Draft... Review...') lets readers grasp list patterns rapidly."
+  },
+  {
+    "id": "eng201-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What fundamentally distinguishes an Analytical Report from a purely Informational Report?",
+    "o": [
+      "Informational reports require external consultants",
+      "Informational reports use color charts while analytical reports do not",
+      "Informational reports present raw facts without judgments; analytical reports evaluate data, draw conclusions, and offer recommendations",
+      "Analytical reports cannot exceed two pages"
+    ],
+    "a": 2,
+    "e": "Analytical reports interpret evidence against criteria to recommend a course of action, whereas informational reports strictly summarize verified data."
+  },
+  {
+    "id": "eng201-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which section of a Formal Long Report concisely previews the problem, findings, conclusions, and recommendations for busy decision-makers?",
+    "o": [
+      "Appendix",
+      "Executive Summary (Synopsis)",
+      "List of Illustrations",
+      "Works Cited"
+    ],
+    "a": 1,
+    "e": "The Executive Summary condenses the entire report—including key conclusions and recommendations—so executives can grasp outcomes without reading every page."
+  },
+  {
+    "id": "eng201-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Where does a Letter of Transmittal appear in a Formal Report, and what is its function?",
+    "o": [
+      "In the Front Matter; it officially conveys the report to the commissioning reader and highlights key context",
+      "Inside Methodology; it lists lab equipment prices",
+      "On the Spine label only",
+      "At the very back after the index; it serves as a receipt"
+    ],
+    "a": 0,
+    "e": "The Letter or Memo of Transmittal acts as a formal cover note introducing the report, thanking contributors, and noting scope or follow-up steps."
+  },
+  {
+    "id": "eng201-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Feasibility, Empirical & Progress Reports",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What is the primary decision question answered by a Feasibility Report?",
+    "o": [
+      "How should old office desks be recycled?",
+      "Which department spent the most electricity last Tuesday?",
+      "Who won the annual employee award?",
+      "Is a proposed project technically, economically, and operationally viable compared against clear criteria and alternatives?"
+    ],
+    "a": 3,
+    "e": "A Feasibility Report tests options against objective criteria (cost, staffing, risk, ROI) to advise whether a venture should proceed."
+  },
+  {
+    "id": "eng201-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Feasibility, Empirical & Progress Reports",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What logical order structures a standard Empirical Research Report in engineering and science?",
+    "o": [
+      "Conclusions -> Budget -> Cover Letter -> Hypothesis",
+      "Recommendations -> Alphabetical Glossary -> Title Page",
+      "Introduction/Hypothesis -> Materials & Methods -> Results -> Discussion -> Conclusions",
+      "Problem -> Personal Opinions -> Anecdotes"
+    ],
+    "a": 2,
+    "e": "Scientific empirical reports follow IMRAD-style sequencing so peers can inspect methodology, verify raw results separately from interpretation, and replicate studies."
+  },
+  {
+    "id": "eng201-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Feasibility, Empirical & Progress Reports",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In a periodic Progress Report for an ongoing software rollout, what three core time horizons must be covered clearly?",
+    "o": [
+      "Historical biography of the founder only",
+      "Work completed in the past period, work currently underway (plus delays/risks), and scheduled tasks for the upcoming period",
+      "Competitor marketing budgets",
+      "Company stock price, weather forecast, and holiday calendar"
+    ],
+    "a": 1,
+    "e": "Managers use progress reports to verify milestones met, spot schedule blockers early, and confirm upcoming deliverables remain on track."
+  },
+  {
+    "id": "eng201-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "In long reports, what items belong inside the Back Matter (Appendices, Bibliography, Glossary) rather than the main body?",
+    "o": [
+      "Raw survey tables, full source code listings, detailed calculations, and cited references",
+      "The Title Page",
+      "The Executive Summary and core recommendations",
+      "The Table of Contents"
+    ],
+    "a": 0,
+    "e": "Moving bulky raw data and lengthy calculations to appendices preserves smooth narrative flow inside the body while keeping full evidence available."
+  },
+  {
+    "id": "eng201-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "What is the key difference between a Solicited Proposal and an Unsolicited Proposal?",
+    "o": [
+      "Unsolicited proposals never include budgets",
+      "Solicited proposals cannot exceed one page",
+      "Only government agencies may write solicited proposals",
+      "Solicited proposals are written in response to a client's published Request for Proposal (RFP); unsolicited proposals are initiated proactively to solve a problem the client has not yet advertised"
+    ],
+    "a": 3,
+    "e": "An RFP (Request for Proposal) sets exact client evaluation criteria for solicited bids, whereas unsolicited proposals must first convince the reader a real problem exists."
+  },
+  {
+    "id": "eng201-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What does an organization typically issue via an RFQ (Request for Quotation) versus an RFP (Request for Proposal)?",
+    "o": [
+      "An RFP only compares font licenses",
+      "Both documents strictly prohibit stating prices",
+      "An RFQ requests firm itemized price bids on well-defined standardized goods, whereas an RFP seeks proposed technical solutions and methodologies",
+      "An RFQ hires full-time interns"
+    ],
+    "a": 2,
+    "e": "RFQ (Request for Quotation) focuses on pricing when specifications are already fixed; RFP (Request for Proposal) evaluates competing technical designs and vendor plans."
+  },
+  {
+    "id": "eng201-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Why must an External Proposal clearly specify 'Deliverables, Schedule, Staffing Qualifications, and Itemized Costs'?",
+    "o": [
+      "Costs only matter after work finishes",
+      "A proposal often becomes part of a legally binding contract once accepted",
+      "Printing houses require four chapters per PDF",
+      "Clients dislike knowing project completion dates"
+    ],
+    "a": 1,
+    "e": "Vague deliverables or unstated assumptions create scope disputes and cost overruns if the accepted proposal anchors a contract."
+  },
+  {
+    "id": "eng201-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "According to standard technical safety conventions (ANSI Z535), rank the four signal words from LOWEST to HIGHEST hazard severity:",
+    "o": [
+      "NOTE/NOTICE < CAUTION < WARNING < DANGER",
+      "DANGER < WARNING < CAUTION < NOTICE",
+      "WARNING < NOTICE < DANGER < CAUTION",
+      "CAUTION < NOTE < DANGER < WARNING"
+    ],
+    "a": 0,
+    "e": "NOTE/NOTICE relates to non-injury info/property; CAUTION indicates minor/moderate injury risk; WARNING indicates serious injury/death potential; DANGER denotes immediate fatal hazard."
+  },
+  {
+    "id": "eng201-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "When writing numbered procedural steps in technical instructions, what grammatical form must every step start with?",
+    "o": [
+      "Conditional rhetorical question ('Could you maybe press Start?')",
+      "Abstract gerund noun ('Disconnecting of cords')",
+      "Passive past tense ('The lever was pushed')",
+      "Direct imperative action verb ('Disconnect the power cord')"
+    ],
+    "a": 3,
+    "e": "Active imperative verbs ('Connect...', 'Select...', 'Wait 10 seconds...') tell the operator cleanly what exact physical action to perform."
+  },
+  {
+    "id": "eng201-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Where MUST a safety warning about high voltage appear relative to the step that opens an electrical panel?",
+    "o": [
+      "Only in the marketing brochure",
+      "Inside an optional footnote on the final page",
+      "Immediately BEFORE the action step itself",
+      "Directly AFTER the step completes"
+    ],
+    "a": 2,
+    "e": "Placing a hazard notice after a procedural step risks the user already performing the dangerous action before reading the warning."
+  },
+  {
+    "id": "eng201-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why should technical instructions clearly distinguish 'Actions to Take' from 'System Feedback / Results'?",
+    "o": [
+      "Feedback lines replace the table of contents",
+      "Users confirm each step succeeded (e.g., 'The green LED blinks twice') before advancing to the next step",
+      "Operators prefer skipping verification checks",
+      "Feedback statements always require passive voice"
+    ],
+    "a": 1,
+    "e": "Showing observable system feedback lets technicians catch errors immediately instead of compounding mistakes downstream."
+  },
+  {
+    "id": "eng201-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What is the key structural difference between 'Conclusions' and 'Recommendations' in a formal report?",
+    "o": [
+      "Conclusions summarize what the analyzed evidence proves; Recommendations propose concrete actions to take based on those conclusions",
+      "Conclusions list personal guesses without data",
+      "They are two spelling variations of the same paragraph",
+      "Recommendations come before the Introduction"
+    ],
+    "a": 0,
+    "e": "Conclusions interpret findings logically ('Server CPU hits 98% during backups'); recommendations prescribe action ('Schedule backups at 02:00 UTC')."
+  },
+  {
+    "id": "eng201-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What makes a 'SWOT (Strengths, Weaknesses, Opportunities, Threats) Analysis' useful inside a Feasibility Study or Strategic Proposal?",
+    "o": [
+      "It formats tables in Roman numerals",
+      "It checks spelling errors automatically",
+      "It removes the need for any financial budget",
+      "It weighs internal capabilities (Strengths/Weaknesses) alongside external market forces (Opportunities/Threats)"
+    ],
+    "a": 3,
+    "e": "A SWOT (Strengths, Weaknesses, Opportunities, Threats) framework helps committees judge whether internal readiness matches market timing."
+  },
+  {
+    "id": "eng201-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In formal report typography, how are Front Matter pages (Title, Transmittal, Table of Contents, Synopsis) numbered compared to the main body?",
+    "o": [
+      "Using capital letters A, B, C",
+      "No page numbers appear anywhere in formal reports",
+      "With lowercase Roman numerals (i, ii, iii...), switching to Arabic numerals (1, 2, 3...) at page 1 of the body",
+      "Front Matter starts at page 100"
+    ],
+    "a": 2,
+    "e": "Lowercase Roman numerals cleanly separate front matter from Page 1 of the main report body."
+  },
+  {
+    "id": "eng201-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "When writing an internal proposal to upgrade lab software, which approach wins fastest executive buy-in?",
+    "o": [
+      "Attaching 40 pages of vendor brochures without summary",
+      "Linking measurable pain points (lost lab hours) directly to quantified savings, implementation milestones, and Key Performance Indicators (KPIs)",
+      "Using vague promises like 'things will feel way smoother'",
+      "Criticizing management's past IT choices harshly"
+    ],
+    "a": 1,
+    "e": "Quantifying current losses against verifiable Key Performance Indicators (KPIs) gives decision-makers a concrete return-on-investment justification."
+  },
+  {
+    "id": "eng201-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Feasibility, Empirical & Progress Reports",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why should a Progress Report present delays honestly rather than hiding missed milestones?",
+    "o": [
+      "Early transparent reporting lets sponsors adjust timelines or add resources before cascading project failure occurs",
+      "Progress reports are legally confidential from managers",
+      "Late surprises earn bonus project funding",
+      "Clients enjoy sudden missed launch dates"
+    ],
+    "a": 0,
+    "e": "Credible progress reporting exposes blockers alongside corrective recovery plans so leadership can respond proactively."
+  },
+  {
+    "id": "eng201-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which type of Short Report typically stays under 5 pages and formats findings using Memo headers, numbered headings, and bullet takeaways?",
+    "o": [
+      "Multi-volume doctoral thesis",
+      "External public prospectus",
+      "Hardcover textbook",
+      "Informal / Memo Short Report (Trip, Incident, or Inspection Report)"
+    ],
+    "a": 3,
+    "e": "Short internal reports omit formal front/back matter (cover page, transmittal letter) and move straight to summary, facts, and action items."
+  },
+  {
+    "id": "eng201-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What should precede Step 1 in any multi-part hardware installation manual?",
+    "o": [
+      "The warranty expiration certificate",
+      "Customer testimonials",
+      "Prerequisites: required tools, safety gear, environment conditions, and parts checklist",
+      "A troubleshooting index"
+    ],
+    "a": 2,
+    "e": "Listing tools, parts, and environment requirements upfront prevents operators from disassembling equipment halfway only to realize a specialized tool is missing."
+  },
+  {
+    "id": "eng201-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What is the purpose of 'Yardsticks' (Evaluation Criteria) in a Feasibility or Comparison Report?",
+    "o": [
+      "Converting metric units to imperial feet",
+      "Establishing consistent, predefined benchmarks (cost, durability, speed) to score every option fairly",
+      "Measuring paper margins physically",
+      "Decorating report cover pages"
+    ],
+    "a": 1,
+    "e": "Shared comparison criteria prevent cherry-picking favorable specs and ensure transparent, defensible recommendations."
+  },
+  {
+    "id": "eng201-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical Proposals (RFP/RFQ)",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which section of a technical proposal proves your organization can actually execute the promised plan?",
+    "o": [
+      "Staffing, Past Performance & Facilities/Credentials section",
+      "Cover artwork section",
+      "Copyright disclaimer",
+      "Thank-you footnote"
+    ],
+    "a": 0,
+    "e": "Decision-makers need proof of relevant team experience, past client case outcomes, and technical capacity before trusting a bid."
+  },
+  {
+    "id": "eng201-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short & Long Formal Reports",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "How does a 'Descriptive Abstract' differ from an 'Informative Abstract' (Executive Summary)?",
+    "o": [
+      "Descriptive abstracts are always 10 pages long",
+      "Both strictly prohibit mentioning data",
+      "Informative abstracts omit all conclusions",
+      "A descriptive abstract merely lists topics covered without results; an informative abstract summarizes actual findings and conclusions"
+    ],
+    "a": 3,
+    "e": "Descriptive abstracts act like a prose table of contents ('This study tests cooling fans'), whereas informative abstracts reveal results ('Fan B ran 12°C cooler')."
+  },
+  {
+    "id": "eng201-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Hazard-Safe User Instructions",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "How many distinct physical actions should ideally be placed inside a single numbered procedural step?",
+    "o": [
+      "As many steps as fit on half a page",
+      "Six unrelated maintenance tasks crammed into one paragraph",
+      "One clear action (or two tightly paired instantaneous actions) per numbered step",
+      "Zero verbs per step"
+    ],
+    "a": 2,
+    "e": "Isolating one action per step prevents users from accidentally skipping buried sub-tasks during hands-on operation."
+  },
+  {
+    "id": "eng201-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which visual aid is best suited to compare exact numerical values across multiple categories when precision matters more than visual slope?",
+    "o": [
+      "Pie Chart",
+      "Structured Table",
+      "Scatter Plot without labels",
+      "Organizational Flowchart"
+    ],
+    "a": 1,
+    "e": "Tables excel at presenting exact multi-column numbers and category comparisons cleanly when precision matters."
+  },
+  {
+    "id": "eng201-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 2,
+    "questionType": "scenario",
+    "q": "You need to show how monthly server bandwidth traffic rose and fell continuously across 12 consecutive months. Which chart communicates this trend fastest?",
+    "o": [
+      "Line Graph",
+      "Gantt Chart",
+      "Map",
+      "Pie Chart"
+    ],
+    "a": 0,
+    "e": "Line graphs highlight continuous change, acceleration, and trends over sequential time intervals clearly."
+  },
+  {
+    "id": "eng201-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When illustrating how a single 100% annual IT budget splits into 4–5 clear categories, which visual aid works best?",
+    "o": [
+      "Word Cloud",
+      "Line Graph",
+      "Technical Schematic",
+      "Pie Chart (proportions of a whole)"
+    ],
+    "a": 3,
+    "e": "Pie charts depict parts of a 100% whole intuitively, provided slices stay limited (~4–6) and clearly labeled."
+  },
+  {
+    "id": "eng201-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which visual aid is standard for showing overlapping project phases, task dependencies, and calendar timelines?",
+    "o": [
+      "Histogram",
+      "Exploded Diagram",
+      "Gantt Chart (Schedule Chart)",
+      "Scatter Plot"
+    ],
+    "a": 2,
+    "e": "Gantt charts plot tasks along horizontal date bars so managers immediately see durations, parallel workflows, and deadlines."
+  },
+  {
+    "id": "eng201-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why should a Bar Chart's vertical axis generally start at zero rather than an arbitrary truncated midpoint like 95%?",
+    "o": [
+      "Zero axes shorten report page counts",
+      "Truncated axes distort bar height ratios visually, misleading readers about minor differences",
+      "Bar charts forbid labels",
+      "PDF printers cannot render axes starting above zero"
+    ],
+    "a": 1,
+    "e": "Ethical visual design ensures bar proportions reflect true mathematical ratios instead of exaggerating tiny fluctuations."
+  },
+  {
+    "id": "eng201-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How MUST every figure or table be integrated into the surrounding text of a technical report?",
+    "o": [
+      "Numbered, titled cleanly, introduced in the prose ('As shown in Figure 4.2...'), and interpreted briefly",
+      "Explained using five separate unrelated tables",
+      "Dropped silently at the end without mentioning it in paragraphs",
+      "Inserted upside down to save space"
+    ],
+    "a": 0,
+    "e": "Readers need prose context explaining *why* a visual matters and where to focus, plus crisp numbering and source credits."
+  },
+  {
+    "id": "eng201-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which visual best shows step-by-step decision branches ('Yes/No') and operational sequences across a software or factory workflow?",
+    "o": [
+      "Pie Chart",
+      "Photograph",
+      "Bar Graph",
+      "Flowchart"
+    ],
+    "a": 3,
+    "e": "Flowcharts map processes, conditional branches, and directional steps cleanly for troubleshooting or system design."
+  },
+  {
+    "id": "eng201-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Specifications & Analysis Reports",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why do engineering specifications prefer crisp measurable tolerances (e.g., '5.0 V ± 0.25 V') over descriptive adjectives ('reliable voltage')?",
+    "o": [
+      "Tolerances hide missing calculations",
+      "Numbers never require unit labels",
+      "Vague words cannot be objectively tested during quality-control acceptance or contract disputes",
+      "Engineering readers ignore complete sentences"
+    ],
+    "a": 2,
+    "e": "Numeric tolerances establish unambiguous pass/fail inspection benchmarks for manufacturing, testing, and procurement."
+  },
+  {
+    "id": "eng201-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Specifications & Analysis Reports",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "In Technical Specifications, what distinguishes 'Performance Requirements' from 'Design Specifications'?",
+    "o": [
+      "They refer strictly to graphic layout margins",
+      "Performance specifies WHAT outcome a system must achieve; Design prescribes exact physical dimensions, materials, or components",
+      "Design specs omit units",
+      "Performance specs forbid quantitative metrics"
+    ],
+    "a": 1,
+    "e": "Performance specs leave implementation creative ('support 10,000 concurrent requests under 100 ms'), whereas design specs mandate exact parts or dimensions."
+  },
+  {
+    "id": "eng201-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 10,
+    "questionType": "scenario",
+    "q": "Identify the grammatical defect in: 'While debugging the legacy module, an unexpected segmentation fault crashed the terminal.'",
+    "o": [
+      "Dangling modifier ('While debugging...' has no matching human subject in the main clause)",
+      "Comma splice",
+      "Incorrect capitalization",
+      "Fused run-on sentence"
+    ],
+    "a": 0,
+    "e": "The introductory participial phrase implies the 'segmentation fault' was debugging the code! Fix by adding the human actor: 'While debugging..., the engineer encountered...'."
+  },
+  {
+    "id": "eng201-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 11,
+    "questionType": "scenario",
+    "q": "Which option fixes the misplaced modifier in: 'The manager only approved three servers for the regional campus'?",
+    "o": [
+      "The manager approved three only servers for the regional campus",
+      "Approved only, the manager three servers for the regional campus",
+      "Only the manager approved three servers for the regional campus",
+      "The manager approved only three servers for the regional campus"
+    ],
+    "a": 3,
+    "e": "Limiting modifiers like 'only', 'just', or 'nearly' must stand immediately before the exact phrase they modify ('only three servers')."
+  },
+  {
+    "id": "eng201-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 12,
+    "questionType": "scenario",
+    "q": "Which sentence demonstrates proper Parallelism?",
+    "o": [
+      "To deploy fast, safe backups, and maintaining easily",
+      "Our system offers speed, reliable backups, and it is easy to maintain",
+      "Our system offers high throughput, automated backups, and effortless maintenance",
+      "Our system offers high throughput, backing up automatically, and easy to maintain"
+    ],
+    "a": 2,
+    "e": "Matching all three items as noun phrases ('high throughput, automated backups, effortless maintenance') creates smooth, balanced structure."
+  },
+  {
+    "id": "eng201-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "What punctuation error occurs in: 'The test suite passed all checks, however, the deployment server ran out of disk space'?",
+    "o": [
+      "Missing question mark",
+      "Comma splice using a conjunctive adverb ('however') without a semicolon or period",
+      "Unnecessary apostrophe",
+      "Misplaced hyphen"
+    ],
+    "a": 1,
+    "e": "Conjunctive adverbs ('however', 'therefore', 'moreover') joining two independent clauses require a semicolon before them ('; however,') or two separate sentences."
+  },
+  {
+    "id": "eng201-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "When should a colon (:) be used in technical prose?",
+    "o": [
+      "After a COMPLETE independent clause to introduce a list, explanation, or formal quotation",
+      "After every preposition ('for: five days')",
+      "To join two unrelated sentence fragments",
+      "Between a verb and its direct object ('The components are: CPU, RAM')"
+    ],
+    "a": 0,
+    "e": "A colon must follow a grammatically complete statement (e.g., 'Include the following three components: CPU, RAM, and SSD')."
+  },
+  {
+    "id": "eng201-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 15,
+    "questionType": "scenario",
+    "q": "Which compound modifier is correctly hyphenated before a noun?",
+    "o": [
+      "A heavily-loaded quickly-built server",
+      "A high speed network that is well documented",
+      "A network that is high-speed",
+      "A high-speed, well-documented network"
+    ],
+    "a": 3,
+    "e": "Multi-word unit modifiers acting as one adjective BEFORE a noun take hyphens ('high-speed network'), except '-ly' adverbs ('heavily loaded')."
+  },
+  {
+    "id": "eng201-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How do you eliminate 'expletive' wordy openings such as 'There are four programmers who maintain the code'?",
+    "o": [
+      "Keep 'There are' and add more adjectives",
+      "Convert into passive voice ('The code is maintained by there being four...')",
+      "Replace dummy subjects ('There are', 'It is') with the real actor-verb pair: 'Four programmers maintain the code.'",
+      "Move 'There are' to the end of the sentence"
+    ],
+    "a": 2,
+    "e": "Cutting empty 'There is/are' and 'It is' fillers tightens prose immediately and highlights real agency."
+  },
+  {
+    "id": "eng201-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What are 'Smothered Verbs (Nominalizations)' and why do technical editors replace them?",
+    "o": [
+      "Verbs inside bullet titles",
+      "Turning strong verbs into weak noun+light-verb pairs ('make an investigation' -> 'investigate') adds clutter and slows reading",
+      "Capitalized verbs in headings",
+      "Irregular past-tense verbs like 'went'"
+    ],
+    "a": 1,
+    "e": "Using direct verbs ('decide', 'verify', 'analyze') instead of noun wrappers ('reach a decision', 'conduct an analysis') produces crisp, vigorous writing."
+  },
+  {
+    "id": "eng201-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "Which sentence resolves ambiguous pronoun reference cleanly?",
+    "o": [
+      "When the router linked to the switch, the router's status indicator blinked orange",
+      "If the server drops the packet, it logs it in it",
+      "When the router connected to the switch, it blinked orange",
+      "The technician emailed the client because she was confused"
+    ],
+    "a": 0,
+    "e": "Repeating or naming the exact noun removes doubt whenever two prior nouns could both match a pronoun like 'it' or 'she'."
+  },
+  {
+    "id": "eng201-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 19,
+    "questionType": "scenario",
+    "q": "Which rule governs writing numbers in technical reports according to ENG201 mechanics?",
+    "o": [
+      "Spell out every single number including '4,295'",
+      "Always write both words and digits ('five (5)') in every line",
+      "Avoid digits inside tables",
+      "Use digits for exact measurements, units, dates, and comparisons (e.g., '3 hours, 12 V, 9 units'), while generally spelling out standalone small counts one–nine in prose"
+    ],
+    "a": 3,
+    "e": "Technical convention pairs digits with physical units, decimals, tables, and multi-item comparisons for rapid scanning."
+  },
+  {
+    "id": "eng201-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In American/technical punctuation, where does a period or comma sit relative to closing quotation marks, and how does a semicolon behave?",
+    "o": [
+      "Semicolons sit inside quotes while commas sit outside",
+      "Quotation marks replace periods entirely",
+      "Commas and periods sit inside closing quotation marks; semicolons and colons sit outside",
+      "Periods always sit outside closing quotes in all contexts"
+    ],
+    "a": 2,
+    "e": "Standard technical formatting places periods/commas inside closing quotes while placing semicolons/colons outside."
+  },
+  {
+    "id": "eng201-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Sentence Clarity & Common Errors",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When is Passive Voice genuinely preferred over Active Voice in scientific or business writing?",
+    "o": [
+      "To hide who completed project deliverables",
+      "When the actor is unknown, obvious, less important than the procedure/object, or when softening negative blame tactfully",
+      "Whenever you want to sound overly bureaucratic",
+      "In every sentence of an instruction manual"
+    ],
+    "a": 1,
+    "e": "Scientific Methods sections ('The solution was heated to 80°C') and tactful refusals rightly emphasize the object or decision rather than naming an actor."
+  },
+  {
+    "id": "eng201-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Twelve Types of Visual Aids",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "What distinguishes a Histogram from a standard categorical Bar Chart?",
+    "o": [
+      "Histograms display continuous numerical frequency ranges with touching bars; Bar Charts compare discrete categories with gaps",
+      "Histograms only show pie slices",
+      "Bar Charts strictly show negative numbers",
+      "There is zero graphical difference"
+    ],
+    "a": 0,
+    "e": "Continuous frequency bins sit flush together in histograms, whereas separate named categories keep spacing between bars."
+  },
+  {
+    "id": "eng201-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Specifications & Analysis Reports",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "How does a 'Stacked Paragraph' violate Paragraph Unity and Scannability in technical reports?",
+    "o": [
+      "Short paragraphs prohibit transitional words",
+      "Readers prefer wall-of-text pages",
+      "Paragraphs under 3 lines are grammatically wrong",
+      "Long 15-line paragraphs bury key takeaways; keeping focused single-topic paragraphs with topic sentences aids skimming"
+    ],
+    "a": 3,
+    "e": "Splitting dense ideas into focused, topic-sentence-led paragraphs lets busy readers scan headings and first lines quickly."
+  },
+  {
+    "id": "eng201-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Mechanics & Punctuation",
+    "topicOrder": 24,
+    "questionType": "scenario",
+    "q": "Which choice correctly differentiates 'its' from 'it's'?",
+    "o": [
+      "Only 'its'' with a trailing apostrophe is valid",
+      "'Its' means 'it is'; 'it's' shows possession",
+      "'Its' shows possession ('the server rebooted its daemon'); 'it's' is the contraction of 'it is' or 'it has'",
+      "Both forms are interchangeable in formal reports"
+    ],
+    "a": 2,
+    "e": "Possessive pronouns ('its', 'whose', 'theirs') never take apostrophes; 'it's' strictly contracts 'it is' or 'it has'."
+  },
+  {
+    "id": "eng201-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Specifications & Analysis Reports",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What is an 'Executive Summary / Abstract' word-ratio best practice for a long 40-page technical analysis report?",
+    "o": [
+      "At least 20 pages long",
+      "Roughly 5–10% of the main report length (concise standalone summary of scope, findings, conclusions, recommendations)",
+      "A single five-word fragment",
+      "Pure bullet keywords with zero verbs"
+    ],
+    "a": 1,
+    "e": "Keeping the executive summary tight (~1–3 pages for a 30–40 page document) covers all strategic outcomes clearly for leadership."
+  },
+  {
+    "id": "eng201-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which sequence accurately captures the Active Listening Process in workplace communication?",
+    "o": [
+      "Receiving -> Interpreting -> Remembering -> Evaluating -> Responding",
+      "Speaking -> Translating -> Forgetting -> Documenting",
+      "Multitasking -> Nodding -> Closing",
+      "Interrupting -> Judging -> Ignoring -> Replying"
+    ],
+    "a": 0,
+    "e": "True listening goes beyond hearing sounds (Receiving) through accurately interpreting, retaining key points, evaluating fairly, and giving constructive feedback."
+  },
+  {
+    "id": "eng201-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Why is 'prejudgment / premature evaluation' one of the worst barriers to effective listening?",
+    "o": [
+      "It creates excess meeting minutes",
+      "Prejudgment slows down speaking speed",
+      "It forces speakers to use slides",
+      "Listeners stop absorbing actual evidence once they decide they disagree or think the speaker is boring"
+    ],
+    "a": 3,
+    "e": "Mentally rehearsing your counterargument while someone still speaks blocks comprehension of their real constraints and data."
+  },
+  {
+    "id": "eng201-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What is 'Selective Listening' versus 'Defensive Listening'?",
+    "o": [
+      "Both require shorthand stenography",
+      "Defensive listening improves team morale",
+      "Selective listeners tune in only to topics matching their bias; defensive listeners misread neutral feedback as personal attacks",
+      "Selective listeners memorize every detail verbatim"
+    ],
+    "a": 2,
+    "e": "Both habits distort workplace communication by filtering out vital criticism, safety alerts, or nuance."
+  },
+  {
+    "id": "eng201-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 4,
+    "questionType": "scenario",
+    "q": "During a requirements interview with a hospital client, what active listening technique ensures zero missed specifications?",
+    "o": [
+      "Checking your phone messages silently",
+      "Paraphrasing key constraints aloud ('So patient records must lock after 5 minutes idle, correct?') and taking structured notes",
+      "Interrupting whenever acronyms appear",
+      "Finishing every sentence for the client to save time"
+    ],
+    "a": 1,
+    "e": "Paraphrasing back critical points exposes hidden assumptions immediately before code or contracts are finalized."
+  },
+  {
+    "id": "eng201-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Structured Interviews",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Compare 'Open-Ended Questions' and 'Closed Questions' in a structured job or information-gathering interview:",
+    "o": [
+      "Open-ended prompts invite detailed examples and reasoning ('How did you resolve...?'); closed questions elicit exact facts or yes/no confirmations",
+      "Both strictly require one-word answers",
+      "Closed questions always confuse candidates",
+      "Open-ended questions forbid follow-up probes"
+    ],
+    "a": 0,
+    "e": "Using a funnel sequence—broad open questions first, narrowing into crisp closed verification questions—yields rich, reliable insights."
+  },
+  {
+    "id": "eng201-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Structured Interviews",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What characterizes a 'Structured Employment Interview' compared with an informal unstructured chat?",
+    "o": [
+      "Conversing randomly without a checklist",
+      "Making candidates write essays silently for two hours",
+      "Focusing exclusively on hobbies",
+      "Asking every candidate the same job-relevant standardized questions scored against predefined criteria"
+    ],
+    "a": 3,
+    "e": "Structured interviews reduce personal bias, improve hiring validity, and ensure fair comparison across applicants."
+  },
+  {
+    "id": "eng201-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Structured Interviews",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Why should interviewers avoid 'Leading Questions' (e.g., 'Surely you prefer working overtime for free, right?')?",
+    "o": [
+      "They are always grammatically incomplete",
+      "Candidates cannot answer yes or no",
+      "Leading wording pressures respondents into polite agreement rather than honest facts",
+      "Leading questions take longer to type"
+    ],
+    "a": 2,
+    "e": "Neutral phrasing uncovers authentic habits and genuine technical depth rather than coached flattery."
+  },
+  {
+    "id": "eng201-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Meeting Agendas & Minutes",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "When should a Meeting Agenda be distributed to participants, and what core elements must it contain?",
+    "o": [
+      "Only needed for annual shareholder events",
+      "Sent ahead of time (24–48 hours); lists date/time/location, attendees, time-boxed topics, and pre-meeting prep tasks",
+      "Handed out after the meeting ends; contains attendance only",
+      "Kept secret by the chairperson until roll call"
+    ],
+    "a": 1,
+    "e": "Sending an advance agenda keeps discussions focused, lets members bring needed data, and prevents meetings from running off topic."
+  },
+  {
+    "id": "eng201-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Meeting Agendas & Minutes",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "What separates effective formal Meeting Minutes from a word-for-word transcript of everything said?",
+    "o": [
+      "Minutes concisely document decisions reached, votes/approvals, assigned action owners, and exact deadlines—not every casual side remark",
+      "Minutes omit who is responsible for action items",
+      "Minutes always summarize personal opinions negatively",
+      "Minutes require rhyming headings"
+    ],
+    "a": 0,
+    "e": "Actionable minutes turn discussion into organizational accountability: Action Item + Named Owner + Due Date."
+  },
+  {
+    "id": "eng201-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Meeting Agendas & Minutes",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In formal Parliamentary / Committee meetings (Robert's Rules), what is a 'Quorum'?",
+    "o": [
+      "The time limit for slides",
+      "The closing signature line",
+      "The total catering budget",
+      "The minimum number of eligible voting members who must be present to conduct valid official business"
+    ],
+    "a": 3,
+    "e": "Without a quorum, formal motions and votes lack institutional authority under meeting bylaws."
+  },
+  {
+    "id": "eng201-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Rank the four speech Delivery Modes and identify which one is normally recommended for professional technical/business briefings:",
+    "o": [
+      "Reading every word off dense manuscript pages with head down",
+      "Memorized word-for-word reading",
+      "Extemporaneous delivery (carefully planned and rehearsed using concise key-point cards/notes without reading verbatim)",
+      "Purely Impromptu speaking with zero prep"
+    ],
+    "a": 2,
+    "e": "Extemporaneous speaking balances tight logical organization with natural eye contact and real-time audience engagement."
+  },
+  {
+    "id": "eng201-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why does an oral presentation rely on more explicit repetition and signposting ('First... Now turning to my second point...') than a written essay?",
+    "o": [
+      "Speakers must fill at least 45 minutes regardless of topic",
+      "Listeners cannot rewind or re-read an earlier paragraph if their attention drifts momentarily",
+      "Written essays never use headings",
+      "Oral audiences dislike brief openings"
+    ],
+    "a": 1,
+    "e": "Verbal signposts act as auditory navigation anchors so live listeners track where you are in your 3-part argument."
+  },
+  {
+    "id": "eng201-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 13,
+    "questionType": "scenario",
+    "q": "Which presentation slide design respects readability rules for a large conference room?",
+    "o": [
+      "One core message per slide, concise bullet phrases, high-contrast >=24pt type, and clean charts/diagrams",
+      "Neon yellow text over bright white clouds",
+      "Ten spinning transitions per bullet",
+      "Full 250-word paragraphs in 11pt font pasted from the PDF report"
+    ],
+    "a": 0,
+    "e": "Slides support the speaker visually rather than turning into a script—audiences cannot simultaneously read dense paragraphs and listen attentively."
+  },
+  {
+    "id": "eng201-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "In the opening 30–60 seconds of a presentation, what three tasks should your Introduction accomplish?",
+    "o": [
+      "Ask the audience to turn off lights permanently",
+      "Apologize for being nervous, read the entire bibliography, and sit down",
+      "Jump straight into slide 18 appendices",
+      "Capture attention with a relevant hook, establish speaker/topic credibility, and preview your 2–4 main points"
+    ],
+    "a": 3,
+    "e": "A compelling hook plus a clear agenda roadmap wins engagement early and sets clear audience expectations."
+  },
+  {
+    "id": "eng201-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 15,
+    "questionType": "scenario",
+    "q": "During post-presentation Q&A, an executive asks a complex technical question whose exact figure you do not have memorized. What is the best professional response?",
+    "o": [
+      "Guess a plausible-sounding statistic quickly",
+      "Dismiss the question as irrelevant",
+      "Acknowledge the question honestly, state clearly what you do know, and commit to emailing the exact verified metric by a specific time",
+      "Blame your research assistant"
+    ],
+    "a": 2,
+    "e": "Calm honesty protects long-term trust far better than fabricating numbers under pressure."
+  },
+  {
+    "id": "eng201-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What does 'Pacing and Vocal Variety' contribute during a 15-minute technical briefing?",
+    "o": [
+      "Whispering keeps executives quiet",
+      "Strategic pauses after key stats let ideas sink in while pitch/volume variation prevents monotone fatigue",
+      "Monotone delivery sounds more scientific",
+      "Speaking at maximum speed finishes slides early"
+    ],
+    "a": 1,
+    "e": "Intentional pauses around key findings give listeners time to process numbers and project speaker confidence."
+  },
+  {
+    "id": "eng201-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Structured Interviews",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In a Behavioral Job Interview ('Tell me about a time you resolved a production outage'), what does the STAR structure stand for?",
+    "o": [
+      "Situation, Task, Action, Result",
+      "Strategy, Team, Analysis, Report",
+      "Summary, Title, Action, Review",
+      "Speed, Tone, Accuracy, Reliability"
+    ],
+    "a": 0,
+    "e": "STAR (Situation, Task, Action, Result) frames past achievements with concrete actions and quantified outcomes."
+  },
+  {
+    "id": "eng201-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Meeting Agendas & Minutes",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What is the role of the Meeting Chairperson / Facilitator during a decision meeting?",
+    "o": [
+      "Dominate 90% of speaking time",
+      "Discourage all questions to end in five minutes",
+      "Skip recording action owners",
+      "Open on time, keep discussion aligned with agenda items, draw out quiet contributors, and confirm clear action consensus"
+    ],
+    "a": 3,
+    "e": "Effective facilitation balances inclusive participation with disciplined timeboxing so decisions actually conclude."
+  },
+  {
+    "id": "eng201-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Why should your Conclusion NEVER end with 'That's all I had, thank you' as your final thought?",
+    "o": [
+      "Conclusions must introduce three brand-new unrelated topics",
+      "Closing notes must always be handed out on paper",
+      "Audiences remember closing statements strongly; always restate the core takeaway/call-to-action clearly before thanking them",
+      "Thanking the audience is considered rude"
+    ],
+    "a": 2,
+    "e": "Closing with a crisp synthesis and clear call-to-action leverages the recency effect so decision-makers leave remembering your main point."
+  },
+  {
+    "id": "eng201-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Why does 'Pseudolistening' damage workplace trust?",
+    "o": [
+      "It improves memory retention by 50%",
+      "Nodding and saying 'uh-huh' while mentally checked out wastes meeting time and leads to missed errors later",
+      "It requires expensive microphones",
+      "Speakers always talk faster when interrupted"
+    ],
+    "a": 1,
+    "e": "Feigning attention delays surfacing misunderstandings until expensive implementation mistakes happen."
+  },
+  {
+    "id": "eng201-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Structured Interviews",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In Cover Letters and Resumes targeting modern ATS (Applicant Tracking Systems) and human recruiters, what earns interviews?",
+    "o": [
+      "Quantified action-verb accomplishments tailored to the target role's keywords and clean chronological layout",
+      "Vague duties copied from generic job descriptions",
+      "Full family history and salary expectations on line one",
+      "Tiny 6pt paragraphs without margins"
+    ],
+    "a": 0,
+    "e": "An Applicant Tracking System (ATS) and hiring managers both screen for relevant role keywords paired with measurable impact ('Cut API latency 38%')."
+  },
+  {
+    "id": "eng201-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How should you handle pre-speech stage anxiety (nervousness) professionally before presenting to senior managers?",
+    "o": [
+      "Read directly off the projector screen with back turned",
+      "Skip eye contact with everyone",
+      "Avoid preparing notes so speech feels spontaneous",
+      "Thorough rehearsal of your opening/transitions, deep diaphragmatic breathing, and reframing energy into audience-focused enthusiasm"
+    ],
+    "a": 3,
+    "e": "Mastering the first 60 seconds through rehearsal and focusing on helping the audience solve a problem converts adrenaline into confident presence."
+  },
+  {
+    "id": "eng201-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Meeting Agendas & Minutes",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "Which entry exemplifies well-written Action Items inside official Meeting Minutes?",
+    "o": [
+      "We disagreed on everything cleanly",
+      "Somebody should probably check security soon",
+      "Action: Bilal Tariq (SecOps Lead) to deliver penetration audit summary by 18 May 2026, 17:00 PKT",
+      "Everyone talked loudly for 20 minutes about servers"
+    ],
+    "a": 2,
+    "e": "Clear Task + Assigned Person + Concrete Deadline eliminates ambiguity about who executes next steps."
+  },
+  {
+    "id": "eng201-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Barriers",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "How do 'Nonverbal Communication Cues' (posture, eye contact, vocal tone) affect credibility when spoken words and body language conflict?",
+    "o": [
+      "Listeners typically trust words completely and ignore tone",
+      "Audiences trust nonverbal delivery and vocal tone over contradictory rehearsed words",
+      "Body language matters only in silent films",
+      "Standing rigid behind a podium boosts trust"
+    ],
+    "a": 1,
+    "e": "Open posture, steady natural eye contact, and calm vocal tone reinforce honesty; nervous fidgeting undermines strong content."
+  },
+  {
+    "id": "eng201-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentations & Speeches",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Across the entire ENG201 syllabus (Letters, Memos, Reports, Proposals, Visuals, Presentations), what single principle unifies every module?",
+    "o": [
+      "Audience-centered clarity, ethical accuracy, and purposeful structure adapted to the reader's decision need",
+      "Writing as many pages as budget permits",
+      "Using indirect buffers in every email regardless of topic",
+      "Complex academic vocabulary demonstrates intelligence"
+    ],
+    "a": 0,
+    "e": "Every document or speech succeeds when tailored cleanly to its specific audience with accurate facts, concise structure, and an unmistakable goal."
+  }
+]

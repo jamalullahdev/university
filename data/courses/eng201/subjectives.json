@@ -1,0 +1,575 @@
+[
+  {
+    "id": "ENG201-P1-S01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Oral Communication Modes & Workplace Selection",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A project lead must deliver a 12-minute technical briefing to the Board of Directors, while the Legal Counsel must read an exact 2-minute regulatory compliance statement immediately afterward.",
+    "q": "Identify the four oral delivery modes taught in ENG201, recommend the best mode for each speaker above, and justify both choices.",
+    "formulaOrRule": "Four Modes = Extemporaneous (outline-based) | Impromptu (unrehearsed) | Memorization (verbatim recall) | Manuscript Reading (word-for-word script)",
+    "steps": [
+      "Step 1 (List All Four Modes): Business presentations use four delivery modes: (1) Extemporaneous (prepared from a keyword outline), (2) Impromptu (delivered on the spot without preparation), (3) Memorization (recited from memory), and (4) Manuscript Reading (read verbatim from a written text).",
+      "Step 2 (Assign Mode for Project Lead): Assign Extemporaneous delivery to the 12-minute technical briefing. Working from cue notes preserves natural vocal rhythm, steady eye contact, and flexibility to answer board questions without sounding robotic.",
+      "Step 3 (Assign Mode for Legal Counsel): Assign Manuscript Reading to the 2-minute regulatory statement, because legal disclosures require exact phrasing where a single omitted qualifier could create liability."
+    ],
+    "finalAnswer": "Use Extemporaneous delivery for the 12-minute briefing (natural rapport and adaptability) and Manuscript Reading for the 2-minute compliance statement (exact legal accuracy); avoid Memorization and Impromptu here.",
+    "examTip": "Always explain why Extemporaneous is the business default (natural eye contact + adaptability) and when Manuscript Reading is justified (exact legal/policy wording)."
+  },
+  {
+    "id": "ENG201-P1-S02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Reader-Centered Writing: Résumés & Application Letters",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Candidate A has 6 years of uninterrupted software engineering promotions. Candidate B is shifting from high school mathematics teaching into corporate data analytics after completing a 1-year certification and freelancing.",
+    "q": "Recommend Chronological versus Functional résumé format and Solicited versus Unsolicited application letters for Candidates A and B, explaining the reader-centered objective behind each.",
+    "formulaOrRule": "Résumé Choice = Chronological (steady career ladder) vs. Functional (skills-first for career pivots/gaps) | Application = Solicited (posted job) vs. Unsolicited (prospecting)",
+    "steps": [
+      "Step 1 (Define Objectives First): Under Reader-Centered Writing, the first step in résumé preparation is defining your objective—identifying what qualifications the hiring manager needs to see within 20 seconds.",
+      "Step 2 (Match Candidate A): Candidate A should use a reverse-Chronological résumé, placing recent engineering titles and upward promotions at the top so recruiters immediately verify continuous growth.",
+      "Step 3 (Match Candidate B): Candidate B should use a Functional résumé, grouping transferable analytical skills (statistical modeling, Python, reporting) upfront so recruiters focus on relevant capabilities before scanning older teaching dates.",
+      "Step 4 (Distinguish Application Letters): If responding to an advertised opening, either candidate writes a Solicited application letter referencing the job title; if writing to an unadvertised target company, they send an Unsolicited prospecting letter opening with a strong benefit hook."
+    ],
+    "finalAnswer": "Candidate A uses a Chronological résumé; Candidate B uses a Functional résumé; both start by defining objectives and choose Solicited letters for posted vacancies or Unsolicited letters when prospecting.",
+    "examTip": "Remember the official ENG201 sequence for writing résumés: 1) Defining Objectives, 2) Planning, 3) Drafting, 4) Evaluating, 5) Revising."
+  },
+  {
+    "id": "ENG201-P1-S03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Audience Analysis: Four Reader Roles & Expertise Matrix",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A renewable-energy startup submits a 15-page solar microgrid proposal. First, the client's Procurement Clerk checks that all forms are signed. Next, the Chief Executive Officer (CEO) decides whether to fund it. Later, Electrical Engineers review inverter wiring diagrams, and two years later government tax auditors inspect the archived file.",
+    "q": "Classify all four readers by their ENG201 workplace audience role and explain how the writer must adapt technical depth and tone for the CEO versus the Engineers.",
+    "formulaOrRule": "Four Roles = Gatekeeper (first filter) | Primary (decision-maker) | Secondary (implementer) | Phantom (unnamed future reader)",
+    "steps": [
+      "Step 1 (Classify the Four Roles): The Procurement Clerk is the Gatekeeper Reader (enforces compliance and formatting before forwarding). The CEO is the Primary Reader (holds funding authority). The Electrical Engineers are Secondary Readers (require implementation specs). The future tax auditors are Phantom Readers (real but unnamed future audiences).",
+      "Step 2 (Adapt for the Primary CEO): Treat the CEO as a Layperson or General Expert focused on outcomes. Place a plain-English Executive Summary upfront highlighting Return on Investment (ROI), payback period, and risk mitigation.",
+      "Step 3 (Adapt for Secondary & Phantom Readers): Place detailed inverter wiring schematics and load calculations in labeled Appendices for the Specific Expert engineers, and maintain objective, jargon-free, non-colloquial prose so Phantom auditors find zero ambiguity."
+    ],
+    "finalAnswer": "Clerk = Gatekeeper; CEO = Primary; Engineers = Secondary; Tax Auditors = Phantom. Put ROI and decisions upfront for the CEO, wiring schematics in Appendices for Engineers, and clean formal prose for Phantom auditors.",
+    "examTip": "Exam MCQs frequently define Phantom Readers as 'real but unnamed readers'—always distinguish them from Secondary implementers."
+  },
+  {
+    "id": "ENG201-P1-S04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Explicit vs. Implicit Purposes & Appropriateness",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "An Information Technology (IT) manager sends a memo enforcing mandatory two-factor authentication across all staff accounts starting Monday.",
+    "q": "Separate the Explicit purposes from the Implicit purposes of this workplace memo and explain how Appropriateness shapes its tone.",
+    "formulaOrRule": "Explicit = inform, instruct, persuade, enact/prohibit | Implicit = build trust, establish credibility, document actions, foster goodwill",
+    "steps": [
+      "Step 1 (Identify Explicit Purposes): The memo overtly enacts a security policy (prohibiting single-password logins), informs staff of the Monday deadline, and gives step-by-step setup instructions.",
+      "Step 2 (Identify Implicit Purposes): Beneath the explicit rules, the memo establishes management credibility (explaining why security protects employee payroll data), builds trust, and creates an auditable compliance record.",
+      "Step 3 (Apply Appropriateness): Appropriateness requires matching language, formality, and tone to organizational culture—using firm, respectful imperative steps rather than sarcastic warnings or overly casual slang."
+    ],
+    "finalAnswer": "Explicit: enact policy, inform of deadline, instruct setup. Implicit: establish credibility, earn staff trust, and create an audit trail—delivered in a firm, respectful, appropriate register.",
+    "examTip": "Memorize the four Explicit purposes (inform, instruct, persuade, enact/prohibit) vs. three Implicit purposes (relationships, trust/credibility, documentation)."
+  },
+  {
+    "id": "ENG201-P1-S05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Three Layers of Accuracy & Clarity",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A quarterly inventory report correctly prints 'PKR 1.2M', uses clean bold headings, yet places the recommendation on page 9 after 8 pages of uncontextualized tables and misstates the thermal limit of a transformer.",
+    "q": "Diagnose which specific layer of Accuracy (Document, Stylistic, or Technical) and which layer of Clarity (Structural, Stylistic, or Contextual) are satisfied or violated in this report.",
+    "formulaOrRule": "Accuracy = Document + Stylistic + Technical | Clarity = Structural + Stylistic + Contextual",
+    "steps": [
+      "Step 1 (Audit Accuracy): Document Accuracy is satisfied for the verified financial figure ('PKR 1.2M'), yet Technical Accuracy is violated because the transformer's engineering thermal limit is factually wrong.",
+      "Step 2 (Audit Structural & Stylistic Clarity): Bold headings provide Structural Clarity (visual hierarchy), and Stylistic Clarity depends on plain, unambiguous sentence phrasing.",
+      "Step 3 (Audit Contextual Clarity): Burying the report's purpose and main recommendation on page 9 violates Contextual Clarity, because readers cannot immediately see why the data tables matter."
+    ],
+    "finalAnswer": "Violates Technical Accuracy (wrong engineering limit) and Contextual Clarity (purpose/recommendation buried on page 9), even though Document Accuracy and Structural headings are present.",
+    "examTip": "Contextual Clarity answers 'Why am I reading this?' in the very first paragraph; Structural Clarity uses headings, lists, and white space."
+  },
+  {
+    "id": "ENG201-P1-S06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "The Seven C's Audit & Rewrite",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Weak email: 'Please be advised that due to the fact that you forgot to write your customer number, we cannot send your shipment anytime soon. At this point in time our team is very busy.'",
+    "q": "Identify four specific Seven C's violations in the weak email and rewrite it so it satisfies all Seven C's of Effective Communication.",
+    "formulaOrRule": "Seven C's = Completeness + Conciseness + Consideration (You-Attitude) + Concreteness + Clarity + Courtesy + Correctness",
+    "steps": [
+      "Step 1 (Pinpoint Violations): (1) Conciseness violated by fillers ('Please be advised that', 'due to the fact that', 'at this point in time'); (2) Courtesy & Consideration violated by blaming ('you forgot') and bragging/excuses ('our team is very busy'); (3) Concreteness violated by 'anytime soon'; (4) Completeness violated by omitting where to send the customer number and exact dispatch time.",
+      "Step 2 (Apply You-Attitude & Tact): Shift focus from company excuses to helping the customer receive the shipment quickly without blame.",
+      "Step 3 (Insert Concrete, Complete Details): Specify the exact action, reply channel, and dispatch window in short, clear prose."
+    ],
+    "finalAnswer": "Violations: Conciseness, Courtesy, Consideration, Concreteness/Completeness. Rewrite: 'To dispatch your order within 24 hours, please reply with your 6-digit customer ID by 4:00 PM today. As soon as it arrives, we will email your courier tracking link.'",
+    "examTip": "In Seven C's rewrites, always check two things at the end: did you cut wordy phrases (Conciseness) AND include concrete Who/What/When/How details (Completeness)?"
+  },
+  {
+    "id": "ENG201-P2-S01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Step Message Process & Medium Selection",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A student spends 5 minutes planning an internship inquiry email, 35 minutes typing it without an outline, and 0 minutes proofreading—leaving two spelling errors and no deadline.",
+    "q": "Explain the recommended ENG201 time allocation across the Three-Step Writing Process and show specifically what activities belong in each step to prevent those errors.",
+    "formulaOrRule": "Three-Step Process = Step 1 Planning (~50%) -> Step 2 Composing (~25%) -> Step 3 Revising (~25%)",
+    "steps": [
+      "Step 1 (Planning — ~50% of Time): Define the exact purpose (requesting a summer software internship), profile the hiring manager, verify portfolio links and dates, and choose email or formal letter medium.",
+      "Step 2 (Composing — ~25% of Time): Select the Direct organizational plan (since routine internship inquiries are neutral/receptive), state the request in Line 1, and draft supporting bullet points with You-Attitude.",
+      "Step 3 (Revising — ~25% of Time): Trim wordy openers, format clean white space, and proofread spelling, recipient name, and specific follow-up dates—catching both errors before hitting send."
+    ],
+    "finalAnswer": "Allocate ~50% Planning (purpose, audience, facts, medium), ~25% Composing (direct outline and drafting), and ~25% Revising (editing, layout, proofreading) to eliminate missing deadlines and typos.",
+    "examTip": "Never write 'Planning 25%, Composing 50%'—ENG201 explicitly emphasizes Planning at 50%, Composing at 25%, and Revising at 25%."
+  },
+  {
+    "id": "ENG201-P2-S02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Memorandum Structure vs. Business Letter Formats",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "marks": 5,
+    "given": "An Operations Manager needs to announce a new warehouse safety rule to 40 internal technicians and simultaneously notify an external logistics vendor of updated loading-dock hours.",
+    "q": "Compare the appropriate document genre, header/salutation structure, layout format (Full-Block vs. Modified-Block), and punctuation style (Open vs. Mixed) for these two audiences.",
+    "formulaOrRule": "Internal = Memorandum (TO/FROM/DATE/SUBJECT, no salutation) | External = Business Letter (Full-Block or Modified-Block; Open or Mixed punctuation)",
+    "steps": [
+      "Step 1 (Select Genres): Use an internal Memorandum (Memo) for the 40 warehouse technicians and an external Business Letter for the third-party logistics vendor.",
+      "Step 2 (Contrast Headers & Closings): The Memo opens with the four-line heading block (TO, FROM, DATE, SUBJECT) followed directly by the summary statement—with NO salutation ('Dear Staff') and NO complimentary close ('Sincerely'). The external Letter includes letterhead, date, inside address, salutation, body, complimentary close, and signature block.",
+      "Step 3 (Select Layout & Punctuation for the Letter): In Full-Block format, every single line starts flush left; in Modified-Block format, the date, complimentary close, and signature align center/right. Under Mixed Punctuation, place a colon after the salutation ('Dear Mr. Raza:') and a comma after the close ('Sincerely,'); under Open Punctuation, omit punctuation after both."
+    ],
+    "finalAnswer": "Internal technicians receive a Memo (TO/FROM/DATE/SUBJECT, key points first, no salutation/close); external vendor receives a Full-Block or Modified-Block Letter using consistent Mixed (colon/comma) or Open (no punctuation) style.",
+    "examTip": "Never mix Open and Mixed punctuation in the same letter—either use both colon + comma (Mixed) or omit both (Open)."
+  },
+  {
+    "id": "ENG201-P2-S03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Direct Requests & Routine Inquiries",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Your university computer lab needs pricing, delivery time, and academic bulk discount details for 30 ergonomic keyboards before a budget meeting next Wednesday.",
+    "q": "Structure a three-part Direct Request letter to the supplier following ENG201 Direct Plan guidelines.",
+    "formulaOrRule": "Direct Request = 1) Main Request/Questions First -> 2) Bulleted Specifics & Justification -> 3) Courteous Deadline Close",
+    "steps": [
+      "Step 1 (Opening — Direct Main Idea): Open immediately with the exact request rather than a slow biography: 'Please send a formal price quotation and delivery schedule for 30 ergonomic USB keyboards by Tuesday, May 19, at 12:00 PM.'",
+      "Step 2 (Body — Bulleted Questions): Present numbered or bulleted questions so the vendor can answer every item cleanly: unit price for 30 units, educational discount tier, warranty duration, and Islamabad shipping cost.",
+      "Step 3 (Action Close): Reiterate the Tuesday deadline courteously, explain why it matters (Wednesday budget review), and supply direct contact details."
+    ],
+    "finalAnswer": "Open with the 30-keyboard quote request -> use bulleted questions for unit price, academic discount, warranty, and shipping -> close with Tuesday 12:00 PM deadline and phone/email.",
+    "examTip": "Bulleting separate questions inside a Direct Request dramatically increases reply completeness because vendors answer point by point."
+  },
+  {
+    "id": "ENG201-P2-S04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Good-News & Goodwill Messages",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A regional software supplier resolves a billing overcharge for a loyal hospital client and also wants to send a congratulatory note on the hospital's new cardiology wing.",
+    "q": "Explain why these two messages must be sent separately and outline the ENG201 rules for both a Direct Good-News Adjustment and a Goodwill Message.",
+    "formulaOrRule": "Direct Good-News = Grant Claim in Sentence 1 + Brief Explanation + Goodwill Close | Goodwill Note = Prompt, Sincere, Specific, Zero Sales Pitch",
+    "steps": [
+      "Step 1 (Separate Financial Business from Goodwill): Combining a billing credit adjustment with a congratulatory note makes the goodwill gesture look like a self-serving marketing tactic; send two distinct messages.",
+      "Step 2 (Direct Good-News Adjustment): Open Sentence 1 with the exact refund/credit confirmation ('We have credited PKR 18,500 to your April invoice #402'), explain briefly how billing checks were updated without blaming an employee, and close warmly.",
+      "Step 3 (Goodwill Message Rules): Keep the congratulatory note prompt, handwritten or personalized, focused on the hospital's achievement, and 100% free of product brochures or sales pitches."
+    ],
+    "finalAnswer": "Send the adjustment letter first using the Direct Plan (credit confirmation in Sentence 1) and send a separate Goodwill note that is prompt, sincere, specific, and strictly free of sales promotion.",
+    "examTip": "Any MCQ asking what destroys a Goodwill message usually tests 'including a subtle sales pitch or promotional flyer.'"
+  },
+  {
+    "id": "ENG201-P2-S05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Indirect Bad-News Buffer Sandwich",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Blunt draft: 'Dear Mr. Kamran, Your application for a full tuition fee waiver is rejected. Company policy strictly forbids waivers for part-time students. We regret any inconvenience.'",
+    "q": "Diagnose three flaws in the blunt draft and rewrite it using the four-layer ENG201 Indirect Bad-News Buffer Sandwich.",
+    "formulaOrRule": "Bad-News Sandwich = 1) Neutral Buffer -> 2) Objective Reasons -> 3) De-emphasized Refusal + Alternative -> 4) Courteous Forward Close",
+    "steps": [
+      "Step 1 (Diagnose Flaws): (1) Opening with 'is rejected' shocks the reader before reasons are understood; (2) citing 'company policy strictly forbids' sounds rigid and uncaring; (3) ending with 'We regret any inconvenience' leaves a negative final impression.",
+      "Step 2 (Write Layer 1 & Layer 2 — Buffer + Objective Reasons): 'Thank you for your commitment to advancing your technical training and submitting your spring scholarship file. Full tuition waivers are funded exclusively through government full-time enrollment grants requiring at least 12 credit hours per semester.'",
+      "Step 3 (Write Layer 3 & Layer 4 — Soft Refusal + Alternative + Courteous Close): 'Because part-time enrollment carries 6 credit hours, full grant eligibility does not apply this term; however, our installment plan lets you split fees across four interest-free monthly payments, or you may apply for the 25% evening-learner stipend. Please email aid@institute.edu.pk by Friday to select either option—we look forward to supporting your studies.'"
+    ],
+    "finalAnswer": "Flaws: abrupt refusal, 'company policy' excuse, negative apology close. Sandwich rewrite: appreciative neutral buffer -> 12-credit grant rationale -> subordinated refusal with installment/25% stipend alternative -> supportive forward close.",
+    "examTip": "Never let your Buffer falsely imply 'yes' (e.g., 'Congratulations on applying!') and never repeat the bad news in the closing paragraph."
+  },
+  {
+    "id": "ENG201-P2-S06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Persuasive Messages Using AIDA",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "An internal engineering team wants senior management to fund an automated code-testing server costing PKR 350,000, but managers fear initial cost and setup downtime.",
+    "q": "Draft a structured persuasive pitch following all four stages of the Attention, Interest, Desire, Action (AIDA) model while addressing management's two objections.",
+    "formulaOrRule": "AIDA = Attention (hook/problem) -> Interest (mechanism/facts) -> Desire (benefits + overcome objections) -> Action (low-friction next step)",
+    "steps": [
+      "Step 1 (Attention — Hook with Pain Point): Open with a verified cost problem: 'Manual software bug checks cost our team 48 developer hours every release cycle—totaling PKR 180,000 in delayed launches last quarter.'",
+      "Step 2 (Interest — Explain Solution & Evidence): Introduce the automated continuous-integration server clearly, showing how it runs 1,400 regression tests overnight with zero manual intervention.",
+      "Step 3 (Desire — Reader Benefits & Objection Handling): Translate features into management ROI (cutting release bugs by 65% and paying back the PKR 350,000 cost in under two quarters) and directly overcome the downtime objection ('weekend installation requires zero weekday downtime').",
+      "Step 4 (Action — Specific Easy Next Step): Close with one low-friction action: 'Please sign the attached procurement form by Thursday at 3:00 PM so we can launch the 14-day pilot this Saturday.'"
+    ],
+    "finalAnswer": "AIDA sequence: Attention (PKR 180,000 bug delay hook) -> Interest (overnight 1,400-test workflow) -> Desire (2-quarter payback + zero-downtime weekend install) -> Action (sign form by Thursday 3:00 PM).",
+    "examTip": "Always name and expand Attention, Interest, Desire, Action (AIDA) explicitly and show how the Desire stage handles reader objections."
+  },
+  {
+    "id": "ENG201-P3-S01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Short Reports vs. Long Formal Report Architecture",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 5,
+    "given": "A senior analyst is formatting a 32-page formal market expansion report containing a Cover, Title Page, Letter of Transmittal, Table of Contents (TOC), Executive Summary, Introduction, Findings, Conclusions, Recommendations, Bibliography, and Appendices.",
+    "q": "Group these components into Front Matter, Report Body, and Back Matter in exact order, state the pagination system for each part, and contrast the Letter of Transmittal with the Executive Summary.",
+    "formulaOrRule": "Front Matter (Roman i, ii, iii...) -> Report Body (Arabic 1, 2, 3...) -> Back Matter (Arabic continuation)",
+    "steps": [
+      "Step 1 (Front Matter & Roman Pagination): Order Front Matter as Cover/Title Fly -> Title Page -> Letter of Transmittal -> Table of Contents (TOC) & List of Figures -> Executive Summary. Number Front Matter pages in lowercase Roman numerals (i, ii, iii...), with the Title Page counted as i (usually unprinted) and subsequent pages numbered ii, iii...",
+      "Step 2 (Body & Back Matter in Arabic Numerals): Begin Page 1 (Arabic numerals) at the Introduction, followed by Findings/Analysis, Conclusions, and Recommendations; continue Arabic numbering into Back Matter (Bibliography/References, Glossary, Appendices).",
+      "Step 3 (Transmittal vs. Executive Summary): The Letter of Transmittal is a personalized handover note stating who authorized the report, acknowledging help, and highlighting notable points; the Executive Summary is a standalone ~10% analytical condensation (written LAST, placed FIRST) summarizing purpose, findings, and recommendations."
+    ],
+    "finalAnswer": "Front Matter (Roman i, ii, iii): Cover, Title Page, Transmittal, TOC, Executive Summary. Body & Back Matter (Arabic 1, 2, 3...): Intro, Findings, Conclusions, Recommendations, References, Appendices. Transmittal hands over the report; Executive Summary condenses its analysis.",
+    "examTip": "Remember the classic ENG201 rule: 'The Executive Summary is written LAST (after conclusions are complete) and placed FIRST (in Front Matter).'"
+  },
+  {
+    "id": "ENG201-P3-S02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Feasibility Reports & Weighted Decision Criteria",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A logistics company must choose between buying 10 electric delivery vans (high upfront cost PKR 45M, low monthly fuel PKR 0.3M, 3-month charging setup) or 10 diesel vans (lower cost PKR 28M, high monthly fuel PKR 1.1M, immediate deployment).",
+    "q": "Explain the core purpose of a Feasibility Report, evaluate both options using three explicit criteria over a 36-month horizon, and write a clear recommendation.",
+    "formulaOrRule": "Feasibility Report = Problem + Criteria + Option-by-Option Evaluation + Data-Backed Recommendation (36-month Total Cost = CapEx + 36 x Monthly Fuel)",
+    "steps": [
+      "Step 1 (Define Feasibility Report Purpose): Unlike Progress Reports (status tracking) or Empirical Reports (hypothesis testing), Feasibility Reports analyze practical problems and predict viable alternatives against explicit decision criteria.",
+      "Step 2 (Compute Quantitative Cost Criterion): Over 36 months, Electric Vans total = PKR 45M + (36 x 0.3M) = PKR 55.8M; Diesel Vans total = PKR 28M + (36 x 1.1M) = PKR 67.6M. Electric vans save PKR 11.8M over three years.",
+      "Step 3 (Weigh Speed & Infrastructure Criteria): Diesel deploys immediately (0 delay), whereas Electric requires 3 months for depot charging stations. If the company can tolerate a 90-day transition, Electric clearly wins on total 3-year cost and emissions."
+    ],
+    "finalAnswer": "Recommend Electric Vans (saving PKR 11.8M over 36 months: PKR 55.8M vs. PKR 67.6M) provided the 3-month charging rollout fits operational timelines; otherwise phase 2 diesel rentals temporarily.",
+    "examTip": "Feasibility Reports must show explicit evaluation criteria (cost, schedule, technical viability) BEFORE stating the final recommendation."
+  },
+  {
+    "id": "ENG201-P3-S03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Empirical Research Reports (IMRaD) & Progress Reports",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A pharmaceutical lab publishes a clinical stability test of a new vaccine vial, while its construction contractor sends a biweekly update on the new cold-storage building.",
+    "q": "Distinguish the exact report type and core sections required for the clinical stability test versus the biweekly building update.",
+    "formulaOrRule": "Empirical Research Report = Introduction, Methods, Results, Discussion (IMRaD) | Progress Report = Completed, In Progress, Remaining, Variances",
+    "steps": [
+      "Step 1 (Clinical Stability Study — Empirical Research Report): Uses the scientific Introduction, Methods, Results, and Discussion (IMRaD) framework. Introduction states the research question/hypothesis; Methods explains sample size, temperature chambers, and apparatus so others can replicate the test; Results reports raw measurements objectively; Discussion interprets statistical significance.",
+      "Step 2 (Building Update — Progress Report): Follows a chronological status framework: Work Completed since last period, Work Currently in Progress, Work Remaining until completion, and Schedule/Budget Variances or risks.",
+      "Step 3 (Tone & Function Difference): Empirical reports establish reproducible scientific truth; Progress reports reassure managers that milestones and budgets remain under control."
+    ],
+    "finalAnswer": "Clinical test = Empirical Research Report (IMRaD: Introduction, Methods, Results, Discussion). Building update = Progress Report (Completed, In Progress, Remaining, Schedule/Budget Variances).",
+    "examTip": "Whenever a question mentions 'Methods, Materials, Results, Discussion' or 'replicating an experiment', the answer is Empirical Research Report."
+  },
+  {
+    "id": "ENG201-P3-S04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Proposals: Solicited vs. Unsolicited & RFP vs. RFQ",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "A city council issues a public Request for Proposal (RFP) for a smart traffic-signal network, while a separate hardware distributor receives a Request for Quotation (RFQ) for 500 standard LED traffic bulbs.",
+    "q": "Differentiate Request for Proposal (RFP) from Request for Quotation (RFQ) and explain how a Solicited proposal differs in opening strategy from an Unsolicited proposal.",
+    "formulaOrRule": "RFP = complex technical solution + schedule + cost | RFQ = unit price quote for standardized items | Solicited = answers client RFP | Unsolicited = self-initiated",
+    "steps": [
+      "Step 1 (RFP vs. RFQ): An RFP invites vendors to design and justify a customized solution (architecture, staffing, schedule, and budget) for a complex problem. An RFQ simply requests unit pricing, discounts, and delivery dates for standardized goods whose specifications are already fixed.",
+      "Step 2 (Solicited Opening Strategy): Because the city council issued the RFP, they already acknowledge the traffic problem—so a Solicited proposal responds directly to the RFP's evaluation criteria and technical requirements.",
+      "Step 3 (Unsolicited Opening Strategy): If no RFP existed (Unsolicited proposal), the writer must first capture attention and prove with concrete evidence that a problem or costly inefficiency exists before pitching any solution."
+    ],
+    "finalAnswer": "RFP solicits full technical solutions and project plans; RFQ seeks only prices for standard items. Solicited proposals align straight to RFP criteria, while Unsolicited proposals must first prove the problem exists.",
+    "examTip": "A winning proposal is legally binding once accepted—and always includes Introduction, Technical Plan, Management/Qualifications, Schedule, and Budget."
+  },
+  {
+    "id": "ENG201-P3-S05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Core Sections of a Business/Technical Proposal",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A software consultancy is submitting an external proposal to modernize a university's online exam portal, including a 16-week timeline and PKR 2.4M budget.",
+    "q": "Outline the six essential sections of a complete ENG201 technical proposal and explain what specific persuasive proof each section must supply for the university evaluators.",
+    "formulaOrRule": "Six Proposal Blocks = 1) Introduction/Problem -> 2) Technical Plan -> 3) Management/Qualifications -> 4) Schedule -> 5) Budget -> 6) Conclusion/Authorization",
+    "steps": [
+      "Step 1 (Introduction & Background): State the portal's current concurrency bottlenecks and define clear modernization objectives.",
+      "Step 2 (Technical Plan / Methodology): Detail the proposed cloud architecture, security testing, and data migration steps—proving the solution actually works.",
+      "Step 3 (Management Plan & Qualifications): Present lead engineers' credentials, quality assurance roles, and two similar university case studies to build credibility.",
+      "Step 4 (Schedule, Budget & Conclusion): Display the 16-week milestone schedule (Gantt chart), provide an itemized PKR 2.4M cost breakdown (never a single unexplained lump sum), and close with a simple authorization signature line."
+    ],
+    "finalAnswer": "Include: 1) Introduction (problem/objectives), 2) Technical Plan (methodology), 3) Management/Qualifications (team proof), 4) Schedule (16-week milestones), 5) Itemized Budget (PKR 2.4M breakdown), and 6) Authorization Close.",
+    "examTip": "Proposals fail most often when they omit itemized budgets or fail to explain HOW the team will verify quality (Technical & Management plans)."
+  },
+  {
+    "id": "ENG201-P3-S06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Technical User Instructions & ANSI/ISO Hazard Hierarchy",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Rough technician notes: 'To flush the chemical coolant tank, wear goggles and rubber gloves. Note that acid splashes cause severe eye burns and permanent blindness. Also using a non-approved wrench strips the brass cap. Drain into a bucket, wait 10 minutes, and keep spare seals nearby.'",
+    "q": "Classify each risk into the four-tier American National Standards Institute (ANSI) / International Organization for Standardization (ISO) hazard hierarchy and rewrite the procedure into compliant ENG201 instructions.",
+    "formulaOrRule": "Hazard Order = Note (tip) < Caution (equipment damage) < Warning (serious injury) < Danger (imminent death/blindness) — placed BEFORE the step!",
+    "steps": [
+      "Step 1 (Assign Exact Hazard Levels): Severe eye burns/permanent blindness from corrosive acid splashes warrant WARNING (or DANGER if exposure is immediate and fatal/catastrophic); stripping the brass cap warrants CAUTION (equipment damage); keeping spare seals nearby is a helpful NOTE.",
+      "Step 2 (List Non-Sequential Prerequisites in Bullets): Group Personal Protective Equipment (PPE)—chemical goggles and rubber gloves—plus approved wrench and spare seals under a bulleted Tools & Materials heading.",
+      "Step 3 (Write Pre-Step Hazard Callouts + Imperative Numbered Steps): Place the hazard boxes BEFORE the step, then start every numbered step with an imperative verb ('1. Put on...', '2. Open...', '3. Wait...')."
+    ],
+    "finalAnswer": "Prerequisites (Bullets): Chemical goggles, rubber gloves, approved wrench, drain bucket, spare seals. -> WARNING: Corrosive coolant causes permanent eye injury; wear goggles and gloves before opening. -> CAUTION: Non-approved wrenches strip the brass cap. -> 1. Put on goggles and rubber gloves. 2. Unscrew the brass cap with the approved wrench. 3. Drain coolant into the bucket and wait 10 minutes. (NOTE: Keep spare seals nearby for reassembly.)",
+    "examTip": "Always put Caution, Warning, and Danger callouts BEFORE the action step—never after—and use bullets for tools, numbers for sequential steps."
+  },
+  {
+    "id": "ENG201-P4-S01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Selecting Among the Twelve Types of Visual Aids",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A quarterly operations report must present five datasets: (a) exact unit cost, latency, and warranty years for 5 cloud vendors; (b) monthly server uptime % over 24 months; (c) percentage breakdown of annual IT spending totaling 100%; (d) step-by-step login troubleshooting logic; (e) 12-week overlapping rollout tasks.",
+    "q": "Select the optimal visual aid from the ENG201 12-visual framework for each dataset (a)–(e) and explain two ethical rules for presenting charts honestly.",
+    "formulaOrRule": "Exact multi-var -> Table | Continuous trend -> Line Graph | 100% parts -> Pie Chart | Decision logic -> Flowchart | Timeline -> Gantt Chart",
+    "steps": [
+      "Step 1 (Match Datasets a–c): (a) Use a Table so readers read exact unit costs, latencies, and warranty years across multiple columns; (b) Use a Line Graph to trace continuous uptime changes over 24 months; (c) Use a Pie Chart (kept <= 6 slices) to show part-to-whole shares summing to 100%.",
+      "Step 2 (Match Datasets d–e): (d) Use a Flowchart with action boxes and yes/no decision diamonds for troubleshooting logic; (e) Use a Gantt Schedule Chart plotting horizontal task bars against weeks 1–12.",
+      "Step 3 (Apply Visual Ethics): Always start bar-chart value axes at zero (avoiding truncated axes that exaggerate tiny differences) and avoid distorted 3D pie tilts that visually inflate foreground slices."
+    ],
+    "finalAnswer": "(a) Table, (b) Line Graph, (c) Pie Chart, (d) Flowchart, (e) Gantt Chart; maintain zero baselines and un-skewed proportions.",
+    "examTip": "Every visual must be introduced in the body text BEFORE it appears, carry a Figure/Table number + descriptive title, and cite its source."
+  },
+  {
+    "id": "ENG201-P4-S02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Writing Technical Specifications & Analysis Reports",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Vague specification: 'The office air purifier should be quiet, light enough to carry easily, filter most dust quickly, and use minimal electricity.'",
+    "q": "Identify why this draft fails ENG201 Technical Specification standards and rewrite it into four enforceable, testable procurement specifications alongside a Key Performance Indicator (KPI) verification method.",
+    "formulaOrRule": "Enforceable Spec = Subject + 'shall' + Exact Numerical Metric + Tolerance + Standard Test Condition",
+    "steps": [
+      "Step 1 (Diagnose Ambiguity): Words like 'quiet', 'light', 'most', 'quickly', and 'minimal' are subjective opinions—two vendors could argue over whether 55 dB or 35 dB counts as 'quiet'.",
+      "Step 2 (Convert to Enforceable 'Shall' Metrics): Replace every subjective adjective with a verifiable ceiling/threshold: acoustic noise <= 38 dBA at 1 m; total mass <= 4.5 kg; High-Efficiency Particulate Air (HEPA) filtration >= 99.97% of 0.3-micron particles at >= 250 cubic meters per hour; steady power draw <= 45 W.",
+      "Step 3 (Link to Analysis & KPIs): In the vendor Analysis Report, evaluate submitted units against these four Key Performance Indicators (KPIs) and Strengths, Weaknesses, Opportunities, Threats (SWOT) trade-offs."
+    ],
+    "finalAnswer": "Enforceable rewrite: 'The unit shall weigh <= 4.5 kg, emit <= 38 dBA at 1 m, capture >= 99.97% of 0.3-micron particulates at >= 250 m3/h airflow, and draw <= 45 W under standard 220 V testing.'",
+    "examTip": "In ENG201 specifications, 'shall' marks a mandatory binding requirement, whereas 'should' indicates a non-mandatory preference."
+  },
+  {
+    "id": "ENG201-P4-S03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Eliminating Nominalizations, Stacked Nouns & Passive Bloat",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Wordy sentence: 'An investigation of the database crash was conducted by the engineering team, and a decision was made to give consideration to cloud backup storage expansion options.'",
+    "q": "Identify two nominalizations, one stacked noun string, and unnecessary passive voice in this sentence, then rewrite it concisely in Active Voice.",
+    "formulaOrRule": "Unpack '-tion/-ment' buried verbs -> Active Subject + Strong Verb + Plain Object",
+    "steps": [
+      "Step 1 (Spot Nominalizations): 'An investigation ... was conducted' buries 'investigated'; 'a decision was made' buries 'decided'; 'give consideration to' buries 'consider'.",
+      "Step 2 (Spot Stacked Nouns & Passive Voice): 'cloud backup storage expansion options' stacks five nouns together; 'was conducted by the engineering team' hides the actor behind passive syntax.",
+      "Step 3 (Rewrite Actively): Put the engineering team first and restore strong action verbs."
+    ],
+    "finalAnswer": "Active concise rewrite (14 words vs. 27): 'The engineering team investigated the database crash and decided to consider expanding cloud backup storage.'",
+    "examTip": "Converting nominalizations + passive voice into active verbs typically trims 25%–45% of wasted words while clarifying who acts."
+  },
+  {
+    "id": "ENG201-P4-S04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Parallelism & Dangling/Misplaced Modifiers",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Three flawed technical sentences: (1) 'The firmware update improves boot speed, security patches, and saves battery life.' (2) 'Monitoring the thermal sensor, an unexpected voltage spike triggered the alarm.' (3) 'We only tested three routers during the morning shift.'",
+    "q": "Diagnose the exact syntactic error in each sentence (faulty parallelism, dangling modifier, or misplaced single-word modifier) and provide a clean correction for each.",
+    "formulaOrRule": "Parallelism = identical grammatical form | Dangling Modifier = add human actor right after comma | 'Only' = place directly before modified word",
+    "steps": [
+      "Step 1 (Repair Sentence 1 — Faulty Parallelism): 'improves' governs a noun phrase ('boot speed'), another noun phrase ('security patches'), and suddenly a verb clause ('saves battery life'). Align all three as noun phrases or verbs: 'The firmware update improves boot speed, strengthens security patches, and extends battery life.'",
+      "Step 2 (Repair Sentence 2 — Dangling Modifier): 'Monitoring the thermal sensor' has no human observer right after the comma (an inanimate voltage spike cannot monitor a sensor). Insert the doer: 'Monitoring the thermal sensor, the technician observed an unexpected voltage spike that triggered the alarm.'",
+      "Step 3 (Repair Sentence 3 — Misplaced 'Only'): Placing 'only' before 'tested' implies they didn't repair or configure them; if the intent is quantity (three rather than ten), move 'only' directly before 'three': 'We tested only three routers during the morning shift.'"
+    ],
+    "finalAnswer": "1) Parallel verbs: '...improves boot speed, strengthens security patches, and extends battery life.' 2) Fixed actor: 'Monitoring the thermal sensor, the technician observed...' 3) Precise placement: 'We tested only three routers...'",
+    "examTip": "Single-word limiting modifiers ('only', 'almost', 'nearly', 'just') must sit immediately BEFORE the exact word or number they limit."
+  },
+  {
+    "id": "ENG201-P4-S05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Paragraph Unity, Coherence & Sentence Joining",
+    "topicOrder": 5,
+    "questionType": "analysis",
+    "marks": 3,
+    "given": "Draft paragraph: 'Solar inverters require monthly dust cleaning to prevent thermal throttling. Dust films can cut output by 14% in dry regions, however, technicians also enjoy the campus cafeteria. Cleaning panels with soft microfiber cloths restores peak efficiency.'",
+    "q": "Identify the paragraph unity defect and the sentence-boundary punctuation error, then repair the paragraph cleanly.",
+    "formulaOrRule": "Paragraph Unity = all sentences support the topic sentence | Conjunctive Adverb Rule = Independent Clause ; however, Independent Clause",
+    "steps": [
+      "Step 1 (Audit Unity): The topic sentence focuses on monthly solar inverter/panel dust cleaning for efficiency. 'Technicians also enjoy the campus cafeteria' is an off-topic tangent that breaks paragraph unity and must be deleted.",
+      "Step 2 (Audit Sentence Boundary): Joining two independent clauses with ', however,' creates a comma splice. Replace the comma before 'however' with a semicolon (;) or split into two sentences.",
+      "Step 3 (Produce Unified Coherent Draft): Keep only efficiency/cleaning ideas linked by logical cause-and-effect."
+    ],
+    "finalAnswer": "Removed off-topic cafeteria sentence (unity) and fixed the comma splice: 'Solar inverters require monthly dust cleaning to prevent thermal throttling. Dust films can cut output by 14% in dry regions; however, cleaning panels with soft microfiber cloths restores peak efficiency.'",
+    "examTip": "Conjunctive adverbs ('however', 'therefore', 'moreover', 'consequently') are NOT coordinating conjunctions—always precede them with a semicolon or period when joining two full clauses."
+  },
+  {
+    "id": "ENG201-P4-S06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Punctuation & Mechanics Mastery (Colons, Semicolons, Apostrophes, Hyphens)",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "Four erroneous lines: (a) 'You may not enter Mr. Harrises office without permission.' (b) 'The safety kit includes: goggles, gloves, and boots.' (c) 'The manual is well written and covers a 5 year warranty.' (d) 'I am asking if you will attend tomorrow?'",
+    "q": "Correct every punctuation and mechanics error in lines (a)–(d) and cite the exact ENG201 Language Review rule governing each fix.",
+    "formulaOrRule": "Singular Possessive -> 's | Colon -> after complete clause only | Compound Modifier before noun -> hyphenated | Indirect Question -> period",
+    "steps": [
+      "Step 1 (Fix Apostrophe in Line a): 'Mr. Harris' is a singular proper noun; form the singular possessive with apostrophe + s ('Mr. Harris's office'), never 'Harrises'.",
+      "Step 2 (Fix Colon in Line b): A colon cannot sit directly between a verb ('includes') and its objects. Either drop the colon or complete the independent clause: 'The safety kit includes three items: goggles, gloves, and boots.'",
+      "Step 3 (Fix Hyphens & Indirect Question in Lines c–d): In (c), 'well written' follows the linking verb 'is' (no hyphen needed), whereas '5-year' precedes the noun 'warranty' as a compound modifier so it takes a hyphen ('5-year warranty'). In (d), 'I am asking if you will attend tomorrow.' is an indirect question reporting a question inside a declarative statement, so it ends with a period (.), not a question mark (?)."
+    ],
+    "finalAnswer": "(a) 'Mr. Harris's office' (singular possessive); (b) '...includes three items: goggles...' (complete clause before colon); (c) '...well written and covers a 5-year warranty.' (hyphenate compound adjective before noun); (d) '...tomorrow.' (indirect question takes period).",
+    "examTip": "Two classic VU ENG201 Final Exam MCQs test 'Mr. Harris's office' and 'I am asking if you would like to... .' (ending in a period, not a question mark)."
+  },
+  {
+    "id": "ENG201-P5-S01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Active Listening Stages & Overcoming Listening Barriers",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "During a client requirements call, a developer interrupts mentally after hearing 'database delay' to plan a defensive excuse, misses the client's budget constraint, and assumes the client dislikes the team.",
+    "q": "List the five stages of the Active Listening process, name three specific listening barriers visible in this scenario, and prescribe one corrective habit for each.",
+    "formulaOrRule": "Five Stages = Receiving -> Decoding -> Retaining -> Evaluating -> Responding",
+    "steps": [
+      "Step 1 (List Five Stages): Active Listening progresses through (1) Receiving, (2) Decoding/Interpreting, (3) Retaining/Remembering, (4) Evaluating, and (5) Responding.",
+      "Step 2 (Diagnose Three Barriers): (a) Defensive Distraction (reacting emotionally to 'database delay'), (b) Egocentrism / Rehearsing Rebuttal (mentally scripting an excuse instead of listening, causing missed budget constraints), and (c) Prejudgment (assuming personal dislike before hearing all facts).",
+      "Step 3 (Prescribe Corrective Habits): Pause judgment until the speaker finishes, take structured written notes during Retaining, and paraphrase the client's requirement aloud ('To confirm, you need migration under PKR 500,000 by June?') in the Responding stage."
+    ],
+    "finalAnswer": "Stages: Receiving, Decoding, Retaining, Evaluating, Responding. Barriers: defensive distraction, egocentric rebuttal rehearsal, prejudgment. Fix: suspend judgment, take notes, and paraphrase aloud before replying.",
+    "examTip": "Distinguish Critical Listening (testing logic/evidence) from Empathic Listening (understanding speaker emotion) and Content Listening (retaining key facts)."
+  },
+  {
+    "id": "ENG201-P5-S02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interview Formats & Question Sequencing",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "An engineering panel must screen 12 shortlisted DevOps applicants fairly in 25-minute slots, verifying both exact cloud certifications and real troubleshooting judgment.",
+    "q": "Recommend the ideal interview format, distinguish Open-Ended from Closed-Ended questions with one example of each for this role, and identify two illegal/inappropriate questions the panel must avoid.",
+    "formulaOrRule": "Fair Multi-Interviewer Comparison = Structured Panel Interview | Funnel Sequence = Open-Ended (depth) -> Probing -> Closed-Ended (exact facts)",
+    "steps": [
+      "Step 1 (Select Format): Choose a Structured Panel Interview—multiple technical stakeholders evaluate each applicant against the exact same rubric and core question set, eliminating personal bias.",
+      "Step 2 (Design Open-Ended & Closed-Ended Questions): Open-Ended question (invites reasoning and narrative depth): 'Walk us through the toughest server outage you diagnosed and how you prevented recurrence.' Closed-Ended question (saves time, gathers exact low-bias facts): 'Do you hold an active cloud architect certification, and how many years have you managed Linux clusters?'",
+      "Step 3 (Enforce Ethical/Legal Boundaries): Never ask discriminatory personal questions unrelated to job performance, such as marital/family plans ('Do you plan to have children soon?') or age/religious beliefs."
+    ],
+    "finalAnswer": "Use a Structured Panel Interview. Pair Open-Ended outage troubleshooting prompts with Closed-Ended certification/years-of-experience verification, and strictly exclude marital, age, or religious questions.",
+    "examTip": "Final exam MCQs often ask which question type 'produces specific information, saves time, requires less effort, and eliminates bias'—the exact ENG201 definition of Closed-Ended questions."
+  },
+  {
+    "id": "ENG201-P5-S03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Conducting Meetings: Agendas vs. Action-Oriented Minutes",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A 60-minute quarterly budget meeting runs 40 minutes overtime with no pre-read schedule, and the secretary submits 3 pages of conversational quotes without listing who must update the tax spreadsheet.",
+    "q": "Explain the distinct roles of a Meeting Agenda and Action-Oriented Minutes, and draft a compact, compliant ENG201 Agenda plus Action-Item Minutes template fixing both failures.",
+    "formulaOrRule": "Agenda (Before Meeting) = Metadata + Time-Boxed Topics + Owners | Minutes (After Meeting) = Attendance + Motions/Decisions + Who/What/Deadline Table",
+    "steps": [
+      "Step 1 (Contrast Agenda vs. Minutes): An Agenda is distributed 24–48 hours BEFORE the meeting to set start/end times, discussion items, and pre-read expectations so talks never drift. Minutes are distributed AFTER the meeting as an objective official record of attendance, motions, decisions, and assigned tasks—never a verbatim script of jokes or chat.",
+      "Step 2 (Draft Time-Boxed Agenda): Header (Q3 Budget Review, May 10, 10:00–11:00 AM, Room B) -> 10:00–10:15 Revenue Variance (Finance Lead) -> 10:15–10:40 Tax Adjustment Approval (Tax Officer) -> 10:40–11:00 Action Assignment & Close.",
+      "Step 3 (Draft Action-Oriented Minutes): Record Present/Absent -> Decision: Approved revised Q3 travel cap at PKR 400,000 -> Action Table: 'Sana (Finance) | Update Q3 tax spreadsheet with revised cap | Due: May 14, 5:00 PM.'"
+    ],
+    "finalAnswer": "Pre-circulate a time-boxed Agenda (with topic owners and start/stop times) to prevent overtime; issue Action-Oriented Minutes capturing Attendance, Decisions, and Who/What/Deadline assignments instead of verbatim quotes.",
+    "examTip": "Formal minutes record exact motions, mover/seconder, and vote counts; informal team minutes focus on decisions and Who + What + Deadline tables."
+  },
+  {
+    "id": "ENG201-P5-S04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Oral Presentation Architecture & Slide Design (Rule of 6)",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "A speaker plans a 20-minute talk on warehouse automation. Slide 1 has 110 words in 12 pt font, and the speaker plans to spend 8 minutes on background history and 0 minutes on closing summary.",
+    "q": "Apply the ENG201 10%/75%/15% Presentation Arc and Rule of 6 slide standards to re-budget the 20-minute talk and redesign Slide 1.",
+    "formulaOrRule": "Presentation Time Split = 10% Opening Hook -> 75% 3-Point Body -> 15% Memorable Close | Slide Rule of 6 = <= 6 bullets x <= 6 words, >= 24 pt font",
+    "steps": [
+      "Step 1 (Re-Budget the 20 Minutes): Opening Hook & 3-Point Preview = 10% (2 minutes); Structured 3-Point Body (Current Bottleneck, Automation Workflow, Cost Payback) = 75% (15 minutes); Summary & Call to Action Close = 15% (3 minutes).",
+      "Step 2 (Fix the Opening): Drop the 8-minute history lecture and open in 30 seconds with a sharp operational statistic or question, then state the 3 previewed points cleanly.",
+      "Step 3 (Redesign Slide 1 via Rule of 6): Cut the 110-word paragraph down to a visual diagram plus at most 4–6 bullets of <= 6 words each in >= 24 pt sans-serif font ('42% Faster Order Picking', 'Zero Barcode Misreads', '14-Month ROI Payback')."
+    ],
+    "finalAnswer": "Time split: 2 min Hook/Preview, 15 min 3-Point Body, 3 min Action Close. Slide 1: <= 6 bullets, <= 6 words per bullet, >= 24 pt font paired with a clean chart.",
+    "examTip": "Remember the classic presentation rule: 'Tell them what you are going to say (10%), say it (75%), tell them what you said (15%).'"
+  },
+  {
+    "id": "ENG201-P5-S05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Handling Stage Anxiety, Delivery Mechanics & Q&A Control",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "marks": 3,
+    "given": "During a Question and Answer (Q&A) session, an audience member asks an aggressive question about a figure the presenter does not know, after the presenter spoke at 190 Words Per Minute (WPM) while staring only at the floor.",
+    "q": "Prescribe exact ENG201 delivery adjustments for pacing, eye contact, and posture, plus the four-step Q&A protocol for handling an unknown or hostile question.",
+    "formulaOrRule": "Target Pace = ~130 WPM | Eye Contact = Left/Center/Right Zones | Q&A = Listen -> Repeat/Reframe -> Answer Concisely or Promise Follow-Up",
+    "steps": [
+      "Step 1 (Correct Delivery Mechanics): Slow speaking pace from rushed 190 Words Per Minute (WPM) down to a steady ~130 WPM with deliberate pauses; maintain open posture; sweep eye contact evenly across left, center, and right audience zones for 3–5 seconds per person instead of staring at notes or the floor.",
+      "Step 2 (Apply Q&A Protocol — Listen & Repeat): Listen calmly until the questioner finishes without interrupting, then repeat or neutrally rephrase the question aloud so the whole room hears it and defensive heat cools down.",
+      "Step 3 (Honest Follow-Up Over Bluffing): Never invent statistics; say calmly, 'I do not have that regional breakdown on hand, so let me verify the exact figure and email it to you by 4:00 PM today.'"
+    ],
+    "finalAnswer": "Slow to ~130 WPM with tri-zone eye contact and open posture; in Q&A, listen fully, repeat/reframe neutrally, never bluff, and commit to a timed follow-up.",
+    "examTip": "Never open a presentation with an apology ('Sorry I'm nervous') and never end your presentation right after the last Q&A question—always deliver a closing summary."
+  },
+  {
+    "id": "ENG201-P5-S06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Lecture 45 Full-Term Written Communication Synthesis",
+    "topicOrder": 6,
+    "questionType": "analysis",
+    "marks": 5,
+    "given": "An operations analyst must email a refusal to an external vendor who asked for a PKR 200,000 bonus after missing two deadlines, while attaching a 1-page visual performance table.",
+    "q": "Synthesize principles from Phases 1–5 (Audience Role, Seven C's, Indirect Buffer, Visual Aid Choice, and Language Mechanics) to design an error-free, persuasive refusal email.",
+    "formulaOrRule": "Full-Term Synthesis = Audience + Seven C's + Indirect Buffer + Exact Table + Active Mechanics",
+    "steps": [
+      "Step 1 (Audience & Channel): Treat the vendor manager as a Primary Skeptical Reader and future contract reviewers as Phantom Readers—use a formal email/letter in respectful, objective register.",
+      "Step 2 (Indirect Buffer & Seven C's): Open with a Neutral Buffer appreciating timely partial deliveries (Courtesy), then present the objective milestone dates and contract terms BEFORE the refusal (Concreteness & Consideration).",
+      "Step 3 (De-emphasized Refusal + Table + Mechanics): Embed the bonus refusal alongside a positive forward incentive ('While milestone bonus criteria for Q2 were not met, achieving 98% on-time delivery in Q3 qualifies for the full Q3 bonus as detailed in Table 1'), using Active Voice, zero nominalizations, and clean semicolon/colon punctuation."
+    ],
+    "finalAnswer": "Formal register (for Primary + Phantom readers) -> Neutral appreciation Buffer -> Objective deadline dates + Table 1 visual -> Softened refusal paired with Q3 bonus opportunity -> Active, concise mechanics.",
+    "examTip": "Lecture 45 integrates everything: every document is judged simultaneously on Audience fit, Seven C's, Organizational Plan, Visual accuracy, and Mechanics."
+  }
+]

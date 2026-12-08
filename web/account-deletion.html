@@ -5,41 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Permanently delete your VU PrepHub student account and clear all stored data." />
   <link rel="canonical" href="https://vu-prephub.web.app/account-deletion" />
-  <title>VU PrepHub — Account Deletion</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>Account Deletion — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <div id="lpHeaderHost"></div>
-
-  <main class="lp-page-wrap narrow">
-    <section class="lp-card">
-      <div class="lp-overline">Account &amp; Data Control</div>
-      <h1 style="margin:6px 0 8px;">Permanent Account Deletion</h1>
-      <p style="color:var(--muted); margin:0 0 14px;">Deleting your account permanently removes your Firebase Authentication user record and clears all locally stored VU PrepHub progress and session tokens.</p>
-      <div class="lp-subcard" id="delStatusBox">Checking sign-in status...</div>
-      <div id="delMsg" class="lp-auth-msg" style="display:none;"></div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" class="lp-cta-btn" id="deleteAccBtn" disabled>Permanently Delete My Account</button>
-        <a class="lp-quiet-btn" href="/login">Sign In to Verify Account</a>
-      </div>
-    </section>
+  <div data-chrome="header"></div>
+  <main class="vp-section">
+    <div class="vp-container">
+      <section class="vp-panel vp-glass" style="max-width:640px;margin:0 auto;">
+        <span class="vp-badge vp-badge-amber">Account &amp; Data Control</span>
+        <h1 style="font-size:1.9rem;margin:10px 0 8px;">Permanent Account Deletion</h1>
+        <p style="color:var(--ink-muted);margin:0 0 16px;">Deleting your account permanently removes your Firebase Authentication user record and clears local VU PrepHub preferences.</p>
+        <div class="vp-status-box" id="delStatusBox">Checking sign-in status...</div>
+        <div class="vp-status-box" id="delMsg" hidden></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <button type="button" class="vp-btn vp-btn-primary" id="deleteAccBtn" disabled>Permanently Delete My Account</button>
+          <a class="vp-btn vp-btn-ghost" href="/login">Sign In to Verify Account</a>
+        </div>
+      </section>
+    </div>
   </main>
-
-  <div id="lpFooterHost"></div>
-  <script src="/public-chrome.js?v=11"></script>
+  <div data-chrome="footer"></div>
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
   <script type="module">
-    import { onAuth, deleteCurrentAccount } from "/firebase-auth.js?v=11";
+    import { subscribeAuth, deleteCurrentAccount } from "/js/firebase-client.js";
     const box = document.getElementById("delStatusBox");
     const btn = document.getElementById("deleteAccBtn");
     const msg = document.getElementById("delMsg");
 
-    onAuth(user => {
+    subscribeAuth((user) => {
       if (user) {
-        box.textContent = "Currently signed in as: " + user.email;
+        box.textContent = `Currently signed in as: ${user.email}`;
         btn.disabled = false;
       } else {
         box.textContent = "You are not currently signed in. Sign in first to permanently delete your account.";
@@ -48,17 +49,17 @@
     });
 
     btn.addEventListener("click", async () => {
-      if (!window.confirm("Permanently delete your VU PrepHub account and clear all local progress? This cannot be undone.")) return;
       btn.disabled = true;
+      msg.hidden = true;
       try {
         await deleteCurrentAccount();
-        msg.style.display = "block";
-        msg.className = "lp-auth-msg ok";
-        msg.textContent = "Your account and local data have been permanently deleted.";
+        msg.hidden = false;
+        msg.className = "vp-status-box is-success";
+        msg.textContent = "Your account has been permanently deleted.";
       } catch (err) {
-        msg.style.display = "block";
-        msg.className = "lp-auth-msg warn";
-        msg.textContent = err.message.replace("Firebase: ", "") + " (Sign in again if prompted for recent authentication.)";
+        msg.hidden = false;
+        msg.className = "vp-status-box is-error";
+        msg.textContent = err.message || "Could not delete account. Please sign in freshly and try again.";
         btn.disabled = false;
       }
     });

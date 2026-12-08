@@ -1,0 +1,204 @@
+{
+  "midterm": {
+    "label": "Midterm Examination (Weeks 1-8 · Phases 1-3 · Lectures 1-15)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Foundations of Islam, Iman & Tawheed (Oneness of Allah)",
+        "lectureRange": "Lectures 1-2",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish literal and technical meanings of Islam, Iman (Faith), and Ihsan (spiritual excellence)",
+          "Master the four premises and three dimensions of Tawheed (Rububiyyah, Uluhiyyah, Asma was-Sifat)",
+          "Connect Surah Al-Ikhlas (112:1-4) and Surah An-Nas (114:1-3) to pure monotheism and human dignity"
+        ],
+        "checkpoint": "Review Phase 1 Section 1 diagram and solve MCQs 1-8 of Phase 1."
+      },
+      {
+        "week": 2,
+        "title": "Faith in Angels (Malaika) & Divine Scriptures (Kutub)",
+        "lectureRange": "Lecture 3",
+        "phaseId": 1,
+        "goals": [
+          "Learn the nature of Angels (created from light/Noor) and the duties of major Angels (Jibril, Mikail, Israfil, Izrail, Kiraman Katibin)",
+          "Identify the four major Divine Scriptures (Tawrat, Zabur, Injil, Holy Quran) and earlier Scrolls (Suhuf)",
+          "Understand why the Holy Quran is the final, universally preserved revelation (Al-Hijr 15:9)"
+        ],
+        "checkpoint": "Verify all Angel duties and Scripture-to-Prophet pairings; solve MCQs 9-16 of Phase 1."
+      },
+      {
+        "week": 3,
+        "title": "Prophethood (Risalat), Khatm-e-Nubuwwat, Akhirah & Taqdeer",
+        "lectureRange": "Lectures 4-5",
+        "phaseId": 1,
+        "goals": [
+          "Differentiate Nabi (Prophet) from Rasul (Messenger) and master the three premises of Faith in Prophets including Miracles",
+          "Memorize Quranic and Hadith proofs of Khatm-e-Nubuwwat (Finality of Prophethood, Al-Ahzab 33:40)",
+          "Trace the stages of the Hereafter (Barzakh, Resurrection, Accountability) and harmonize Divine Decree (Taqdeer) with human accountability"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 1; tick Phase 1 complete."
+      },
+      {
+        "week": 4,
+        "title": "Taqwa (God-Consciousness) & Sincerity (Ikhlas vs. Riya)",
+        "lectureRange": "Lecture 6",
+        "phaseId": 2,
+        "goals": [
+          "Explain Taqwa as active God-consciousness that produces Furqan (moral discernment, Al-Anfal 8:29) and justice (Al-Maidah 5:8)",
+          "Identify the two conditions for accepted worship: Ikhlas (pure intention) and adherence to authentic Sunnah",
+          "Contrast Ikhlas (single-minded devotion) with Riya (ostentation / minor shirk) and Sumah (seeking praise)"
+        ],
+        "checkpoint": "Review Phase 2 Section 1 acceptance-filter SVG and solve MCQs 1-8 of Phase 2."
+      },
+      {
+        "week": 5,
+        "title": "Obedience to Allah, the Prophet (PBUH) & Executive Authority",
+        "lectureRange": "Lecture 7",
+        "phaseId": 2,
+        "goals": [
+          "Analyze the linguistic and legal structure of Surah An-Nisa (4:59) governing three levels of obedience",
+          "Demonstrate why the Sunnah is indispensable for interpreting and implementing Quranic commandments",
+          "Explain conditional obedience to Ulul Amr (Executive Authority) using Hazrat Abu Bakr (RA) inaugural speech and Sahih Muslim Hadith"
+        ],
+        "checkpoint": "Draft a 5-mark structured answer on Surah An-Nisa 4:59 and solve MCQs 9-16 of Phase 2."
+      },
+      {
+        "week": 6,
+        "title": "Philosophy of Worship (Ibadat) & Four Practical Pillars",
+        "lectureRange": "Lectures 8-11",
+        "phaseId": 2,
+        "goals": [
+          "Understand the holistic Islamic meaning of Ibadat (Az-Zariyat 51:56) versus ascetic monasticism",
+          "Master rules, spiritual impact, and social benefits of Salah (Prayer), Sawm (Fasting), and Hajj (Pilgrimage)",
+          "Memorize Zakah Nisab thresholds (7.5 tola gold / 52.5 tola silver, 2.5% rate) and all eight Masarif (recipients) in Surah At-Tawbah (9:60)"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers (including Zakah calculation) of Phase 2."
+      },
+      {
+        "week": 7,
+        "title": "Sciences of the Holy Quran (Wahi, Makki/Madani & Compilation)",
+        "lectureRange": "Lectures 12-13",
+        "phaseId": 3,
+        "goals": [
+          "Distinguish Wahi Matlu (recited Quran) from Wahi Ghayr Matlu (Hadith) and learn the five major names of the Quran",
+          "Compare Makki (86) and Madani (28) Surahs by chronology, thematic focus, style, and textual markers",
+          "Trace the three-stage preservation and compilation of the Holy Quran under the Prophet (PBUH), Hazrat Abu Bakr (RA), and Hazrat Usman (RA)"
+        ],
+        "checkpoint": "Review the Makki vs. Madani matrix and compilation pipeline SVG; solve MCQs 1-13 of Phase 3."
+      },
+      {
+        "week": 8,
+        "title": "Hadith Fundamentals, Sihah Sittah & Midterm Mock Consolidation",
+        "lectureRange": "Lectures 14-15",
+        "phaseId": 3,
+        "goals": [
+          "Define Hadith (Qawli, Fi-li, Taqriri) and Sunnah and prove the legislative authority of Sunnah from Quranic verses",
+          "Trace Hadith preservation across the Prophetic, Companions, Tabi-in, and Taba Tabi-in eras",
+          "Identify authors and key features of all six canonical Hadith collections (Sihah Sittah) and run a timed Midterm practice exam"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 subjectives of Phase 3 plus a full Midterm timed drill covering Phases 1-3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination (Weeks 9-16 · Phases 4-5 · Lectures 16-30)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Advanced Hadith Sciences: Sanad, Matn, Classification & Asma-ur-Rijal",
+        "lectureRange": "Lecture 16",
+        "phaseId": 4,
+        "goals": [
+          "Dissect every Hadith into Sanad (chain of narrators) and Matn (reported text) and state the five conditions of Sahih Hadith",
+          "Distinguish Sahih, Hasan, Daif, and Mawdu narrations as well as Mutawatir versus Ahad (Mashhur, Aziz, Gharib)",
+          "Explain the rigor of Ilm Asma-ur-Rijal (biographical evaluation) and Al-Jarh wat-Tadil in authenticating traditions"
+        ],
+        "checkpoint": "Study the Hadith classification tree SVG and solve MCQs 1-9 of Phase 4."
+      },
+      {
+        "week": 10,
+        "title": "Islamic Jurisprudence (Fiqh) & The Four Sources of Shariah",
+        "lectureRange": "Lecture 17",
+        "phaseId": 4,
+        "goals": [
+          "Define Fiqh and Usul-ul-Fiqh and explain how the four agreed sources (Quran, Sunnah, Ijma, Qiyas) operate in hierarchy",
+          "Apply the four pillars of Qiyas (Asl, Far, Hukm, Illah) to contemporary legal rulings such as modern intoxicants",
+          "Understand Ijtihad through the Hadith of Muadh ibn Jabal (RA) and recognize the four major Sunni schools of Fiqh"
+        ],
+        "checkpoint": "Practice a worked Qiyas derivation and solve MCQs 10-15 of Phase 4."
+      },
+      {
+        "week": 11,
+        "title": "Knowledge (Ilm) in Islam & Muslim Contributions to Science",
+        "lectureRange": "Lecture 18",
+        "phaseId": 4,
+        "goals": [
+          "Cite Quranic verses (Al-Alaq 96:1-5, Al-Baqarah 2:31-32, Az-Zumar 39:9) establishing the obligation and virtue of seeking knowledge",
+          "Explain why Islamic epistemology unites empirical inquiry with faith, sincerity, and moral responsibility",
+          "Recall landmark Muslim scientific contributions by Al-Khwarizmi, Ibn Sina, Ibn al-Haytham, Al-Biruni, and Jabir ibn Hayyan"
+        ],
+        "checkpoint": "Solve MCQs 16-19 and draft the 5-mark essay on Islamic Concept of Knowledge in Phase 4."
+      },
+      {
+        "week": 12,
+        "title": "Seerah of the Holy Prophet (PBUH): Makki & Madani Milestones",
+        "lectureRange": "Lectures 19-22",
+        "phaseId": 4,
+        "goals": [
+          "Trace Makki milestones: Cave of Hira, Dar-e-Arqam, Shi-b Abi Talib boycott, Taif, Isra and Miraj, Pledges of Aqabah, and Hijrah (622 CE)",
+          "Analyze Madani state-building: Masjid-e-Nabawi, Mawakhat, Charter of Madinah, Badr (2 AH), Uhud (3 AH), and Trench (5 AH)",
+          "Evaluate strategic and ethical lessons of the Treaty of Hudaybiyyah (6 AH), Conquest of Makkah (8 AH), and Farewell Sermon (10 AH)"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 4; tick Phase 4 complete."
+      },
+      {
+        "week": 13,
+        "title": "Uswa-e-Hasana, Family System, Rights of Parents & Women",
+        "lectureRange": "Lectures 23-24",
+        "phaseId": 5,
+        "goals": [
+          "Explain Uswa-e-Hasana (Al-Ahzab 33:21) and core foundations of the Islamic social system",
+          "Detail the elevated status and legal rights of women (inheritance, property, Mahr, education, marital dignity)",
+          "Cite Quranic injunctions (Al-Isra 17:23-24) and Hadith on duties toward parents, relatives, and neighbors"
+        ],
+        "checkpoint": "Review the concentric rights SVG and solve MCQs 1-8 of Phase 5."
+      },
+      {
+        "week": 14,
+        "title": "Brotherhood (Ukhuwwah), Honesty (Amanah), Patience & Forgiveness",
+        "lectureRange": "Lectures 24-25",
+        "phaseId": 5,
+        "goals": [
+          "Analyze Surah Al-Hujurat (49:10-12) rules on Islamic brotherhood and social manners of speech and meeting",
+          "Explain Amanah (trustworthiness in wealth, office, and covenants) and its opposite traits of hypocrisy",
+          "Contrast retaliatory justice with Sabr (patience) and Afw (forgiveness) modeled at Taif and the Conquest of Makkah"
+        ],
+        "checkpoint": "Solve MCQs 9-14 and review subjective answers on moral virtues in Phase 5."
+      },
+      {
+        "week": 15,
+        "title": "Human Rights, Islamic Political System (Shura) & Economic System (Riba)",
+        "lectureRange": "Lectures 26-28",
+        "phaseId": 5,
+        "goals": [
+          "Identify core Islamic human rights (life, equality, conscience, property, non-discriminatory justice) from Quran and Farewell Sermon",
+          "Explain the political pillars of Hakimiyyah (Sovereignty of Allah), Khilafah (Vicegerency), Shura (Consultation), and ruler accountability",
+          "Contrast Islamic interest-free wealth circulation (Halal trade, Zakah, Mudarabah, Musharakah) with the prohibition of Riba (2:275-279)"
+        ],
+        "checkpoint": "Study the Political & Economic Flow SVG and solve MCQs 15-20 of Phase 5."
+      },
+      {
+        "week": 16,
+        "title": "Khulafa-e-Rashideen (11-40 AH) & Full-Term Final Revision",
+        "lectureRange": "Lectures 29-30",
+        "phaseId": 5,
+        "goals": [
+          "Compare major administrative, legal, and military milestones of Hazrat Abu Bakr (RA), Hazrat Umar (RA), Hazrat Usman (RA), and Hazrat Ali (RA)",
+          "Memorize Awwaliyat-e-Umar (institutional firsts), Quran standardization under Usman (RA), and governance principles of Ali (RA)",
+          "Complete all 25 MCQs and 6 subjectives of Phase 5 and pass a full Final Examination simulation"
+        ],
+        "checkpoint": "Complete Phase 5 loop and verify 85%+ readiness on the comprehensive Final Term mock exam."
+      }
+    ]
+  }
+}

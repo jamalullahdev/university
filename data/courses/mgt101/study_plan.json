@@ -1,0 +1,215 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "lectureRange": "Lectures 1–22",
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Foundations of Accounting, Business Forms & GAAP Concepts",
+        "lectureRange": "Lectures 1–3",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish internal vs external users of financial statements and compare sole proprietorship, partnership, and limited company structures.",
+          "Master core Generally Accepted Accounting Principles (GAAP): Business Entity, Going Concern, Money Measurement, Historical Cost, Matching, and Prudence.",
+          "Contrast Accrual Basis vs Cash Basis profit recognition across period-end cutoffs."
+        ],
+        "checkpoint": "Classify 10 real-world scenarios into the exact GAAP principle applied or violated and compute December profit under both Cash and Accrual bases."
+      },
+      {
+        "week": 2,
+        "title": "The Accounting Equation & Double-Entry Rules (DEAD-CLIC)",
+        "lectureRange": "Lectures 4–6",
+        "phaseId": 1,
+        "goals": [
+          "Apply Assets = Liabilities + Owner's Equity and its expanded form (Capital + Revenues − Expenses − Drawings) to multi-transaction tables.",
+          "Differentiate Capital Expenditure vs Revenue Expenditure and Capital Receipts vs Revenue Receipts.",
+          "Drill DEAD-CLIC Debit/Credit rules and traditional Real, Personal, and Nominal account rules."
+        ],
+        "checkpoint": "Journalize 10 varied transactions—including installation wages, charity goods, owner drawings, and fixed asset sales—with 100% Dr = Cr accuracy."
+      },
+      {
+        "week": 3,
+        "title": "Source Documents, Vouchers, General Journal & Subsidiary Day Books",
+        "lectureRange": "Lectures 7–10",
+        "phaseId": 2,
+        "goals": [
+          "Identify Receipt Vouchers, Payment Vouchers, Journal Vouchers, invoices, debit notes, credit notes, and paying-in slips.",
+          "Route credit merchandise transactions into Sales, Purchases, Return Inwards, and Return Outwards Day Books versus the General Journal.",
+          "Compute Trade Discount (invoice-only) vs Cash Discount (recorded on prompt settlement) accurately."
+        ],
+        "checkpoint": "Solve 3 multi-step invoice/return/settlement numericals combining 15–25% Trade Discount with 5% Cash Discount."
+      },
+      {
+        "week": 4,
+        "title": "Cash Books (Single, Double, Three-Column) & Imprest Petty Cash",
+        "lectureRange": "Lectures 11–13",
+        "phaseId": 2,
+        "goals": [
+          "Construct Three-Column Cash Books handling Cash, Bank (including Bank Overdraft), Discount Allowed, and Discount Received columns.",
+          "Identify and record Contra Entries (C) between office till and bank without double-posting.",
+          "Operate an analytical Petty Cash Book under the Imprest System and compute month-end reimbursement."
+        ],
+        "checkpoint": "Complete a full Three-Column Cash Book with an opening Bank Overdraft and two Contra Entries, verifying closing balances and discount ledger postings."
+      },
+      {
+        "week": 5,
+        "title": "General Ledger Posting, Trial Balance & Rectification of Errors",
+        "lectureRange": "Lectures 14–16",
+        "phaseId": 2,
+        "goals": [
+          "Post journal and day-book entries to T-accounts, balance them using Balance c/d and Balance b/d, and extract a balanced Trial Balance.",
+          "Classify the 6 errors hidden from Trial Balance agreement (Omission, Commission, Principle, Original Entry, Reversal, Compensating).",
+          "Rectify one-sided casting and posting errors through a Suspense Account until it closes to zero."
+        ],
+        "checkpoint": "Rectify 8 mixed two-sided and one-sided errors and prove the Suspense Account closes cleanly to Rs. 0."
+      },
+      {
+        "week": 6,
+        "title": "Period-End Adjustments: Accruals, Prepayments & Closing Entries",
+        "lectureRange": "Lectures 17–19",
+        "phaseId": 3,
+        "goals": [
+          "Pass adjusting journal entries for Accrued Expenses, Prepaid Expenses, Accrued Income, and Unearned Revenue.",
+          "Interpret brought-down Debit vs Credit balances on expense and income T-accounts.",
+          "Execute year-end Closing Entries resetting temporary nominal accounts and updating Capital."
+        ],
+        "checkpoint": "Adjust 6 overlapping multi-month insurance, rent, salary, and commission items and classify every balance into P&L vs Balance Sheet."
+      },
+      {
+        "week": 7,
+        "title": "Trading Account, Profit & Loss Account & Classified Balance Sheet",
+        "lectureRange": "Lectures 20–21",
+        "phaseId": 3,
+        "goals": [
+          "Compute Net Sales, Cost of Goods Sold (COGS), Gross Profit, and Net Profit while separating Carriage Inwards from Carriage Outwards.",
+          "Apply the dual Closing Stock rule (outside Trial Balance vs inside Trial Balance).",
+          "Draft a Classified Balance Sheet (Non-Current/Current Assets, Equity, Liabilities) and calculate Working Capital."
+        ],
+        "checkpoint": "Prepare a complete Income Statement and balanced Classified Balance Sheet from a 20-line Trial Balance with 5 adjustments."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Consolidation & Full Mock Assessment (Lectures 1–22)",
+        "lectureRange": "Lecture 22 & Revision",
+        "phaseId": 3,
+        "goals": [
+          "Complete all 75 Midterm MCQs across Phases 1–3 targeting >= 85% accuracy without referencing notes.",
+          "Write timed solutions to 6 full Midterm numericals (Accounting Equation, Three-Column Cash Book, Error Rectification, Final Accounts).",
+          "Review every common Midterm trap: Drawings of goods, Trade vs Cash discount, Complete Reversal 2x entry, and Closing Stock inside TB."
+        ],
+        "checkpoint": "Score >= 85% on a timed 45-minute Midterm Mock covering Lectures 1–22."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "lectureRange": "Lectures 23–45",
+    "phases": [
+      4,
+      5
+    ],
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Bank Reconciliation Statements (BRS) & Overdraft Reconciliations",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 4,
+        "goals": [
+          "Master the Mirror-Sign Rule linking Cash Book (Dr favorable / Cr overdraft) to Bank Statement (Cr favorable / Dr overdraft).",
+          "Separate Stage 1 Adjusted Cash Book updates (bank charges, direct credits, standing orders, NSF cheques) from Stage 2 BRS timing differences.",
+          "Solve BRS numericals starting from both favorable and overdraft balances in either direction."
+        ],
+        "checkpoint": "Reconcile both a favorable Cash Book problem and a Pass Book Overdraft problem cleanly using signed algebra."
+      },
+      {
+        "week": 10,
+        "title": "Fixed Assets, Depreciation (SLM & RBM), Disposal & Revaluation",
+        "lectureRange": "Lectures 26–29",
+        "phaseId": 4,
+        "goals": [
+          "Determine capitalizable fixed asset costs under International Accounting Standard 16 (IAS-16) and account for Capital Work in Progress (CWIP).",
+          "Prepare depreciation schedules under Straight-Line Method (SLM) and Reducing Balance Method (RBM / WDV), including exact rate formula r = 1 − (RV/C)^(1/n).",
+          "Construct Asset Disposal Accounts (Gain/Loss = Proceeds − WDV) and calculate Revaluation Surplus."
+        ],
+        "checkpoint": "Solve a 3-year SLM vs RBM comparison, an asset sale disposal gain/loss problem, and a Revaluation Reserve calculation."
+      },
+      {
+        "week": 11,
+        "title": "Doubtful Debts Provisions, Control Accounts & IAS-2 Inventory Valuation",
+        "lectureRange": "Lectures 30–32",
+        "phaseId": 4,
+        "goals": [
+          "Apply the strict order: Trial Balance Debtors − Further Bad Debts = Good Debtors → New Provision %; post only the Net Provision change to P&L.",
+          "Construct Debtors Control Accounts and Creditors Control Accounts including contra set-offs and dishonored cheques.",
+          "Value ending stock and COGS using First-In First-Out (FIFO), Weighted Average Cost (AVCO), and IAS-2 Lower of Cost or Net Realizable Value (NRV)."
+        ],
+        "checkpoint": "Complete a full Bad & Doubtful Debts T-account problem and a FIFO vs AVCO + NRV inventory schedule."
+      },
+      {
+        "week": 12,
+        "title": "Manufacturing Accounts — Prime Cost, FOH, WIP & COGM",
+        "lectureRange": "Lectures 33–35",
+        "phaseId": 5,
+        "goals": [
+          "Trace all three factory inventories: Raw Materials, Work-in-Process (WIP), and Finished Goods.",
+          "Compute Direct Materials Consumed, Prime Cost, Conversion Cost, Total Factory Cost, Cost of Goods Manufactured (COGM), and COGS.",
+          "Enforce the strict Product Cost vs Period Cost boundary excluding office and selling overheads from COGM."
+        ],
+        "checkpoint": "Build a complete Manufacturing Account and solve 4 reverse-formula MCQs (finding missing Prime Cost or Opening WIP)."
+      },
+      {
+        "week": 13,
+        "title": "Partnership Accounting — Appropriation, Capitals, Goodwill & Reconstitution",
+        "lectureRange": "Lectures 36–38",
+        "phaseId": 5,
+        "goals": [
+          "Draft Partnership Profit & Loss Appropriation Accounts applying Markup on Drawings (+), Markup on Capital (−), and Partner Salaries (−).",
+          "Contrast Fixed Capital Accounts (with Partner Current Accounts) against Fluctuating Capital Accounts.",
+          "Compute Goodwill adjustments and asset revaluations on admission, retirement, or death of a partner."
+        ],
+        "checkpoint": "Prepare a full Partnership Appropriation Account with two Partner Current Accounts and solve a Goodwill admission ratio adjustment."
+      },
+      {
+        "week": 14,
+        "title": "Limited Companies — Incorporation, Share Capital, Premium & Reserves",
+        "lectureRange": "Lectures 39–41",
+        "phaseId": 5,
+        "goals": [
+          "Differentiate Private vs Public Limited Companies, Memorandum vs Articles of Association, and Incorporation vs Commencement certificates.",
+          "Journalize share issues at par and premium, Right Issues, and Bonus Share issues across Authorized, Issued, and Paid-Up capital tiers.",
+          "Classify Distributable Reserves (General Reserve, Retained Earnings) vs Non-Distributable Reserves (Share Premium, Revaluation Reserve) and Debentures."
+        ],
+        "checkpoint": "Pass share issue, right issue, and bonus issue entries and assemble a compliant Balance Sheet Shareholders' Equity section."
+      },
+      {
+        "week": 15,
+        "title": "Statement of Cash Flows (IAS-7) & Financial Statement Ratios",
+        "lectureRange": "Lectures 42–44",
+        "phaseId": 5,
+        "goals": [
+          "Prepare an Indirect Method Statement of Cash Flows under IAS-7 across Operating, Investing, and Financing activities.",
+          "Apply the Working Capital cash-direction rule and exclude non-cash items (depreciation, bonus shares) properly.",
+          "Compute and interpret Current Ratio, Quick Ratio, Debt-to-Equity Ratio, Debtors Turnover (times & days), and Earnings Per Share (EPS)."
+        ],
+        "checkpoint": "Reconcile Opening Cash to Closing Cash in a full IAS-7 Cash Flow statement and calculate all five ratios from a company Balance Sheet."
+      },
+      {
+        "week": 16,
+        "title": "Full Final Examination Drill & Syllabus Integration (Lectures 23–45)",
+        "lectureRange": "Lecture 45 & Final Mock",
+        "phaseId": 5,
+        "goals": [
+          "Complete all 50 Final-term MCQs (Phases 4–5) plus cumulative review of Midterm foundations targeting >= 85% accuracy.",
+          "Execute timed written drills covering BRS Overdraft, Depreciation & Disposal, Provision for Doubtful Debts, Manufacturing COGM, Partnership Appropriation, and IAS-7 Cash Flows.",
+          "Audit every formula card (SLM, RBM rate, NRV, COGM, Distributable Profit, Debt-Equity, EPS) before exam day."
+        ],
+        "checkpoint": "Pass a full 90-minute simulated VU MGT101 Final Examination with >= 85% score across objective and numerical sections."
+      }
+    ]
+  }
+}

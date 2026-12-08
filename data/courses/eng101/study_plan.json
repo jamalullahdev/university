@@ -1,0 +1,204 @@
+{
+  "midterm": {
+    "label": "Midterm Examination (Weeks 1–8 · Phases 1–3 · Comprehension, Vocabulary & Sentence Architecture)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Dictionary Anatomy, Guide Words & English Phonemic System",
+        "lectureRange": "Lectures 1–2",
+        "phaseId": 1,
+        "goals": [
+          "Locate entries rapidly using page guide words and alphabetical headword ordering",
+          "Decode syllable division dots, International Phonetic Alphabet (IPA) slashes / /, and primary stress marks (ˈ)",
+          "Distinguish the 44 English phonemes: 20 vowels (12 pure monophthongs + 8 gliding diphthongs) and 24 consonants"
+        ],
+        "checkpoint": "Review Phase 1 Section 1 Dictionary Anatomy SVG and solve MCQs 1–8 of Phase 1."
+      },
+      {
+        "week": 2,
+        "title": "Reading Strategies: Skimming, Scanning & Intensive Reading",
+        "lectureRange": "Lectures 3–4",
+        "phaseId": 1,
+        "goals": [
+          "Match reading mode and Words Per Minute (WPM) speed to academic purpose: Skimming (gist), Scanning (specific fact), Intensive Reading (deep mastery)",
+          "Eliminate speed-reducing habits such as vocalization (mouthing words) and habitual regression (re-reading)",
+          "Identify connective markers and signposting signals inside informational passages"
+        ],
+        "checkpoint": "Review Phase 1 Section 2 Reading Speed Matrix SVG and solve MCQs 9–17 of Phase 1."
+      },
+      {
+        "week": 3,
+        "title": "Topic, Stated vs. Implied Main Ideas & Supporting Details",
+        "lectureRange": "Lectures 5–6",
+        "phaseId": 1,
+        "goals": [
+          "Separate the general topic (1–3 words) from the paragraph's controlling main idea (complete assertion)",
+          "Locate topic sentences in initial, medial, final, or split positions and synthesize implied main ideas",
+          "Distinguish major supporting ideas (direct proofs/reasons) from minor supporting details (examples/statistics)"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 1; mark Phase 1 mastered."
+      },
+      {
+        "week": 4,
+        "title": "Word Formation (Prefixes, Roots, Suffixes) & Context Clues",
+        "lectureRange": "Lectures 7–11",
+        "phaseId": 2,
+        "goals": [
+          "Dissect unfamiliar academic vocabulary into prefix (meaning modifier), root/stem (core meaning), and suffix (grammatical class)",
+          "Apply the four context clue engines: definition/restatement, synonym/example, antonym/contrast, and general inference",
+          "Track contextual references (anaphoric and cataphoric pronouns, demonstratives, and elliptical substitutes) across paragraphs"
+        ],
+        "checkpoint": "Review Phase 2 Section 1 Vocabulary Decoding SVG and solve MCQs 1–12 of Phase 2."
+      },
+      {
+        "week": 5,
+        "title": "Fact vs. Opinion, Author's Purpose, Tone & Critical Inferences",
+        "lectureRange": "Lectures 12–17",
+        "phaseId": 2,
+        "goals": [
+          "Differentiate objectively verifiable facts from subjective value-laden opinions and imaginative vs. practical texts",
+          "Identify the three primary authorial purposes (to inform, to persuade, to entertain) and detect objective, skeptical, persuasive, or ironic tone (verbal vs. situational irony)",
+          "Draw valid logical inferences by combining explicit textual clues with sound reasoning without over-extrapolating"
+        ],
+        "checkpoint": "Review Phase 2 Section 2 Deduction Ladder SVG and solve MCQs 13–20 of Phase 2."
+      },
+      {
+        "week": 6,
+        "title": "Visual Data Interpretation, Cause-Effect, Classification & Cloze",
+        "lectureRange": "Lectures 18–22",
+        "phaseId": 2,
+        "goals": [
+          "Interpret tables, bar/line charts, and process flowcharts accurately in comprehension tasks",
+          "Recognize classification criteria and cause-and-effect connective chains in expository prose",
+          "Solve cloze passages using both local grammatical fit and global discourse context"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 subjective analyses of Phase 2; run a Lectures 1–22 Midterm comprehension check."
+      },
+      {
+        "week": 7,
+        "title": "Sentence Architecture: Clauses, Sentence Types & Structural Errors",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 3,
+        "goals": [
+          "Distinguish Independent Clauses (IC) from Dependent Clauses (DC) and phrases lacking a finite subject-verb core",
+          "Construct Simple, Compound, Complex, and Compound-Complex sentences using coordinating (FANBOYS) and subordinating conjunctions",
+          "Diagnose and repair sentence fragments, fused run-on sentences, and comma splices using three standard correction methods"
+        ],
+        "checkpoint": "Review Phase 3 Section 1 Clause & Repair Bench SVG and solve MCQs 1–13 of Phase 3."
+      },
+      {
+        "week": 8,
+        "title": "Subject-Verb Agreement, Modifiers, Punctuation & Midterm Consolidation",
+        "lectureRange": "Lectures 26–29",
+        "phaseId": 3,
+        "goals": [
+          "Resolve Subject-Verb Agreement (SVA) traps across intervening prepositional phrases, singular indefinite pronouns, compound subjects, and collective nouns",
+          "Ensure clear pronoun-antecedent agreement and eliminate misplaced, single-word (only/almost/nearly), and dangling modifiers",
+          "Apply core comma rules, apostrophe possession/contraction rules, parallelism, and word-choice precision (avoiding clichés and homonym confusion)"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 subjective sentence-repair exercises of Phase 3 plus a timed Midterm mock drill."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination (Weeks 9–16 · Phases 4–5 · Paragraphs, Essays, Précis & Grammar Mastery)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Paragraph Anatomy: Topic Sentence, Support & Concluding Line",
+        "lectureRange": "Lectures 30–31",
+        "phaseId": 4,
+        "goals": [
+          "Draft focused topic sentences containing both a clear subject and a controlling idea",
+          "Develop concrete supporting sentences (reasons, examples, evidence) that directly prove the topic sentence",
+          "Close paragraphs cleanly with concluding sentences that reinforce or synthesize the point without introducing unrelated claims"
+        ],
+        "checkpoint": "Review Phase 4 Section 1 Paragraph Blueprint SVG and solve MCQs 1–8 of Phase 4."
+      },
+      {
+        "week": 10,
+        "title": "Paragraph Unity, Coherence & Transitional Connective Signals",
+        "lectureRange": "Lecture 32",
+        "phaseId": 4,
+        "goals": [
+          "Audit paragraphs for strict unity by removing off-topic or tangent sentences",
+          "Achieve smooth coherence through logical ordering, pronoun chains, and intentional keyword repetition",
+          "Select precise transitional signals across six functions: addition, contrast, cause/effect, sequence, illustration, and summary"
+        ],
+        "checkpoint": "Solve MCQs 9–16 of Phase 4 and complete a 5-mark paragraph unity diagnostic."
+      },
+      {
+        "week": 11,
+        "title": "Writing Process & Academic Essay Structure (Intro, Body, Conclusion)",
+        "lectureRange": "Lectures 33–36",
+        "phaseId": 4,
+        "goals": [
+          "Apply the five-stage writing process: pre-writing (brainstorming, clustering, freewriting), outlining, drafting, revising, and proofreading",
+          "Craft funnel introductions ending in an arguable thesis statement and build multi-paragraph body sections with counterargument handling",
+          "Apply the four note-making principles (clear identification, flexible arrangement, wide margins for comments, abbreviation system) and alphanumeric outlining"
+        ],
+        "checkpoint": "Review Phase 4 Section 2 Essay Architecture SVG and solve MCQs 17–21 of Phase 4."
+      },
+      {
+        "week": 12,
+        "title": "Organizational Patterns of Academic Texts",
+        "lectureRange": "Lectures 37–39",
+        "phaseId": 4,
+        "goals": [
+          "Organize sequential processes and narratives using Linear (chronological) and Cyclic patterns",
+          "Structure analytical essays using Cause-and-Effect and Compare-and-Contrast frameworks",
+          "Present physical descriptions via Spatial order and group complex concepts through logical Classification"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 4."
+      },
+      {
+        "week": 13,
+        "title": "Paraphrasing & Précis / Summary Writing Compression Rules",
+        "lectureRange": "Lectures 40–41",
+        "phaseId": 5,
+        "goals": [
+          "Paraphrase source passages accurately by transforming both vocabulary and sentence structure while keeping original meaning and length",
+          "Execute the four-stage précis pipeline to condense a passage to roughly one-third (1/3) of its original word count",
+          "Enforce strict précis conventions: third-person indirect speech, past tense reporting, zero personal commentary, and a concise title"
+        ],
+        "checkpoint": "Review Phase 5 Section 1 Précis Pipeline SVG and solve MCQs 1–10 of Phase 5."
+      },
+      {
+        "week": 14,
+        "title": "Verb Tense-Aspect Matrix & Active vs. Passive Voice Transformations",
+        "lectureRange": "Lecture 42",
+        "phaseId": 5,
+        "goals": [
+          "Select accurately among all 12 English verb tense-aspect combinations (Simple, Continuous, Perfect, Perfect Continuous across Past, Present, Future)",
+          "Maintain sequence-of-tenses consistency and recognize irregular verb principal parts and gerund vs. infinitive forms",
+          "Convert sentences cleanly between Active Voice (doer-focused) and Passive Voice (receiver-focused) across tenses and modals"
+        ],
+        "checkpoint": "Review Phase 5 Section 2 Tense & Voice Matrix SVG and solve MCQs 11–18 of Phase 5."
+      },
+      {
+        "week": 15,
+        "title": "Word Order (Adverbs), Articles (a/an/the) & Language Functions",
+        "lectureRange": "Lectures 43–45",
+        "phaseId": 5,
+        "goals": [
+          "Position adverbs of manner, place, time, and frequency accurately (MPT order and mid-position rules before main verbs / after 'be')",
+          "Apply definite ('the'), indefinite ('a'/'an' by initial phonetic sound), and zero-article rules reliably",
+          "Match communicative language functions (requesting, defining, classifying, hypothesizing, contrasting) to formal grammatical forms"
+        ],
+        "checkpoint": "Solve MCQs 19–25 and all 6 subjective exercises of Phase 5."
+      },
+      {
+        "week": 16,
+        "title": "Full-Term Revision, Cloze Editing & Final Examination Drill",
+        "lectureRange": "Lectures 1–45 Review",
+        "phaseId": 5,
+        "goals": [
+          "Integrate reading comprehension, grammar editing, essay organization, précis compression, and voice transformations in timed drills",
+          "Audit common high-frequency exam traps: comma splices, dangling modifiers, indefinite pronoun agreement, and précis word-count overruns",
+          "Complete full Final Term mock assessment across Phases 4 and 5"
+        ],
+        "checkpoint": "Verify mastery of all 125 MCQs and 30 structured subjective answers across Phases 1–5."
+      }
+    ]
+  }
+}

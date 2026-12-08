@@ -1,0 +1,204 @@
+{
+  "midterm": {
+    "label": "Midterm Examination (Weeks 1–8 · Phases 1–3 · Foundations, Business Messages, Reports & Proposals)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Introduction, Oral Communication & Reader-Centered Writing",
+        "lectureRange": "Lectures 1–3",
+        "phaseId": 1,
+        "goals": [
+          "Contrast written business/technical communication with oral communication and four speech delivery modes (extemporaneous, impromptu, memorization, manuscript reading)",
+          "Apply the reader-centered writing workflow to résumés and job application letters",
+          "Distinguish functional vs. chronological résumés and solicited vs. unsolicited application letters"
+        ],
+        "checkpoint": "Review Phase 1 Section 1 Audience Routing SVG and solve MCQs 1–8 of Phase 1."
+      },
+      {
+        "week": 2,
+        "title": "Audience Analysis, Defining Objectives & Appropriateness",
+        "lectureRange": "Lectures 4–6",
+        "phaseId": 1,
+        "goals": [
+          "Classify Primary, Secondary, Gatekeeper, and Phantom readers plus General Experts vs. Specific Experts",
+          "Separate explicit document purposes (inform, instruct, persuade, enact) from implicit purposes (trust, credibility, documentation)",
+          "Adapt technical depth, tone, and structure across the 2x2 Expertise-by-Attitude Matrix"
+        ],
+        "checkpoint": "Solve MCQs 9–15 of Phase 1 and draft a 2-audience adaptation outline."
+      },
+      {
+        "week": 3,
+        "title": "Accuracy, Clarity, Coherence & The Seven C's of Effective Communication",
+        "lectureRange": "Lectures 7–11",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish Document, Stylistic, and Technical Accuracy alongside Structural, Stylistic, and Contextual Clarity",
+          "Apply all Seven C's: Completeness, Conciseness, Consideration (You-Attitude), Concreteness, Clarity, Courtesy, and Correctness",
+          "Eliminate trite expressions, sexist/biased phrasing, abstract adjectives, and wordy prepositional fillers"
+        ],
+        "checkpoint": "Review Phase 1 Section 2 Seven C's SVG; complete all 23 MCQs and 6 Subjectives of Phase 1."
+      },
+      {
+        "week": 4,
+        "title": "Three-Step Message Process: Planning, Composing & Revising",
+        "lectureRange": "Lectures 12–14",
+        "phaseId": 2,
+        "goals": [
+          "Allocate writing time cleanly across Step 1 Planning (50%), Step 2 Composing (25%), and Step 3 Revising (25%)",
+          "Choose between Direct (Deductive) and Indirect (Inductive) organization based on predicted audience reaction",
+          "Edit drafts for conciseness, parallel rhythm, readability, and mechanical proofreading"
+        ],
+        "checkpoint": "Review Phase 2 Section 1 Three-Step Workflow SVG and solve MCQs 1–8 of Phase 2."
+      },
+      {
+        "week": 5,
+        "title": "Memorandums, Meeting Documents, Business Letters & Direct Requests",
+        "lectureRange": "Lectures 15–19",
+        "phaseId": 2,
+        "goals": [
+          "Format internal Memorandums (TO, FROM, DATE, SUBJECT) and distinguish informational vs. action-oriented meeting minutes",
+          "Contrast Full-Block, Modified-Block, and Semi-Block letter formats plus Open vs. Mixed punctuation",
+          "Write Direct Requests, Routine Inquiries, Order Confirmations, and Goodwill Messages using the 3-part direct plan"
+        ],
+        "checkpoint": "Solve MCQs 9–16 of Phase 2 and practice a Direct Adjustment Letter rewrite."
+      },
+      {
+        "week": 6,
+        "title": "Bad-News Buffer Strategy & Persuasive AIDA Messages",
+        "lectureRange": "Lectures 20–21",
+        "phaseId": 2,
+        "goals": [
+          "Construct the four-layer Indirect Bad-News Buffer Sandwich: Neutral Buffer, Objective Reasons, De-emphasized Refusal, and Courteous Close",
+          "Avoid harsh phrasing, blaming the reader, or hiding behind 'company policy'",
+          "Apply the four-stage Attention, Interest, Desire, Action (AIDA) blueprint to persuasive requests and sales letters"
+        ],
+        "checkpoint": "Review Phase 2 Section 2 Buffer vs. AIDA SVG; complete all 23 MCQs and 6 Subjectives of Phase 2."
+      },
+      {
+        "week": 7,
+        "title": "Short Reports, Long Formal Reports, Feasibility & Empirical Reports",
+        "lectureRange": "Lectures 22–28",
+        "phaseId": 3,
+        "goals": [
+          "Structure informal Short Reports (memo/letter format) vs. Long Formal Reports (Front Matter in Roman numerals, Body in Arabic numerals, Back Matter)",
+          "Explain the purpose and ordering of Letter of Transmittal, Table of Contents (TOC), Executive Summary, and Appendices",
+          "Distinguish General Reports, Empirical Research Reports (Introduction, Methods, Results, Discussion), Feasibility Reports, and Progress Reports"
+        ],
+        "checkpoint": "Review Phase 3 Section 1 Formal Report Anatomy SVG and solve MCQs 1–13 of Phase 3."
+      },
+      {
+        "week": 8,
+        "title": "Technical Proposals (RFP/RFQ), User Instructions & Midterm Consolidation",
+        "lectureRange": "Lectures 29–30",
+        "phaseId": 3,
+        "goals": [
+          "Differentiate Solicited vs. Unsolicited and Internal vs. External proposals, including Request for Proposal (RFP) and Request for Quotation (RFQ) workflows",
+          "Design Technical User Instructions using imperative action verbs, numbered sequential steps, and bulleted non-sequential tools",
+          "Apply the four-tier American National Standards Institute (ANSI) / International Organization for Standardization (ISO) hazard hierarchy: Note, Caution, Warning, Danger"
+        ],
+        "checkpoint": "Review Phase 3 Section 2 Proposal & Hazard SVG; complete all 23 MCQs and 6 Subjectives of Phase 3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination (Weeks 9–16 · Phases 4–5 · Visual Aids, Specifications, Language Review & Oral Delivery)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Using Visual Aids & Selecting Among Twelve Technical Visual Types",
+        "lectureRange": "Lectures 31–32",
+        "phaseId": 4,
+        "goals": [
+          "Match data goals to the right graphic among the 12 visual aid types: tables, bar charts, pictographs, line graphs, pie charts, organization charts, flowcharts, schedules/Gantt charts, diagrams, drawings, photographs, and maps",
+          "Integrate visuals ethically with figure numbers, descriptive captions, source lines, and zero scale distortion",
+          "Place exact multi-variable figures in Tables while reserving Line Graphs for trends and Pie Charts for 100% part-to-whole shares"
+        ],
+        "checkpoint": "Review Phase 4 Section 1 Visual Aid Decision Matrix SVG and solve MCQs 1–10 of Phase 4."
+      },
+      {
+        "week": 10,
+        "title": "Writing Technical Specifications & Analysis Reports",
+        "lectureRange": "Lecture 33",
+        "phaseId": 4,
+        "goals": [
+          "Draft unambiguous technical specifications covering design tolerances, materials, testing methods, and performance criteria",
+          "Structure analytical and recommendation reports using weighted evaluation criteria and verifiable metrics",
+          "Separate objective test findings from interpretive engineering recommendations"
+        ],
+        "checkpoint": "Solve MCQs 11–16 of Phase 4 and complete a specification clarity diagnostic."
+      },
+      {
+        "week": 11,
+        "title": "Eliminating Common Writing Problems & Paragraph Engineering",
+        "lectureRange": "Lectures 34–35",
+        "phaseId": 4,
+        "goals": [
+          "Eliminate nominalizations (buried verbs like 'conduct an investigation of'), stacked noun strings, wordy phrases, and unclear pronoun antecedents",
+          "Audit paragraphs for unity, topic sentence focus, and logical coherence patterns (spatial, chronological, cause-effect)",
+          "Maintain consistent tone and active voice default while reserving passive voice for unknown or irrelevant actors"
+        ],
+        "checkpoint": "Review Phase 4 Section 2 Mechanics Checklist SVG and solve MCQs 17–19 of Phase 4."
+      },
+      {
+        "week": 12,
+        "title": "Language Review: Sentences, Parallelism, Modifiers, Punctuation & Mechanics",
+        "lectureRange": "Lectures 36–40",
+        "phaseId": 4,
+        "goals": [
+          "Repair sentence fragments, fused run-on sentences, comma splices, non-parallel lists, and dangling/misplaced modifiers",
+          "Apply punctuation rules cleanly: commas in compound/complex sentences, semicolons before conjunctive adverbs, colons after complete clauses, and apostrophes for possession",
+          "Enforce technical mechanics: abbreviations, hyphenated compound modifiers, capitalization, and numerals vs. spelled-out numbers"
+        ],
+        "checkpoint": "Complete all 23 MCQs and 6 editing Subjectives of Phase 4."
+      },
+      {
+        "week": 13,
+        "title": "Active Listening Barriers & Workplace Listening Discipline",
+        "lectureRange": "Lecture 41 (Part 1)",
+        "phaseId": 5,
+        "goals": [
+          "Trace the five stages of listening: Receiving, Interpreting/Decoding, Remembering/Retaining, Evaluating, and Responding",
+          "Diagnose and overcome common listening barriers: prejudgment, selective listening, egocentrism, defensive distraction, and physical noise",
+          "Contrast content listening, critical listening, and emphatic listening in workplace scenarios"
+        ],
+        "checkpoint": "Review Phase 5 Section 1 Listening & Meeting SVG and solve MCQs 1–8 of Phase 5."
+      },
+      {
+        "week": 14,
+        "title": "Planning & Conducting Interviews, Meeting Agendas & Minutes",
+        "lectureRange": "Lectures 41 (Part 2)–42",
+        "phaseId": 5,
+        "goals": [
+          "Select structured, unstructured, stress, and panel interview formats and sequence open-ended, closed-ended, and probing questions",
+          "Apply legal/ethical interviewing boundaries (avoiding discriminatory personal questions)",
+          "Prepare time-boxed Meeting Agendas in advance and write objective, action-item-driven Meeting Minutes afterward"
+        ],
+        "checkpoint": "Solve MCQs 9–16 of Phase 5 and draft an action-oriented meeting agenda and minutes excerpt."
+      },
+      {
+        "week": 15,
+        "title": "Speeches, Oral Presentations & Visual Slide Design",
+        "lectureRange": "Lectures 43–44",
+        "phaseId": 5,
+        "goals": [
+          "Build a 5-stage Oral Presentation Arc: Opening Hook (10%), 3-Point Structured Body (75%), Visual Slide Design (Rule of 6), Q&A Protocol, and Memorable Close (15%)",
+          "Choose the right delivery mode (extemporaneous default vs. manuscript, memorized, or impromptu) and manage stage anxiety",
+          "Project vocal variety, steady pacing (~130 Words Per Minute), open posture, and inclusive eye contact while handling hostile or off-topic Q&A professionally"
+        ],
+        "checkpoint": "Review Phase 5 Section 2 Presentation Arc SVG and solve MCQs 17–21 of Phase 5."
+      },
+      {
+        "week": 16,
+        "title": "Written Communication Review & Final Term Examination Drill",
+        "lectureRange": "Lecture 45 & Full-Term Synthesis",
+        "phaseId": 5,
+        "goals": [
+          "Integrate Lecture 45 written communication review principles across proposals, reports, visual aids, and sentence mechanics",
+          "Audit high-frequency Final Exam traps: 12 visual aid selection rules, nominalization/modifier fixes, colon/semicolon punctuation, and Q&A/listening barriers",
+          "Complete a full timed Final Term mock check across Phases 4 and 5"
+        ],
+        "checkpoint": "Verify mastery of all 115 MCQs and 30 worked Subjectives across Phases 1–5."
+      }
+    ]
+  }
+}

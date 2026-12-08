@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201",
+  "handouts": [
+    {
+      "title": "VU Official CS201 Handouts (Lectures 1–45, Dr. Naveed A. Malik)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–13",
+      "title": "Compilation, Operators, Control Loops, Functions, Arrays & Pointers",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201"
+    },
+    {
+      "range": "Lectures 14–22",
+      "title": "C-Strings, File I/O, Structures, Bitwise Ops, Macros & Dynamic Memory",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201"
+    },
+    {
+      "range": "Lectures 23–36",
+      "title": "C++ Classes, References, Friends, Object Arrays & Stream Formatting",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201"
+    },
+    {
+      "range": "Lectures 37–45",
+      "title": "Custom Manipulators, Copy Constructor, Deep operator= & Generic Templates",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201"
+    }
+  ],
+  "pastPapersNote": "Aligned with Dr. Naveed A. Malik official CS201 Introduction to Programming syllabus (Deitel C++ How to Program foundation)."
+}

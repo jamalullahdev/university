@@ -1,0 +1,272 @@
+[
+  {
+    "term": "Database Management System (DBMS)",
+    "abbr": "DBMS",
+    "definition": "Centralized software managing schema, data retrieval, concurrency, integrity constraints, and recovery.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "American National Standards Institute SPARC (ANSI-SPARC)",
+    "abbr": "ANSI-SPARC",
+    "definition": "Three-level architecture dividing External Views, Conceptual Schema, and Internal Physical storage.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Logical & Physical Data Independence (Data Independence)",
+    "definition": "Ability to alter lower schema tiers without forcing changes to upper schema definitions or queries.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Database Blueprint Definition (Schema (Intension))",
+    "definition": "Structural definition of tables, types, and constraints established at design time.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Database State Snapshot (Instance (Extension))",
+    "definition": "Actual collection of row tuples stored in tables at one specific point in time.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Entity-Relationship Model (ER)",
+    "abbr": "ER",
+    "definition": "Conceptual diagram representing Strong/Weak Entities, Attributes, and Relationships.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Extended Entity-Relationship Model (EER)",
+    "abbr": "EER",
+    "definition": "Enhanced ER incorporating Specialization/Generalization supertypes, subtypes, and Disjoint/Total rules.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Existentially Dependent Entity (Weak Entity)",
+    "abbr": "Weak Entity",
+    "definition": "Entity lacking its own complete PK, identified via Owner PK plus dashed Partial Key.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Unique Attribute Superset (Superkey)",
+    "abbr": "Superkey",
+    "definition": "Any combination of one or more columns uniquely distinguishing every row in a relation.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Candidate Key (CK)",
+    "abbr": "CK",
+    "definition": "Minimal Superkey from which no attribute can be dropped without breaking uniqueness.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Primary Key (PK)",
+    "abbr": "PK",
+    "definition": "Single Candidate Key selected to uniquely identify every tuple; strictly non-null.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Foreign Key (FK)",
+    "abbr": "FK",
+    "definition": "Column(s) referencing a Primary Key in a parent relation to preserve Referential Integrity.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Non-Null Primary Key Rule (Entity Integrity)",
+    "definition": "Relational constraint forbidding any Primary Key attribute from holding NULL.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Valid Foreign Key Rule (Referential Integrity)",
+    "definition": "Constraint requiring every non-null Foreign Key to match an existing parent Primary Key tuple.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Relation Attribute Count (Degree)",
+    "abbr": "Degree",
+    "definition": "Total number of columns defined inside a relation schema.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Tuple Row Count / Mapping Ratio (Cardinality)",
+    "abbr": "Cardinality",
+    "definition": "Count of rows in a table or 1:1 / 1:N / M:N relationship link ratio.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Duplicate-Free Equijoin (Natural Join)",
+    "abbr": "Natural Join",
+    "definition": "Join automatically equating identically named columns and projecting out the duplicate column.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Universal Quantifier Operator (÷) (Relational Division)",
+    "definition": "Returns tuples from R associated with ALL tuples present in divisor relation S.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Functional Dependency (FD)",
+    "abbr": "FD",
+    "definition": "Constraint X -> Y stating equal X determinant values always yield identical Y values.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Attribute Closure (X+)",
+    "abbr": "X+",
+    "definition": "Complete transitive closure of attributes uniquely determined by set X under known FDs.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "First Normal Form (1NF)",
+    "abbr": "1NF",
+    "definition": "Tabular rule requiring every attribute value to be single/atomic with zero repeating groups.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Second Normal Form (2NF)",
+    "abbr": "2NF",
+    "definition": "1NF table with zero Partial Dependencies on strict subsets of any composite Candidate Key.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Third Normal Form (3NF)",
+    "abbr": "3NF",
+    "definition": "2NF table removing Transitive Dependencies between non-prime attributes.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Boyce-Codd Normal Form (BCNF)",
+    "abbr": "BCNF",
+    "definition": "Strict normal form demanding EVERY non-trivial FD determinant X -> Y to be a Superkey.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Non-Additive Decomposition (Lossless Join)",
+    "definition": "Guarantee that joining split tables R1, R2 reconstructs exact original R rows with zero fake tuples.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Controlled Read Optimization (Denormalization)",
+    "definition": "Deliberately re-merging normalized tables or storing derived totals to accelerate read queries.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Structured Query Language (SQL)",
+    "abbr": "SQL",
+    "definition": "Standard relational language combining DDL, DML, DCL, and TCL statements.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Data Definition Language (DDL)",
+    "abbr": "DDL",
+    "definition": "SQL schema management statements: CREATE, ALTER, DROP, and TRUNCATE.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Data Manipulation Language (DML)",
+    "abbr": "DML",
+    "definition": "SQL row querying and editing statements: SELECT, INSERT, UPDATE, and DELETE.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Post-Grouping Filter Clause (HAVING)",
+    "abbr": "HAVING",
+    "definition": "Filters grouped buckets after GROUP BY using aggregate functions like COUNT or AVG.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Virtual Named Query Table (View)",
+    "abbr": "View",
+    "definition": "Stored SQL SELECT definition exposing restricted rows/columns without duplicating storage.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Blocking Factor (bfr)",
+    "abbr": "bfr",
+    "definition": "Integer floor(BlockSize / RecordSize) giving whole records packed inside one disk block.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Block-Level vs Record-Level Index (Sparse vs Dense Index)",
+    "definition": "Sparse indexes keep 1 entry per disk block (sorted files); Dense keeps 1 entry per record.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Balanced Plus Search Tree (B+ Tree)",
+    "abbr": "B+ Tree",
+    "definition": "Multi-way index tree linking all record pointers sequentially across bottom Leaf nodes.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Atomicity, Consistency, Isolation, Durability (ACID)",
+    "abbr": "ACID",
+    "definition": "Four foundational transaction properties protecting multi-user databases from partial failures.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Write-Ahead Logging (WAL)",
+    "abbr": "WAL",
+    "definition": "Protocol flushing log Undo/Redo records to disk strictly before modified RAM pages hit disk.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Two-Phase Locking (2PL)",
+    "abbr": "2PL",
+    "definition": "Concurrency rule acquiring all locks during Growing Phase before releasing any in Shrinking Phase.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Conflict Serialization Directed Graph (Precedence Graph)",
+    "definition": "Directed cycle test drawing edges T_i -> T_j across conflicting Read/Write operations on shared items.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Uncommitted Read Anomaly (Dirty Read)",
+    "abbr": "Dirty Read",
+    "definition": "Transaction reading modified data written by another uncommitted transaction that may later roll back.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Transaction Processing vs Analytical Processing (OLTP vs OLAP)",
+    "abbr": "OLTP vs OLAP",
+    "definition": "OLTP handles rapid normalized row updates; OLAP runs complex read-heavy historical aggregations.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

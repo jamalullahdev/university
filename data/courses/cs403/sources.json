@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403",
+  "handouts": [
+    {
+      "title": "VU Official CS403 Handouts (Lectures 1–36, Dr. Nayyer Masood)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–11",
+      "title": "ANSI-SPARC 3-Level Architecture, Data Independence & ER/EER Modeling",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403"
+    },
+    {
+      "range": "Lectures 12–20",
+      "title": "Relational Mapping, Relational Algebra Joins & 1NF–BCNF Normalization",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403"
+    },
+    {
+      "range": "Lectures 21–27 & 32",
+      "title": "SQL DDL/DML, Filtering, Aggregation, Correlated Subqueries & Views",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403"
+    },
+    {
+      "range": "Lectures 28–36",
+      "title": "Blocking Factor, Hashing, B+ Tree Indexes, ACID, 2PL Locking & WAL Recovery",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403"
+    }
+  ],
+  "pastPapersNote": "Aligned with Dr. Nayyer Masood CS403 syllabus covering ER/EER, Relational Algebra, BCNF proofs, SQL NULL traps, B+ fanout, Precedence Graphs, and WAL Undo/Redo traces."
+}

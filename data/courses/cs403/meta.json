@@ -1,0 +1,25 @@
+{
+  "code": "CS403",
+  "title": "Database Management Systems",
+  "shortTitle": "Database Systems",
+  "track": "prog",
+  "credits": 3,
+  "instructor": "Dr. Nayyer Masood (Ph.D Computer Science, Bradford University, UK)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS403",
+  "overview": "Complete Virtual University CS403 Database Management Systems curriculum spanning Lectures 1–36: ANSI-SPARC 3-level architecture, ER/EER modeling, Relational Algebra & Join families, Functional Dependencies & 1NF-BCNF normalization, SQL DDL/DML/Views, B+ Trees, Hashing, ACID transactions, Strict 2PL locking, and WAL recovery.",
+  "midtermLectures": "Lectures 1–20 (Weeks 1–8)",
+  "finalLectures": "Lectures 21–36 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "A Database Administrator converts a sequential disk file into a B+ Tree indexed file without altering table schemas or SQL queries. Which ANSI-SPARC property shields the logical schema?",
+    "o": [
+      "Logical Data Independence",
+      "Physical Data Independence",
+      "Referential Integrity Cascade",
+      "Boyce-Codd Closure"
+    ],
+    "a": 1,
+    "e": "Physical Data Independence protects Conceptual schemas and External user queries from changes to Internal physical storage or indexes.",
+    "term": "midterm",
+    "topic": "ANSI-SPARC Architecture"
+  }
+}

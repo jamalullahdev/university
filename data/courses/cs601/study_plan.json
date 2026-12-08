@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Communication Systems, Topologies & OSI vs TCP/IP Layering",
+        "lectureRange": "Modules 1–28",
+        "phaseId": 1,
+        "goals": [
+          "Compare Simplex, Half-Duplex, Full-Duplex flows and Mesh link count `n(n-1)/2`.",
+          "Trace Encapsulation/Decapsulation across 7-layer OSI and 5-layer TCP/IP suites."
+        ],
+        "checkpoint": "Map Protocols and Headers cleanly onto Physical, Data-Link, Network, Transport, Application."
+      },
+      {
+        "week": 2,
+        "title": "Analog/Digital Signals, Impairment, Nyquist & Shannon Capacity",
+        "lectureRange": "Modules 29–52",
+        "phaseId": 1,
+        "goals": [
+          "Compute Period `T = 1/f`, Bandwidth, Latency, and Bandwidth-Delay Product (BDP).",
+          "Apply noiseless Nyquist `2B log_2(L)` vs noisy Shannon `B log_2(1 + SNR)` limits."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and Nyquist/Shannon/Latency numericals."
+      },
+      {
+        "week": 3,
+        "title": "Line Coding (NRZ, Manchester, AMI), Block Coding & Scrambling",
+        "lectureRange": "Modules 53–72",
+        "phaseId": 2,
+        "goals": [
+          "Spot DC component & synchronization loss in Unipolar/NRZ-L and fix via Manchester/AMI.",
+          "Trace `4B/5B` redundancy and `B8ZS` vs `HDB3` long-zero scrambling violations."
+        ],
+        "checkpoint": "Decode a `B8ZS` and `HDB3` bipolar violation pulse train without errors."
+      },
+      {
+        "week": 4,
+        "title": "Pulse Code Modulation (PCM), Sampling & Transmission Modes",
+        "lectureRange": "Modules 73–86",
+        "phaseId": 2,
+        "goals": [
+          "Apply Nyquist Sampling (`f_s >= 2 * f_max`), Quantization `SNR_dB = 6.02n + 1.76`, and Bitrate.",
+          "Contrast Parallel vs Asynchronous/Synchronous Serial transmission."
+        ],
+        "checkpoint": "Complete Phase 2 25-MCQ drill and PCM/Scrambling worked problems."
+      },
+      {
+        "week": 5,
+        "title": "Digital-to-Analog (ASK/FSK/PSK/QAM) & Analog Modulation",
+        "lectureRange": "Modules 87–98",
+        "phaseId": 3,
+        "goals": [
+          "Calculate Baud Rate `S = N / r` vs Bit Rate `N` for `QPSK` (`r=2`) and `16-QAM` (`r=4`).",
+          "Contrast AM, FM, and PM carrier bandwidth requirements."
+        ],
+        "checkpoint": "Solve a 64-QAM baud rate problem given a 24 kbps stream (`r = 6 -> 4000 baud`)."
+      },
+      {
+        "week": 6,
+        "title": "Multiplexing (FDM, WDM, TDM), Spread Spectrum, Media & Switching",
+        "lectureRange": "Modules 99–115",
+        "phaseId": 3,
+        "goals": [
+          "Contrast FDM/WDM frequency/light bands vs Synchronous & Statistical TDM time slots.",
+          "Compare FHSS/DSSS security, Twisted-Pair vs Fiber optics, and Circuit vs Packet Switching."
+        ],
+        "checkpoint": "Complete Phase 3 25-MCQ drill and Modulation/Multiplexing numericals."
+      },
+      {
+        "week": 7,
+        "title": "Midterm Consolidation: Physical Signals through Multiplexing",
+        "lectureRange": "Midterm Synthesis",
+        "phaseId": 3,
+        "goals": [
+          "Review every formula across Nyquist/Shannon, PCM bitrate, QAM baud, and TDM framing.",
+          "Verify all acronym expansions (`NRZ`, `AMI`, `PCM`, `QAM`, `FDM`, `TDM`, `WDM`)."
+        ],
+        "checkpoint": "Score >= 85% across Midterm Phases 1–3."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Simulation & Timed Portal Assessment",
+        "lectureRange": "Midterm Exam Review",
+        "phaseId": 3,
+        "goals": [
+          "Run timed Midterm Exam Portal tests in both Topic Sequence and Random modes.",
+          "Confirm readiness across Phases 1–3."
+        ],
+        "checkpoint": "Phases 1–3 ticked complete."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "ARP Resolution, Error Types, Hamming Distance, CRC & Checksum",
+        "lectureRange": "Modules 116–142",
+        "phaseId": 4,
+        "goals": [
+          "Trace ARP broadcast Request -> unicast Reply resolving IPv4 into 48-bit MAC.",
+          "Apply Hamming Distance (`s+1` detect, `2t+1` correct), CRC polynomial division, and Checksum."
+        ],
+        "checkpoint": "Execute exact binary CRC remainder division and syndrome check cleanly."
+      },
+      {
+        "week": 10,
+        "title": "Data Link Control (DLC) Framing, Flow & ARQ Error Protocols",
+        "lectureRange": "Modules 143–168",
+        "phaseId": 4,
+        "goals": [
+          "Perform Byte Stuffing (`ESC`) and Bit Stuffing (`01111110` flag after five 1s -> insert 0).",
+          "Contrast Stop-and-Wait, Go-Back-N (`W <= 2^m - 1`), and Selective Repeat (`W <= 2^(m-1)`)."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and CRC/ARQ worked calculations."
+      },
+      {
+        "week": 11,
+        "title": "MAC Sublayer: ALOHA, CSMA/CD, CSMA/CA, Token & CDMA",
+        "lectureRange": "Modules 169–190",
+        "phaseId": 5,
+        "goals": [
+          "Contrast Pure ALOHA (`18.4%`), Slotted ALOHA (`36.8%`), CSMA/CD backoff & min frame size.",
+          "Verify CDMA orthogonal chip multiplication decoding (`dot product / N`) cleanly."
+        ],
+        "checkpoint": "Compute minimum Ethernet frame size from Propagation Delay and Bandwidth."
+      },
+      {
+        "week": 12,
+        "title": "Ethernet Evolution, Bridges/STP, SONET, ATM & IEEE 802.11",
+        "lectureRange": "Modules 191–210",
+        "phaseId": 5,
+        "goals": [
+          "Trace Switched Ethernet speeds, Spanning Tree Protocol (STP) loop blocking, and SONET STS-1.",
+          "Explain why ATM splits frames into fixed 53-byte cells (`5B header + 48B payload`)."
+        ],
+        "checkpoint": "Distinguish IEEE 802.11 Hidden vs Exposed terminal scenarios."
+      },
+      {
+        "week": 13,
+        "title": "Modern Broadband Access Technologies (DSL, Cable, FTTC / FTTH)",
+        "lectureRange": "Modules 211–220",
+        "phaseId": 5,
+        "goals": [
+          "Compare Asymmetric DSL twisted-pair bands against Cable HFC and Fiber-to-the-Curb (FTTC).",
+          "Review complete Final Phase 5 question bank."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ drill and MAC/SONET/ATM/WLAN worked answers."
+      },
+      {
+        "week": 14,
+        "title": "Final Consolidation: Error Detection, ARQ & MAC Protocols",
+        "lectureRange": "Final Synthesis",
+        "phaseId": 5,
+        "goals": [
+          "Master Go-Back-N vs Selective Repeat window limits and Ethernet minimum frame length.",
+          "Verify all Phase 4–5 acronyms (`ARP`, `CRC`, `DLC`, `ARQ`, `MAC`, `SONET`, `ATM`, `FTTC`)."
+        ],
+        "checkpoint": "Score >= 85% across Final Phases 4–5."
+      },
+      {
+        "week": 15,
+        "title": "Full-Term Exam Portal Drills (Topic Sequence vs Random)",
+        "lectureRange": "Modules 1–220 Review",
+        "phaseId": 5,
+        "goals": [
+          "Run timed Exam Portal drills using the continuous `1–50 min` slider.",
+          "Review weak areas across CRC modulo-2 math and Line Coding pulse diagrams."
+        ],
+        "checkpoint": "All 5 phases reviewed."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Readiness Sign-off",
+        "lectureRange": "Course Mastery Complete",
+        "phaseId": 5,
+        "goals": [
+          "Confirm zero gaps across all 30 worked numericals/subjectives.",
+          "Mark Phase 5 complete."
+        ],
+        "checkpoint": "100% Phases 1–5 ticked complete."
+      }
+    ]
+  }
+}

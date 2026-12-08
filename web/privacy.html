@@ -5,33 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="VU PrepHub Privacy Policy — how we protect your email account, study progress, and session security." />
   <link rel="canonical" href="https://vu-prephub.web.app/privacy" />
-  <title>VU PrepHub — Privacy Policy</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>Privacy Policy — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <div id="lpHeaderHost"></div>
-
-  <main class="lp-page-wrap narrow">
-    <section class="lp-card lp-prose">
-      <div class="lp-overline">Legal &amp; Compliance</div>
-      <h1 style="margin:6px 0 8px;">Privacy Policy</h1>
-      <p>Effective Date: December 2026</p>
-      <h3>1. Information We Collect</h3>
-      <p>We collect only the email address and display name you provide when creating a VU PrepHub account via Firebase Authentication, plus your selected course preferences and study progress stored locally in your browser.</p>
-      <h3>2. How We Use Your Data</h3>
-      <p>Your email is used strictly for account authentication, email verification, password recovery, and single-session security enforcement. We never sell or rent student data to third parties.</p>
-      <h3>3. Security &amp; Session Protection</h3>
-      <p>Authentication is secured by Google Firebase Authentication over HTTPS with single-session enforcement and strict security headers.</p>
-      <h3>4. Your Rights &amp; Account Deletion</h3>
-      <p>You may permanently delete your account and associated authentication record anytime via our <a href="/account-deletion">Account Deletion</a> page.</p>
-    </section>
+  <div data-chrome="header"></div>
+  <main class="vp-section">
+    <div class="vp-container">
+      <article class="vp-panel vp-glass" style="max-width:780px;margin:0 auto;">
+        <span class="vp-badge">Legal &amp; Compliance</span>
+        <h1 style="font-size:2rem;margin:10px 0 6px;">Privacy Policy</h1>
+        <p class="mono" style="font-size:0.82rem;color:var(--ink-muted);margin:0 0 20px;">Effective Date: December 2026</p>
+        <h3>1. Information We Collect</h3>
+        <p>We collect only the email address and display name you provide when creating a VU PrepHub account via Firebase Authentication, plus your selected course enrollments, order verification metadata, and study progress.</p>
+        <h3>2. How We Use Your Data</h3>
+        <p>Your email is used strictly for account authentication, email verification, password recovery, course access control, and single-device session enforcement. We never sell or rent student data to third parties.</p>
+        <h3>3. Payment &amp; Session Security</h3>
+        <p>Authentication is secured by Google Firebase Authentication over HTTPS. JazzCash MWALLET initiation and IPN verification execute strictly server-side; VU PrepHub never stores your MPIN or full CNIC.</p>
+        <h3>4. Your Rights &amp; Account Deletion</h3>
+        <p>You may permanently delete your authentication record anytime via our <a href="/account-deletion" style="color:var(--accent);text-decoration:underline;">Account Deletion</a> page.</p>
+      </article>
+    </div>
   </main>
-
-  <div id="lpFooterHost"></div>
-  <script src="/public-chrome.js?v=11"></script>
+  <div data-chrome="footer"></div>
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
 </body>
 </html>

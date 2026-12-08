@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304",
+  "handouts": [
+    {
+      "title": "VU Official CS304 Handouts (Lectures 1–31, Mr. Shafiq-ur-Rehman)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–9",
+      "title": "OOP Foundations, Abstraction, Generalization, Constructors, Deep Copy & Destructors",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304"
+    },
+    {
+      "range": "Lectures 10–19",
+      "title": "this/const/static, Composition vs Aggregation, Friends, Operator Overloading & Inheritance",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304"
+    },
+    {
+      "range": "Lectures 20–23",
+      "title": "Multiple Inheritance, Diamond Virtual Base, vtable Polymorphism & Abstract Classes",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304"
+    },
+    {
+      "range": "Lectures 24–31",
+      "title": "Generic Programming, Templates, STL Containers/Iterators/Algorithms & Exception Handling",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS304"
+    }
+  ],
+  "pastPapersNote": "Aligned cleanly with Mr. Shafiq-ur-Rehman official CS304 OOP syllabus covering Deep Copy, Rule of Three, Diamond Virtual Bases, vtable traces, Templates, STL Iterators, and C++ Exception Unwinding."
+}

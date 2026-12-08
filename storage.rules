@@ -1,12 +1,31 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /protected_pdfs/{courseCode}/{fileName} {
-      allow read: if request.auth != null
+    function isPlatformOwner() {
+      return request.auth != null
+        && (
+          request.auth.token.admin == true
+          || (
+            request.auth.token.email != null
+            && request.auth.token.email.lower().matches('^jamalullah830@.*')
+          )
+        );
+    }
+
+    function hasPaidCourse(courseCode) {
+      return request.auth != null
         && request.auth.token.email_verified == true
         && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
         && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.paymentStatus == 'paid'
+        && (
+          firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.expiresAt == null
+          || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.expiresAt > request.time
+        )
         && courseCode in firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.entitledCourses;
+    }
+
+    match /protected_pdfs/{courseCode}/{fileName} {
+      allow read: if isPlatformOwner() || hasPaidCourse(courseCode);
       allow write: if false;
     }
 

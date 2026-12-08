@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411",
+  "handouts": [
+    {
+      "title": "VU Official CS411 Handouts (Dr. Junaid Haroon Siddiqui — C#, WPF/XAML, Web & iOS)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Modules 1–11",
+      "title": "Event-Driven Programming, C# OOP, Interfaces, Delegates/Events, Attributes & XML/Files",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411"
+    },
+    {
+      "range": "Modules 12–23",
+      "title": "WPF & XAML, Logical/Visual Trees, Dependency/Attached Properties, Panels & Routed/Touch Events",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411"
+    },
+    {
+      "range": "Modules 24–36",
+      "title": "Commands, Resources, Data Binding, CollectionView, Threads, Tasks, async/await & Concurrent Collections",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411"
+    },
+    {
+      "range": "Modules 37–45",
+      "title": "HTML/CSS/JS, DOM/jQuery/AJAX, Objective-C, iOS CoreLocation, Touch Events & Blocks/GCD",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS411"
+    }
+  ],
+  "pastPapersNote": "Aligned completely with VU CS411 Visual Programming 45-module curriculum taught by Dr. Junaid Haroon Siddiqui."
+}

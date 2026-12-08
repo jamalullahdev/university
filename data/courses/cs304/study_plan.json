@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Object-Oriented Modeling, Abstraction & Encapsulation",
+        "lectureRange": "Lectures 1–5",
+        "phaseId": 1,
+        "goals": [
+          "Distinguish Object-Oriented Programming (OOP) messages and objects from procedural data-function separation.",
+          "Differentiate Abstraction, Information Hiding, Generalization (Is-a), and Specialization."
+        ],
+        "checkpoint": "Classify real-world domain links into Is-a, Has-a, and Uses-a cleanly."
+      },
+      {
+        "week": 2,
+        "title": "Classes, Objects, Constructors, Overloading & Destructors",
+        "lectureRange": "Lectures 6–9",
+        "phaseId": 1,
+        "goals": [
+          "Trace Default, Parameterized, and Copy Constructor invocation rules (`T b = a;` vs `b = a;`).",
+          "Prevent Shallow-Copy dangling pointers with Deep Copy constructors and clean `~Class()` destructors."
+        ],
+        "checkpoint": "Trace exact constructor/destructor call sequence across local scopes."
+      },
+      {
+        "week": 3,
+        "title": "`this` Pointer, `const` Correctness & `static` Class Members",
+        "lectureRange": "Lectures 10–12",
+        "phaseId": 2,
+        "goals": [
+          "Initialize `const` and reference members via Constructor Member Initialization Lists (`: x(v)`).",
+          "Contrast per-class `static` data/functions (no `this` pointer) against per-object instance state."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and Phase 2 member-qualifier rules."
+      },
+      {
+        "week": 4,
+        "title": "Dynamic Memory, Composition, Aggregation & `friend` Access",
+        "lectureRange": "Lectures 13–15",
+        "phaseId": 2,
+        "goals": [
+          "Match `new` / `delete` and `new[]` / `delete[]` cleanly without memory corruption.",
+          "Compare Composition (strong ownership lifecycle) vs Aggregation (weak shared pointer/reference) and `friend` asymmetry."
+        ],
+        "checkpoint": "Verify construction/destruction order in Composed sub-objects."
+      },
+      {
+        "week": 5,
+        "title": "Operator Overloading & Stream Insertion (`<<`, `>>`, `++`, `=`)",
+        "lectureRange": "Lecture 16",
+        "phaseId": 3,
+        "goals": [
+          "Identify operators restricted to Member (`=`, `[]`, `()`, `->`) vs required Non-Member `friend` (`<<`, `>>`).",
+          "Distinguish Prefix `operator++()` vs Postfix `operator++(int)` dummy-int signature and self-assignment checks in `operator=`."
+        ],
+        "checkpoint": "Write complete Rule-of-Three (`Copy Ctor`, `operator=`, `~Dtor`) class code."
+      },
+      {
+        "week": 6,
+        "title": "Single Inheritance, Access Specifiers & Base Constructor Chaining",
+        "lectureRange": "Lectures 17–19",
+        "phaseId": 3,
+        "goals": [
+          "Trace exact `public`, `protected`, and `private` Inheritance member visibility rules.",
+          "Trace Base-before-Derived construction vs Derived-before-Base destruction and Function Overriding vs Name Hiding."
+        ],
+        "checkpoint": "Complete Phase 2 & Phase 3 25-MCQ drills + 6 worked coding traces."
+      },
+      {
+        "week": 7,
+        "title": "Midterm OOP Code-Tracing Drills",
+        "lectureRange": "Lectures 1–19 Consolidation",
+        "phaseId": 3,
+        "goals": [
+          "Predict output of Deep-Copy pointer objects, `const`/`static` quirks, and Operator Overloading chains.",
+          "Spot compiler errors involving `const` objects calling non-`const` methods."
+        ],
+        "checkpoint": "Complete Phases 1–3 with zero Shallow-Copy or Visibility errors."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Simulation & Portal Assessment",
+        "lectureRange": "Midterm Review",
+        "phaseId": 3,
+        "goals": [
+          "Run timed Midterm Exam Portal tests in both Topic Sequence and Random modes.",
+          "Review every missed C++ output trace thoroughly."
+        ],
+        "checkpoint": "Achieve >= 85% across Midterm Phases 1–3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Multiple Inheritance & Virtual Base Classes (Diamond Fix)",
+        "lectureRange": "Lectures 20–21",
+        "phaseId": 4,
+        "goals": [
+          "Diagnose Diamond Inheritance duplicate base sub-objects and ambiguous member lookup.",
+          "Resolve ambiguity cleanly using `virtual public Base` inheritance and understand most-derived init."
+        ],
+        "checkpoint": "Diagram memory layout of non-virtual vs virtual Diamond inheritance."
+      },
+      {
+        "week": 10,
+        "title": "Polymorphism, Virtual Functions, `vtable` & Abstract Classes",
+        "lectureRange": "Lectures 22–23",
+        "phaseId": 4,
+        "goals": [
+          "Contrast Static (Compile-Time) vs Dynamic (Runtime `vtable/vptr`) dispatch through Base pointers/references.",
+          "Avoid Object Slicing and implement Pure Virtual (`= 0`) interfaces + mandatory Virtual Destructors."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and `vtable` trace problems."
+      },
+      {
+        "week": 11,
+        "title": "Function & Class Templates & Template Specialization",
+        "lectureRange": "Lectures 24–26",
+        "phaseId": 5,
+        "goals": [
+          "Write Generic Function and Class Templates (`template <typename T>`) supporting explicit/partial specialization.",
+          "Understand template instantiation with non-type params and `static` per-instantiation variables."
+        ],
+        "checkpoint": "Trace why `Stack<int>` and `Stack<double>` maintain separate `static` counters."
+      },
+      {
+        "week": 12,
+        "title": "Standard Template Library (STL): Containers & Iterators",
+        "lectureRange": "Lectures 27–30",
+        "phaseId": 5,
+        "goals": [
+          "Compare `vector`, `deque`, `list`, `set`, `map`, and adapters (`stack`, `queue`) by Big-O cost.",
+          "Match the 5 Iterator categories (Input, Output, Forward, Bidirectional, Random-Access) to containers."
+        ],
+        "checkpoint": "Select optimal `STL` container for frequent middle insertions vs random indexing."
+      },
+      {
+        "week": 13,
+        "title": "STL Generic Algorithms & Functors",
+        "lectureRange": "Lectures 27 & 30",
+        "phaseId": 5,
+        "goals": [
+          "Apply iterator pairs `[begin, end)` with `sort`, `find`, `count_if`, and `copy`.",
+          "Recognize iterator invalidation hazards after `vector::push_back` reallocation."
+        ],
+        "checkpoint": "Explain why `std::sort` rejects `std::list::iterator` (needs Random-Access)."
+      },
+      {
+        "week": 14,
+        "title": "C++ Exception Handling, Stack Unwinding & Safety",
+        "lectureRange": "Lecture 31",
+        "phaseId": 5,
+        "goals": [
+          "Trace `try / throw / catch` handler matching order (Derived BEFORE Base!) and catch-all `catch(...)`.",
+          "Follow Stack Unwinding destructor execution and avoid throwing inside destructors."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ and 6 subjective Template/STL/Exception problems."
+      },
+      {
+        "week": 15,
+        "title": "Full-Term C++ OOP Past Paper Synthesis",
+        "lectureRange": "Final Synthesis",
+        "phaseId": 5,
+        "goals": [
+          "Unify Polymorphism, Diamond Virtual Bases, Templates, STL Iterators, and Exception Unwinding.",
+          "Verify ability to debug subtle C++ memory/polymorphism traps rapidly."
+        ],
+        "checkpoint": "Zero errors on full 5-phase output-prediction exercises."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Simulation & Mastery Sign-Off",
+        "lectureRange": "Final Term Review",
+        "phaseId": 5,
+        "goals": [
+          "Pass timed Final Term simulations across 1–50 min adjustable slider sessions.",
+          "Tick all 5 CS304 phases complete."
+        ],
+        "checkpoint": "Achieve >= 85% across Final Term Phases 4–5."
+      }
+    ]
+  }
+}

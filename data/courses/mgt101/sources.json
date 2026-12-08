@@ -1,0 +1,38 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101",
+  "handouts": [
+    {
+      "title": "Official VU MGT101 Financial Accounting Handouts (Lectures 1–45)",
+      "author": "Mian Ahmad Farhan (ACA, ICAP) — Virtual University of Pakistan",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101",
+      "coverage": "Complete 45-lecture syllabus spanning Double-Entry Bookkeeping through Manufacturing Accounts, Partnerships, Companies, and IAS-7 Cash Flows."
+    },
+    {
+      "title": "Frank Wood's Business Accounting, Volume 1 (Official VU Reference Text)",
+      "author": "Frank Wood & Alan Sangster (Pearson Education)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101",
+      "coverage": "Primary textbook basis for Cash Books, Trial Balance Rectification, Bank Reconciliation Statements, Depreciation, Control Accounts, and Final Accounts."
+    },
+    {
+      "title": "International Accounting Standards — IAS-2 (Inventories), IAS-7 (Cash Flows) & IAS-16 (PPE)",
+      "author": "International Accounting Standards Board / Adopted by ICAP",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101",
+      "coverage": "Authoritative accounting rules for inventory valuation, depreciation/revaluation, and cash flow classification."
+    }
+  ],
+  "videoLectures": [
+    {
+      "term": "midterm",
+      "range": "Lectures 1–22 (OCW Topics 001–085)",
+      "topics": "Foundations, GAAP Concepts, Accounting Equation, DEAD-CLIC Double-Entry, Vouchers, Journals, Cash Books, Petty Cash, General Ledger, Trial Balance, Error Rectification, Adjustments & Final Accounts",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101"
+    },
+    {
+      "term": "final",
+      "range": "Lectures 23–45 (OCW Topics 086–169)",
+      "topics": "Bank Reconciliation Statements, Fixed Assets & Depreciation (SLM/RBM/Disposal/Revaluation), Bad & Doubtful Debts, Control Accounts, Inventory Valuation (FIFO/AVCO/NRV), Manufacturing Accounts, Partnerships, Limited Companies, IAS-7 Cash Flows & Ratios",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Accounting%2c+Banking+%26+Finance&course=MGT101"
+    }
+  ],
+  "pastPapersNote": "All 125 MCQs and 30 worked numerical & conceptual subjectives are rigorously aligned with official Virtual University MGT101 Midterm (Lectures 1–22) and Final Term (Lectures 23–45) examination formats, ICAP/IAS accounting conventions, and Pakistani Rupee (PKR) numerical conventions."
+}

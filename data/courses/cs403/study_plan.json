@@ -1,0 +1,188 @@
+{
+  "midterm": {
+    "label": "Midterm Examination Study Plan (Weeks 1–8)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "File Systems vs DBMS & ANSI-SPARC 3-Level Architecture",
+        "lectureRange": "Lectures 1–3",
+        "phaseId": 1,
+        "goals": [
+          "Contrast traditional file-processing duplication/inconsistency against centralized Database Management System (DBMS) control.",
+          "Trace External View, Conceptual Schema, and Internal Physical mappings for Logical and Physical Data Independence."
+        ],
+        "checkpoint": "Explain why changing storage indexes preserves Conceptual Schema cleanly."
+      },
+      {
+        "week": 2,
+        "title": "Database Development Lifecycle & Entity-Relationship (ER) Modeling",
+        "lectureRange": "Lectures 4–8",
+        "phaseId": 1,
+        "goals": [
+          "Classify Strong vs Weak Entities, Simple/Composite/Derived Attributes, and Identifying Relationships.",
+          "Determine Superkey, Candidate Key, Primary Key, Alternate Key, and Secondary Key roles."
+        ],
+        "checkpoint": "Model a Weak Entity with partial key and total participation diamond."
+      },
+      {
+        "week": 3,
+        "title": "Cardinality Constraints, Roles & Extended ER (EER) Generalization",
+        "lectureRange": "Lectures 9–11",
+        "phaseId": 1,
+        "goals": [
+          "Read 1:1, 1:N, M:N cardinality ratios plus mandatory/optional minimum participation notations.",
+          "Apply Disjoint/Overlapping and Total/Partial completeness constraints on Supertype/Subtype hierarchies."
+        ],
+        "checkpoint": "Complete Phase 1 25-MCQ drill and 6 worked ER modeling solutions."
+      },
+      {
+        "week": 4,
+        "title": "Logical Design: ER-to-Relational Schema Mapping",
+        "lectureRange": "Lectures 12–14",
+        "phaseId": 2,
+        "goals": [
+          "Convert Regular Entities, Weak Entities, and Multi-Valued attributes into flat normalized tables.",
+          "Resolve M:N relationships using Composite Bridge (Associative) tables with Foreign Keys (FK)."
+        ],
+        "checkpoint": "Map a complete 5-entity university ER diagram into CREATE TABLE keys cleanly."
+      },
+      {
+        "week": 5,
+        "title": "Relational Algebra Operations & Join Families",
+        "lectureRange": "Lectures 15–16",
+        "phaseId": 2,
+        "goals": [
+          "Write procedural queries using Selection (sigma), Projection (pi), Union, Difference, and Division.",
+          "Trace Theta Join, Equijoin, Natural Join, Left/Right/Full Outer Join, and Cross Product row counts."
+        ],
+        "checkpoint": "Complete Phase 2 25-MCQ drill and Relational Algebra derivations."
+      },
+      {
+        "week": 6,
+        "title": "Functional Dependencies, Keys & Update Anomalies",
+        "lectureRange": "Lecture 17",
+        "phaseId": 3,
+        "goals": [
+          "Spot Insertion, Deletion, and Modification Anomalies in unnormalized flat tables.",
+          "Compute attribute closures (X+) to identify minimal Candidate Keys from Functional Dependencies (FDs)."
+        ],
+        "checkpoint": "Compute X+ closure sets accurately on 4-FD exam tables."
+      },
+      {
+        "week": 7,
+        "title": "Normalization (1NF, 2NF, 3NF, BCNF) & Denormalization",
+        "lectureRange": "Lectures 17–20",
+        "phaseId": 3,
+        "goals": [
+          "Eliminate Repeating Groups (1NF), Partial Dependencies (2NF), Transitive Dependencies (3NF), and Non-Superkey Determinants (Boyce-Codd Normal Form, BCNF).",
+          "Apply Horizontal/Vertical Partitioning and controlled Denormalization for read speed."
+        ],
+        "checkpoint": "Decompose any table cleanly from 1NF through BCNF without losing joins."
+      },
+      {
+        "week": 8,
+        "title": "Midterm Consolidation & Timed Practice Exam",
+        "lectureRange": "Lectures 1–20 Review",
+        "phaseId": 3,
+        "goals": [
+          "Unify ER/EER, Relational Mapping, Relational Algebra, and BCNF Normalization.",
+          "Run 40-minute Midterm Exam Portal drills in both Topic Sequence and Random orders."
+        ],
+        "checkpoint": "Achieve >= 85% across Midterm Phases 1–3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination Study Plan (Weeks 9–16)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "SQL Data Types & Data Definition Language (DDL)",
+        "lectureRange": "Lectures 21–22",
+        "phaseId": 4,
+        "goals": [
+          "Enforce NOT NULL, UNIQUE, CHECK, PRIMARY KEY, and FOREIGN KEY ON DELETE CASCADE rules.",
+          "Distinguish CREATE/ALTER/DROP (DDL) from INSERT/UPDATE/DELETE/SELECT (DML)."
+        ],
+        "checkpoint": "Write clean multi-table DDL with composite keys and referential actions."
+      },
+      {
+        "week": 10,
+        "title": "SQL Queries, Filtering Operators & Pattern Matching",
+        "lectureRange": "Lectures 23–25",
+        "phaseId": 4,
+        "goals": [
+          "Master SQL execution priority (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY).",
+          "Use BETWEEN, IN, LIKE (% and _ wildcards), and IS NULL three-valued logic cleanly."
+        ],
+        "checkpoint": "Trace exact SQL result rows when NULL values appear in WHERE filters."
+      },
+      {
+        "week": 11,
+        "title": "SQL Aggregation, HAVING Filters, Joins & Views",
+        "lectureRange": "Lectures 26–27 & 32",
+        "phaseId": 4,
+        "goals": [
+          "Separate WHERE (pre-grouping row filter) from HAVING (post-grouping bucket filter).",
+          "Write correlated subqueries, IN/EXISTS checks, and Virtual Views with CHECK OPTION."
+        ],
+        "checkpoint": "Complete Phase 4 25-MCQ drill and SQL query composition problems."
+      },
+      {
+        "week": 12,
+        "title": "Physical Storage, File Organizations & Disk Buffering",
+        "lectureRange": "Lectures 28–29",
+        "phaseId": 5,
+        "goals": [
+          "Compare Heap, Sequential/Sorted, and Indexed File Organizations by insert/search cost.",
+          "Explain Record Blocking Factor and RAID striping/mirroring tradeoffs."
+        ],
+        "checkpoint": "Compute blocks required to store N fixed-length rows cleanly."
+      },
+      {
+        "week": 13,
+        "title": "Hashing, Collision Resolution & B+ Tree Indexes",
+        "lectureRange": "Lectures 30–31",
+        "phaseId": 5,
+        "goals": [
+          "Trace Static Hashing buckets, Linear Probing/Chaining collisions, and Dynamic Extendible Hashing.",
+          "Compare Dense vs Sparse Primary Indexes and multi-level Balanced (B+) Tree leaf pointers."
+        ],
+        "checkpoint": "Contrast Hash Indexes (O(1) equality) vs B+ Trees (range queries >= / BETWEEN)."
+      },
+      {
+        "week": 14,
+        "title": "Transactions, ACID Guarantees & Serializability",
+        "lectureRange": "Lecture 33",
+        "phaseId": 5,
+        "goals": [
+          "Define Atomicity, Consistency, Isolation, Durability (ACID) properties with concrete failure scenarios.",
+          "Build Precedence Graphs to test Conflict Serializability and spot Lost Update / Dirty Read anomalies."
+        ],
+        "checkpoint": "Detect cyclic schedules in a 2-transaction interleaved read/write trace."
+      },
+      {
+        "week": 15,
+        "title": "Crash Recovery (WAL Logs) & Two-Phase Locking (2PL)",
+        "lectureRange": "Lectures 34–36",
+        "phaseId": 5,
+        "goals": [
+          "Trace Write-Ahead Logging (WAL) Undo vs Redo recovery under Deferred and Immediate Updates.",
+          "Enforce Strict Two-Phase Locking (Shared S-locks vs Exclusive X-locks) and Wait-Die/Wound-Wait Deadlock prevention."
+        ],
+        "checkpoint": "Complete Phase 5 25-MCQ and 6 subjective storage/concurrency drills."
+      },
+      {
+        "week": 16,
+        "title": "Final Examination Simulation & Mastery Sign-Off",
+        "lectureRange": "Final Term Review",
+        "phaseId": 5,
+        "goals": [
+          "Synthesize DDL/DML SQL queries, B+ Trees, Hashing, ACID Precedence Graphs, and 2PL Locks.",
+          "Complete full Final Term timed portal exams with >= 85% accuracy."
+        ],
+        "checkpoint": "All 5 CS403 study phases ticked complete."
+      }
+    ]
+  }
+}

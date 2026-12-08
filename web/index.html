@@ -3,193 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VU PrepHub — Calm, structured Virtual University study workspace with beginner-first notes, SVG diagrams, 4-level Mind Maps, and verified exam simulators across 18 courses." />
-  <meta property="og:title" content="VU PrepHub — Calm, Structured Virtual University Exam Mastery" />
-  <meta property="og:description" content="Understand CS601, CS401, CS411, CS201, CS101, MGT101, ENG101 and 11 more VU courses from zero." />
+  <meta name="description" content="VU PrepHub — Calm, structured Virtual University study workspace with beginner-first notes, explanatory SVG diagrams, interactive Mind Maps, and Midterm/Final mastery." />
+  <meta property="og:title" content="VU PrepHub — Virtual University Exam &amp; Concept Mastery" />
+  <meta property="og:description" content="Master all 18 VU subjects step-by-step from foundation to exam readiness." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vu-prephub.web.app/" />
-  <meta property="og:image" content="https://vu-prephub.web.app/assets/logo-light.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#163250" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:image" content="https://vu-prephub.web.app/assets/hero-editorial.jpg" />
   <link rel="canonical" href="https://vu-prephub.web.app/" />
-  <title>VU PrepHub — Virtual University Exam &amp; Concept Mastery</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>VU PrepHub — Calm Virtual University Exam Mastery</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <header class="lp-header">
-    <a class="lp-brand" href="/">
-      <img class="logo-light" src="/assets/logo-light.png" alt="VU PrepHub" />
-      <img class="logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub" />
-      <span>vuprephub<span>.</span></span>
-    </a>
-    <nav class="lp-nav" aria-label="Main navigation">
-      <details class="lp-products-menu" id="lpPlatformMenu">
-        <summary>Platform &#9662;</summary>
-        <div class="lp-products-panel">
-          <a href="/catalog"><strong>18 VU Courses</strong><small>CS601, CS401, CS411, CS501, CS101–MGT101 &amp; Allied</small></a>
-          <a href="/pricing"><strong>Semester Pricing</strong><small>PKR 400 starter plan · PKR 500 for 4-subject bundle</small></a>
-          <a href="/login"><strong>3-Step Student Enrollment</strong><small>Create account, choose subjects, unlock study workspace</small></a>
-        </div>
-      </details>
-      <a href="/catalog">Courses (18)</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/login">Sign In</a>
-    </nav>
-    <div class="lp-header-right">
-      <button type="button" class="lp-theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">&#9790;</button>
-      <button type="button" class="lp-mobile-btn" id="lpMobileBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-      <a class="lp-cta-btn" href="/login">Get Started &rarr;</a>
-    </div>
-  </header>
-  <nav class="lp-mobile-drawer" id="lpMobileDrawer" aria-label="Mobile navigation">
-    <a href="/">Home</a>
-    <a href="/catalog">Courses (18)</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/login">Sign In / 3-Step Enrollment</a>
-  </nav>
+  <div data-chrome="header"></div>
 
   <main>
-    <section class="lp-hero">
-      <div class="lp-overline">Virtual University Exam &amp; Concept Platform · 18 Courses</div>
-      <h1>Understand every VU course.<span>Pass without guesswork.</span></h1>
-      <p class="lp-hero-sub">Replace scattered 400-page PDFs and typo-filled past papers with beginner-first phases, architectural SVG diagrams, interactive 4-level Mind Maps, and flexible exam simulators.</p>
-      <div class="lp-actions">
-        <a class="lp-cta-btn" href="/login">Start 3-Step Enrollment &rarr;</a>
-        <a class="lp-quiet-btn" href="/catalog">Explore 18 Courses</a>
-      </div>
-      <div class="lp-pilot-note">PKR 400 (1–3 subjects) · PKR 500 (4-subject bundle, 50% off PKR 1,000) · +PKR 200 per extra</div>
-
-      <div class="lp-product">
-        <div class="lp-product-top">
-          <span class="lp-dots"><i></i><i></i><i></i></span>
-          <span class="lp-mini-brand">vuprephub workspace preview</span>
-          <span class="lp-demo-label">Interactive preview · Click study modes</span>
-        </div>
-        <div class="lp-product-body">
-          <div class="lp-preview-nav">
-            <span class="lp-overline" style="margin-bottom:4px;">Study Modes</span>
-            <button type="button" class="active" data-view="phases">5 Sequenced Phases</button>
-            <button type="button" data-view="mindmap">4-Level Mind Map</button>
-            <button type="button" data-view="exam">Flexible Exam Portal</button>
+    <section class="vp-hero">
+      <div class="vp-container vp-hero-grid">
+        <div class="vp-hero-copy">
+          <span class="vp-badge">18 VU Subjects · Midterm + Final Plans</span>
+          <h1>Understand the concept first. <span>Pass every exam calmly.</span></h1>
+          <p class="vp-hero-lead">Skip scattered 400-page handouts and broken past papers. Learn each Virtual University course in crisp 5-slot phases, step-by-step diagrams, and timed Midterm &amp; Final drills.</p>
+          <div class="vp-hero-cta">
+            <a class="vp-btn vp-btn-primary" href="/catalog">Browse 18 Courses &rarr;</a>
+            <a class="vp-btn vp-btn-ghost" href="/login">Sign In / Enroll</a>
           </div>
-          <div class="lp-preview-main" id="lpPreviewMain"></div>
+          <div class="vp-hero-proof">
+            <span>&#10003; Plain base before every topic</span>
+            <span>&#10003; Worked Numericals &amp; Subjectives</span>
+            <span>&#10003; From PKR 400 / semester</span>
+          </div>
+        </div>
+
+        <figure class="vp-hero-media vp-glass">
+          <img src="/assets/hero-editorial.jpg" alt="Calm modern study workspace illustration showing organized concepts and notes" loading="eager" />
+          <figcaption class="vp-media-caption">
+            <span class="mono">Phase-Guided Mastery</span>
+            <span>Midterm (Weeks 1–8) &amp; Final (Weeks 9–16)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="vp-section">
+      <div class="vp-container">
+        <div class="vp-section-head">
+          <span class="vp-badge">Interactive Sampler</span>
+          <h2>Try a live study sequence &amp; sample question</h2>
+          <p>Switch courses to inspect the exact Midterm vs Final weekly path and test one real concept question directly from the catalog.</p>
+        </div>
+
+        <div class="vp-demo-shell vp-glass">
+          <div class="vp-demo-tabs" id="demoCourseTabs" role="tablist" aria-label="Sample VU courses"></div>
+
+          <div class="vp-demo-grid">
+            <div class="vp-demo-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <div class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:600;" id="demoCourseCode">CS601</div>
+                  <h3 id="demoCourseTitle" style="font-size:1.2rem;">Data Communication</h3>
+                </div>
+                <div class="vp-term-switch" role="group" aria-label="Midterm or Final toggle">
+                  <button type="button" class="vp-term-btn is-active" data-demo-term="midterm">Midterm (Wk 1–8)</button>
+                  <button type="button" class="vp-term-btn" data-demo-term="final">Final (Wk 9–16)</button>
+                </div>
+              </div>
+              <p id="demoCourseOverview" style="font-size:0.89rem;color:var(--ink-muted);margin:0 0 12px;"></p>
+              <ul class="vp-topic-list" id="demoTopicList"></ul>
+            </div>
+
+            <div class="vp-demo-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="vp-badge vp-badge-amber" id="demoMcqTag">Sample Check</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);" id="demoInstructor"></span>
+              </div>
+              <p id="demoMcqQuestion" style="font-weight:600;color:var(--ink-primary);margin:0 0 8px;"></p>
+              <div class="vp-sample-opts" id="demoMcqOptions"></div>
+              <div class="vp-sample-feedback" id="demoMcqFeedback" hidden></div>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <a class="vp-btn vp-btn-ghost vp-btn-sm" id="demoCatalogLink" href="/catalog">Full Course Syllabus</a>
+                <a class="vp-btn vp-btn-primary vp-btn-sm" id="demoEnrollLink" href="/checkout">Unlock Full Course &rarr;</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="lp-section">
-      <div class="lp-overline">How Students Master Subjects</div>
-      <h2>Three connected steps.<span>From zero background to exam ready.</span></h2>
-      <div class="lp-3flow">
-        <article>
-          <span class="lp-overline">01 · Start From Zero</span>
-          <h3>Plain-English Foundation</h3>
-          <p>Every concept opens with a real-world analogy and decodes technical jargon before introducing formulas or exam tables.</p>
-        </article>
-        <article>
-          <span class="lp-overline">02 · Visualize Everything</span>
-          <h3>SVGs &amp; Branched Trees</h3>
-          <p>OSI encapsulation stacks, sine waves, CPU registers, and protocol flows are drawn clearly inside interactive 4-level Mind Maps.</p>
-        </article>
-        <article>
-          <span class="lp-overline">03 · 100% Exam Audited</span>
-          <h3>Past-Paper Sideboxes</h3>
-          <p>Every past-paper question is verified against official handouts, explained in full, and available in 25/50/90 min or untimed sims.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="lp-section">
-      <div class="lp-faq">
-        <div>
-          <div class="lp-overline">Questions &amp; Answers</div>
-          <h2>Everything students ask first.</h2>
+    <section class="vp-section">
+      <div class="vp-container">
+        <div class="vp-section-head">
+          <span class="vp-badge">Three Calm Pillars</span>
+          <h2>Built for clarity, zero clutter, and real exam readiness</h2>
         </div>
-        <div>
-          <details open>
-            <summary>Which VU courses are covered?</summary>
-            <p>18 high-enrollment courses are live: CS601, CS401, CS411, CS501, CS101, CS201, CS301, CS302, CS304, CS403, CS604, CS610, ENG101, ENG201, MTH101, MGT101, PAK301, and ISL202.</p>
-          </details>
-          <details>
-            <summary>How does the pricing bundle work?</summary>
-            <p>1 to 3 subjects cost PKR 400 flat. Choosing 4 subjects unlocks the End-of-Session Offer at PKR 500 (cut from PKR 1,000), and each extra subject beyond 4 is PKR 200.</p>
-          </details>
-          <details>
-            <summary>Can I switch subjects and timer settings inside the workspace?</summary>
-            <p>Yes. Every course includes a topbar Course Switcher and a configurable Exam Timer (25 min, 50 min, 90 min, or Untimed Practice) alongside the full exposed question bank.</p>
-          </details>
+
+        <div class="vp-feature-grid">
+          <article class="vp-feature-card vp-glass">
+            <img src="/assets/feature-mindmap.jpg" alt="Visual Mind Map knowledge tree illustration" loading="lazy" />
+            <h3>Separate Visual Mind Map</h3>
+            <p>See the whole syllabus as one clean expandable tree separating Midterm foundations from Final Term topics—click any node for key facts.</p>
+          </article>
+
+          <article class="vp-feature-card vp-glass">
+            <img src="/assets/feature-mastery.jpg" alt="Exam Mastery and custom reading sheet workspace illustration" loading="lazy" />
+            <h3>Learn &rarr; 20 MCQs &rarr; 5 Subjectives</h3>
+            <p>Each phase guides you calmly: read in a customizable paper sheet, drill 20 MCQs in Topic or Random order, study 5 worked answers, then tick complete.</p>
+          </article>
+
+          <article class="vp-feature-card vp-glass">
+            <div style="aspect-ratio:16/10;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);display:flex;flex-direction:column;justify-content:center;padding:20px;gap:10px;">
+              <span class="vp-badge vp-badge-emerald" style="align-self:flex-start;">Flexible Timer &amp; Verified Billing</span>
+              <div class="mono" style="font-size:1.35rem;font-weight:700;color:var(--ink-primary);">1 min &mdash; 50 min</div>
+              <div style="height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 55%, var(--border-strong) 55%);"></div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">Continuous Exam Portal slider + JazzCash MWALLET MPIN protection.</div>
+            </div>
+            <h3>Adjustable Exam Portal &amp; Anti-Scam JazzCash</h3>
+            <p>Practice by topic sequence or full shuffle from 1 to 50 minutes with instant server grading, protected by server-verified JazzCash checkout.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="lp-section" style="border-top:0; padding-top:10px;">
-      <div class="lp-final">
-        <div class="lp-overline">Ready in Two Minutes</div>
-        <h2>Start your calm VU prep today.</h2>
-        <p class="lp-hero-sub" style="margin-bottom:24px;">Create your email account, select your courses, and jump straight into structured phases and verified past-paper banks.</p>
-        <div class="lp-actions">
-          <a class="lp-cta-btn" href="/login">Start 3-Step Enrollment &rarr;</a>
-          <a class="lp-quiet-btn" href="/catalog">Explore 18 Courses</a>
+    <section class="vp-section" style="padding-top:14px;">
+      <div class="vp-container">
+        <div class="vp-security-banner vp-glass">
+          <div>
+            <span class="vp-badge" style="margin-bottom:8px;">Ready for This Semester?</span>
+            <h2 style="font-size:1.7rem;">Pick up to 3 courses for PKR 400 or 4 for PKR 500</h2>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Full 150-day semester access across both Midterms and Finals. Verified instant activation via JazzCash MPIN.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="vp-btn vp-btn-ghost" href="/pricing">See Pricing</a>
+            <a class="vp-btn vp-btn-primary" href="/checkout">Enroll via JazzCash &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="lp-footer">
-    <span>&copy; 2026 VU PrepHub · Built for Virtual University Students</span>
-    <div class="lp-footer-links">
-      <a href="/catalog">Courses (18)</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/login">Sign In</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms</a>
-      <a href="/account-deletion">Account Deletion</a>
-    </div>
-  </footer>
+  <div data-chrome="footer"></div>
 
-  <script src="/public-chrome.js?v=11"></script>
-  <script>
-    const views = {
-      phases: `
-        <div class="lp-overline">CS601 · Data Communication</div>
-        <h3 style="margin:6px 0 4px;">Beginner-First Detailed Phases</h3>
-        <div class="lp-board">
-          <div class="lp-ex-card"><small>Phase 1</small><h4>Postal Letter &rarr; OSI</h4><p>Plain-English 7-layer encapsulation, 4 addressing levels &amp; topology SVGs.</p></div>
-          <div class="lp-ex-card"><small>Phase 2–3</small><h4>Signals, NRZ &amp; QAM</h4><p>Time/freq domains, Shannon/Nyquist numericals &amp; PCM waveforms.</p></div>
-          <div class="lp-ex-card"><small>Phase 4–5</small><h4>MUX, CRC &amp; MAC</h4><p>Fiber Snell's law, Ethernet 802.3 frame &amp; Hamming distance sideboxes.</p></div>
-        </div>`,
-      mindmap: `
-        <div class="lp-overline">Google NotebookLM-Style Tree</div>
-        <h3 style="margin:6px 0 4px;">4-Level Expandable Concept Branches</h3>
-        <div class="lp-board">
-          <div class="lp-ex-card"><small>Level 1</small><h4>5 Course Phases</h4><p>Expand or collapse any major syllabus unit with one click.</p></div>
-          <div class="lp-ex-card"><small>Level 2–3</small><h4>Topics &amp; Sub-Topics</h4><p>Curved SVG Bezier paths link core concepts cleanly across hierarchies.</p></div>
-          <div class="lp-ex-card"><small>Level 4</small><h4>Formulas &amp; Exam Keys</h4><p>Every leaf summarizes exact formulas and jumps straight into its phase.</p></div>
-        </div>`,
-      exam: `
-        <div class="lp-overline">Verified Question Banks Exposed</div>
-        <h3 style="margin:6px 0 4px;">Flexible Exam &amp; Open Practice Portal</h3>
-        <div class="lp-board">
-          <div class="lp-ex-card"><small>Flexible Timer</small><h4>25 / 50 / 90 Min</h4><p>Pick sprint, VU midterm, extended mode, or untimed practice anytime.</p></div>
-          <div class="lp-ex-card"><small>Open Bank</small><h4>Zero Hidden Locks</h4><p>Search every past-paper MCQ and subjective Q&amp;A with full explanations.</p></div>
-          <div class="lp-ex-card"><small>Multi-Course</small><h4>All 18 Subjects</h4><p>Instant topbar course switcher across CS401, CS411, CS201, MGT101 &amp; more.</p></div>
-        </div>`
-    };
-    const main = document.getElementById('lpPreviewMain');
-    function setView(v) { main.innerHTML = views[v]; }
-    document.querySelectorAll('.lp-preview-nav button').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('.lp-preview-nav button').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        setView(b.dataset.view);
+  <script src="/js/public-catalog.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
+  <script type="module">
+    const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
+    const featuredCodes = ["CS601", "CS401", "CS411", "MTH101", "ISL202", "MGT101"];
+    const picks = featuredCodes.map((c) => catalog.find((x) => x.code === c)).filter(Boolean);
+    const tabsEl = document.getElementById("demoCourseTabs");
+
+    let activeCourse = picks[0] || catalog[0] || null;
+    let activeTerm = "midterm";
+
+    function renderDemo() {
+      if (!activeCourse) return;
+      document.getElementById("demoCourseCode").textContent = `${activeCourse.code} · ${activeCourse.credits} Cr`;
+      document.getElementById("demoCourseTitle").textContent = activeCourse.title;
+      document.getElementById("demoCourseOverview").textContent = activeCourse.overview;
+      document.getElementById("demoInstructor").textContent = activeCourse.instructor.split("(")[0].trim();
+      document.getElementById("demoEnrollLink").href = `/checkout?courses=${encodeURIComponent(activeCourse.code)}`;
+
+      const topics = (activeTerm === "final" ? activeCourse.finalTopics : activeCourse.midtermTopics) || [];
+      const listEl = document.getElementById("demoTopicList");
+      listEl.innerHTML = topics.slice(0, 5).map((t, i) => `
+        <li><span class="vp-topic-num">${activeTerm === "final" ? "F" : "M"}${i + 1}</span><span>${t}</span></li>
+      `).join("");
+
+      const q = activeCourse.sampleMcq;
+      const fbEl = document.getElementById("demoMcqFeedback");
+      fbEl.hidden = true;
+      fbEl.textContent = "";
+      if (q) {
+        document.getElementById("demoMcqTag").textContent = q.topic || "Sample Check";
+        document.getElementById("demoMcqQuestion").textContent = q.q;
+        const optsEl = document.getElementById("demoMcqOptions");
+        optsEl.innerHTML = q.o.map((opt, idx) => `
+          <button type="button" class="vp-sample-opt" data-opt-idx="${idx}">
+            <span class="mono" style="font-weight:700;">${String.fromCharCode(65 + idx)}.</span>
+            <span>${opt.replace(/\*\*/g, "").replace(/`/g, "")}</span>
+          </button>
+        `).join("");
+        optsEl.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.getAttribute("data-opt-idx"));
+            optsEl.querySelectorAll("button").forEach((b, j) => {
+              b.classList.remove("is-correct", "is-wrong");
+              if (j === q.a) b.classList.add("is-correct");
+              else if (j === chosen) b.classList.add("is-wrong");
+            });
+            fbEl.hidden = false;
+            fbEl.innerHTML = `<strong>${chosen === q.a ? "Correct!" : "Review:"}</strong> ${q.e}`;
+          });
+        });
+      }
+    }
+
+    if (tabsEl && picks.length) {
+      tabsEl.innerHTML = picks.map((c, idx) => `
+        <button type="button" class="vp-pill ${idx === 0 ? "is-active" : ""}" data-code="${c.code}">${c.code}</button>
+      `).join("");
+      tabsEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabsEl.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          activeCourse = picks.find((x) => x.code === btn.getAttribute("data-code")) || activeCourse;
+          renderDemo();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-demo-term]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-demo-term]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeTerm = btn.getAttribute("data-demo-term");
+        renderDemo();
       });
     });
-    setView('phases');
+
+    renderDemo();
   </script>
 </body>
 </html>

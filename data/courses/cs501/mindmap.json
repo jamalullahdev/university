@@ -1,0 +1,295 @@
+{
+  "root": "CS501 · Advanced Computer Architecture",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "1. ISA Design, RTL & CPU Performance",
+      "children": [
+        {
+          "label": "ISA Taxonomy & CISC vs RISC",
+          "details": [
+            {
+              "label": "Operand Classes",
+              "keyFact": "0-addr Stack, 1-addr Accumulator, 2-addr Reg-Memory, 3-addr Load/Store RISC."
+            },
+            {
+              "label": "CISC vs RISC",
+              "keyFact": "CISC uses variable multi-clock instructions & hardware microcode; RISC uses fixed 32b Load/Store & many GPRs."
+            },
+            {
+              "label": "Digital Design Levels",
+              "keyFact": "PMS (highest) -> Instruction Set -> RTL -> Logic/Gate -> Circuit -> Mask (silicon)."
+            }
+          ]
+        },
+        {
+          "label": "SRC, FALCON-A, EAGLE & FALCON-E",
+          "details": [
+            {
+              "label": "SRC (32-bit)",
+              "keyFact": "32 GPRs (R0–R31, 5b fields), Big-Endian, 2^32 bytes, Types A–D, rb=0 means 0."
+            },
+            {
+              "label": "FALCON-A (16-bit)",
+              "keyFact": "8 GPRs (R0–R7, 3b fields), 2^16 bytes, Types I–IV, c2 in [-128,+127], adds in/out."
+            },
+            {
+              "label": "EAGLE & FALCON-E",
+              "keyFact": "EAGLE is 16b accumulator-based; FALCON-E extends FALCON-A to 32b with imul/idiv."
+            }
+          ]
+        },
+        {
+          "label": "RTL & Performance Laws",
+          "details": [
+            {
+              "label": "RTL Operators",
+              "keyFact": ":= names fields, <- transfers data, ; denotes parallel ops, © concatenates bytes."
+            },
+            {
+              "label": "Iron Law & MIPS",
+              "keyFact": "CPU Time = IC × CPI × T = (IC × CPI) / f; MIPS = f / (CPI × 10^6) misleads across ISAs."
+            },
+            {
+              "label": "Amdahl's Law",
+              "keyFact": "Speedup = 1 / ((1 - F_enh) + F_enh / S_enh); bounded by 1 / (1 - F_enh)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "2. Unibus Datapath, Control & Pipelining",
+      "children": [
+        {
+          "label": "1-Bus Datapath & Structural RTL",
+          "details": [
+            {
+              "label": "Single-Bus Rule",
+              "keyFact": "Only one register outputs onto the internal CPU bus per clock step T_i."
+            },
+            {
+              "label": "Programmer-Invisible Regs",
+              "keyFact": "MAR, MBR, Latch A (ALU input buffer), and Latch C (ALU output buffer)."
+            },
+            {
+              "label": "Fetch Sequence",
+              "keyFact": "T0: PCout, LMAR, INC4, LC; T1: MRead, Cout, LPC; T2: MBRout, LIR."
+            }
+          ]
+        },
+        {
+          "label": "Control Unit, Reset & Exceptions",
+          "details": [
+            {
+              "label": "Hardwired vs Microprog",
+              "keyFact": "Hardwired uses FSM counter + logic gates (fast RISC); Microprogramming uses Control Store ROM (flexible CISC)."
+            },
+            {
+              "label": "Hard vs Soft Reset",
+              "keyFact": "Hard Reset (Strt) clears PC & all GPRs; Soft Reset (rst) clears PC and step counter only."
+            },
+            {
+              "label": "Exceptions",
+              "keyFact": "Internal exceptions (overflow, divide-by-0) are synchronous; external interrupts are asynchronous."
+            }
+          ]
+        },
+        {
+          "label": "5-Stage Pipelining & Hazards",
+          "details": [
+            {
+              "label": "Five Stages",
+              "keyFact": "IF -> ID -> EX -> MEM -> WB separated by 4 inter-stage pipeline buffers."
+            },
+            {
+              "label": "Hazard Types",
+              "keyFact": "Structural (resource clash), Data (RAW/WAR/WAW dependencies), Control (branch uncertainty)."
+            },
+            {
+              "label": "Mitigations",
+              "keyFact": "Forwarding fixes ALU-to-ALU RAW; load-use needs 1 stall; dual-port RF fixes ID/WB clash."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "3. I/O Subsystems, DMA & Disk/RAID",
+      "children": [
+        {
+          "label": "I/O Ports & Programmed I/O",
+          "details": [
+            {
+              "label": "Isolated vs Memory-Mapped",
+              "keyFact": "Isolated uses dedicated port space (in/out); Memory-Mapped shares RAM addresses (ld/st)."
+            },
+            {
+              "label": "Full vs Partial Decoding",
+              "keyFact": "Partial decoding ignores upper address lines, creating alias port addresses."
+            },
+            {
+              "label": "Polling Overhead",
+              "keyFact": "Polls/sec = Transfer_Rate / Bus_Width_Bytes; wastes CPU cycles on fast devices."
+            }
+          ]
+        },
+        {
+          "label": "Interrupts, Priority & DMA",
+          "details": [
+            {
+              "label": "Interrupt Lifecycle",
+              "keyFact": "IRQ -> INTA -> save context -> IVT lookup -> ISR; FALSIM (.asmfa -> .binfa) simulates I/O."
+            },
+            {
+              "label": "Priority & Nesting",
+              "keyFact": "Daisy-Chain (serial hardware), Parallel encoder, Software Poll; nested ISRs allow preemption."
+            },
+            {
+              "label": "DMA Modes & Coherence",
+              "keyFact": "Burst Mode vs Cycle Stealing (higher priority than IRQ); bypasses MMU/cache."
+            }
+          ]
+        },
+        {
+          "label": "Magnetic Disks, ECC & RAID",
+          "details": [
+            {
+              "label": "Disk Geometry & Latency",
+              "keyFact": "Capacity = Platters × Tracks × Sectors × Bytes; Avg Rotational Latency = 30,000 / RPM ms."
+            },
+            {
+              "label": "Error Control",
+              "keyFact": "Parity detects 1-bit error; CRC detects bursts cheaply; Hamming ECC corrects 1-bit errors."
+            },
+            {
+              "label": "RAID Levels",
+              "keyFact": "RAID 0 (stripe), 1 (mirror), 5 (distributed parity, -1), 6 (dual parity, -2), 10 (1+0 mirror+stripe)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "4. Computer Arithmetic & IEEE-754",
+      "children": [
+        {
+          "label": "Radix Conversion & Adders",
+          "details": [
+            {
+              "label": "Base Conversion",
+              "keyFact": "Integers use repeated division by target base; fractions use repeated multiplication."
+            },
+            {
+              "label": "Complements",
+              "keyFact": "Diminished Radix (1's): (b^m - 1) - x; Radix (2's): (b^m - x) mod b^m."
+            },
+            {
+              "label": "Fast Addition",
+              "keyFact": "Carry-Lookahead Adder (CLA) computes carries in parallel, avoiding Ripple-Carry delay."
+            }
+          ]
+        },
+        {
+          "label": "Signed Multiplication & Division",
+          "details": [
+            {
+              "label": "Booth's Algorithm",
+              "keyFact": "Scans (Q0, Q-1): 01 -> +M, 10 -> -M, 00/11 -> 0, then ASR(A, Q, Q-1)."
+            },
+            {
+              "label": "Bit-Pair Recoding",
+              "keyFact": "Pairs Booth digits to halve maximum additions from n down to n/2."
+            },
+            {
+              "label": "Restoring vs Non-Restoring",
+              "keyFact": "Restoring adds M back immediately if A<0; Non-Restoring alternates ±M and fixes once at end."
+            }
+          ]
+        },
+        {
+          "label": "IEEE-754 Floating Point",
+          "details": [
+            {
+              "label": "Single vs Double Format",
+              "keyFact": "32-bit: 1S + 8E (bias 127) + 23F; 64-bit: 1S + 11E (bias 1023) + 52F; implicit 1.f."
+            },
+            {
+              "label": "Special Encodings",
+              "keyFact": "e=0: ±0 (f=0) or Denormal (f≠0); e=255: ±Inf (f=0) or NaN (f≠0)."
+            },
+            {
+              "label": "FP Operations",
+              "keyFact": "Addition aligns smaller exponent first, adds significands, normalizes (scales), and rounds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "5. Memory Systems, Virtual Memory & Networks",
+      "children": [
+        {
+          "label": "Memory Modules & Cache Mapping",
+          "details": [
+            {
+              "label": "SRAM vs DRAM & ROMs",
+              "keyFact": "SRAM needs no refresh (cache); DRAM capacitors need row refresh; Flash erases faster than EPROM."
+            },
+            {
+              "label": "Mapping Strategies",
+              "keyFact": "Direct (1 line/block), k-Way Set-Associative (k lines/set), Fully Associative (any line)."
+            },
+            {
+              "label": "Policies & AMAT",
+              "keyFact": "Write-Through (Write Stalls) vs Write-Back (Dirty Bit); AMAT = Hit Time + Miss Rate × Miss Penalty."
+            }
+          ]
+        },
+        {
+          "label": "Virtual Memory & TLB",
+          "details": [
+            {
+              "label": "Address Translation",
+              "keyFact": "MMU maps VPN -> PFN via RAM Page Table; Page Offset bits remain unchanged."
+            },
+            {
+              "label": "TLB Cache",
+              "keyFact": "Fully associative hardware cache holding recent Page Table Entries + Valid/Dirty/Protection bits."
+            },
+            {
+              "label": "Fragmentation",
+              "keyFact": "Fixed paging causes Internal Fragmentation; variable partitioning causes External Fragmentation."
+            }
+          ]
+        },
+        {
+          "label": "I/O Performance & Networks",
+          "details": [
+            {
+              "label": "Utilization & Serial Errors",
+              "keyFact": "U = Arrival Rate × Service Time; UART errors: Framing (bad stop bit), Parity, Overrun."
+            },
+            {
+              "label": "Switching & Media",
+              "keyFact": "Circuit (connection-oriented) vs Packet (connectionless Store-and-Forward); Single-Mode fiber beats Multimode."
+            },
+            {
+              "label": "Topologies & Latency",
+              "keyFact": "Sender + Flight + (Bits/BW) + Receiver overhead; Switches eliminate shared Bus contention."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

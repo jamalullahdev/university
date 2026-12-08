@@ -1,0 +1,380 @@
+{
+  "root": "MTH101 · Calculus & Analytical Geometry",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "1. Coordinates, Lines, Circles & Functions",
+      "children": [
+        {
+          "label": "Real Line & Inequalities",
+          "details": [
+            {
+              "label": "Interval Types",
+              "keyFact": "Open (a, b), closed [a, b], half-open [a, b), and rays [a, inf) map inequalities onto R."
+            },
+            {
+              "label": "Absolute Value Distance",
+              "keyFact": "|x - a| < r means distance from a is strictly under r, yielding a - r < x < a + r."
+            },
+            {
+              "label": "Triangle Inequality",
+              "keyFact": "|a + b| <= |a| + |b| bounds sums; sign charts solve quadratic and rational inequalities."
+            }
+          ]
+        },
+        {
+          "label": "Lines, Slope & Geometry",
+          "details": [
+            {
+              "label": "Distance & Midpoint",
+              "keyFact": "d = sqrt((x2 - x1)^2 + (y2 - y1)^2) and midpoint M = ((x1 + x2)/2, (y1 + y2)/2)."
+            },
+            {
+              "label": "Slope Relationships",
+              "keyFact": "m = (y2 - y1)/(x2 - x1) = tan(theta); parallel lines satisfy m1 = m2, perpendicular lines m1*m2 = -1."
+            },
+            {
+              "label": "Circle Standard Form",
+              "keyFact": "(x - h)^2 + (y - k)^2 = r^2 found by completing the square on x^2 + y^2 + Dx + Ey + F = 0."
+            }
+          ]
+        },
+        {
+          "label": "Functions & Transformations",
+          "details": [
+            {
+              "label": "Domain & Vertical Line Test (VLT)",
+              "keyFact": "Every valid input maps to one output; exclude zero denominators, negative even roots, and non-positive logs."
+            },
+            {
+              "label": "Even & Odd Symmetry",
+              "keyFact": "Even: f(-x) = f(x) symmetric about y-axis; Odd: f(-x) = -f(x) symmetric about the origin."
+            },
+            {
+              "label": "Graph Shifts & Scaling",
+              "keyFact": "f(x - c) shifts right c units; f(x) + k shifts up k units; -f(x) reflects across the x-axis."
+            }
+          ]
+        },
+        {
+          "label": "Composition, Inverses & Transcendentals",
+          "details": [
+            {
+              "label": "Composite Functions",
+              "keyFact": "(f o g)(x) = f(g(x)) requires x in Domain(g) AND g(x) in Domain(f)."
+            },
+            {
+              "label": "Inverse & Horizontal Line Test (HLT)",
+              "keyFact": "One-to-one functions invert via swapping x and y, reflecting the graph across y = x."
+            },
+            {
+              "label": "Trig, Exp & Log Families",
+              "keyFact": "Radian trigonometric periodicity, e^x growth, and inverse identity ln(e^x) = x anchor calculus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "2. Limits & Continuity",
+      "children": [
+        {
+          "label": "One-Sided & Two-Sided Limits",
+          "details": [
+            {
+              "label": "Existence Criterion",
+              "keyFact": "lim (x -> c) f(x) = L exists if and only if Left-Hand Limit (LHL) equals Right-Hand Limit (RHL) equals L."
+            },
+            {
+              "label": "Algebraic 0/0 Resolution",
+              "keyFact": "Cancel common factors, multiply by radical conjugates, or simplify complex fractions before substitution."
+            },
+            {
+              "label": "Epsilon-Delta Rigor",
+              "keyFact": "For every epsilon > 0 there exists delta > 0 such that 0 < |x - c| < delta implies |f(x) - L| < epsilon."
+            }
+          ]
+        },
+        {
+          "label": "Squeeze & Trigonometric Limits",
+          "details": [
+            {
+              "label": "Squeeze (Sandwich) Theorem",
+              "keyFact": "If g(x) <= f(x) <= h(x) near c and lim g(x) = lim h(x) = L, then lim f(x) = L."
+            },
+            {
+              "label": "Fundamental Sine Limit",
+              "keyFact": "lim (x -> 0) (sin x)/x = 1 (with x strictly in radians) drives all trigonometric limit simplifications."
+            },
+            {
+              "label": "Cosine Companion Limit",
+              "keyFact": "lim (x -> 0) (1 - cos x)/x = 0 while lim (x -> 0) (1 - cos x)/x^2 = 1/2."
+            }
+          ]
+        },
+        {
+          "label": "Infinite Limits & Asymptotes",
+          "details": [
+            {
+              "label": "Vertical Asymptote (VA)",
+              "keyFact": "Line x = a where f(x) approaches +infinity or -infinity from the left or right (nonzero over zero)."
+            },
+            {
+              "label": "Horizontal Asymptote (HA)",
+              "keyFact": "Line y = L obtained by dividing numerator and denominator by the highest power of x as x -> +-infinity."
+            },
+            {
+              "label": "Degree Comparison Shortcut",
+              "keyFact": "For rational P(x)/Q(x): deg(P) < deg(Q) -> y = 0; deg(P) = deg(Q) -> ratio of leading coefficients."
+            }
+          ]
+        },
+        {
+          "label": "Continuity & Intermediate Value Theorem (IVT)",
+          "details": [
+            {
+              "label": "Three-Part Continuity Test",
+              "keyFact": "f is continuous at c iff (1) f(c) is defined, (2) lim (x -> c) f(x) exists, and (3) lim (x -> c) f(x) = f(c)."
+            },
+            {
+              "label": "Discontinuity Classification",
+              "keyFact": "Removable (hole, two-sided limit exists), Jump (LHL != RHL), and Infinite (vertical asymptote)."
+            },
+            {
+              "label": "Intermediate Value Theorem (IVT)",
+              "keyFact": "A function continuous on [a, b] attains every value between f(a) and f(b), guaranteeing roots when f(a)*f(b) < 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "3. Derivatives & Differentiation Rules",
+      "children": [
+        {
+          "label": "Definition & Differentiability",
+          "details": [
+            {
+              "label": "Difference Quotient Limit",
+              "keyFact": "f'(x) = lim (h -> 0) [f(x + h) - f(x)]/h converts secant slope into instantaneous tangent slope."
+            },
+            {
+              "label": "Differentiability vs Continuity",
+              "keyFact": "Differentiable implies continuous, but corners (|x|), cusps (x^(2/3)), and vertical tangents break differentiability."
+            },
+            {
+              "label": "Instantaneous Rate of Change",
+              "keyFact": "Velocity v(t) = s'(t) and acceleration a(t) = v'(t) = s''(t) link physics to higher-order derivatives."
+            }
+          ]
+        },
+        {
+          "label": "Algebraic Differentiation Rules",
+          "details": [
+            {
+              "label": "Power & Linearity Rules",
+              "keyFact": "d/dx(x^n) = n*x^(n-1) for all real n; differentiation distributes linearly over sums and constant multiples."
+            },
+            {
+              "label": "Product Rule",
+              "keyFact": "(f*g)' = f'*g + f*g' — never differentiate products factor-by-factor independently."
+            },
+            {
+              "label": "Quotient Rule",
+              "keyFact": "(f/g)' = (f'*g - f*g') / g^2 where numerator subtraction order is fixed and denominator is squared."
+            }
+          ]
+        },
+        {
+          "label": "Chain Rule & Transcendentals",
+          "details": [
+            {
+              "label": "Chain Rule Composition",
+              "keyFact": "d/dx[f(g(x))] = f'(g(x)) * g'(x), or dy/dx = (dy/du)(du/dx) for multi-layer nested functions."
+            },
+            {
+              "label": "Trig & Inverse Trig Derivatives",
+              "keyFact": "d/dx(sin x) = cos x, d/dx(tan x) = sec^2(x), d/dx(arcsin x) = 1/sqrt(1 - x^2), d/dx(arctan x) = 1/(1 + x^2)."
+            },
+            {
+              "label": "Exponential, Log & Log Diff.",
+              "keyFact": "d/dx(e^x) = e^x, d/dx(a^x) = a^x ln(a), d/dx(ln x) = 1/x; take ln first to differentiate x^g(x)."
+            }
+          ]
+        },
+        {
+          "label": "Implicit Differentiation & Related Rates",
+          "details": [
+            {
+              "label": "Implicit Differentiation",
+              "keyFact": "Differentiate both sides with respect to x, attaching dy/dx to every y-term via the Chain Rule."
+            },
+            {
+              "label": "Differentials & Linearization",
+              "keyFact": "Local tangent line L(x) = f(a) + f'(a)(x - a) approximates f(x) near a with dy = f'(x) dx."
+            },
+            {
+              "label": "Related Rates Workflow",
+              "keyFact": "Relate geometric quantities first, differentiate with respect to time t, then substitute snapshot values last."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "4. Applications of Derivatives",
+      "children": [
+        {
+          "label": "Extrema & Critical Points",
+          "details": [
+            {
+              "label": "Extreme Value Theorem (EVT)",
+              "keyFact": "Every continuous function on a closed bounded interval [a, b] achieves an absolute maximum and minimum."
+            },
+            {
+              "label": "Critical Points (CP)",
+              "keyFact": "Interior points c in Domain(f) where f'(c) = 0 (stationary) or f'(c) does not exist."
+            },
+            {
+              "label": "Closed Interval Method",
+              "keyFact": "Evaluate f(x) at all interior critical points AND both endpoints a, b; largest is abs max, smallest is abs min."
+            }
+          ]
+        },
+        {
+          "label": "Rolle's, Mean Value & Newton",
+          "details": [
+            {
+              "label": "Rolle's Theorem",
+              "keyFact": "Continuous on [a, b], differentiable on (a, b), and f(a) = f(b) guarantees c in (a, b) with f'(c) = 0."
+            },
+            {
+              "label": "Mean Value Theorem (MVT)",
+              "keyFact": "Guarantees c in (a, b) where instantaneous slope f'(c) equals average secant slope [f(b) - f(a)]/(b - a)."
+            },
+            {
+              "label": "Newton's Root Method",
+              "keyFact": "Iterative tangent-intercept formula x_(n+1) = x_n - f(x_n)/f'(x_n) converges rapidly near simple roots."
+            }
+          ]
+        },
+        {
+          "label": "Derivative Tests & Curve Sketching",
+          "details": [
+            {
+              "label": "First Derivative Test (FDT)",
+              "keyFact": "f' > 0 increasing, f' < 0 decreasing; sign change (+ to -) yields local max, (- to +) yields local min."
+            },
+            {
+              "label": "Concavity & Inflection Points (IP)",
+              "keyFact": "f'' > 0 concave up, f'' < 0 concave down; an inflection point occurs only where f'' actually changes sign."
+            },
+            {
+              "label": "Second Derivative Test (SDT)",
+              "keyFact": "At f'(c) = 0: f''(c) > 0 guarantees local min, f''(c) < 0 guarantees local max, f''(c) = 0 is inconclusive."
+            }
+          ]
+        },
+        {
+          "label": "Optimization & L'Hopital's Rule",
+          "details": [
+            {
+              "label": "Applied Optimization",
+              "keyFact": "Use geometric constraint to reduce objective to one variable, check feasible domain, and verify global extremum."
+            },
+            {
+              "label": "L'Hopital's Core Rule",
+              "keyFact": "For verified 0/0 or infinity/infinity quotients, lim f(x)/g(x) = lim f'(x)/g'(x) if the right limit exists."
+            },
+            {
+              "label": "Secondary Indeterminate Forms",
+              "keyFact": "Rewrite 0*infinity as f/(1/g), combine infinity - infinity over common denominator, and take ln for 1^infinity, 0^0, infinity^0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "5. Integration, Applications & Infinite Series",
+      "children": [
+        {
+          "label": "Riemann Sums & Fundamental Theorem (FTC)",
+          "details": [
+            {
+              "label": "Antiderivatives & Sigma Sums",
+              "keyFact": "Integral of x^n dx = x^(n+1)/(n+1) + C (n != -1); sum(k) = n(n+1)/2 and sum(k^2) = n(n+1)(2n+1)/6."
+            },
+            {
+              "label": "Riemann Sum Limit",
+              "keyFact": "Definite integral equals lim (n -> inf) sum f(x_k^*) Delta x, giving signed net area between curve and x-axis."
+            },
+            {
+              "label": "Fundamental Theorem of Calculus (FTC)",
+              "keyFact": "Part 1: integral(a to b) f(x) dx = F(b) - F(a). Part 2: d/dx integral(a to x) f(t) dt = f(x)."
+            }
+          ]
+        },
+        {
+          "label": "Integration Techniques",
+          "details": [
+            {
+              "label": "u-Substitution",
+              "keyFact": "Reverses Chain Rule: set u = g(x), du = g'(x)dx, and transform limits u(a), u(b) on definite integrals."
+            },
+            {
+              "label": "Integration by Parts (IBP)",
+              "keyFact": "integral(u dv) = u*v - integral(v du); pick u via LIATE (Log, Inverse trig, Algebraic, Trig, Exponential)."
+            },
+            {
+              "label": "Partial Fraction Decomposition (PFD)",
+              "keyFact": "Split proper rational P(x)/Q(x) over distinct linear, repeated linear, and irreducible quadratic factors."
+            }
+          ]
+        },
+        {
+          "label": "Geometric Applications & Improper Integrals",
+          "details": [
+            {
+              "label": "Area Between Curves",
+              "keyFact": "A = integral(a to b) [f_top(x) - g_bottom(x)] dx (or right minus left along dy when horizontal slicing is simpler)."
+            },
+            {
+              "label": "Volumes: Disk, Washer & Shell",
+              "keyFact": "Washer: pi*integral(R^2 - r^2)dx perpendicular to axis; Shell: 2*pi*integral(radius*height)dx parallel to axis."
+            },
+            {
+              "label": "Arc Length, Surface Area & Improper Integrals",
+              "keyFact": "L = integral sqrt(1 + (f')^2) dx; Type I/II improper integrals use limits; p-integral converges iff p > 1."
+            }
+          ]
+        },
+        {
+          "label": "Sequences, Convergence Tests & Power Series",
+          "details": [
+            {
+              "label": "Geometric, p-Series & Divergence Test",
+              "keyFact": "Geometric sum a/(1-r) converges iff |r| < 1; p-series sum 1/n^p iff p > 1; lim a_n != 0 guarantees divergence."
+            },
+            {
+              "label": "Comparison, Ratio, Root & Alternating Tests",
+              "keyFact": "Ratio/Root L < 1 gives absolute convergence; Alternating Series Test requires decreasing b_n -> 0."
+            },
+            {
+              "label": "Taylor & Maclaurin Series",
+              "keyFact": "f(x) = sum f^(n)(a)/n! * (x - a)^n; core Maclaurin series cover e^x, sin x, cos x, and 1/(1 - x)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,611 @@
+[
+  {
+    "id": "mgt101-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accrual vs Cash Basis Accounting",
+    "topicOrder": 1,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Compare Cash Basis Accounting and Accrual Basis Accounting on revenue recognition, expense matching, and Balance Sheet accuracy, illustrating with a December credit sale of Rs. 90,000 settled in January.",
+    "given": "Credit sale delivered Dec 18, 2025 = Rs. 90,000 (cash collected Jan 10, 2026); December shop electricity bill incurred = Rs. 14,000 (paid Jan 6, 2026).",
+    "formulaOrRule": "Accrual Basis (Generally Accepted Accounting Principles (GAAP) & International Accounting Standards (IAS)): Record revenue when earned and expenses when incurred. Cash Basis: Record only actual cash receipts and payments.",
+    "steps": [
+      "Step 1 — Revenue Recognition Timing: Under Accrual Basis, Rs. 90,000 is recognized as December 2025 Sales Revenue (and Trade Debtors) when goods are delivered; under Cash Basis, December revenue is Rs. 0 and Rs. 90,000 is wrongly pushed into January 2026.",
+      "Step 2 — Expense Matching Timing: Under Accrual Basis, Rs. 14,000 electricity is matched as December 2025 Expense (and Accrued Expense Payable); under Cash Basis, December expense is Rs. 0.",
+      "Step 3 — Profit Comparison for December 2025: Accrual Basis reports true Net Profit = Rs. 90,000 − Rs. 14,000 = Rs. 76,000, whereas Cash Basis reports Rs. 0 profit despite active trading.",
+      "Step 4 — Balance Sheet Accuracy: Accrual Basis properly shows Trade Debtors (Current Asset Rs. 90,000) and Accrued Electricity (Current Liability Rs. 14,000); Cash Basis omits both receivables and payables, distorting financial position."
+    ],
+    "finalAnswer": "Accrual Basis reports true December profit of Rs. 76,000 alongside accurate receivables and payables, which is why International Accounting Standards (IAS) require Accrual Accounting for formal financial statements.",
+    "examTip": "Never say Cash Basis ignores Double-Entry—both Cash and Accrual can use double-entry, but ONLY Accrual Basis complies with the Matching Concept and International Accounting Standards (IAS)."
+  },
+  {
+    "id": "mgt101-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 2,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Identify the exact Generally Accepted Accounting Principles (GAAP) concept or convention violated (or applied) in each of the following five scenarios and state the required accounting correction.",
+    "given": "(1) Owner paid Rs. 25,000 house rent from business cash and debited Business Rent Expense. (2) A trader recorded an expected gain of Rs. 60,000 because shop land rose in market value. (3) Inventory costing Rs. 45,000 with Net Realizable Value (NRV) of Rs. 39,000 was shown at Rs. 45,000. (4) A firm switched depreciation methods every year to smooth profits. (5) A company valued assets at fire-sale scrap prices despite thriving operations.",
+    "formulaOrRule": "Core Generally Accepted Accounting Principles (GAAP): Business Entity, Prudence (Conservatism), Consistency, Going Concern, and Historical Cost.",
+    "steps": [
+      "Step 1 — Scenario (1) violates Business Entity Concept: Owner's personal household rent must be separated from business expenses. Correction: Debit Drawings A/c Rs. 25,000 and Credit Business Rent Expense Rs. 25,000.",
+      "Step 2 — Scenario (2) violates Prudence (Conservatism) and Historical Cost Concepts: Unrealized holding gains cannot be credited to Profit & Loss. Correction: Keep land at Historical Cost (or if revalued formally under IAS-16, credit Non-Distributable Revaluation Reserve, never Profit & Loss).",
+      "Step 3 — Scenario (3) violates Prudence and International Accounting Standard 2 (IAS-2) Lower of Cost or Net Realizable Value (NRV): Probable inventory loss of Rs. 6,000 must be recognized immediately. Correction: Write down Closing Stock to Rs. 39,000.",
+      "Step 4 — Scenario (4) violates Consistency Concept: Switching depreciation policies arbitrarily destroys year-to-year comparability. Correction: Apply one chosen method consistently unless a valid change is disclosed with its profit impact.",
+      "Step 5 — Scenario (5) violates Going Concern Concept: A healthy continuing business reports fixed assets at Cost less Accumulated Depreciation rather than forced liquidation prices."
+    ],
+    "finalAnswer": "Concepts violated: (1) Business Entity, (2) Prudence/Historical Cost, (3) Prudence (Lower of Cost or NRV), (4) Consistency, (5) Going Concern.",
+    "examTip": "Always name the exact GAAP principle first, explain WHY it is violated, and state the corrective accounting treatment to earn full 5 marks."
+  },
+  {
+    "id": "mgt101-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Show the cumulative step-by-step effect of five transactions on the Accounting Equation (Assets = Liabilities + Owner's Equity) for Bilal Hardware and verify final equality.",
+    "given": "(1) Bilal invested Rs. 400,000 cash. (2) Purchased merchandise Rs. 150,000 on credit from Shah Traders. (3) Sold merchandise costing Rs. 80,000 for Rs. 115,000 cash. (4) Paid Rs. 60,000 cash to Shah Traders. (5) Paid shop rent Rs. 15,000 cash and withdrew Rs. 20,000 cash for personal use.",
+    "formulaOrRule": "Assets (Cash + Inventory) = Liabilities (Creditors) + Owner's Equity (Capital + Profit − Drawings).",
+    "steps": [
+      "Step 1 — Transaction 1 (Owner Investment): Cash +400,000; Capital +400,000. Running Totals: Assets Rs. 400,000 = Liabilities Rs. 0 + Equity Rs. 400,000.",
+      "Step 2 — Transaction 2 (Credit Purchase): Inventory +150,000; Creditors +150,000. Running Totals: Assets Rs. 550,000 (Cash 400k, Stock 150k) = Liabilities Rs. 150,000 + Equity Rs. 400,000.",
+      "Step 3 — Transaction 3 (Cash Sale at Profit): Cash +115,000; Inventory −80,000 (net Assets +35,000); Equity increases by Gross Profit Rs. 35,000 (115,000 − 80,000). Totals: Assets Rs. 585,000 = Liabilities Rs. 150,000 + Equity Rs. 435,000.",
+      "Step 4 — Transaction 4 (Creditor Settlement): Cash −60,000; Creditors −60,000. Totals: Assets Rs. 525,000 = Liabilities Rs. 90,000 + Equity Rs. 435,000.",
+      "Step 5 — Transaction 5 (Rent Expense & Drawings): Cash −35,000 (15k + 20k); Equity −15,000 (Rent Expense) and −20,000 (Drawings) = Equity −35,000. Final Totals: Cash Rs. 420,000 + Inventory Rs. 70,000 = Rs. 490,000 = Liabilities Rs. 90,000 + Equity Rs. 400,000."
+    ],
+    "finalAnswer": "Final Balanced Equation: Total Assets Rs. 490,000 (Cash Rs. 420,000 + Inventory Rs. 70,000) = Total Liabilities Rs. 90,000 + Closing Owner's Equity Rs. 400,000.",
+    "examTip": "For every credit or cash sale of stock, remember BOTH asset lines move: Cash/Debtors rises by Selling Price, Inventory falls by Cost Price, and Equity rises strictly by the Profit margin."
+  },
+  {
+    "id": "mgt101-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Capital vs Revenue Expenditure & Receipts",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Distinguish between Capital Expenditure and Revenue Expenditure, and between Capital Receipts and Revenue Receipts, giving two clear examples of each and explaining the profit distortion caused by misclassifying them.",
+    "given": "Consider: (a) Rs. 180,000 spent installing a new air-conditioning system in a showroom; (b) Rs. 9,000 spent servicing the unit six months later; (c) Rs. 500,000 bank loan received; (d) Rs. 75,000 received from daily sales.",
+    "formulaOrRule": "Capital Expenditure / Receipts affect Balance Sheet Non-Current Assets, Long-Term Liabilities, or Equity; Revenue Expenditure / Receipts appear directly in the Income Statement (Trading & Profit & Loss Account).",
+    "steps": [
+      "Step 1 — Capital vs Revenue Expenditure: Capital Expenditure acquires or upgrades a long-term asset yielding benefits beyond one year (e.g., Rs. 180,000 showroom AC installation and import duty on machinery → Balance Sheet Asset). Revenue Expenditure maintains routine daily operations within one period (e.g., Rs. 9,000 AC servicing and monthly staff salaries → Profit & Loss Expense).",
+      "Step 2 — Capital vs Revenue Receipts: Capital Receipts are non-recurring financing or disposal inflows (e.g., Rs. 500,000 bank loan, owner capital, or sale of old van → Balance Sheet Liability/Equity/Asset). Revenue Receipts are recurring operating inflows (e.g., Rs. 75,000 daily sales, commission received → Income Statement).",
+      "Step 3 — Profit & Asset Distortion from Error: Treating the Rs. 180,000 Capital Expenditure wrongly as an expense immediately understates Net Profit and Assets by Rs. 180,000 in Year 1.",
+      "Step 4 — Reverse Error Impact: Treating the Rs. 9,000 routine repair wrongly as an asset overstates both Net Profit and Non-Current Assets by Rs. 9,000 (an Error of Principle)."
+    ],
+    "finalAnswer": "Capital items (AC installation Rs. 180,000; bank loan Rs. 500,000) belong on the Balance Sheet; Revenue items (AC servicing Rs. 9,000; daily sales Rs. 75,000) belong on the Income Statement.",
+    "examTip": "VU short questions love asking \"Difference between expenses and expenditure\": Expenditure is the broad term covering BOTH Capital and Revenue spending, while Expense is strictly the expired Revenue portion matched against current-period income."
+  },
+  {
+    "id": "mgt101-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC Rules",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Journalize the following five transactions of Mehran Distributors in proper General Journal format using DEAD-CLIC Debit/Credit rules, including concise narrations.",
+    "given": "Jan 1: Started business with Cash Rs. 350,000 and Bank balance Rs. 150,000. Jan 4: Bought goods on credit from Indus Mills Rs. 80,000. Jan 8: Bought factory machine Rs. 120,000 by cheque plus Rs. 10,000 cash for installation wages. Jan 12: Gave goods costing Rs. 5,000 as charity. Jan 18: Owner withdrew Rs. 12,000 cash and Rs. 7,000 merchandise for home use.",
+    "formulaOrRule": "DEAD-CLIC Rule: Debit increases Drawings, Expenses, Assets; Credit increases Liabilities, Income, Capital. Total Debits = Total Credits in every entry.",
+    "steps": [
+      "Step 1 — Jan 1 (Compound Opening Entry): Debit Cash A/c Rs. 350,000; Debit Bank A/c Rs. 150,000; Credit Capital A/c Rs. 500,000. (Narration: Business commenced with cash and bank capital.)",
+      "Step 2 — Jan 4 (Credit Merchandise Purchase): Debit Purchases A/c Rs. 80,000; Credit Indus Mills (Creditor) A/c Rs. 80,000. (Narration: Merchandise bought on credit.)",
+      "Step 3 — Jan 8 (Machine Purchase + Capitalized Installation): Installation wages are Capital Expenditure, so total Machine cost = Rs. 130,000. Debit Machinery A/c Rs. 130,000; Credit Bank A/c Rs. 120,000; Credit Cash A/c Rs. 10,000. (Narration: Machine acquired and installation capitalized.)",
+      "Step 4 — Jan 12 (Goods Donated as Charity): Debit Charity Expense A/c Rs. 5,000; Credit Purchases A/c Rs. 5,000. (Narration: Merchandise donated to charity at cost.)",
+      "Step 5 — Jan 18 (Owner Drawings of Cash & Goods): Debit Drawings A/c Rs. 19,000; Credit Cash A/c Rs. 12,000; Credit Purchases A/c Rs. 7,000. (Narration: Cash and goods withdrawn by owner for personal use.)"
+    ],
+    "finalAnswer": "All five journal entries balance strictly with Total Journal Debits = Total Journal Credits = Rs. 734,000 (500k + 80k + 130k + 5k + 19k).",
+    "examTip": "Always double-check compound entries (like Jan 8 and Jan 18) to confirm the sum of Debit amounts equals the sum of Credit amounts, and NEVER credit Sales for goods drawn or donated."
+  },
+  {
+    "id": "mgt101-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Single-Entry vs Double-Entry Systems",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Compare the Single-Entry System and Double-Entry Bookkeeping System across four criteria: completeness of accounts, arithmetic verification, financial statement reliability, and typical business users.",
+    "given": "Compare how a corner kiosk using Single-Entry differs from a registered trading company using Double-Entry Bookkeeping.",
+    "formulaOrRule": "Double-Entry records the dual aspect (Debit = Credit) of every transaction across Real, Personal, and Nominal accounts; Single-Entry is an incomplete record maintaining mostly Cash and Personal accounts.",
+    "steps": [
+      "Step 1 — Completeness of Accounts: Double-Entry maintains complete Real (assets), Personal (debtors/creditors/capital), and Nominal (revenues/expenses) accounts; Single-Entry typically tracks only Cash Book and personal accounts of debtors/creditors, omitting nominal and most fixed-asset ledgers.",
+      "Step 2 — Arithmetic Self-Check: Double-Entry enables preparing a Trial Balance where Total Debits must equal Total Credits to detect posting errors; Single-Entry cannot produce a Trial Balance, making fraud and errors hard to detect.",
+      "Step 3 — Financial Statement Accuracy: Double-Entry produces verified Trading, Profit & Loss Accounts and a full Balance Sheet; Single-Entry only estimates profit crudely via a Statement of Affairs (Closing Capital − Opening Capital + Drawings − Additional Capital).",
+      "Step 4 — Suitability & Legal Acceptance: Double-Entry is mandatory for limited companies, tax audits, and bank loans; Single-Entry is practiced only by very small informal businesses lacking accounting staff."
+    ],
+    "finalAnswer": "Double-Entry provides complete dual verification, Trial Balance checks, and audited financial statements; Single-Entry is incomplete, error-prone, and limited to small informal traders.",
+    "examTip": "In VU past papers, remember Single-Entry is associated with small informal businesses, while Double-Entry is required for formal commercial reporting and supports both cash and accrual accounting."
+  },
+  {
+    "id": "mgt101-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Journal, Trade & Cash Discounts",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Calculate the exact invoice, return, and settlement figures for Kaghan Traders involving Trade Discount, Return Inwards, and Cash Discount, and pass all three journal entries.",
+    "given": "Mar 1: Sold 50 heaters on credit to Ali Appliances at list price Rs. 4,000 each, less 20% Trade Discount, credit terms 5% Cash Discount if settled within 10 days. Mar 4: Ali Appliances returned 5 defective heaters. Mar 9: Ali Appliances paid the remaining balance by cheque within the discount window.",
+    "formulaOrRule": "Net Invoice = Gross List Price − Trade Discount (never journalized); Returns valued at net invoiced price per unit; Cash Discount = % × Net Payable Balance after Returns.",
+    "steps": [
+      "Step 1 — Compute Net Sales Invoice (Mar 1): Gross Price = 50 × Rs. 4,000 = Rs. 200,000. Less 20% Trade Discount (Rs. 40,000) → Net Invoice = Rs. 160,000 (Rs. 3,200 net per heater). Entry: Debit Ali Appliances A/c Rs. 160,000; Credit Sales A/c Rs. 160,000.",
+      "Step 2 — Compute Credit Note for Return Inwards (Mar 4): 5 returned heaters × Rs. 3,200 net price = Rs. 16,000. Entry: Debit Return Inwards A/c Rs. 16,000; Credit Ali Appliances A/c Rs. 16,000.",
+      "Step 3 — Compute Remaining Balance & 5% Cash Discount (Mar 9): Remaining Receivable = Rs. 160,000 − Rs. 16,000 = Rs. 144,000. Cash Discount Allowed (5%) = Rs. 144,000 × 5% = Rs. 7,200. Net Cheque Received = Rs. 144,000 − Rs. 7,200 = Rs. 136,800.",
+      "Step 4 — Pass Settlement Entry (Mar 9): Debit Bank A/c Rs. 136,800; Debit Discount Allowed A/c Rs. 7,200; Credit Ali Appliances A/c Rs. 144,000 (clearing Ali's account to zero)."
+    ],
+    "finalAnswer": "Net Sales = Rs. 160,000; Return Inwards = Rs. 16,000; Discount Allowed = Rs. 7,200; Cheque Received = Rs. 136,800.",
+    "examTip": "Always deduct BOTH Trade Discount AND Sales Returns before multiplying by the Cash Discount percentage—never give a customer a cash discount on returned goods!"
+  },
+  {
+    "id": "mgt101-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Three-Column Cash Book & Contra Entries",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare the column summaries and closing balances of a Three-Column Cash Book for Frontier Mart for April 2025, explicitly identifying all Contra Entries and explaining how Discount totals are posted.",
+    "given": "Apr 1: Opening Cash Rs. 30,000 (Dr), Bank Overdraft Rs. 15,000 (Cr). Apr 5: Cash sales Rs. 45,000. Apr 8: Deposited Rs. 35,000 cash from till into bank. Apr 14: Received cheque Rs. 28,500 from debtor Kamran in full settlement of Rs. 30,000. Apr 20: Paid supplier Tariq Rs. 19,200 by cheque after deducting Rs. 800 discount. Apr 25: Withdrew Rs. 6,000 from bank for office cash use.",
+    "formulaOrRule": "Three-Column Cash Book tracks Discount Allowed (Dr), Discount Received (Cr), Cash (Dr/Cr), and Bank (Dr/Cr). Contra Entries (C) affect Cash and Bank simultaneously.",
+    "steps": [
+      "Step 1 — Record Opening Balances (Apr 1): Debit Cash column Rs. 30,000 (Balance b/d); Credit Bank column Rs. 15,000 (Balance b/d — Bank Overdraft).",
+      "Step 2 — Record Receipts & Payments (Apr 5, 14, 20): Apr 5 Debit Cash Rs. 45,000 (Sales); Apr 14 Debit Discount Allowed Rs. 1,500 and Debit Bank Rs. 28,500 (Kamran); Apr 20 Credit Discount Received Rs. 800 and Credit Bank Rs. 19,200 (Tariq).",
+      "Step 3 — Record Both Contra Entries (C): Apr 8 (Cash banked) → Debit Bank Rs. 35,000 (C) and Credit Cash Rs. 35,000 (C). Apr 25 (Bank withdrawn for office use) → Debit Cash Rs. 6,000 (C) and Credit Bank Rs. 6,000 (C).",
+      "Step 4 — Balance Cash Column: Total Dr = 30,000 + 45,000 + 6,000 = Rs. 81,000; Total Cr = Rs. 35,000 → Closing Cash Balance c/d (Cr side) / b/d (Dr side) = Rs. 46,000 (Favorable Dr).",
+      "Step 5 — Balance Bank Column & Post Discounts: Bank Total Dr = 28,500 + 35,000 = Rs. 63,500; Bank Total Cr = 15,000 + 19,200 + 6,000 = Rs. 40,200 → Closing Bank Balance = Rs. 23,300 (Favorable Dr, overdraft cleared!). Post Discount Allowed total Rs. 1,500 to Dr of Discount Allowed A/c, and Discount Received total Rs. 800 to Cr of Discount Received A/c."
+    ],
+    "finalAnswer": "Closing Cash = Rs. 46,000 (Dr); Closing Bank = Rs. 23,300 (Dr, Favorable); Discount Allowed Dr Rs. 1,500; Discount Received Cr Rs. 800.",
+    "examTip": "Remember: an opening Bank Overdraft starts on the CREDIT side of the Bank column, and withdrawing cash for OFFICE use is a Contra Entry (C), whereas withdrawing cash for OWNER personal use is Drawings (not Contra)."
+  },
+  {
+    "id": "mgt101-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Imprest Petty Cash Book",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Explain how the Imprest Petty Cash System maintains internal control and compute the exact closing balance, expense column totals, and month-end reimbursement from the following March petty cash vouchers.",
+    "given": "Fixed Imprest Float = Rs. 15,000. March payments: Postage Rs. 1,800; Courier stamps Rs. 950; Office tea & milk Rs. 3,400; Stationery Rs. 2,750; Local rickshaw fares Rs. 2,100.",
+    "formulaOrRule": "Closing Petty Cash = Imprest Float − Total Petty Vouchers Paid; Month-End Reimbursement = Exact Total Petty Vouchers Paid (restoring balance to Float).",
+    "steps": [
+      "Step 1 — Classify Vouchers into Analytical Columns: Postage & Courier = 1,800 + 950 = Rs. 2,750; Refreshments = Rs. 3,400; Stationery = Rs. 2,750; Local Conveyance = Rs. 2,100.",
+      "Step 2 — Sum Total Petty Cash Expenditure: 2,750 + 3,400 + 2,750 + 2,100 = Rs. 11,000.",
+      "Step 3 — Compute Closing Petty Cash Balance & Imprest Verification: Rs. 15,000 Float − Rs. 11,000 Spent = Rs. 4,000 physical cash remaining. At any moment, Cash in Box (Rs. 4,000) + Signed Vouchers (Rs. 11,000) MUST equal Rs. 15,000, preventing petty theft.",
+      "Step 4 — Reimburse Exact Amount Spent & Post Totals: Main cashier writes reimbursement of Rs. 11,000 (Debit Petty Cash Rs. 11,000; Credit Cash/Bank Rs. 11,000), restoring float to Rs. 15,000; only the four expense column totals are debited in the General Ledger."
+    ],
+    "finalAnswer": "Total Petty Expenses = Rs. 11,000; Closing Balance before reimbursement = Rs. 4,000; Reimbursement required = Rs. 11,000 (restoring Rs. 15,000 Imprest Float).",
+    "examTip": "Always double-check whether the exam asks for the REMAINING cash (Rs. 4,000) or the REIMBURSEMENT cheque (Rs. 11,000)—under Imprest, reimbursement ALWAYS equals total spent."
+  },
+  {
+    "id": "mgt101-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Ledger Balancing & Trial Balance",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Construct the Cash T-Account, balance it properly using c/d and b/d labels, and extract a balanced Trial Balance (TB) from the complete list of year-end ledger balances for Lahore Stationers.",
+    "given": "Cash transactions: Opening Capital Rs. 200,000 (Dr), Cash Sales Rs. 140,000 (Dr), Paid Purchases Rs. 95,000 (Cr), Paid Rent Rs. 25,000 (Cr), Bought Furniture Rs. 60,000 (Cr), Drawings Rs. 15,000 (Cr). Other year-end balances: Creditors Rs. 40,000; Credit Purchases Rs. 40,000 (total Purchases Rs. 135,000); Debtors Rs. 50,000; Credit Sales Rs. 50,000 (total Sales Rs. 190,000).",
+    "formulaOrRule": "Balance c/d equalizes the shorter side of a T-account and opens as Balance b/d on the larger side. In a Trial Balance (TB), DEAD accounts go in Debit column and CLIC accounts go in Credit column.",
+    "steps": [
+      "Step 1 — Balance the Cash T-Account: Debit Side (Inflows) = Capital 200,000 + Cash Sales 140,000 = Rs. 340,000. Credit Side (Outflows) = Purchases 95,000 + Rent 25,000 + Furniture 60,000 + Drawings 15,000 = Rs. 195,000. Balance c/d (Cr side) = 340,000 − 195,000 = Rs. 145,000 → Balance b/d (Dr side) = Rs. 145,000.",
+      "Step 2 — List All DEBIT Balances (DEAD: Assets, Expenses, Drawings): Cash Rs. 145,000 + Debtors Rs. 50,000 + Furniture Rs. 60,000 + Purchases Rs. 135,000 + Rent Expense Rs. 25,000 + Drawings Rs. 15,000.",
+      "Step 3 — Sum Trial Balance Debit Column: 145,000 + 50,000 + 60,000 + 135,000 + 25,000 + 15,000 = Rs. 430,000.",
+      "Step 4 — List & Sum All CREDIT Balances (CLIC: Liabilities, Income, Capital): Capital Rs. 200,000 + Sales Rs. 190,000 + Creditors Rs. 40,000 = Rs. 430,000.",
+      "Step 5 — Confirm Arithmetic Equality: Total Debits (Rs. 430,000) = Total Credits (Rs. 430,000) — Trial Balance agrees."
+    ],
+    "finalAnswer": "Cash Closing Debit Balance = Rs. 145,000; Trial Balance Totals agree at Rs. 430,000 Debit = Rs. 430,000 Credit.",
+    "examTip": "If a Trial Balance fails to balance in an exam, first check whether Drawings (always Debit) or Return Inwards/Outwards were placed in the wrong column."
+  },
+  {
+    "id": "mgt101-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense Account",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Pass the exact rectifying journal entries for the following five classic VU examination accounting errors (indicating whether each affects the Trial Balance or requires a Suspense Account).",
+    "given": "(1) Salaries paid Rs. 13,000 was wrongly recorded on both sides as Rs. 1,300. (2) Credit purchase from Mr. B of Rs. 5,500 was entered in the Purchases Book as Rs. 4,500. (3) Cash sale of Rs. 10,000 was debited to Sales A/c and credited to Cash A/c. (4) Machinery repairs of Rs. 500 were debited to Machinery A/c. (5) Sales Day Book total was undercast by Rs. 2,200 (Suspense Account opened).",
+    "formulaOrRule": "Two-sided errors (Original Entry, Complete Reversal, Principle) do NOT use Suspense Account; one-sided casting/posting errors ALWAYS clear through Suspense Account.",
+    "steps": [
+      "Step 1 — Error (1) [Error of Original Entry — shortfall Rs. 11,700, no Suspense]: Both Salaries and Cash were understated by 13,000 − 1,300 = Rs. 11,700. Rectifying Entry: Debit Salaries Expense A/c Rs. 11,700; Credit Cash A/c Rs. 11,700.",
+      "Step 2 — Error (2) [Error of Original Entry — shortfall Rs. 1,000, no Suspense]: Both Purchases and Mr. B were recorded Rs. 1,000 too low. Rectifying Entry: Debit Purchases A/c Rs. 1,000; Credit Mr. B A/c Rs. 1,000.",
+      "Step 3 — Error (3) [Complete Reversal — double amount Rs. 20,000, no Suspense]: Reversing an inverted cash sale requires 2 × Rs. 10,000 = Rs. 20,000. Rectifying Entry: Debit Cash A/c Rs. 20,000; Credit Sales A/c Rs. 20,000.",
+      "Step 4 — Error (4) [Error of Principle — no Suspense]: Move Rs. 500 from Machinery Asset to Repairs Expense. Rectifying Entry: Debit Repairs Expense A/c Rs. 500; Credit Machinery A/c Rs. 500.",
+      "Step 5 — Error (5) [One-sided Undercast of Sales Day Book — uses Suspense]: Sales Account was credited Rs. 2,200 too low while customer accounts were right. Rectifying Entry: Debit Suspense A/c Rs. 2,200; Credit Sales A/c Rs. 2,200."
+    ],
+    "finalAnswer": "(1) Salaries Dr / Cash Cr 11,700; (2) Purchases Dr / Mr. B Cr 1,000; (3) Cash Dr / Sales Cr 20,000; (4) Repairs Dr / Machinery Cr 500; (5) Suspense Dr / Sales Cr 2,200.",
+    "examTip": "Before touching Suspense Account, ask: \"Did BOTH Debit and Credit get recorded by the same figure?\" If yes, NEVER involve Suspense Account."
+  },
+  {
+    "id": "mgt101-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Trial Balance Limitations & Error Classes",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Why is an agreeing Trial Balance (TB) not conclusive proof of error-free books? Explain any four distinct classes of errors that do NOT disturb Trial Balance equality, with one concrete example each.",
+    "given": "A Trial Balance balances at Rs. 650,000 Debit = Rs. 650,000 Credit, yet an audit still uncovers major errors.",
+    "formulaOrRule": "A Trial Balance only proves that Total Debits posted equal Total Credits posted—any mistake that keeps Dr = Cr remains invisible.",
+    "steps": [
+      "Step 1 — Error of Complete Omission: An entire credit sales invoice of Rs. 18,000 is misplaced and never entered in the Sales Day Book or posted to either account; both Dr and Cr are short by Rs. 18,000, so TB still agrees.",
+      "Step 2 — Error of Commission: A Rs. 4,000 credit sale to Tariq is debited to Tahir's account instead; Total Debits still equal Total Credits, hiding the wrong customer balance.",
+      "Step 3 — Error of Principle: Buying new office furniture for Rs. 35,000 is debited to Purchases Expense instead of Furniture Asset; Dr equals Cr, but profit and assets are both misstated.",
+      "Step 4 — Complete Reversal & Compensating Errors: Recording a Rs. 6,000 cash receipt from a debtor as Dr Debtor / Cr Cash keeps Dr = Cr; likewise, overcasting Rent by Rs. 500 and overcasting Sales by Rs. 500 cancel each other out on the TB."
+    ],
+    "finalAnswer": "A Trial Balance checks arithmetic posting equality only; Omission, Commission, Principle, Original Entry, Complete Reversal, and Compensating errors all preserve Dr = Cr and escape Trial Balance detection.",
+    "examTip": "Memorize the 6-item checklist (Omission, Commission, Principle, Original Entry, Reversal, Compensating)—it appears in virtually every VU MGT101 midterm paper."
+  },
+  {
+    "id": "mgt101-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Period-End Adjusting Journal Entries",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Pass the four required year-end Adjusting Journal Entries as of December 31, 2025 for Silkway Services and state the exact Income Statement and Balance Sheet classification for each item.",
+    "given": "(1) December office salaries of Rs. 28,000 remain unpaid. (2) Annual warehouse insurance of Rs. 48,000 was paid on September 1, 2025 and debited to Insurance Expense. (3) Investment interest of Rs. 6,500 has been earned for Q4 but will arrive in January 2026. (4) Rs. 30,000 received on November 1, 2025 for a 6-month maintenance contract was credited entirely to Service Revenue.",
+    "formulaOrRule": "Every adjusting entry adjusts one Income Statement account and one Balance Sheet account (Accrued/Prepaid/Unearned), never Cash.",
+    "steps": [
+      "Step 1 — Accrued Salaries (Rs. 28,000): Debit Salaries Expense Rs. 28,000; Credit Accrued Salaries Payable Rs. 28,000. Impact: Increases P&L Expense by Rs. 28,000; Current Liability Rs. 28,000 on Balance Sheet.",
+      "Step 2 — Prepaid Insurance (Sep–Dec = 4 months expired; Jan–Aug = 8 months unexpired): Unexpired Prepaid = 48,000 × (8/12) = Rs. 32,000 (Expired Expense = Rs. 16,000). Entry: Debit Prepaid Insurance Rs. 32,000; Credit Insurance Expense Rs. 32,000. Impact: P&L Expense Rs. 16,000; Current Asset Rs. 32,000.",
+      "Step 3 — Accrued Interest Income (Rs. 6,500): Debit Accrued Interest Receivable Rs. 6,500; Credit Interest Income Rs. 6,500. Impact: Adds Rs. 6,500 Other Income in P&L; Current Asset Rs. 6,500.",
+      "Step 4 — Unearned Maintenance Revenue (Nov–Dec = 2 months earned = Rs. 10,000; Jan–Apr = 4 months unearned = Rs. 20,000): Entry: Debit Service Revenue Rs. 20,000; Credit Unearned Service Revenue Rs. 20,000. Impact: P&L Revenue Rs. 10,000; Current Liability Rs. 20,000."
+    ],
+    "finalAnswer": "Total Balance Sheet Current Assets created = Rs. 38,500 (Prepaid 32,000 + Accrued Interest 6,500); Current Liabilities created = Rs. 48,000 (Accrued Salaries 28,000 + Unearned Revenue 20,000).",
+    "examTip": "Count months carefully on calendar fingers! September 1 to December 31 is FOUR full months (Sep, Oct, Nov, Dec), NOT three."
+  },
+  {
+    "id": "mgt101-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Closing Stock Accounting Treatment",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Explain the difference in accounting treatment when Closing Stock is given OUTSIDE the Trial Balance versus when Closing Stock appears INSIDE the Trial Balance, and prove mathematically why understating Closing Stock understates Gross Profit.",
+    "given": "Suppose Net Sales = Rs. 200,000, Opening Stock = Rs. 30,000, Net Purchases = Rs. 120,000. Compare Gross Profit when Closing Stock is Rs. 40,000 versus understated at Rs. 30,000.",
+    "formulaOrRule": "Cost of Goods Sold (COGS) = Opening Stock + Net Purchases − Closing Stock; Gross Profit = Net Sales − COGS.",
+    "steps": [
+      "Step 1 — Closing Stock Outside Trial Balance (Adjustment Note): It has not yet been entered into the ledger, so it gets TWO treatments—(a) deducted from Goods Available for Sale in the Trading Account (reducing COGS), and (b) reported as a Current Asset on the Balance Sheet.",
+      "Step 2 — Closing Stock Inside Trial Balance: It means Adjusted Purchases (Opening Stock + Purchases − Closing Stock) have ALREADY been posted in the ledger; therefore, Closing Stock appears ONLY ONCE on the Balance Sheet under Current Assets (never deducted again in Trading Account).",
+      "Step 3 — Mathematical Proof (Closing Stock = Rs. 40,000): COGS = 30,000 + 120,000 − 40,000 = Rs. 110,000 → Gross Profit = 200,000 − 110,000 = Rs. 90,000.",
+      "Step 4 — Effect of Understating Closing Stock by Rs. 10,000 (Rs. 30,000): COGS rises to 30,000 + 120,000 − 30,000 = Rs. 120,000 → Gross Profit drops to 200,000 − 120,000 = Rs. 80,000 (understated by Rs. 10,000)."
+    ],
+    "finalAnswer": "Outside TB = Trading Account & Balance Sheet; Inside TB = Balance Sheet ONLY. Lowering Closing Stock by Rs. 10,000 increases COGS by Rs. 10,000 and lowers Gross Profit by Rs. 10,000.",
+    "examTip": "Remember the golden direction rule: Closing Stock and Gross Profit move in the SAME direction; Opening Stock and Gross Profit move in OPPOSITE directions."
+  },
+  {
+    "id": "mgt101-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS Schedule",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare a complete Trading Account / Cost of Goods Sold (COGS) statement and calculate Gross Profit and Gross Profit Margin for Chenab Textiles for the year ended December 31, 2025.",
+    "given": "Sales Rs. 640,000; Return Inwards Rs. 15,000; Opening Stock Rs. 72,000; Purchases Rs. 390,000; Return Outwards Rs. 12,000; Carriage Inwards Rs. 14,000; Import Duty on Purchases Rs. 8,000; Carriage Outwards Rs. 11,000; Goods withdrawn by owner for personal use Rs. 5,000 (not yet adjusted); Closing Stock Rs. 85,000.",
+    "formulaOrRule": "Net Sales = Sales − Return Inwards; Adjusted Net Purchases = Purchases − Return Outwards − Drawings of Goods; COGS = Opening Stock + Adjusted Net Purchases + Direct Buying Costs − Closing Stock.",
+    "steps": [
+      "Step 1 — Compute Net Sales: Gross Sales (Rs. 640,000) − Return Inwards (Rs. 15,000) = Rs. 625,000.",
+      "Step 2 — Compute Adjusted Net Purchases: Purchases (Rs. 390,000) − Return Outwards (Rs. 12,000) − Owner Drawings of Goods (Rs. 5,000) = Rs. 373,000.",
+      "Step 3 — Compute Cost of Goods Available for Sale & COGS: Opening Stock (72,000) + Adjusted Net Purchases (373,000) + Carriage Inwards (14,000) + Import Duty (8,000) = Rs. 467,000 Available. Less Closing Stock (85,000) → Cost of Goods Sold (COGS) = Rs. 382,000. (Note: Carriage Outwards Rs. 11,000 is excluded from COGS and goes to P&L.)",
+      "Step 4 — Compute Gross Profit & Margin: Gross Profit = Net Sales (625,000) − COGS (382,000) = Rs. 243,000. Gross Profit Margin = (243,000 ÷ 625,000) × 100 = 38.88%."
+    ],
+    "finalAnswer": "Net Sales = Rs. 625,000; Cost of Goods Sold (COGS) = Rs. 382,000; Gross Profit = Rs. 243,000 (Gross Margin = 38.88%).",
+    "examTip": "Always watch out for Carriage Outwards planted inside a Trading Account question—it is a selling expense for the Profit & Loss Account, never part of COGS."
+  },
+  {
+    "id": "mgt101-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Profit & Loss Account with Adjustments",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare the complete Income Statement (Trading and Profit & Loss Account) for Khalil & Sons for the year ended December 31, 2025 incorporating year-end adjustments.",
+    "given": "Sales Rs. 480,000; Opening Stock Rs. 60,000; Purchases Rs. 160,000; Carriage Inwards Rs. 3,400; Wages (Direct) Rs. 32,000; Carriage Outwards Rs. 5,000; Salaries Rs. 24,000; Trade Expenses Rs. 12,000; Discount Allowed Rs. 1,900; Advertisement Rs. 5,000; Bad Debts Rs. 1,800; Insurance Rs. 4,400; Interest Received Rs. 2,000; Discount Received Rs. 2,000. Adjustments: Closing Stock Rs. 90,000; Accrued Salaries Rs. 4,000; Prepaid Insurance Rs. 1,400; Depreciation on Plant & Machinery (Rs. 100,000) @ 10%.",
+    "formulaOrRule": "Gross Profit = Sales − COGS; Net Profit = Gross Profit + Other Incomes − Total Adjusted Operating Expenses.",
+    "steps": [
+      "Step 1 — Trading Account (COGS & Gross Profit): COGS = Opening Stock (60,000) + Purchases (160,000) + Carriage Inwards (3,400) + Direct Wages (32,000) − Closing Stock (90,000) = Rs. 165,400. Gross Profit = 480,000 − 165,400 = Rs. 314,600.",
+      "Step 2 — Add Other Incomes to Gross Profit: Gross Profit (314,600) + Interest Received (2,000) + Discount Received (2,000) = Total Credit Income Rs. 318,600.",
+      "Step 3 — Compute Adjusted Operating Expenses: Salaries = 24,000 + 4,000 (Accrued) = Rs. 28,000; Insurance = 4,400 − 1,400 (Prepaid) = Rs. 3,000; Plant Depreciation = 10% × 100,000 = Rs. 10,000; plus Carriage Outwards (5,000), Trade Expenses (12,000), Discount Allowed (1,900), Advertisement (5,000), and Bad Debts (1,800).",
+      "Step 4 — Sum Operating Expenses & Compute Net Profit: Total Operating Expenses = 28,000 + 3,000 + 10,000 + 5,000 + 12,000 + 1,900 + 5,000 + 1,800 = Rs. 66,700. Net Profit = 318,600 − 66,700 = Rs. 251,900."
+    ],
+    "finalAnswer": "Cost of Goods Sold = Rs. 165,400; Gross Profit = Rs. 314,600; Total Operating Expenses = Rs. 66,700; Net Profit = Rs. 251,900.",
+    "examTip": "Present Trading and Profit & Loss cleanly in vertical report format showing exact subtotals for COGS, Gross Profit, Other Income, Operating Expenses, and Net Profit."
+  },
+  {
+    "id": "mgt101-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Classified Balance Sheet & Working Capital",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Using the year-end balances of Khalil & Sons (continuing from Net Profit Rs. 251,900), prepare a Classified Balance Sheet (Statement of Financial Position) as at December 31, 2025, prove Assets = Equity + Liabilities, and compute Working Capital.",
+    "given": "Non-Current Assets: Building Rs. 170,000; Plant & Machinery Rs. 100,000 (less Year Depreciation Rs. 10,000); Furniture Rs. 36,000. Current Assets: Closing Stock Rs. 90,000; Sundry Debtors Rs. 100,000; Bills Receivable Rs. 50,000; Prepaid Insurance Rs. 1,400; Bank Balance Rs. 20,000. Equity & Liabilities: Opening Capital Rs. 171,500; Net Profit Rs. 251,900; Drawings Rs. 10,000; Bank Loan (Long-Term) Rs. 100,000; Sundry Creditors Rs. 40,000; Accrued Salaries Rs. 4,000.",
+    "formulaOrRule": "Total Assets (Non-Current + Current) = Closing Owner's Equity (Opening Capital + Net Profit − Drawings) + Non-Current Liabilities + Current Liabilities; Working Capital = Current Assets − Current Liabilities.",
+    "steps": [
+      "Step 1 — Compute Total Non-Current Assets: Building (170,000) + Net Plant & Machinery (100,000 − 10,000 = 90,000) + Furniture (36,000) = Rs. 296,000.",
+      "Step 2 — Compute Total Current Assets: Closing Stock (90,000) + Sundry Debtors (100,000) + Bills Receivable (50,000) + Prepaid Insurance (1,400) + Bank Balance (20,000) = Rs. 261,400. Total Assets = 296,000 + 261,400 = Rs. 557,400.",
+      "Step 3 — Compute Closing Owner's Equity: Opening Capital (171,500) + Net Profit (251,900) − Drawings (10,000) = Rs. 413,400.",
+      "Step 4 — Sum Liabilities & Verify Balance Sheet Equality: Non-Current Liabilities (Bank Loan Rs. 100,000) + Current Liabilities (Sundry Creditors 40,000 + Accrued Salaries 4,000 = Rs. 44,000) = Total Liabilities Rs. 144,000. Total Equity & Liabilities = 413,400 + 144,000 = Rs. 557,400 (= Total Assets!).",
+      "Step 5 — Calculate Working Capital: Current Assets (Rs. 261,400) − Current Liabilities (Rs. 44,000) = +Rs. 217,400 (strong positive liquidity)."
+    ],
+    "finalAnswer": "Total Assets = Total Equity & Liabilities = Rs. 557,400 (Closing Equity Rs. 413,400); Working Capital = Rs. 217,400.",
+    "examTip": "Always verify that every adjustment made in the Income Statement (Depreciation, Prepaid Insurance, Accrued Salaries, Closing Stock) appears in its exact mirror slot on the Balance Sheet—if it misses one, the Balance Sheet will not tally!"
+  },
+  {
+    "id": "mgt101-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Year-End Closing Entries",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Pass the four formal Year-End Closing Entries for a service firm reporting Service Revenue Rs. 320,000, Salaries Expense Rs. 140,000, Rent Expense Rs. 60,000, Utilities Expense Rs. 25,000, and Owner Drawings Rs. 35,000.",
+    "given": "All accounts are nominal/temporary accounts that must close to zero at December 31 via the Profit & Loss Summary Account and Capital Account.",
+    "formulaOrRule": "Close Revenues by Debiting them to P&L (Cr); Close Expenses by Crediting them to P&L (Dr); Transfer Net Profit (Dr P&L / Cr Capital); Close Drawings (Dr Capital / Cr Drawings).",
+    "steps": [
+      "Step 1 — Close Revenue Account: Debit Service Revenue A/c Rs. 320,000; Credit Profit & Loss Summary A/c Rs. 320,000.",
+      "Step 2 — Close All Expense Accounts (Total = 140k + 60k + 25k = Rs. 225,000): Debit Profit & Loss Summary A/c Rs. 225,000; Credit Salaries Expense Rs. 140,000; Credit Rent Expense Rs. 60,000; Credit Utilities Expense Rs. 25,000.",
+      "Step 3 — Close Net Profit to Capital (320,000 − 225,000 = Rs. 95,000): Debit Profit & Loss Summary A/c Rs. 95,000; Credit Capital A/c Rs. 95,000.",
+      "Step 4 — Close Owner Drawings Directly to Capital: Debit Capital A/c Rs. 35,000; Credit Drawings A/c Rs. 35,000. (Net increase in Capital = 95,000 − 35,000 = Rs. 60,000.)"
+    ],
+    "finalAnswer": "All revenue, expense, P&L summary, and drawings accounts close to Rs. 0; Owner's Capital increases by a net Rs. 60,000 (Rs. 95,000 Net Profit less Rs. 35,000 Drawings).",
+    "examTip": "Drawings is NEVER closed through the Profit & Loss Account—it reduces Owner's Equity directly via Debit Capital / Credit Drawings."
+  },
+  {
+    "id": "mgt101-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS) — Favorable Balance",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare (a) an Adjusted Cash Book (Bank Column) and (b) a Bank Reconciliation Statement (BRS) as at December 31, 2025 for Margalla Traders starting from an unadjusted favorable Cash Book balance.",
+    "given": "Unadjusted Cash Book balance (Dr, Favorable) = Rs. 64,500. Differences discovered: (1) Bank service charges Rs. 750 and standing order for insurance Rs. 4,250 appear only on Bank Statement. (2) Customer Ali deposited Rs. 11,000 directly into the bank. (3) A customer cheque of Rs. 6,500 returned dishonored (Non-Sufficient Funds (NSF)) not yet entered in Cash Book. (4) Cheques issued to suppliers totaling Rs. 18,400 have not yet been presented. (5) Cheques deposited on Dec 30 totaling Rs. 9,900 were credited by the bank on Jan 2.",
+    "formulaOrRule": "Stage 1 Adjusted Cash Book = Unadjusted CB + Direct Credits − Bank Charges/Standing Orders/NSF Cheques. Stage 2 BRS (Favorable CB → Bank Statement) = Adjusted CB + Unpresented Cheques − Uncredited Deposits.",
+    "steps": [
+      "Step 1 — Stage 1 Adjusted Cash Book Additions (Debit): Start with Unadjusted Dr Balance Rs. 64,500 + Direct deposit by Ali Rs. 11,000 = Rs. 75,500.",
+      "Step 2 — Stage 1 Adjusted Cash Book Deductions (Credit): Deduct Bank charges (750) + Standing order insurance (4,250) + Dishonored NSF cheque (6,500) = Rs. 11,500. Adjusted Cash Book Balance = Rs. 75,500 − Rs. 11,500 = Rs. 64,000 (Favorable Dr).",
+      "Step 3 — Stage 2 Bank Reconciliation Statement (BRS) — Add Unpresented Cheques: Start with Adjusted Cash Book Rs. 64,000 + Unpresented Cheques Rs. 18,400 = Rs. 82,400.",
+      "Step 4 — Deduct Uncredited Deposits (Deposits in Transit): Rs. 82,400 − Rs. 9,900 = Rs. 72,500 Favorable Credit Balance as per Bank Statement."
+    ],
+    "finalAnswer": "Adjusted Cash Book Balance = Rs. 64,000 (Favorable Dr, reported on Balance Sheet); Balance as per Bank Statement = Rs. 72,500 (Favorable Cr).",
+    "examTip": "Remember that the Balance Sheet reports the ADJUSTED CASH BOOK balance (Rs. 64,000), NOT the unadjusted Cash Book and NOT the Bank Statement balance."
+  },
+  {
+    "id": "mgt101-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS) — Overdraft Case",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Starting from a Bank Overdraft balance as per Pass Book (Bank Statement), prepare a Bank Reconciliation Statement (BRS) as on June 30, 2025 to determine the unadjusted Cash Book balance.",
+    "given": "1. Bank Overdraft as per Pass Book (Dr) = Rs. 16,600. 2. Direct deposit by a debtor into bank in June (not recorded in Cash Book) = Rs. 2,000. 3. Interest on overdraft Rs. 400 and bank charges Rs. 200 debited in Pass Book only. 4. Cheque deposited in June but credited by bank in July = Rs. 8,000. 5. Cheques drawn in June but presented in August = Rs. 20,000, Rs. 1,200, and Rs. 400 (total Rs. 21,600).",
+    "formulaOrRule": "Using foolproof signed algebra (Bank Statement Overdraft Dr = negative −16,600): Start at Bank Statement and reverse every timing/unrecorded difference to reach Unadjusted Cash Book.",
+    "steps": [
+      "Step 1 — Establish Starting Signed Balance (Pass Book Overdraft): Pass Book = −Rs. 16,600 (overdraft).",
+      "Step 2 — Reverse Timing Differences (Bank Statement → Cash Book): Unpresented Cheques (Rs. 21,600) were already deducted in Cash Book → Subtract Rs. 21,600 (−16,600 − 21,600 = −38,200). Uncredited Cheque (Rs. 8,000) was already added in Cash Book → Add Rs. 8,000 (−38,200 + 8,000 = −30,200).",
+      "Step 3 — Reverse Items Only in Pass Book (to find Unadjusted Cash Book): Direct deposit (Rs. 2,000) increased Pass Book but is NOT in Cash Book → Subtract Rs. 2,000 (−30,200 − 2,000 = −32,200). Overdraft interest (Rs. 400) and bank charges (Rs. 200) reduced Pass Book but are NOT in Cash Book → Add Rs. 600 (−32,200 + 600 = −31,600).",
+      "Step 4 — Verify Forward Direction (Unadjusted CB → Pass Book): −31,600 + 2,000 (direct deposit) − 600 (charges/int) + 21,600 (unpresented) − 8,000 (uncredited) = −Rs. 16,600 Pass Book Overdraft (Exact Match!)."
+    ],
+    "finalAnswer": "Unadjusted Balance as per Cash Book = Rs. 31,600 Overdraft (Credit balance).",
+    "examTip": "Always verify an overdraft BRS by checking the forward math from Cash Book back to Pass Book—signed arithmetic (+ for favorable, − for overdraft) eliminates sign-flip errors 100% of the time."
+  },
+  {
+    "id": "mgt101-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Depreciation: SLM vs Reducing Balance & Rate Formula",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Compare 3-year depreciation schedules for a machine costing Rs. 120,000 (Residual Value Rs. 40,000, Useful Life 5 years) under Straight-Line Method (SLM) and Reducing Balance Method (RBM) at 20%, and also compute the exact SLM rate on depreciable cost.",
+    "given": "Original Cost = Rs. 120,000; Residual Value = Rs. 40,000; Useful Life = 5 years; Reducing Balance Rate = 20% per annum.",
+    "formulaOrRule": "Straight-Line Method (SLM): Annual Charge = (Cost − Residual Value) ÷ Life. Reducing Balance Method (RBM): Annual Charge = Opening Written Down Value (WDV) × Rate (%).",
+    "steps": [
+      "Step 1 — Compute Straight-Line Method (SLM) Annual Charge & Rate: Depreciable Amount = 120,000 − 40,000 = Rs. 80,000. Annual SLM Charge = Rs. 80,000 ÷ 5 = Rs. 16,000/yr. SLM Rate on Depreciable Amount = 16,000 ÷ 80,000 = 20% (or 13.33% of Original Cost).",
+      "Step 2 — 3-Year SLM Carrying Values (WDV): Year 1: Dep 16,000 → WDV Rs. 104,000; Year 2: Dep 16,000 → WDV Rs. 88,000; Year 3: Dep 16,000 → WDV Rs. 72,000 (Total 3-Yr SLM Dep = Rs. 48,000).",
+      "Step 3 — 3-Year Reducing Balance Method (RBM @ 20% on Opening WDV): Year 1: 20% × 120,000 = Rs. 24,000 → WDV Rs. 96,000; Year 2: 20% × 96,000 = Rs. 19,200 → WDV Rs. 76,800; Year 3: 20% × 76,800 = Rs. 15,360 → WDV Rs. 61,440 (Total 3-Yr RBM Dep = Rs. 58,560).",
+      "Step 4 — Compare Pattern: SLM keeps annual expense flat (ideal for buildings/furniture), whereas RBM front-loads depreciation in early years (Rs. 24,000 → 19,200 → 15,360) to offset rising later-year repair expenses on machinery and vehicles."
+    ],
+    "finalAnswer": "End of Year 3 WDV: Straight-Line Method = Rs. 72,000 (Accum. Dep Rs. 48,000); Reducing Balance Method = Rs. 61,440 (Accum. Dep Rs. 58,560).",
+    "examTip": "When a Reducing Balance percentage (e.g., 20%) is already given, apply it directly to Opening Cost/WDV WITHOUT subtracting Residual Value first—Residual Value is only used when deriving the RBM rate via 1 − (RV/C)^(1/n)."
+  },
+  {
+    "id": "mgt101-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Asset Disposal & Revaluation Surplus",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Part A: Pass all journal entries and construct the Asset Disposal Account for a delivery van costing Rs. 600,000 (Accumulated Depreciation Rs. 360,000) sold for Rs. 275,000 cash. Part B: Calculate WDV and Revaluation Surplus for a factory building costing Rs. 1,500,000 (Accumulated Depreciation Rs. 450,000) revalued to Rs. 1,800,000.",
+    "given": "Part A: Van Cost Rs. 600,000; Accumulated Depreciation Rs. 360,000; Cash Proceeds Rs. 275,000. Part B: Building Cost Rs. 1,500,000; Accumulated Depreciation Rs. 450,000; Fair Value Rs. 1,800,000.",
+    "formulaOrRule": "Written Down Value (WDV) = Cost − Accumulated Depreciation; Gain/Loss on Disposal = Proceeds − WDV; Revaluation Surplus = Fair Value − WDV (credited to Revaluation Reserve).",
+    "steps": [
+      "Step 1 (Part A — Transfer Original Cost to Disposal): Debit Asset Disposal A/c Rs. 600,000; Credit Delivery Van A/c Rs. 600,000.",
+      "Step 2 (Part A — Transfer Accumulated Depreciation to Disposal): Debit Accumulated Depreciation A/c Rs. 360,000; Credit Asset Disposal A/c Rs. 360,000. (Net Carrying Amount / WDV in Disposal = Rs. 240,000.)",
+      "Step 3 (Part A — Record Cash Proceeds & Recognize Gain): Debit Cash/Bank A/c Rs. 275,000; Credit Asset Disposal A/c Rs. 275,000. Gain on Disposal = Rs. 275,000 − Rs. 240,000 = Rs. 35,000. Close Gain: Debit Asset Disposal A/c Rs. 35,000; Credit Profit & Loss A/c Rs. 35,000.",
+      "Step 4 (Part B — Compute WDV & Revaluation Surplus under IAS-16): Building WDV = Rs. 1,500,000 − Rs. 450,000 = Rs. 1,050,000. Revaluation Surplus = Rs. 1,800,000 − Rs. 1,050,000 = Rs. 750,000, credited to Revaluation Reserve (Non-Distributable Equity Reserve)."
+    ],
+    "finalAnswer": "Part A: Gain on Disposal = Rs. 35,000 (WDV Rs. 240,000 vs Proceeds Rs. 275,000). Part B: Building WDV = Rs. 1,050,000; Revaluation Surplus = Rs. 750,000.",
+    "examTip": "Never credit an upward Revaluation Surplus to Profit & Loss Account—International Accounting Standard 16 (IAS-16) requires routing it to Revaluation Reserve inside the Statement of Changes in Equity."
+  },
+  {
+    "id": "mgt101-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bad Debts & Provision for Doubtful Debts",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare the Bad Debts Account, Provision for Doubtful Debts Account, and exact Profit & Loss and Balance Sheet extracts for Khyber Wholesalers on December 31, 2025.",
+    "given": "Trial Balance (Dec 31, 2025): Sundry Debtors Rs. 85,000; Bad Debts (already written off during year) Rs. 3,000; Provision for Doubtful Debts (Old, Jan 1, 2025) Rs. 3,200. Year-End Adjustments: Write off Further Bad Debts of Rs. 5,000; Maintain New Provision for Doubtful Debts at 6% on remaining Good Debtors.",
+    "formulaOrRule": "Good Debtors = Trial Balance Debtors − Further Bad Debts; New Provision = % × Good Debtors; P&L Total Charge = TB Bad Debts + Further Bad Debts + (New Provision − Old Provision).",
+    "steps": [
+      "Step 1 — Write Off Further Bad Debts: Debit Bad Debts A/c Rs. 5,000; Credit Sundry Debtors A/c Rs. 5,000. Total Bad Debts Expense closed to P&L = 3,000 (TB) + 5,000 (Further) = Rs. 8,000.",
+      "Step 2 — Compute Good Debtors & Required New Provision: Good Debtors = Rs. 85,000 − Rs. 5,000 = Rs. 80,000. Required New Provision (6%) = 6% × Rs. 80,000 = Rs. 4,800.",
+      "Step 3 — Determine Provision Adjustment in Profit & Loss: Increase in Provision = New Provision (Rs. 4,800) − Old Provision (Rs. 3,200) = +Rs. 1,600. Entry: Debit Profit & Loss A/c Rs. 1,600; Credit Provision for Doubtful Debts A/c Rs. 1,600.",
+      "Step 4 — Summarize Final Statements Extracts: Profit & Loss Account (Dr Expense) = Bad Debts Rs. 8,000 + Increase in Provision Rs. 1,600 = Total Rs. 9,600. Balance Sheet (Current Assets) = Debtors Rs. 85,000 − Further Bad Debts Rs. 5,000 − New Provision Rs. 4,800 = Net Realizable Debtors Rs. 75,200."
+    ],
+    "finalAnswer": "Total Profit & Loss Charge = Rs. 9,600 (Bad Debts Rs. 8,000 + Provision Increase Rs. 1,600); Balance Sheet Net Debtors = Rs. 75,200.",
+    "examTip": "Remember that Bad Debts ALREADY INSIDE the Trial Balance have ALREADY been subtracted from Sundry Debtors—never subtract them from Debtors a second time on the Balance Sheet!"
+  },
+  {
+    "id": "mgt101-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Inventory Valuation (FIFO, AVCO & IAS-2 NRV)",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Calculate Ending Inventory and Cost of Goods Sold (COGS) under both First-In First-Out (FIFO) and Weighted Average Cost (AVCO) periodic systems, and apply the International Accounting Standard 2 (IAS-2) Lower of Cost or Net Realizable Value (NRV) rule.",
+    "given": "Jan 1 Opening Stock: 100 units @ Rs. 50 = Rs. 5,000. Jan 10 Purchase: 200 units @ Rs. 60 = Rs. 12,000. Jan 22 Purchase: 100 units @ Rs. 70 = Rs. 7,000. Total units sold during January = 280 units (Ending Stock = 120 units). At Jan 31, estimated selling price is Rs. 68/unit with selling commission of Rs. 5/unit.",
+    "formulaOrRule": "Goods Available = Opening + Purchases; FIFO assigns oldest costs to COGS and newest costs to Ending Stock; AVCO Unit Cost = Total Cost Available ÷ Total Units Available; IAS-2 values stock at Lower of Cost or NRV.",
+    "steps": [
+      "Step 1 — Compute Goods Available for Sale: Total Units = 100 + 200 + 100 = 400 units; Total Cost = 5,000 + 12,000 + 7,000 = Rs. 24,000.",
+      "Step 2 — First-In First-Out (FIFO) Valuation (120 unsold units from newest layers): 100 units from Jan 22 @ Rs. 70 (Rs. 7,000) + 20 units from Jan 10 @ Rs. 60 (Rs. 1,200) = FIFO Ending Inventory Rs. 8,200. FIFO COGS = Rs. 24,000 − Rs. 8,200 = Rs. 15,800.",
+      "Step 3 — Weighted Average Cost (AVCO) Valuation: Weighted Average Unit Cost = Rs. 24,000 ÷ 400 units = Rs. 60.00/unit. AVCO Ending Inventory = 120 × Rs. 60 = Rs. 7,200; AVCO COGS = 280 × Rs. 60 = Rs. 16,800.",
+      "Step 4 — Apply International Accounting Standard 2 (IAS-2) NRV Test: NRV per unit = Rs. 68 − Rs. 5 = Rs. 63/unit → Total NRV of 120 units = 120 × Rs. 63 = Rs. 7,560. Under FIFO, compare Cost Rs. 8,200 vs NRV Rs. 7,560 → Write down inventory by Rs. 640 and report Rs. 7,560! Under AVCO, Cost Rs. 7,200 < NRV Rs. 7,560 → Keep at Cost Rs. 7,200."
+    ],
+    "finalAnswer": "Before NRV: FIFO Stock Rs. 8,200 (COGS Rs. 15,800); AVCO Stock Rs. 7,200 (COGS Rs. 16,800). After IAS-2 NRV (Rs. 7,560): FIFO reported at Rs. 7,560; AVCO reported at Rs. 7,200.",
+    "examTip": "Always double-check that Ending Inventory + COGS equals Total Cost of Goods Available for Sale (Rs. 24,000) under EVERY costing method before moving to the NRV step."
+  },
+  {
+    "id": "mgt101-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Account, COGM & COGS",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare a complete Manufacturing Account and Cost of Goods Sold (COGS) Schedule for Sialkot Sports Industries for 2025, computing Direct Materials Consumed, Prime Cost, Conversion Cost, Total Factory Cost, Cost of Goods Manufactured (COGM), and Cost of Goods Sold (COGS).",
+    "given": "Opening Raw Material Rs. 40,000; Raw Material Purchases Rs. 260,000; Carriage Inwards on Materials Rs. 12,000; Closing Raw Material Rs. 52,000; Direct Manufacturing Wages Rs. 140,000; Direct Royalties Rs. 20,000; Factory Supervisor Salaries Rs. 45,000; Factory Rent & Utilities Rs. 35,000; Plant Depreciation Rs. 30,000; Office Admin Salaries Rs. 50,000; Opening Work-in-Process (WIP) Rs. 34,000; Closing WIP Rs. 24,000; Opening Finished Goods Rs. 80,000; Closing Finished Goods Rs. 65,000.",
+    "formulaOrRule": "Prime Cost = Direct Materials Used + Direct Labor + Direct Expenses; Total Factory Cost = Prime Cost + Factory Overhead; COGM = Total Factory Cost + Open WIP − Close WIP; COGS = Open Finished Goods + COGM − Close Finished Goods.",
+    "steps": [
+      "Step 1 — Compute Direct Materials Consumed: Opening RM (40,000) + Purchases (260,000) + Carriage Inwards (12,000) − Closing RM (52,000) = Rs. 260,000.",
+      "Step 2 — Compute Prime Cost: Direct Materials Consumed (260,000) + Direct Wages (140,000) + Direct Royalties (20,000) = Rs. 420,000.",
+      "Step 3 — Compute Factory Overhead & Total Factory Cost (exclude Office Admin Salaries Rs. 50,000 as a Period Cost!): Factory Overhead = Supervisor Salaries (45,000) + Factory Rent/Utilities (35,000) + Plant Depreciation (30,000) = Rs. 110,000. Total Factory Cost = 420,000 + 110,000 = Rs. 530,000. (Conversion Cost = Direct Wages 140k + FOH 110k = Rs. 250,000.)",
+      "Step 4 — Compute Cost of Goods Manufactured (COGM): Total Factory Cost (530,000) + Opening WIP (34,000) − Closing WIP (24,000) = Rs. 540,000.",
+      "Step 5 — Compute Cost of Goods Sold (COGS): Opening Finished Goods (80,000) + COGM (540,000) − Closing Finished Goods (65,000) = Rs. 555,000."
+    ],
+    "finalAnswer": "Materials Consumed = Rs. 260,000; Prime Cost = Rs. 420,000; Conversion Cost = Rs. 250,000; Total Factory Cost = Rs. 530,000; COGM = Rs. 540,000; COGS = Rs. 555,000.",
+    "examTip": "Always scan manufacturing data for non-factory traps (Office Salaries, Showroom Rent, Delivery Van Depreciation) and explicitly note that they belong in the Profit & Loss Account, NOT Manufacturing Account."
+  },
+  {
+    "id": "mgt101-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Profit & Loss Appropriation",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare the Partnership Profit & Loss Appropriation Account and Partner Current Accounts for Usman and Bilal for the year ended December 31, 2025 under the Fixed Capital Method.",
+    "given": "Fixed Capitals: Usman Rs. 300,000, Bilal Rs. 200,000. Opening Current Accounts: Usman Rs. 15,000 (Cr), Bilal Rs. 10,000 (Cr). Net Profit for 2025 = Rs. 180,000. Partnership Deed terms: Markup on Capital = 10% p.a.; Annual Salary to Bilal = Rs. 36,000; Drawings during year: Usman Rs. 25,000, Bilal Rs. 20,000; Markup charged on Drawings: Usman Rs. 2,000, Bilal Rs. 1,600; Residual profits shared 3 : 2.",
+    "formulaOrRule": "Residual Distributable Profit = Net Profit + Total Markup on Drawings − Total Markup on Capital − Partner Salaries; Closing Current A/c = Opening Cr + Interest on Cap + Salary + Profit Share − Drawings − Markup on Drawings.",
+    "steps": [
+      "Step 1 — Compute Markup on Capital (10%): Usman = 10% × 300,000 = Rs. 30,000; Bilal = 10% × 200,000 = Rs. 20,000 (Total Rs. 50,000). Total Markup on Drawings = 2,000 + 1,600 = Rs. 3,600.",
+      "Step 2 — Compute Residual Distributable Profit: Net Profit (180,000) + Markup on Drawings (3,600) − Markup on Capital (50,000) − Bilal's Salary (36,000) = Rs. 97,600.",
+      "Step 3 — Split Residual Profit in 3 : 2 Ratio (5 parts): Usman (3/5 × 97,600) = Rs. 58,560; Bilal (2/5 × 97,600) = Rs. 39,040.",
+      "Step 4 — Prepare Usman's Current Account: Credits = Opening (15,000) + Markup on Cap (30,000) + Profit Share (58,560) = Rs. 103,560. Debits = Drawings (25,000) + Markup on Drawings (2,000) = Rs. 27,000 → Closing Balance = Rs. 76,560 (Cr).",
+      "Step 5 — Prepare Bilal's Current Account: Credits = Opening (10,000) + Markup on Cap (20,000) + Salary (36,000) + Profit Share (39,040) = Rs. 105,040. Debits = Drawings (20,000) + Markup on Drawings (1,600) = Rs. 21,600 → Closing Balance = Rs. 83,440 (Cr)."
+    ],
+    "finalAnswer": "Residual Distributable Profit = Rs. 97,600 (Usman Rs. 58,560; Bilal Rs. 39,040). Closing Current Accounts: Usman Rs. 76,560 (Cr), Bilal Rs. 83,440 (Cr); Fixed Capitals remain untouched at Rs. 300,000 and Rs. 200,000.",
+    "examTip": "Verify the accounting sanity check: Sum of Total Credits to both partners (Usman 88,560 + Bilal 95,040 = Rs. 183,600) MUST equal Net Profit (180,000) + Markup on Drawings (3,600)!"
+  },
+  {
+    "id": "mgt101-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Goodwill & Admission Adjustment",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Explain what Goodwill represents on the admission of a new partner and calculate the Goodwill adjustment entries when Partner C joins existing Partners A and B (who share profits 3 : 2) to form a new 2 : 2 : 1 ratio.",
+    "given": "Existing Partners A and B share profits 3 : 2 (60% : 40%). Firm Goodwill is valued at Rs. 150,000 upon admitting Partner C for a 1/5 (20%) share. New Profit Sharing Ratio A : B : C = 2 : 2 : 1 (40% : 40% : 20%). Goodwill is NOT to be retained on the Balance Sheet.",
+    "formulaOrRule": "Raise Goodwill in Old Ratio (Dr Goodwill / Cr Old Partners) and write off Goodwill in New Ratio (Dr All Partners / Cr Goodwill) — equivalently, Gaining Partner compensates Sacrificing Partner.",
+    "steps": [
+      "Step 1 — Meaning of Goodwill: Goodwill is an intangible asset representing the present value of an established firm's reputation, customer base, and above-normal earning power built by existing partners prior to admission.",
+      "Step 2 — Raise Goodwill in Old Ratio (3 : 2) for Rs. 150,000: Debit Goodwill A/c Rs. 150,000; Credit A's Capital Rs. 90,000 (3/5); Credit B's Capital Rs. 60,000 (2/5).",
+      "Step 3 — Write Off Goodwill in New Ratio (2 : 2 : 1) for Rs. 150,000: Debit A's Capital Rs. 60,000 (2/5); Debit B's Capital Rs. 60,000 (2/5); Debit C's Capital Rs. 30,000 (1/5); Credit Goodwill A/c Rs. 150,000.",
+      "Step 4 — Verify Net Compensation Effect: Partner A sacrificed 1/5 share (60% → 40%) and receives a net credit of +Rs. 30,000 (90k − 60k); Partner B stayed at 40% (net Rs. 0); incoming Partner C gained 1/5 share and is debited Rs. 30,000."
+    ],
+    "finalAnswer": "Net Goodwill Adjustment: Debit Partner C's Capital Rs. 30,000; Credit Partner A's Capital Rs. 30,000 (Goodwill Account closes to Rs. 0).",
+    "examTip": "Raising Goodwill in the OLD ratio and writing it off in the NEW ratio always guarantees exact compensation to every sacrificing partner without complicated fraction algebra!"
+  },
+  {
+    "id": "mgt101-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Company Share Capital, Premium & Reserves",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Pass journal entries for an Initial Public Issue at a premium, a Right Issue, and a Bonus Share issue for Crescent Industries Limited, and draft the resulting Shareholders' Equity section distinguishing Distributable vs Non-Distributable Reserves.",
+    "given": "Authorized Capital: 100,000 Ordinary Shares of Rs. 10 each (Rs. 1,000,000). (1) Issued 40,000 shares for cash at Rs. 14 per share. (2) Declared 1-for-4 Right Issue at Rs. 12 per share (fully subscribed). (3) Issued 5,000 fully paid Bonus Shares of Rs. 10 par out of Share Premium Reserve. (4) Year-end Accumulated Profit (Retained Earnings) = Rs. 120,000 and Fixed Asset Revaluation Reserve = Rs. 80,000.",
+    "formulaOrRule": "Share Capital is ALWAYS credited at Par (Nominal) Value; excess above par goes to Share Premium (Non-Distributable). Bonus Shares capitalize reserves into Share Capital with ZERO cash inflow.",
+    "steps": [
+      "Step 1 — Initial Share Issue (40,000 shares @ Rs. 14; Par Rs. 10, Premium Rs. 4): Debit Bank A/c Rs. 560,000; Credit Ordinary Share Capital Rs. 400,000; Credit Share Premium Reserve Rs. 160,000.",
+      "Step 2 — Right Issue (40,000 ÷ 4 = 10,000 Right Shares @ Rs. 12; Par Rs. 10, Premium Rs. 2): Debit Bank A/c Rs. 120,000; Credit Ordinary Share Capital Rs. 100,000; Credit Share Premium Reserve Rs. 20,000. (Share Premium is now Rs. 180,000.)",
+      "Step 3 — Bonus Share Issue (5,000 shares × Rs. 10 par = Rs. 50,000 out of Share Premium): Debit Share Premium Reserve Rs. 50,000; Credit Ordinary Share Capital Rs. 50,000. (Closing Share Premium = 180,000 − 50,000 = Rs. 130,000; Paid-Up Capital = 55,000 shares = Rs. 550,000.)",
+      "Step 4 — Draft Balance Sheet Shareholders' Equity: Paid-Up Ordinary Share Capital Rs. 550,000 + Non-Distributable Reserves [Share Premium Rs. 130,000 + Revaluation Reserve Rs. 80,000 = Rs. 210,000] + Distributable Reserves [Accumulated Profit Rs. 120,000] = Total Shareholders' Equity Rs. 880,000."
+    ],
+    "finalAnswer": "Paid-Up Share Capital = Rs. 550,000 (55,000 shares); Non-Distributable Reserves = Rs. 210,000 (Share Premium Rs. 130,000 + Revaluation Reserve Rs. 80,000); Distributable Reserves = Rs. 120,000; Total Equity = Rs. 880,000.",
+    "examTip": "Remember that Authorized Capital (Rs. 1,000,000) is shown purely as a memorandum disclosure note and is NEVER added into Total Shareholders' Equity."
+  },
+  {
+    "id": "mgt101-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7 Indirect Method)",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Prepare a complete Statement of Cash Flows for PakTech Limited for the year ended December 31, 2025 under International Accounting Standard 7 (IAS-7) using the Indirect Method, proving exact reconciliation with Closing Cash.",
+    "given": "Net Profit Before Tax Rs. 240,000; Annual Depreciation Expense Rs. 55,000; Loss on Disposal of Equipment Rs. 15,000; Working Capital Changes: Inventory increased by Rs. 30,000, Trade Debtors decreased by Rs. 25,000, Trade Creditors increased by Rs. 18,000; Income Tax Paid Rs. 48,000; Purchase of New Factory Plant Rs. 220,000; Cash Proceeds from Sale of Old Equipment Rs. 45,000; Issue of Long-Term Debentures Rs. 100,000; Cash Dividends Paid Rs. 40,000; Opening Cash & Cash Equivalents Rs. 62,000.",
+    "formulaOrRule": "IAS-7 Cash Flows = Operating (Profit + Non-Cash Items +/− Working Capital − Tax Paid) + Investing (PPE & Investments) + Financing (Shares, Debt, Dividends); Opening Cash + Net Change = Closing Cash.",
+    "steps": [
+      "Step 1 — Cash Flows from Operating Activities (Indirect Method): Start with Net Profit Before Tax Rs. 240,000 + Depreciation Rs. 55,000 + Loss on Disposal Rs. 15,000 = Operating Profit before WC Rs. 310,000. Working Capital adjustments: Inventory Increase (−30,000), Debtors Decrease (+25,000), Creditors Increase (+18,000) → Cash Generated from Operations = Rs. 323,000. Less Income Tax Paid (−48,000) → Net Operating Cash Flow = +Rs. 275,000.",
+      "Step 2 — Cash Flows from Investing Activities: Purchase of Factory Plant (−220,000) + Sale Proceeds of Old Equipment (+45,000) → Net Investing Cash Flow = −Rs. 175,000.",
+      "Step 3 — Cash Flows from Financing Activities: Issue of Long-Term Debentures (+100,000) − Cash Dividends Paid (−40,000) → Net Financing Cash Flow = +Rs. 60,000.",
+      "Step 4 — Reconcile Net Change & Closing Cash: Net Increase in Cash = 275,000 − 175,000 + 60,000 = +Rs. 160,000. Closing Cash & Cash Equivalents = Opening Rs. 62,000 + Rs. 160,000 = Rs. 222,000."
+    ],
+    "finalAnswer": "Operating Cash Flow = +Rs. 275,000; Investing = −Rs. 175,000; Financing = +Rs. 60,000; Net Cash Increase = +Rs. 160,000; Closing Cash & Equivalents = Rs. 222,000.",
+    "examTip": "Always add back a LOSS on disposal (non-cash reduction of profit) and subtract a GAIN on disposal in Operating Activities, while reporting the full actual CASH PROCEEDS (+Rs. 45,000) inside Investing Activities."
+  },
+  {
+    "id": "mgt101-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Financial Statement Ratio Analysis",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Compute and briefly interpret five core VU financial ratios for Indus Manufacturing Limited: Current Ratio, Quick (Acid-Test) Ratio, Debt-to-Equity Ratio, Debtors Turnover (Times & Days), and Earnings Per Share (EPS).",
+    "given": "Balance Sheet: Cash Rs. 40,000; Trade Debtors Rs. 80,000 (average debtors Rs. 73,000); Closing Inventory Rs. 120,000; Current Liabilities Rs. 100,000; Long-Term Debentures Rs. 200,000; Ordinary Share Capital (50,000 shares of Rs. 10) Rs. 500,000; General Reserve Rs. 180,000; Accumulated Profit Rs. 120,000. Income Statement: Credit Sales Rs. 730,000; Net Profit After Tax Rs. 175,000.",
+    "formulaOrRule": "Current Ratio = CA ÷ CL; Quick Ratio = (CA − Inventory) ÷ CL; Debt-Equity = Long-Term Debt ÷ Total Equity; Debtors Turnover = Credit Sales ÷ Avg Debtors (Days = 365 ÷ Turnover); EPS = Net Profit After Tax ÷ Ordinary Shares.",
+    "steps": [
+      "Step 1 — Liquidity Ratios (Current Assets = 40k + 80k + 120k = Rs. 240,000): Current Ratio = 240,000 ÷ 100,000 = 2.40 : 1 (healthy > 2:1). Quick (Acid-Test) Ratio = (240,000 − 120,000) ÷ 100,000 = 120,000 ÷ 100,000 = 1.20 : 1 (exceeds 1:1 benchmark, meaning short-term debts can be paid without relying on selling stock).",
+      "Step 2 — Solvency (Debt-to-Equity Ratio): Total Equity = Share Capital (500,000) + General Reserve (180,000) + Accumulated Profit (120,000) = Rs. 800,000. Debt-to-Equity = 200,000 ÷ 800,000 = 1 : 4 (0.25 or 25% — conservative low leverage).",
+      "Step 3 — Efficiency (Debtors Turnover in Times & Days): Debtors Turnover = Rs. 730,000 Credit Sales ÷ Rs. 73,000 Average Debtors = 10 times per year. Average Collection Period = 365 ÷ 10 = 36.5 days.",
+      "Step 4 — Investor Profitability (Earnings Per Share (EPS)): EPS = Net Profit After Tax Rs. 175,000 ÷ 50,000 Ordinary Shares = Rs. 3.50 per share."
+    ],
+    "finalAnswer": "Current Ratio = 2.40:1; Quick Ratio = 1.20:1; Debt-to-Equity = 1:4 (0.25); Debtors Turnover = 10 times (36.5 days); EPS = Rs. 3.50/share.",
+    "examTip": "Always state the formula explicitly before plugging in numbers, and remember Quick Ratio excludes BOTH Inventory and Prepaid Expenses while Total Equity includes ALL reserves (not just Share Capital)."
+  }
+]

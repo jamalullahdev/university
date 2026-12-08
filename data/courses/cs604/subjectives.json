@@ -1,0 +1,552 @@
+[
+  {
+    "id": "cs604-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dual-Mode & System Calls",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Monolithic Kernels, Layered Operating Systems, and Microkernels in terms of performance, fault isolation, and system-call overhead.",
+    "formulaOrRule": "Monolithic = fast in-kernel direct calls but weak isolation; Microkernel = strong user-space server isolation with higher Inter-Process Communication (IPC) message-passing overhead.",
+    "steps": [
+      "Monolithic Architecture (Linux/traditional UNIX): runs file systems, device drivers, CPU scheduling, and virtual memory inside a single shared Kernel Mode (Mode Bit = 0) address space. Because components call each other via direct C function calls, syscall throughput is very fast, though a crashing driver can panic the entire OS.",
+      "Layered Architecture: partitions kernel functions into strict hierarchical layers 0..N where layer k invokes services exclusively from layer k-1, simplifying debugging and verification while sacrificing speed at each layer boundary.",
+      "Microkernel Architecture (Mach/MINIX): strips the kernel down to minimal thread scheduling, basic memory mapping, and Inter-Process Communication (IPC). Device drivers and file servers execute cleanly in isolated User Mode (Mode Bit = 1) processes so a driver crash restarts harmlessly without crashing the OS."
+    ],
+    "finalAnswer": "Monolithic kernels maximize raw speed via shared kernel space; Microkernels maximize fault isolation by moving drivers into user servers at the cost of extra IPC context switches.",
+    "examTip": "Contrast 'shared kernel address space' vs 'user-space server IPC overhead' cleanly in 2–3 bulleted rows."
+  },
+  {
+    "id": "cs604-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "5-State Lifecycle & PCB",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "List the key fields saved inside a Process Control Block (PCB) and trace the exact sequence of actions performed during a CPU Context Switch from Process P0 to Process P1.",
+    "formulaOrRule": "Context Switch Overhead = Pure non-productive time saving P0 state into PCB0 and loading P1 state from PCB1.",
+    "steps": [
+      "Inside the Process Control Block (PCB), the kernel maintains: Process State (New/Ready/Running/Waiting/Terminated), Process Identifier (PID), Program Counter (PC), CPU general-purpose registers, CPU scheduling priority/queue pointers, memory-management page table pointers, accounting limits, and open file descriptors.",
+      "Step 1 (Save P0): Timer interrupt or system call traps into Kernel Mode (0); the dispatcher writes P0's current Program Counter and CPU registers into PCB0 and transitions P0 from Running to Ready or Waiting.",
+      "Step 2 (Restore P1): Scheduler selects P1 from the Ready Queue, updates P1's state to Running, loads P1's page table pointer (flushing/updating virtual address mapping) and restores saved registers and Program Counter from PCB1 to resume execution seamlessly."
+    ],
+    "finalAnswer": "A Context Switch saves P0's CPU registers, PC, and state into PCB0 and restores P1's saved registers and PC from PCB1; the duration between save and restore is pure OS overhead.",
+    "examTip": "Always mention that the CPU performs zero useful user work during context-switch microseconds, and remember TLB/cache warm-up adds indirect cost."
+  },
+  {
+    "id": "cs604-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "fork() Process Trees",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A C program starts as one parent process and runs: fork(); if (fork() == 0) { fork(); } printf(\"Hi\\n\"); Assuming every fork() succeeds, calculate the total number of processes created (parent + children) and total lines printed.",
+    "formulaOrRule": "Track alive process counts line-by-line: unconditioned fork() doubles every executing process; conditional `if (fork() == 0)` spawns a child ONLY from the newly created child branch of the test.",
+    "steps": [
+      "Start with 1 initial process (P0). After the first unconditional `fork();`, P0 spawns C1, leaving 2 active processes: {P0, C1}.",
+      "Both {P0, C1} evaluate `if (fork() == 0)`. P0 creates child C2 (P0 receives C2's positive PID so skips the `if` body; C2 receives 0 and enters the `if` body). Simultaneously, C1 creates child C3 (C1 receives C3's PID and skips the `if` body; C3 receives 0 and enters the `if` body).",
+      "Only the 2 processes inside the `if` body—{C2, C3}—execute the inner `fork();`, creating 2 more processes {C4, C5}. Active set at `printf` is {P0, C1, C2, C3, C4, C5} = 6 total processes (5 newly forked children + 1 original parent)."
+    ],
+    "finalAnswer": "6 total processes (1 original parent + 5 new child processes) run `printf(\"Hi\\n\")`, printing 6 lines total.",
+    "examTip": "Never apply 2^n blindly when `fork()` sits inside an `if/&&/||` condition; draw a quick tree tracking which branch receives 0 vs >0."
+  },
+  {
+    "id": "cs604-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Zombie vs Orphan Processes",
+    "topicOrder": 4,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Distinguish clearly between a Zombie Process and an Orphan Process in UNIX/Linux, explaining how each is resolved by the kernel.",
+    "formulaOrRule": "Zombie = dead child waiting for parent `wait()`; Orphan = living child whose parent exited before it.",
+    "steps": [
+      "Zombie Process (`Z` state): Occurs when a child process calls `exit()` and releases its user-space memory and open files, yet its parent has not yet invoked `wait()` or `waitpid()` to collect the child's exit status. The kernel retains the child's Process Control Block (PCB) slot (holding PID and exit code) until the parent calls `wait()`.",
+      "Orphan Process: Occurs when a parent process terminates (`exit()` or signal) while its child process continues running. Without a living parent, the child would become stuck as a permanent zombie on eventual exit.",
+      "Resolution: UNIX/Linux automatically re-parents Orphan processes to the system ancestor process (`init` / `systemd` at Process Identifier 1), which periodically executes `wait()` so orphans are cleanly reaped once they finish."
+    ],
+    "finalAnswer": "Zombies are exited children awaiting parent `wait()` cleanup; Orphans are live children whose parent died, immediately adopted by PID 1 (`init`/`systemd`) for clean reaping.",
+    "examTip": "Highlight that a Zombie uses almost zero RAM (only its tiny PCB entry remains) yet can exhaust the system PID limit if left un-reaped in long-running daemons."
+  },
+  {
+    "id": "cs604-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "UNIX IPC Mechanisms",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Ordinary UNIX Pipes (`pipe()`), Named Pipes (`mkfifo`), and Shared Memory (`shmget`/`mmap`) as Inter-Process Communication (IPC) mechanisms.",
+    "formulaOrRule": "Pipes = parent-child byte stream via kernel buffer; Named FIFO = unrelated processes via filesystem path; Shared Memory = fastest zero-copy RAM sharing requiring explicit synchronization.",
+    "steps": [
+      "Ordinary Anonymous Pipe (`int fd[2]; pipe(fd)`): unidirectional kernel FIFO byte buffer connecting only related processes that share inheritance across `fork()` (parent reads `fd[0]` / child writes `fd[1]`, closing unused ends to signal End-Of-File cleanly).",
+      "Named Pipe (`mkfifo`): creates a named special file path in the filesystem directory so completely unrelated processes can open the bidirectional-by-path byte stream by name without sharing a common parent.",
+      "Shared Memory (`shmget` + `shmat` or POSIX `shm_open` + `mmap`): instructs the kernel to map identical physical RAM frames into both processes' virtual address spaces. Once mapped, reads and writes happen at native memory speed without kernel syscall per byte—though processes must synchronize writes themselves via semaphores or mutexes."
+    ],
+    "finalAnswer": "Anonymous pipes serve related parent-child processes; Named FIFOs bridge unrelated processes via filesystem paths; Shared Memory delivers fastest zero-copy IPC once synchronized.",
+    "examTip": "Remember why unused pipe ends MUST be closed: if a reader keeps `fd[1]` open, `read()` blocks forever instead of returning `0` (End-Of-File) when the writer exits."
+  },
+  {
+    "id": "cs604-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Multithreading Models",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Identify which memory structures threads of the same process share vs keep private, and compare Many-to-One, One-to-One, and Many-to-Many multithreading models.",
+    "formulaOrRule": "Shared per process = Code, Data, Heap, Open Files; Private per thread = Thread ID, Register Set, Program Counter, and own Stack.",
+    "steps": [
+      "Resource Sharing: Threads inside one process share Code (Text), Global Data, Heap allocations, signals, and open file descriptors—making thread creation far lighter than `fork()`. Each thread strictly preserves its own Stack (local variables/call frames), CPU registers, Thread ID, and Program Counter.",
+      "Many-to-One: Maps many user-level threads onto 1 kernel thread. Thread switching is fast in user space, but one blocking syscall freezes the entire process and it cannot utilize multiple CPU cores.",
+      "One-to-One (Linux NPTL / Windows): Maps every user thread to a dedicated kernel thread. True multi-core parallelism and non-blocking syscalls work cleanly, bounded only by kernel thread creation limits.",
+      "Many-to-Many: Multiplexes M user threads onto <= M kernel threads, combining parallel kernel execution with bounded kernel overhead."
+    ],
+    "finalAnswer": "Threads share Code/Data/Heap/Files and keep Register/PC/Stack private; One-to-One delivers true multi-core execution unlike blocking Many-to-One.",
+    "examTip": "Exam questions routinely test which single item is NOT shared across sibling threads—always select Stack, Registers, or Program Counter."
+  },
+  {
+    "id": "cs604-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "FCFS & Convoy Effect",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Given processes arriving at t=0 in order P1 (Burst=24 ms), P2 (Burst=3 ms), P3 (Burst=3 ms): draw the First-Come, First-Served (FCFS) Gantt chart, calculate Average Waiting Time, and compare it with running P2, P3, P1 order.",
+    "formulaOrRule": "Turnaround Time (TAT) = Completion - Arrival; Waiting Time (WT) = TAT - Burst; Convoy Effect inflates waiting times when short jobs queue behind one CPU-bound giant.",
+    "steps": [
+      "Order (P1, P2, P3): Gantt chart runs `| P1 (0..24) | P2 (24..27) | P3 (27..30) |`.",
+      "Waiting Times for (P1, P2, P3) with Arrival=0: WT(P1) = 0, WT(P2) = 24, WT(P3) = 27. Average Waiting Time = (0 + 24 + 27) / 3 = 51 / 3 = 17.0 ms.",
+      "Reordered (P2, P3, P1): Gantt chart runs `| P2 (0..3) | P3 (3..6) | P1 (6..30) |`. Now WT(P2) = 0, WT(P3) = 3, WT(P1) = 6 -> Average Waiting Time drops sharply to (0 + 3 + 6) / 3 = 3.0 ms."
+    ],
+    "finalAnswer": "FCFS in arrival order yields Avg WT = 17.0 ms (severe Convoy Effect); scheduling shortest bursts first drops Avg WT to 3.0 ms.",
+    "examTip": "Show the horizontal Gantt bar with exact timestamps (0, 24, 27, 30) before writing the subtraction table so partial credit stays 100% locked."
+  },
+  {
+    "id": "cs604-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Preemptive SRTF Trace",
+    "topicOrder": 2,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Execute Preemptive Shortest Remaining Time First (SRTF) on P1(AT=0, BT=8), P2(AT=1, BT=4), P3(AT=2, BT=9), P4(AT=3, BT=5). Show the Gantt chart and compute Average Waiting Time and Average Turnaround Time.",
+    "formulaOrRule": "SRTF preempts the running process whenever a newly arriving process has strictly smaller Remaining Burst Time.",
+    "steps": [
+      "t=0..1: Only P1 is ready (Rem=8). At t=1, P2 arrives (BT=4 < P1 Rem 7) -> P1 is preempted cleanly at t=1 (P1 Rem=7).",
+      "t=1..5: P2 executes. Arrivals P3(BT=9 at t=2) and P4(BT=5 at t=3) never beat P2's remaining time (3 and 2), so P2 finishes at t=5 (`| P1:0-1 | P2:1-5 |`).",
+      "At t=5 remaining jobs are P4(5), P1(7), P3(9) -> P4 runs t=5..10 (finishes at 10), then P1 runs t=10..17 (finishes at 17), then P3 runs t=17..26 (finishes at 26).",
+      "Completion/TAT/WT table: P1(CT=17, TAT=17-0=17, WT=17-8=9), P2(CT=5, TAT=5-1=4, WT=4-4=0), P4(CT=10, TAT=10-3=7, WT=7-5=2), P3(CT=26, TAT=26-2=24, WT=24-9=15)."
+    ],
+    "finalAnswer": "Gantt: | P1(0-1) | P2(1-5) | P4(5-10) | P1(10-17) | P3(17-26) |; Avg WT = (9+0+2+15)/4 = 6.5 ms; Avg TAT = (17+4+7+24)/4 = 13.0 ms.",
+    "examTip": "In SRTF, always compute `WT = (Final Completion - Arrival) - Total Burst` instead of summing gap pieces manually—it avoids arithmetic drops on preempted jobs."
+  },
+  {
+    "id": "cs604-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Round Robin (RR) Scheduling",
+    "topicOrder": 3,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Processes arrive at t=0: P1(BT=10), P2(BT=4), P3(BT=6) in order P1, P2, P3. Run Round Robin (RR) scheduling with Time Quantum q = 3 ms (assume zero context switch time) and compute Completion, Turnaround, and Waiting Times.",
+    "formulaOrRule": "Ready queue behaves strictly FIFO; an unfinished quantum-expired job is pushed to the tail after running `min(remaining, q)`.",
+    "steps": [
+      "Cycle 1 (Ready: P1, P2, P3): P1 runs 0..3 (Rem=7 -> back of queue), P2 runs 3..6 (Rem=1 -> back of queue), P3 runs 6..9 (Rem=3 -> back of queue).",
+      "Cycle 2 (Ready: P1, P2, P3): P1 runs 9..12 (Rem=4 -> back of queue), P2 runs 12..13 (Rem=0, FINISHED at 13), P3 runs 13..16 (Rem=0, FINISHED at 16).",
+      "Cycle 3 (Ready: P1): P1 runs 16..19 (Rem=1 -> queue), then immediately runs 19..20 (Rem=0, FINISHED at 20).",
+      "Metrics (all AT=0): P1(CT=20, TAT=20, WT=20-10=10), P2(CT=13, TAT=13, WT=13-4=9), P3(CT=16, TAT=16, WT=16-6=10)."
+    ],
+    "finalAnswer": "CT/WT: P1(20, 10), P2(13, 9), P3(16, 10); Average Waiting Time = (10+9+10)/3 = 9.67 ms; Average Turnaround Time = 16.33 ms.",
+    "examTip": "Notice that if only ONE process remains in the Ready Queue, it still gets slices of size q in pure trace diagrams or completes continuously (same timestamps 16..20, zero extra switch needed)."
+  },
+  {
+    "id": "cs604-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Priority & Aging",
+    "topicOrder": 4,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Compare Preemptive vs Non-Preemptive Priority Scheduling, define Starvation (Indefinite Blocking), and explain how Aging solves it mathematically.",
+    "formulaOrRule": "Priority Scheduling risks Starvation for low-priority jobs; Aging increases priority steadily as Waiting Time grows.",
+    "steps": [
+      "Non-Preemptive Priority holds the CPU until the running job exits or blocks on I/O, even if a higher-priority job arrives meanwhile; Preemptive Priority immediately evicts the current process back to the Ready Queue whenever a strictly higher-priority arrival enters.",
+      "Starvation (Indefinite Blocking): On heavily loaded servers, a continuous stream of high-priority tasks can leave a low-priority background job sitting in the Ready Queue forever without CPU service.",
+      "Aging Solution: Periodically boost every waiting process's effective priority (e.g., improving priority rank by +1 every 15 minutes spent waiting, or lowering numeric priority value in UNIX-style numbering where 0 is highest) so any job eventually reaches top priority and executes."
+    ],
+    "finalAnswer": "Aging fixes Starvation by steadily increasing a waiting job's priority over elapsed wait time, guaranteeing finite upper-bound dispatch.",
+    "examTip": "Check the exam statement carefully to verify whether smaller integer = higher priority (UNIX convention) or larger integer = higher priority."
+  },
+  {
+    "id": "cs604-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Exponential CPU Burst Prediction",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Using Exponential Averaging `tau_{n+1} = alpha * t_n + (1 - alpha) * tau_n` with initial estimate `tau_0 = 10 ms` and smoothing factor `alpha = 0.5`, predict the next 3 CPU bursts given measured actual bursts `t_0 = 6 ms`, `t_1 = 4 ms`, `t_2 = 6 ms`.",
+    "formulaOrRule": "Next predicted burst tau_{n+1} = alpha * actual_last_burst + (1 - alpha) * previous_prediction.",
+    "steps": [
+      "Prediction after t_0 = 6 ms: `tau_1 = 0.5 * 6 + (1 - 0.5) * 10 = 3 + 5 = 8.0 ms`.",
+      "Prediction after t_1 = 4 ms: `tau_2 = 0.5 * 4 + (1 - 0.5) * 8.0 = 2 + 4.0 = 6.0 ms`.",
+      "Prediction after t_2 = 6 ms: `tau_3 = 0.5 * 6 + (1 - 0.5) * 6.0 = 3 + 3.0 = 6.0 ms`. Notice how `alpha = 0.5` weights the immediate burst and historical decay equally."
+    ],
+    "finalAnswer": "Predicted next bursts: `tau_1 = 8.0 ms`, `tau_2 = 6.0 ms`, `tau_3 = 6.0 ms`.",
+    "examTip": "Remember special edge weights: `alpha = 0` ignores recent history (`tau_{n+1} = tau_n`), while `alpha = 1` relies solely on the single most recent burst (`tau_{n+1} = t_n`)."
+  },
+  {
+    "id": "cs604-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "MLFQ & Multi-Processor Scheduling",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain the 5 design parameters of a Multi-Level Feedback Queue (MLFQ) scheduler and how Processor Affinity (Soft vs Hard) improves multi-core performance.",
+    "formulaOrRule": "MLFQ promotes/demotes processes dynamically across priority queues; Affinity preserves warm L1/L2 CPU caches by keeping a thread on its prior core.",
+    "steps": [
+      "A Multi-Level Feedback Queue (MLFQ) dynamically moves interactive jobs up and CPU hogs down across queues. It requires 5 parameters: (1) number of priority queues, (2) scheduling algorithm per queue (e.g., RR in top interactive queues, FCFS at bottom), (3) upgrade/aging promotion method, (4) demotion rule when a job consumes its full time quantum, and (5) initial queue placement on arrival.",
+      "Multi-Core Cache Cold-Start: Moving a running process to a different physical CPU core invalidates warm L1/L2 caches on the original core and forces expensive cache re-population on the destination core.",
+      "Soft Affinity means the OS tries its best to dispatch a process back onto the same processor core without strict guarantee; Hard Affinity lets a process explicitly lock via syscall (`sched_setaffinity`) onto a fixed subset of cores."
+    ],
+    "finalAnswer": "MLFQ adapts priority dynamically via 5 configuration rules to favor short I/O bursts while preventing starvation; Soft/Hard Affinity protects warm CPU caches across cores.",
+    "examTip": "Pair MLFQ promotion (Aging) with demotion (full quantum burn) so I/O-bound interactive apps stay snappy at top priority."
+  },
+  {
+    "id": "cs604-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Critical Section Problem & Race Conditions",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Show with assembly instruction interleaving how `count++` (in Producer) and `count--` (in Consumer) starting at `count = 5` can finish at `4` or `6` instead of `5`, and state the 3 requirements every Critical Section solution must satisfy.",
+    "formulaOrRule": "Race Condition occurs when concurrent read-modify-write machine steps overlap without Mutual Exclusion, Progress, and Bounded Waiting.",
+    "steps": [
+      "Compile `count++` into three atomic CPU steps: (1) `R1 = count`, (2) `R1 = R1 + 1`, (3) `count = R1`. Compile `count--` into: (4) `R2 = count`, (5) `R2 = R2 - 1`, (6) `count = R2`.",
+      "Faulty Interleaving starting at `count = 5`: Producer executes (1) `R1 = 5`, (2) `R1 = 6` -> Context switch! Consumer runs (4) `R2 = 5`, (5) `R2 = 4` -> Producer resumes (3) writes `count = 6` -> Consumer resumes (6) writes `count = 4`, overwriting Producer's update (`count` ends at 4 instead of 5; reversing steps 3 & 6 yields `count = 6`).",
+      "The 3 Critical Section Requirements: (1) Mutual Exclusion (at most one process inside its critical section at a time), (2) Progress (only competing processes outside remainder decide next entry without indefinite delay), and (3) Bounded Waiting (finite limit on how many times others enter after a process requests access)."
+    ],
+    "finalAnswer": "Non-atomic load/add/store interleaving loses updates (yielding 4 or 6 instead of 5); safe synchronization must satisfy Mutual Exclusion, Progress, and Bounded Waiting.",
+    "examTip": "Never write 'Mutual Exclusion alone guarantees safety'—always verify all 3 rules because deadlock violates Progress and starvation violates Bounded Waiting."
+  },
+  {
+    "id": "cs604-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Peterson’s Solution & Hardware Atomics",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Verify how Peterson’s 2-process software solution satisfies Mutual Exclusion, Progress, and Bounded Waiting, and compare it with hardware `TestAndSet()` / `Swap()` spinlocks.",
+    "formulaOrRule": "Peterson combines shared `flag[2]` (intent) and `turn` (tie-breaker): `while (flag[j] && turn == j);` yields politely when both enter.",
+    "steps": [
+      "Mutual Exclusion Proof: Process `P0` enters only if `flag[1] == false` or `turn == 0`; `P1` enters only if `flag[0] == false` or `turn == 1`. Since both flags are `true` if both enter simultaneously, `turn` cannot equal both `0` and `1` at once—so whichever wrote `turn` second stays blocked while the earlier writer enters.",
+      "Progress & Bounded Waiting Proof: If `P1` isn't interested (`flag[1] == false`), `P0` enters immediately (Progress). Once `P1` exits and resets `flag[1] = false`, even if `P1` re-requests entry immediately, `P1` executes `turn = 0`, yielding the CPU immediately to waiting `P0` (Bounded Waiting = at most 1 turn).",
+      "Hardware Atomics (`TestAndSet(&lock)` / `CompareAndSwap`): Execute read-test-set inside a single uninterruptible memory bus cycle, scaling cleanly beyond 2 processes—though naive `while(TestAndSet(&lock));` lacks Bounded Waiting unless extended with a `waiting[n]` array."
+    ],
+    "finalAnswer": "Peterson satisfies all 3 rules for 2 threads via `flag[]` + `turn` (assuming sequential memory consistency); hardware `TestAndSet`/`CompareAndSwap` scales across N cores atomically.",
+    "examTip": "Mention why modern out-of-order CPUs require Memory Barriers (`mfence`) around `flag` and `turn` updates in Peterson's algorithm."
+  },
+  {
+    "id": "cs604-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Counting Semaphores & Deadlock",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Explain blocking `wait(S)` and `signal(S)` operations on a Counting Semaphore initialized to `S = 5`. Suppose 10 `wait(S)` calls and 3 `signal(S)` calls occur sequentially/concurrently. Compute the final value of `S` or count how many processes remain blocked.",
+    "formulaOrRule": "Semaphore invariant: `Final S = Initial_S - (# wait calls) + (# signal calls)`; negative `S = -k` indicates exactly `k` processes blocked inside the semaphore waiting queue.",
+    "steps": [
+      "Blocking Semaphore Implementation avoids busy waiting (spinlocks): `wait(S)` decrements `S--;` and if `S < 0`, appends the process PCB to `S->list` and invokes `block()`, moving the process to the Waiting state.",
+      "`signal(S)` increments `S++;` and if `S <= 0`, removes one waiting PCB from `S->list` and invokes `wakeup(P)` to place it back in the Ready Queue.",
+      "Arithmetic Trace: Initial `S = 5`. Subtract 10 `wait` calls (`5 - 10 = -5`) and add 3 `signal` calls (`-5 + 3 = -2`)."
+    ],
+    "finalAnswer": "Final semaphore value `S = -2`, meaning 0 free permits remain and exactly `|-2| = 2` processes remain blocked inside `S->list`.",
+    "examTip": "Never confuse `S < 0` in blocking semaphores with Spinlock semaphores (where `S` simply stays >= 0 while callers loop in busy wait)."
+  },
+  {
+    "id": "cs604-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bounded Buffer Semaphore Order",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "In the Bounded-Buffer (Producer-Consumer) problem using `mutex = 1`, `empty = N`, and `full = 0`, trace the exact deadlock scenario triggered if a programmer reverses the Producer's waits to `wait(mutex); wait(empty);`.",
+    "formulaOrRule": "Correct Producer order: `wait(empty); wait(mutex);` — always acquire resource availability permits BEFORE acquiring the mutual-exclusion lock.",
+    "steps": [
+      "Suppose the N-slot buffer becomes completely full (`empty = 0`, `full = N`, `mutex = 1`).",
+      "Producer arrives and first calls `wait(mutex)` -> succeeds (`mutex` becomes `0`), entering the critical lock guard. Producer then calls `wait(empty)` -> since `empty = 0`, Producer blocks inside `empty`'s queue WHILE still holding `mutex = 0`!",
+      "Consumer arrives to empty a slot, executes `wait(full)` -> succeeds (`full` becomes `N - 1`), then calls `wait(mutex)` to read the buffer -> Consumer blocks on `mutex = 0` because Producer holds `mutex` and refuses to release it until Consumer produces an empty slot! Both sleep forever."
+    ],
+    "finalAnswer": "Holding `mutex` across `wait(empty)` causes permanent circular deadlock when the buffer is full; always acquire `wait(empty)` before `wait(mutex)`.",
+    "examTip": "Write out exact values `(mutex=0, empty=-1)` at the moment Consumer calls `wait(mutex)` to make the deadlock proof airtight."
+  },
+  {
+    "id": "cs604-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Readers-Writers & Dining Philosophers",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare First vs Second Readers-Writers starvation risks, and describe 3 deadlock-free fixes for the 5 Dining Philosophers problem.",
+    "formulaOrRule": "All-pick-left Dining Philosophers causes Hold-and-Wait circular deadlock; asymmetric ordering or 4-seat admission breaks the cycle.",
+    "steps": [
+      "Readers-Writers: First Problem (`rw_mutex` locked by 1st reader and released by last reader) maximizes concurrent reading but can starve waiting Writers indefinitely if continuous Readers overlap. Second Problem prioritizes waiting Writers once queued, blocking new Readers—which conversely can starve Readers under heavy write load.",
+      "Dining Philosophers Deadlock: If all 5 philosophers execute `wait(chopstick[i])` simultaneously before `wait(chopstick[(i+1)%5])`, each holds 1 left chopstick and blocks forever waiting on the right chopstick.",
+      "Three Deadlock Fixes: (1) Asymmetric pick-up (odd philosophers grab left-then-right; even grab right-then-left), (2) Room-limit counting semaphore initialized to `4` (at most 4 philosophers sit at a 5-chopstick table, guaranteeing at least 1 eats), and (3) Atomic pickup inside a Monitor acquiring both forks only when both are free."
+    ],
+    "finalAnswer": "First Readers-Writers starves Writers; Dining Philosophers avoids circular deadlock via asymmetric chopstick order, max-4 seating semaphore, or atomic Monitor fork pickup.",
+    "examTip": "Notice that asymmetric ordering breaks Circular Wait while max-4 seating guarantees at least one philosopher finishes eating and unlocks neighbors."
+  },
+  {
+    "id": "cs604-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Monitors (Hoare vs Mesa)",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain how a Monitor encapsulates synchronization cleanly compared to raw semaphores, and distinguish Hoare (`if`) vs Mesa (`while`) semantics on `condition.signal()`.",
+    "formulaOrRule": "Hoare Monitor hands lock immediately to the signaled thread (`if` safe); Mesa Monitor merely moves signaled thread to Ready Queue (`while` loop mandatory).",
+    "steps": [
+      "A Monitor is a language-level abstract data type packaging private shared variables, public procedures, and an implicit mutual-exclusion entry lock so at most one thread executes inside the Monitor at any instant. Condition Variables (`x.wait()`, `x.signal()`) allow waiting threads to yield the monitor lock temporarily until notified.",
+      "Note the critical contrast with Semaphores: calling `x.signal()` on a Condition Variable with zero waiting threads is a complete no-op (no memory counter increments!), whereas semaphore `signal()` increments `S` permanently.",
+      "Hoare (`signal-and-wait`): Signaler immediately pauses and transfers monitor ownership directly to the woken waiter—so the tested predicate remains guaranteed true using an `if (!ready) cond.wait();` guard.",
+      "Mesa (`signal-and-continue`, Java/Pthreads): Signaler keeps monitor control while the woken waiter returns to the entry queue. Because a third intruder thread might alter state before the waiter re-enters, code MUST re-check state inside `while (!ready) cond.wait();`."
+    ],
+    "finalAnswer": "Monitors guarantee implicit mutual exclusion per object; Hoare transfers execution immediately (`if` suffices) whereas Mesa requires `while` re-checking against intervening threads.",
+    "examTip": "Always point out that `condition.signal()` is lost if nobody is waiting, unlike counting Semaphores."
+  },
+  {
+    "id": "cs604-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Coffman Conditions & Prevention",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "State the 4 simultaneous Coffman conditions necessary for Deadlock, and explain a practical static Deadlock Prevention strategy breaking each of the final three conditions.",
+    "formulaOrRule": "All 4 (Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait) must hold simultaneously; falsifying any single condition statically prevents deadlock.",
+    "steps": [
+      "The 4 Coffman Conditions: (1) Mutual Exclusion (non-shareable resource), (2) Hold and Wait (process holds >= 1 resource while requesting another), (3) No Preemption (resources cannot be forcibly taken away), and (4) Circular Wait (closed cycle P0->P1->...->P0).",
+      "Breaking Hold & Wait: Force processes to request and receive ALL required resources upfront before starting, OR drop all currently held locks before requesting additional ones (risks low utilization/starvation).",
+      "Breaking No Preemption: If a process holding resources requests an unavailable resource, implicitly release all held resources immediately so others can progress.",
+      "Breaking Circular Wait (Most Practical): Assign a strictly increasing global integer key `F(R)` to every resource type and require processes to acquire resources strictly in ascending `F(R)` order (e.g., always lock Mutex #1 before Mutex #2), making closed cycles mathematically impossible."
+    ],
+    "finalAnswer": "Break Hold & Wait via all-or-nothing acquisition, No Preemption via forced lock release on block, and Circular Wait (most practical) by enforcing a strict global resource-locking hierarchy.",
+    "examTip": "Mention why Mutual Exclusion usually CANNOT be broken for non-shareable hardware like printers or write-locked database rows."
+  },
+  {
+    "id": "cs604-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Resource-Allocation Graph (RAG) Cycles",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Given a Resource-Allocation Graph (RAG) where P1->R1 (Request), R1->P2 (Assignment), P2->R2 (Request), R2->P1 (Assignment), determine whether Deadlock exists when: (a) R1 and R2 have 1 instance each, vs (b) R1 has 2 instances and P3 also holds 1 R1 instance without waiting.",
+    "formulaOrRule": "Cycle in RAG with 1 instance per resource = GUARANTEED Deadlock (necessary & sufficient); Cycle with multi-instance resources = POSSIBLE deadlock (check independent freeing processes).",
+    "steps": [
+      "Draw edges clearly: `P1 -> R1 -> P2 -> R2 -> P1` forms a directed cycle involving P1, R1, P2, and R2.",
+      "Case (a) Single-Instance Resources (1 of R1, 1 of R2): Neither P1 nor P2 can finish because the unique instance of every needed resource is held by the other member of the cycle. Cycle is BOTH necessary and sufficient -> GUARANTEED DEADLOCK.",
+      "Case (b) Multi-Instance Resource R1 (2 instances: 1 held by P2, 1 held by independent process P3 with no outgoing wait edge): Although `P1 -> R1 -> P2 -> R2 -> P1` still forms a graphical cycle, P3 eventually finishes and releases its R1 instance, letting P1 proceed, finish, and free R2 for P2. Cycle does NOT imply deadlock."
+    ],
+    "finalAnswer": "Case (a) is DEADLOCKED (single instances in closed cycle); Case (b) is NOT deadlocked because P3 can terminate cleanly and break the wait chain.",
+    "examTip": "Write the exact rule headline first: 'Single-instance cycle = Deadlock; Multi-instance cycle = Necessary but NOT Sufficient condition for Deadlock.'"
+  },
+  {
+    "id": "cs604-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Algorithm Safety Trace",
+    "topicOrder": 3,
+    "marks": 7,
+    "questionType": "numerical",
+    "q": "Five processes P0..P4 share 3 resource types A, B, C (Total instances A=10, B=5, C=7). Current Allocation = `P0(0,1,0), P1(2,0,0), P2(3,0,2), P3(2,1,1), P4(0,0,2)` and Max = `P0(7,5,3), P1(3,2,2), P2(9,0,2), P3(2,2,2), P4(4,3,3)`. Compute Available, Need matrix, and determine whether the system is Safe with a valid Safe Sequence.",
+    "formulaOrRule": "Available = Total - Sum(Allocation); Need[i] = Max[i] - Allocation[i]; Process executes when Need[i] <= Work, freeing Work = Work + Allocation[i].",
+    "steps": [
+      "Compute Allocated totals: A = 0+2+3+2+0 = 7, B = 1+0+0+1+0 = 2, C = 0+0+2+1+2 = 5 -> `Available = (10,5,7) - (7,2,5) = (3,3,2)`.",
+      "Compute Need = Max - Allocation: `P0=(7,4,3)`, `P1=(1,2,2)`, `P2=(6,0,0)`, `P3=(0,1,1)`, `P4=(4,3,1)`.",
+      "Execute Safety Scan starting with `Work = (3,3,2)`: P0 fails (`7>3`); P1 passes (`(1,2,2) <= (3,3,2)`) -> finish P1, `Work = (3,3,2)+(2,0,0) = (5,3,2)`.",
+      "Next scan: P3 passes (`(0,1,1) <= (5,3,2)`) -> finish P3, `Work = (5,3,2)+(2,1,1) = (7,4,3)`. Next P4 passes (`(4,3,1) <= (7,4,3)`) -> `Work = (7,4,5)`. Next P2 passes (`(6,0,0) <= (7,4,5)`) -> `Work = (10,4,7)`. Finally P0 passes (`(7,4,3) <= (10,4,7)`) -> `Work = (10,5,7)`."
+    ],
+    "finalAnswer": "Available = (3,3,2); Safe Sequence `<P1, P3, P4, P2, P0>` (multiple valid orders exist, e.g. `<P1, P3, P0, P2, P4>`). System IS IN A SAFE STATE.",
+    "examTip": "Check that final `Work` after all 5 processes complete equals Total System Resources `(10,5,7)`—an instant self-check catching arithmetic mistakes."
+  },
+  {
+    "id": "cs604-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Banker’s Resource-Request Algorithm",
+    "topicOrder": 4,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Continuing from the verified system (`Available=(3,3,2)`, `P1 Alloc=(2,0,0), Need=(1,2,2)`): Process `P1` requests `Request1 = (1,0,2)`. Apply all 3 steps of Banker’s Resource-Request Algorithm to decide whether the request can be granted immediately.",
+    "formulaOrRule": "Verify (1) `Request <= Need`, (2) `Request <= Available`, then (3) tentatively mutate state (`Avail -= Req`, `Alloc += Req`, `Need -= Req`) and re-run Safety Algorithm.",
+    "steps": [
+      "Step 1 Check Need: `Request1(1,0,2) <= Need1(1,2,2)` -> TRUE (request stays within declared max).",
+      "Step 2 Check Available: `Request1(1,0,2) <= Available(3,3,2)` -> TRUE (resources physically exist now).",
+      "Step 3 Tentative State Update: `Available' = (3,3,2) - (1,0,2) = (2,3,0)`, `Alloc'[P1] = (2,0,0)+(1,0,2) = (3,0,2)`, `Need'[P1] = (1,2,2)-(1,0,2) = (0,2,0)`. Other rows stay unchanged.",
+      "Re-run Safety Check from `Work = (2,3,0)`: P1 passes (`(0,2,0)<=(2,3,0)`) -> `Work=(5,3,2)`; P3 passes (`(0,1,1)<=(5,3,2)`) -> `Work=(7,4,3)`; followed cleanly by P4, P0, P2 -> Safe Sequence `<P1, P3, P4, P0, P2>` holds!"
+    ],
+    "finalAnswer": "GRANT IMMEDIATELY (`Request1=(1,0,2)` leaves the system in Safe State `<P1, P3, P4, P0, P2>`). By contrast, a subsequent `P4` request `(3,3,0)` would fail immediately because `(3,3,0) > Available'(2,3,0)`.",
+    "examTip": "Never commit a resource grant without explicitly performing the tentative state subtraction + Safety check; passing `Request <= Available` alone only tests physical availability, NOT safety!"
+  },
+  {
+    "id": "cs604-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Deadlock Detection vs Recovery",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare Deadlock Avoidance vs Deadlock Detection & Recovery, explaining when `O(m * n^2)` detection is used and the victim-selection criteria for breaking a cycle.",
+    "formulaOrRule": "Avoidance checks future Max claims proactively (never enters Unsafe state); Detection checks current Request edges retroactively and recovers via termination or rollback.",
+    "steps": [
+      "Deadlock Avoidance (Banker's Algorithm): Demands a priori maximum resource declarations (`Max[i]`) and checks safety before every grant, guaranteeing zero deadlocks while lowering device concurrency slightly.",
+      "Deadlock Detection (Wait-For Graph for single instances / `O(m*n^2)` matrix reduction for multi-instance `Request <= Work`): Permits unrestricted allocation and runs periodically or when CPU utilization drops sharply; any unmarked process unable to finish `Request` is proven deadlocked.",
+      "Recovery Tactics: Either Process Termination (abort all deadlocked jobs, or abort one victim at a time using cost criteria: priority, elapsed execution time, remaining time, and resources currently held/needed) OR Resource Preemption + Checkpointed Rollback (guarded against starvation via rollback-count limits)."
+    ],
+    "finalAnswer": "Avoidance prevents unsafe allocations using future `Max` claims; Detection identifies active deadlocks from `Allocation + Request` and breaks them via minimum-cost victim termination or rollback.",
+    "examTip": "Distinguish carefully: Safety uses `Need = Max - Alloc`, whereas Detection uses live `Request` directly with optimistic assumption that non-waiting jobs finish cleanly."
+  },
+  {
+    "id": "cs604-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Safe vs Unsafe State Boundary",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Clarify the critical relationship between Safe States, Unsafe States, and Actual Deadlock, illustrating with a 12-tape-drive numerical counterexample.",
+    "formulaOrRule": "Every Deadlock is Unsafe, but NOT every Unsafe state is deadlocked — Unsafe simply removes the OS guarantee against deadlock.",
+    "steps": [
+      "Suppose a system owns 12 magnetic tape drives across P0(Max=10, Alloc=5), P1(Max=4, Alloc=2), P2(Max=9, Alloc=2). `Available = 12 - 9 = 3` (Safe Sequence `<P1, P0, P2>`).",
+      "If P2 requests 1 extra drive (`Available` drops to 2, P2 Alloc=3, Need=6), only P1(`Need=2`) can finish (`Work` rises to `2+2=4`), which satisfies NEITHER P0(`Need=5`) NOR P2(`Need=6`). The state is now UNSAFE.",
+      "Crucial Insight: That unsafe state is NOT deadlocked yet! If P0 releases its 5 held drives voluntarily before claiming its full `Max=10`, P2 completes and no deadlock happens—whereas if P0 and P2 both demand full remaining needs, deadlock strikes."
+    ],
+    "finalAnswer": "Safe guarantees zero deadlock; Unsafe merely means the OS can no longer promise deadlock avoidance if all jobs claim their maximums concurrently.",
+    "examTip": "Draw the concentric set diagram mentally: Deadlock sits STRICTLY inside Unsafe; Safe and Deadlock never overlap."
+  },
+  {
+    "id": "cs604-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Contiguous Fit & Paging Address Translation",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Given free memory holes of sizes `[100 KB, 500 KB, 200 KB, 300 KB, 600 KB]` (in order), place sequential process requests `[212 KB, 417 KB, 112 KB, 426 KB]` using First-Fit, Best-Fit, and Worst-Fit, and state which handles `426 KB` without External Fragmentation.",
+    "formulaOrRule": "First-Fit takes earliest hole >= request; Best-Fit takes smallest hole >= request; Worst-Fit takes largest hole >= request.",
+    "steps": [
+      "First-Fit: `212 -> 500 KB` (leaves 288); `417 -> 600 KB` (leaves 183); `112 -> 288 KB` leftover inside 2nd hole (leaves 176); `426 KB` -> MUST WAIT (no contiguous hole >= 426 remains, despite `100+176+200+300+183 = 959 KB` free total!).",
+      "Best-Fit: `212 -> 300 KB` (leaves 88); `417 -> 500 KB` (leaves 83); `112 -> 200 KB` (leaves 88); `426 -> 600 KB` (leaves 174). All 4 processes succeed!",
+      "Worst-Fit: `212 -> 600 KB` (leaves 388); `417 -> 500 KB` (leaves 83); `112 -> 388 KB` leftover (leaves 276); `426 KB` -> MUST WAIT (largest remaining hole is 300 KB)."
+    ],
+    "finalAnswer": "Only Best-Fit places all 4 requests successfully here; First-Fit and Worst-Fit block on `426 KB` due to External Fragmentation (free RAM split across non-contiguous gaps).",
+    "examTip": "Always track the remaining leftover slice inside a split hole (`500 -> 288 -> 176`) rather than crossing off the whole hole!"
+  },
+  {
+    "id": "cs604-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Paging & TLB Effective Access Time",
+    "topicOrder": 2,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "A 32-bit byte-addressable CPU uses 4 KB pages and a Translation Lookaside Buffer (TLB) with 98% hit ratio. TLB lookup takes 20 ns and physical RAM access takes 100 ns. (a) Split Logical Address into Page Number + Offset bits. (b) Compute Effective Access Time (EAT).",
+    "formulaOrRule": "Page size `2^d = 4096 -> d = 12` Offset bits; `EAT = alpha * (T_tlb + T_mem) + (1 - alpha) * (T_tlb + 2 * T_mem)` for single-level page tables.",
+    "steps": [
+      "Bit Split: `4 KB = 4096 bytes = 2^12 bytes`, so the lower `d = 12` bits represent Page Offset. Subtracting from 32 bits leaves `p = 32 - 12 = 20` bits for the Page Number (supporting up to `2^20 = 1,048,576` pages).",
+      "TLB Hit Case (`alpha = 0.98`): Fast TLB check (20 ns) + direct physical RAM access (100 ns) = `120 ns`.",
+      "TLB Miss Case (`1 - alpha = 0.02`): TLB check (20 ns) + 1st RAM access reading Page Table entry (100 ns) + 2nd RAM access reading actual data byte (100 ns) = `220 ns`.",
+      "Combine: `EAT = 0.98 * 120 + 0.02 * 220 = 117.6 + 4.4 = 122.0 ns` (only 22% slower than unpaged RAM, vs 200 ns without a TLB!)."
+    ],
+    "finalAnswer": "Address split = 20-bit Page Number + 12-bit Offset; Effective Access Time = `122.0 ns`.",
+    "examTip": "Check carefully whether a question specifies zero TLB search time (`T_tlb = 0`) or includes `T_tlb` on BOTH hits and misses (`20 + 200 = 220` vs `200`)."
+  },
+  {
+    "id": "cs604-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Demand Paging & Page Fault EAT",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Memory access time `ma = 200 ns` and average Page-Fault Service Time `pf_time = 8 ms (8,000,000 ns)`. Calculate Effective Access Time if 1 out of 1,000 accesses causes a page fault (`p = 0.001`), and compute maximum allowable `p` to keep slowdown under 10% (`EAT <= 220 ns`).",
+    "formulaOrRule": "Demand Paging `EAT = (1 - p) * ma + p * page_fault_service_time`.",
+    "steps": [
+      "At `p = 0.001`: `EAT = (1 - 0.001) * 200 + 0.001 * 8,000,000 = 199.8 + 8000 = 8,199.8 ns` (a massive 40x slowdown from a mere 0.1% fault rate!).",
+      "Solve for 10% degradation bound `EAT <= 220 ns`: `(1 - p) * 200 + p * 8,000,000 <= 220` -> `200 + 7,999,800 * p <= 220`.",
+      "Isolate `p`: `7,999,800 * p <= 20` -> `p <= 20 / 7,999,800 ≈ 0.0000025` (at most 1 page fault per ~400,000 memory accesses)."
+    ],
+    "finalAnswer": "At `p = 0.001`, `EAT = 8,199.8 ns` (~8.2 microseconds); keeping overhead < 10% requires fault rate `p <= 2.5 * 10^-6` (1 fault per 400,000 references).",
+    "examTip": "Always convert milliseconds to nanoseconds (`1 ms = 1,000,000 ns`) before plugging into the Demand Paging EAT formula."
+  },
+  {
+    "id": "cs604-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Page Replacement (FIFO vs OPT vs LRU)",
+    "topicOrder": 4,
+    "marks": 7,
+    "questionType": "numerical",
+    "q": "Trace the page reference string `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1` with `3` initially empty physical frames under FIFO, Optimal (OPT), and Least Recently Used (LRU), counting exact Page Faults for each.",
+    "formulaOrRule": "FIFO evicts oldest arrival; OPT evicts page unused longest into the future (theoretical minimum); LRU evicts page unused longest in the past.",
+    "steps": [
+      "FIFO (3 frames): `[7], [7,0], [7,0,1], [2,0,1](F), 0(hit), [2,3,1](F), [2,3,0](F), [4,3,0](F), [4,2,0](F), [4,2,3](F), [0,2,3](F), 3(hit), 2(hit), [0,1,3](F), [0,1,2](F), 0(hit), 1(hit), [7,1,2](F), [7,0,2](F), [7,0,1](F)` -> Total = 15 Page Faults.",
+      "Optimal (OPT, 3 frames): fills `7,0,1` (3F) -> `2` evicts `7` (farthest next use at idx 17) `[2,0,1]` (4F), `0` hit -> `3` evicts `1` `[2,0,3]` (5F), `0` hit -> `4` evicts `3`? Wait: looking ahead from `4`: next `2` at +1, `3` at +2, `0` at +3 -> evict `0`? Wait carefully: `[2,0,3]` -> next uses after `4`: `2`(idx8), `3`(idx9), `0`(idx10). Farthest is `0`! Wait if evicting `0`, `[2,4,3]` (6F), `2` hit, `3` hit -> `0` evicts `4` (unused again) `[2,0,3]` (7F), `3` hit, `2` hit -> `1` evicts `3` (unused again) `[2,0,1]` (8F), `2` hit, `0` hit, `1` hit -> `7` evicts `2` (unused again) `[7,0,1]` (9F), `0` hit, `1` hit -> Total = 9 Page Faults!",
+      "LRU (3 frames): fills `7,0,1` (3F) -> `2` evicts `7` `[2,0,1]` (4F), `0` hit -> `3` evicts `1` `[2,0,3]` (5F), `0` hit -> `4` evicts `2` `[4,0,3]` (6F) -> `2` evicts `3` `[4,0,2]` (7F) -> `3` evicts `0` `[4,3,2]` (8F) -> `0` evicts `4` `[0,3,2]` (9F), `3` hit, `2` hit -> `1` evicts `0` `[1,3,2]` (10F), `2` hit -> `0` evicts `3` `[1,0,2]` (11F), `1` hit -> `7` evicts `2` `[1,0,7]` (12F), `0` hit, `1` hit -> Total = 12 Page Faults."
+    ],
+    "finalAnswer": "Page Fault Totals (3 frames): Optimal (OPT) = 9 faults, LRU = 12 faults, FIFO = 15 faults.",
+    "examTip": "OPT and LRU are stack algorithms immune to Belady's Anomaly; ONLY FIFO can suffer higher faults when frame allocation grows from 3 to 4 on certain strings."
+  },
+  {
+    "id": "cs604-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "UNIX i-node File Size & Allocation",
+    "topicOrder": 5,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "A UNIX file system uses `4 KB (4096-byte)` disk blocks and `4-byte` block pointers. Each i-node contains `12` direct pointers, `1` single-indirect, `1` double-indirect, and `1` triple-indirect block pointer. Calculate the exact maximum file size supported.",
+    "formulaOrRule": "Pointers per indirect block `N = Block_Size / Pointer_Size`; Total Blocks = `12 + N + N^2 + N^3`; Max Size = Total Blocks * Block Size.",
+    "steps": [
+      "Pointers per block: `N = 4096 bytes / 4 bytes = 1024 = 2^10` pointers per indirect index block.",
+      "Compute data block counts per tier: Direct = `12`; Single-Indirect = `1,024`; Double-Indirect = `1024^2 = 1,048,576`; Triple-Indirect = `1024^3 = 1,073,741,824`.",
+      "Multiply blocks by `4 KB = 4096 bytes`: Direct = `48 KB`; Single-Indirect = `4 MB`; Double-Indirect = `4 GB`; Triple-Indirect = `4 TB`.",
+      "Sum tiers cleanly: `4 TB + 4 GB + 4 MB + 48 KB` (note ~`4.004 TB` exact, ignoring signed 32-bit offset limits)."
+    ],
+    "finalAnswer": "Pointers/block `N = 1024`; Maximum addressed file size = `12*4KB + 1024*4KB + 1024^2*4KB + 1024^3*4KB = 4 TB + 4 GB + 4 MB + 48 KB`.",
+    "examTip": "Double-check block pointer arithmetic carefully (`4096 / 4 = 1024`) because `8 KB` blocks or `8-byte` pointers drastically shift `N^3`."
+  },
+  {
+    "id": "cs604-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Disk Arm Scheduling (FCFS/SSTF/SCAN/C-SCAN)",
+    "topicOrder": 6,
+    "marks": 7,
+    "questionType": "numerical",
+    "q": "A 200-cylinder disk (cylinders 0..199) currently positions the read/write head at cylinder `53`, moving toward lower cylinders (`0`) for directional algorithms. Pending requests: `[98, 183, 37, 122, 14, 124, 65, 67]`. Calculate total head movement (cylinders traversed) for FCFS, SSTF, SCAN (Elevator), and C-SCAN (assuming reverse sweep to 199->0 or 0->199 cleanly).",
+    "formulaOrRule": "Sum `|current - next|` along each scheduled path; SCAN hits cylinder boundary `0` (or `199`) before reversing; C-SCAN wraps cleanly across boundaries.",
+    "steps": [
+      "FCFS (`53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67`): `45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640 cylinders`.",
+      "SSTF (nearest next: `53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183`): `12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236 cylinders`.",
+      "SCAN moving toward 0 first (`53 -> 37 -> 14 -> 0 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183`): `(53 - 0) + (183 - 0) = 53 + 183 = 236 cylinders` (notice it touches boundary `0`, unlike LOOK which stops at `14` saving `28` tracks!).",
+      "C-SCAN moving downward `53 -> 37 -> 14 -> 0 -> 199 -> 183 -> 124 -> 122 -> 98 -> 67 -> 65`: including the full `0 -> 199` return jump gives `53 + 199 + (199 - 65) = 53 + 199 + 134 = 386 cylinders` (or `187` tracks excluding the rapid flyback if specified)."
+    ],
+    "finalAnswer": "Total Head Movement: FCFS = `640`, SSTF = `236`, SCAN (down-first) = `236`, C-SCAN (with full return sweep `0->199`) = `386` cylinders (and LOOK = `208`).",
+    "examTip": "Always check the initial head movement direction (`toward 0` vs `toward 199`) in SCAN/C-SCAN/LOOK problems—reversing direction shifts totals significantly!"
+  }
+]

@@ -1,2 +1,6 @@
 course_catalog_data/*/*/*.pdf
-
+data/raw_extracts/
+functions/node_modules/
+.env
+.env.*
+.firebase/

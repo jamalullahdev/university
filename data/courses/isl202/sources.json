@@ -1,0 +1,30 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202",
+  "handouts": [
+    {
+      "title": "Virtual University Official ISL202 Complete Handouts (Lectures 1-30)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202",
+      "coverage": "Lectures 1-30: Faith, Taqwa, Obedience, Sincerity, Ibadat, Social System, Uloom-ul-Quran, Uloom-ul-Hadith, Seerah, and Khulafa-e-Rashideen"
+    },
+    {
+      "title": "VU ISL202 Quranic Verses & Selected Ahadith Reference Compendium",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202",
+      "coverage": "Primary Arabic textual references with verified English translations across Midterm and Final units"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1-15",
+      "title": "Midterm Syllabus Video Series — Faith, Worship, Quranic & Hadith Foundations",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202"
+    },
+    {
+      "range": "Lectures 16-30",
+      "title": "Final Term Syllabus Video Series — Hadith Criticism, Fiqh, Seerah, Islamic Systems & Caliphate",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Humanities+Distribution&course=ISL202"
+    }
+  ],
+  "pastPapersNote": "All 125 MCQs and 30 structured 3-mark and 5-mark subjective answers are freshly authored and cross-verified against official Virtual University ISL202 handouts (Lectures 1-30), primary Quranic and Hadith citations, and recurring VU Midterm and Final examination themes with zero scraped watermarks."
+}

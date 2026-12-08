@@ -1,0 +1,457 @@
+[
+  {
+    "term": "Instruction Set Architecture (ISA)",
+    "abbr": "ISA",
+    "definition": "Programmer-visible contract of a processor defining registers, data types, instruction formats, addressing modes, and memory organization.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Processor-Memory-Switch (PMS)",
+    "abbr": "PMS",
+    "definition": "Highest level of digital system abstraction showing processors, memories, switches, and their interconnection topology.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Simple RISC Computer (SRC)",
+    "abbr": "SRC",
+    "definition": "32-bit Big-Endian load/store RISC teaching processor with 32 General-Purpose Registers (R0–R31), 5-bit opcodes, and 2^32 byte-aligned memory.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Reduced Instruction Set Computer (RISC)",
+    "abbr": "RISC",
+    "definition": "Processor design philosophy featuring fixed-length instructions, load/store memory access, many registers, and single-cycle pipelined execution.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Complex Instruction Set Computer (CISC)",
+    "abbr": "CISC",
+    "definition": "Processor design philosophy (such as Motorola MC68000 or x86) with variable-length multi-clock instructions and memory-to-memory operands.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "General-Purpose Register (GPR)",
+    "abbr": "GPR",
+    "definition": "Fast on-chip CPU storage register holding operands and results (R0–R31 in SRC, R0–R7 in FALCON-A).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Program Counter (PC)",
+    "abbr": "PC",
+    "definition": "Special-purpose CPU register holding the memory address of the next instruction to be fetched.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Instruction Register (IR)",
+    "abbr": "IR",
+    "definition": "Special-purpose CPU register holding the binary machine instruction currently being decoded and executed.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Effective Address (EA)",
+    "abbr": "EA",
+    "definition": "Final memory address computed at runtime by adding a base register and displacement or offset.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Top of Stack (TOS)",
+    "abbr": "TOS",
+    "definition": "Implicit operand location at the top of the hardware stack in 0-address stack-based machines.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Register Transfer Language (RTL)",
+    "abbr": "RTL",
+    "definition": "Formal symbolic notation using := (naming), <- (transfer), ; (parallel operations), and © (concatenation) to describe hardware operations.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Instruction Count (IC)",
+    "abbr": "IC",
+    "definition": "Total number of dynamic machine instructions executed while running a program.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Clocks Per Instruction (CPI)",
+    "abbr": "CPI",
+    "definition": "Average number of clock cycles required by a processor to execute a single instruction.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Execution Time (ET)",
+    "abbr": "ET",
+    "definition": "Total CPU time to execute a workload: ET = IC × CPI × Clock Period.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Million Instructions Per Second (MIPS)",
+    "abbr": "MIPS",
+    "definition": "Throughput metric f / (CPI × 10^6) that cannot reliably compare processors with different instruction sets.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Million Floating-Point Operations Per Second (MFLOPS)",
+    "abbr": "MFLOPS",
+    "definition": "Performance rate metric measuring floating-point throughput in scientific workloads.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "System Performance Evaluation Corporation (SPEC)",
+    "abbr": "SPEC",
+    "definition": "Industry consortium maintaining standardized real-application benchmark suites (such as SPEC CPU) yielding dimensionless speed ratios.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Arithmetic Logic Unit (ALU)",
+    "abbr": "ALU",
+    "definition": "Combinational datapath circuit performing arithmetic addition/subtraction and bitwise logical operations.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Arithmetic Logic and Shift Unit (ALSU)",
+    "abbr": "ALSU",
+    "definition": "Enhanced ALU block integrating barrel/logical shifters and incrementers (INC4/INC2) alongside arithmetic and logic.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Memory Address Register (MAR)",
+    "abbr": "MAR",
+    "definition": "Programmer-invisible CPU register connected directly to the external address bus to select a memory word.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Memory Buffer Register (MBR)",
+    "abbr": "MBR",
+    "definition": "Programmer-invisible bidirectional register buffering data words transferred between the internal CPU bus and external memory.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Load Memory Address Register (LMAR)",
+    "abbr": "LMAR",
+    "definition": "Control signal enabling MAR to latch the address currently driven onto the internal CPU bus.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Load Program Counter (LPC)",
+    "abbr": "LPC",
+    "definition": "Control signal allowing the Program Counter to latch a new value from the internal CPU bus.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "FSM",
+    "term": "Finite-State Machine (FSM)",
+    "definition": "Sequential state model used in hardwired control units where each state represents one clock step (T0..T7).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "ROM",
+    "term": "Read-Only Memory (ROM)",
+    "definition": "Non-volatile memory storing fixed firmware or the microprogram control store in microprogrammed CPUs.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "IF",
+    "term": "Instruction Fetch (IF)",
+    "definition": "First stage of the 5-stage RISC pipeline that reads the instruction at M[PC] and computes PC + 4.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "ID",
+    "term": "Instruction Decode (ID)",
+    "definition": "Second pipeline stage that decodes instruction fields and reads source registers from the register file.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "EX",
+    "term": "Execute (EX)",
+    "definition": "Third pipeline stage where the ALU computes arithmetic results or load/store effective addresses.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "MEM",
+    "term": "Memory Access (MEM)",
+    "definition": "Fourth pipeline stage where load and store instructions read from or write to data memory.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "WB",
+    "term": "Write Back (WB)",
+    "definition": "Fifth pipeline stage that writes the final ALU or memory-load result into the destination register.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "RAW",
+    "term": "Read-After-Write (RAW)",
+    "definition": "True data hazard occurring when an instruction attempts to read a register before a preceding instruction writes it.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "WAR",
+    "term": "Write-After-Read (WAR)",
+    "definition": "Anti-dependency hazard where a later write must not overwrite a register before an earlier instruction reads it.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "WAW",
+    "term": "Write-After-Write (WAW)",
+    "definition": "Output dependency hazard where two instructions write to the same destination register.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "ILP",
+    "term": "Instruction-Level Parallelism (ILP)",
+    "definition": "Degree to which multiple independent machine instructions can overlap or execute simultaneously.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "VLIW",
+    "term": "Very Long Instruction Word (VLIW)",
+    "definition": "Processor architecture relying on the compiler to bundle multiple parallel operations into a single wide instruction.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "IO",
+    "term": "Input/Output (IO)",
+    "definition": "Interface subsystem connecting CPU and main memory to external peripheral devices.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "IRQ",
+    "term": "Interrupt Request (IRQ)",
+    "definition": "Hardware signal line asserted by a peripheral device to request immediate servicing by the CPU.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "ISR",
+    "term": "Interrupt Service Routine (ISR)",
+    "definition": "Dedicated handler routine invoked by the CPU to service an interrupting device before restoring context.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "IVT",
+    "term": "Interrupt Vector Table (IVT)",
+    "definition": "Address lookup table mapping interrupt vectors to the starting memory addresses of their corresponding ISRs.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "FALSIM",
+    "term": "FALCON-A Assembler and Simulator (FALSIM)",
+    "definition": "VU CS501 educational toolchain comprising a two-pass assembler (.asmfa to .lstfa/.binfa) and an interactive simulator.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "DMA",
+    "term": "Direct Memory Access (DMA)",
+    "definition": "Bus-mastering controller mechanism transferring data directly between I/O peripherals and RAM via Burst Mode or Cycle Stealing.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "LED",
+    "term": "Light-Emitting Diode (LED)",
+    "definition": "Output indicator driven by individual data-bus bits on a parallel output port.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "UART",
+    "term": "Universal Asynchronous Receiver-Transmitter (UART)",
+    "definition": "Serial I/O controller framing bytes with start, parity, and stop bits while detecting Framing, Parity, and Overrun errors.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "RPM",
+    "term": "Revolutions Per Minute (RPM)",
+    "definition": "Disk platter rotational speed used to compute average rotational latency as 30,000 / RPM ms.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "CRC",
+    "term": "Cyclic Redundancy Check (CRC)",
+    "definition": "Polynomial-division error-detecting code offering strong burst-error detection with lower overhead than Hamming ECC.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "ECC",
+    "term": "Error-Correcting Code (ECC)",
+    "definition": "Redundant coding scheme (e.g., Hamming SEC-DED) capable of detecting double-bit and correcting single-bit errors.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "RAID",
+    "term": "Redundant Array of Independent Disks (RAID)",
+    "definition": "Multi-drive storage architecture combining striping and mirroring/parity across Levels 0, 1, 2, 3, 5, 6, and 10.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "abbr": "LSB",
+    "term": "Least Significant Bit (LSB)",
+    "definition": "Rightmost bit of a binary word (weight 2^0).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "abbr": "MSB",
+    "term": "Most Significant Bit (MSB)",
+    "definition": "Leftmost bit of a binary word, serving as the sign bit in two's-complement arithmetic.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "abbr": "CLA",
+    "term": "Carry-Lookahead Adder (CLA)",
+    "definition": "Parallel adder reducing carry propagation delay by computing generate and propagate signals simultaneously.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "abbr": "IEEE",
+    "term": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "definition": "International standards organization governing the IEEE-754 floating-point arithmetic specification.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "abbr": "NaN",
+    "term": "Not a Number (NaN)",
+    "definition": "IEEE-754 special encoding (all-1s exponent and non-zero fraction) representing undefined results such as 0/0.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "abbr": "SRAM",
+    "term": "Static Random-Access Memory (SRAM)",
+    "definition": "Volatile latch-based memory that retains data without refresh and is used for L1/L2/L3 CPU caches.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "DRAM",
+    "term": "Dynamic Random-Access Memory (DRAM)",
+    "definition": "High-density capacitor-based main memory that discharges in milliseconds and requires periodic row refresh.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "PROM",
+    "term": "Programmable Read-Only Memory (PROM)",
+    "definition": "Field-programmable non-volatile memory that can be written electrically only once.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "EPROM",
+    "term": "Erasable Programmable Read-Only Memory (EPROM)",
+    "definition": "Non-volatile memory chip erased by exposure to ultraviolet light.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "EEPROM",
+    "term": "Electrically Erasable Programmable Read-Only Memory (EEPROM)",
+    "definition": "Read-mostly non-volatile memory electrically erasable and rewritable at byte level.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "AMAT",
+    "term": "Average Memory Access Time (AMAT)",
+    "definition": "Effective memory access latency computed as Hit Time + (Miss Rate × Miss Penalty).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "LRU",
+    "term": "Least Recently Used (LRU)",
+    "definition": "Cache/page replacement policy evicting the block untouched for the longest interval.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "MMU",
+    "term": "Memory Management Unit (MMU)",
+    "definition": "Hardware unit translating virtual addresses emitted by programs into physical main memory addresses.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "TLB",
+    "term": "Translation Lookaside Buffer (TLB)",
+    "definition": "Small, fully associative CPU cache inside the MMU storing recent virtual-to-physical Page Table Entries.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "PTE",
+    "term": "Page Table Entry (PTE)",
+    "definition": "Data record storing a physical page frame number alongside Valid, Dirty, and Protection status bits.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "LAN",
+    "term": "Local Area Network (LAN)",
+    "definition": "High-bandwidth network interconnecting hosts within a building or campus.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "WAN",
+    "term": "Wide Area Network (WAN)",
+    "definition": "Long-haul interconnection network spanning cities, countries, or continents.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "abbr": "TCP",
+    "term": "Transmission Control Protocol (TCP)",
+    "definition": "Connection-oriented transport protocol in the TCP/IP suite providing reliable ordered byte streams.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

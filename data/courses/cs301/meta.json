@@ -1,0 +1,25 @@
+{
+  "code": "CS301",
+  "title": "Data Structures",
+  "shortTitle": "Data Structures",
+  "track": "prog",
+  "credits": 3,
+  "instructor": "Dr. Sohail Aslam (Ph.D Computer Science, University of Illinois at Urbana-Champaign)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS301",
+  "overview": "Complete Virtual University CS301 Data Structures curriculum: Arrays & List ADTs, Singly/Doubly/Circular Linked Lists, Stacks (Infix-Postfix), Circular Queues, Binary Trees & BSTs, Huffman Prefix Coding, AVL Rotations, Binary Heaps, Disjoint Sets (Path Compression), Hashing & Skip Lists, and Divide-and-Conquer Sorting.",
+  "midtermLectures": "Lectures 1–22 (Weeks 1–8)",
+  "finalLectures": "Lectures 23–45 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "An AVL Binary Search Tree receives sequential inserts `10 -> 20 -> 15`. Which single or double rotation restores height balance cleanly?",
+    "o": [
+      "Single Left (RR) Rotation",
+      "Right-Left (`RL`) Double Rotation (Right on 20, then Left on 10, lifting `15` to root)",
+      "Single Right (LL) Rotation",
+      "Left-Right (`LR`) Double Rotation"
+    ],
+    "a": 1,
+    "e": "Inserting 15 as left child of 20 (which sits right of 10) creates an `RL` imbalance; RL rotation lifts middle node 15 as parent of 10 and 20.",
+    "term": "final",
+    "topic": "AVL Tree Rotations"
+  }
+}

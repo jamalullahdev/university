@@ -1,0 +1,554 @@
+[
+  {
+    "id": "cs201-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Compilation Pipeline & Error Types",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Describe all 4 stages converting C++ `.cpp` source code inside an Integrated Development Environment (IDE) into an executing process in Random Access Memory (RAM), matching Syntax Errors vs Linker Errors.",
+    "formulaOrRule": "Preprocessor -> Compiler -> Linker -> OS Loader.",
+    "steps": [
+      "1. Preprocessor: Evaluates `#` directives (`#include` pastes header files, `#define` substitutes macros, `#ifdef` strips excluded blocks) producing an expanded translation unit.",
+      "2. Compiler: Checks C++ grammar, types, and scope—**Syntax / Type Errors** (e.g. missing `;`, undeclared variable) fail here! Valid code translates to binary `.obj` / `.o` object code.",
+      "3. Linker: Combines `.obj` files with C++ standard libraries (`iostream`, `cmath`). **Linker Errors** (`undefined reference to fn()` when prototype lacks body, or duplicate globals) fail here!",
+      "4. OS Loader: Loads `.exe` into RAM segments (Text, Data, Heap, Stack) and invokes `main()`."
+    ],
+    "finalAnswer": "Preprocessor expands `#` lines, Compiler catches syntax/type bugs outputting `.obj`, Linker resolves external definitions into `.exe`, and Loader launches in RAM.",
+    "examTip": "Distinguish cleanly: forgetting a semicolon = Compiler error; writing a function prototype with no body = Linker error!"
+  },
+  {
+    "id": "cs201-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Integer Division, Modulus & Precedence",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Trace exact output and variable values after running: `int x = 15, y = 4, z = 2; double avg = (x / y) + (x % y) / static_cast<double>(z); cout << avg << \" \" << (x > 10 && ++y < 5) << \" \" << y;`",
+    "formulaOrRule": "`int / int` truncates BEFORE promotion; `(cond1 && cond2)` short-circuits `cond2` ONLY if `cond1` is false.",
+    "steps": [
+      "`(x / y)` computes integer division `15 / 4 = 3` (fraction `.75` truncated!).",
+      "`(x % y)` computes remainder `15 % 4 = 3`; dividing by `static_cast<double>(2)` promotes to floating-point `3 / 2.0 = 1.5` -> `avg = 3 + 1.5 = 4.5`.",
+      "Boolean `(x > 10 && ++y < 5)`: Left `15 > 10` is `TRUE` -> MUST evaluate right `++y < 5`! `++y` bumps `y` (`4 -> 5`), then tests `5 < 5` -> `FALSE` (`0`).",
+      "Final printed `y` is **`5`** (`4.5 0 5`). Notice if `x > 20` had been false, `++y` would have been skipped cleanly!"
+    ],
+    "finalAnswer": "Console prints **`4.5 0 5`** (`avg = 4.5`, logical `&&` returns `0`, `y` updated to `5`).",
+    "examTip": "Always test left operand of `&&` and `||` FIRST before guessing whether right-side `++y` actually runs!"
+  },
+  {
+    "id": "cs201-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "switch Fall-Through vs if/else Chain",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Trace output of `for (int i = 1; i <= 3; i++) { switch (i) { case 1: cout << \"A\"; case 2: cout << \"B\"; break; default: cout << \"C\"; } }` and explain two scenarios where `if/else if` MUST replace `switch`.",
+    "formulaOrRule": "Without `break;`, `switch` cascades straight into the next `case`; `switch` accepts strictly integral/char/enum compile-time constants.",
+    "steps": [
+      "Iteration `i = 1`: Enters `case 1`, prints `A`; NO `break;` -> falls directly into `case 2`, prints `B`, then hits `break;` (outputs `AB`).",
+      "Iteration `i = 2`: Enters `case 2`, prints `B`, hits `break;` (outputs `B`).",
+      "Iteration `i = 3`: Enters `default`, prints `C` (outputs `C`). Combined console output = **`ABBC`**!",
+      "When `if/else if` is mandatory: (1) Testing floating-point or `string` values (`double gpa >= 3.5`), and (2) Testing non-constant runtime variable ranges (`x > minLimit && x < maxLimit`)."
+    ],
+    "finalAnswer": "Prints **`ABBC`** due to missing `break;` after `case 1`; use `if/else if` for floating-point/string comparisons or dynamic range conditions.",
+    "examTip": "Don't stop tracing `switch` at the first matched `case`—trace line-by-line until an explicit `break;` or `}`!"
+  },
+  {
+    "id": "cs201-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Pre-Test while/for vs Post-Test do-while",
+    "topicOrder": 4,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Compare `for`, `while`, and `do-while` repetition structures across entry guarantees, `continue` behavior, and menu-driven validation, fixing the bug in `int i = 0; while (i < 4) { if (i == 2) continue; cout << i++; }`.",
+    "formulaOrRule": "Pre-test checks condition before body (`0+` iterations); `do-while` runs body before checking (`1+` iterations, ends with `;`).",
+    "steps": [
+      "`for`/`while` (Pre-test): Check condition at top—ideal for zero-or-more count/sentinel loops. `do-while` (Post-test): Executes body once unconditionally before testing condition at bottom—ideal for interactive menus ('Run again? Y/N').",
+      "`continue` Trap in `while (i < 4)`: On `i = 0, 1`, prints `01` and increments `i` to `2`. At `i = 2`, `continue` jumps straight to `while (i < 4)` BEFORE `i++` ever executes—creating an **Infinite Loop**!",
+      "Clean Fix: Increment BEFORE continuing (`if (i == 2) { i++; continue; }`) or use a `for` loop (`for (int i = 0; i < 4; i++)`), whose step `i++` ALWAYS executes on `continue` -> prints `013`."
+    ],
+    "finalAnswer": "`do-while` runs >= 1 times (trailing `;`); `continue` inside `while` skips lines below causing an infinite loop at `i = 2` unless `i++` precedes `continue`.",
+    "examTip": "Watch every `while` + `continue` exam question—90% test whether the loop counter gets skipped by `continue`!"
+  },
+  {
+    "id": "cs201-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Nested Loop Patterns & Sentinel Loop",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Write a clean **Sentinel-Controlled `while` loop** reading positive exam scores until `-1` is entered (ignoring invalid `> 100` scores cleanly without crashing or counting `-1` in the average).",
+    "formulaOrRule": "Priming Read BEFORE `while (score != -1)` + `continue` guard on invalid ranges + Next Read at loop bottom.",
+    "steps": [
+      "Initialize `int score, sum = 0, count = 0;` and execute **Priming Read** (`cin >> score;`) BEFORE entering `while (score != -1)`.",
+      "Inside `while (score != -1)`: check invalid range `if (score < 0 || score > 100) { cout << \"Invalid\\n\"; cin >> score; continue; }` (must read next score BEFORE `continue`!).",
+      "Valid branch updates `sum += score; count++;` and performs trailing `cin >> score;`. After loop exits, check `if (count > 0)` BEFORE dividing `static_cast<double>(sum) / count` to guard divide-by-zero!"
+    ],
+    "finalAnswer": "Priming Read + `score != -1` check + bottom read excludes `-1` cleanly, while `count > 0` prevents divide-by-zero on immediate `-1`.",
+    "examTip": "Never forget BOTH guards: (1) read again before `continue` on invalid scores, and (2) check `if (count > 0)` before computing average!"
+  },
+  {
+    "id": "cs201-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Dangling else & Assignment-in-Condition",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Identify and fix BOTH logic bugs in: `int age = 15, fee = 500; if (age >= 18) if (fee = 0) cout << \"Free\"; else cout << \"Adult\";` (intended: only adults `>= 18` get `'Adult'` or `'Free'` when `fee == 0`).",
+    "formulaOrRule": "`=` overwrites variable (`0` = false); `else` binds to nearest unmatched inner `if` regardless of whitespace.",
+    "steps": [
+      "Bug 1 (Dangling `else`): Because braces `{ }` are omitted around the outer `if (age >= 18)`, the compiler attaches `else cout << \"Adult\";` strictly to the INNER `if (fee ...)`—never printing anything when `age == 15` (`15 >= 18` is false!).",
+      "Bug 2 (Assignment `=`): `if (fee = 0)` overwrites `fee` from `500` to `0` (`false`), permanently mutating data instead of comparing `fee == 0`!",
+      "Clean Fix: Wrap inner block in braces `{ if (fee == 0) cout << \"Free\"; else cout << \"Adult\"; }` (or put literal on left `0 == fee` so `0 = fee` triggers a compile error!)."
+    ],
+    "finalAnswer": "Without `{ }`, `age = 15` prints nothing while `fee = 0` wipes `500`; add explicit `{ }` braces and `fee == 0` comparison.",
+    "examTip": "Putting `{ }` braces around every multi-line or nested `if/else` completely prevents Dangling `else` bugs!"
+  },
+  {
+    "id": "cs201-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Value vs Reference Swap & Scope",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Compare `swapByVal(int a, int b)` vs `swapByRef(int& a, int& b)` vs `swapByPtr(int* a, int* b)`, tracing stack behavior and writing clean code for both working versions.",
+    "formulaOrRule": "Value parameters mutate only copies; Reference (`&`) aliases caller directly; Pointer (`*`) dereferences `*a` / `*b` explicitly.",
+    "steps": [
+      "Broken `swapByVal(int a, int b)`: Swaps local stack copies `a, b` and discards them on return—caller `x, y` stay completely unchanged!",
+      "Working `swapByRef(int& a, int& b)`: `int t = a; a = b; b = t;` — aliases `x` and `y` directly with zero pointer syntax (`swapByRef(x, y);`).",
+      "Working `swapByPtr(int* a, int* b)`: `int t = *a; *a = *b; *b = t;` — requires caller to pass addresses `swapByPtr(&x, &y);` (guard `if (a && b)` for null safety!)."
+    ],
+    "finalAnswer": "Only `&` Reference and `*` Pointer versions modify caller `x, y`; Reference offers cleaner syntax and zero-null safety while Pointer accepts `nullptr` checks.",
+    "examTip": "Point out that if `int* p = &x;`, calling `swapByPtr(p, p)` still works (unlike XOR swap which zeroes identical addresses!)."
+  },
+  {
+    "id": "cs201-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "static Local vs Global Scope Trace",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Trace exact printed output across all 3 calls in `main()`: `int x = 1; void f() { int x = 20; cout << x << \" \"; } void g() { static int x = 5; x += 5; cout << x << \" \"; } int main() { f(); g(); g(); cout << x; }`",
+    "formulaOrRule": "`auto` local shadows global cleanly per call; `static` local initializes once and persists; `main()` sees global `x` if unshadowed.",
+    "steps": [
+      "`f()`: Declares `auto` local `int x = 20;` shadowing global `x = 1` -> prints **`20 `** and destroys local `x` on return.",
+      "First `g()`: Initializes `static int x = 5;` ONCE, executes `x += 5` (`5 -> 10`) -> prints **`10 `** (`x = 10` persists in static RAM!).",
+      "Second `g()`: Skips re-initializing `static int x`, adds `+ 5` (`10 -> 15`) -> prints **`15 `**.",
+      "Back in `main()`: No local `x` exists, so `cout << x` prints global **`1`**."
+    ],
+    "finalAnswer": "Console output: **`20 10 15 1`**.",
+    "examTip": "Remember `static` local initialization (`static int x = 5;`) executes ONLY on the VERY FIRST call to `g()`, NEVER resetting on later calls!"
+  },
+  {
+    "id": "cs201-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Array-Pointer Equivalence & Function Decay",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Explain why `void process(int a[])` cannot detect `a`’s length using `sizeof(a) / sizeof(a[0])`, and write a clean Binary Search function `int binSearch(const int arr[], int size, int key)` tracing target `23` on `{5, 11, 17, 23, 30, 41}`.",
+    "formulaOrRule": "Function parameter `int a[]` decays to `int* a` (`sizeof(a) == sizeof(int*)`), requiring explicit `int size`; protect arrays with `const`.",
+    "steps": [
+      "Array Decay Proof: Inside `main()`, `sizeof(nums)` equals `6 * 4 = 24` bytes. Passed to `process(int a[])`, `a` is strictly an `int*` pointer (`8` bytes on 64-bit), so `sizeof(a)/sizeof(a[0])` wrongly evaluates `8 / 4 = 2` regardless of array length! Always pass `int size` explicitly.",
+      "Binary Search Trace for `key = 23` in `{5, 11, 17, 23, 30, 41}` (`low=0, high=5`): Probe 1: `mid = (0+5)/2 = 2` -> `arr[2] = 17 < 23` -> move `low = mid + 1 = 3`.",
+      "Probe 2 (`low=3, high=5`): `mid = (3+5)/2 = 4` -> `arr[4] = 30 > 23` -> move `high = mid - 1 = 3`.",
+      "Probe 3 (`low=3, high=3`): `mid = 3` -> `arr[3] == 23` -> **Found at index `3`!** (`O(log n)` worst-case)."
+    ],
+    "finalAnswer": "`sizeof(a)` fails in functions due to `T*` decay (pass `int size`); Binary Search finds `23` at index `3` in 3 probes.",
+    "examTip": "Notice safe midpoint `low + (high - low) / 2` avoids signed integer overflow on massive billion-element indices!"
+  },
+  {
+    "id": "cs201-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Pointer Arithmetic & *p++ Output Trace",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Given `int arr[] = {10, 20, 30, 40, 50}; int* p = arr + 1;`, trace values printed and final array contents after: `cout << *p << \" \"; cout << *(p + 2) << \" \"; cout << (*p)++ << \" \"; cout << *p++ << \" \"; cout << *p << \" | diff=\" << (p - arr);`",
+    "formulaOrRule": "`*(p + k)` reads `k` elements ahead without moving `p`; `(*p)++` bumps pointed int value; `*p++` returns old `*p` and steps `p` forward by `1` element.",
+    "steps": [
+      "`p = arr + 1` starts pointing at `arr[1]` (`20`). Step 1: `*p` prints **`20`**.",
+      "Step 2: `*(p + 2)` reads `arr[1 + 2] = arr[3]` = **`40`** (`p` stays at `arr[1]`).",
+      "Step 3: `(*p)++` prints old `20`, THEN increments `arr[1]` (`20 -> 21`, `p` still at `arr[1]`) -> prints **`20`**.",
+      "Step 4: `*p++` dereferences current `arr[1]` (`21`) THEN increments pointer `p` to `arr[2]` (`30`) -> prints **`21`**.",
+      "Step 5: `*p` prints `arr[2]` = **`30`**, and `p - arr` returns element index distance **`2`**!"
+    ],
+    "finalAnswer": "Output: **`20 40 20 21 30 | diff=2`**; final array `{10, 21, 30, 40, 50}`.",
+    "examTip": "Remember `p - arr` ALWAYS returns element offset (`2`), NEVER raw bytes (`8`)!"
+  },
+  {
+    "id": "cs201-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "const Pointer Combinations Matrix",
+    "topicOrder": 5,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Explain all four `int*` / `const` combinations (`int* p`, `const int* p`, `int* const p`, `const int* const p`), identifying which lines fail compilation on `int a = 1, b = 2;`.",
+    "formulaOrRule": "Read declarations **Right-to-Left** around `*` to distinguish locking `*p` (data) vs locking `p` (pointer address).",
+    "steps": [
+      "1. `int* p = &a;`: Non-constant pointer to non-constant int — BOTH `*p = 9;` AND `p = &b;` compile cleanly.",
+      "2. `const int* p = &a;` (`int const* p`): Pointer to constant `int` — **`p = &b;` is LEGAL**, whereas **`*p = 9;` FAILS compile** (useful for read-only array args).",
+      "3. `int* const p = &a;`: Constant pointer to modifiable `int` — MUST initialize on declaration! **`*p = 9;` is LEGAL**, whereas **`p = &b;` FAILS compile** (behaves like an array address!).",
+      "4. `const int* const p = &a;`: Constant pointer to constant `int` — BOTH `*p = 9;` AND `p = &b;` fail compilation."
+    ],
+    "finalAnswer": "`const` to the LEFT of `*` locks pointed data (`*p`); `const` to the RIGHT of `*` locks the pointer address (`p`).",
+    "examTip": "Notice an array name `int arr[5]` acts conceptually just like **`int* const`** (cannot reassign `arr = other`, CAN modify `arr[0] = 9`)!"
+  },
+  {
+    "id": "cs201-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "2D Matrix Function & Row-Major Offset",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A 2D array `int mat[4][5]` starts at RAM base address `0x1000` (`sizeof(int) = 4`). (a) Compute exact hex/decimal byte address of `mat[2][3]` in Row-Major layout. (b) Write the valid function header to sum each row of `mat`.",
+    "formulaOrRule": "`Addr(mat[r][c]) = Base + (r * COLS + c) * sizeof(T)`; 2D array functions MUST fix `COLS` (`int m[][5]`).",
+    "steps": [
+      "(a) Calculate linear element offset: skip `r = 2` complete rows of `COLS = 5` elements (`2 * 5 = 10`), plus `c = 3` -> element index **`13`**.",
+      "Multiply by `4` bytes/int: `13 * 4 = 52` decimal bytes (`0x34` hex) -> Address = `0x1000 + 0x34 = 0x1034` (`4148` if base `0x1000 = 4096`).",
+      "(b) Function signature MUST fix columns `[5]`: `void sumRows(const int m[][5], int rows)` so `m[r][c]` resolves `r * 5 + c` cleanly at compile time."
+    ],
+    "finalAnswer": "Address of `mat[2][3]` = **`0x1034`** (`Base + 52` bytes); valid prototype `void sumRows(const int m[][5], int rows)`.",
+    "examTip": "Remember row count (`4`) stays open `[]`, whereas EVERY trailing dimension (`[5]`) is mandatory in C/C++ raw array parameters!"
+  },
+  {
+    "id": "cs201-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "C-String Manipulation & Null Byte Pitfalls",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Given `char a[12] = \"Data\"; char b[12] = \"Structures\";`, explain why `if (a == b)` is misleading, fix copying `\"VU\"` safely, and predict what `strcmp(\"Cat\", \"Car\")` vs `strcmp(\"VU\", \"VU\")` returns.",
+    "formulaOrRule": "Always terminate C-strings with `'\\0'`; use `strcmp(s1, s2) == 0` for equality and `strncpy` + manual null termination for bounded copy.",
+    "steps": [
+      "`a == b` compares two distinct stack array base addresses (`&a[0] != &b[0]`), ALWAYS returning `false` even for identical strings!",
+      "`strcmp(\"VU\", \"VU\")` returns **`0`** (equal!). `strcmp(\"Cat\", \"Car\")` compares at first mismatch index `2` (`'t'` ASCII `116` vs `'r'` ASCII `114`): `'t' > 'r'`, returning **positive (`> 0`)**.",
+      "Safe Bounded Copy into `char dest[6]`: `strncpy(dest, b, 5); dest[5] = '\\0';` guarantees `'\\0'` termination even when source exceeds 5 chars (`\"Struc\"`)."
+    ],
+    "finalAnswer": "`a == b` compares RAM addresses; `strcmp(\"VU\",\"VU\") == 0` and `strcmp(\"Cat\",\"Car\") > 0`; always pair `strncpy(d, s, n-1)` with `d[n-1] = '\\0'`.",
+    "examTip": "Remember the ASCII order rule: `'A'` (`65`) < `'Z'` (`90`) < `'a'` (`97`) < `'z'` (`122`), so `strcmp(\"Apple\", \"apple\")` is **negative**!"
+  },
+  {
+    "id": "cs201-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Sequential File I/O & EOF Loop Fix",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "A text file `scores.txt` holds `10 20 30`. Trace why `int x, sum = 0; while (!fin.eof()) { fin >> x; sum += x; }` prints `90` instead of `60`, and rewrite the loop cleanly plus show how to append `40` to the file without erasing `10 20 30`.",
+    "formulaOrRule": "`fin.eof()` sets ONLY AFTER an attempted read hits EOF; test extraction directly (`while (fin >> x)`), and open writes with `ios::app`.",
+    "steps": [
+      "Bug Trace on `10 20 30`: Iteration 1 reads `10` (`sum=10`), Iter 2 reads `20` (`sum=30`), Iter 3 reads `30` (`sum=60` — `eof()` is STILL `false` because whitespace/EOF hasn't failed a read yet!).",
+      "Iteration 4 enters loop (`!eof()` is `true`!), calls `fin >> x` which FAILS at EOF leaving `x = 30` stale, and **`sum += 30` runs AGAIN yielding `90`**!",
+      "Clean Fix: `while (fin >> x) { sum += x; }` checks stream success right after extraction (`sum = 60`!). To append `40`: `ofstream fout(\"scores.txt\", ios::app); fout << \" 40\";`."
+    ],
+    "finalAnswer": "Broken `!fin.eof()` adds `30` twice (`90`); fix via `while (fin >> x)` (`60`) and preserve contents on write using `ios::app`.",
+    "examTip": "Always check `if (!fin)` right after opening `ifstream fin(\"scores.txt\");` to report missing-file errors cleanly!"
+  },
+  {
+    "id": "cs201-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Struct Records, Pointers & Binary Random Seek",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Given `struct Book { int id; double price; };`, allocate one `Book` pointer `Book* bp = &b1;`, compare `.` vs `->` syntax, and write the `seekg()` statement to jump directly to the **5th record** (0-indexed #4) in a binary file `books.dat`.",
+    "formulaOrRule": "`bp->id` equals `(*bp).id`; `seekg((recordIndex) * sizeof(Book), ios::beg)` jumps in `O(1)` byte offset.",
+    "steps": [
+      "Variable vs Pointer Access: On `Book b1;`, use dot `b1.id = 101;`. On `Book* bp = &b1;`, use arrow `bp->id = 101;` or parenthesized `(*bp).id = 101;` (never `*bp.id`).",
+      "Binary File Read at 5th record (index `4`, skipping 0, 1, 2, 3): `fstream fs(\"books.dat\", ios::in | ios::out | ios::binary);`",
+      "Jump directly in `O(1)` without scanning 0..3: `fs.seekg(4 * sizeof(Book), ios::beg); fs.read(reinterpret_cast<char*>(&b1), sizeof(Book));`."
+    ],
+    "finalAnswer": "Use `bp->id` (`(*bp).id`) and `fs.seekg(4 * sizeof(Book), ios::beg)` to read record #5 cleanly in binary mode.",
+    "examTip": "Always wrap `ios::binary` when reading/writing `struct` bytes directly on Windows so `\\n` doesn't corrupt into `\\r\\n`!"
+  },
+  {
+    "id": "cs201-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Flags Register Exercise",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "An 8-bit hardware control register starts at `unsigned char ctrl = 0x5A` (`0101_1010`). Compute resulting hex and binary values sequentially after: (1) Set Bit 2 (`0x04`), (2) Clear Bit 3 (`0x08`), (3) Toggle Bit 7 (`0x80`), and (4) Check whether Bit 4 (`0x10`) is currently ON.",
+    "formulaOrRule": "Set: `|= mask`; Clear: `&= ~mask`; Toggle: `^= mask`; Test: `(ctrl & mask) != 0`.",
+    "steps": [
+      "Start: `ctrl = 0x5A = 0101_1010`.",
+      "(1) Set Bit 2 (`0000_0100`): `0101_1010 | 0000_0100 = 0101_1110` (`0x5E`).",
+      "(2) Clear Bit 3 (`~0000_1000 = 1111_0111`): `0101_1110 & 1111_0111 = 0101_0110` (`0x56`).",
+      "(3) Toggle Bit 7 (`1000_0000`): `0101_0110 ^ 1000_0000 = 1101_0110` (`0xD6`).",
+      "(4) Test Bit 4 (`0001_0000`): `1101_0110 & 0001_0000 = 0001_0000 != 0` -> **TRUE (`Bit 4 is ON`)**!"
+    ],
+    "finalAnswer": "Sequential trace: `0x5E -> 0x56 -> 0xD6` (`1101_0110`); Bit 4 test is **TRUE (`ON`)**.",
+    "examTip": "Remember bit numbering starts at `0` on the far-right LSB (`Bit 0 = 0x01`, `Bit 2 = 0x04`, `Bit 7 = 0x80`)!"
+  },
+  {
+    "id": "cs201-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Preprocessor #define Traps & Fixes",
+    "topicOrder": 5,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Predict exact buggy values and explain all THREE pitfalls in `#define AVG(a, b) a + b / 2`: (1) `cout << AVG(10, 20);`, (2) `cout << 10 * AVG(4, 6);`, and (3) `int i = 2; int m = MAX(i++, 5);` where `#define MAX(x,y) ((x)>(y)?(x):(y))`.",
+    "formulaOrRule": "Preprocessor expands raw token strings prior to compilation; use full parentheses AND avoid side effects, or use C++ `inline` functions.",
+    "steps": [
+      "(1) `AVG(10, 20)` expands to `10 + 20 / 2` -> `10 + 10 = 20` (NOT `15`! Forgot `(a + b)` parentheses!).",
+      "(2) Even after `(a + b) / 2`, `10 * AVG(4, 6)` expands to `10 * (4 + 6) / 2` or without outer parens `10 * a + ...` -> wrap whole body `(((a) + (b)) / 2.0)`!",
+      "(3) `MAX(i++, 5)` expands to `((i++) > (5) ? (i++) : (5))` — when `i++` beats `5`, `i` increments **TWICE** (`double evaluation`)! Replace macros with `inline double avg(double a, double b)` cleanly."
+    ],
+    "finalAnswer": "`AVG(10, 20)` wrongly yields `20`; always wrap `((a)+(b))` and prefer C++ `inline` functions to prevent `x++` double-evaluation.",
+    "examTip": "Mention `const double PI = 3.14159;` also beats `#define PI` by respecting scope and debugger symbols!"
+  },
+  {
+    "id": "cs201-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Shift & Bitwise vs Logical Trace",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "numerical",
+    "q": "Evaluate cleanly showing binary steps: `int a = 12, b = 10;` for `(1) a & b`, `(2) a | b`, `(3) a ^ b`, `(4) (a && b)`, and `(5) (b >> 1) + (a << 1)`.",
+    "formulaOrRule": "Bitwise operates bit-by-bit across 32 bits; Logical `&&` outputs strictly boolean `0/1`; shifts multiply/divide unsigned by `2^k`.",
+    "steps": [
+      "Binary: `a = 12 = 1100`, `b = 10 = 1010`.",
+      "(1) `1100 & 1010 = 1000` (`8`); (2) `1100 | 1010 = 1110` (`14`); (3) `1100 ^ 1010 = 0110` (`6`).",
+      "(4) Logical `12 && 10`: both non-zero (`true && true`) -> **`1`** (`true`).",
+      "(5) Shifts: `b >> 1 = 10 / 2 = 5` (`0101`), `a << 1 = 12 * 2 = 24` (`11000`) -> `5 + 24 = 29`."
+    ],
+    "finalAnswer": "(1) `8`, (2) `14`, (3) `6`, (4) `1`, (5) `29`.",
+    "examTip": "Double-check `(a && b)` NEVER equals `8`—logical operators (`&&`, `||`, `!`) ALWAYS collapse to `0` or `1`!"
+  },
+  {
+    "id": "cs201-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "malloc / calloc / realloc / free vs new / delete",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "conceptual",
+    "q": "Compare C heap functions (`malloc`, `calloc`, `realloc`, `free`) against C++ (`new`, `new[]`, `delete`, `delete[]`) across type safety, initialization, resizing, constructor calls, and failure behavior.",
+    "formulaOrRule": "`malloc` = uninit bytes; `calloc` = zeroed bytes; `new` = typed + Constructor + `bad_alloc`; never mix C `free` with C++ `new`!",
+    "steps": [
+      "Syntax & Return Type: `malloc`/`calloc` return untyped `void*` requiring manual `sizeof` math and explicit `(T*)` cast in C++. `new T` returns typed `T*` automatically.",
+      "Initialization & Constructors: `malloc` leaves random RAM garbage; `calloc(n, sz)` zeroes all bytes; **`new` automatically invokes Class Constructors** (`delete` runs Destructors!). Neither `malloc` nor `calloc` runs constructors!",
+      "Failure & Resizing: C allocators return `NULL` on out-of-memory and resize via `realloc(p, newSz)`. C++ `new` throws `std::bad_alloc` (no built-in `realloc`—allocate new array, copy, `delete[]` old!).",
+      "Matching Law: Strictly match `malloc/calloc/realloc <-> free`, `new <-> delete`, and `new[] <-> delete[]`."
+    ],
+    "finalAnswer": "Use C++ `new`/`new[]` for objects (typed + runs Constructors/Destructors), reserving `calloc` for C zero-byte buffers paired with `free`.",
+    "examTip": "Never write `delete ptr;` for `new T[n]`—always write `delete[] ptr;` so all `n` array destructors execute!"
+  },
+  {
+    "id": "cs201-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Dynamic 2D Matrix & Dangling Null Fix",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Write a complete C++ function creating a dynamic `rows x cols` 2D array (`int**`), populating `grid[r][c] = r + c`, and safely freeing all RAM with `nullptr` protection.",
+    "formulaOrRule": "Allocate outer `int*[rows]` then inner `int[cols]` per row; Deallocate inner `delete[] grid[r]` FIRST, then `delete[] grid`.",
+    "steps": [
+      "Outer Spine + Inner Rows Allocation: `int** grid = new int*[rows]; for (int r = 0; r < rows; r++) grid[r] = new int[cols];`",
+      "Populate: Nested loops assign `grid[r][c] = r + c;` cleanly using standard `[][]` syntax.",
+      "Inside-Out Cleanup: `for (int r = 0; r < rows; r++) { delete[] grid[r]; grid[r] = nullptr; } delete[] grid; grid = nullptr;` — prevents leaking any row array or leaving dangling pointers!"
+    ],
+    "finalAnswer": "Spine-first allocation followed by rows-first `delete[] grid[r]` then `delete[] grid; grid = nullptr;` yields zero leaks.",
+    "examTip": "Remember freeing in reverse order (`delete[] grid;` first) immediately loses the `grid[r]` row addresses permanently!"
+  },
+  {
+    "id": "cs201-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "References vs Pointers Deep Comparison",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "List five fundamental differences between a C++ Reference (`int& r`) and a Pointer (`int* p`), and predict output of `int x = 3, y = 9; int& r = x; int* p = &x; r = y; p = &y; *p = 20; cout << x << \" \" << y << \" \" << r;`.",
+    "formulaOrRule": "Reference = non-null immutable alias (`r = y` mutates `x`); Pointer = nullable reassignable address variable (`p = &y` moves `p`).",
+    "steps": [
+      "Five Differences: (1) Ref must initialize on declaration (`int& r = x;`); Pointer may stay uninitialized/`nullptr`. (2) Ref cannot be `NULL`; Pointer can. (3) Ref CANNOT rebind after birth; Pointer can switch targets (`p = &y;`). (4) Ref uses automatic `.` syntax with no `*` dereference or `r++` math; Pointer supports `*p` & `p++`. (5) Cannot declare array of refs (`int& a[5]` illegal), whereas `int* a[5]` is valid.",
+      "Trace: `r` aliases `x`, `p` points to `x`. `r = y;` copies `9` into **`x`** (`x = 9, y = 9`)!",
+      "`p = &y;` moves `p` to **`y`**, then `*p = 20;` updates **`y = 20`** (`x` stays `9`!)."
+    ],
+    "finalAnswer": "Prints **`9 20 9`** (`x = 9, y = 20, r = 9`), demonstrating `r = y` overwrites `x` whereas `p = &y` moves `p` cleanly.",
+    "examTip": "Remember why C++ References simplify Operator Overloading (`a + b` instead of `&a + &b`): refs look syntactically identical to values!"
+  },
+  {
+    "id": "cs201-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Classes, Arrays of Objects & Lifecycle",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Design `class Student` with `private` `id`, `cgpa`, Constructor (`id=0, cgpa=0.0` default args), `const` getter `getCgpa() const`, and Destructor; then explain how `Student batch[3];` vs `Student* p = new Student[3];` construct and destroy.",
+    "formulaOrRule": "Both array forms invoke Default Constructor 3 times; stack arrays auto-destruct reverse at `}`, whereas `new Student[3]` needs explicit `delete[] p;`.",
+    "steps": [
+      "Class Header: `class Student { int id; double cgpa; public: Student(int i = 0, double g = 0.0) : id(i), cgpa(g) {} double getCgpa() const { return cgpa; } ~Student() { cout << \"~\" << id; } };`.",
+      "Stack `Student batch[3];`: Runs default ctor 3 times (`0, 1, 2`) using default args `i=0, g=0.0`; on scope exit `}`, runs destructors reverse (`batch[2], batch[1], batch[0]`) automatically.",
+      "Heap `Student* p = new Student[3];`: Allocates 3 default `Student`s on heap; requires explicit **`delete[] p;`** (plain `delete p` leaks destructors of `p[1]` and `p[2]`!)."
+    ],
+    "finalAnswer": "Default-arg constructor enables `Student batch[3]`; `getCgpa() const` works on `const` references; heap arrays require `delete[] p;`.",
+    "examTip": "Without default args `(int i = 0, double g = 0.0)` or an explicit `Student()`, declaring `Student batch[3];` fails compilation immediately!"
+  },
+  {
+    "id": "cs201-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "friend Functions & Encapsulation",
+    "topicOrder": 5,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Write a `friend` helper `double totalTax(const Invoice& inv, const TaxRule& tr);` bridging private fields of BOTH `Invoice` (`amount`) and `TaxRule` (`rate`), and explain why `friend` does NOT violate Object-Oriented security.",
+    "formulaOrRule": "Declare `friend double totalTax(const Invoice&, const TaxRule&);` inside BOTH classes; call as free function `totalTax(inv, tr)`.",
+    "steps": [
+      "Forward declare `class TaxRule;` above `class Invoice { double amount; friend double totalTax(const Invoice&, const TaxRule&); };`.",
+      "Inside `class TaxRule { double rate; friend double totalTax(const Invoice&, const TaxRule&); };`.",
+      "Free implementation `double totalTax(const Invoice& inv, const TaxRule& tr) { return inv.amount * tr.rate; }` accesses BOTH private fields cleanly without exposing public setters—preserving strict one-way non-transitive friendship."
+    ],
+    "finalAnswer": "Declaring `friend` inside both classes lets `totalTax` compute `inv.amount * tr.rate` cleanly while keeping `amount` and `rate` private from callers.",
+    "examTip": "Notice the forward declaration `class TaxRule;` is mandatory before `Invoice` mentions `const TaxRule&` in its `friend` signature!"
+  },
+  {
+    "id": "cs201-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Returning Local References & Leaks",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Spot and fix ALL memory/safety flaws in: `int& makeNum(int v) { int temp = v * 2; return temp; } void run() { int* p = new int[10]; p = new int[20]; delete p; }`.",
+    "formulaOrRule": "Never return reference/pointer to dying local `temp`; free old pointer BEFORE reassigning `p`, and match `new[]` with `delete[]`.",
+    "steps": [
+      "Flaw 1 (`return temp;` by `int&`): Local `temp` pops off the stack on return, leaving caller with a **Dangling Reference**! Fix: return by value **`int makeNum(int v)`**.",
+      "Flaw 2 (`p = new int[20]` overwrite): Drops address of `new int[10]` permanently -> **Memory Leak** of 10 ints! Fix: `delete[] p;` BEFORE reallocating `p = new int[20];`.",
+      "Flaw 3 (`delete p;` on `new int[20]`): Missing `[]` -> **Undefined Array Delete**! Fix: **`delete[] p; p = nullptr;`**."
+    ],
+    "finalAnswer": "Return `temp` by value `int`, call `delete[] p;` before overwriting `p`, and pair `new int[20]` strictly with `delete[] p;`.",
+    "examTip": "Check every line reassigning a raw pointer `p = ...;`—always ask whether the previous target was freed first!"
+  },
+  {
+    "id": "cs201-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Stream Manipulators Formatting Trace",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Trace exact character-by-character output (showing spaces cleanly) of: `cout << right << setfill('0') << setw(4) << 7 << \" \" << setw(4) << 12 << endl; cout << fixed << setprecision(1) << 9.86 << \" \" << 4.0 << \" \" << setw(5) << \"HelloWorld\";`",
+    "formulaOrRule": "`setw(n)` resets after ONE field (never truncates longer strings!); `setfill`, `right`, `fixed`, and `setprecision` persist sticky.",
+    "steps": [
+      "Line 1: `right` and `setfill('0')` stay sticky; `setw(4)` pads `7` -> **`0007`**. Then space prints. Second `setw(4)` pads `12` (using sticky `0` fill!) -> **`0012`**.",
+      "Line 2: `fixed << setprecision(1)` sticks to 1 decimal place -> `9.86` rounds to **`9.9`**, space, `4.0` prints **`4.0`**, space.",
+      "Final `setw(5) << \"HelloWorld\"`: String length (`10`) exceeds width `5`, so `setw` prints the full **`HelloWorld`** with zero truncation!"
+    ],
+    "finalAnswer": "Line 1: `0007 0012` | Line 2: `9.9 4.0 HelloWorld`.",
+    "examTip": "Notice `setprecision` ROUNDS (`9.86 -> 9.9`), it does NOT simply chop digits (`9.8`)!"
+  },
+  {
+    "id": "cs201-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Overloading << / >> & Custom Manipulators",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "For `class Date { int d, m, y; }`, implement: (a) `operator<<` outputting `dd/mm/yyyy` with `operator>>` reading `d m y`, and (b) a custom parameterless manipulator `pkr` inserting `\"PKR \"` into `cout << pkr << 400;`.",
+    "formulaOrRule": "`friend ostream& operator<<(ostream&, const Date&)`; `friend istream& operator>>(istream&, Date&)`; `ostream& pkr(ostream& out)`.",
+    "steps": [
+      "Insertion `<<`: `ostream& operator<<(ostream& out, const Date& dt) { out << setfill('0') << setw(2) << dt.d << \"/\" << setw(2) << dt.m << \"/\" << dt.y; return out; }`.",
+      "Extraction `>>` (note non-const `Date& dt`!): `istream& operator>>(istream& in, Date& dt) { in >> dt.d >> dt.m >> dt.y; return in; }`.",
+      "User-Defined Manipulator: `ostream& pkr(ostream& out) { return out << \"PKR \"; }` — invoked seamlessly by `cout << pkr << 400;` printing `PKR 400`!"
+    ],
+    "finalAnswer": "Both `<<` and `>>` declare as `friend` returning stream refs for chaining; `ostream& pkr(ostream& out)` implements `cout << pkr` cleanly.",
+    "examTip": "Inside `operator<<`, remember restoring `setfill(' ')` afterward keeps your custom class from unexpectedly changing the caller’s future `setw` fill!"
+  },
+  {
+    "id": "cs201-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Rule of Three Complete Deep-Copy Class",
+    "topicOrder": 3,
+    "marks": 7,
+    "questionType": "trace",
+    "q": "Write ALL THREE Rule-of-Three special members (`Copy Constructor`, `operator=`, and `~Destructor`) for `class NameTag { char* text; }` owning heap C-strings, labeling every memory-safety guard.",
+    "formulaOrRule": "Copy Ctor allocates fresh RAM (never `delete[]`!); `operator=` guards `this == &rhs`, deletes old RAM, clones fresh, returns `*this`; `~Dtor` calls `delete[]`.",
+    "steps": [
+      "Copy Constructor (deep clone for new object): `NameTag(const NameTag& rhs) { text = rhs.text ? new char[strlen(rhs.text) + 1] : nullptr; if (text) strcpy(text, rhs.text); }` (takes `const NameTag&`, zero `delete[]`!).",
+      "Copy Assignment `operator=` (mutating existing object): `NameTag& operator=(const NameTag& rhs) { if (this == &rhs) return *this; delete[] text; text = rhs.text ? new char[strlen(rhs.text) + 1] : nullptr; if (text) strcpy(text, rhs.text); return *this; }`.",
+      "Destructor: `~NameTag() { delete[] text; text = nullptr; }` cleans owned buffer cleanly without double-free!"
+    ],
+    "finalAnswer": "Copy Ctor clones fresh `new char[len+1]`; `operator=` checks `this == &rhs`, frees old `text`, deep-copies, and returns `*this`; `~NameTag` frees `delete[] text`.",
+    "examTip": "Double-check `+ 1` inside `new char[strlen(rhs.text) + 1]`—omitting `+ 1` causes an immediate off-by-one heap write on `'\\0'`!"
+  },
+  {
+    "id": "cs201-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Copy Ctor vs Assignment Call Trace",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Trace exact calls (`Default`, `CopyCtor`, `Assign=`, `~Dtor`) across: `Tag makeCopy(Tag t) { Tag local; local = t; return local; } int main() { Tag a; Tag b = a; b = a; makeCopy(b); }`",
+    "formulaOrRule": "Init `Tag b = a;` & pass-by-value `makeCopy(b)` call `CopyCtor`; `b = a;` and `local = t;` call `operator=`.",
+    "steps": [
+      "`Tag a;` -> **Default Ctor**. `Tag b = a;` -> **Copy Ctor** (building new `b` from `a`).",
+      "`b = a;` -> **`operator=`** (both `b` and `a` already exist!).",
+      "`makeCopy(b)`: Pass-by-value parameter `t` triggers **Copy Ctor**; inside body, `Tag local;` triggers **Default Ctor**; `local = t;` triggers **`operator=`**; `return local;` constructs return temporary (`Copy Ctor`, unless NRVO elides), then destroys `local`, `t`, temp (`3x ~Dtor`), and finally `~b`, `~a` at `main()` exit!"
+    ],
+    "finalAnswer": "Order: `Default(a) -> Copy(b) -> Assign(b=a) -> Copy(param t) -> Default(local) -> Assign(local=t) -> Copy(ret) -> ~local, ~t, ~temp, ~b, ~a`.",
+    "examTip": "Remember why pass-by-reference `const Tag&` avoids both the `param t` Copy Constructor and its matching Destructor!"
+  },
+  {
+    "id": "cs201-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Function & Class Templates Code Design",
+    "topicOrder": 5,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Write (a) a generic `template <typename T> void sortArray(T arr[], int n)` sorting any comparable type ascending, and (b) a generic `template <typename T> class Box` holding `T val` with an out-of-line `getVal() const` definition.",
+    "formulaOrRule": "Out-of-line Class Template definitions repeat `template <typename T>` and qualify `Box<T>::` cleanly inside `.h` headers.",
+    "steps": [
+      "(a) Function Template: `template <typename T> void sortArray(T arr[], int n) { for (int i = 0; i < n - 1; i++) for (int j = 0; j < n - 1 - i; j++) if (arr[j] > arr[j + 1]) { T tmp = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = tmp; } }`.",
+      "(b) Class Template Declaration: `template <typename T> class Box { T val; public: Box(const T& v) : val(v) {} T getVal() const; };`.",
+      "Out-of-Line Method Definition: `template <typename T> T Box<T>::getVal() const { return val; }` — instantiated in caller via explicit `Box<double> b(3.14);`!"
+    ],
+    "finalAnswer": "`sortArray<T>` instantiates at compile time per array element type; `Box<T>::getVal()` repeats `template <typename T>` above header-resident definition.",
+    "examTip": "Remember templates require `T` to support the used operators (`>` and `=` for `sortArray`); C-strings (`char*`) would compare pointer addresses unless specialized!"
+  },
+  {
+    "id": "cs201-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Stream Error Recovery & cin.get vs >>",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Explain why entering `\"hello\"` into `int age; while (!(cin >> age)) { ... }` hangs in an infinite loop if you call `cin.clear();` WITHOUT `cin.ignore()`, and contrast `cin >> ch` vs `cin.get(ch)` on input `\"A B\\n\"`.",
+    "formulaOrRule": "`clear()` only resets failure flags while unread `\"hello\"` stays stuck in stream buffer; `ignore(numeric_limits<streamsize>::max(), '\\n')` flushes it.",
+    "steps": [
+      "Infinite Failure Loop: When `\"hello\"` hits `cin >> age`, `cin` sets `failbit` and leaves `'h','e','l','l','o'` sitting untouched inside the buffer! Calling ONLY `cin.clear()` clears `failbit`, and the next `cin >> age` tries reading `'h'` again forever!",
+      "Proper Recovery Loop: `while (!(cin >> age)) { cin.clear(); cin.ignore(1000, '\\n'); cout << \"Enter digits: \"; }` discards the entire bad line up through `'\\n'`.",
+      "`cin >> ch` vs `cin.get(ch)` on `\"A B\\n\"`: Running 3 times, `cin >> ch` skips whitespace (`ch = 'A'`, then `ch = 'B'`), whereas `cin.get(ch)` captures `'A'`, then space `' '`, then `'B'` verbatim!"
+    ],
+    "finalAnswer": "Pair `cin.clear()` with `cin.ignore(..., '\\n')` to flush toxic tokens; `cin.get(ch)` reads spaces and newlines that `cin >>` skips.",
+    "examTip": "Notice the same `failbit` happens in `ifstream` too—once a stream fails, ALL subsequent reads fail silently until `.clear()` runs!"
+  }
+]

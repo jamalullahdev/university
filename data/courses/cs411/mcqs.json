@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs411-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Event-Driven vs Polling",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why do graphical desktop applications avoid continuous `while(true)` keyboard/mouse **Polling**?",
+    "o": [
+      "Polling saturates `CPU` cycles continuously checking unchanged state, whereas **Event-Driven** loops sleep idle until the Operating System (`OS`) dispatches queued events!",
+      "Polling uses too little RAM",
+      "Graphical `UI` bans `while` loops",
+      "Polling skips mouse clicks entirely"
+    ],
+    "a": 0,
+    "e": "Event-driven programs wait passively on an OS message queue and invoke callbacks only when input hardware fires."
+  },
+  {
+    "id": "cs411-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "CLR, IL & JIT Compilation",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "When you compile C# code, what intermediate format sits inside the generated `.exe`/`.dll` assembly before `JIT` runs?",
+    "o": [
+      "Raw x86 machine code directly",
+      "CPU-neutral **Intermediate Language (`IL`)** compiled on demand to native instructions by the Common Language Runtime (`CLR`) **Just-In-Time (`JIT`)** compiler",
+      "Unparsed HTML tags",
+      "Encrypted Python bytecode"
+    ],
+    "a": 1,
+    "e": "C# compiles to portable IL bytecode + metadata, which the CLR JIT compiler turns into native CPU instructions at runtime."
+  },
+  {
+    "id": "cs411-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Value vs Reference Types",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "In C#, given `struct Point { public int X; }` (`Point a = new Point{X=5}; Point b = a; b.X = 9;`), what is `a.X`?",
+    "o": [
+      "`9` because structs share pointers",
+      "Compiler error",
+      "**`5`** because a `struct` is a **Value Type** copied independently by value",
+      "`0`"
+    ],
+    "a": 2,
+    "e": "Structs, int, double, and enums are Value Types; assigning `b = a` copies the bits so mutating `b` never alters `a`."
+  },
+  {
+    "id": "cs411-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Boxing & Unboxing Cost",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What happens in memory when an `int x = 42;` is assigned to `object obj = x;` (Boxing)?",
+    "o": [
+      "Stack grows downward",
+      "Garbage Collector deletes `x`",
+      "Nothing allocates in RAM",
+      "The `CLR` allocates a new wrapper object on the Managed **Heap** and copies `42` into it"
+    ],
+    "a": 3,
+    "e": "Boxing wraps a Stack Value Type inside a Heap object header, incurring Heap allocation and later GC overhead."
+  },
+  {
+    "id": "cs411-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "C# Properties",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Inside a C# Property `set` accessor, which implicit contextual keyword holds the incoming value assigned by the caller?",
+    "o": [
+      "**`value`** (`set { if (value >= 0) _age = value; }`)",
+      "`this`",
+      "`param`",
+      "`arg`"
+    ],
+    "a": 0,
+    "e": "C# automatically passes the caller’s right-hand expression to the Property setter through contextual variable `value`."
+  },
+  {
+    "id": "cs411-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Interfaces vs Abstract Classes",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In C#, how many base `class` types vs `interface` contracts can a single derived `class` inherit/implement simultaneously?",
+    "o": [
+      "Multiple classes, 1 interface",
+      "At most **`1` base class**, yet **multiple interfaces** (`class Dog : Animal, IRunnable, ISerializable`)",
+      "Zero classes, zero interfaces",
+      "At most `2` base classes"
+    ],
+    "a": 1,
+    "e": "C# restricts implementation inheritance to one single parent class to prevent diamond ambiguity while allowing unlimited interfaces."
+  },
+  {
+    "id": "cs411-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Indexers Syntax",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which C# declaration defines an **Indexer** allowing callers to access `playlist[2]` like an array?",
+    "o": [
+      "`public Song playlist[int i]`",
+      "`public indexer Song(int i)`",
+      "**`public Song this[int index] { get { ... } set { ... } }`**",
+      "`public operator [](int i)`"
+    ],
+    "a": 2,
+    "e": "C# Indexers declare a property-like member named `this` followed by bracket parameters `[int index]`."
+  },
+  {
+    "id": "cs411-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Multicast Delegate Return Value",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "If a non-void **Multicast Delegate** chains three `int` methods returning `10`, then `25`, then `40`, what value does calling `int res = del();` receive directly?",
+    "o": [
+      "Sum `75`",
+      "Runtime exception",
+      "`10` (first method)",
+      "**`40`** — strictly the **last** invoked subscriber’s return value (earlier returns are overwritten)"
+    ],
+    "a": 3,
+    "e": "Invoking a multicast chain runs every method sequentially, overwriting the return variable with the final subscriber’s result."
+  },
+  {
+    "id": "cs411-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Why C# event Keyword Exists",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "How does declaring `public event Action Saved;` protect a publisher class better than `public Action Saved;`?",
+    "o": [
+      "Locks external classes strictly to **`+=` and `-=`**—preventing outsiders from wiping handlers with `= null` or faking invocation!",
+      "Makes it run on GPU",
+      "Disables `-=` unsubscription",
+      "Restricts it to 1 subscriber"
+    ],
+    "a": 0,
+    "e": "The `event` modifier adds compiler access encapsulation so only the declaring class can invoke or overwrite the underlying delegate."
+  },
+  {
+    "id": "cs411-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Exception Handling finally & using",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "When inside a `try` block a `return` statement executes OR an exception is caught, does the `finally` block still run?",
+    "o": [
+      "Only on unhandled crashes",
+      "**Yes — `finally` executes reliably** before leaving the block (ideal for closing files/locks)",
+      "Never after `return`",
+      "Only inside `static` methods"
+    ],
+    "a": 1,
+    "e": "The CLR guarantees `finally` executes during normal exit, `return`, or exception unwinding—and `using` compiles directly to `try/finally`."
+  },
+  {
+    "id": "cs411-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Custom Attributes & Reflection",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What primary role do C# **Attributes** such as `[Obsolete(\"Use v2\")]` or `[XmlAttribute]` play?",
+    "o": [
+      "Encrypt C# source files",
+      "Replace `if/else` branching",
+      "Attach declarative **metadata tags** onto assemblies/classes/methods inspectable at runtime via Reflection or compilers",
+      "Allocate unmanaged Stack arrays"
+    ],
+    "a": 2,
+    "e": "Attributes decorate code elements with extensible descriptive metadata queried via `typeof(T).GetCustomAttributes()`."
+  },
+  {
+    "id": "cs411-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Enums Underlying Storage",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Given `enum Status { Pending = 1, Active, Done = 10, Failed }`, what integer value does `Status.Active` and `Status.Failed` hold?",
+    "o": [
+      "`0` and `11`",
+      "`1` and `10`",
+      "`2` and `3`",
+      "**`2` and `11`** (unspecified members auto-increment by `+1` from preceding value)"
+    ],
+    "a": 3,
+    "e": "Each C# enum member defaults to previous + 1 (`Active = 1+1 = 2`, `Failed = 10+1 = 11`)."
+  },
+  {
+    "id": "cs411-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Operator Overloading Pairing Rule",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In C#, if a custom struct overloads `operator ==`, which companion operator MUST the class also define to compile cleanly?",
+    "o": [
+      "**`operator !=`** (comparison operators must be overloaded in matching pairs)",
+      "`operator +`",
+      "`operator <`",
+      "`operator %`"
+    ],
+    "a": 0,
+    "e": "C# enforces symmetric operator pairs: `==` requires `!=`, `<` requires `>`, and `<=` requires `>=`."
+  },
+  {
+    "id": "cs411-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Operator Overloading Modifier",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which method signature keywords are strictly required on every C# overloaded operator declaration?",
+    "o": [
+      "`private virtual`",
+      "**`public static`** (e.g., `public static Vec operator +(Vec a, Vec b)`)",
+      "`protected override`",
+      "`internal async`"
+    ],
+    "a": 1,
+    "e": "C# requires overloaded operators to be declared `public static` so they operate cleanly even when operands might be null."
+  },
+  {
+    "id": "cs411-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "XmlReader vs XmlDocument",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "You need to extract summary totals from a massive **2 GB** XML log without exhausting `RAM`. Which .NET XML parser fits best?",
+    "o": [
+      "`XmlDocument` (`DOM` tree)",
+      "`DataSet.ReadXml`",
+      "**`XmlReader`** — forward-only pull stream reading one node at a time in constant `O(1)` memory!",
+      "Loading entire text via `File.ReadAllText`"
+    ],
+    "a": 2,
+    "e": "XmlReader streams forward through XML tokens with tiny constant RAM usage, whereas XmlDocument loads every node into memory."
+  },
+  {
+    "id": "cs411-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "XmlDocument Modification",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "When editing arbitrary nodes, jumping backward to parent tags, and running XPath queries on a small 50 KB XML config, why use `XmlDocument` over `XmlReader`?",
+    "o": [
+      "`XmlDocument` writes binary files",
+      "`XmlDocument` cannot read attributes",
+      "`XmlReader` crashes on small files",
+      "`XmlReader` has read-only forward-only cursor; **`XmlDocument` builds a mutable in-memory `DOM` tree** allowing random navigation & node edits!"
+    ],
+    "a": 3,
+    "e": "XmlDocument parses the entire document into editable tree nodes supporting `SelectNodes` XPath queries and `Save()`."
+  },
+  {
+    "id": "cs411-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "StreamReader vs FileStream",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Distinguish `FileStream` from `StreamReader`/`StreamWriter` in `System.IO`:",
+    "o": [
+      "**`FileStream` reads/writes raw bytes**, whereas **`StreamReader`/`StreamWriter` wrap streams for character text lines (`UTF-8`)**",
+      "`FileStream` handles character encodings",
+      "Both only handle `.xml` files",
+      "`StreamReader` only reads binary images"
+    ],
+    "a": 0,
+    "e": "FileStream operates at the byte level for any binary file, while StreamReader/Writer decode text streams cleanly."
+  },
+  {
+    "id": "cs411-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Nullable & Null-Coalescing",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What does `string title = inputName ?? \"Untitled\";` assign when `inputName` evaluates to `null`?",
+    "o": [
+      "Throws `NullReferenceException`",
+      "**`\"Untitled\"`** (`??` returns left operand if non-null, otherwise fallback right operand)",
+      "`null`",
+      "Empty string `\"\"`"
+    ],
+    "a": 1,
+    "e": "C#’s null-coalescing operator `??` provides a clean non-null default fallback when the left expression is `null`."
+  },
+  {
+    "id": "cs411-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Abstract Method Override Requirement",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Can a non-abstract concrete subclass inherit from an `abstract class` containing `public abstract void Draw();` without overriding `Draw()`?",
+    "o": [
+      "Yes, CLR skips missing methods",
+      "Only if `Draw` returns `int`",
+      "No — the compiler **forces the concrete class to `override Draw()`** (or declare itself `abstract` too)",
+      "Only inside interfaces"
+    ],
+    "a": 2,
+    "e": "Any concrete subclass must provide `override` implementations for all inherited `abstract` methods."
+  },
+  {
+    "id": "cs411-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Explicit Interface Implementation",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "How does C# resolve name collisions when a class implements two interfaces `ILog` and `IAudit` that BOTH declare `void Save()`?",
+    "o": [
+      "Rename one interface file",
+      "Use operator overloading",
+      "Declare `Save` static",
+      "Use **Explicit Interface Implementation** (`void ILog.Save() { ... }` and `void IAudit.Save() { ... }`)"
+    ],
+    "a": 3,
+    "e": "Explicit interface syntax scopes each colliding method strictly to casts of its respective interface reference."
+  },
+  {
+    "id": "cs411-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "String Immutability Performance",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why does building a 50,000-line report via `s += line` in a loop hurt performance compared to `StringBuilder`?",
+    "o": [
+      "`System.String` is **immutable**—each `+=` allocates a brand-new copied string in Heap triggering heavy `GC`, whereas `StringBuilder` mutates a resizable buffer!",
+      "C# strings are value types",
+      "`StringBuilder` skips `UTF-8`",
+      "`+=` locks files"
+    ],
+    "a": 0,
+    "e": "Repeated string concatenation copies O(n^2) characters across Heap allocations; StringBuilder grows cleanly in amortized O(n)."
+  },
+  {
+    "id": "cs411-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "try/catch Ordering Rule",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When writing multiple `catch` clauses for one `try` block, in what order MUST exception types appear?",
+    "o": [
+      "General `Exception` first, specific last",
+      "**Most specific derived exceptions first** (`FileNotFoundException`), general **`Exception` last**",
+      "Alphabetical order",
+      "Does not matter in C#"
+    ],
+    "a": 1,
+    "e": "C# checks `catch` blocks top-down and rejects unreachable specific handlers placed underneath a broader base `catch (Exception)`."
+  },
+  {
+    "id": "cs411-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Action vs Func Delegates",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Distinguish built-in C# generic delegates `Action<int, string>` vs `Func<int, bool>`:",
+    "o": [
+      "Both return `void`",
+      "`Func` cannot accept args",
+      "**`Action<...>` always returns `void`**, whereas **`Func<..., TResult>` returns `TResult`** (`bool` here, always the last type arg)",
+      "`Action` is strictly for iOS"
+    ],
+    "a": 2,
+    "e": "In .NET, `Action` delegates represent void callbacks, while `Func` delegates always return the trailing generic parameter type."
+  },
+  {
+    "id": "cs411-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DirectoryInfo & Path Combining",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why should cross-platform C# file code use `Path.Combine(folder, file)` instead of string concatenation `folder + \"\\\\\" + file`?",
+    "o": [
+      "Runs slower safely",
+      "Creates `XML` headers automatically",
+      "Compresses files to `.zip`",
+      "Handles trailing slashes cleanly and selects the OS-appropriate separator (`\\` on Windows, `/` on Unix) automatically"
+    ],
+    "a": 3,
+    "e": "Path.Combine prevents double-slash bugs and adapts directory separators reliably across operating systems."
+  },
+  {
+    "id": "cs411-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GC Deterministic Cleanup (IDisposable)",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Since Garbage Collection (`GC`) runs non-deterministically later, how do C# developers immediately release unmanaged OS file handles or DB sockets?",
+    "o": [
+      "Implement **`IDisposable`** (`Dispose()`) and consume via **`using (...)`** blocks",
+      "Call `GC.Collect()` every loop",
+      "Assign variables to `\"\"`",
+      "Restart `CLR` manually"
+    ],
+    "a": 0,
+    "e": "GC only tracks managed memory automatically; unmanaged OS handles require deterministic `using` / `Dispose()` cleanup."
+  },
+  {
+    "id": "cs411-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "WPF Graphics Engine Advantage",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What major graphics architecture upgrade differentiates `WPF` from legacy Windows Forms (`WinForms` / GDI+)?",
+    "o": [
+      "`WPF` runs strictly in DOS",
+      "`WPF` uses **hardware-accelerated `DirectX` retained-mode vector rendering**—scaling crisply across high-DPI screens without blurry pixels!",
+      "`WinForms` renders 3D shaders",
+      "`WPF` uses browser HTML only"
+    ],
+    "a": 1,
+    "e": "WPF renders resolution-independent vector trees via DirectX GPU pipelines rather than pixel-bound GDI bitmaps."
+  },
+  {
+    "id": "cs411-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "XAML Tag to CLR Mapping",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "What does declaring `<Button Content=\"Save\"/>` in `XAML` correspond to when loaded at runtime?",
+    "o": [
+      "Writing an HTML `<button>` tag",
+      "Declaring a static C# struct",
+      "Instantiating `.NET` class `new Button()` via its parameterless constructor and setting `btn.Content = \"Save\"`",
+      "Creating an HTTP POST request"
+    ],
+    "a": 2,
+    "e": "XAML is an object-instantiation XML language where every element name resolves to a .NET type constructor."
+  },
+  {
+    "id": "cs411-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Property Element Syntax",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When setting `Button.Background` to a multi-stop `LinearGradientBrush` in `XAML`, which syntax MUST replace plain `Background=\"Blue\"`?",
+    "o": [
+      "Comma syntax",
+      "`x:Array` always",
+      "`{StaticResource}` only",
+      "**Property Element Syntax** (`<Button.Background><LinearGradientBrush>...</LinearGradientBrush></Button.Background>`)"
+    ],
+    "a": 3,
+    "e": "When a property value requires structured child objects rather than a string TypeConverter can parse, XAML uses `<Owner.Property>` elements."
+  },
+  {
+    "id": "cs411-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Type Converters Role",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "How does XAML turn text attribute `Margin=\"10,5,10,5\"` cleanly into a strongly typed `System.Windows.Thickness` struct?",
+    "o": [
+      "Registered **`TypeConverter`** (`ThicknessConverter`) parsing the string during XAML load",
+      "JavaScript `eval()`",
+      "`Garbage Collector` converts it",
+      "Windows Registry lookup"
+    ],
+    "a": 0,
+    "e": "WPF TypeConverters convert compact attribute strings like `\"Red\"`, `\"Auto\"`, or `\"10,5\"` into typed Brushes, GridLengths, and Thicknesses."
+  },
+  {
+    "id": "cs411-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Markup Extensions Syntax",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "In XAML, how can you tell visually that `Content=\"{x:Null}\"` or `Text=\"{Binding UserName}\"` invokes a **Markup Extension** rather than setting literal text?",
+    "o": [
+      "Square brackets `[...]`",
+      "Curly braces **`{...}`** evaluate an extension class implementing `MarkupExtension.ProvideValue()`!",
+      "Double quotes `\"\"...\"\"`",
+      "Percent signs `%...%`"
+    ],
+    "a": 1,
+    "e": "Curly braces `{...}` signal the XAML parser to invoke a MarkupExtension (to emit literal `{`, escape with `{}{`)."
+  },
+  {
+    "id": "cs411-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "x:Class & Partial Classes",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What does `x:Class=\"CampusApp.MainWindow\"` at the top of `MainWindow.xaml` instruct the build system to do?",
+    "o": [
+      "Apply CSS styles",
+      "Export JSON telemetry",
+      "Generate a matching **`partial class MainWindow`** from XAML BAML so it merges cleanly with `MainWindow.xaml.cs` at compile time",
+      "Make the window `static`"
+    ],
+    "a": 2,
+    "e": "`x:Class` ties compiled BAML object construction to your C# code-behind file using matching `partial` class definitions."
+  },
+  {
+    "id": "cs411-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "InitializeComponent() Role",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Inside a WPF Window’s C# constructor, what crashes with `NullReferenceException` if placed BEFORE `InitializeComponent()`?",
+    "o": [
+      "Creating a local `int x = 1;`",
+      "Declaring a private field",
+      "Calling `Math.Sqrt(9)`",
+      "Reading/updating any named `x:Name` UI element like `SaveBtn.IsEnabled = false;`, because BAML hasn’t constructed controls yet!"
+    ],
+    "a": 3,
+    "e": "`InitializeComponent()` parses compiled BAML into actual WPF control instances and assigns every `x:Name` field."
+  },
+  {
+    "id": "cs411-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ContentControl Single Child Rule",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why does `<Button><TextBlock Text=\"A\"/><TextBlock Text=\"B\"/></Button>` fail to compile in XAML?",
+    "o": [
+      "`Button` inherits `ContentControl`, holding **strictly ONE `Content` object**—wrap multiple elements inside a Layout Panel like `<StackPanel>`!",
+      "`Button` bans text inside",
+      "XAML limits 1 `TextBlock` per Window",
+      "`Content` only accepts numbers"
+    ],
+    "a": 0,
+    "e": "ContentControl exposes a single `Content` property, whereas Panel subclasses (`StackPanel`, `Grid`) expose a `Children` collection."
+  },
+  {
+    "id": "cs411-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Logical Tree vs Visual Tree",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which statement accurately contrasts WPF’s **Logical Tree** against its **Visual Tree**?",
+    "o": [
+      "They are identical trees",
+      "**Logical Tree** holds author-declared structure (`Window->StackPanel->Button`), while **Visual Tree** expands every `ControlTemplate` down to rendered borders/chrome",
+      "Visual Tree skips Buttons",
+      "Logical Tree renders pixels directly on GPU"
+    ],
+    "a": 1,
+    "e": "LogicalTreeHelper reflects authored markup structure; VisualTreeHelper reveals every internal rendered template primitive."
+  },
+  {
+    "id": "cs411-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routed Events Tree Traversal",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Along WHICH tree do WPF Routed Events (mouse clicks, key presses, hit testing) actually travel?",
+    "o": [
+      "`DNS` Tree",
+      "File System Directory Tree",
+      "**Visual Tree** (with special handling at logical boundaries like Popups)",
+      "JSON Parse Tree"
+    ],
+    "a": 2,
+    "e": "WPF propagates Routed Events along the rendered Visual Tree so clicking inner template chrome still reaches the owning Button."
+  },
+  {
+    "id": "cs411-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dependency Property Memory Savings",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "How do WPF **Dependency Properties** avoid allocating dozens of unused backing fields inside every single control instance?",
+    "o": [
+      "They delete unused UI buttons",
+      "They disable inheritance",
+      "They store every property in XML files on disk",
+      "Each property is registered once statically (`DependencyProperty.Register`), and instances store **ONLY explicitly overridden local values** sparsely!"
+    ],
+    "a": 3,
+    "e": "Sparse per-instance storage means untouched properties read a shared static default value with zero per-object RAM cost."
+  },
+  {
+    "id": "cs411-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dependency Property Capabilities",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which set of WPF capabilities requires a property to be backed by a `DependencyProperty` rather than a plain `CLR` property on the target?",
+    "o": [
+      "**Data Binding target, Styles/Triggers, Animations, and parent-to-child Value Inheritance** (`FontSize`)",
+      "Basic `Console.WriteLine`",
+      "`for` loops and `switch` statements",
+      "XmlReader streaming"
+    ],
+    "a": 0,
+    "e": "Only Dependency Properties participate in WPF’s dynamic value-resolution pipeline (Binding, Storyboard Animation, Styles, Inheritance)."
+  },
+  {
+    "id": "cs411-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Dependency Property Value Precedence",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "If `<Button Background=\"Blue\"/>` sets a Local value (`Blue`), AND an active Storyboard **Animation** targets `Background`, which color wins on screen?",
+    "o": [
+      "Local attribute `Blue` always wins",
+      "**Animation wins** — WPF value precedence places Active Animations ABOVE Local Values, which sit ABOVE Styles/Triggers and Inherited defaults!",
+      "Random tie",
+      "Inherited Window color wins"
+    ],
+    "a": 1,
+    "e": "WPF DependencyProperty evaluation prioritizes Coercion/Animation strictly above Local values so animations smoothly drive buttons."
+  },
+  {
+    "id": "cs411-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Property Value Inheritance",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Setting `FontSize=\"16\"` on `<Window>` automatically enlarges text inside nested `<TextBlock>` children unless overridden locally. Which tree propagates this inheritance?",
+    "o": [
+      "Binary Search Tree",
+      "TCP/IP Routing Table",
+      "**Logical Tree** (via Dependency Property metadata `Inherits = true`)",
+      "Garbage Collector Heap"
+    ],
+    "a": 2,
+    "e": "Inheritable Dependency Properties (`FontSize`, `Foreground`, `DataContext`) flow smoothly downward along the Logical Tree."
+  },
+  {
+    "id": "cs411-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Attached Properties Pattern",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why can `<Button Grid.Row=\"2\" Grid.Column=\"1\"/>` hold `Row` and `Column` even though `System.Windows.Controls.Button` defines neither property?",
+    "o": [
+      "C# dynamically edits `Button.cs`",
+      "Visual Studio ignores XAML errors",
+      "Compiler converts `Button` into `Grid`",
+      "**`Grid.Row` is an Attached Property** registered by `Grid` (`RegisterAttached`) stored directly inside `Button`’s sparse `DependencyObject` dictionary!"
+    ],
+    "a": 3,
+    "e": "Attached Properties let parent containers (Grid, DockPanel, Canvas) stamp layout metadata cleanly onto arbitrary children."
+  },
+  {
+    "id": "cs411-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "DependencyObject Base Class",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Any custom WPF class wishing to host `DependencyProperty` entries MUST derive (directly or indirectly) from which base class?",
+    "o": [
+      "**`DependencyObject`** (which provides `GetValue` / `SetValue` sparse lookup storage)",
+      "`System.Exception`",
+      "`XmlDocument`",
+      "`ValueType`"
+    ],
+    "a": 0,
+    "e": "DependencyObject implements the `GetValue`/`SetValue` dictionary engine powering every WPF Visual and UIElement."
+  },
+  {
+    "id": "cs411-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Attached Property C# Accessor Methods",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In C# code-behind, how do you assign Attached Property `Grid.Row=\"2\"` onto a dynamically created `btn`?",
+    "o": [
+      "`btn.GridRow = 2;`",
+      "**`Grid.SetRow(btn, 2);`** (static helper calling `btn.SetValue(Grid.RowProperty, 2)`)",
+      "`Grid.Row = btn(2);`",
+      "`btn.AddRow(2);`"
+    ],
+    "a": 1,
+    "e": "Attached Properties expose static `GetX(target)` and `SetX(target, value)` helpers on the owning container class (`Grid.SetRow`)."
+  },
+  {
+    "id": "cs411-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "BAML Binary XAML",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why does Visual Studio compile `.xaml` files into embedded **`BAML`** inside the `.exe` instead of shipping raw `.xaml` text?",
+    "o": [
+      "Encrypts passwords",
+      "Replaces `.NET CLR`",
+      "**Binary Application Markup Language (`BAML`)** is compact pre-tokenized XML, parsing much faster at window startup!",
+      "Required for HTML5 export"
+    ],
+    "a": 2,
+    "e": "Pre-tokenizing XAML into BAML removes runtime XML string parsing overhead while keeping `InitializeComponent()` fast."
+  },
+  {
+    "id": "cs411-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "x:Name vs Name Property",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How can `x:Name=\"LogoBrush\"` identify a XAML object inside C# code-behind even if that class (like `SolidColorBrush`) has NO `Name` property of its own?",
+    "o": [
+      "Adds a public field everywhere automatically",
+      "Only works on `Window`",
+      "Converts brushes into Controls",
+      "`x:Name` is an **XAML-namespace directive** generating the code-behind reference field for ANY XAML object regardless of whether it defines `.Name`!"
+    ],
+    "a": 3,
+    "e": "`x:Name` works universally across FrameworkElements and non-UI resources alike by telling the XAML compiler to emit a named reference."
+  },
+  {
+    "id": "cs411-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "XAML XML Namespaces",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Inside `<Window xmlns=\"...presentation\" xmlns:x=\"...xaml\">`, why do `x:Class` and `x:Null` require the `x:` prefix while `<Button>` does not?",
+    "o": [
+      "Default `xmlns` maps WPF UI controls, while **`xmlns:x`** maps core **XAML language directives** (`x:Class`, `x:Name`, `x:Key`, `x:Null`)",
+      "`x:` marks obsolete features",
+      "`x:` only runs on macOS",
+      "To make attributes bold"
+    ],
+    "a": 0,
+    "e": "Separate XML namespaces keep core XAML compiler directives (`x:`) distinct from WPF UI framework controls."
+  },
+  {
+    "id": "cs411-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Escaping Curly Braces in XAML Text",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Suppose you literally want a `TextBlock`’s `Text` to show `{100%}` instead of triggering a Markup Extension error. How do you escape leading `{` in XAML?",
+    "o": [
+      "Use `\\{` backslash",
+      "**Prefix empty braces `{}{100%}`** (telling the XAML parser to treat everything afterward as literal string)",
+      "Write `<{100%}>`",
+      "Use `[100%]` instead"
+    ],
+    "a": 1,
+    "e": "Starting an attribute with `{}` escapes the curly-brace Markup Extension parser so subsequent `{...}` renders literally."
+  },
+  {
+    "id": "cs411-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ClearValue on DependencyProperty",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "If you set `btn.Background = Brushes.Red;` locally in C# and later want `btn` to revert cleanly back to its Style/Inherited default, what should you call?",
+    "o": [
+      "`btn.Background = null;` (makes it transparent!)",
+      "`btn.Dispose();`",
+      "**`btn.ClearValue(Control.BackgroundProperty);`** (erases local override so Style/Theme resumes)",
+      "`GC.Collect();`"
+    ],
+    "a": 2,
+    "e": "Setting `Background = null` leaves a local `null` value sitting above Style precedence; `ClearValue` removes the local override entry."
+  },
+  {
+    "id": "cs411-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ControlTemplate Visual Tree Expansion",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Changing a `Button`’s **`ControlTemplate`** lets you turn a rectangular button into a circular glossy orb while keeping `Click` behavior. Which tree changes?",
+    "o": [
+      "Only the `.cs` code-behind file",
+      "SQL schema",
+      "Network routing table",
+      "**Visual Tree** swaps completely with your custom template shapes while the **Logical Tree** (`Button`) remains intact!"
+    ],
+    "a": 3,
+    "e": "ControlTemplates define a control’s Visual Tree appearance independently of its Logical Tree behavior and Click events."
+  },
+  {
+    "id": "cs411-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Visibility Enum Three States",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Unlike a boolean `Visible`, `UIElement.Visibility` has THREE values (`Visible`, `Hidden`, `Collapsed`). Contrast `Hidden` vs `Collapsed`:",
+    "o": [
+      "**`Hidden` hides visually while STILL reserving layout space**, whereas **`Collapsed` hides AND reserves `0x0` layout space**!",
+      "Both shrink element to `0x0`",
+      "`Collapsed` deletes the object permanently",
+      "`Hidden` disables C# access"
+    ],
+    "a": 0,
+    "e": "Hidden keeps empty blank space during Arrange, while Collapsed lets neighboring StackPanel/Grid items slide up smoothly."
+  },
+  {
+    "id": "cs411-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "x:Key Dictionary Requirement",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Every Brush or Style added inside `<Window.Resources>` (a `ResourceDictionary`) typically requires which XAML attribute so `{StaticResource}` can find it?",
+    "o": [
+      "`x:Class`",
+      "**`x:Key=\"MyBrush\"`** (unique dictionary lookup key, unless Style defines `TargetType` implicitly)",
+      "`Grid.Row`",
+      "`IsEnabled`"
+    ],
+    "a": 1,
+    "e": "ResourceDictionaries store key-value pairs; `x:Key` names the lookup key (Typed Styles without `x:Key` auto-key by `TargetType`)."
+  },
+  {
+    "id": "cs411-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "WPF Layout Two Passes",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Name the exact two recursive passes WPF executes across the element tree to compute every control’s final size and screen rectangle:",
+    "o": [
+      "Compile & Link",
+      "Parse & Paint",
+      "**`Measure` pass** (children report DesiredSize) -> **`Arrange` pass** (parents assign final RenderSize & coordinates)",
+      "Tunnel & Bubble"
+    ],
+    "a": 2,
+    "e": "WPF layout performs top-down/bottom-up Measure (`DesiredSize`) followed by Arrange (`FinalRect`) cleanly."
+  },
+  {
+    "id": "cs411-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "LayoutTransform vs RenderTransform",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "You rotate the second Button inside a horizontal `StackPanel` by `45°` and want neighboring buttons to smoothly move outward so nothing overlaps. Which property must you set?",
+    "o": [
+      "`RenderTransform`",
+      "`Opacity`",
+      "`ClipToBounds`",
+      "**`LayoutTransform`** (applied BEFORE `Measure/Arrange`, updating layout bounds so neighbors reflow!)"
+    ],
+    "a": 3,
+    "e": "LayoutTransform modifies layout geometry before Measure/Arrange; RenderTransform runs post-Arrange purely on the GPU."
+  },
+  {
+    "id": "cs411-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Animation Transform Performance",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When smoothly animating a card spinning or scaling on hover at 60 FPS, why prefer `RenderTransform` over `LayoutTransform`?",
+    "o": [
+      "**`RenderTransform` skips re-running `Measure/Arrange` across the whole panel tree**, executing purely at the `GPU` render stage!",
+      "`LayoutTransform` cannot rotate `90°`",
+      "`RenderTransform` prints better on paper",
+      "`LayoutTransform` breaks `Grid.Row`"
+    ],
+    "a": 0,
+    "e": "Animating LayoutTransform forces full tree layout recalculation every frame, whereas RenderTransform transforms pixels fast on GPU."
+  },
+  {
+    "id": "cs411-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Grid Proportional Star Calculation",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "A **`800 px`** wide `Grid` defines 4 columns: `100`, `Auto` (child requests `100 px`), `1*`, and `3*`. What exact final pixel width do columns `1*` and `3*` receive?",
+    "o": [
+      "`200 px` and `600 px`",
+      "**`150 px` and `450 px`** (`800 - 100 - 100 = 600 px` leftover; `600 / 4 = 150` per `*`)",
+      "`100 px` and `300 px`",
+      "`300 px` and `300 px`"
+    ],
+    "a": 1,
+    "e": "Subtract fixed (`100`) and Auto (`100`) widths first -> `600 px` remaining split into `1 + 3 = 4` equal shares (`150 px` and `450 px`)."
+  },
+  {
+    "id": "cs411-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "DockPanel LastChildFill Behavior",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "By default in `<DockPanel>`, what happens to the **LAST** child element declared inside it (`LastChildFill=\"True\"`)?",
+    "o": [
+      "Docked invisibly offscreen",
+      "Aligned strict `Top` left",
+      "Automatically expands to **fill all remaining center space** regardless of any `DockPanel.Dock` edge attribute!",
+      "Throws a compiler error"
+    ],
+    "a": 2,
+    "e": "DockPanel’s LastChildFill defaults to True, making the final child consume whatever central area remains after docked edges."
+  },
+  {
+    "id": "cs411-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "StackPanel vs WrapPanel Overflow",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Contrast what happens when 20 wide chips exceed window width inside a horizontal `StackPanel` vs a horizontal `WrapPanel`:",
+    "o": [
+      "Both wrap to new lines",
+      "`StackPanel` adds scrollbars automatically",
+      "`WrapPanel` crashes",
+      "`StackPanel` clips off the right edge on one infinite strip, while **`WrapPanel` automatically wraps overflowing items onto the next row**!"
+    ],
+    "a": 3,
+    "e": "WrapPanel breaks cleanly onto a new line at container boundaries, whereas StackPanel keeps one single horizontal/vertical line."
+  },
+  {
+    "id": "cs411-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Canvas Absolute Coordinates",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Inside `<Canvas>`, which property specifies a child rectangle’s exact horizontal distance (`40 px`) from the Canvas’s left edge—and what is Canvas’s default `ClipToBounds`?",
+    "o": [
+      "**`Canvas.Left=\"40\"`**, and **`ClipToBounds=\"False\"`** by default (children can draw outside Canvas borders!)",
+      "`Grid.Column=\"40\"`, `ClipToBounds=\"True\"`",
+      "`Margin.Left=\"40\"`, `True`",
+      "`DockPanel.Dock=\"Left\"`, `True`"
+    ],
+    "a": 0,
+    "e": "Canvas positions children by Attached Properties (`Canvas.Left/Top/Right/Bottom`) and defaults `ClipToBounds` to `False`."
+  },
+  {
+    "id": "cs411-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Grid SharedSizeScope Synchronization",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "How can two SEPARATE `Grid` forms inside a `StackPanel` keep their label columns synchronized to the exact same `Auto` width?",
+    "o": [
+      "Hardcode `Width=\"999\"`",
+      "Assign matching **`SharedSizeGroup=\"ColA\"`** on `ColumnDefinition`s and set **`Grid.IsSharedSizeScope=\"True\"`** on the common ancestor panel!",
+      "Nest `Canvas` inside `Viewbox`",
+      "Disable `Measure` pass"
+    ],
+    "a": 1,
+    "e": "SharedSizeGroup + IsSharedSizeScope shares maximum Auto column/row measurements across independent Grids cleanly."
+  },
+  {
+    "id": "cs411-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "ScrollViewer & StackPanel Trap",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why does wrapping `<ScrollViewer>` around `<ListBox>` work cleanly, whereas placing `<ListBox>` directly inside a vertical `<StackPanel>` disables scrollbars & virtualization?",
+    "o": [
+      "`ListBox` forbids vertical parents",
+      "`StackPanel` only draws borders",
+      "Vertical `StackPanel` passes **infinite available height (`∞`)** to children during `Measure`, forcing `ListBox` to render ALL rows off-window with no scroll limit!",
+      "`ListBox` overrides `Grid.Row`"
+    ],
+    "a": 2,
+    "e": "Giving a virtualizing `ListBox` infinite Measure space forces it to allocate every item immediately instead of showing a bounded scrollbar."
+  },
+  {
+    "id": "cs411-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Viewbox Scaling Overflow",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which single WPF wrapper element proportionally scales an entire `Canvas` diagram (text, lines, buttons) up or down to always fit a resizing pane without cropping?",
+    "o": [
+      "`Border`",
+      "`DockPanel`",
+      "`ScrollViewer`",
+      "**`<Viewbox Stretch=\"Uniform\">`**"
+    ],
+    "a": 3,
+    "e": "Viewbox applies an automatic ScaleTransform to its single child so vector diagrams scale crisply inside any box size."
+  },
+  {
+    "id": "cs411-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "TextBlock TextTrimming & Wrapping",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "To keep a single-line headline inside a fixed column and show neat trailing `...` when too long, which `TextBlock` property should you enable?",
+    "o": [
+      "**`TextTrimming=\"CharacterEllipsis\"`** (or `WordEllipsis`)",
+      "`TextWrapping=\"Wrap\"`",
+      "`ClipToBounds=\"False\"`",
+      "`FontStretch=\"Condensed\"`"
+    ],
+    "a": 0,
+    "e": "TextTrimming appends clean ellipsis (`...`) at overflow width, whereas TextWrapping breaks text across multiple rows."
+  },
+  {
+    "id": "cs411-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "GridSpan RowSpan/ColumnSpan",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Inside a 3-column `Grid`, how do you make a top header `Border` stretch across ALL three columns cleanly?",
+    "o": [
+      "`Grid.Width=\"3*\"`",
+      "**`Grid.Column=\"0\" Grid.ColumnSpan=\"3\"`**",
+      "`Grid.Merge=\"All\"`",
+      "`HorizontalSpan=\"3\"`"
+    ],
+    "a": 1,
+    "e": "Attached properties `Grid.ColumnSpan` and `Grid.RowSpan` merge adjacent grid cells cleanly without nesting extra panels."
+  },
+  {
+    "id": "cs411-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Routed Events Tunneling Naming Convention",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "By strict WPF naming convention, how can you recognize a **Tunneling** routed event instantly in XAML or IntelliSense?",
+    "o": [
+      "Ends with `_Tunnel`",
+      "Written in lowercase",
+      "Always begins with prefix **`Preview`** (e.g., `PreviewMouseDown`, `PreviewKeyDown`, `PreviewTextInput`)!",
+      "Ends with `Async`"
+    ],
+    "a": 2,
+    "e": "WPF prefixes every top-down Tunneling event with `Preview*`, paired with its matching bottom-up Bubbling event."
+  },
+  {
+    "id": "cs411-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Exact Routed Event Trace Order",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Element hierarchy: `Window -> StackPanel -> Button -> TextBlock`. User clicks the `TextBlock`. What is the exact firing sequence for `PreviewMouseDown` (T) and `MouseDown` (B)?",
+    "o": [
+      "TextBlock(B)->Button(B)->StackPanel(B)->Window(B) first, then Tunnel",
+      "Random parallel order",
+      "Only `TextBlock(T)` and `Button(B)` fire",
+      "**Tunnel down:** `Window(T)->StackPanel(T)->Button(T)->TextBlock(T)`, **then Bubble up:** `TextBlock(B)->Button(B)->StackPanel(B)->Window(B)`!"
+    ],
+    "a": 3,
+    "e": "Tunneling sweeps all the way down from Root to Hit Source first, then Bubbling climbs all the way back from Hit Source to Root."
+  },
+  {
+    "id": "cs411-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Blocking Invalid TextBox Input with PreviewTextInput",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "How can a numeric `TextBox` reject non-digit letters BEFORE they ever appear inside the box?",
+    "o": [
+      "Handle Tunneling **`PreviewTextInput`** and set **`e.Handled = true;`** if input contains non-digits!",
+      "Inspect `TextChanged` and delete later",
+      "Set `Focusable = false`",
+      "Use `RenderTransform`"
+    ],
+    "a": 0,
+    "e": "Setting `e.Handled = true` during Tunneling `PreviewTextInput` blocks the TextBox’s internal Bubbling text-insertion handler completely."
+  },
+  {
+    "id": "cs411-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Observing Handled Events via AddHandler",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why does `Window`’s XAML `<Window MouseDown=\"Win_MouseDown\">` NOT fire when a `Button` inside handles the click (`e.Handled = true`)—and how can `Window` still audit every click?",
+    "o": [
+      "Button cancels all hardware clicks",
+      "Because normal listeners skip `e.Handled = true`; pass **`handledEventsToo: true`** to `win.AddHandler(UIElement.MouseDownEvent, ..., true)`!",
+      "Move `MouseDown` to `App.xaml`",
+      "Use `Direct` routing"
+    ],
+    "a": 1,
+    "e": "Button’s Click marks MouseDown handled; `AddHandler(..., handledEventsToo: true)` opts into observing even already-handled events."
+  },
+  {
+    "id": "cs411-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Direct Routing Strategy",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which of these WPF events uses the **`Direct`** routing strategy (firing strictly on the target element without Tunneling or Bubbling)?",
+    "o": [
+      "`PreviewKeyDown`",
+      "`MouseLeftButtonDown`",
+      "**`MouseEnter` / `MouseLeave`** (local boundary transitions)",
+      "`TextChanged`"
+    ],
+    "a": 2,
+    "e": "MouseEnter and MouseLeave affect individual hit-tested bounds directly rather than tunneling/bubbling up parent panels."
+  },
+  {
+    "id": "cs411-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "RoutedEventArgs e.Source vs e.OriginalSource",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "If you attach a single `StackPanel` click listener catching clicks on child `<Button><Image/></Button>`, what do `sender`, `e.Source`, and `e.OriginalSource` point to?",
+    "o": [
+      "All three point to `Button`",
+      "`sender` = `Image`",
+      "`e.Source` = `Window`",
+      "`sender` = **`StackPanel`** (current handler), `e.Source` = **`Button`** (Logical origin), `e.OriginalSource` = **`Image`** (Visual leaf hit)!"
+    ],
+    "a": 3,
+    "e": "Distinguishing `sender` (handler owner), `e.Source` (Logical source), and `e.OriginalSource` (exact Visual leaf) solves container delegation."
+  },
+  {
+    "id": "cs411-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Enabling Touch Manipulation Events",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "You wrote `ManipulationDelta` on an `<Image>`, yet multi-finger pinching never triggers it. What XAML boolean property was forgotten?",
+    "o": [
+      "**`IsManipulationEnabled=\"True\"`**",
+      "`IsHitTestVisible=\"False\"`",
+      "`Focusable=\"True\"`",
+      "`ClipToBounds=\"True\"`"
+    ],
+    "a": 0,
+    "e": "WPF leaves manipulation gesture recognition off by default for performance unless `IsManipulationEnabled=\"True\"` is opted in."
+  },
+  {
+    "id": "cs411-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "ManipulationDelta Properties",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Inside `ManipulationDeltaEventArgs e`, which three geometric transforms does `e.DeltaManipulation` compute automatically for multi-touch gestures?",
+    "o": [
+      "Color, Font, Padding",
+      "**`Translation` (pan), `Scale` (pinch zoom), and `Rotation` (two-finger twist)** plus `Expansion`",
+      "`Grid.Row`, `Grid.Column`",
+      "XPath, DOM, JSON"
+    ],
+    "a": 1,
+    "e": "WPF calculates incremental delta translation, pinch scale factor, and angle rotation around `e.ManipulationOrigin`."
+  },
+  {
+    "id": "cs411-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Touch Manipulation Inertia Physics",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How do you make a flicked photo continue gliding smoothly and slow down naturally after the user’s fingers lift off the touchscreen?",
+    "o": [
+      "Start a `while(true)` loop",
+      "Call `Thread.Sleep`",
+      "Handle **`ManipulationInertiaStarting`** and assign **`DesiredDeceleration`** on Translation/Expansion/Rotation inertia!",
+      "Set `RenderTransform` to `null`"
+    ],
+    "a": 2,
+    "e": "ManipulationInertiaStarting bridges finger-lift velocity into WPF’s built-in physics deceleration ManipulationDelta ticks."
+  },
+  {
+    "id": "cs411-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "MatrixTransform Origin",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When rotating/scaling a photo via `ScaleAtPrepend(delta.Scale.X, delta.Scale.Y, origin.X, origin.Y)` in `ManipulationDelta`, why pass `e.ManipulationOrigin`?",
+    "o": [
+      "Clears background color",
+      "Triggers `TouchLeave`",
+      "Avoids `MatrixTransform`",
+      "So zooming/rotating pivots cleanly **around the midpoint between the user’s fingers** instead of top-left `(0,0)`!"
+    ],
+    "a": 3,
+    "e": "Scaling or rotating around `(0,0)` flings the element diagonally away; pivoting at `ManipulationOrigin` zooms right under the pinch."
+  },
+  {
+    "id": "cs411-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "UniformGrid Automatic Sizing",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which lightweight panel arranges a chessboard or icon grid into identical equal-sized cells automatically without declaring `<RowDefinition>` or `<ColumnDefinition>` tags?",
+    "o": [
+      "**`UniformGrid`** (`Rows=\"8\" Columns=\"8\"`)",
+      "`DockPanel`",
+      "`Canvas`",
+      "`WrapPanel`"
+    ],
+    "a": 0,
+    "e": "UniformGrid divides available width/height equally across specified rows and columns for game boards and tile grids."
+  },
+  {
+    "id": "cs411-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Margin vs Padding Spacing",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "On a `Button` with a visible blue `Border`, differentiate `Margin=\"10\"` vs `Padding=\"10\"`:",
+    "o": [
+      "Identical effects",
+      "**`Margin`** adds outer breathing space **outside** the Button border; **`Padding`** adds inner space **between** the border and Content!",
+      "`Padding` applies only to `Canvas`",
+      "`Margin` shrinks text font"
+    ],
+    "a": 1,
+    "e": "Just like CSS box model: Margin pushes outside neighbors away; Padding pushes inner text/icon inward from the control border."
+  },
+  {
+    "id": "cs411-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Raw Touch Tracking TouchDevice.Id",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "When using low-level `TouchDown`/`TouchMove`/`TouchUp` for multi-finger finger painting, how do you distinguish Finger 1 from Finger 2?",
+    "o": [
+      "Both share `Mouse.Position`",
+      "Check `Margin.Left`",
+      "Track each active finger cleanly via its unique **`e.TouchDevice.Id`** integer",
+      "Use `e.Handled`"
+    ],
+    "a": 2,
+    "e": "WPF assigns each concurrent touch contact a unique `TouchDevice.Id` lasting from `TouchDown` until `TouchUp`."
+  },
+  {
+    "id": "cs411-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "ICommand Decoupling & CanExecute",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "In `WPF` `MVVM`, what two core methods on `ICommand` let a `Button` automatically disable itself whenever saving is invalid?",
+    "o": [
+      "`Run()` and `Stop()`",
+      "`Get()` and `Set()`",
+      "`Start()` and `Dispose()`",
+      "**`Execute(object)`** (performs the action) and **`CanExecute(object)`** (returns `bool`; automatically drives `IsEnabled`!)"
+    ],
+    "a": 3,
+    "e": "WPF polls/listens to `CanExecuteChanged` and toggles every bound MenuItem/Button `IsEnabled` directly from `CanExecute()`."
+  },
+  {
+    "id": "cs411-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "RoutedCommand & CommandBinding",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How does built-in `ApplicationCommands.Copy` actually know what C# logic to run when a Toolbar Button is clicked?",
+    "o": [
+      "The command routes up the tree until hitting a matching **`CommandBinding`** (`Command=\"Copy\" Executed=\"...\"`) on an ancestor Window/Container!",
+      "Hardcoded inside `Button.cs`",
+      "Executed via CSS",
+      "Sent over HTTP"
+    ],
+    "a": 0,
+    "e": "RoutedUICommand carries NO logic itself—it routes through the Visual Tree to find an ancestor `CommandBinding` providing `Executed`."
+  },
+  {
+    "id": "cs411-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "StaticResource vs DynamicResource",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When building a live Light/Dark theme switcher that swaps `AccentBrush` inside `Application.Resources` at runtime, which XAML extension MUST controls use?",
+    "o": [
+      "`{StaticResource AccentBrush}`",
+      "**`{DynamicResource AccentBrush}`** (reacts live whenever dictionary key updates; `{StaticResource}` only resolves once at load!)",
+      "`{x:Static AccentBrush}`",
+      "`{TemplateBinding}`"
+    ],
+    "a": 1,
+    "e": "StaticResource evaluates once during BAML load (faster, forward-reference forbidden); DynamicResource tracks runtime dictionary swaps."
+  },
+  {
+    "id": "cs411-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Page Navigation & XBAP Constraints",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why do XAML Browser Applications (`XBAP`) run under Partial-Trust sandbox restrictions compared to installed desktop `.exe` `Window` apps?",
+    "o": [
+      "`XBAP` lacks DirectX support",
+      "`XBAP` runs JavaScript instead of C#",
+      "Because `XBAP` loads over untrusted web URLs inside a browser host, **Code Access Security blocks arbitrary local disk writes or registry edits**!",
+      "`NavigationService` deletes `Page` objects"
+    ],
+    "a": 2,
+    "e": "Browser-hosted XBAP restricts local I/O unless elevated/signed, whereas `NavigationWindow`/`Frame` Pages run full-trust inside desktop apps."
+  },
+  {
+    "id": "cs411-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "NavigationService Journal",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Inside a WPF `Frame` or `NavigationWindow`, why prefer navigating between **`Page`** instances via `NavigationService.Navigate(...)` instead of spawning multiple `Window` popups?",
+    "o": [
+      "`Page` runs on GPU while `Window` doesn’t",
+      "`Window` forbids `TwoWay` binding",
+      "`Page` skips `InitializeComponent()`",
+      "`NavigationService` automatically maintains a **Back/Forward navigation Journal history** cleanly inside one unified chrome frame!"
+    ],
+    "a": 3,
+    "e": "NavigationService provides browser-style Back/Forward stack navigation and URI fragment support across `Page` views."
+  },
+  {
+    "id": "cs411-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Binding Target vs Source Rule",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In `{Binding StudentName}`, which side of a WPF Data Binding MUST be a `DependencyProperty` on a `DependencyObject`?",
+    "o": [
+      "**Binding Target** (`TextBlock.Text`, `Slider.Value`); the **Source** can be any plain C# object (`POCO`) property!",
+      "Source model property only",
+      "Neither side",
+      "Only collections"
+    ],
+    "a": 0,
+    "e": "The UI Target must be a `DependencyProperty`, while the Source data object can be a plain CLR property (with `INotifyPropertyChanged` for live updates)."
+  },
+  {
+    "id": "cs411-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "INotifyPropertyChanged Importance",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "C# code updates `currentUser.Role = \"Admin\";`, yet the bound `TextBlock` stays stuck on `\"Guest\"`. Which interface did `User` omit?",
+    "o": [
+      "`IDisposable`",
+      "**`INotifyPropertyChanged`** (raising `PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Role)))`)",
+      "`IComparable`",
+      "`IEnumerable`"
+    ],
+    "a": 1,
+    "e": "Without `INotifyPropertyChanged`, OneWay/TwoWay bindings read initial values once at startup and miss subsequent C# setter changes."
+  },
+  {
+    "id": "cs411-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Data Binding Modes Selection",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Match WPF Binding `Mode`s: when you only need a `<TextBox>` user typing to push values into the ViewModel without reading ViewModel updates back, which Mode fits?",
+    "o": [
+      "`OneTime`",
+      "`OneWay`",
+      "**`OneWayToSource`** (`Target -> Source` only; whereas `TwoWay` syncs both directions)",
+      "`Default` on Label"
+    ],
+    "a": 2,
+    "e": "Binding modes offer OneTime (load once), OneWay (Source->UI), TwoWay (both, default on TextBox.Text), and OneWayToSource (UI->Source)."
+  },
+  {
+    "id": "cs411-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "TextBox UpdateSourceTrigger Default",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "When binding a live search filter box `<TextBox Text=\"{Binding Query, Mode=TwoWay}\"/>`, why does typing keys NOT update `Query` until clicking another box?",
+    "o": [
+      "`TextBox` defaults `Mode=OneWay`",
+      "`CLR` buffers strings 5 seconds",
+      "Requires `DynamicResource`",
+      "`TextBox.Text` defaults `UpdateSourceTrigger` to **`LostFocus`**—add **`UpdateSourceTrigger=PropertyChanged`** for instant per-keystroke updates!"
+    ],
+    "a": 3,
+    "e": "Most controls default to `PropertyChanged`, but `TextBox.Text` specifically defaults to `LostFocus` to avoid validating mid-word."
+  },
+  {
+    "id": "cs411-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "ObservableCollection<T> vs List<T>",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Why bind `<ListBox ItemsSource=\"{Binding Students}\"/>` to **`ObservableCollection<Student>`** rather than `List<Student>`?",
+    "o": [
+      "**`ObservableCollection<T>` implements `INotifyCollectionChanged`**, instantly updating the `ListBox` UI whenever items are `Add`ed or `Remove`d!",
+      "`ObservableCollection` sorts alphabetically automatically",
+      "`List<T>` throws `NullReferenceException` in XAML",
+      "`ObservableCollection` prevents edits"
+    ],
+    "a": 0,
+    "e": "Plain `List<T>` stays silent when items are added/removed at runtime, whereas `ObservableCollection<T>` fires `CollectionChanged`."
+  },
+  {
+    "id": "cs411-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "CollectionView Filtering & Sorting",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Why use **`ICollectionView`** (`CollectionViewSource.GetDefaultView(list)`) to sort, group, and filter displayed rows in a `DataGrid`?",
+    "o": [
+      "Saves records into `SQL` automatically",
+      "Provides non-destructive **sort descriptions, group headers, and `Filter` predicates** + current-item tracking without deleting items from the raw collection!",
+      "Converts data into XML files",
+      "Compresses strings"
+    ],
+    "a": 1,
+    "e": "WPF auto-wraps bound collections in a CollectionView so multiple UI views can sort/filter the same source list independently."
+  },
+  {
+    "id": "cs411-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "HierarchicalDataTemplate TreeView",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "When binding a nested recursive folder structure (`Folder -> SubFolders`) to a WPF `<TreeView>`, which template specifies nested children?",
+    "o": [
+      "`ControlTemplate`",
+      "`GridViewColumn`",
+      "**`<HierarchicalDataTemplate ItemsSource=\"{Binding SubFolders}\">`**",
+      "`WrapPanel`"
+    ],
+    "a": 2,
+    "e": "DataTemplate renders flat items, while HierarchicalDataTemplate adds `ItemsSource` so TreeView/Menu items expand child levels recursively."
+  },
+  {
+    "id": "cs411-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "DataContext Inheritance",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why does setting `this.DataContext = viewModel;` ONCE on `Window` let every `{Binding Title}` inside deep child Panels find `viewModel.Title` cleanly?",
+    "o": [
+      "C# makes `viewModel` a global keyword",
+      "Compiler rewrites every TextBlock",
+      "`VisualTreeHelper` copies JSON strings",
+      "`DataContext` is an **inheritable Dependency Property** flowing downward through the Logical Tree whenever `{Binding}` omits an explicit `Source`!"
+    ],
+    "a": 3,
+    "e": "Without an explicit `Source` or `ElementName`, `{Binding Path}` binds seamlessly against the inherited `DataContext`."
+  },
+  {
+    "id": "cs411-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "UI Dispatcher Cross-Thread Crash",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "A background `new Thread(() => StatusLabel.Content = \"Done\").Start();` throws `InvalidOperationException: calling thread cannot access this object`. Why?",
+    "o": [
+      "**UI Thread Affinity**: only the owning WPF **Dispatcher Thread** may read/write UI controls (`Dispatcher.Invoke` or `await` is required)!",
+      "`Thread` lacks network access",
+      "`Content` cannot hold strings",
+      "`Start()` runs before `Main`"
+    ],
+    "a": 0,
+    "e": "WPF UIElements check `VerifyAccess()` and reject mutations coming directly from non-Dispatcher background threads."
+  },
+  {
+    "id": "cs411-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Thread vs TPL Task Advantages",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Give two major advantages of `Task Parallel Library` (`Task<T>`) over spawning raw `new Thread(...)` objects directly:",
+    "o": [
+      "Tasks use 10 MB more RAM per unit",
+      "Tasks **reuse OS ThreadPool threads** cleanly, **return `T` results / propagate exceptions**, and chain via `.ContinueWith` / `await`!",
+      "Raw threads never terminate",
+      "Tasks bypass CPU cores"
+    ],
+    "a": 1,
+    "e": "Spawning raw threads costs ~1 MB stack and OS context-switch overhead; TPL Tasks pool threads cleanly and carry results + exceptions."
+  },
+  {
+    "id": "cs411-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "async/await SynchronizationContext Flow",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Inside an `async void LoadBtn_Click(...)` handler, execution hits `var data = await Task.Run(() => FetchSql());` and then sets `GridView.ItemsSource = data;`. Why doesn’t this throw a cross-thread exception?",
+    "o": [
+      "`await` disables `UI` affinity checks permanently",
+      "`Task.Run` runs synchronously on UI",
+      "`await` captures the **WPF `SynchronizationContext`** before yielding the UI thread, automatically marshaling lines AFTER `await` back onto the **UI Dispatcher Thread**!",
+      "`GridView` isn’t a `DependencyObject`"
+    ],
+    "a": 2,
+    "e": "Unless `.ConfigureAwait(false)` is requested, `await` resumes cleanly on the captured WPF DispatcherSynchronizationContext."
+  },
+  {
+    "id": "cs411-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Async UI Deadlock Warning (.Result/.Wait)",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Why does calling `var x = FetchAsync().Result;` or `.Wait()` synchronously inside a WPF button click handler frequently **hang forever (Deadlock)**?",
+    "o": [
+      "`Result` converts `string` to `int`",
+      "`.Wait()` runs too fast",
+      "`Task` deletes memory on `.Result`",
+      "The **UI thread blocks** inside `.Result`, while the awaited continuation inside `FetchAsync()` waits in line to resume ON that **same blocked UI thread**!"
+    ],
+    "a": 3,
+    "e": "Blocking the Dispatcher synchronously prevents the SynchronizationContext continuation inside the Task from completing—always `await` instead!"
+  },
+  {
+    "id": "cs411-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Task.WhenAll vs Sequential Await",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Two independent `API` calls `GetA()` (2 sec) and `GetB()` (3 sec) run using `await Task.WhenAll(GetA(), GetB());`. Approximately how long does total wait take?",
+    "o": [
+      "**`~3 seconds`** (both execute concurrently in parallel; `WhenAll` completes when slowest finishes)",
+      "`5 seconds` (2 + 3)",
+      "`1 second`",
+      "`6 seconds`"
+    ],
+    "a": 0,
+    "e": "Sequential `await GetA(); await GetB();` sums delays (5s), whereas `Task.WhenAll` fires both simultaneously (~max = 3s)."
+  },
+  {
+    "id": "cs411-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Parallel.For CPU Data Parallelism",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "When should a developer choose `Parallel.For(0, n, i => ProcessPixel(i))` instead of `async/await`?",
+    "o": [
+      "For waiting on slow SQL network sockets",
+      "For **CPU-bound independent loop math** (image filters, matrix crunching) partitioned across multiple hardware cores!",
+      "For updating `TextBlock.Text` every iteration",
+      "When `n == 1`"
+    ],
+    "a": 1,
+    "e": "Async/await scales I/O wait efficiently without extra threads; `Parallel.For` splits heavy CPU compute across multi-core ThreadPool workers."
+  },
+  {
+    "id": "cs411-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "ConcurrentDictionary Atomic Operations",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Inside multi-threaded cache code sharing a `ConcurrentDictionary<string, int>`, why is `dict.GetOrAdd(key, ...)` safer than `if (!dict.ContainsKey(key)) dict[key] = v;`?",
+    "o": [
+      "`ContainsKey` is deprecated",
+      "`GetOrAdd` blocks garbage collection",
+      "Two threads can BOTH pass `!ContainsKey` simultaneously and overwrite each other (**Check-Then-Act Race**), whereas `GetOrAdd` is **atomic**!",
+      "`ContainsKey` throws on `string`"
+    ],
+    "a": 2,
+    "e": "Even on thread-safe ConcurrentDictionary, splitting check and write into two calls creates a race condition unless done atomically via `GetOrAdd`/`AddOrUpdate`."
+  },
+  {
+    "id": "cs411-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "BlockingCollection Producer-Consumer",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which `System.Collections.Concurrent` type cleanly implements bounded **Producer-Consumer** queues where `Take()` sleeps idle until an item arrives and `CompleteAdding()` signals exit?",
+    "o": [
+      "`ArrayList`",
+      "`ObservableCollection<T>`",
+      "`HashSet<T>`",
+      "**`BlockingCollection<T>`** (wrapping `ConcurrentQueue<T>` by default)"
+    ],
+    "a": 3,
+    "e": "BlockingCollection provides thread-safe blocking bounds and clean `GetConsumingEnumerable()` + `CompleteAdding()` pipeline termination."
+  },
+  {
+    "id": "cs411-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "CancelationToken Cooperative Stop",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "How does `.NET` recommend cancelling a long-running background `Task` cleanly instead of dangerous `Thread.Abort()`?",
+    "o": [
+      "Pass a cooperative **`CancellationToken`** and check `token.ThrowIfCancellationRequested()` inside the task loop!",
+      "Close `Window` forcefully",
+      "Set `task = null;`",
+      "Use `StaticResource`"
+    ],
+    "a": 0,
+    "e": "Cooperative CancellationTokenSource avoids corrupting half-written locks/files left behind by abrupt `Thread.Abort`."
+  },
+  {
+    "id": "cs411-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Language Integrated Query (LINQ) Deferred Execution",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Given `var q = list.Where(x => x > 10); list.Add(50);`, does iterating `q` afterward include `50`?",
+    "o": [
+      "No, `q` snapshots immediately",
+      "**Yes (`50` appears!)** because **Language Integrated Query (`LINQ`)** uses **Deferred Execution**—evaluating the query strictly when enumerated!",
+      "Throws modification exception at `.Where`",
+      "Only if sorted"
+    ],
+    "a": 1,
+    "e": "LINQ operators like `.Where` and `.Select` build a lazy query iterator executed on `foreach` / `.ToList()`, seeing later additions."
+  },
+  {
+    "id": "cs411-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "IValueConverter in Data Binding",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Suppose your ViewModel exposes `bool IsOnline` and XAML needs to bind `<Ellipse Fill=\"{Binding IsOnline, Converter=...}\"/>` (`Green` vs `Gray`). Which interface solves this cleanly?",
+    "o": [
+      "`ICommand`",
+      "`IDisposable`",
+      "**`IValueConverter`** (`Convert` transforms `bool -> Brush` cleanly without polluting the ViewModel with UI Brushes!)",
+      "`INotifyCollectionChanged`"
+    ],
+    "a": 2,
+    "e": "IValueConverter keeps ViewModels UI-agnostic by translating model types (`bool`, `enum`, `DateTime`) to WPF types (`Visibility`, `Brush`)."
+  },
+  {
+    "id": "cs411-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Task Continuation Exception Handling",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What does `task.ContinueWith(t => HandleErr(t.Exception), TaskContinuationOptions.OnlyOnFaulted)` accomplish?",
+    "o": [
+      "Retries loop forever",
+      "Blocks `UI` thread until `GC` finishes",
+      "Runs only if cancelled",
+      "Schedules an error handler that executes **strictly if `task` threw an unhandled exception**!"
+    ],
+    "a": 3,
+    "e": "TPL TaskContinuationOptions filters continuations cleanly (`OnlyOnRanToCompletion`, `OnlyOnFaulted`, `OnlyOnCanceled`)."
+  },
+  {
+    "id": "cs411-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "HTML / CSS / JS Separation",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Map the browser web triad (`HTML`, `CSS`, `JavaScript`) cleanly onto structure, visual style, and interactive behavior:",
+    "o": [
+      "**`HTML`** defines document structure, **`CSS`** defines visual styling/layout, and **`JavaScript`** implements dynamic event behavior!",
+      "`CSS` handles loops, `HTML` paints colors",
+      "`JavaScript` builds `SQL` servers directly in browser DOM",
+      "`HTML` compiles to `.exe`"
+    ],
+    "a": 0,
+    "e": "Semantic HTML builds the DOM skeleton, CSS styles presentation, and JavaScript mutates nodes/events dynamically."
+  },
+  {
+    "id": "cs411-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSS Selector Specificity",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In `CSS`, an HTML element `<p id=\"hero\" class=\"note\">` matches rules `#hero { color: navy; }`, `.note { color: teal; }`, and `p { color: gray; }`. Which color wins?",
+    "o": [
+      "`gray` (element rule)",
+      "**`navy` (`#hero` ID selector outweighs `.note` class and `p` tag specificity!)**",
+      "`teal`",
+      "Browser picks randomly"
+    ],
+    "a": 1,
+    "e": "CSS specificity ranks ID selectors (`#id`) strictly higher than Class selectors (`.class`), which outrank Element tags (`p`)."
+  },
+  {
+    "id": "cs411-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Document Object Model (DOM)",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What does the browser’s **Document Object Model (`DOM`)** represent in memory?",
+    "o": [
+      "Compressed `.zip` assets",
+      "Only server-side PHP files",
+      "An **in-memory live object tree of `HTML` nodes** allowing JavaScript to read, insert, style, and remove elements dynamically!",
+      "Router MAC tables"
+    ],
+    "a": 2,
+    "e": "Every HTML tag parses into a live DOM tree node exposed via `document` APIs for dynamic UI updates."
+  },
+  {
+    "id": "cs411-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "jQuery Selectors & Document Ready",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why wrap initial `jQuery` event bindings inside `$(document).ready(function() { ... });` (or `$(function() { ... });`)?",
+    "o": [
+      "Compiles JavaScript to `C#`",
+      "Forces synchronous page reload",
+      "Blocks CSS loading",
+      "Waits until the browser **finishes parsing the `HTML` `DOM` tree** so `$(\"#btn\")` selectors don’t return empty!"
+    ],
+    "a": 3,
+    "e": "Scripts inside `<head>` run before `<body>` parses; `$(document).ready` guarantees all DOM elements exist before querying."
+  },
+  {
+    "id": "cs411-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "jQuery Event Delegation on Dynamic Nodes",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "A table dynamically adds new `<button class=\"del\">Delete</button>` rows via `AJAX` after load. Which `jQuery` pattern makes clicks work on BOTH existing and future rows?",
+    "o": [
+      "**`$(\"#tbl\").on(\"click\", \".del\", fn);`** (Event Delegation leveraging DOM Event Bubbling on a stable parent!)",
+      "`$(\".del\").click(fn);`",
+      "`$(\".del\").ready(fn);`",
+      "`window.alert(\".del\");`"
+    ],
+    "a": 0,
+    "e": "Direct `.click()` binds only to elements present at load time; delegated `.on(\"click\", childSelector, fn)` catches bubbled events from later AJAX rows."
+  },
+  {
+    "id": "cs411-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Preventing Default Form Reload",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "When intercepting `<form>` submit with `jQuery`/`JavaScript` to submit via `AJAX`, which method stops the browser from reloading the page?",
+    "o": [
+      "`e.stopDOM()`",
+      "**`e.preventDefault();`** inside the `submit` handler",
+      "`return true;`",
+      "`location.reload();`"
+    ],
+    "a": 1,
+    "e": "Calling `event.preventDefault()` cancels the browser’s native full-page form submission so AJAX runs seamlessly instead."
+  },
+  {
+    "id": "cs411-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "AJAX Core Purpose & Async Flow",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What does **`AJAX`** (**Asynchronous JavaScript and XML**) enable a web page to do that classic HTML forms could not?",
+    "o": [
+      "Compile Objective-C in Safari",
+      "Bypass `HTTPS` encryption",
+      "Send **background `HTTP` requests and inject partial `DOM` updates via `JSON`/`XML`** without reloading the entire page!",
+      "Run WPF `.xaml` natively"
+    ],
+    "a": 2,
+    "e": "AJAX decouples server data fetches from full-page reloads, enabling smooth instant search, live feeds, and form checks."
+  },
+  {
+    "id": "cs411-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "AJAX Async Callback Timing",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Look at: `let user = \"empty\"; $.get(\"/api/me\", res => { user = res.name; }); console.log(user);` — what logs immediately to the console?",
+    "o": [
+      "The server’s returned `res.name`",
+      "Waits 10 seconds then logs `res.name`",
+      "Undefined syntax error",
+      "**`\"empty\"`** — `$.get` returns immediately without blocking while the network packet is still in flight!"
+    ],
+    "a": 3,
+    "e": "Asynchronous AJAX invokes the callback later when HTTP finishes; synchronous lines right below `$.get` run before the response arrives."
+  },
+  {
+    "id": "cs411-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "XMLHttpRequest readyState === 4",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "In classic raw `XMLHttpRequest`, which `readyState` value combined with `status === 200` signals the entire server response has cleanly finished downloading?",
+    "o": [
+      "**`readyState === 4`** (`DONE` — response completely received)",
+      "`readyState === 1` (Opened)",
+      "`readyState === 2` (Headers)",
+      "`readyState === 0` (Unsent)"
+    ],
+    "a": 0,
+    "e": "XMLHttpRequest progresses `0 Unsent -> 1 Opened -> 2 Headers -> 3 Loading -> 4 Done`; only `4` with HTTP `200` has full payload ready."
+  },
+  {
+    "id": "cs411-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "JSON vs XML in Modern AJAX",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Why do modern `AJAX` backends mostly transmit **`JSON`** (`{\"id\": 7}`) instead of verbose **`XML`** (`<user><id>7</id></user>`)?",
+    "o": [
+      "`JSON` cannot store arrays",
+      "**`JSON`** parses natively into JavaScript objects (`JSON.parse`) with **far fewer bytes and simpler keys** than tag-heavy XML!",
+      "`XML` fails over `HTTP`",
+      "`JSON` encrypts passwords automatically"
+    ],
+    "a": 1,
+    "e": "JSON mirrors JavaScript object literals natively and avoids closing-tag bandwidth bloat."
+  },
+  {
+    "id": "cs411-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Objective-C .h Interface vs .m Implementation",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "In Objective-C iOS projects, what belongs inside `Student.h` vs `Student.m`?",
+    "o": [
+      "`.h` holds C# XAML; `.m` holds SQL",
+      "Both files must be empty",
+      "**`.h` (`@interface`) declares public class properties & method signatures**; **`.m` (`@implementation`) holds method bodies!**",
+      "`.m` compiles only on Windows"
+    ],
+    "a": 2,
+    "e": "Following C header conventions, `@interface` exposes the public contract in `.h` and `@implementation` defines logic in `.m`."
+  },
+  {
+    "id": "cs411-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Objective-C Message Passing Syntax",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Convert Java/C# method call `calc.add(5, 10)` (whose Objective-C selector is `addFirst:toSecond:`) into valid Objective-C syntax:",
+    "o": [
+      "`calc->addFirst(5, 10);`",
+      "`calc::addFirst(5, 10);`",
+      "`call calc.addFirst:5;`",
+      "**`[calc addFirst:5 toSecond:10];`**"
+    ],
+    "a": 3,
+    "e": "Objective-C uses bracketed message dispatch `[receiver paramLabel1:val1 paramLabel2:val2]` with colons marking every argument."
+  },
+  {
+    "id": "cs411-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Messaging nil Safety in Objective-C",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In Objective-C, what happens at runtime if `user` is **`nil`** and your code executes `[user saveProfile];`?",
+    "o": [
+      "**Safely does nothing (no-op)** and returns `0` / `nil` / `NO` without crashing!",
+      "Crashes immediately with `NullReferenceException`",
+      "Restarts iOS Simulator",
+      "Fails to compile"
+    ],
+    "a": 0,
+    "e": "Unlike C++/C# dereferencing null pointers, Objective-C’s `objc_msgSend` runtime checks `nil` receiver and returns zero safely."
+  },
+  {
+    "id": "cs411-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "ARC weak vs strong Delegate Retain Cycle",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Under Objective-C **Automatic Reference Counting (`ARC`)**, why MUST `@property (nonatomic, weak) id<MyDelegate> delegate;` use **`weak`** instead of `strong`?",
+    "o": [
+      "`weak` runs 10x faster on GPU",
+      "To **prevent a strong Retain Cycle memory leak** when the ViewController already holds a `strong` pointer to the child helper!",
+      "`strong` forbids methods",
+      "`weak` converts `ARC` to `GC`"
+    ],
+    "a": 1,
+    "e": "If parent strongly owns child and child strongly owns parent as `delegate`, reference counts never drop to 0—`weak` breaks the cycle cleanly."
+  },
+  {
+    "id": "cs411-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Objective-C Protocol Contracts",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Which Objective-C construct plays the exact same contract role as a C# `interface`, defining `@required` and `@optional` delegate callbacks?",
+    "o": [
+      "`@category`",
+      "`@struct`",
+      "**`@protocol`** (`@interface ViewController : UIViewController <CLLocationManagerDelegate>`)",
+      "`@dynamic`"
+    ],
+    "a": 2,
+    "e": "Protocols declare method contracts (`@required` by default, `@optional` permitted) adopted in `<...>` after the superclass."
+  },
+  {
+    "id": "cs411-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "CoreLocation GPS Delegate Flow",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In iOS `CoreLocation`, how does `CLLocationManager` deliver live `GPS` coordinate fixes to your ViewController?",
+    "o": [
+      "Returns coordinates synchronously on `startUpdatingLocation`",
+      "Uses WPF `RoutedEvents`",
+      "Writes directly to `HTML` `DOM`",
+      "Asynchronously notifies your **`delegate`** object via **`locationManager:didUpdateLocations:`**!"
+    ],
+    "a": 3,
+    "e": "GPS satellite locking takes time and varies continuously, so CoreLocation calls `didUpdateLocations:` asynchronously on its delegate."
+  },
+  {
+    "id": "cs411-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "CoreLocation Authorization Requirement",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Before `CLLocationManager` can stream background or foreground GPS coordinates on iOS, what must your app invoke/configure?",
+    "o": [
+      "Call **`requestWhenInUseAuthorization`** (or `Always`) with an explanatory `Info.plist` privacy string!",
+      "Disable `ARC`",
+      "Open a TCP socket on port 80",
+      "Use `XmlReader`"
+    ],
+    "a": 0,
+    "e": "iOS enforces explicit runtime user permission plus `Info.plist` usage descriptions before exposing hardware GPS location."
+  },
+  {
+    "id": "cs411-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "iOS UIResponder Touch Lifecycle Methods",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which four `UIResponder` methods track raw screen finger touches across an iOS `UIView`?",
+    "o": [
+      "`TouchStart, TouchLoop, TouchQuit, TouchWait`",
+      "**`touchesBegan`, `touchesMoved`, `touchesEnded`, `touchesCancelled`** (each receiving `NSSet *touches, UIEvent *event`)",
+      "`PreviewTouchDown, TouchUp`",
+      "`click, hover, blur, drag`"
+    ],
+    "a": 1,
+    "e": "UIKit tracks finger press, drag, release, and system interruption (such as incoming phone call -> `touchesCancelled`) via these four methods."
+  },
+  {
+    "id": "cs411-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Multi-Touch Opt-In on UIView",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "By default on iOS, a `UIView` only tracks a single finger. Which property unlocks simultaneous two-finger touches inside `touchesMoved`?",
+    "o": [
+      "`IsManipulationEnabled = true`",
+      "`view.twoFingers = true;`",
+      "**`view.multipleTouchEnabled = YES;`**",
+      "`clipsToBounds = YES;`"
+    ],
+    "a": 2,
+    "e": "Setting `multipleTouchEnabled = YES` allows `UITouch` sets in `touchesBegan/Moved` to contain multiple concurrent fingers."
+  },
+  {
+    "id": "cs411-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Objective-C Block Caret Syntax (^)",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In Objective-C, what distinctive token introduces an inline closure **Block** (similar to C# lambda expressions)?",
+    "o": [
+      "`=>` arrow",
+      "`delegate` keyword",
+      "`@block` keyword only",
+      "Caret **`^`** (e.g., `int (^sum)(int, int) = ^(int a, int b) { return a + b; };`)"
+    ],
+    "a": 3,
+    "e": "Objective-C marks Block types and inline Block literals using the caret symbol `^`."
+  },
+  {
+    "id": "cs411-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "__block Mutable Variable Capture",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Inside an Objective-C Block, local outer variables are captured read-only (`const`) by default. Which storage modifier allows modifying an outer local variable inside the Block?",
+    "o": [
+      "**`__block`** (`__block int count = 0;`)",
+      "`static` always",
+      "`weak`",
+      "`readonly`"
+    ],
+    "a": 0,
+    "e": "Marking a local variable `__block` allows shared read/write access across the enclosing stack frame and heap-copied Blocks."
+  },
+  {
+    "id": "cs411-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "GCD Serial vs Concurrent Queues",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Contrast **Serial Queues** vs **Concurrent Queues** inside Apple’s **Grand Central Dispatch (`GCD`)**:",
+    "o": [
+      "Serial drops tasks when busy",
+      "**Serial executes one Block completely at a time in strict `FIFO` order**; **Concurrent starts multiple queued Blocks simultaneously across CPU cores**!",
+      "Concurrent blocks the UI forever",
+      "Serial has no order guarantee"
+    ],
+    "a": 1,
+    "e": "Serial queues protect sequential state cleanly (one-by-one FIFO), while Concurrent queues parallelize independent tasks across pooled threads."
+  },
+  {
+    "id": "cs411-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "GCD Main Queue UI Updates",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Your `GCD` global background queue finished downloading a profile photo. Which queue MUST you dispatch onto before setting `imageView.image = photo;`?",
+    "o": [
+      "`dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0)`",
+      "`dispatch_queue_create(\"bg\", DISPATCH_QUEUE_CONCURRENT)`",
+      "**`dispatch_get_main_queue()`** (the serial UI main thread queue!)",
+      "Any random thread"
+    ],
+    "a": 2,
+    "e": "Just like WPF’s UI Dispatcher, UIKit requires ALL UI mutations to execute on `dispatch_get_main_queue()`."
+  },
+  {
+    "id": "cs411-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "dispatch_async vs dispatch_sync Deadlock",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does calling **`dispatch_sync(dispatch_get_main_queue(), ^{ ... });`** FROM the Main Thread deadlock an iOS app instantly?",
+    "o": [
+      "`dispatch_sync` leaks `ARC` memory",
+      "Main Queue rejects `^` syntax",
+      "`Blocks` cannot run synchronously",
+      "The Main Queue is **serial**: the caller blocks waiting for the inner Block, which cannot start until the caller finishes!"
+    ],
+    "a": 3,
+    "e": "Calling `dispatch_sync` onto the same serial queue currently executing guarantees an unbreakable self-wait deadlock!"
+  },
+  {
+    "id": "cs411-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Cross-Platform UI Async Synthesis",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Compare **WPF `async/await`**, **Web `AJAX`**, and **iOS `GCD`**: what single golden rule unites ALL three visual frameworks?",
+    "o": [
+      "**Never block the single UI/Main Event Thread with slow I/O or heavy CPU work; offload work asynchronously and post UI updates back safely!**",
+      "Always poll hardware inside `while(true)`",
+      "Store all app logic inside `CSS`",
+      "Force synchronous `.Result` waits everywhere"
+    ],
+    "a": 0,
+    "e": "Smooth 60 FPS visual software across Windows, Browser, and iOS shares one core architecture: keep the single Event/UI thread non-blocked."
+  }
+]

@@ -1,0 +1,380 @@
+{
+  "root": "MGT101 — Financial Accounting (Lectures 1–45)",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Foundations, GAAP & Double-Entry Rules",
+      "children": [
+        {
+          "label": "Users & Business Forms",
+          "details": [
+            {
+              "label": "Internal vs External Users",
+              "keyFact": "Managers/owners plan internally; banks, investors, suppliers, and tax authorities assess externally."
+            },
+            {
+              "label": "Three Legal Forms",
+              "keyFact": "Sole proprietorship (unlimited liability), partnership (deed-governed), limited company (separate legal entity)."
+            },
+            {
+              "label": "Accrual vs Cash Basis",
+              "keyFact": "Accrual records earned revenue & incurred expenses regardless of cash; mandatory under IAS/GAAP."
+            }
+          ]
+        },
+        {
+          "label": "GAAP Concepts & Conventions",
+          "details": [
+            {
+              "label": "Entity & Going Concern",
+              "keyFact": "Owner personal finances stay separate (Drawings); business assumed to operate into foreseeable future."
+            },
+            {
+              "label": "Matching & Historical Cost",
+              "keyFact": "Match period expenses against period revenues; record assets initially at original purchase cost."
+            },
+            {
+              "label": "Prudence & Consistency",
+              "keyFact": "Provide for probable losses but never unrealized gains; keep accounting methods uniform across years."
+            }
+          ]
+        },
+        {
+          "label": "Accounting Equation & Expenditures",
+          "details": [
+            {
+              "label": "Expanded Equation",
+              "keyFact": "Assets = Liabilities + Capital + Revenues − Expenses − Drawings (balanced after every transaction)."
+            },
+            {
+              "label": "Capital Expenditure",
+              "keyFact": "Acquires or upgrades fixed assets (including import duty & installation wages) → Balance Sheet Asset."
+            },
+            {
+              "label": "Revenue Expenditure",
+              "keyFact": "Day-to-day maintenance and operating costs (rent, repairs, salaries) → Profit & Loss Expense."
+            }
+          ]
+        },
+        {
+          "label": "Double-Entry & DEAD-CLIC",
+          "details": [
+            {
+              "label": "DEAD (Debit Normal)",
+              "keyFact": "Drawings, Expenses, and Assets increase with Debit (Dr) and decrease with Credit (Cr)."
+            },
+            {
+              "label": "CLIC (Credit Normal)",
+              "keyFact": "Liabilities, Income, and Capital increase with Credit (Cr) and decrease with Debit (Dr)."
+            },
+            {
+              "label": "Special Goods Entries",
+              "keyFact": "Goods drawn by owner or given as charity credit Purchases A/c at cost, never Sales A/c."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Accounting Cycle, Cash Books, Ledgers & Errors",
+      "children": [
+        {
+          "label": "Vouchers & Day Books",
+          "details": [
+            {
+              "label": "Three Voucher Types",
+              "keyFact": "Receipt Voucher (cash in), Payment Voucher (cash out), Journal Voucher (non-cash transactions)."
+            },
+            {
+              "label": "Specialized Day Books",
+              "keyFact": "Sales, Purchases, Return Inwards (Credit Notes), and Return Outwards (Debit Notes) for credit merchandise only."
+            },
+            {
+              "label": "Trade vs Cash Discount",
+              "keyFact": "Trade Discount deducted on invoice (never in ledger); Cash Discount recorded upon early payment."
+            }
+          ]
+        },
+        {
+          "label": "Three-Column Cash Book & Petty Cash",
+          "details": [
+            {
+              "label": "Dual Role of Cash Book",
+              "keyFact": "Serves simultaneously as Book of Original Entry and Ledger Account; Cash column cannot have a credit balance."
+            },
+            {
+              "label": "Contra Entries (C)",
+              "keyFact": "Cash deposited into bank (Dr Bank / Cr Cash) or bank withdrawn for office cash (Dr Cash / Cr Bank)."
+            },
+            {
+              "label": "Imprest Petty Cash",
+              "keyFact": "Fixed float restored each period by reimbursing the exact total of petty vouchers paid."
+            }
+          ]
+        },
+        {
+          "label": "General Ledger & Trial Balance",
+          "details": [
+            {
+              "label": "Balancing T-Accounts",
+              "keyFact": "Balance c/d equalizes the shorter side; Balance b/d reopens the true balance on the larger side."
+            },
+            {
+              "label": "Three Ledger Books",
+              "keyFact": "Sales Ledger (Debtors), Purchases Ledger (Creditors), and General/Nominal Ledger (all other accounts)."
+            },
+            {
+              "label": "Trial Balance Role",
+              "keyFact": "Tests arithmetic equality (Total Dr = Total Cr) but does NOT catch two-sided conceptual errors."
+            }
+          ]
+        },
+        {
+          "label": "Error Rectification & Suspense",
+          "details": [
+            {
+              "label": "Six Hidden TB Errors",
+              "keyFact": "Omission, Commission, Principle, Original Entry, Complete Reversal (fix at 2x), Compensating."
+            },
+            {
+              "label": "Suspense Account Triggers",
+              "keyFact": "One-sided posting, casting/addition error, wrong-side posting (2x diff), one-sided transposition (diff ÷ 9)."
+            },
+            {
+              "label": "Closing Suspense",
+              "keyFact": "Suspense Account sits on the shorter TB side and must clear to Rs. 0 after all one-sided fixes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Adjustments, Closing Entries & Final Accounts",
+      "children": [
+        {
+          "label": "Accruals & Prepayments",
+          "details": [
+            {
+              "label": "Accrued Expense",
+              "keyFact": "Incurred but unpaid → Dr Expense / Cr Accrued Payable (Current Liability; Cr bal b/d)."
+            },
+            {
+              "label": "Prepaid Expense",
+              "keyFact": "Paid in advance → Dr Prepaid Asset / Cr Expense (Current Asset; expired part goes to P&L)."
+            },
+            {
+              "label": "Accrued & Unearned Income",
+              "keyFact": "Accrued Income = Current Asset (earned, cash due); Unearned Revenue = Current Liability (advance cash)."
+            }
+          ]
+        },
+        {
+          "label": "Trading Account & COGS",
+          "details": [
+            {
+              "label": "COGS Formula",
+              "keyFact": "Opening Stock + Net Purchases + Carriage Inwards − Closing Stock; Gross Profit = Net Sales − COGS."
+            },
+            {
+              "label": "Carriage In vs Out",
+              "keyFact": "Carriage Inwards = direct buying cost in Trading A/c; Carriage Outwards = selling expense in P&L."
+            },
+            {
+              "label": "Closing Stock Rule",
+              "keyFact": "Outside TB → Trading A/c & Balance Sheet; Inside TB → Balance Sheet ONLY. Lower stock lowers Gross Profit."
+            }
+          ]
+        },
+        {
+          "label": "Profit & Loss & Closing Entries",
+          "details": [
+            {
+              "label": "Net Profit Calculation",
+              "keyFact": "Gross Profit + Other Income (Discount/Rent Received) − Operating Expenses = Net Profit."
+            },
+            {
+              "label": "Closing Nominal Accounts",
+              "keyFact": "Revenues, Purchases, and Expenses close to Trading/P&L; Net Profit credits Capital; Drawings debits Capital."
+            },
+            {
+              "label": "Permanent Accounts",
+              "keyFact": "Assets, Liabilities, and updated Closing Capital carry forward to open next year's books."
+            }
+          ]
+        },
+        {
+          "label": "Classified Balance Sheet",
+          "details": [
+            {
+              "label": "Asset Marshalling",
+              "keyFact": "Non-Current Assets (at WDV) + Current Assets (descending liquidity: Cash, Bank, Debtors, Stock)."
+            },
+            {
+              "label": "Working Capital",
+              "keyFact": "Current Assets − Current Liabilities; Negative Working Capital means Current Assets < Current Liabilities."
+            },
+            {
+              "label": "Equity Bridge",
+              "keyFact": "Closing Owner's Equity = Opening Capital + Additional Capital + Net Profit − Drawings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: BRS, Fixed Assets, Doubtful Debts & Inventory",
+      "children": [
+        {
+          "label": "Bank Reconciliation Statement (BRS)",
+          "details": [
+            {
+              "label": "Mirror-Sign Convention",
+              "keyFact": "Favorable: Cash Book Dr ↔ Bank Statement Cr. Overdraft: Cash Book Cr ↔ Bank Statement Dr."
+            },
+            {
+              "label": "Stage 1: Adjusted Cash Book",
+              "keyFact": "Add direct deposits/interest; deduct bank charges, standing orders, overdraft interest, and NSF cheques."
+            },
+            {
+              "label": "Stage 2: BRS Timing Items",
+              "keyFact": "From Favorable Adjusted CB → Bank Statement: + Unpresented Cheques − Uncredited Deposits."
+            }
+          ]
+        },
+        {
+          "label": "Fixed Assets, Depreciation & Disposal",
+          "details": [
+            {
+              "label": "IAS-16 Cost & CWIP",
+              "keyFact": "Capitalize purchase, duty, site prep, delivery, installation; incomplete projects sit in CWIP."
+            },
+            {
+              "label": "SLM vs RBM (WDV)",
+              "keyFact": "SLM = (Cost − RV) ÷ Life; RBM = Opening WDV × Rate where exact rate r = 1 − (RV ÷ Cost)^(1/n)."
+            },
+            {
+              "label": "Disposal & Revaluation",
+              "keyFact": "Gain/Loss = Proceeds − WDV; Revaluation Surplus = Fair Value − WDV (Non-Distributable Reserve)."
+            }
+          ]
+        },
+        {
+          "label": "Doubtful Debts & Control Accounts",
+          "details": [
+            {
+              "label": "Provision Calculation Order",
+              "keyFact": "Good Debtors = TB Debtors − Further Bad Debts; New Provision = % × Good Debtors; P&L takes (New − Old)."
+            },
+            {
+              "label": "Debtors Control Account",
+              "keyFact": "Dr: Open Bal, Credit Sales, Dishonored Cheques; Cr: Cash, Disc Allowed, Returns In, Bad Debts, Contra."
+            },
+            {
+              "label": "Creditors Control Account",
+              "keyFact": "Cr: Open Bal, Credit Purchases; Dr: Cash Paid, Disc Received, Returns Out, Contra set-off."
+            }
+          ]
+        },
+        {
+          "label": "Inventory Valuation (IAS-2)",
+          "details": [
+            {
+              "label": "FIFO vs AVCO (No LIFO)",
+              "keyFact": "FIFO sells oldest first (newest costs in stock); AVCO blends unit cost; LIFO is prohibited by IAS-2."
+            },
+            {
+              "label": "Lower of Cost or NRV",
+              "keyFact": "NRV = Estimated Selling Price − Completion & Selling Costs; report lower value under Prudence."
+            },
+            {
+              "label": "Inflation Effect",
+              "keyFact": "During rising prices, FIFO produces higher Closing Inventory, lower COGS, and higher Gross Profit than AVCO."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Manufacturing, Partnerships, Companies & Cash Flows",
+      "children": [
+        {
+          "label": "Manufacturing Accounts",
+          "details": [
+            {
+              "label": "Prime & Conversion Cost",
+              "keyFact": "Prime Cost = Direct Material Used + Direct Labor + Direct Expenses; Conversion = Direct Labor + FOH."
+            },
+            {
+              "label": "Factory Cost & COGM",
+              "keyFact": "Total Factory Cost = Prime Cost + FOH; COGM = Total Factory Cost + Open WIP − Close WIP."
+            },
+            {
+              "label": "Manufacturing COGS",
+              "keyFact": "COGS = Open Finished Goods + COGM − Close Finished Goods; office/selling costs stay in P&L."
+            }
+          ]
+        },
+        {
+          "label": "Partnership Accounting",
+          "details": [
+            {
+              "label": "Profit Appropriation",
+              "keyFact": "Distributable Profit = Net Profit + Markup on Drawings − Markup on Capital − Partner Salaries."
+            },
+            {
+              "label": "Fixed vs Fluctuating Capital",
+              "keyFact": "Fixed Capital keeps Capital untouched and posts drawings/profits to Partner Current Account."
+            },
+            {
+              "label": "Admission & Goodwill",
+              "keyFact": "No deed → equal split; raise Goodwill in Old Ratio and write off in New Ratio on reconstitution."
+            }
+          ]
+        },
+        {
+          "label": "Limited Companies & Reserves",
+          "details": [
+            {
+              "label": "Incorporation & Documents",
+              "keyFact": "Subscribers sign MOA & AOA; Private starts on Incorporation, Public also needs Commencement certificate."
+            },
+            {
+              "label": "Share Capital & Rights",
+              "keyFact": "Authorized → Issued → Paid-Up Capital; Right Issue offers proportional new shares to existing holders."
+            },
+            {
+              "label": "Distributable vs Non-Dist.",
+              "keyFact": "General Reserve & Retained Earnings pay cash dividends; Share Premium & Revaluation Reserve CANNOT."
+            }
+          ]
+        },
+        {
+          "label": "IAS-7 Cash Flows & Ratios",
+          "details": [
+            {
+              "label": "Three Cash Flow Buckets",
+              "keyFact": "Operating (core daily cash +/− WC), Investing (fixed assets & investments), Financing (shares, debt, dividends)."
+            },
+            {
+              "label": "Working Capital Cash Signs",
+              "keyFact": "Current Asset ↑ = Cash Out (−), Current Asset ↓ = Cash In (+); Liability ↑ = Cash In (+), Liability ↓ = Out (−)."
+            },
+            {
+              "label": "Core Financial Ratios",
+              "keyFact": "Quick Ratio excludes Inventory; Debt-Equity = Debt ÷ (Capital + Reserves); EPS = Net Profit After Tax ÷ Shares."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

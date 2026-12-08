@@ -1,0 +1,235 @@
+{
+  "root": "CS604 — Operating Systems",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: OS, Processes, IPC & Threads",
+      "children": [
+        {
+          "label": "Dual-Mode & Process States",
+          "details": [
+            {
+              "label": "Mode Bit Guard",
+              "keyFact": "User (1) -> Syscall Trap -> Kernel (0); prevents rogue hardware I/O"
+            },
+            {
+              "label": "5-State Model",
+              "keyFact": "New -> Ready -> Running -> Waiting -> Terminated (I/O wakes to Ready)"
+            }
+          ]
+        },
+        {
+          "label": "UNIX Processes & IPC",
+          "details": [
+            {
+              "label": "fork() & exec()",
+              "keyFact": "fork() clones via Copy-on-Write (2^n processes); exec() loads new binary"
+            },
+            {
+              "label": "Pipes vs Shared Mem",
+              "keyFact": "Shared Memory avoids per-byte kernel copies after setup (fastest IPC)"
+            }
+          ]
+        },
+        {
+          "label": "Multithreading",
+          "details": [
+            {
+              "label": "Shared vs Private",
+              "keyFact": "Threads share Code/Data/Heap/Files; keep private Stack, PC & Registers"
+            },
+            {
+              "label": "Thread Models",
+              "keyFact": "One-to-One maps each user thread to a kernel thread for multi-core"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: CPU Scheduling & Metrics",
+      "children": [
+        {
+          "label": "Scheduling Formulas",
+          "details": [
+            {
+              "label": "Turnaround Time",
+              "keyFact": "TAT = Completion Time - Arrival Time"
+            },
+            {
+              "label": "Waiting Time",
+              "keyFact": "WT = Turnaround Time - Total CPU Burst"
+            }
+          ]
+        },
+        {
+          "label": "Core Schedulers",
+          "details": [
+            {
+              "label": "FCFS & Round Robin",
+              "keyFact": "FCFS risks Convoy Effect; RR trades quantum q vs Context Switch cost"
+            },
+            {
+              "label": "SJF, SRTF & Priority",
+              "keyFact": "SRTF gives lowest Avg WT; Aging prevents Priority starvation"
+            }
+          ]
+        },
+        {
+          "label": "MLFQ & Prediction",
+          "details": [
+            {
+              "label": "Exponential Average",
+              "keyFact": "tau(n+1) = alpha*t(n) + (1-alpha)*tau(n)"
+            },
+            {
+              "label": "MLFQ Adaptive Queues",
+              "keyFact": "Interactive jobs stay top priority; CPU hogs sink & age up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Synchronization & Monitors",
+      "children": [
+        {
+          "label": "Critical Section Invariants",
+          "details": [
+            {
+              "label": "3 Requirements",
+              "keyFact": "Mutual Exclusion + Progress + Bounded Waiting must all hold"
+            },
+            {
+              "label": "Peterson & CAS",
+              "keyFact": "Hardware Compare-and-Swap / TestAndSet enable atomic locks"
+            }
+          ]
+        },
+        {
+          "label": "Semaphores & Traps",
+          "details": [
+            {
+              "label": "wait / signal Queue",
+              "keyFact": "Negative blocking count -k equals k sleeping processes"
+            },
+            {
+              "label": "Bounded Buffer Order",
+              "keyFact": "Always wait(empty/full) BEFORE wait(mutex) or Deadlock ensues"
+            }
+          ]
+        },
+        {
+          "label": "Hoare & Mesa Monitors",
+          "details": [
+            {
+              "label": "Stateless Condition",
+              "keyFact": "x.signal() drops cleanly if zero threads currently wait on x"
+            },
+            {
+              "label": "While Guard Loop",
+              "keyFact": "Mesa monitors recheck while(!cond) after x.wait() resumes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Deadlocks & Banker’s Algorithm",
+      "children": [
+        {
+          "label": "Characterization & Prevention",
+          "details": [
+            {
+              "label": "4 Coffman Rules",
+              "keyFact": "Mutual Exclusion, Hold&Wait, No Preemption, Circular Wait"
+            },
+            {
+              "label": "RAG Cycle Proof",
+              "keyFact": "Cycle = Deadlock ONLY for single-instance resources; Multi = Possible"
+            }
+          ]
+        },
+        {
+          "label": "Banker’s Avoidance",
+          "details": [
+            {
+              "label": "Need Matrix",
+              "keyFact": "Need = Max - Allocation; Safe Seq completes all with Need <= Work"
+            },
+            {
+              "label": "Request Guard",
+              "keyFact": "Check <= Need, <= Available, then verify tentative Safe state"
+            }
+          ]
+        },
+        {
+          "label": "Detection & Recovery",
+          "details": [
+            {
+              "label": "Detection Scan",
+              "keyFact": "Wait-For cycle (single) or Request <= Work matrix (O(m*n^2))"
+            },
+            {
+              "label": "Victim Recovery",
+              "keyFact": "Abort deadlocked jobs or preempt & checkpoint-rollback victims"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Paging, Virtual Mem & Files/Disk",
+      "children": [
+        {
+          "label": "Paging & TLB Translation",
+          "details": [
+            {
+              "label": "Offset Invariance",
+              "keyFact": "Low d offset bits unchanged; MMU maps Page p -> Frame f"
+            },
+            {
+              "label": "TLB EAT Formula",
+              "keyFact": "EAT = h(t+m) + (1-h)(t+2m)"
+            }
+          ]
+        },
+        {
+          "label": "Page Replacement",
+          "details": [
+            {
+              "label": "Belady’s Anomaly",
+              "keyFact": "Occurs ONLY in FIFO; Stack policies OPT & LRU are immune"
+            },
+            {
+              "label": "Working Set",
+              "keyFact": "Keeps active locality in RAM to block Thrashing collapse"
+            }
+          ]
+        },
+        {
+          "label": "File & Disk Systems",
+          "details": [
+            {
+              "label": "UNIX i-node Index",
+              "keyFact": "Direct + Indirect pointers avoid external fragmentation completely"
+            },
+            {
+              "label": "Disk Scheduling",
+              "keyFact": "SSTF shortest seek; SCAN/C-SCAN elevator sweep prevents starvation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

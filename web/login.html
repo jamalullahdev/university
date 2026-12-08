@@ -3,342 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Create your VU PrepHub student account, select up to 18 Virtual University courses, and review your minimal semester bundle." />
+  <meta name="description" content="Sign in to VU PrepHub or complete sequential 3-step student enrollment across 18 Virtual University courses." />
   <link rel="canonical" href="https://vu-prephub.web.app/login" />
-  <title>VU PrepHub — 3-Step Enrollment &amp; Account</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>Sign In &amp; Student Enrollment — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <div id="lpHeaderHost"></div>
+  <div data-chrome="header"></div>
 
-  <main class="lp-page-wrap narrow">
-    <div class="lp-stepper" id="wizardStepper">
-      <button type="button" class="lp-step-pill active" data-step="1">1. Account</button>
-      <button type="button" class="lp-step-pill" data-step="2">2. Courses of Choice (18)</button>
-      <button type="button" class="lp-step-pill" data-step="3">3. Pricing &amp; Start</button>
+  <main class="vp-section">
+    <div class="vp-container">
+      <div class="vp-section-head">
+        <span class="vp-badge">Student Portal Authentication</span>
+        <h1>Sign In or Enroll in Three Clear Steps</h1>
+        <p>Owner access (Jamalullah830) and paid student accounts unlock your workspace directly; new students verify their email first, pick subjects, and settle safely via JazzCash.</p>
+      </div>
+
+      <div class="vp-split-grid">
+        <!-- Left: Owner & Existing Student Sign-In -->
+        <section class="vp-panel vp-glass" aria-labelledby="signinHeading">
+          <span class="vp-badge" style="margin-bottom:10px;">Existing Account</span>
+          <h2 id="signinHeading" style="font-size:1.55rem;margin-bottom:6px;">Sign In to Workspace</h2>
+          <p style="margin:0 0 18px;font-size:0.9rem;color:var(--ink-muted);">Sign in with your verified VU PrepHub student account or owner credentials.</p>
+
+          <form id="loginForm">
+            <div class="vp-field">
+              <label for="loginEmail">Email Address</label>
+              <input class="vp-input" id="loginEmail" type="email" required autocomplete="email" placeholder="you@vu.edu.pk" />
+            </div>
+            <div class="vp-field">
+              <label for="loginPassword">Password</label>
+              <input class="vp-input" id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <button type="submit" class="vp-btn vp-btn-primary">Sign In &amp; Continue &rarr;</button>
+              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="resetPassBtn">Reset Password</button>
+              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="resendVerifyBtn" hidden>Resend Verification</button>
+            </div>
+          </form>
+
+          <div class="vp-status-box" id="loginStatus" hidden></div>
+        </section>
+
+        <!-- Right: 3-Step Sequential Enrollment Wizard -->
+        <section class="vp-panel vp-glass" aria-labelledby="enrollHeading">
+          <span class="vp-badge vp-badge-emerald" style="margin-bottom:10px;">Step-by-Step Enrollment</span>
+          <h2 id="enrollHeading" style="font-size:1.55rem;margin-bottom:6px;">New Student Registration</h2>
+          <p style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-muted);">Step 1: Create verified account &rarr; Step 2: Select VU courses &rarr; Step 3: Proceed to JazzCash checkout.</p>
+
+          <form id="enrollForm">
+            <div class="vp-field">
+              <label for="enrollName">Full Name</label>
+              <input class="vp-input" id="enrollName" type="text" required minlength="2" placeholder="Your full name" />
+            </div>
+            <div class="vp-field">
+              <label for="enrollEmail">Email Address</label>
+              <input class="vp-input" id="enrollEmail" type="email" required autocomplete="email" placeholder="student@vu.edu.pk" />
+            </div>
+            <div class="vp-field">
+              <label for="enrollPassword">Create Password (min 8 chars)</label>
+              <input class="vp-input" id="enrollPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" />
+            </div>
+
+            <div class="vp-field">
+              <label>Step 2 · Pick Your Semester Courses (<span id="enrollBundleCount">0</span> selected &mdash; <strong id="enrollBundlePrice">PKR 0</strong>)</label>
+              <div class="vp-chip-grid" id="enrollCourseChips"></div>
+            </div>
+
+            <button type="submit" class="vp-btn vp-btn-primary" style="width:100%;">Create Account &amp; Continue to Checkout &rarr;</button>
+          </form>
+
+          <div class="vp-status-box" id="enrollStatus" hidden></div>
+        </section>
+      </div>
     </div>
-
-    <!-- STEP 1: LOG IN / CREATE ACCOUNT -->
-    <section class="lp-card" id="step1Card">
-      <div class="lp-overline">Step 1 of 3 · Student Account</div>
-      <h1 style="margin:6px 0 8px; font-size:1.55rem;">Sign In or Create Your Email Account</h1>
-      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--muted);">Single-session protected account. Verify your email to save selected subjects.</p>
-
-      <div id="signedInPanel" class="lp-subcard" style="display:none; margin-bottom:14px;">
-        <div class="lp-overline" style="color:var(--mint);">Active Student Session</div>
-        <p id="signedInEmailText" style="margin:6px 0 12px; font-weight:600; color:var(--fg);"></p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="lp-cta-btn" id="step1OpenCourseBtn" href="/dashboard">Open Study Dashboard &rarr;</a>
-          <button type="button" class="lp-quiet-btn" id="step1ManageCoursesBtn">Choose Courses (Step 2)</button>
-          <button type="button" class="lp-quiet-btn" id="pageSignOutBtn">Sign Out</button>
-        </div>
-      </div>
-
-      <div class="lp-auth-tabs" id="pageAuthTabs">
-        <button type="button" class="lp-auth-tab active" data-mode="signin">Sign In</button>
-        <button type="button" class="lp-auth-tab" data-mode="signup">Create Account</button>
-        <button type="button" class="lp-auth-tab" data-mode="reset">Reset Password</button>
-      </div>
-
-      <form id="pageAuthForm">
-        <div class="lp-field" id="pageNameWrap" style="display:none;">
-          <label for="pageName">Full Name</label>
-          <input type="text" id="pageName" placeholder="e.g. Ayesha Khan" autocomplete="name" />
-        </div>
-        <div class="lp-field">
-          <label for="pageEmail">Email Address</label>
-          <input type="email" id="pageEmail" placeholder="student@vu.edu.pk" required autocomplete="email" />
-        </div>
-        <div class="lp-field" id="pagePassWrap">
-          <label for="pagePass">Password</label>
-          <input type="password" id="pagePass" placeholder="Minimum 8 characters (letters + numbers)" autocomplete="current-password" />
-        </div>
-        <div class="lp-auth-msg" id="pageAuthMsg" style="display:none;"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
-          <button type="submit" class="lp-cta-btn" id="pageSubmitBtn">Continue to Step 2 &rarr;</button>
-          <button type="button" class="lp-quiet-btn" id="skipToStep2">Choose Courses First &rarr;</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- STEP 2: ALL 18 COURSES OF CHOICE -->
-    <section class="lp-card" id="step2Card" style="display:none;">
-      <div class="lp-overline">Step 2 of 3 · Choose Subjects (All 18 Available)</div>
-      <h2 style="margin:6px 0 8px; font-size:1.45rem;">Select Your Courses of Choice</h2>
-      <p style="margin:0 0 14px; font-size:0.9rem; color:var(--muted);">Pick 1–3 subjects for <strong style="color:var(--fg);">PKR 400</strong>, 4 subjects for the <strong style="color:var(--fg);">PKR 500</strong> bundle, or add more at <strong style="color:var(--fg);">PKR 200/subject</strong>.</p>
-
-      <input type="text" id="step2Filter" class="lp-search" placeholder="Filter 18 courses (e.g., CS601, CS411, MTH101, ENG201)..." style="margin-bottom:10px;" />
-      <div style="font-size:0.84rem; font-weight:700; margin-bottom:4px;"><span id="selectedCount">4</span> subject(s) selected:</div>
-      <div class="lp-chip-grid" id="coursePicker"></div>
-      <div class="lp-auth-msg warn" id="step2Msg" style="display:none;"></div>
-
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px;">
-        <button type="button" class="lp-quiet-btn" id="backToStep1">&larr; Back</button>
-        <button type="button" class="lp-cta-btn" id="toStep3Btn">Continue to Pricing &rarr;</button>
-      </div>
-    </section>
-
-    <!-- STEP 3: MINIMAL PROFESSIONAL PRICING -->
-    <section class="lp-card" id="step3Card" style="display:none;">
-      <div class="lp-overline">Step 3 of 3 · Minimal Summary</div>
-      <h2 style="margin:6px 0 8px; font-size:1.45rem;">Your Semester Plan</h2>
-      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--muted);" id="selectedListLabel">Selected: CS601, CS401, CS411, CS201</p>
-
-      <div class="lp-price-row">
-        <span class="lp-price-strike" id="strikePrice">PKR 1,000</span>
-        <span class="lp-price-now" id="bundleTotal">PKR 500</span>
-        <span class="lp-price-sub" id="bundleDesc">4-Subject End-of-Session Offer</span>
-      </div>
-
-      <div class="lp-subcard">
-        <strong>Pricing Breakdown</strong>
-        <p style="margin:4px 0 0; font-size:0.86rem; color:var(--muted);">1–3 subjects: PKR 400 flat · 4 subjects: PKR 500 (50% off PKR 1,000) · Additional subjects: PKR 200 each.</p>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="lp-quiet-btn" id="backToStep2">&larr; Change Courses</button>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="lp-quiet-btn" id="step3OpenCourseBtn" href="/phases" style="display:none;">Open Selected Course &rarr;</a>
-          <a class="lp-cta-btn" href="/checkout" id="proceedCheckoutBtn">Proceed to Checkout &rarr;</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <div id="lpFooterHost"></div>
+  <div data-chrome="footer"></div>
 
-  <script src="/public-chrome.js?v=11"></script>
-  <script src="/courses-meta.js?v=11"></script>
+  <script src="/js/public-catalog.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
   <script type="module">
     import {
-      onAuth,
-      signInUser,
-      signUpUser,
-      sendReset,
-      signOutUser
-    } from "/firebase-auth.js?v=11";
+      signInStudent,
+      registerStudent,
+      resetStudentPassword,
+      resendVerificationEmail,
+      previewBundlePKR,
+      callBackend,
+      isOwnerEmail
+    } from "/js/firebase-client.js";
 
-    const selectedCodes = new Set(["CS601", "CS401", "CS411", "CS201"]);
-    try {
-      const savedOrder = JSON.parse(localStorage.getItem("vu_checkout_order") || "null");
-      if (savedOrder && Array.isArray(savedOrder.courses) && savedOrder.courses.length) {
-        selectedCodes.clear();
-        savedOrder.courses.forEach(c => selectedCodes.add(c));
-      }
-    } catch (_) {}
+    const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
+    const selectedCourses = new Set();
 
-    const picker = document.getElementById("coursePicker");
-    const filterInp = document.getElementById("step2Filter");
-    const step2Msg = document.getElementById("step2Msg");
-    let currentStep = Number(new URLSearchParams(location.search).get("step") || "1");
-    if (![1, 2, 3].includes(currentStep)) currentStep = 1;
-    let isSignedIn = false;
-    const params = new URLSearchParams(location.search);
-    const rawNext = params.get("next") || "";
-    const safeNext = /^\/(?!\/)/.test(rawNext) ? rawNext : "";
-    if (safeNext) {
-      const nEl = document.getElementById("pageAuthMsg");
-      if (nEl) {
-        nEl.style.display = "block";
-        nEl.className = "lp-auth-msg warn";
-        nEl.textContent = "Sign in or create an account to access " + safeNext + ".";
-      }
+    const params = new URLSearchParams(window.location.search || "");
+    const preCourses = (params.get("courses") || "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
+    preCourses.forEach((c) => {
+      if (catalog.some((x) => x.code === c)) selectedCourses.add(c);
+    });
+
+    const chipsEl = document.getElementById("enrollCourseChips");
+    const countEl = document.getElementById("enrollBundleCount");
+    const priceEl = document.getElementById("enrollBundlePrice");
+
+    function updateBundleSummary() {
+      const p = previewBundlePKR(Array.from(selectedCourses));
+      countEl.textContent = String(p.count);
+      priceEl.textContent = `PKR ${p.totalPKR.toLocaleString()}`;
     }
 
-    function renderChips() {
-      const q = filterInp.value.trim().toLowerCase();
-      picker.innerHTML = "";
-      (window.VU_COURSES || [])
-        .filter(x => !q || x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q))
-        .forEach(x => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "lp-chip" + (selectedCodes.has(x.c) ? " selected" : "");
-          b.dataset.code = x.c;
-          b.textContent = `${x.c} · ${x.t}`;
-          b.addEventListener("click", () => {
-            if (selectedCodes.has(x.c)) selectedCodes.delete(x.c);
-            else selectedCodes.add(x.c);
-            b.classList.toggle("selected");
-            if (selectedCodes.size > 0 && step2Msg) step2Msg.style.display = "none";
-            updatePricing();
-          });
-          picker.appendChild(b);
-        });
-    }
-    filterInp.addEventListener("input", renderChips);
-
-    function goStep(n) {
-      currentStep = n;
-      [1, 2, 3].forEach(i => {
-        document.getElementById(`step${i}Card`).style.display = i === n ? "block" : "none";
-        const pill = document.querySelector(`.lp-step-pill[data-step="${i}"]`);
-        pill.classList.remove("active", "done");
-        if (i === n) pill.classList.add("active");
-        else if (i === 1 && isSignedIn) pill.classList.add("done");
-        else if (i === 2 && selectedCodes.size > 0 && n > 2) pill.classList.add("done");
-      });
-      if (n === 3) updatePricing();
-    }
-
-    document.querySelectorAll(".lp-step-pill").forEach(p => {
-      p.addEventListener("click", () => {
-        const target = Number(p.dataset.step);
-        if (target === 3 && selectedCodes.size === 0) {
-          goStep(2);
-          if (step2Msg) {
-            step2Msg.style.display = "block";
-            step2Msg.textContent = "Please select at least 1 course before reviewing your pricing bundle.";
+    if (chipsEl) {
+      chipsEl.innerHTML = catalog.map((c) => `
+        <button type="button" class="vp-course-chip ${selectedCourses.has(c.code) ? "is-selected" : ""}" data-code="${c.code}">${c.code}</button>
+      `).join("");
+      chipsEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.getAttribute("data-code");
+          if (selectedCourses.has(code)) {
+            selectedCourses.delete(code);
+            btn.classList.remove("is-selected");
+          } else {
+            selectedCourses.add(code);
+            btn.classList.add("is-selected");
           }
-          return;
-        }
-        goStep(target);
+          updateBundleSummary();
+        });
       });
-    });
-
-    let mode = "signin";
-    const nameWrap = document.getElementById("pageNameWrap");
-    const passWrap = document.getElementById("pagePassWrap");
-    const msgEl = document.getElementById("pageAuthMsg");
-    const submitBtn = document.getElementById("pageSubmitBtn");
-
-    function showMsg(t, ok) { msgEl.style.display = "block"; msgEl.className = "lp-auth-msg " + (ok ? "ok" : "warn"); msgEl.textContent = t; }
-
-    const signedInPanel = document.getElementById("signedInPanel");
-    const signedInEmailText = document.getElementById("signedInEmailText");
-    const step1OpenBtn = document.getElementById("step1OpenCourseBtn");
-    const step3OpenBtn = document.getElementById("step3OpenCourseBtn");
-    const pageTabsEl = document.getElementById("pageAuthTabs");
-    const pageFormEl = document.getElementById("pageAuthForm");
-
-    function firstSelectedUrl() {
-      const first = (Array.from(selectedCodes)[0] || "CS601").toUpperCase();
-      return "/courses/" + first.toLowerCase() + "/phases";
     }
-    function syncCourseLinks() {
-      const target = safeNext || "/dashboard";
-      if (step1OpenBtn) step1OpenBtn.href = target;
-      if (step3OpenBtn) {
-        step3OpenBtn.href = firstSelectedUrl();
-        step3OpenBtn.style.display = isSignedIn ? "inline-flex" : "none";
-      }
+    updateBundleSummary();
+
+    const loginStatus = document.getElementById("loginStatus");
+    const resendBtn = document.getElementById("resendVerifyBtn");
+
+    function showBox(el, text, type = "") {
+      el.hidden = false;
+      el.className = "vp-status-box" + (type ? ` is-${type}` : "");
+      el.textContent = text;
     }
 
-    onAuth(user => {
-      isSignedIn = Boolean(user);
-      if (user) {
-        if (safeNext) {
-          location.replace(safeNext);
-          return;
-        }
-        signedInEmailText.textContent = `Signed in as ${user.email}${user.emailVerified ? " (Verified)" : " (Check inbox to verify email)"}`;
-        signedInPanel.style.display = "block";
-        pageTabsEl.style.display = "none";
-        pageFormEl.style.display = "none";
-      } else {
-        signedInPanel.style.display = "none";
-        pageTabsEl.style.display = "flex";
-        pageFormEl.style.display = "block";
-      }
-      syncCourseLinks();
-      goStep(currentStep);
-    });
-
-    document.getElementById("step1ManageCoursesBtn").addEventListener("click", () => goStep(2));
-    document.getElementById("pageSignOutBtn").addEventListener("click", async () => {
-      await signOutUser();
-    });
-
-    document.querySelectorAll("#pageAuthTabs .lp-auth-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        mode = tab.dataset.mode;
-        document.querySelectorAll("#pageAuthTabs .lp-auth-tab").forEach(x => x.classList.remove("active"));
-        tab.classList.add("active");
-        msgEl.style.display = "none";
-        nameWrap.style.display = mode === "signup" ? "block" : "none";
-        passWrap.style.display = mode === "reset" ? "none" : "block";
-        submitBtn.textContent = mode === "reset" ? "Send Reset Email" : "Continue to Step 2 →";
-      });
-    });
-
-    document.getElementById("pageAuthForm").addEventListener("submit", async e => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("pageEmail").value.trim();
-      const pw = document.getElementById("pagePass").value;
-      const name = document.getElementById("pageName").value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showMsg("Enter a valid email address.", false);
-      if (mode === "signup" && (name.length < 2 || /[<>]/.test(name))) return showMsg("Enter a valid full name.", false);
-      if (mode !== "reset" && (pw.length < (mode === "signup" ? 8 : 6) || (mode === "signup" && (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw))))) {
-        return showMsg(mode === "signup" ? "Password needs 8+ chars with a letter and number." : "Password must be 6+ characters.", false);
-      }
-      submitBtn.disabled = true;
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
       try {
-        if (mode === "signup") {
-          await signUpUser(name, email, pw);
-          showMsg("Account created! Verification email sent.", true);
-          if (safeNext) { setTimeout(() => location.assign(safeNext), 500); }
-          else { setTimeout(() => goStep(2), 600); }
-        } else if (mode === "signin") {
-          await signInUser(email, pw);
-          if (safeNext) { location.assign(safeNext); }
-          else { goStep(2); }
+        showBox(loginStatus, "Signing in securely...");
+        const user = await signInStudent(email, pass);
+        if (!user.emailVerified && !isOwnerEmail(user.email)) {
+          resendBtn.hidden = false;
+          showBox(loginStatus, "Please verify your email address via the link sent to your inbox before accessing paid content.", "error");
+          return;
+        }
+        const access = await callBackend("checkStudentAccess", {});
+        if (access && access.authorized) {
+          showBox(loginStatus, "Verified! Opening your Study Workspace...", "success");
+          window.location.href = "/workspace";
         } else {
-          await sendReset(email);
-          showMsg("Password reset link sent to " + email + ".", true);
+          showBox(loginStatus, "Signed in! Select subjects in Checkout to activate your semester pass.", "success");
+          window.location.href = "/checkout";
         }
       } catch (err) {
-        showMsg(err.message.replace("Firebase: ", ""), false);
-      } finally {
-        submitBtn.disabled = false;
+        showBox(loginStatus, err.message || "Sign-in failed.", "error");
       }
     });
 
-    function updatePricing() {
-      const sel = Array.from(selectedCodes);
-      const count = sel.length;
-      document.getElementById("selectedCount").textContent = count;
-      document.getElementById("selectedListLabel").textContent = count ? "Selected: " + sel.join(", ") : "No subjects selected yet";
-      let total = 0, desc = "Select at least 1 subject", showStrike = false;
-      if (count > 0 && count < 4) {
-        total = 400;
-        desc = `${count} subject${count > 1 ? 's' : ''} (< 4 starter plan)`;
-      } else if (count === 4) {
-        total = 500;
-        showStrike = true;
-        desc = "4-Subject End-of-Session Offer (50% Off PKR 1,000)";
-      } else if (count > 4) {
-        const extra = count - 4;
-        total = 500 + extra * 200;
-        showStrike = true;
-        desc = `PKR 500 (4 subjects) + PKR ${extra * 200} (${extra} extra @ 200/subject)`;
-      }
-      document.getElementById("strikePrice").style.display = showStrike ? "inline" : "none";
-      document.getElementById("bundleTotal").textContent = "PKR " + total.toLocaleString();
-      document.getElementById("bundleDesc").textContent = desc;
-      localStorage.setItem("vu_checkout_order", JSON.stringify({ courses: sel, total, plan: desc }));
-      syncCourseLinks();
-    }
-
-    document.getElementById("skipToStep2").addEventListener("click", () => goStep(2));
-    document.getElementById("backToStep1").addEventListener("click", () => goStep(1));
-    document.getElementById("toStep3Btn").addEventListener("click", () => {
-      if (selectedCodes.size === 0) {
-        if (step2Msg) {
-          step2Msg.style.display = "block";
-          step2Msg.textContent = "Please select at least 1 course to continue to pricing.";
-        }
+    document.getElementById("resetPassBtn").addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        showBox(loginStatus, "Enter your email address above first to send a password reset link.", "error");
         return;
       }
-      if (step2Msg) step2Msg.style.display = "none";
-      goStep(3);
+      try {
+        await resetStudentPassword(email);
+        showBox(loginStatus, `Password reset instructions sent to ${email}.`, "success");
+      } catch (err) {
+        showBox(loginStatus, err.message || "Could not send password reset email.", "error");
+      }
     });
-    document.getElementById("backToStep2").addEventListener("click", () => goStep(2));
-    renderChips();
-    updatePricing();
+
+    resendBtn.addEventListener("click", async () => {
+      try {
+        await resendVerificationEmail();
+        showBox(loginStatus, "Verification email re-sent. Check Spam/Inbox and refresh.", "success");
+      } catch (err) {
+        showBox(loginStatus, err.message || "Failed to resend verification email.", "error");
+      }
+    });
+
+    const enrollStatus = document.getElementById("enrollStatus");
+    document.getElementById("enrollForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("enrollName").value.trim();
+      const email = document.getElementById("enrollEmail").value.trim();
+      const password = document.getElementById("enrollPassword").value;
+      if (selectedCourses.size === 0) {
+        showBox(enrollStatus, "Select at least 1 VU course in Step 2 before proceeding.", "error");
+        return;
+      }
+      try {
+        showBox(enrollStatus, "Creating student account & sending email verification...");
+        await registerStudent({ name, email, password });
+        const list = Array.from(selectedCourses).join(",");
+        showBox(enrollStatus, "Account created! Redirecting to JazzCash Semester Checkout...", "success");
+        window.location.href = `/checkout?courses=${encodeURIComponent(list)}`;
+      } catch (err) {
+        showBox(enrollStatus, err.message || "Registration failed.", "error");
+      }
+    });
   </script>
 </body>
 </html>

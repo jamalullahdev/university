@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs601-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Five Data Comm Components",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Beyond Message, Sender, Receiver, and Transmission Medium, what is the critical 5th component governing how data communication actually agrees on syntax & timing?",
+    "o": [
+      "**Protocol** (mutually agreed rules defining syntax, semantics & timing!)",
+      "Encryption Key",
+      "Optical Repeater",
+      "Static HTML"
+    ],
+    "a": 0,
+    "e": "Without a shared Protocol, raw bits arriving at a receiver carry zero agreed meaning or synchronization."
+  },
+  {
+    "id": "cs601-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Duplex Transmission Modes",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Contrast a classic walkie-talkie against a live telephone voice conversation across communication flow modes:",
+    "o": [
+      "Both are Simplex",
+      "Walkie-talkie is **Half-Duplex** (alternating 1 direction at a time); Telephone is **Full-Duplex** (simultaneous bidirectional flow!)",
+      "Walkie-talkie is Full-Duplex",
+      "Telephone is Simplex"
+    ],
+    "a": 1,
+    "e": "Simplex transmits strictly 1-way; Half-Duplex alternates; Full-Duplex sends and receives concurrently."
+  },
+  {
+    "id": "cs601-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Full Mesh Cable & Port Math",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "A regional bank connects **`7`** data-center hubs in a full-mesh physical topology with full-duplex links. How many cables and ports per node are required?",
+    "o": [
+      "`42` cables, `7` ports",
+      "`14` cables, `6` ports",
+      "**`21` cables (`7*6/2`)** and **`6` ports per node (`n-1`)**",
+      "`49` cables, `7` ports"
+    ],
+    "a": 2,
+    "e": "Full-Mesh duplex links equal `n(n-1)/2 = 7*6/2 = 21` links, requiring `n-1 = 6` I/O ports per device."
+  },
+  {
+    "id": "cs601-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Star vs Bus Failure Isolation",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why does modern office Ethernet wiring favor **Star** topology (central Switch) over vintage **Bus** coaxial backbones?",
+    "o": [
+      "Star requires fewer cables than Bus",
+      "Star needs zero central power",
+      "Bus forbids TCP/IP",
+      "In a **Star**, cutting one drop cable disables strictly **that one workstation**, whereas a cut on a **Bus** backbone brings down the **entire network**!"
+    ],
+    "a": 3,
+    "e": "Star isolates individual link faults cleanly, though the central switch remains a single shared point."
+  },
+  {
+    "id": "cs601-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "OSI Seven Layers Order",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Moving strictly bottom-up (`Layer 1` -> `Layer 7`), select the exact sequence of the seven `OSI` reference layers:",
+    "o": [
+      "**Physical -> Data-Link -> Network -> Transport -> Session -> Presentation -> Application**",
+      "Physical -> Network -> Data-Link -> Transport -> Session -> Presentation -> Application",
+      "Data-Link -> Physical -> Transport -> Network -> Application -> Session -> Presentation",
+      "Application -> Presentation -> Session -> Transport -> Network -> Data-Link -> Physical"
+    ],
+    "a": 0,
+    "e": "Bottom-up OSI mnemonic: Please Do Not Throw Sausage Pizza Away (Physical, Data-Link, Network, Transport, Session, Presentation, Application)."
+  },
+  {
+    "id": "cs601-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Data-Link Header & Trailer Rule",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "During Encapsulation down the `TCP/IP` stack, WHICH single layer attaches BOTH a **Header** AND a **Trailer** around its data unit?",
+    "o": [
+      "Application Layer",
+      "**Data-Link Layer** (MAC Header + CRC Error Trailer framing the IP packet)",
+      "Transport Layer (`TCP`)",
+      "Network Layer (`IP`)"
+    ],
+    "a": 1,
+    "e": "Data-Link adds both a framing Header and a trailing Error-Check Sequence (CRC) so Physical receivers detect mid-wire bit flips."
+  },
+  {
+    "id": "cs601-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "OSI Presentation Layer Functions",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which three data-format services explicitly belong to the **Presentation Layer (Layer 6)** in the 7-layer `OSI` model?",
+    "o": [
+      "Routing, Framing, Flow Control",
+      "Dialog checkpoints & MAC arbitration",
+      "**Translation (`ASCII`/`UTF-8`), Encryption/Decryption, and Data Compression**",
+      "Signal voltage modulation"
+    ],
+    "a": 2,
+    "e": "Layer 6 converts syntax representations, encrypts confidentiality, and compresses data before transmission."
+  },
+  {
+    "id": "cs601-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Router vs Switch OSI Scope",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "As an internet packet hops from your laptop -> Wi-Fi Switch -> Two ISP Routers -> Web Server, how many layers does an intermediate **Router** normally inspect/process?",
+    "o": [
+      "All 7 OSI layers",
+      "Layers 4–7 only",
+      "Layer 1 only",
+      "Up through **Layer 3 (Physical, Data-Link, Network IP)** — modifying MAC headers hop-by-hop while preserving Transport/App payload!"
+    ],
+    "a": 3,
+    "e": "Link-layer Switches inspect Layers 1–2; Network-layer Routers process Layers 1–3 to forward IP packets onward."
+  },
+  {
+    "id": "cs601-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Frequency vs Period Calculation",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "A periodic analog signal has period `T = 5 milliseconds` (`0.005 s`). What is its exact frequency **`f`** in Hertz?",
+    "o": [
+      "**`200 Hz`** (`f = 1 / T = 1 / 0.005 = 200 cycles/s`)",
+      "`50 Hz`",
+      "`5,000 Hz`",
+      "`20 Hz`"
+    ],
+    "a": 0,
+    "e": "Frequency and Period are exact reciprocals: `f = 1 / (5 * 10^-3 s) = 200 Hz`."
+  },
+  {
+    "id": "cs601-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Composite Signal Bandwidth",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "A periodic composite signal decomposes via Fourier series into sine components at `100 Hz`, `300 Hz`, `500 Hz`, and `900 Hz`. What is its **Bandwidth (`B`)**?",
+    "o": [
+      "`900 Hz`",
+      "**`800 Hz`** (`B = f_max - f_min = 900 - 100`)",
+      "`1,800 Hz`",
+      "`400 Hz`"
+    ],
+    "a": 1,
+    "e": "Signal Bandwidth equals highest frequency minus lowest frequency (`900 - 100 = 800 Hz`)."
+  },
+  {
+    "id": "cs601-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DC Component Meaning",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "In Fourier decomposition of a digital square wave, what frequency corresponds to the flat **Direct Current (`DC`)** constant voltage offset?",
+    "o": [
+      "`1,000 Hz`",
+      "`60 Hz`",
+      "**`0 Hz`** (zero frequency—blocked by transformer-coupled lines!)",
+      "`Infinite Hz`"
+    ],
+    "a": 2,
+    "e": "Constant unvarying voltage represents zero cycles per second (`0 Hz`), causing energy loss/saturation on AC-coupled channels."
+  },
+  {
+    "id": "cs601-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Decibel Power Amplification",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "An optical repeater boosts weak incoming light power `P1` to **`100 * P1`** (`P2 / P1 = 100`). Express this amplification gain in decibels (`dB`):",
+    "o": [
+      "`+2 dB`",
+      "`+10 dB`",
+      "`+100 dB`",
+      "**`+20 dB`** (`10 * log_10(100) = 10 * 2 = +20 dB`)"
+    ],
+    "a": 3,
+    "e": "Power gain in decibels uses `dB = 10 * log_10(P2 / P1)`: `10 * log_10(10^2) = +20 dB`."
+  },
+  {
+    "id": "cs601-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "SNR_dB to Linear SNR",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Before computing Shannon’s noisy channel capacity, convert **`SNR_dB = 20 dB`** cleanly into linear **`SNR`**:",
+    "o": [
+      "**`100`** (`SNR = 10^(20 / 10) = 10^2 = 100`)",
+      "`20`",
+      "`2`",
+      "`1,000`"
+    ],
+    "a": 0,
+    "e": "Always invert `SNR_dB = 10 log_10(SNR)` using `10^(dB / 10)` -> `10^2 = 100`."
+  },
+  {
+    "id": "cs601-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Noiseless Nyquist Bit Rate",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "Consider a **noiseless** `3 kHz` channel transmitting digital symbols with **`L = 8`** voltage levels. Compute maximum **Nyquist Bit Rate**:",
+    "o": [
+      "`3,000 bps`",
+      "**`18,000 bps`** (`2 * B * log_2(L) = 2 * 3000 * 3 = 18 kbps`)",
+      "`24,000 bps`",
+      "`9,000 bps`"
+    ],
+    "a": 1,
+    "e": "Nyquist noiseless bound gives `2 * 3,000 * log_2(8) = 6,000 * 3 = 18,000 bps`."
+  },
+  {
+    "id": "cs601-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Shannon Capacity Calculation",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "A noisy link has Bandwidth `B = 1 MHz` and linear **`SNR = 63`**. What is its theoretical **Shannon Capacity (`C`)**?",
+    "o": [
+      "`63 Mbps`",
+      "`7 Mbps`",
+      "**`6 Mbps`** (`B * log_2(1 + 63) = 1 MHz * log_2(64) = 6 Mbps`)",
+      "`12 Mbps`"
+    ],
+    "a": 2,
+    "e": "Adding 1 gives `1 + 63 = 64 = 2^6`, so `C = 1 MHz * 6 = 6 Mbps`."
+  },
+  {
+    "id": "cs601-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Combined Shannon + Nyquist Levels",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "If Shannon’s formula proves a noisy `5 kHz` link maxes out at **`30 kbps`**, what integer power-of-2 levels **`L`** should **Nyquist** target (`2 B log_2(L) = 30 kbps`)?",
+    "o": [
+      "`L = 4` levels",
+      "`L = 6` levels",
+      "`L = 16` levels",
+      "**`L = 8` levels** (`2 * 5000 * log_2(L) = 30,000` -> `log_2(L) = 3` -> `2^3 = 8`)"
+    ],
+    "a": 3,
+    "e": "Shannon sets the noisy upper bound (`30 kbps`); Nyquist tells engineers how many levels (`L=8`) hit that ceiling cleanly."
+  },
+  {
+    "id": "cs601-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Propagation Time Calculation",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Calculate **Propagation Time** (`Distance / Speed`) across a `12,000 km` optical cable where light travels at `2.4 * 10^8 m/s`:",
+    "o": [
+      "**`50 ms`** (`12,000,000 m / 240,000,000 m/s = 0.05 s = 50 ms`)",
+      "`5 ms`",
+      "`20 ms`",
+      "`500 ms`"
+    ],
+    "a": 0,
+    "e": "Convert 12,000 km = `1.2 * 10^7 m`, then divide by `2.4 * 10^8 m/s` -> `0.05 s = 50 ms`."
+  },
+  {
+    "id": "cs601-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Transmission Time Calculation",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "How long is **Transmission Time** (`MessageSize / Bandwidth`) to push a `5 Mbyte` file (`40,000,000 bits`) onto an `8 Mbps` link?",
+    "o": [
+      "`0.625 seconds`",
+      "**`5 seconds`** (`40 Mbits / 8 Mbps = 5 s`)",
+      "`40 seconds`",
+      "`1.6 seconds`"
+    ],
+    "a": 1,
+    "e": "Multiply 5 Mbytes * 8 bits/byte = `40 Mbits`; dividing by `8 Mbps` takes `5 seconds`."
+  },
+  {
+    "id": "cs601-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Bandwidth-Delay Product (BDP)",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "A **`10 Mbps`** satellite link has one-way Propagation Delay **`20 ms`** (`0.02 s`). Compute its **Bandwidth-Delay Product (`BDP`)**—how many bits sit simultaneously in flight?",
+    "o": [
+      "`2,000 bits`",
+      "`500,000 bits`",
+      "**`200,000 bits`** (`10 * 10^6 bps * 0.02 s = 200,000 bits = 25 KB`)",
+      "`20,000 bits`"
+    ],
+    "a": 2,
+    "e": "BDP = Bandwidth * Propagation Delay (`10,000,000 * 0.02 = 200,000 bits`), representing the physical pipe volume."
+  },
+  {
+    "id": "cs601-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Distortion Impairment Cause",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which signal impairment occurs when a composite signal’s different frequency harmonics travel at **slightly different speeds** down a cable, scrambling pulse edges at the receiver?",
+    "o": [
+      "Thermal Noise",
+      "Cross-talk only",
+      "Attenuation",
+      "**Distortion** (phase/velocity shift across different frequencies)"
+    ],
+    "a": 3,
+    "e": "While Attenuation weakens all amplitude and Noise adds unwanted energy, Distortion alters wave shape because component frequencies lag unequally."
+  },
+  {
+    "id": "cs601-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Impulse Noise vs Thermal Noise",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Lightning strikes or motor sparks inject sudden high-voltage spikes wiping out dozens of consecutive bits. Which noise type is this?",
+    "o": [
+      "**Impulse Noise** (short sudden burst spike—primary cause of burst data errors!)",
+      "Thermal Noise (electron agitation)",
+      "Crosstalk",
+      "Quantization Noise"
+    ],
+    "a": 0,
+    "e": "Thermal noise adds continuous background Gaussian jitter, whereas Impulse spikes obliterate adjacent bits causing burst errors."
+  },
+  {
+    "id": "cs601-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Digital Bandwidth vs Analog Bandwidth",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Distinguish Analog **Bandwidth** vs Digital **Bandwidth** definitions in Data Communications:",
+    "o": [
+      "Both strictly measure Volts",
+      "Analog measures **Frequency range (`Hz`)**, while Digital measures maximum **Data Bit Rate (`bps`)** supported by the channel!",
+      "Analog measures `bps`, Digital measures `Hz`",
+      "Both measure cable meters"
+    ],
+    "a": 1,
+    "e": "Analog bandwidth spans `f_high - f_low` in Hertz; digital bandwidth quantifies throughput capacity in bits per second (`bps`)."
+  },
+  {
+    "id": "cs601-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Bit Interval vs Bit Rate",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "If a digital transmitter operates at **`2,000 bits/sec`** (`2 kbps`), how long is ONE single **Bit Interval** (`T_b`)?",
+    "o": [
+      "`2 ms`",
+      "`5 ms`",
+      "**`0.5 milliseconds`** (`1 / 2000 = 0.0005 s = 500 microseconds`)",
+      "`0.05 ms`"
+    ],
+    "a": 2,
+    "e": "Bit interval equals reciprocal bit rate: `1 / 2000 = 0.0005 s = 0.5 ms`."
+  },
+  {
+    "id": "cs601-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Transport Port Number Purpose",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does the **Transport Layer** add Port Numbers (e.g., `443` HTTPS, `53` DNS) on top of the Network Layer’s `IP` addresses?",
+    "o": [
+      "To identify Ethernet NIC hardware chips",
+      "To eliminate `MAC` headers",
+      "To boost analog signal gain in `dB`",
+      "**Process-to-Process delivery**—routing arriving IP packets cleanly into the right running application process on a host!"
+    ],
+    "a": 3,
+    "e": "MAC gives hop-by-hop node delivery, IP gives host-to-host delivery, and Transport Ports deliver packets to the exact running process."
+  },
+  {
+    "id": "cs601-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Baseband vs Broadband Transmission",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Contrast **Baseband** digital transmission against **Broadband** modulated transmission:",
+    "o": [
+      "**Baseband** sends raw unmodulated digital pulses across the full channel, whereas **Broadband** shifts signals onto high-frequency analog carriers (`ASK/PSK/QAM`)!",
+      "Baseband modulates onto optical colors only",
+      "Broadband only sends `DC` voltage",
+      "Baseband uses `100` FM carriers simultaneously"
+    ],
+    "a": 0,
+    "e": "Baseband occupies `0 Hz` up cleanly on dedicated LAN media; Broadband modulates bandpass carriers for wireless or FDM channels."
+  },
+  {
+    "id": "cs601-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Line Coding Clock Loss on Long Zeros",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "If a sender transmits `000000000000` using basic **Polar `NRZ-L`**, what happens at the receiver if its local quartz clock drifts by even 1%?",
+    "o": [
+      "Clock speeds up automatically",
+      "Receiver loses **Bit Synchronization** because flat unvarying voltage shows zero transitions to count bit boundaries!",
+      "DC component disappears completely",
+      "Polarity swaps to `AMI`"
+    ],
+    "a": 1,
+    "e": "Without transitions inside long runs of 0s or 1s, the receiver cannot tell whether 11 or 12 identical bits elapsed."
+  },
+  {
+    "id": "cs601-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "NRZ-I Differential Advantage",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In **Polar `NRZ-I`**, a **`1`** flips voltage at the start of the bit and **`0`** stays flat. Why does `NRZ-I` survive swapped copper wire polarity better than `NRZ-L`?",
+    "o": [
+      "`NRZ-I` uses `0V` for all `1`s",
+      "`NRZ-I` embeds mid-bit flips on `0`s",
+      "`NRZ-I` encodes bits by **presence/absence of transitions** rather than absolute `+V` vs `-V` levels—immune to reversed wire pairs!",
+      "`NRZ-I` skips Clock recovery"
+    ],
+    "a": 2,
+    "e": "Differential encodings like NRZ-I depend on whether voltage CHANGES—so swapping `+` and `-` wire leads keeps data intact."
+  },
+  {
+    "id": "cs601-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Manchester Mid-Bit Clocking",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Why does **Manchester** encoding eliminate both DC bias AND synchronization loss—and at what bandwidth cost?",
+    "o": [
+      "Uses 5 voltage levels for `0.2x` bandwidth",
+      "Works only in optical fiber",
+      "Drops `0` bits completely",
+      "Every bit performs a **mid-bit transition** (guaranteeing clock sync & symmetric `+V/-V` zero DC), **doubling signal elements (`r = 1/2`, 2x min bandwidth)**!"
+    ],
+    "a": 3,
+    "e": "Two half-bit pulses per bit give crisp clock extraction and zero DC offset while doubling minimum signal bandwidth (`N` Hz vs `N/2` Hz)."
+  },
+  {
+    "id": "cs601-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Differential Manchester Bit Rule",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "In **Differential Manchester** (IEEE `802.5` Token Ring), besides ALWAYS transitioning at mid-bit for clock sync, what distinguishes bit **`0`** from bit **`1`**?",
+    "o": [
+      "**`0`** is marked by an **extra transition at the START of the bit**; **`1`** has **NO transition at the start** of the bit!",
+      "`0` has NO mid-bit flip",
+      "`1` stays at `0V` constantly",
+      "`0` uses double amplitude `+2V`"
+    ],
+    "a": 0,
+    "e": "Both Manchester variants flip mid-bit; Differential Manchester encodes `0` via start-boundary inversion and `1` via no start inversion."
+  },
+  {
+    "id": "cs601-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Bipolar AMI Three Levels",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "How does **Bipolar `AMI`** (**Alternate Mark Inversion**) eliminate DC component without doubling baud rate like Manchester?",
+    "o": [
+      "Encodes `0` as `0 V`, and alternates every **`1`** cleanly between **`+V` and `-V`**, canceling net DC charge AND allowing simple line error detection!",
+      "Uses 1 voltage level only",
+      "Forces transitions inside long `0` strings automatically",
+      "Drops half the `1` bits"
+    ],
+    "a": 1,
+    "e": "Alternating `+V` and `-V` on `1`s keeps average DC at 0 and makes two consecutive same-sign `1`s expose a transmission fault—though long `0`s remain flat."
+  },
+  {
+    "id": "cs601-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Pseudoternary vs AMI",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In Forouzan’s bipolar family, how does **Pseudoternary** differ from **`AMI`**?",
+    "o": [
+      "Uses 4 levels",
+      "Modulates frequency",
+      "Exact mirror inverse: **`1` stays `0V`** while **`0` alternates `+V` and `-V`**!",
+      "Never maintains zero DC"
+    ],
+    "a": 2,
+    "e": "AMI alternates marks (`1`s) at +/-V; Pseudoternary holds `1` at neutral `0V` and alternates spaces (`0`s)."
+  },
+  {
+    "id": "cs601-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "MLT-3 Multi-Line Transition",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Fast Ethernet `100Base-TX` sends **`4B/5B`** code (`125 Mbps`) over **MLT-3** (cycling `+V -> 0 -> -V -> 0 -> +V` on each `1`). Why does MLT-3 cut fundamental frequency so sharply?",
+    "o": [
+      "Skips half the bits",
+      "Uses DC current only",
+      "Runs at `4 bits/Hz` lossless",
+      "Needs **4 transitions** to repeat one full sine cycle—cutting worst-case frequency to **`N / 4`** (`31.25 MHz` for `125 Mbps`)!"
+    ],
+    "a": 3,
+    "e": "Cycling through four states per period reduces worst-case fundamental clock frequency down to one-quarter of the bit rate (`125/4 = 31.25 MHz`)."
+  },
+  {
+    "id": "cs601-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4B/5B Block Coding Overhead",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "If Fast Ethernet transmits **`100 Mbps`** of user data wrapped through **`4B/5B` Block Coding** before hitting the wire, what exact line bit rate exits the coder?",
+    "o": [
+      "**`125 Mbps`** (`4B/5B` expands every 4 bits to 5 bits = **25% more bits**, far leaner than Manchester’s 100%!)",
+      "`200 Mbps` (100% overhead like Manchester)",
+      "`80 Mbps`",
+      "`150 Mbps`"
+    ],
+    "a": 0,
+    "e": "`100 Mbps * (5 / 4) = 125 Mbps`—guarantees at most 3 consecutive zeros (`<=3`) without paying Manchester’s 200% baud rate."
+  },
+  {
+    "id": "cs601-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "B8ZS Substitution Rule",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "In **`B8ZS`** (**Bipolar with 8-Zero Substitution**), assuming the pulse BEFORE eight zeros was positive **`+`**, what exact 8-symbol pattern replaces `00000000`?",
+    "o": [
+      "`0 0 0 0 0 0 0 +`",
+      "**`0 0 0 + - 0 - +`** (`000VB0VB`: `V` matches previous `+`, `B` alternates `-`, then `V` repeats `-` -> `+`)!",
+      "`0 0 0 - + 0 + -`",
+      "`+ - + - + - + -`"
+    ],
+    "a": 1,
+    "e": "Notice `000(+)(-)0(-)(+)` preserves exact zero DC (`+ - - +` sums to 0) while injecting two deliberate Violation `V` flags so the decoder restores `00000000`!"
+  },
+  {
+    "id": "cs601-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "HDB3 4-Zero Substitution Rule",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In **`HDB3`** (substituting `4` consecutive zeros with either `000V` or `B00V`), when MUST the scrambler choose **`B00V`** instead of `000V`?",
+    "o": [
+      "Always uses `B00V`",
+      "When non-zero pulses is ODD",
+      "Whenever the number of non-zero `1` pulses since the last substitution is **EVEN** (so adding `B + V` keeps consecutive `V`s opposite signs, maintaining 0 DC!)",
+      "Only at file start"
+    ],
+    "a": 2,
+    "e": "Even count -> `B00V` (flips parity via `B`, then `V` copies `B`); Odd count -> `000V` (`V` copies preceding pulse). Net DC cancels cleanly!"
+  },
+  {
+    "id": "cs601-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Nyquist Sampling Theorem Aliasing",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "An analog audio clip contains frequencies up to **`15 kHz`** (`0..15 kHz`). What strict minimum **Nyquist Sampling Rate (`f_s`)** avoids Aliasing distortion?",
+    "o": [
+      "`15,000 samples/s`",
+      "`60,000 samples/s`",
+      "`7,500 samples/s`",
+      "**`30,000 samples/s`** (`f_s >= 2 * f_max = 2 * 15 kHz`)"
+    ],
+    "a": 3,
+    "e": "Nyquist Sampling Theorem requires `f_s >= 2 * f_max` so reconstructed spectra never overlap/alias."
+  },
+  {
+    "id": "cs601-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "PCM Quantization SNR Formula",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Audio CD **Pulse Code Modulation (`PCM`)** encodes each sample using **`n_b = 16` bits** (`65,536` levels). What Quantization **`SNR_dB`** does 16-bit PCM achieve?",
+    "o": [
+      "**`98.08 dB`** (`6.02 * 16 + 1.76 = 96.32 + 1.76`)",
+      "`49.92 dB`",
+      "`16 dB`",
+      "`65.5 dB`"
+    ],
+    "a": 0,
+    "e": "Every additional quantization bit adds `+6.02 dB`: `6.02(16) + 1.76 = 98.08 dB` dynamic range!"
+  },
+  {
+    "id": "cs601-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "PCM Output Bitrate Calculation",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "An analog sensor band (`0–5 kHz`) is sampled strictly at Nyquist rate with **`L = 64`** quantization levels. Compute the resulting **`PCM` Bit Rate**:",
+    "o": [
+      "`320 kbps`",
+      "**`60 kbps`** (`f_s = 2 * 5000 = 10,000 Hz`, `n_b = log_2(64) = 6 bits` -> `10,000 * 6`)",
+      "`30 kbps`",
+      "`640 kbps`"
+    ],
+    "a": 1,
+    "e": "Nyquist sampling gives `10,000 samples/s`; `64` levels encode in `6` bits/sample -> `60,000 bps = 60 kbps`."
+  },
+  {
+    "id": "cs601-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Delta Modulation Slope Overload",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "When does **Delta Modulation (`DM`)** suffer **Slope Overload** distortion?",
+    "o": [
+      "When the analog signal is completely flat `0 V`",
+      "When `L = 256` levels",
+      "When the input analog waveform **rises or drops steeper than `DM`’s fixed step size `delta` per sample**!",
+      "During Fiber optic travel"
+    ],
+    "a": 2,
+    "e": "Because DM moves only `+delta` or `-delta` each sample tick, steep slopes lag behind (Slope Overload), while flat waves buzz slightly (Granular Noise)."
+  },
+  {
+    "id": "cs601-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Parallel vs Serial Cable Skew",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why did high-speed computer peripherals (`USB`, `SATA`, `PCIe`) replace wide multi-wire **Parallel** cables with **Serial** lanes?",
+    "o": [
+      "Parallel cables cost less copper",
+      "Parallel cannot carry `ASCII`",
+      "Serial uses 100 wires simultaneously",
+      "At high clock speeds over distance, slight length differences cause **Clock Skew** between parallel wires + heavy crosstalk—fast Serial beats Parallel easily!"
+    ],
+    "a": 3,
+    "e": "Electrons arrive asynchronously across parallel wires (Skew), forcing clock throttling, whereas differential serial lanes scale cleanly to tens of Gbps."
+  },
+  {
+    "id": "cs601-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Asynchronous Serial Efficiency",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "Classic **Asynchronous Serial** (`UART` `8N1`) wraps every 8-bit data byte with **1 Start bit (`0`)** and **1 Stop bit (`1`)**. What percentage of wire bits carry actual user data?",
+    "o": [
+      "**`80%`** (`8 data bits / 10 total bits per character = 20% start/stop overhead!`)",
+      "`100%`",
+      "`50%`",
+      "`88%`"
+    ],
+    "a": 0,
+    "e": "Adding 1 Start + 1 Stop bit around every 8-bit byte yields `8 / 10 = 80%` payload efficiency."
+  },
+  {
+    "id": "cs601-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Synchronous vs Isochronous Serial",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What does **Isochronous** transmission guarantee beyond ordinary **Synchronous** serial frames?",
+    "o": [
+      "Sends 1 Start/Stop bit per byte",
+      "Guarantees **strictly uniform constant arrival spacing (`zero jitter`)** across entire audio/video streams—never pausing unevenly between frames!",
+      "Disables error detection",
+      "Always uses `NRZ-L`"
+    ],
+    "a": 1,
+    "e": "Synchronous removes gaps *inside* a frame (though gaps between frames can vary); Isochronous forces constant frame-to-frame delivery for live real-time media."
+  },
+  {
+    "id": "cs601-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Baud Rate vs Bit Rate Formula",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "A baseband signal carries **`N = 100 kbps`** with `c = 1/2` (average case factor) and **`r = 2`** (`2 bits per signal element`, e.g., `4B/2-level` PAM-4). What is the average **Baud Rate (`S = c * N / r`)**?",
+    "o": [
+      "`200 kbaud`",
+      "`50 kbaud`",
+      "**`25 kbaud`** (`(1/2) * 100,000 / 2 = 25,000 baud`)",
+      "`100 kbaud`"
+    ],
+    "a": 2,
+    "e": "Using Forouzan’s formula `S = c * N / r`: `0.5 * 100k / 2 = 25,000 signal elements per second`."
+  },
+  {
+    "id": "cs601-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Polar NRZ-L vs Bipolar AMI Bandwidth",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Compare worst-case minimum channel bandwidth required for **`N` bps** under **Polar `NRZ-L`** vs **Manchester**:",
+    "o": [
+      "Manchester needs half NRZ-L bandwidth",
+      "NRZ-L needs `10 * N` Hz",
+      "Both need `4 * N` Hz",
+      "**`NRZ-L`** worst-case needs `B_min = N / 2` Hz, while **Manchester** needs **`B_min = N` Hz (2x wider)** due to mid-bit transitions!"
+    ],
+    "a": 3,
+    "e": "NRZ-L switches at most once per bit (`r=1 -> B=N/2`), whereas Manchester flips inside every bit (`r=1/2 -> B=N`)."
+  },
+  {
+    "id": "cs601-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "LSB vs MSB Serial Order",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In standard Asynchronous RS-232 serial character transmission (`8N1`) sending ASCII byte `0x41` (`0100_0001_2`), which data bit immediately follows the `Start (0)` bit?",
+    "o": [
+      "**`LSB` (`1`, rightmost bit `2^0`) first**, transmitting Least-to-Most Significant Bit before `Stop (1)`!",
+      "`MSB` (`0`) first",
+      "Parity bit before Start",
+      "Random order"
+    ],
+    "a": 0,
+    "e": "Standard UART serial pushes `Start(0) -> LSB .. MSB -> Stop(1)`."
+  },
+  {
+    "id": "cs601-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Line Coding Noise Immunity vs Levels",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why can’t engineers freely replace binary `+V/-V` with **16-level `PAM-16`** baseband coding over very noisy long copper wires?",
+    "o": [
+      "16 voltage steps cannot be counted",
+      "Packing 16 closely spaced voltage thresholds dramatically **lowers noise immunity**—small noise jumps corrupt bits easily!",
+      "PCM bans multi-level pulses",
+      "Switches require 1 level only"
+    ],
+    "a": 1,
+    "e": "Higher `L` shrinks spacing between adjacent voltage levels, raising Bit Error Rate unless `SNR` is very high."
+  },
+  {
+    "id": "cs601-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "4B/5B Control Symbols",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "Wait: how many total `5-bit` patterns exist in **`4B/5B`**, and after picking `16` patterns for `0000..1111` data, what are the spare valid codes used for?",
+    "o": [
+      "`16` total patterns; `0` spares",
+      "`64` total codes",
+      "**`32` (`2^5`) total codes**; `16` carry data nibbles, while spare valid non-zero patterns represent **Line Control symbols** (Idle, Start/End Delimiters, Halt)!",
+      "Thrown away randomly"
+    ],
+    "a": 2,
+    "e": "5 bits give `32` combinations—16 represent 4-bit data and spare transition-rich combinations provide control markers (`J/K`, `IDLE`, `T/R`)."
+  },
+  {
+    "id": "cs601-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Bipolar AMI Built-in Error Check",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "If noise flips one `0 V` gap into `+V` in plain **Bipolar `AMI`** (`+V, 0, -V` expected, turning into `+V, +V, -V`), why can the receiver spot the single error immediately?",
+    "o": [
+      "It counts `MSB` parity bits",
+      "Only `NRZ-L` detects polarity",
+      "Because `0V` is forbidden",
+      "Two consecutive `+V` pulses violate **`AMI`’s strict `+V / -V` alternation rule**, signaling an illegal **Bipolar Violation**!"
+    ],
+    "a": 3,
+    "e": "Plain AMI never allows two consecutive same-sign non-zero pulses (unlike intentional violations in B8ZS/HDB3)."
+  },
+  {
+    "id": "cs601-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "PCM Low-Pass Anti-Aliasing Filter",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why do audio `PCM` circuits pass microphone signals through an analog **Low-Pass Anti-Aliasing Filter** (`4 kHz` cutoff) BEFORE sampling at `8,000 Hz`?",
+    "o": [
+      "To **strip away frequencies above `f_s / 2`** beforehand so they cannot fold back into audible **Aliasing** artifacts!",
+      "To boost `15 kHz` whistles louder",
+      "To double `SNR` infinitely",
+      "To convert Serial to Parallel"
+    ],
+    "a": 0,
+    "e": "Any frequency exceeding `f_s / 2` wraps down into lower audible bands (Aliasing) and cannot be fixed once sampled!"
+  },
+  {
+    "id": "cs601-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Baseline Wander Definition",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What causes **Baseline Wander** in receiver voltage thresholds when long strings of `1`s or `0`s travel over AC-coupled `NRZ-L` lines?",
+    "o": [
+      "Optical fiber dispersion",
+      "Receiver tracks a **moving average voltage reference**—long identical-voltage runs drift that threshold upward/downward, causing misread bits!",
+      "Fast Ethernet `4B/5B`",
+      "`TCP` sequence wrap"
+    ],
+    "a": 1,
+    "e": "Transformer/capacitor couplings block DC (`0 Hz`), causing long constant-voltage runs to sag toward 0V and skew threshold detection."
+  },
+  {
+    "id": "cs601-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bandpass Conversion Necessity",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "When transmitting computer bits across a bandpass wireless radio channel (`900 MHz` or `2.4 GHz`), why must we apply **Digital-to-Analog Modulation** (`ASK/FSK/PSK/QAM`)?",
+    "o": [
+      "Radio antennas transmit `0 Hz` DC effortlessly",
+      "Modulation removes need for protocols",
+      "Low-frequency baseband square pulses require giant antennas and collide across air—shifting bits onto **bandpass high-frequency carriers** matches channel spectrum & antenna physics!",
+      "Radio strictly transmits analog voice only"
+    ],
+    "a": 2,
+    "e": "Bandpass wireless/fiber channels only propagate frequencies inside their narrow allocated carrier band, not raw baseband pulses."
+  },
+  {
+    "id": "cs601-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "ASK Bandwidth & Vulnerability",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Why is simple **Binary Amplitude Shift Keying (`BASK`)** rarely chosen alone on noisy cellular/wireless channels?",
+    "o": [
+      "`BASK` needs infinite bandwidth",
+      "Phase shifts vary faster",
+      "`BASK` forbids `QAM`",
+      "Because lightning/noise spikes add directly onto **carrier amplitude**, making `0` vs `1` amplitude levels easy to corrupt!"
+    ],
+    "a": 3,
+    "e": "Amplitude fluctuations from fading and impulse noise affect ASK sharply compared to constant-amplitude FSK or PSK."
+  },
+  {
+    "id": "cs601-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "BFSK Bandwidth Formula",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "A **`BFSK`** channel sends `N = 2,000 bps` (`r = 1 -> S = 2,000 baud`) using shaping factor `d = 0` and carrier separation `2 * delta_f = 3,000 Hz`. Compute required Bandwidth `B = (1 + d) S + 2 * delta_f`:",
+    "o": [
+      "**`5,000 Hz`** (`2,000 + 3,000 = 5 kHz`)",
+      "`2,000 Hz`",
+      "`3,000 Hz`",
+      "`1,000 Hz`"
+    ],
+    "a": 0,
+    "e": "BFSK needs space for two separate ASK spectra around `f1` and `f2`: `B = (1+0)*2000 + 3000 = 5,000 Hz`."
+  },
+  {
+    "id": "cs601-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "QPSK Bits per Baud & Constellation",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "An encrypted link sends **`12,000 bps`** (`N = 12 kbps`) using **Quadrature Phase Shift Keying (`QPSK`, 4 phases)**. What exact **Baud Rate (`S`)** flows over the channel?",
+    "o": [
+      "`12,000 baud`",
+      "**`6,000 baud`** (`r = log_2(4) = 2 bits/baud` -> `S = 12,000 / 2 = 6,000 baud`)",
+      "`3,000 baud`",
+      "`24,000 baud`"
+    ],
+    "a": 1,
+    "e": "QPSK packs 2 bits (`00, 01, 10, 11`) per phase symbol (`90°` apart), cutting baud rate cleanly in half (`12k / 2 = 6k baud`)."
+  },
+  {
+    "id": "cs601-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "16-QAM Constellation Computation",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "A **`16-QAM`** modem runs at a symbol rate of **`3,000 baud`**. What net **Bit Rate (`N`)** does the link achieve?",
+    "o": [
+      "`3,000 bps`",
+      "`48,000 bps`",
+      "**`12,000 bps` (`12 kbps`)** (`r = log_2(16) = 4 bits/symbol` -> `N = S * r = 3,000 * 4`)",
+      "`6,000 bps`"
+    ],
+    "a": 2,
+    "e": "Each 16-QAM constellation point encodes `log_2(16) = 4` bits (`N = 3,000 * 4 = 12 kbps`)."
+  },
+  {
+    "id": "cs601-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Why QAM Beats Pure 16-PSK",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why does **`16-QAM`** outperform **`16-PSK`** against channel noise at the same `4 bits/baud` speed?",
+    "o": [
+      "`16-QAM` uses 16 cables simultaneously",
+      "`16-QAM` requires `DC` only",
+      "`16-PSK` loses phase information",
+      "`16-PSK` squeezes 16 points just `22.5°` apart on ONE circle, whereas **`16-QAM` spreads points across a 2D Amplitude + Phase grid** for wider spacing!"
+    ],
+    "a": 3,
+    "e": "Spreading constellation points across multiple amplitude rings keeps Euclidean distance larger between neighbors, slashing Bit Error Rate."
+  },
+  {
+    "id": "cs601-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "AM vs FM Radio Bandwidth",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Commercial **`AM`** radio stations broadcast voice/music of max `5 kHz` (`B_msg = 5 kHz`). Using `B_AM = 2 * B_msg`, what exact channel bandwidth does each AM station occupy?",
+    "o": [
+      "**`10 kHz`** (plus symmetric upper/lower sidebands = `2 * 5 kHz`)",
+      "`5 kHz`",
+      "`200 kHz` (FM width)",
+      "`2.5 kHz`"
+    ],
+    "a": 0,
+    "e": "Double-sideband Amplitude Modulation doubles baseband width (`B_AM = 2 * 5 kHz = 10 kHz`), whereas FM (`2(1+beta)B`, `beta≈4..5`) allocates `~200 kHz` per station."
+  },
+  {
+    "id": "cs601-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Analog FM Noise Immunity",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why does **`FM`** stereo sound crisp through electrical storms that fill **`AM`** broadcasts with harsh static crackle?",
+    "o": [
+      "`FM` uses digital bits",
+      "`FM` stores music in **instantaneous Frequency shifts (`beta`) at constant Amplitude**—receivers clip amplitude static spikes cleanly!",
+      "`AM` lacks a carrier wave",
+      "`FM` broadcasts at `0 Hz`"
+    ],
+    "a": 1,
+    "e": "Since lightning noise alters amplitude rather than frequency, FM limiters shave amplitude noise off without harming audio."
+  },
+  {
+    "id": "cs601-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "FDM Guard Bands Total Bandwidth",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Five `4 kHz` voice channels are combined using **Frequency-Division Multiplexing (`FDM`)** with **`1 kHz` Guard Bands** separating adjacent channels. What total minimum link bandwidth is needed?",
+    "o": [
+      "`20 kHz`",
+      "`25 kHz`",
+      "**`24 kHz`** (`5 * 4 kHz + 4 * 1 kHz = 20 + 4 = 24 kHz`; notice `(N - 1) = 4` interior guards!)",
+      "`29 kHz`"
+    ],
+    "a": 2,
+    "e": "Five channels sit next to `(5 - 1) = 4` separating Guard Bands: `(5 * 4) + (4 * 1) = 24 kHz`."
+  },
+  {
+    "id": "cs601-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "WDM Optical Multiplexing Principle",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Conceptualize **Wavelength-Division Multiplexing (`WDM`)** over single-mode fiber: essentially, `WDM` is identical to which other multiplexing method operating at light wavelengths?",
+    "o": [
+      "Statistical `TDM`",
+      "`Packet Switching`",
+      "`Carrier Sense MAC`",
+      "**`FDM` in the optical frequency/wavelength domain** (prisms merge distinct laser wavelengths cleanly onto one glass fiber!)"
+    ],
+    "a": 3,
+    "e": "WDM combines independent laser wavelengths (`lambda_1, lambda_2, ...`) optically through prisms/gratings just like radio bands in FDM."
+  },
+  {
+    "id": "cs601-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Synchronous TDM Framing Calculation",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Three `64 kbps` channels are character-multiplexed (`8 bits` per channel slot + `1` synchronization bit per frame) using **Synchronous `TDM`**. Compute the output trunk bit rate:",
+    "o": [
+      "**`200 kbps`** (`8,000 frames/s * (3*8 + 1 = 25 bits/frame) = 200,000 bps`)",
+      "`192 kbps`",
+      "`256 kbps`",
+      "`64 kbps`"
+    ],
+    "a": 0,
+    "e": "Each source delivers `64,000 / 8 = 8,000` bytes/sec -> `8,000 frames/s * 25 bits = 200 kbps`."
+  },
+  {
+    "id": "cs601-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Statistical TDM Efficiency Advantage",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Suppose `10` campus terminals transmit data only `20%` of the time. Why does **Statistical `TDM`** beat **Synchronous `TDM`** on trunk utilization?",
+    "o": [
+      "Statistical sends `0V` DC gaps",
+      "Statistical `TDM` allocates slots **on demand ONLY to active senders** (with address labels), eliminating wasted empty time slots!",
+      "Synchronous `TDM` uses fiber only",
+      "Statistical runs without headers"
+    ],
+    "a": 1,
+    "e": "Synchronous TDM reserves fixed empty slots for idle nodes; Statistical TDM packs active frames back-to-back dynamically."
+  },
+  {
+    "id": "cs601-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "FHSS vs DSSS Spread Spectrum",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Contrast the physical mechanism of **Frequency Hopping (`FHSS`)** vs **Direct Sequence (`DSSS`)** Spread Spectrum:",
+    "o": [
+      "`FHSS` sends optical pulses only",
+      "`DSSS` hops frequencies slowly",
+      "**`FHSS`** rapidly hops a narrow carrier across frequencies pseudorandomly (`Bluetooth`), whereas **`DSSS`** multiplies each bit by a fast wide **chip code** across wide spectrum (`GPS`/`CDMA`)!",
+      "Neither resists narrowband jamming"
+    ],
+    "a": 2,
+    "e": "Both spread narrow signals over broad bandwidth to thwart eavesdropping and jamming via distinct pseudorandom codes."
+  },
+  {
+    "id": "cs601-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Why Twisted Pair Cancels Crosstalk",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Why are the two copper wires inside **Unshielded Twisted Pair (`UTP` Cat6)** twisted tightly around each other instead of running straight parallel?",
+    "o": [
+      "Looks neat inside plugs",
+      "Forces optical reflection",
+      "Increases DC resistance intentionally",
+      "Twisting ensures both wires receive **equal alternating exposure to external noise**, so differential receivers **cancel common-mode interference (`EMI`)** cleanly!"
+    ],
+    "a": 3,
+    "e": "Balanced twisting exposes each conductor symmetrically to stray magnetic/radio fields so differential subtraction cancels noise."
+  },
+  {
+    "id": "cs601-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Optical Fiber Total Internal Reflection",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "For light pulses inside an **Optical Fiber** to bounce cleanly by **Total Internal Reflection**, how must the refractive index of the inner **Core** compare to the outer **Cladding**?",
+    "o": [
+      "**Core refractive index MUST be HIGHER than Cladding** (`n_core > n_cladding`), trapping light hitting above the critical angle!",
+      "Core index `<` Cladding index",
+      "Both must be identical",
+      "Cladding must be copper foil"
+    ],
+    "a": 0,
+    "e": "Light traveling from denser glass core (`n1`) toward less-dense cladding (`n2 < n1`) above the critical angle reflects 100% internally."
+  },
+  {
+    "id": "cs601-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Single-Mode vs Multimode Fiber",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why do transoceanic telecom links use narrow **`Single-Mode`** fiber (`9 um` core, laser) rather than wider **`Multimode`** (`50/62.5 um` LED)?",
+    "o": [
+      "Multimode costs more per mile",
+      "**Single-Mode eliminates Modal Dispersion** (all light travels straight along ONE axial path), reaching **100+ km** without pulse smearing!",
+      "Single-Mode sends DC voltage",
+      "Multimode blocks infrared"
+    ],
+    "a": 1,
+    "e": "In Multimode step-index fiber, steeper zig-zag rays arrive late (modal dispersion), blurring bits over long distances."
+  },
+  {
+    "id": "cs601-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Unguided Radio vs Microwave vs Infrared",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which unguided wireless band is **omnidirectional** (penetrates walls for FM/AM/Wi-Fi), vs **unidirectional Line-of-Sight** dishes (`1–300 GHz`), vs **wall-blocked short range** (`300 GHz–400 THz`)?",
+    "o": [
+      "Infrared -> Radio -> Microwave",
+      "Microwave -> Infrared -> Radio",
+      "**Radio Waves** (omnidirectional), **Microwaves** (line-of-sight parabolic towers/satellites), **Infrared** (cannot penetrate walls—TV remotes)!",
+      "Optical Fiber -> Coax -> Radio"
+    ],
+    "a": 2,
+    "e": "Radio penetrates buildings omnidirectionally; Microwaves require line-of-sight alignment; Infrared stays safely inside one room."
+  },
+  {
+    "id": "cs601-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Circuit Switching Three Phases",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "List the strict three operational phases of a **Circuit-Switched** network (like classic PSTN voice calls):",
+    "o": [
+      "Checksum -> ACK -> NAK",
+      "Sampling -> Quantizing -> Encoding",
+      "Flood -> Route -> Cache",
+      "**1) Connection Setup (reserve dedicated path)** -> **2) Data Transfer** -> **3) Teardown (release switches)**"
+    ],
+    "a": 3,
+    "e": "Circuit switching pays an initial setup delay to lock exclusive physical switch resources before bytes flow."
+  },
+  {
+    "id": "cs601-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Datagram vs Virtual-Circuit Packet Switching",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Contrast **Datagram** Packet Switching (IP Internet) vs **Virtual-Circuit (`VC`)** Packet Switching (`ATM`/MPLS):",
+    "o": [
+      "**Datagram** routes every packet independently (packets can arrive out-of-order with zero setup), whereas **Virtual-Circuit** uses a Setup phase + short **`VCI` labels** keeping all packets on one ordered path!",
+      "Both reserve dedicated physical wires",
+      "Datagram always stays in-order",
+      "Virtual-Circuit has no labels"
+    ],
+    "a": 0,
+    "e": "Virtual-Circuit combines packet statistical sharing with Setup + single ordered path guarantees (`VCI` tables)."
+  },
+  {
+    "id": "cs601-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Coaxial Shielding Frequency Advantage",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Compared to unshielded `UTP` voice cable, why did cable TV and legacy `10Base2` Ethernet choose **Coaxial Cable**?",
+    "o": [
+      "Lighter and cheaper than UTP",
+      "Concentric outer braided **metallic shield + insulating sleeve** supports higher carrier frequencies and far better noise immunity than plain UTP!",
+      "Uses laser pulses internally",
+      "Eliminates Repeaters forever"
+    ],
+    "a": 1,
+    "e": "Coaxial wraps a solid central conductor inside concentric insulation, braided mesh shield, and outer jacket for MHz RF carriers."
+  },
+  {
+    "id": "cs601-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Phase Modulation Analog PM vs FM",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Why can analog **Phase Modulation (`PM`)** be implemented simply as a slightly modified **`FM`** modulator (and vice versa)?",
+    "o": [
+      "Phase is unrelated to frequency",
+      "Both vary signal amplitude linearly",
+      "Instantaneous frequency is the **time derivative (rate of change) of phase**—so `PM` uses the derivative of the message signal inside an `FM` modulator!",
+      "Both transmit baseband DC"
+    ],
+    "a": 2,
+    "e": "Because frequency equals `d(phase)/dt`, FM and PM belong to the unified Angle Modulation family."
+  },
+  {
+    "id": "cs601-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Pulse Stuffing in Sync TDM",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When multiplexing asynchronous inputs whose bit rates run slightly slower/faster than nominal inside **Synchronous `TDM`**, what technique pads extra dummy bits cleanly?",
+    "o": [
+      "`4B/5B` compression",
+      "`CRC` division",
+      "Statistical labeling",
+      "**Pulse Stuffing (Bit Stuffing/Justification)** adding extra filler bits flagged in overhead so all inputs lock neatly to one master clock!"
+    ],
+    "a": 3,
+    "e": "Multilevel/multi-rate inputs synchronize onto one TDM frame via Pulse Stuffing (matching speeds to a slightly faster common rate)."
+  },
+  {
+    "id": "cs601-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Carrier Frequency Rule for QAM/PSK",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "When designing a modulated radio channel (`ASK`/`PSK`/`QAM`), where does the **Carrier Frequency (`f_c`)** sit relative to the occupied passband?",
+    "o": [
+      "**Centered cleanly inside the available channel passband** (`f_c - B/2` to `f_c + B/2`)!",
+      "Always at `0 Hz`",
+      "Strictly above `10 * B_max` outside channel",
+      "At the Guard Band only"
+    ],
+    "a": 0,
+    "e": "Double-sideband modulated signals center symmetrically around `f_c` (`f_c ± B/2`)."
+  },
+  {
+    "id": "cs601-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Circuit Switch Waste During Silence",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why is **Circuit Switching** inefficient for bursty web browsing (clicking a link, reading for 45 seconds, clicking again)?",
+    "o": [
+      "Web pages need `AM` radio",
+      "Circuit switching keeps dedicated trunk bandwidth **locked and idle 95% of the time** during reading pauses, whereas Packet Switching shares trunks smoothly!",
+      "Circuit switching drops bytes randomly",
+      "Packets take zero bandwidth"
+    ],
+    "a": 1,
+    "e": "Reserve-based circuits waste capacity whenever users pause, making statistical Packet Switching ideal for bursty data."
+  },
+  {
+    "id": "cs601-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Crossbar vs Multistage Space Switches",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "A single-stage `100 x 100` full Crossbar switch needs `10,000` (`N^2`) crosspoints. How do **Multistage (`Clos`) Space-Division Switches** slash crosspoint hardware cost?",
+    "o": [
+      "Replace wires with `Wi-Fi`",
+      "Drop 90 inputs completely",
+      "Split switching across **multiple smaller cascaded intermediate stages**, drastically reducing total crosspoints (with minor blocking risk)!",
+      "Run at `1 bps`"
+    ],
+    "a": 2,
+    "e": "Cascaded three-stage Clos switches reduce `N^2` crosspoints quadratically toward `O(N^(1.5))`, balancing cost against blocking."
+  },
+  {
+    "id": "cs601-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Packet Delivery Mode",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "When Host A wants the 48-bit `MAC` address for LAN IP `192.168.1.50` using Address Resolution Protocol (`ARP`), how are the Request and Reply frames sent?",
+    "o": [
+      "Both Request and Reply are Broadcast",
+      "Routed over `BGP` to Google DNS",
+      "Request is Unicast; Reply is Broadcast",
+      "**`ARP` Request is Broadcast (`FF:FF:FF:FF:FF:FF`)** across the LAN; **`ARP` Reply is Unicast** back directly to Host A!"
+    ],
+    "a": 3,
+    "e": "Host A broadcasts because it does not yet know target MAC; the target already sees A’s MAC inside the Request and replies directly via Unicast."
+  },
+  {
+    "id": "cs601-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Local Subnet Scope",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "You open `https://vu.edu.pk` (external server IP across the Internet). Which IP address does your laptop query inside its local `ARP` Request?",
+    "o": [
+      "Your local **Default Gateway Router’s IP** (because `ARP` operates strictly inside one Layer-2 LAN subnet!)",
+      "The remote server’s public IP in Islamabad",
+      "`127.0.0.1` loopback",
+      "DNS root server IP"
+    ],
+    "a": 0,
+    "e": "Routers block Layer-2 broadcasts; to reach off-subnet servers, hosts ARP for their Default Gateway’s next-hop MAC."
+  },
+  {
+    "id": "cs601-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Burst Error Length Rule",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "Transmitted frame `1011001101` arrives as `1001010101` (bits at index `2, 5, 6` differ from left `0..9`, wait: first error at index 2, last error at index 6). What is the **Burst Error Length**?",
+    "o": [
+      "`3` bits",
+      "**`5` bits** (measured cleanly from the **first corrupted bit to the last corrupted bit inclusive**: `6 - 2 + 1 = 5`, including unchanged bits inside!)",
+      "`2` bits",
+      "`10` bits"
+    ],
+    "a": 1,
+    "e": "Burst length spans from first flipped bit through last flipped bit inclusive (`indices 2, 3, 4, 5, 6 -> 5 bits`)."
+  },
+  {
+    "id": "cs601-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Hamming Distance Computation",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Compute the exact **Hamming Distance `d(x, y)`** between two 7-bit codewords `x = 1010110` and `y = 1110011`:",
+    "o": [
+      "`2`",
+      "`4`",
+      "**`3`** (`XOR` yields `0100101`, which has `3` ones at differing bit positions!)",
+      "`1`"
+    ],
+    "a": 2,
+    "e": "Hamming distance equals the count of `1`s in `x XOR y` (`1010110 ^ 1110011 = 0100101` -> weight = 3)."
+  },
+  {
+    "id": "cs601-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Hamming Error Detection Bound",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "A block code design guarantees Minimum Hamming Distance **`d_min = 6`**. How many simultaneous bit errors **`s`** can it GUARANTEE detecting?",
+    "o": [
+      "`6` errors",
+      "`3` errors",
+      "`2` errors",
+      "**Up to `5` errors** (`d_min >= s + 1` -> `s_max = d_min - 1 = 5`)"
+    ],
+    "a": 3,
+    "e": "To prevent `s` bit flips from transforming one valid codeword into another valid codeword, require `d_min >= s + 1` (`s = 5`)."
+  },
+  {
+    "id": "cs601-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Hamming Error Correction Bound",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "With Minimum Hamming Distance **`d_min = 7`**, up to how many arbitrary single-bit errors **`t`** can a receiver unambiguously **CORRECT**?",
+    "o": [
+      "**Up to `3` errors** (`d_min >= 2t + 1` -> `2(3) + 1 = 7` -> `t = 3`)",
+      "`6` errors",
+      "`4` errors",
+      "`1` error"
+    ],
+    "a": 0,
+    "e": "Every valid codeword needs disjoint correction spheres of radius `t`, demanding `d_min >= 2t + 1` (`t = floor((7-1)/2) = 3`)."
+  },
+  {
+    "id": "cs601-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Simple Parity Blind Spot",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Append an Even Parity bit to `1011001` (`4` ones -> parity `0` -> `10110010`). If noise flips BOTH bit 1 and bit 2 simultaneously, what happens at the receiver?",
+    "o": [
+      "Detects 2 errors immediately",
+      "**Passes silently as VALID** because flipping an **even number** of bits leaves overall 1-count parity unchanged!",
+      "Corrects bit 1 automatically",
+      "Triggers `CRC` alarm"
+    ],
+    "a": 1,
+    "e": "Simple parity (`d_min = 2`) detects ALL odd-count errors (`1, 3, 5...`) and misses ALL even-count bit flips (`2, 4, 6...`)."
+  },
+  {
+    "id": "cs601-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Hamming Check Bits Formula",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "How many minimum Hamming redundant check bits **`r`** are required to single-bit-error-correct a **`m = 8`-bit** data byte (`2^r >= m + r + 1`)?",
+    "o": [
+      "`3` bits (`2^3 = 8 < 12`)",
+      "`5` check bits",
+      "**`4` check bits** (`2^4 = 16 >= 8 + 4 + 1 = 13` cleanly!)",
+      "`2` check bits"
+    ],
+    "a": 2,
+    "e": "Test `r=3`: `8 < 8+3+1=12` (fails). Test `r=4`: `16 >= 8+4+1=13` (succeeds, giving `(12, 8)` Hamming code!)."
+  },
+  {
+    "id": "cs601-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "CRC Polynomial Degree Zero-Padding",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Before performing **Cyclic Redundancy Check (`CRC`)** modulo-2 division using generator polynomial **`G(x) = x^4 + x + 1`** (`10011`), how many `0` bits append to the dataword?",
+    "o": [
+      "`5` zeros (divisor length)",
+      "`1` zero",
+      "`3` zeros",
+      "**`4` zeros** (highest polynomial degree `r = 4`, equal to `len(divisor) - 1`)"
+    ],
+    "a": 3,
+    "e": "Always append `deg(G) = len(10011) - 1 = 4` trailing zeros before computing the 4-bit CRC remainder."
+  },
+  {
+    "id": "cs601-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "CRC Encoding Arithmetic Trace",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Compute the exact **3-bit `CRC` remainder** for dataword **`1001`** divided by **`1011`** (append 3 zeros -> `1001000`):",
+    "o": [
+      "**`110`** (`1001^1011=0010`; drop `00` -> `1000^1011=0011`? Wait verify: `1001000`: bits 0-3 `1001^1011=0010`, bring bits 4(`0`),5(`0`),6(`0`) -> `1000^1011=011` -> Wait trace carefully: `0010` + `0` = `0100` (msb 0), + `0` = `1000` -> `1000^1011=0011` -> bring final `0` -> `0110` -> **`110`**!)",
+      "`101`",
+      "`001`",
+      "`000`"
+    ],
+    "a": 0,
+    "e": "Trace `1001000 / 1011`: step 1 `1001^1011 = 0010`; bring `0,0` -> `1000^1011 = 0011`; bring last `0` -> 3-bit remainder = `110` (`1001110`)."
+  },
+  {
+    "id": "cs601-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "CRC Syndrome Verification",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "At the receiver, the received `CRC` codeword (`Data + Remainder`) is divided again by `G(x)`. When does the receiver accept the frame as error-free?",
+    "o": [
+      "When Syndrome equals `1111`",
+      "When the division remainder (**Syndrome**) equals **all zeros (`000...0`)**!",
+      "When Syndrome equals the divisor",
+      "When Syndrome is odd"
+    ],
+    "a": 1,
+    "e": "Since `(Data*2^r) XOR Rem` is an exact modulo-2 multiple of `G(x)`, uncorrupted reception divides with zero remainder."
+  },
+  {
+    "id": "cs601-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "CRC Error Detection Guarantee Criteria",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "To guarantee catching EVERY **burst error up to `r` bits** AND every **2-bit error** (within span), what property must `CRC` polynomial `G(x)` satisfy?",
+    "o": [
+      "Must equal `x^r` only",
+      "Must have an odd number of 1s only",
+      "Must have **non-zero `x^0` (`+ 1`)** term AND at least two terms (and not divide `x^k + 1` over frame length), plus **`(x + 1)`** factor catches all odd errors!",
+      "Must be degree 1"
+    ],
+    "a": 2,
+    "e": "Having `x^0 = 1` prevents `G(x)` from dividing `x^i * B(x)` for bursts of length `<= r`!"
+  },
+  {
+    "id": "cs601-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "1s Complement Checksum Calculation",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Compute a **4-bit 1’s-Complement Checksum** over two words: `1011` (`11`) and `1100` (`12`) using end-around carry:",
+    "o": [
+      "`0111`",
+      "`1111`",
+      "`1000`",
+      "**`0111`? Wait: `1011 + 1100 = 10111` -> wrap carry `1` (`0111 + 1 = 1000`), then invert bits -> `0111`**!"
+    ],
+    "a": 3,
+    "e": "Sum `11 + 12 = 23 = 16 + 7 -> 0111 + wrap 1 = 1000 (8)`; 1’s-complement flips `1000` cleanly to **`0111`**!"
+  },
+  {
+    "id": "cs601-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "HDLC Bit Stuffing Flag Prevention",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "Perform **Bit Stuffing** (insert `0` after every five consecutive `1`s) on payload bits `011111110111110`:",
+    "o": [
+      "**`01111101101111100`** (insert `0` after the first five `1`s -> `011111[0]110`, and after the second five `1`s -> `11111[0]0`!)",
+      "`011111101111100`",
+      "`0111110111110`",
+      "`011111110111110`"
+    ],
+    "a": 0,
+    "e": "HDLC stuffs `0` immediately after EVERY run of five `1`s in data, even if the next user bit was already `0`, so unstuffing stays deterministic."
+  },
+  {
+    "id": "cs601-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "PPP Byte Stuffing (ESC)",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "In byte-oriented **Point-to-Point Protocol (`PPP`)** using `FLAG` (`0x7E`) and `ESC` (`0x7D`), what does the sender insert if the raw user payload contains `ESC` followed by `FLAG`?",
+    "o": [
+      "Deletes both bytes",
+      "Inserts **`ESC` BEFORE every data `ESC` and `FLAG`** (`ESC ESC ESC FLAG`)!",
+      "Switches to Bit Stuffing",
+      "Adds `CRC` in front"
+    ],
+    "a": 1,
+    "e": "Every literal `FLAG` or `ESC` byte inside payload must be escaped with an extra `ESC` prefix so receivers strip only the injected escape."
+  },
+  {
+    "id": "cs601-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stop-and-Wait ARQ Utilization Bottleneck",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "A **`1 Mbps`** link with **`20 ms`** one-way propagation delay sends `1,000-bit` frames (`T_frame = 1 ms`) via **Stop-and-Wait `ARQ`**. Compute exact Link Utilization `U = T_frame / (T_frame + 2 * T_prop)`:",
+    "o": [
+      "`50%`",
+      "`97.5%`",
+      "**`~2.44%`** (`1 ms / (1 ms + 40 ms) = 1 / 41 ≈ 2.44%` — huge pipeline waste!)",
+      "`10%`"
+    ],
+    "a": 2,
+    "e": "Waiting `40 ms` round-trip after every `1 ms` burst leaves the fiber empty 97.5% of the time—motivating sliding-window ARQ!"
+  },
+  {
+    "id": "cs601-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Go-Back-N Window Size Limit",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "Using **`m = 3`** sequence number bits (`0..7`), what is the strict maximum **Sender** and **Receiver** window size under **Go-Back-N `ARQ`**?",
+    "o": [
+      "`W_s = 8, W_r = 1`",
+      "`W_s = 7, W_r = 7`",
+      "`W_s = 4, W_r = 4`",
+      "**`W_s = 7` (`2^3 - 1`), `W_r = 1`** (Receiver accepts strictly in-order; `W_s = 8` causes ACK wrap ambiguity!)"
+    ],
+    "a": 3,
+    "e": "Go-Back-N caps sender window at `2^m - 1 = 7` so `ACK 0` (waiting next) never collides ambiguously with `ACK 0` (all 8 lost)."
+  },
+  {
+    "id": "cs601-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Go-Back-N Out-of-Order Frame Handling",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Sender sends Frames `0, 1, 2, 3` via **Go-Back-N**. Frame `1` vanishes in noise while `2` and `3` arrive cleanly. What does the Go-Back-N Receiver do with `2` and `3`?",
+    "o": [
+      "**Discards BOTH `2` and `3`** (`W_r = 1` keeps no out-of-order buffer!), forcing sender to retransmit **`1, 2, and 3`**!",
+      "Buffers `2` and `3` cleanly",
+      "Delivers `2` and `3` immediately to IP",
+      "Sends `NAK 2`"
+    ],
+    "a": 0,
+    "e": "Go-Back-N keeps receiver simplicity (`W_r = 1`) at the cost of re-sending `1` plus all trailing frames when loss happens."
+  },
+  {
+    "id": "cs601-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Selective Repeat Window Size Limit",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Using **`m = 5`** sequence number bits (`0..31`), what is the strict maximum window size (`W_s = W_r`) in **Selective Repeat `ARQ`**?",
+    "o": [
+      "`31` frames",
+      "**`16` frames (`2^(m-1) = 2^4 = 16`)**",
+      "`32` frames",
+      "`8` frames"
+    ],
+    "a": 1,
+    "e": "Selective Repeat buffers out-of-order slots, requiring Sender and Receiver windows `<= 2^(m-1)` (half the sequence space) to avoid wrap overlap."
+  },
+  {
+    "id": "cs601-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Selective Repeat Recovery Efficiency",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "In the same loss (`0` OK, `1` lost, `2, 3` arrive cleanly) under **Selective Repeat `ARQ`**, what does the Receiver buffer and what does the Sender retransmit?",
+    "o": [
+      "Discards `2, 3` and resends `1, 2, 3`",
+      "Resends all `0..3`",
+      "**Buffers `2` and `3`** in order window, sends **`NAK 1`**, and Sender retransmits **ONLY Frame `1`**!",
+      "Closes link permanently"
+    ],
+    "a": 2,
+    "e": "Selective Repeat minimizes wasted retransmissions on noisy/high-BDP trunks by buffering `2, 3` and fetching solely Frame `1`."
+  },
+  {
+    "id": "cs601-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Piggybacking Control Efficiency",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In bidirectional Data Link traffic (`Host A <-> Host B`), what does **Piggybacking** accomplish?",
+    "o": [
+      "Compresses frames via `CRC`",
+      "Doubles `TDM` slots",
+      "Runs `2` Ethernet switches in series",
+      "Embeds `ACK` confirmation fields directly inside **outgoing reverse data frame headers** instead of wasting separate mini ACK frames!"
+    ],
+    "a": 3,
+    "e": "Piggybacking saves framing overhead and channel access delays whenever both directions carry steady data."
+  },
+  {
+    "id": "cs601-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "HDLC U-Frames / I-Frames / S-Frames",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Identify the three frame categories defined inside **`HDLC`** (**High-Level Data Link Control**):",
+    "o": [
+      "**I-Frames** (Information payload + seq), **S-Frames** (Supervisory `RR/REJ` ACK/flow), and **U-Frames** (Unnumbered link setup/teardown)!",
+      "`TCP`, `UDP`, `ARP`",
+      "`NRZ`, `AMI`, `PCM`",
+      "`BSS`, `ESS`, `FTTC`"
+    ],
+    "a": 0,
+    "e": "HDLC distinguishes payload I-frames, error/flow Supervisory S-frames, and link-management Unnumbered U-frames by Control field prefix bits."
+  },
+  {
+    "id": "cs601-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stop-and-Wait 1-Bit Sequence Purpose",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why does even simple **Stop-and-Wait `ARQ`** still need a **`1-bit` sequence number (`0, 1, 0, 1`)** inside frame headers?",
+    "o": [
+      "To support 8 frames in flight",
+      "To stop the Receiver from delivering a **duplicate copy** when an `ACK` gets lost and Sender retransmits Frame `0`!",
+      "For `B8ZS` scrambling",
+      "To compute `Hamming` parity"
+    ],
+    "a": 1,
+    "e": "If Frame 0’s ACK drops, Sender resends Frame 0; without alternating 0/1 IDs, Receiver would accept Frame 0 twice as brand-new data!"
+  },
+  {
+    "id": "cs601-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Flow Control vs Error Control Distinction",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Separate Data-Link **Flow Control** from **Error Control**:",
+    "o": [
+      "Identical terms",
+      "Flow Control uses `CRC`; Error Control uses `Stop-Wait` only",
+      "**Flow Control** regulates **transmission pace** so a fast sender never overflows a slow receiver’s buffer; **Error Control** detects/retransmits **corrupted or lost frames**!",
+      "Both occur strictly at Physical Layer"
+    ],
+    "a": 2,
+    "e": "Even on an error-free wire, Flow Control prevents buffer overflow; Error Control handles corrupted/missing frames via CRC + ARQ."
+  },
+  {
+    "id": "cs601-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Cumulative ACK Behavior",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In Go-Back-N, Frame `0`’s `ACK 1` gets lost in flight, yet Frame `1` arrives and Receiver sends `ACK 2`. Why does `ACK 2` recover seamlessly without resending Frame `0`?",
+    "o": [
+      "`ACK 2` triggers `CRC` correction",
+      "`Selective Repeat` buffers `0`",
+      "Sender ignores `ACK`s completely",
+      "Go-Back-N uses **Cumulative Acknowledgments**: `ACK 2` proves the receiver cleanly received **everything up through Frame `1`**!"
+    ],
+    "a": 3,
+    "e": "Cumulative `ACK k` means \"expecting frame `k` next—all frames `< k` already arrived intact.\""
+  },
+  {
+    "id": "cs601-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Pure vs Slotted ALOHA Efficiency",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Compare exact theoretical maximum channel throughput (`S_max`) of **Pure `ALOHA`** vs **Slotted `ALOHA`**:",
+    "o": [
+      "**`18.4%`** (`G = 0.5`, vulnerable `2*T_fr`) vs **`36.8%`** (`G = 1.0`, synchronized `T_fr` window)!",
+      "`50%` vs `100%`",
+      "`10%` vs `90%`",
+      "`36.8%` vs `18.4%`"
+    ],
+    "a": 0,
+    "e": "Forcing frames to start strictly at slot boundaries cuts the collision window in half (`2*T_fr -> T_fr`), doubling throughput from `1/(2e) = 18.4%` to `1/e = 36.8%`."
+  },
+  {
+    "id": "cs601-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSMA Persistence Flavors",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Under **`1`-Persistent `CSMA`**, what happens the instant two stations waiting on a busy bus hear the medium turn idle?",
+    "o": [
+      "Both wait random `1–10` seconds cleanly",
+      "**Both transmit immediately (`probability = 1`), causing an instant collision!** (`Non-persistent` backs off randomly; `p-persistent` transmits with probability `p`)",
+      "Token passes clockwise",
+      "Base station polls them one by one"
+    ],
+    "a": 1,
+    "e": "1-persistent minimizes idle waste for 1 waiter yet collides when 2+ nodes wait simultaneously; p-persistent and non-persistent trade delay for collision reduction."
+  },
+  {
+    "id": "cs601-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSMA/CD Minimum Frame Math",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "A **`10 Mbps`** coaxial `CSMA/CD` bus has worst-case one-way propagation delay `T_prop = 25.6 microseconds`. Compute the exact **Minimum Frame Size (`BW * 2 * T_prop`)**:",
+    "o": [
+      "`256 bits` (`32 bytes`)",
+      "`1,500 bytes`",
+      "**`512 bits` (`64 bytes`)** (`10 * 10^6 bps * 51.2 * 10^-6 s = 512 bits`)!",
+      "`64 bits`"
+    ],
+    "a": 2,
+    "e": "Classic IEEE 802.3 10 Mbps Ethernet sets the 64-byte (`512-bit`) minimum frame specifically to cover worst-case `2 * 25.6 us = 51.2 us` round-trip collision detection!"
+  },
+  {
+    "id": "cs601-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSMA/CD Binary Exponential Backoff",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "In Ethernet `CSMA/CD`, after a station experiences **`c = 3`** consecutive collisions on the same frame, from what integer range `{0 .. 2^k - 1}` does **Binary Exponential Backoff** draw random slots `R`?",
+    "o": [
+      "`{0, 1, 2}`",
+      "Always waits `3` fixed slots",
+      "`{0 .. 15}`",
+      "**`{0, 1, 2, 3, 4, 5, 6, 7}`** (`2^3 - 1 = 7`, capping exponent `k = min(c, 10)`)"
+    ],
+    "a": 3,
+    "e": "Each collision doubles the random backoff pool up to `2^10 - 1 = 1023`, easing congestion quickly."
+  },
+  {
+    "id": "cs601-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "CSMA/CA Hidden Terminal & RTS/CTS/NAV",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Stations `A` and `C` cannot hear each other’s radio waves (**Hidden Terminal Problem**), yet both reach Access Point `B`. How does **Wi-Fi `CSMA/CA`** prevent `A` and `C` from colliding at `B`?",
+    "o": [
+      "`A` sends **`RTS`** to `B`; `B` broadcasts **`CTS`**, forcing hidden `C` to read Duration and freeze its **`NAV`** virtual timer quietly!",
+      "Runs wired Jam tones",
+      "`B` turns off `ACK`s",
+      "Uses Token Ring"
+    ],
+    "a": 0,
+    "e": "Because every station near receiver `B` hears `B`’s `CTS`, Hidden Terminals set their Network Allocation Vector (`NAV`) countdown cleanly."
+  },
+  {
+    "id": "cs601-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Controlled Access (Reservation, Polling, Token)",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Unlike Random Contention (`ALOHA/CSMA`), why do **Controlled Access** schemes (**Reservation**, **Polling**, **Token Passing**) yield near-`0%` collisions under heavy load?",
+    "o": [
+      "They double frequency spectrum infinitely",
+      "Stations transmit **ONLY after earning explicit permission** (slot reservation, Primary `Poll`, or holding the unique circulating **Token**)!",
+      "They use `UDP` instead of `TCP`",
+      "They discard lost packets silently"
+    ],
+    "a": 1,
+    "e": "Controlled access eliminates simultaneous random starts, preventing collision collapse at 90%+ load."
+  },
+  {
+    "id": "cs601-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "CDMA Orthogonal Chip Decoding",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "In 4-chip **`CDMA`**, Station 1 uses `c1 = [+1, +1, +1, +1]` and Station 2 uses `c2 = [+1, -1, +1, -1]`. Received composite sum is **`S = [+2, 0, +2, 0]`**. Decode Station 1’s and Station 2’s transmitted bits (`sum(S * c_k) / 4`):",
+    "o": [
+      "`S1 = 0`, `S2 = 1`",
+      "`S1 = 1`, `S2 = silent`",
+      "**`S1 = 1`** (`(2+0+2+0)/4 = +1 -> bit 1`), **`S2 = 1`** (`(2-0+2-0)/4 = +1 -> bit 1`)!",
+      "`S1 = 0`, `S2 = 0`"
+    ],
+    "a": 2,
+    "e": "Check inner products: `[+1,+1,+1,+1] + [+1,-1,+1,-1] = [+2,0,+2,0]`, so both stations sent `+1` (binary `1`) cleanly at the exact same instant!"
+  },
+  {
+    "id": "cs601-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "MAC vs LLC Sublayers (IEEE 802)",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Why did the `IEEE 802` committee split OSI Layer 2 (Data-Link) into upper **`LLC`** (**Logical Link Control**) and lower **`MAC`** (**Media Access Control**)?",
+    "o": [
+      "To eliminate `IP` addresses",
+      "`LLC` modulates FM radio",
+      "`MAC` runs in Transport Layer",
+      "**`LLC`** handles shared framing/flow uniformly above ALL LANs, while **`MAC`** encapsulates hardware-specific contention (`Ethernet 802.3` vs `Wi-Fi 802.11`)!"
+    ],
+    "a": 3,
+    "e": "Separating LLC (common L3 interface) from MAC (medium-specific CSMA/CD vs CSMA/CA) keeps upper protocols uniform."
+  },
+  {
+    "id": "cs601-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Full-Duplex Switched Ethernet No-Collision",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why does modern **Full-Duplex Switched Ethernet** (`100 Mbps`, `1 Gbps`, `10 Gbps`) disable `CSMA/CD` contention completely?",
+    "o": [
+      "Every host gets a **dedicated point-to-point two-way link to the Switch buffer** (`TX` & `RX` separated)—making collisions physically impossible!",
+      "Because Gigabit switches run `ALOHA`",
+      "Because `UTP` cancels `TCP`",
+      "Because frames exceed 100 MB"
+    ],
+    "a": 0,
+    "e": "Replacing shared hubs/coax with buffered Full-Duplex Switch ports isolates each wire into a collision-free dedicated link."
+  },
+  {
+    "id": "cs601-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Ethernet 6-Byte MAC & Multicast LSB Rule",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "How large is a standard IEEE `802.3` Ethernet **`MAC` address**, and what does the Least Significant Bit (`LSB`) of the first transmitted byte (`0x01` vs `0x00`) signal?",
+    "o": [
+      "`32 bits` (`4` bytes); `LSB = 1` means IPv6",
+      "**`48 bits` (`6` bytes / 12 hex digits)**; `I/G` LSB **`0` = Unicast**, **`1` = Multicast/Broadcast**!",
+      "`128 bits`; `LSB = 1` means Router",
+      "`64 bits`; always Broadcast"
+    ],
+    "a": 1,
+    "e": "IEEE 802 MAC uses 48 bits (`XX:XX:XX:YY:YY:YY`); setting the low bit of the first octet flags Group/Multicast (`FF:FF:FF:FF:FF:FF` is Broadcast)."
+  },
+  {
+    "id": "cs601-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Spanning Tree Protocol (STP) Loop Prevention",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Connecting redundant switches in a physical triangle adds fault tolerance, yet breaks Ethernet immediately with infinite **Broadcast Storms** unless **`STP`** (**Spanning Tree Protocol**) runs. How does `STP` fix it?",
+    "o": [
+      "Assigns `IP` addresses to switches",
+      "Converts Ethernet to `ATM`",
+      "Elects a Root Bridge and **logically blocks redundant loop ports** to form a loop-free tree—auto-unblocking backups only if a primary cable fails!",
+      "Halves frame size to 32 bytes"
+    ],
+    "a": 2,
+    "e": "STP (IEEE 802.1D) eliminates active Layer-2 forwarding loops dynamically while retaining hot-standby cable redundancy."
+  },
+  {
+    "id": "cs601-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "SONET Frame Rate & STS-1 Speed",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "In **`SONET`** (**Synchronous Optical Network**), every `STS-1` frame holds `810 bytes` (`9 rows x 90 columns`) at exactly **`8,000 frames/second`**. Compute **`STS-1`** (`OC-1`) and **`STS-3`** (`OC-3`) bit rates:",
+    "o": [
+      "`10 Mbps` and `30 Mbps`",
+      "`64 kbps` and `192 kbps`",
+      "`100 Mbps` and `300 Mbps`",
+      "**`51.84 Mbps`** (`STS-1`) and **`155.52 Mbps`** (`STS-3 = 3 * 51.84`)!"
+    ],
+    "a": 3,
+    "e": "`9 * 90 bytes * 8 bits * 8,000/s = 51.84 Mbps`; every `STS-n` scales linearly (`STS-3 = 155.52 Mbps`, `STS-12 = 622.08 Mbps`)."
+  },
+  {
+    "id": "cs601-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "SONET Frame Duration Fixed 125 us",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Notice `1 / 8,000 seconds = 125 microseconds`. Regardless of whether you inspect `STS-1` (`51.84 Mbps`) or `STS-48` (`2.488 Gbps`), how many frames/second does `SONET` transmit?",
+    "o": [
+      "**Always strictly `8,000 frames/sec` (`125 us` per frame)**—matching `8 kHz` voice sampling cleanly; higher `STS-n` widens each frame `n` times!",
+      "Increases linearly with `n`",
+      "Drops to `1,000 frames/s`",
+      "Varies dynamically like Stat TDM"
+    ],
+    "a": 0,
+    "e": "Locking frame cadence at `8,000 Hz` lets SONET drop/insert `64 kbps` digital voice channels cleanly without clock buffering."
+  },
+  {
+    "id": "cs601-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "ATM 53-Byte Cell Split",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "Asynchronous Transfer Mode (**`ATM`**) splits variable traffic into uniform fixed **Cells**. State the exact `ATM` cell size and its Header vs Payload split:",
+    "o": [
+      "`64 bytes` (`14B header + 50B payload`)",
+      "**`53 bytes` total (`5-byte header + 48-byte payload`)**",
+      "`1500 bytes` (`20B header + 1480B payload`)",
+      "`48 bytes` (`8B header + 40B payload`)"
+    ],
+    "a": 1,
+    "e": "ATM compromised between US (64B) and Europe (32B) proposals onto fixed `53-byte` cells (`5B VPI/VCI header + 48B payload`) ensuring smooth low-jitter QoS."
+  },
+  {
+    "id": "cs601-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "ATM Cell Overhead Percentage",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Compute the exact header overhead percentage of an **`ATM` 53-byte cell** (`5` bytes header out of `53` bytes total):",
+    "o": [
+      "`5.0%`",
+      "`48.0%`",
+      "**`~9.43%`** (`5 / 53 ≈ 9.43%`, leaving `48/53 ≈ 90.57%` payload!)",
+      "`15.0%`"
+    ],
+    "a": 2,
+    "e": "`5 / 53 = 0.0943 = 9.43%` cell tax—paid in exchange for hardware-speed virtual-circuit switching with tiny delay jitter."
+  },
+  {
+    "id": "cs601-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "IEEE 802.11 BSS vs ESS Architecture",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Distinguish **Basic Service Set (`BSS`)** from **Extended Service Set (`ESS`)** in **IEEE `802.11` Wireless LAN (`WLAN`)**:",
+    "o": [
+      "`BSS` uses fiber; `ESS` uses coax",
+      "`BSS` is strictly cellular `5G`",
+      "`ESS` lacks Access Points",
+      "**`BSS`** is ONE Access Point (`AP`) cell (or Ad-Hoc peer group); **`ESS`** connects **two or more `BSS` cells** over a wired/wireless Distribution System for seamless roaming!"
+    ],
+    "a": 3,
+    "e": "Campus Wi-Fi links dozens of `BSS` Access Points via Ethernet switches into a single unified `ESS` SSID."
+  },
+  {
+    "id": "cs601-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "802.11 Exposed Terminal Problem",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When Node `B` transmits to `A`, neighboring Node `C` hears `B`’s radio wave (`busy!`) and needlessly postpones sending to distant Node `D`, even though `A` and `D` wouldn’t interfere! What is this `WLAN` anomaly called?",
+    "o": [
+      "**Exposed Terminal Problem** (conservative carrier sense wastes parallel spatial reuse!)",
+      "Hidden Terminal Problem",
+      "Spanning Tree Loop",
+      "Bit Stuffing error"
+    ],
+    "a": 0,
+    "e": "Hidden Terminal causes collisions at a mutual receiver; Exposed Terminal causes unnecessary silence when two pairs could transmit cleanly in parallel."
+  },
+  {
+    "id": "cs601-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "802.11 SIFS vs DIFS Priority",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Inside `IEEE 802.11` `CSMA/CA`, why is **`SIFS`** (Short Interframe Space) strictly shorter than **`DIFS`** (Distributed Interframe Space)?",
+    "o": [
+      "Saves transmitter battery only",
+      "So urgent control responses (**`ACK`**, **`CTS`**) grab the silent air **BEFORE** new stations waiting `DIFS` start contending!",
+      "Slows down TCP downloads",
+      "Forces `Pure ALOHA` timing"
+    ],
+    "a": 1,
+    "e": "Because `SIFS < DIFS`, ongoing handshakes (CTS/ACK) always get priority access without colliding against fresh data attempts."
+  },
+  {
+    "id": "cs601-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "VLAN Broadcast Domain Isolation",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How does configuring **Virtual `LAN` (`VLAN`)** tags (`802.1Q`) on one physical Ethernet Switch boost both security and bandwidth?",
+    "o": [
+      "Doubles `UTP` clock frequency to `10 GHz`",
+      "Disables `MAC` tables",
+      "Logically partitions one Switch into **isolated Broadcast Domains** (`Finance` vs `Students`), stopping broadcasts & cross-talk without buying separate switches!",
+      "Converts Switch into a dumb Repeater"
+    ],
+    "a": 2,
+    "e": "VLANs segment switches logically into isolated Layer-2 broadcast zones requiring a Layer-3 Router/SVI to talk across departments."
+  },
+  {
+    "id": "cs601-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "ADSL Asymmetric Telephone Sharing",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "How does **Asymmetric `DSL` (`ADSL`)** run broadband Internet alongside live landline phone calls over ONE single copper twisted pair?",
+    "o": [
+      "Uses Time-Division switching only",
+      "Requires turning off voice calls while surfing",
+      "Replaces copper with optical glass inside walls",
+      "Applies **`FDM` Discrete Multi-Tone bands**: keeping `0–4 kHz` strictly for analog voice, narrower upstream (`~25–160 kHz`), and **much wider downstream (`~240 kHz–1.1 MHz`)**!"
+    ],
+    "a": 3,
+    "e": "Voice sits cleanly below 4 kHz via POTS splitter filters while asymmetrical higher frequency bins deliver fast downloads."
+  },
+  {
+    "id": "cs601-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "FTTC vs Pure Copper & FTTH",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What distinguishes **Fiber To The Curb (`FTTC`)** broadband architecture from pure legacy copper phone lines?",
+    "o": [
+      "Runs high-capacity **Optical Fiber from the central exchange right to neighborhood street cabinets (`Curb`)**, limiting noisy copper distortion strictly to the final short drop!",
+      "Runs coax strictly across oceans",
+      "Uses infrared satellites to every house",
+      "Drops Ethernet speeds below `56 kbps`"
+    ],
+    "a": 0,
+    "e": "Shortening the final copper hop via `FTTC` (or eliminating copper completely via `FTTH`) unlocks VDSL2 / Gigabit speeds."
+  },
+  {
+    "id": "cs601-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "HFC Cable Shared Upstream",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why can neighborhood speeds fluctuate at `9 PM` on **Cable Modem (`HFC` Hybrid Fiber-Coax)** compared to dedicated telephone `DSL` drops?",
+    "o": [
+      "Cable coaxial cable lacks shielding",
+      "Neighboring homes on the same coaxial optical node **share one common tree medium**—unlike `DSL`’s dedicated home-to-DSLAM pair!",
+      "`HFC` cannot carry `IP` packets",
+      "Coax melts in evening traffic"
+    ],
+    "a": 1,
+    "e": "Cable TV networks share coaxial coax drops across a street node, sharing downstream/upstream capacity dynamically."
+  },
+  {
+    "id": "cs601-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Token Passing Ring Reliability Advantage",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why do deterministic factory-automation networks sometimes favor **Token Passing** over random contention?",
+    "o": [
+      "Infinite peak speed",
+      "Needs no cabling at all",
+      "**Bounded maximum wait time**—every station receives the Token strictly within one cycle with **zero collisions**!",
+      "Eliminates `CRC` headers"
+    ],
+    "a": 2,
+    "e": "Random CSMA cannot mathematically guarantee worst-case millisecond delivery under heavy contention, whereas Token cycles enforce upper latency bounds."
+  },
+  {
+    "id": "cs601-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Learning Switch Forwarding Table",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "How does an Ethernet **Learning Switch** automatically populate its `MAC -> Port` forwarding table without manual IT configuration?",
+    "o": [
+      "Downloads `MAC` maps via `DNS`",
+      "Never learns ports dynamically",
+      "Broadcasts `ARP` for every switch port",
+      "Inspects the **Source `MAC` address** of every incoming frame to record `{SrcMAC -> IncomingPort}`, forwarding to Destination port (or flooding unknown targets)!"
+    ],
+    "a": 3,
+    "e": "Backward Learning inspects Source MAC on arrival; Forward Filtering checks Destination MAC on exit (flooding only unknown/broadcast frames)."
+  },
+  {
+    "id": "cs601-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "10 Gbps Ethernet WAN Compatibility",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "How did **`10 Gigabit Ethernet` (`10GbE`)** transition Ethernet from pure office `LAN`s straight into carrier **`WAN` SONET** optical rings?",
+    "o": [
+      "Standardized Full-Duplex optical **`WAN PHY`** interfaces running cleanly at `SONET OC-192` (`~9.95 Gbps`) speeds over tens of kilometers of Single-Mode fiber!",
+      "Brought back `CSMA/CD` coaxial taps",
+      "Restricted frame size to 64 bytes only",
+      "Used `AM` modulation on `UTP`"
+    ],
+    "a": 0,
+    "e": "Dropping shared half-duplex collision distance limits let optical 10GbE/40GbE/100GbE plug directly into metro/WAN fiber networks."
+  }
+]

@@ -1,0 +1,471 @@
+[
+  {
+    "term": "Open Systems Interconnection (OSI)",
+    "abbr": "OSI",
+    "definition": "7-layer ISO reference architecture organizing networking from Physical bits up to Application protocols.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Transmission Control Protocol (TCP)",
+    "abbr": "TCP",
+    "definition": "Reliable, ordered, connection-oriented Transport Layer protocol with acknowledgments and congestion control.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Internet Protocol (IP)",
+    "abbr": "IP",
+    "definition": "Network Layer logical addressing and routing protocol moving packets end-to-end across networks.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "User Datagram Protocol (UDP)",
+    "abbr": "UDP",
+    "definition": "Fast, stateless connectionless Transport protocol skipping handshake and retransmission delays.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Signal-to-Noise Ratio (SNR)",
+    "abbr": "SNR",
+    "definition": "Dimensionless ratio (often converted from dB = 10 log10 SNR) governing Shannon channel capacity.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bandwidth-Delay Product (BDP)",
+    "abbr": "BDP",
+    "definition": "Product of link Bandwidth and Propagation Delay representing total bits in flight filling a link.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Non-Return-to-Zero (NRZ)",
+    "abbr": "NRZ",
+    "definition": "Digital baseband line code holding constant voltage across each entire bit cell.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Return-to-Zero (RZ)",
+    "abbr": "RZ",
+    "definition": "Line code returning to 0V mid-bit for timing recovery at 2x signal element rate.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Alternate Mark Inversion (AMI)",
+    "abbr": "AMI",
+    "definition": "Bipolar line code representing 0 as 0V and alternating 1s as +V and -V for zero DC bias.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bipolar with 8-Zero Substitution (B8ZS)",
+    "abbr": "B8ZS",
+    "definition": "AMI scrambler replacing 8 consecutive zeros with 000VB0VB bipolar violations preserving clock sync & zero DC.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "High-Density Bipolar 3-Zero (HDB3)",
+    "abbr": "HDB3",
+    "definition": "Scrambler replacing 4 zeros with 000V or B00V depending on non-zero pulse parity.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Pulse Code Modulation (PCM)",
+    "abbr": "PCM",
+    "definition": "Standard analog-to-digital process sampling at >= 2*f_max, quantizing to 2^n levels, and encoding bits.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Delta Modulation (DM)",
+    "abbr": "DM",
+    "definition": "1-bit differential digitization transmitting +/- step changes rather than multi-bit PCM words.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Least Significant Bit (LSB)",
+    "abbr": "LSB",
+    "definition": "Lowest-weight rightmost bit transmitted first in standard asynchronous serial links.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Most Significant Bit (MSB)",
+    "abbr": "MSB",
+    "definition": "Highest-weight leftmost bit inside digital words and polynomial headers.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Amplitude Shift Keying (ASK)",
+    "abbr": "ASK",
+    "definition": "Digital modulation encoding bits by switching carrier wave amplitude levels.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Frequency Shift Keying (FSK)",
+    "abbr": "FSK",
+    "definition": "Digital modulation representing binary bits through distinct carrier frequencies.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Phase Shift Keying (PSK)",
+    "abbr": "PSK",
+    "definition": "Digital modulation shifting carrier phase (BPSK = 1 bit/baud; QPSK = 2 bits/baud).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Quadrature Phase Shift Keying (QPSK)",
+    "abbr": "QPSK",
+    "definition": "4-phase PSK constellation packing 2 bits per baud while maintaining constant amplitude.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Binary Phase Shift Keying (BPSK)",
+    "abbr": "BPSK",
+    "definition": "2-phase PSK shifting carrier by 0 and 180 degrees to transmit 1 bit per baud.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Quadrature Amplitude Modulation (QAM)",
+    "abbr": "QAM",
+    "definition": "Combined Amplitude + Phase modulation packing 4, 6, or 8 bits per symbol in Wi-Fi & modems.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Amplitude Modulation (AM)",
+    "abbr": "AM",
+    "definition": "Analog carrier modulation scaling amplitude linearly across 2*B_msg passband.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Frequency Modulation (FM)",
+    "abbr": "FM",
+    "definition": "Analog carrier modulation sweeping frequency across 2(1+beta)B_msg for noise immunity.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Phase Modulation (PM)",
+    "abbr": "PM",
+    "definition": "Analog angle modulation shifting carrier phase proportional to signal amplitude.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Frequency-Division Multiplexing (FDM)",
+    "abbr": "FDM",
+    "definition": "Analog multiplexing stacking user channels in separate frequency bands separated by Guard Bands.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Wavelength-Division Multiplexing (WDM)",
+    "abbr": "WDM",
+    "definition": "Optical multiplexing transmitting multiple laser wavelengths simultaneously down one fiber strand.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Time-Division Multiplexing (TDM)",
+    "abbr": "TDM",
+    "definition": "Digital multiplexing interleaving fixed repeating slots (Synchronous) or tagged demand slots (Statistical).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Frequency Hopping Spread Spectrum (FHSS)",
+    "abbr": "FHSS",
+    "definition": "Spread spectrum rapidly hopping narrow carrier frequencies pseudorandomly to evade jamming.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Direct Sequence Spread Spectrum (DSSS)",
+    "abbr": "DSSS",
+    "definition": "Spread spectrum XORing each data bit with a high-rate chip code across wide bandwidth.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Unshielded Twisted Pair (UTP)",
+    "abbr": "UTP",
+    "definition": "Twisted copper LAN cabling canceling electromagnetic crosstalk via tight twist pitch.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shielded Twisted Pair (STP)",
+    "abbr": "STP",
+    "definition": "Metallic foil-wrapped twisted copper wire resisting external electromagnetic noise.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Address Resolution Protocol (ARP)",
+    "abbr": "ARP",
+    "definition": "Broadcast Request / Unicast Reply protocol mapping IP addresses to 48-bit MAC addresses on a LAN.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Media Access Control (MAC)",
+    "abbr": "MAC",
+    "definition": "Lower Data-Link sublayer governing 48-bit hardware framing and shared channel contention.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Logical Link Control (LLC)",
+    "abbr": "LLC",
+    "definition": "Upper IEEE 802.2 Data-Link sublayer providing uniform multiplexing and flow interfaces above MAC.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Cyclic Redundancy Check (CRC)",
+    "abbr": "CRC",
+    "definition": "Modulo-2 XOR polynomial remainder check detecting single, double, and burst errors cleanly.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Data Link Control (DLC)",
+    "abbr": "DLC",
+    "definition": "Data-Link services covering character/bit framing, error detection, and sliding-window flow control.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Automatic Repeat Request (ARQ)",
+    "abbr": "ARQ",
+    "definition": "Retransmission control family covering Stop-and-Wait, Go-Back-N, and Selective Repeat.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "High-Level Data Link Control (HDLC)",
+    "abbr": "HDLC",
+    "definition": "Bit-oriented Data-Link protocol using 01111110 flags, bit stuffing after 5 ones, and ARQ.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Point-to-Point Protocol (PPP)",
+    "abbr": "PPP",
+    "definition": "Byte-oriented direct WAN framing protocol using ESC byte stuffing and LCP authentication.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Additive Links Online Hawaii Area (ALOHA)",
+    "abbr": "ALOHA",
+    "definition": "Random-access shared radio pioneer yielding 18.4% Pure and 36.8% Slotted max utilization.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Carrier Sense Multiple Access (CSMA)",
+    "abbr": "CSMA",
+    "definition": "Listen-before-send media sharing underlying Ethernet CSMA/CD and Wi-Fi CSMA/CA.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Code-Division Multiple Access (CDMA)",
+    "abbr": "CDMA",
+    "definition": "Channelization separating concurrent users by orthogonal bipolar chip codes.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Frequency-Division Multiple Access (FDMA)",
+    "abbr": "FDMA",
+    "definition": "Channelization partitioning spectrum into dedicated user frequency sub-bands.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Time-Division Multiple Access (TDMA)",
+    "abbr": "TDMA",
+    "definition": "Channelization allocating cyclic exclusive transmit time slots per station.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Request to Send / Clear to Send (RTS / CTS)",
+    "abbr": "RTS",
+    "definition": "Wi-Fi handshake reserving wireless airtime cleanly against Hidden Terminals.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Clear to Send (CTS)",
+    "abbr": "CTS",
+    "definition": "Access Point confirmation silencing hidden neighbors via Network Allocation Vector (NAV).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Network Allocation Vector (NAV)",
+    "abbr": "NAV",
+    "definition": "Virtual deferral countdown timer set by Wi-Fi stations hearing RTS/CTS duration fields.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Local Area Network (LAN)",
+    "abbr": "LAN",
+    "definition": "High-speed local campus/office Ethernet or Wi-Fi broadcast domain.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Wide Area Network (WAN)",
+    "abbr": "WAN",
+    "definition": "Long-haul telecommunications infrastructure spanning cities via SONET, ATM, and IP.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Synchronous Optical Network (SONET)",
+    "abbr": "SONET",
+    "definition": "Optical carrier standard sending 8,000 fixed STS frames per second (STS-1 = 51.84 Mbps).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Synchronous Transport Signal (STS)",
+    "abbr": "STS",
+    "definition": "SONET electrical signal hierarchy scaling multiples of 51.84 Mbps (STS-3 = 155.52 Mbps).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Asynchronous Transfer Mode (ATM)",
+    "abbr": "ATM",
+    "definition": "Hardware-switched virtual-circuit WAN locking fixed 53-byte cells (5B header + 48B payload).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Wireless Local Area Network (WLAN)",
+    "abbr": "WLAN",
+    "definition": "IEEE 802.11 Wi-Fi wireless network connecting stations through BSS Access Points.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Basic Service Set (BSS)",
+    "abbr": "BSS",
+    "definition": "Fundamental 802.11 Wi-Fi cell served by one Access Point or ad-hoc peers.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Extended Service Set (ESS)",
+    "abbr": "ESS",
+    "definition": "Unified multi-Access Point Wi-Fi roaming network linked by a Distribution System.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Digital Subscriber Line (DSL)",
+    "abbr": "DSL",
+    "definition": "Twisted-pair broadband (e.g., ADSL) dividing spectrum into voice + asymmetric data bands.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Fiber To The Curb (FTTC)",
+    "abbr": "FTTC",
+    "definition": "Modern optical access bringing fiber close to residential street cabinets.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Spanning Tree Protocol (STP)",
+    "abbr": "STP",
+    "definition": "IEEE 802.1D switch/bridge loop prevention algorithm blocking redundant cycles cleanly.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Pulse Amplitude Modulation (PAM)",
+    "abbr": "PAM",
+    "definition": "Intermediate PCM sampling step capturing analog voltage heights every Ts seconds.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Asymmetric Digital Subscriber Line (ADSL)",
+    "abbr": "ADSL",
+    "definition": "Telephone broadband reserving 0-4 kHz voice while giving wider downstream bands over upstream.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Electromagnetic Interference (EMI)",
+    "abbr": "EMI",
+    "definition": "External electrical radio noise blocked completely by non-metallic optical fiber cores.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Negative Acknowledgment (NAK)",
+    "abbr": "NAK",
+    "definition": "Selective Repeat control frame pinpointing one corrupted or missing sequence number.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Quality of Service (QoS)",
+    "abbr": "QoS",
+    "definition": "Deterministic delay and jitter guarantees motivating ATM’s small 53-byte fixed cell size.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Access Point (AP)",
+    "abbr": "AP",
+    "definition": "Central IEEE 802.11 wireless base station bridging Wi-Fi devices to wired Ethernet.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Network Interface Card (NIC)",
+    "abbr": "NIC",
+    "definition": "Physical adapter hardware burned with a 48-bit MAC address.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Round-Trip Time (RTT)",
+    "abbr": "RTT",
+    "definition": "Total two-way signal propagation time (`2 * T_prop`) bounding Stop-and-Wait and CSMA/CD.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Virtual Local Area Network (VLAN)",
+    "abbr": "VLAN",
+    "definition": "IEEE 802.1Q logical partition splitting one physical Ethernet switch into separate isolated Broadcast Domains.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

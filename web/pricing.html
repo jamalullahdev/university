@@ -3,62 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VU PrepHub semester pricing — PKR 400 for 1-3 subjects, PKR 500 for 4 subjects, and PKR 200 per additional subject." />
+  <meta name="description" content="Transparent Virtual University semester pricing — PKR 400 for 1-3 subjects, PKR 500 for 4 subjects (+200 per extra course). Secure JazzCash MWALLET checkout." />
   <link rel="canonical" href="https://vu-prephub.web.app/pricing" />
-  <title>VU PrepHub — Simple Semester Pricing</title>
-  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_lp_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="/public.css?v=11" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
+  <title>Semester Pricing — VU PrepHub</title>
+  <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
+  <link rel="stylesheet" href="/css/public.css?v=12" />
 </head>
 <body>
-  <div id="lpHeaderHost"></div>
+  <div data-chrome="header"></div>
 
-  <main class="lp-page-wrap">
-    <div class="lp-page-head">
-      <div class="lp-overline">End-of-Session Offer · Spring / Fall</div>
-      <h1>Minimal, Student-Friendly Pricing</h1>
-      <p>Transparent semester pricing with zero hidden fees. Start with 1–3 subjects or save 50% on the 4-subject semester bundle.</p>
-    </div>
+  <main class="vp-section">
+    <div class="vp-container">
+      <div class="vp-section-head">
+        <span class="vp-badge">One-Time Semester Pass · 150 Days</span>
+        <h1>Fair student pricing built around your VU course load</h1>
+        <p>Pay once per semester for both Midterms and Finals. No auto-renewals, and every transaction settles strictly server-side through verified JazzCash MPIN.</p>
+      </div>
 
-    <div class="lp-grid-2">
-      <section class="lp-card">
-        <div class="lp-overline">Starter Plan (1–3 Subjects)</div>
-        <h2 style="margin:6px 0 4px;">Focused Prep</h2>
-        <div class="lp-price-row">
-          <span class="lp-price-now">PKR 400</span>
-          <span class="lp-price-sub">For 1 to 3 subjects total</span>
-        </div>
-        <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; line-height:1.75; margin:0 0 18px;">
-          <li>Any 1, 2, or 3 VU courses of your choice</li>
-          <li>Full beginner-first Phase notes + SVG diagrams</li>
-          <li>4-Level Mind Map, Cheat Sheet &amp; Glossary</li>
-          <li>Full verified past-paper bank + flexible exam timer</li>
-        </ul>
-        <a class="lp-quiet-btn" href="/login">Select 1–3 Courses &rarr;</a>
-      </section>
+      <div class="vp-pricing-grid">
+        <article class="vp-price-card vp-glass">
+          <span class="vp-badge">Starter Plan</span>
+          <h3>1 to 3 VU Subjects</h3>
+          <div class="vp-price-amount">PKR 400 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);text-decoration:line-through;">800</small></div>
+          <ul class="vp-price-list">
+            <li>Any 1, 2, or 3 courses from all 18 VU subjects</li>
+            <li>Full Midterm (Phases 1–3) + Final Term (Phases 4–5)</li>
+            <li>Guided 5-slot modules &amp; customizable paper sheets</li>
+            <li>20-MCQ phase drills + worked Subjectives</li>
+          </ul>
+          <a class="vp-btn vp-btn-ghost" href="/checkout" style="margin-top:auto;">Choose up to 3 Subjects</a>
+        </article>
 
-      <section class="lp-card featured">
-        <div class="lp-overline" style="color:var(--accent);">Best Value · End-of-Session Offer</div>
-        <h2 style="margin:6px 0 4px;">4-Subject Semester Bundle</h2>
-        <div class="lp-price-row">
-          <span class="lp-price-strike">PKR 1,000</span>
-          <span class="lp-price-now">PKR 500</span>
-          <span class="lp-price-sub">4 Subjects · +PKR 200 per extra</span>
-        </div>
-        <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; line-height:1.75; margin:0 0 18px;">
-          <li>Any <strong style="color:var(--fg);">4 VU courses</strong> for PKR 500 (50% off PKR 1,000)</li>
-          <li>Add extra subjects anytime for <strong style="color:var(--fg);">PKR 200 / subject</strong></li>
-          <li>Complete handout coverage + Past-Paper Sideboxes</li>
-          <li>Single-session email account + priority updates</li>
-        </ul>
-        <a class="lp-cta-btn" href="/login">Enroll in 3 Steps &rarr;</a>
-      </section>
+        <article class="vp-price-card vp-glass is-popular">
+          <span class="vp-badge vp-badge-emerald">Most Popular</span>
+          <h3>4-Subject Semester Bundle</h3>
+          <div class="vp-price-amount">PKR 500 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);text-decoration:line-through;">1,200</small></div>
+          <ul class="vp-price-list">
+            <li>Any 4 VU courses unlocked simultaneously</li>
+            <li>Separate interactive Mind Maps for every subject</li>
+            <li>Flexible 1–50 minute Midterm &amp; Final Exam Portal</li>
+            <li>Server-graded score breakdown &amp; 150-day access</li>
+          </ul>
+          <a class="vp-btn vp-btn-primary" href="/checkout" style="margin-top:auto;">Build 4-Subject Bundle &rarr;</a>
+        </article>
+
+        <article class="vp-price-card vp-glass">
+          <span class="vp-badge">Full Credit Load</span>
+          <h3>5+ Subjects (+PKR 200 each)</h3>
+          <div class="vp-price-amount">+PKR 200 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);">per extra course</small></div>
+          <ul class="vp-price-list">
+            <li>Base 4 courses (PKR 500) + PKR 200 each additional</li>
+            <li>Example: 5 subjects = PKR 700 · 6 subjects = PKR 900</li>
+            <li>Anti-tamper server price enforcement</li>
+            <li>Single-device session protection for your account</li>
+          </ul>
+          <a class="vp-btn vp-btn-ghost" href="/checkout" style="margin-top:auto;">Customize Full Load</a>
+        </article>
+      </div>
     </div>
   </main>
 
-  <div id="lpFooterHost"></div>
-  <script src="/public-chrome.js?v=11"></script>
+  <div data-chrome="footer"></div>
+
+  <script type="module" src="/js/public-chrome.js?v=12"></script>
 </body>
 </html>

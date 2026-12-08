@@ -1,0 +1,235 @@
+{
+  "root": "CS301 — Data Structures",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: ADTs, Big-O & Linked Lists",
+      "children": [
+        {
+          "label": "ADTs & Big-O Bounds",
+          "details": [
+            {
+              "label": "Growth Order",
+              "keyFact": "O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n)"
+            },
+            {
+              "label": "Array vs List Tradeoff",
+              "keyFact": "Array O(1) random [] vs Linked List O(1) splice"
+            }
+          ]
+        },
+        {
+          "label": "Singly & Doubly Lists",
+          "details": [
+            {
+              "label": "Safe Relink Rule",
+              "keyFact": "Attach newNode->next = cur->next BEFORE cur->next"
+            },
+            {
+              "label": "Doubly + Sentinels",
+              "keyFact": "O(1) tail delete & zero NULL head/tail branches"
+            }
+          ]
+        },
+        {
+          "label": "Circular & Josephus",
+          "details": [
+            {
+              "label": "Circular Termination",
+              "keyFact": "Tail points back to head; loop stops at ptr == head"
+            },
+            {
+              "label": "Josephus Elimination",
+              "keyFact": "Walk M steps cleanly in circle deleting to survivor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Stacks & Circular Queues",
+      "children": [
+        {
+          "label": "Stack LIFO & Calls",
+          "details": [
+            {
+              "label": "Head Push/Pop",
+              "keyFact": "Linked Stack MUST push/pop at head for O(1)"
+            },
+            {
+              "label": "Hardware Call Stack",
+              "keyFact": "Tracks recursion parameters, locals, return PC"
+            }
+          ]
+        },
+        {
+          "label": "Infix & Postfix (RPN)",
+          "details": [
+            {
+              "label": "Precedence & ^ Assoc",
+              "keyFact": "Pop >= prec (+-*/) vs strictly > prec (right-assoc ^)"
+            },
+            {
+              "label": "op1 vs op2 Order",
+              "keyFact": "Evaluate (second_popped) - / (first_popped)!"
+            }
+          ]
+        },
+        {
+          "label": "Circular Queue & Deque",
+          "details": [
+            {
+              "label": "Modulo Wrap",
+              "keyFact": "(idx + 1) % CAP; Full = (rear + 1) % CAP == front"
+            },
+            {
+              "label": "Linked FIFO Queue",
+              "keyFact": "Dequeue head O(1) + Enqueue tail O(1); no reverse!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Binary Trees, BSTs & Huffman",
+      "children": [
+        {
+          "label": "Traversals & Rebuilding",
+          "details": [
+            {
+              "label": "DFS vs BFS Queue",
+              "keyFact": "Inorder sorts BST; Postorder deletes; Level uses Queue"
+            },
+            {
+              "label": "Unique Tree Rebuild",
+              "keyFact": "Needs Inorder paired with Preorder or Postorder"
+            }
+          ]
+        },
+        {
+          "label": "Binary Search Trees",
+          "details": [
+            {
+              "label": "3-Case BST Delete",
+              "keyFact": "2-child replaces via Inorder Successor (min right)"
+            },
+            {
+              "label": "Worst-Case Skew",
+              "keyFact": "Sorted input turns plain BST into O(n) linked chain"
+            }
+          ]
+        },
+        {
+          "label": "Threads & Huffman",
+          "details": [
+            {
+              "label": "N + 1 Null Threads",
+              "keyFact": "Reuse leaf nulls for O(1)-stack Inorder traversal"
+            },
+            {
+              "label": "Huffman Prefix Free",
+              "keyFact": "Greedy min-2 merges; ALL symbols reside at Leaves"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: AVL, Heaps & Disjoint Sets",
+      "children": [
+        {
+          "label": "AVL Height Balancing",
+          "details": [
+            {
+              "label": "4 Rotations",
+              "keyFact": "LL(Right), RR(Left), LR(L+R), RL(R+L) preserve BST"
+            },
+            {
+              "label": "Fibonacci S(h) Bound",
+              "keyFact": "S(h) = S(h-1)+S(h-2)+1 guarantees h <= 1.44 log n"
+            }
+          ]
+        },
+        {
+          "label": "Binary Min/Max Heaps",
+          "details": [
+            {
+              "label": "1-Based Array Math",
+              "keyFact": "Parent = i/2 | Left = 2i | Right = 2i+1; findMin O(1)"
+            },
+            {
+              "label": "Floyd O(n) BuildHeap",
+              "keyFact": "PercolateDown from floor(n/2) down to 1 runs O(n)"
+            }
+          ]
+        },
+        {
+          "label": "Disjoint Sets (Union-Find)",
+          "details": [
+            {
+              "label": "Union-by-Size/Rank",
+              "keyFact": "Negative parent[] roots keep tree depth <= log n"
+            },
+            {
+              "label": "Path Compression",
+              "keyFact": "find(x) flattens parents to root -> O(alpha(n))!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Hashing & Sorting Algorithms",
+      "children": [
+        {
+          "label": "Hashing & Collisions",
+          "details": [
+            {
+              "label": "Chaining vs Open Probe",
+              "keyFact": "Linear (Primary), Quad (Prime M, <=0.5), Double h2!=0"
+            },
+            {
+              "label": "Lazy Delete & Rehash",
+              "keyFact": "DELETED tombstones protect search; rehash next Prime >=2M"
+            }
+          ]
+        },
+        {
+          "label": "Elementary & Shell",
+          "details": [
+            {
+              "label": "Insertion vs Selection",
+              "keyFact": "Insertion hits O(n) nearly-sorted; Selection always O(n^2)"
+            },
+            {
+              "label": "Skip List Express",
+              "keyFact": "Probabilistic multi-level list hits O(log n) avg"
+            }
+          ]
+        },
+        {
+          "label": "O(n log n) & Linear Sorts",
+          "details": [
+            {
+              "label": "Merge / Quick / Heap",
+              "keyFact": "Merge Stable O(n) RAM; Quick Med-3; Heap O(1) RAM"
+            },
+            {
+              "label": "Omega(n log n) Beat",
+              "keyFact": "Radix/Counting sort digits directly without pairs!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

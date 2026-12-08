@@ -4,50 +4,91 @@ service cloud.firestore {
     function isSignedIn() {
       return request.auth != null;
     }
+
+    function isPlatformOwner() {
+      return isSignedIn()
+        && (
+          request.auth.token.admin == true
+          || (
+            request.auth.token.email != null
+            && request.auth.token.email.lower().matches('^jamalullah830@.*')
+          )
+        );
+    }
+
     function isVerified() {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
+
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
+
     function userData() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
+
     function hasEntitlement(courseCode) {
-      return isVerified()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && userData().paymentStatus == 'paid'
-        && (userData().expiresAt == null || userData().expiresAt > request.time)
-        && courseCode in userData().entitledCourses;
+      return isPlatformOwner()
+        || (
+          isVerified()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && userData().paymentStatus == 'paid'
+          && (userData().expiresAt == null || userData().expiresAt > request.time)
+          && userData().entitledCourses is list
+          && courseCode in userData().entitledCourses
+        );
     }
 
-    // Student profile: user can read own doc and update ONLY safe UI/progress fields.
-    // Server-managed fields (entitledCourses, planTier, paymentStatus, expiresAt, activeSessionId) are strictly read-only from clients.
+    // Student profile:
+    // - Owner (Jamalullah830) or matching user can read their own profile.
+    // - Clients may ONLY write safe preference/study-progress keys.
+    // - Billing, entitlement, and session fields are strictly server-managed via Cloud Functions Admin SDK.
     match /users/{uid} {
-      allow read: if isOwner(uid);
+      allow read: if isOwner(uid) || isPlatformOwner();
       allow create: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['email', 'displayName', 'theme', 'progress', 'lastCourse', 'createdAt', 'updatedAt']);
+        && request.resource.data.keys().hasOnly([
+          'email', 'displayName', 'theme', 'progress', 'lastCourse', 'selectedCourses', 'createdAt', 'updatedAt'
+        ]);
       allow update: if isOwner(uid)
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-          'entitledCourses', 'planTier', 'paymentStatus', 'expiresAt', 'activeSessionId', 'role'
+          'entitledCourses', 'planTier', 'paymentStatus', 'expiresAt',
+          'activeSessionId', 'role', 'verifiedOrderIds', 'jazzcashTxnHistory'
         ]);
       allow delete: if isOwner(uid);
     }
 
-    // Orders: created & updated exclusively by server-side Cloud Functions (authoritative PKR pricing & payment webhooks).
+    // Payment orders: strictly server-created and server-updated by Cloud Functions.
     match /orders/{orderId} {
-      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow read: if isPlatformOwner() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create, update, delete: if false;
     }
 
-    // Protected course content, question banks, and curated video/notes playlists.
+    // Anti-replay registry & JazzCash IPN audit logs: 100% server-only (Admin SDK bypasses rules).
+    match /usedTransactions/{txnRefNo} {
+      allow read, write: if false;
+    }
+
+    match /paymentAuditLogs/{logId} {
+      allow read: if isPlatformOwner();
+      allow write: if false;
+    }
+
+    // Protected course content, full-term study modules, and mind maps.
     match /courseContent/{courseCode}/{document=**} {
       allow read: if hasEntitlement(courseCode);
       allow write: if false;
     }
 
+    // Server-only exam banks & answer keys: NEVER directly readable by clients.
+    // Accessed strictly via Cloud Functions (getPhasePractice, getExamSession stripped, gradeExamAttempt).
     match /questionBanks/{courseCode} {
-      allow read: if hasEntitlement(courseCode);
+      allow read, write: if false;
+    }
+
+    // Server-graded exam attempt history: owner or matching student may read; server-only writes.
+    match /examAttempts/{attemptId} {
+      allow read: if isPlatformOwner() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
   }

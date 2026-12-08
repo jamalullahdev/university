@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "mgt101-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Foundations & Users",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Financial accounting is universally referred to as the language of which of the following?",
+    "o": [
+      "Business",
+      "Government bureaucracy",
+      "Engineering design",
+      "Tax legislation only"
+    ],
+    "a": 0,
+    "e": "Accounting is called the language of business because it systematically records, classifies, summarizes, and communicates monetary transactions so owners, lenders, and investors can make informed economic decisions."
+  },
+  {
+    "id": "mgt101-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Foundations & Users",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which of the following stakeholders is classified as an INTERNAL user of accounting information?",
+    "o": [
+      "Trade supplier extending credit",
+      "Company operations manager",
+      "Federal tax auditor",
+      "Commercial bank loan officer"
+    ],
+    "a": 1,
+    "e": "Internal users work inside the organization and use financial data for planning and control, such as managers and proprietors. Banks, suppliers, and tax authorities are external users."
+  },
+  {
+    "id": "mgt101-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Foundations & Users",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which accounting concept requires keeping the personal household expenses of a business owner strictly separate from the financial records of the enterprise?",
+    "o": [
+      "Consistency Concept",
+      "Going Concern Concept",
+      "Business Entity Concept",
+      "Historical Cost Concept"
+    ],
+    "a": 2,
+    "e": "Under the Business Entity Concept of Generally Accepted Accounting Principles (GAAP), the business is treated as an independent accounting unit separate from its proprietor; personal withdrawals are recorded as Drawings, never business expenses."
+  },
+  {
+    "id": "mgt101-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Under the Going Concern Concept of Generally Accepted Accounting Principles (GAAP), fixed assets are valued at historical cost less depreciation rather than immediate liquidation prices because:",
+    "o": [
+      "Market values are legally forbidden to calculate",
+      "Depreciation eliminates the need for asset valuation",
+      "Creditors prohibit selling assets before ten years",
+      "The enterprise is assumed to continue operating for the foreseeable future"
+    ],
+    "a": 3,
+    "e": "Going Concern assumes the business will keep operating indefinitely rather than shutting down immediately, justifying allocating fixed asset costs over useful life instead of using forced liquidation values."
+  },
+  {
+    "id": "mgt101-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Recording a Provision for Doubtful Debts and valuing inventory at the Lower of Cost or Net Realizable Value (NRV) directly applies which accounting convention?",
+    "o": [
+      "Prudence (Conservatism)",
+      "Historical Cost",
+      "Dual Aspect",
+      "Money Measurement"
+    ],
+    "a": 0,
+    "e": "The Prudence (Conservatism) convention requires accountants to anticipate and provide for probable losses while never recognizing unrealized gains, preventing overstatement of assets and net profit."
+  },
+  {
+    "id": "mgt101-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why is the loyalty of experienced employees or the health of a company director NOT recorded in the Balance Sheet?",
+    "o": [
+      "Because of the Periodicity Concept",
+      "Because of the Money Measurement Concept",
+      "Because of the Accrual Concept",
+      "Because of the Matching Concept"
+    ],
+    "a": 1,
+    "e": "The Money Measurement Concept states that financial accounting records only transactions and events that can be objectively measured in monetary terms; qualitative attributes like staff morale cannot be reliably priced."
+  },
+  {
+    "id": "mgt101-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which principle requires recording December electricity usage as an expense in December even if the utility bill will be paid in mid-January?",
+    "o": [
+      "Cash Basis Principle",
+      "Materiality Concept",
+      "Matching and Accrual Concepts",
+      "Historical Cost Principle"
+    ],
+    "a": 2,
+    "e": "Under the Accrual Basis and Matching Concept of Generally Accepted Accounting Principles (GAAP), expenses must be recognized in the exact period in which they were incurred to help generate revenue, regardless of cash payment timing."
+  },
+  {
+    "id": "mgt101-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 8,
+    "questionType": "scenario",
+    "q": "A retail store delivers goods worth Rs. 80,000 on credit in December 2025 (cash collected in January 2026) and pays Rs. 12,000 cash in December for December shop rent. What is December 2025 profit under Accrual Basis versus Cash Basis?",
+    "o": [
+      "Accrual Loss Rs. 12,000; Cash Rs. 68,000",
+      "Both bases report Rs. 68,000",
+      "Accrual Rs. 80,000; Cash Rs. 68,000",
+      "Accrual Rs. 68,000; Cash Loss Rs. 12,000"
+    ],
+    "a": 3,
+    "e": "Under Accrual Basis, December revenue is Rs. 80,000 minus Rs. 12,000 rent = Rs. 68,000 profit. Under Cash Basis, December cash revenue is Rs. 0 minus Rs. 12,000 rent paid = Rs. 12,000 cash loss."
+  },
+  {
+    "id": "mgt101-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "GAAP Concepts & Conventions",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Expensing an Rs. 800 office stapler immediately rather than depreciating it over five years is permitted under which convention?",
+    "o": [
+      "Materiality",
+      "Going Concern",
+      "Business Entity",
+      "Dual Aspect"
+    ],
+    "a": 0,
+    "e": "The Materiality convention allows immaterial low-cost items—whose strict capitalization would not change any financial user's decision—to be expensed immediately for practical efficiency."
+  },
+  {
+    "id": "mgt101-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which of the following rearrangements of the fundamental Accounting Equation is MATHEMATICALLY INCORRECT?",
+    "o": [
+      "Assets − Liabilities = Capital",
+      "Liabilities + Assets = Capital",
+      "Assets − Capital = Liabilities",
+      "Liabilities + Capital = Assets"
+    ],
+    "a": 1,
+    "e": "Because Assets = Liabilities + Capital, subtracting either right-hand term works, but adding Liabilities and Assets does NOT equal Capital (it wrongly combines resources with external claims)."
+  },
+  {
+    "id": "mgt101-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "A firm has Premises Rs. 200,000, Inventory Rs. 85,000, Cash Rs. 15,000, Trade Creditors Rs. 30,000, and a Bank Loan of Rs. 40,000. What is the amount of Owner's Capital?",
+    "o": [
+      "Rs. 260,000",
+      "Rs. 370,000",
+      "Rs. 230,000",
+      "Rs. 210,000"
+    ],
+    "a": 2,
+    "e": "Total Assets = 200,000 + 85,000 + 15,000 = Rs. 300,000. Total Liabilities = 30,000 + 40,000 = Rs. 70,000. Capital = Assets − Liabilities = 300,000 − 70,000 = Rs. 230,000."
+  },
+  {
+    "id": "mgt101-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Total Assets of a sole proprietorship equal Rs. 80,385 and Total Liabilities equal Rs. 20,000 (including Accounts Payable Rs. 1,000). What is Owner's Equity?",
+    "o": [
+      "Rs. 100,385",
+      "Rs. 59,385",
+      "Rs. 61,385",
+      "Rs. 60,385"
+    ],
+    "a": 3,
+    "e": "Owner's Equity = Total Assets − Total Liabilities = Rs. 80,385 − Rs. 20,000 = Rs. 60,385. Accounts Payable of Rs. 1,000 is already included inside Total Liabilities and must not be subtracted twice."
+  },
+  {
+    "id": "mgt101-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "What is the exact effect on the Accounting Equation when a business pays Rs. 25,000 cash to settle a trade creditor?",
+    "o": [
+      "Decrease in an asset, decrease in a liability",
+      "Increase in an asset, increase in a liability",
+      "Decrease in an asset, decrease in owner's equity",
+      "Increase in an asset, decrease in another asset"
+    ],
+    "a": 0,
+    "e": "Paying a creditor reduces Cash (Asset −Rs. 25,000) and reduces Trade Creditors (Liability −Rs. 25,000) by the same amount, leaving Owner's Equity unchanged."
+  },
+  {
+    "id": "mgt101-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which of the following items is classified as a LIABILITY rather than an Asset?",
+    "o": [
+      "Trade Debtors",
+      "Loan from Bank",
+      "Prepaid Insurance",
+      "Motor Vehicles"
+    ],
+    "a": 1,
+    "e": "A Loan from Bank is a present financial obligation owed to an external lender (Liability). Motor Vehicles, Trade Debtors, and Prepaid Insurance are economic resources owned by the firm (Assets)."
+  },
+  {
+    "id": "mgt101-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Accounting Equation",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Economic resources owned or controlled by a business that are expected to generate future economic benefits are formally defined as:",
+    "o": [
+      "Drawings",
+      "Liabilities",
+      "Assets",
+      "Expenses"
+    ],
+    "a": 2,
+    "e": "Assets represent economic resources controlled by an enterprise resulting from past transactions that are expected to provide future economic benefits, such as cash, receivables, stock, and machinery."
+  },
+  {
+    "id": "mgt101-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Capital vs Revenue Expenditure",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Wages of Rs. 15,000 paid to technicians specifically for installing and setting up a brand-new factory machine should be debited to:",
+    "o": [
+      "Wages Expense Account",
+      "Salaries Account",
+      "Repairs Expense Account",
+      "Machinery Account"
+    ],
+    "a": 3,
+    "e": "Installation wages necessary to bring a new fixed asset into working condition are Capital Expenditure and must be capitalized directly into the Machinery Account, not expensed as routine wages."
+  },
+  {
+    "id": "mgt101-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Capital vs Revenue Expenditure",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which of the following is TRUE about a Capital Receipt such as issuing a long-term bank loan or selling surplus machinery?",
+    "o": [
+      "It either increases a liability/equity or reduces a non-current asset on the Balance Sheet",
+      "It is recorded directly in the Trading Account as Gross Profit",
+      "It never appears anywhere in the financial statements",
+      "It recurs routinely every month from core trading sales"
+    ],
+    "a": 0,
+    "e": "Capital Receipts are non-recurring inflows—such as owner capital, long-term loans, or proceeds from fixed asset sales—that increase liabilities/equity or reduce fixed assets on the Balance Sheet."
+  },
+  {
+    "id": "mgt101-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Capital vs Revenue Expenditure",
+    "topicOrder": 18,
+    "questionType": "scenario",
+    "q": "If Rs. 50,000 spent on acquiring new shop fixtures (Capital Expenditure) is wrongly debited to Purchases Account, what is the impact on profits?",
+    "o": [
+      "Neither Gross Profit nor Net Profit is affected",
+      "Both Gross Profit and Net Profit are understated by Rs. 50,000",
+      "Net profit only is overstated",
+      "Only Net Profit is understated; Gross Profit is unaffected"
+    ],
+    "a": 1,
+    "e": "Adding Rs. 50,000 wrongly to Purchases inflates Cost of Goods Sold (COGS) in the Trading Account, which reduces Gross Profit by Rs. 50,000 and flows straight down to understate Net Profit by Rs. 50,000."
+  },
+  {
+    "id": "mgt101-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "The Double-Entry Bookkeeping System is compatible with which basis of accounting?",
+    "o": [
+      "Accrual accounting only",
+      "Cash accounting only",
+      "Both cash and accrual accounting",
+      "Single-entry informal ledgers only"
+    ],
+    "a": 2,
+    "e": "Double-Entry Bookkeeping simply mandates equal Debits and Credits for every recorded event, so it supports both cash-basis and accrual-basis accounting systems seamlessly."
+  },
+  {
+    "id": "mgt101-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Under the DEAD-CLIC rules of Debit and Credit, which of the following categories normally carries a DEBIT balance?",
+    "o": [
+      "Capital, Reserves, and Trade Creditors",
+      "Unearned Revenue, Loans, and Accumulated Depreciation",
+      "Liabilities, Capital, and Sales Revenue",
+      "Assets, Expenses, and Drawings"
+    ],
+    "a": 3,
+    "e": "In DEAD (Drawings, Expenses, Assets — Debit)-CLIC (Credit Liabilities, Income, Capital), Debits increase Expenses, Assets, and Drawings (giving them normal Debit balances), whereas Credits increase Liabilities, Income, and Capital (giving them normal Credit balances)."
+  },
+  {
+    "id": "mgt101-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When the proprietor brings Rs. 500,000 cash into the business as initial investment, which account is CREDITED?",
+    "o": [
+      "Capital Account",
+      "Sales Account",
+      "Cash Account",
+      "Drawings Account"
+    ],
+    "a": 0,
+    "e": "Cash (Asset) increases so Cash Account is Debited Rs. 500,000, while Capital (Owner's Equity) increases so Capital Account is Credited Rs. 500,000."
+  },
+  {
+    "id": "mgt101-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When merchandise worth Rs. 8,000 is given away free as charity by a trading business, what is the correct double entry?",
+    "o": [
+      "Debit Charity A/c; Credit Sales A/c",
+      "Debit Charity A/c; Credit Purchases A/c",
+      "Debit Purchases A/c; Credit Charity A/c",
+      "Debit Drawings A/c; Credit Cash A/c"
+    ],
+    "a": 1,
+    "e": "Charity is an expense (Debited), and because goods leave the store at cost without generating sales revenue, Purchases Account is Credited to reduce the cost of goods available for sale."
+  },
+  {
+    "id": "mgt101-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which of the following transactions should NOT be recorded in the \"Sales\" Account?",
+    "o": [
+      "Merchandise sold on 30-day credit",
+      "Sale of goods originally debited to Purchases",
+      "Sale of old office fixtures previously used in the shop",
+      "Merchandise sold for cash"
+    ],
+    "a": 2,
+    "e": "In financial accounting, the Sales Account records ONLY the sale of merchandise bought for resale. Selling used office fixtures is a disposal of a fixed asset and credits Fixtures/Disposal Account."
+  },
+  {
+    "id": "mgt101-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "When the owner takes merchandise costing Rs. 12,000 from the shop for personal household use, the correct journal entry is:",
+    "o": [
+      "Debit Capital A/c; Credit Cash A/c",
+      "Debit Drawings A/c; Credit Sales A/c",
+      "Debit Purchases A/c; Credit Drawings A/c",
+      "Debit Drawings A/c; Credit Purchases A/c"
+    ],
+    "a": 3,
+    "e": "Owner withdrawals increase Drawings (Debited), and removing inventory at cost reduces goods available for resale by Crediting Purchases Account (no profit is earned on personal drawings)."
+  },
+  {
+    "id": "mgt101-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Double-Entry & DEAD-CLIC",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Under the traditional three-fold classification of ledger accounts, Trade Debtors and Trade Creditors belong to which account class?",
+    "o": [
+      "Personal Accounts",
+      "Real Accounts",
+      "Nominal Accounts",
+      "Contra-Asset Accounts"
+    ],
+    "a": 0,
+    "e": "Personal Accounts represent individuals, firms, and organizations with whom the business transacts—including Trade Debtors (customers), Trade Creditors (suppliers), and Capital."
+  },
+  {
+    "id": "mgt101-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Vouchers & Source Documents",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which accounting voucher is used specifically to record non-cash transactions such as credit purchases, depreciation, and error rectifications?",
+    "o": [
+      "Payment Voucher",
+      "Journal Voucher",
+      "Petty Cash Voucher",
+      "Receipt Voucher"
+    ],
+    "a": 1,
+    "e": "A Journal Voucher (JV) authorizes transactions that do not involve immediate cash or bank inflows/outflows, whereas Receipt Vouchers and Payment Vouchers cover cash and bank movements."
+  },
+  {
+    "id": "mgt101-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Vouchers & Source Documents",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which of the following is NOT one of the three standard accounting voucher types taught in VU Financial Accounting?",
+    "o": [
+      "Payment Voucher",
+      "Journal Voucher",
+      "Drawings Voucher",
+      "Receipt Voucher"
+    ],
+    "a": 2,
+    "e": "Standard accounting systems use Receipt Vouchers (inflows), Payment Vouchers (outflows), and Journal Vouchers (non-cash entries). There is no separate \"Drawings Voucher\"—cash drawings use a Payment Voucher and goods drawings use a Journal Voucher."
+  },
+  {
+    "id": "mgt101-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Vouchers & Source Documents",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When depositing cash or customer cheques into the business's bank current account, which source document is completed as proof of deposit?",
+    "o": [
+      "Debit Note",
+      "Sales Invoice",
+      "Credit Note",
+      "Paying-in Slip (Deposit Slip)"
+    ],
+    "a": 3,
+    "e": "A Paying-in Slip (deposit slip) is filled out whenever cash or cheques are lodged into a bank account, with the stamped counterfoil serving as the source document for the Cash Book entry."
+  },
+  {
+    "id": "mgt101-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "The Sales Day Book (Sales Journal) is best described as a chronological listing of:",
+    "o": [
+      "Credit sales of merchandise bought for resale",
+      "All sales including surplus office machinery",
+      "Individual customer ledger balances",
+      "All cash and credit sales combined"
+    ],
+    "a": 0,
+    "e": "The Sales Day Book is a book of prime entry exclusively listing credit sales invoices for resale merchandise; cash sales go to the Cash Book and credit sales of fixed assets go to the General Journal."
+  },
+  {
+    "id": "mgt101-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "At the end of the month, the periodic total of the Sales Day Book is posted to which side of the Sales Account in the General Ledger?",
+    "o": [
+      "Credit side of each Customer Account",
+      "Credit side of the Sales Account",
+      "Debit side of the Sales Account",
+      "Debit side of the Cash Account"
+    ],
+    "a": 1,
+    "e": "Individual credit sales invoices are debited to each debtor's account in the Sales Ledger, and the monthly total of the Sales Day Book is posted to the Credit side of the Sales Account in the General Ledger."
+  },
+  {
+    "id": "mgt101-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Credit Notes issued by our business to customers who return damaged goods are first recorded in which book of original entry?",
+    "o": [
+      "Return Outwards Journal",
+      "Purchases Day Book",
+      "Return Inwards Journal",
+      "Cash Book"
+    ],
+    "a": 2,
+    "e": "When customers return merchandise, we issue a Credit Note reducing the amount they owe us and enter it in the Return Inwards (Sales Returns) Journal."
+  },
+  {
+    "id": "mgt101-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "At month-end, the total of the Return Outwards (Purchases Returns) Journal is transferred to which side of the Return Outwards Account?",
+    "o": [
+      "Debit side of Purchases Account",
+      "Credit side of Suppliers Ledger",
+      "Debit side of Return Outwards Account",
+      "Credit side of Return Outwards Account"
+    ],
+    "a": 3,
+    "e": "Return Outwards reduces Purchases (a Debit-normal account), so Return Outwards carries a normal Credit balance; its monthly total is posted to the Credit side of the Return Outwards Account."
+  },
+  {
+    "id": "mgt101-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "A purchase invoice lists 5 units at Rs. 800 each, less a 25% Trade Discount and a 5% Cash Discount if settled within 10 days. If paid on Day 6, what is the exact cheque amount?",
+    "o": [
+      "Rs. 2,850",
+      "Rs. 3,800",
+      "Rs. 2,800",
+      "Rs. 3,000"
+    ],
+    "a": 0,
+    "e": "Gross price = 5 × 800 = Rs. 4,000. Deduct 25% Trade Discount (Rs. 1,000) → Net Invoice = Rs. 3,000. Deduct 5% Cash Discount on Rs. 3,000 (Rs. 150) → Cheque amount = 3,000 − 150 = Rs. 2,850."
+  },
+  {
+    "id": "mgt101-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "We sold 25 items at Rs. 120 each less a 20% Trade Discount. The customer later returns 4 defective items. What is the exact amount of the Credit Note to be issued?",
+    "o": [
+      "Rs. 480",
+      "Rs. 384",
+      "Rs. 400",
+      "Rs. 360"
+    ],
+    "a": 1,
+    "e": "Net invoiced price per item after 20% trade discount = Rs. 120 × 0.80 = Rs. 96. For 4 returned items, Credit Note = 4 × Rs. 96 = Rs. 384 (returns are always valued at net invoiced price)."
+  },
+  {
+    "id": "mgt101-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Subsidiary Day Books & Discounts",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which pair of transactions should be entered in the General Journal rather than in specialized Sales or Purchases Day Books?",
+    "o": [
+      "Credit sales of merchandise and credit purchases of resale stock",
+      "Payments to suppliers and receipts from debtors",
+      "Office fixtures bought on credit and sale of surplus machinery on credit",
+      "Cash purchases and cash sales"
+    ],
+    "a": 2,
+    "e": "Specialized Sales and Purchases Day Books handle ONLY resale merchandise. Buying or selling non-current assets (fixtures, machinery) on credit is non-routine and must be entered in the General Journal."
+  },
+  {
+    "id": "mgt101-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Rs. 15,000 cash taken from the office cash till and deposited into the business bank account is entered in the Three-Column Cash Book as:",
+    "o": [
+      "Debit Capital column Rs. 15,000; Credit Cash column Rs. 15,000",
+      "Debit Cash column Rs. 15,000; Credit Bank column Rs. 15,000",
+      "Debit Bank column Rs. 15,000; Credit Bank column Rs. 15,000",
+      "Debit Bank column Rs. 15,000; Credit Cash column Rs. 15,000"
+    ],
+    "a": 3,
+    "e": "Depositing office cash into the bank increases the Bank asset (Debit Bank column) and decreases office Cash (Credit Cash column), marked with \"C\" for Contra Entry in the Folio column."
+  },
+  {
+    "id": "mgt101-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "What does a Credit balance of Rs. 2,000 in the CASH column (not Bank column) of a Cash Book indicate?",
+    "o": [
+      "The bookkeeper has made an accounting error",
+      "The business holds Rs. 2,000 cash in hand",
+      "The business obtained a cash overdraft from the bank",
+      "Rs. 2,000 cash discount was allowed"
+    ],
+    "a": 0,
+    "e": "A business cannot physically pay out more physical cash than it holds in the till, so the Cash column can only have a Debit or zero balance; a Credit balance in Cash proves a recording error."
+  },
+  {
+    "id": "mgt101-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "In a Three-Column Cash Book, the period-end total of the \"Discount Allowed\" column (on the Debit side) is posted to:",
+    "o": [
+      "Debit side of Discount Received Account",
+      "Debit side of Discount Allowed Account",
+      "Credit side of Bank Account",
+      "Credit side of Discount Allowed Account"
+    ],
+    "a": 1,
+    "e": "Discount Allowed is a business expense (Debit-normal). Because the Discount columns are memorandum columns, the total of Discount Allowed is posted directly to the Debit of the Discount Allowed Account."
+  },
+  {
+    "id": "mgt101-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "A firm operates an Imprest Petty Cash System with a fixed float of Rs. 20,000. During March, the petty cashier spends Rs. 14,600 on postage, tea, and local fares. How much cash must be reimbursed at month-end?",
+    "o": [
+      "Rs. 34,600",
+      "Rs. 5,400",
+      "Rs. 14,600",
+      "Rs. 20,000"
+    ],
+    "a": 2,
+    "e": "Under the Imprest System, the exact amount spent (Rs. 14,600) is reimbursed so that Rs. 5,400 remaining plus Rs. 14,600 reimbursement restores the fixed float to Rs. 20,000."
+  },
+  {
+    "id": "mgt101-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What is the primary recordkeeping effect on the General Ledger when a business maintains an analytical Petty Cash Book?",
+    "o": [
+      "No expense entries are ever posted to the General Ledger",
+      "Double the number of entries are posted to the General Ledger",
+      "The main Cash Book is eliminated completely",
+      "Far fewer individual entries are posted to the General Ledger"
+    ],
+    "a": 3,
+    "e": "An analytical Petty Cash Book groups dozens of minor cash vouchers into expense columns so only periodic column totals are posted to the General Ledger, keeping the General Ledger uncluttered."
+  },
+  {
+    "id": "mgt101-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cash Books & Petty Cash",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "When Raza writes a cheque for Rs. 50,000 payable to Tariq to settle an invoice, Raza is legally known as the:",
+    "o": [
+      "Drawer",
+      "Drawee",
+      "Endorsee",
+      "Payee"
+    ],
+    "a": 0,
+    "e": "The person who writes and signs the cheque is the Drawer (Raza), the bank instructed to pay is the Drawee, and the person receiving the money (Tariq) is the Payee."
+  },
+  {
+    "id": "mgt101-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Ledger & Trial Balance",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In double-entry bookkeeping, transferring monetary entries from Journals and Day Books into their respective Ledger T-accounts is called:",
+    "o": [
+      "Casting",
+      "Posting",
+      "Journalizing",
+      "Balancing"
+    ],
+    "a": 1,
+    "e": "Journalizing records transactions chronologically in books of prime entry, Posting transfers them to individual ledger accounts, and Balancing equalizes both sides of a ledger account."
+  },
+  {
+    "id": "mgt101-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Ledger & Trial Balance",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Individual personal accounts of credit suppliers (Trade Creditors) are maintained inside which ledger?",
+    "o": [
+      "Sales Ledger",
+      "Nominal Ledger",
+      "Purchases Ledger",
+      "Cash Book"
+    ],
+    "a": 2,
+    "e": "Suppliers' individual accounts are held in the Purchases Ledger (Creditors Subsidiary Ledger), customers' accounts in the Sales Ledger, and asset/liability/income/expense accounts in the General (Nominal) Ledger."
+  },
+  {
+    "id": "mgt101-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Ledger & Trial Balance",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Which of the following best describes the nature and primary purpose of a Trial Balance (TB)?",
+    "o": [
+      "A statutory replacement for the Balance Sheet",
+      "A special ledger account opened for missing cash",
+      "A financial statement proving exact profitability",
+      "A list of closing Debit and Credit ledger balances checking arithmetic accuracy"
+    ],
+    "a": 3,
+    "e": "A Trial Balance (TB) is a two-column memorandum schedule extracting all Debit and Credit balances from the ledger to verify that Total Debits equal Total Credits arithmetically."
+  },
+  {
+    "id": "mgt101-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "General Ledger & Trial Balance",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Assuming normal balances, which group of accounts appears exclusively in the DEBIT column of a Trial Balance?",
+    "o": [
+      "Cash, Furniture, Vehicle, and Purchases",
+      "Return Outwards, Creditors, and Accrued Rent",
+      "Sales, Creditors, Capital, and Bank Loan",
+      "Accumulated Depreciation, Discount Received, and Capital"
+    ],
+    "a": 0,
+    "e": "Cash, Furniture, and Vehicle are Assets, and Purchases is a cost/expense—all belong to DEAD (Drawings, Expenses, Assets — Debit) accounts with normal Debit balances shown in the Debit column of the Trial Balance."
+  },
+  {
+    "id": "mgt101-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "A credit sale of Rs. 10,500 to A. Henry was mistakenly debited to P. Henry's account. What type of error is this, and does it affect Trial Balance agreement?",
+    "o": [
+      "Error of Principle; breaks Trial Balance",
+      "Error of Commission; does NOT affect Trial Balance agreement",
+      "Error of Omission; breaks Trial Balance",
+      "Compensating Error; requires Suspense Account"
+    ],
+    "a": 1,
+    "e": "Posting the correct amount to the correct side (Debit) of the wrong customer's personal account is an Error of Commission. Because Total Debits still equal Total Credits, the Trial Balance still agrees."
+  },
+  {
+    "id": "mgt101-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Charging Rs. 8,000 paid for routine motor vehicle engine repairs to the Motor Vehicles Asset Account is classified as:",
+    "o": [
+      "Error of Original Entry",
+      "Error of Complete Omission",
+      "Error of Principle",
+      "Error of Commission"
+    ],
+    "a": 2,
+    "e": "Violating a fundamental accounting rule—such as treating a Revenue Expense (repairs) as a Capital Asset (Motor Vehicles)—is an Error of Principle. It does not disturb Trial Balance totals but overstates profit and assets."
+  },
+  {
+    "id": "mgt101-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense",
+    "topicOrder": 23,
+    "questionType": "scenario",
+    "q": "A cheque payment of Rs. 13,400 for motor expenses was credited properly in the Cash Book, but completely omitted from the Motor Expenses Ledger Account. How does this affect the Trial Balance?",
+    "o": [
+      "Trial Balance Debit total will be Rs. 26,800 LESS than Credit total",
+      "Trial Balance still agrees",
+      "Trial Balance Credit total will be Rs. 13,400 LESS than Debit total",
+      "Trial Balance Debit total will be Rs. 13,400 LESS than Credit total"
+    ],
+    "a": 3,
+    "e": "This is a single-sided omission: the Credit entry in Bank (Rs. 13,400) was posted, while the Debit entry in Motor Expenses was missed, leaving Total Debits Rs. 13,400 short and requiring a Debit Suspense Account."
+  },
+  {
+    "id": "mgt101-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "A cash sale of Rs. 10,000 was erroneously debited to Sales Account and credited to Cash Account (Complete Reversal). What rectifying journal entry fixes this error?",
+    "o": [
+      "Debit Cash A/c Rs. 20,000; Credit Sales A/c Rs. 20,000",
+      "Debit Cash A/c Rs. 10,000; Credit Sales A/c Rs. 10,000",
+      "Debit Sales A/c Rs. 20,000; Credit Cash A/c Rs. 20,000",
+      "Debit Cash A/c Rs. 10,000; Credit Suspense A/c Rs. 10,000"
+    ],
+    "a": 0,
+    "e": "To reverse a completely inverted entry, you must pass DOUBLE the amount (Rs. 20,000): the first Rs. 10,000 cancels the incorrect posting and the second Rs. 10,000 records the true cash sale."
+  },
+  {
+    "id": "mgt101-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rectification of Errors & Suspense",
+    "topicOrder": 25,
+    "questionType": "scenario",
+    "q": "After extracting a Trial Balance, the Purchases Account was found to be overcast (added too high) by Rs. 4,500. What is the correct rectifying journal entry?",
+    "o": [
+      "Debit Creditors A/c Rs. 4,500; Credit Purchases A/c Rs. 4,500",
+      "Debit Suspense A/c Rs. 4,500; Credit Purchases A/c Rs. 4,500",
+      "Debit Sales A/c Rs. 4,500; Credit Purchases A/c Rs. 4,500",
+      "Debit Purchases A/c Rs. 4,500; Credit Suspense A/c Rs. 4,500"
+    ],
+    "a": 1,
+    "e": "Overcasting Purchases inflated its Debit balance by Rs. 4,500 (a one-sided casting error). To reduce Purchases, Credit Purchases Account Rs. 4,500 and Debit Suspense Account Rs. 4,500."
+  },
+  {
+    "id": "mgt101-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "A Credit balance brought down (b/d) on a Rent Expense Account at the start of a new accounting year indicates that:",
+    "o": [
+      "The landlord owes a refund to the business",
+      "The business has prepaid rent for the coming year",
+      "The business owes unpaid accrued rent at the Balance Sheet date",
+      "Rent was wrongly debited to Land Account"
+    ],
+    "a": 2,
+    "e": "Accrued (outstanding) expenses are Current Liabilities carrying a Credit balance. Therefore, a Credit balance b/d on Rent Expense means rent incurred last year remains unpaid and owed."
+  },
+  {
+    "id": "mgt101-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "A Debit balance brought down (b/d) on a Packing Materials Expense Account at year-end signifies that:",
+    "o": [
+      "The business owes suppliers for packing materials",
+      "The business holds an unused stock of packing materials (Current Asset)",
+      "Packing materials were stolen during the year",
+      "Total purchases exceeded sales revenue"
+    ],
+    "a": 1,
+    "e": "Unused supplies or prepaid expenses represent future economic benefits (Current Assets), which carry a normal Debit balance brought down into the next accounting period."
+  },
+  {
+    "id": "mgt101-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "The portion of a 12-month Prepaid Insurance policy that has EXPIRED during the current accounting period must be reported as:",
+    "o": [
+      "Insurance Expense (Profit & Loss Account)",
+      "Insurance Payable (Current Liability)",
+      "Unearned Revenue (Current Liability)",
+      "Prepaid Insurance (Current Asset)"
+    ],
+    "a": 0,
+    "e": "As prepaid insurance coverage is consumed over time, the expired portion becomes Insurance Expense in the Profit & Loss Account, while only the remaining unexpired balance stays as a Current Asset."
+  },
+  {
+    "id": "mgt101-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "On October 1, 2025, a company pays Rs. 36,000 for a 12-month fire insurance policy. For the financial year ended December 31, 2025, what amounts appear in the Income Statement and Balance Sheet?",
+    "o": [
+      "Expense Rs. 12,000; Accrued Liability Rs. 24,000",
+      "Expense Rs. 27,000; Prepaid Asset Rs. 9,000",
+      "Expense Rs. 36,000; Prepaid Asset Rs. 0",
+      "Expense Rs. 9,000; Prepaid Asset Rs. 27,000"
+    ],
+    "a": 3,
+    "e": "Monthly cost = 36,000 ÷ 12 = Rs. 3,000. From Oct 1 to Dec 31 is 3 expired months → Insurance Expense = 3 × 3,000 = Rs. 9,000. The remaining 9 months (9 × 3,000 = Rs. 27,000) are Prepaid Insurance (Current Asset)."
+  },
+  {
+    "id": "mgt101-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Cash collected in advance from a tenant for next year's warehouse rent (Unearned Rent) is classified on the Balance Sheet as:",
+    "o": [
+      "Current Asset",
+      "Non-Current Asset",
+      "Current Liability",
+      "Operating Expense"
+    ],
+    "a": 2,
+    "e": "Unearned Revenue represents an obligation to provide goods, services, or rental space in a future period; therefore, it is reported as a Current Liability until earned."
+  },
+  {
+    "id": "mgt101-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Commission earned by a business in December 2025 that will not be received in cash until January 2026 is recorded via which adjusting entry?",
+    "o": [
+      "Debit Commission Income A/c; Credit Unearned Commission",
+      "Debit Accrued Commission Receivable; Credit Commission Income A/c",
+      "Debit Commission Expense A/c; Credit Accrued Liability",
+      "Debit Cash A/c; Credit Commission Income A/c"
+    ],
+    "a": 1,
+    "e": "Earned but unreceived revenue is Accrued Income (Current Asset), so you Debit Accrued Commission Receivable and Credit Commission Income to include it in December's Profit & Loss Account."
+  },
+  {
+    "id": "mgt101-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 7,
+    "questionType": "scenario",
+    "q": "If an accountant forgets to pass the adjusting entry for Rs. 15,000 of Accrued (Unpaid) Salaries at year-end, what is the resulting error in the financial statements?",
+    "o": [
+      "Expenses are understated, Net Profit is overstated, and Liabilities are understated",
+      "Net Profit is unaffected because no cash was paid",
+      "Expenses are overstated and Net Profit is understated",
+      "Assets are understated and Liabilities are overstated"
+    ],
+    "a": 0,
+    "e": "Omitting an accrued expense leaves Salaries Expense Rs. 15,000 too low (overstating Net Profit and Equity by Rs. 15,000) and omits the Rs. 15,000 Current Liability from the Balance Sheet."
+  },
+  {
+    "id": "mgt101-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Accruals & Prepayments",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which of the following items appears as a CURRENT ASSET on a company's Balance Sheet?",
+    "o": [
+      "Outstanding (Accrued) Expenses",
+      "Accumulated Depreciation",
+      "Unearned Revenue",
+      "Prepaid Expenses"
+    ],
+    "a": 3,
+    "e": "Prepaid Expenses represent paid-for future benefits classified as Current Assets. Outstanding Expenses and Unearned Revenue are Current Liabilities, and Accumulated Depreciation is a Contra-Asset."
+  },
+  {
+    "id": "mgt101-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Closing Entries",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "At year-end, when preparing closing entries, the Net Profit calculated in the Profit & Loss Account is transferred to the CREDIT side of which account?",
+    "o": [
+      "Drawings Account",
+      "Trial Balance",
+      "Capital Account",
+      "Trading Account"
+    ],
+    "a": 2,
+    "e": "Net Profit increases Owner's Equity, so the closing entry Debits Profit & Loss Account and Credits the Owner's Capital Account."
+  },
+  {
+    "id": "mgt101-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Closing Entries",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which set of accounts is completely closed (reset to a zero balance) at the end of every accounting year via Closing Entries?",
+    "o": [
+      "Closing Inventory and Prepaid Rent",
+      "Sales, Purchases, Expenses, and Drawings",
+      "Cash, Debtors, and Machinery",
+      "Capital, Bank Loan, and Creditors"
+    ],
+    "a": 1,
+    "e": "Temporary (Nominal) accounts—Revenues, Purchases, Expenses, and Drawings—measure performance for one period only and are closed to zero at year-end; Real and Personal accounts carry forward."
+  },
+  {
+    "id": "mgt101-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Gross Profit in a Trading Account is strictly defined as:",
+    "o": [
+      "Excess of Net Sales over Cost of Goods Sold (COGS)",
+      "Net Sales minus Operating Expenses",
+      "Sales minus Purchases only",
+      "Net Profit plus Drawings"
+    ],
+    "a": 0,
+    "e": "Gross Profit equals Net Sales minus Cost of Goods Sold (COGS) and measures core merchandising margin before deducting indirect selling and administrative expenses."
+  },
+  {
+    "id": "mgt101-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Why is Carriage Inwards charged to the Trading Account rather than the Profit & Loss Account?",
+    "o": [
+      "Because it relates to delivering goods to customers",
+      "Because it is a capital expenditure on delivery vans",
+      "Because it is paid in cash rather than by cheque",
+      "Because it is a direct expense incurred to acquire and bring resale goods to the store"
+    ],
+    "a": 3,
+    "e": "Carriage Inwards is part of the direct cost of purchasing inventory and placing it in saleable location, so it belongs inside Cost of Goods Sold (COGS) in the Trading Account; Carriage Outwards is a selling expense in Profit & Loss."
+  },
+  {
+    "id": "mgt101-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Given Sales Rs. 82,000, Opening Stock Rs. 13,000, Purchases Rs. 64,000, Carriage Inwards Rs. 2,000, and Closing Stock Rs. 9,000, what is Cost of Goods Sold (COGS)?",
+    "o": [
+      "Rs. 79,000",
+      "Rs. 62,000",
+      "Rs. 70,000",
+      "Rs. 68,000"
+    ],
+    "a": 2,
+    "e": "Cost of Goods Sold (COGS) = Opening Stock (13,000) + Purchases (64,000) + Carriage Inwards (2,000) − Closing Stock (9,000) = 79,000 − 9,000 = Rs. 70,000."
+  },
+  {
+    "id": "mgt101-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "If Net Sales are Rs. 95,000, Cost of Goods Sold (COGS) is Rs. 60,000, and Operating Expenses are Rs. 20,000, what is Gross Profit?",
+    "o": [
+      "Rs. 15,000",
+      "Rs. 35,000",
+      "Rs. 55,000",
+      "Rs. 75,000"
+    ],
+    "a": 1,
+    "e": "Gross Profit = Net Sales − Cost of Goods Sold (COGS) = Rs. 95,000 − Rs. 60,000 = Rs. 35,000. Operating Expenses (Rs. 20,000) are deducted afterwards to find Net Profit (Rs. 15,000)."
+  },
+  {
+    "id": "mgt101-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What is the direct effect of a DECREASE in the valuation of Closing Stock on Gross Profit?",
+    "o": [
+      "Gross Profit decreases",
+      "Gross Profit remains unchanged",
+      "Only Operating Expenses increase",
+      "Gross Profit increases"
+    ],
+    "a": 0,
+    "e": "Because Closing Stock is subtracted in Cost of Goods Sold (COGS), a lower Closing Stock increases COGS and therefore directly decreases Gross Profit by the exact same amount."
+  },
+  {
+    "id": "mgt101-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "When Closing Stock is ALREADY GIVEN INSIDE the Trial Balance (rather than as an outside adjustment note), where does it appear in the Final Accounts?",
+    "o": [
+      "Profit & Loss Account only",
+      "Trading Account only",
+      "Both Trading Account and Balance Sheet",
+      "Balance Sheet (Current Assets) only"
+    ],
+    "a": 3,
+    "e": "When Closing Stock appears inside the Trial Balance, Purchases have already been adjusted for opening and closing stock; therefore, Closing Stock is shown ONLY ONCE on the Balance Sheet under Current Assets."
+  },
+  {
+    "id": "mgt101-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trading Account & COGS",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Under a periodic inventory system, how is the physical value of Closing Stock normally determined at the end of an accounting period?",
+    "o": [
+      "By subtracting Opening Stock from Sales",
+      "By copying the Purchases ledger balance",
+      "By conducting a physical stocktaking count and valuing items",
+      "By reading the Trial Balance debit column"
+    ],
+    "a": 2,
+    "e": "In a periodic system, inventory records are not updated after every single sale, so the business conducts a physical year-end stocktaking count and values the units under International Accounting Standard 2 (IAS-2) rules."
+  },
+  {
+    "id": "mgt101-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Profit & Loss Account",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which financial statement summarizes the profitability (revenues minus expenses) of an organization over a specific accounting period?",
+    "o": [
+      "Trial Balance",
+      "Trading and Profit & Loss Account (Income Statement)",
+      "Bank Reconciliation Statement",
+      "Balance Sheet"
+    ],
+    "a": 1,
+    "e": "The Trading and Profit & Loss Account (Income Statement) measures financial performance—profit or loss—over an entire period, whereas the Balance Sheet captures financial position at one point in time."
+  },
+  {
+    "id": "mgt101-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Profit & Loss Account",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "If Gross Profit is Rs. 50,000, Other Income is Rs. 0, and Net Profit equals 25% of Gross Profit, what must total Operating Expenses be?",
+    "o": [
+      "Rs. 37,500",
+      "Rs. 40,000",
+      "Rs. 12,500",
+      "Rs. 25,000"
+    ],
+    "a": 0,
+    "e": "Net Profit = 25% × Rs. 50,000 = Rs. 12,500. Since Gross Profit − Operating Expenses = Net Profit, Operating Expenses = 50,000 − 12,500 = Rs. 37,500."
+  },
+  {
+    "id": "mgt101-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Profit & Loss Account",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which of the following is an example of an Operating Expense charged to the Profit & Loss Account?",
+    "o": [
+      "Purchasing new factory production machinery",
+      "Purchasing long-term shares in another company",
+      "Buying office computers for five-year use",
+      "Paying monthly office cleaning services"
+    ],
+    "a": 3,
+    "e": "Monthly office cleaning services are recurring Revenue Expenditure (Operating Expense). Buying machinery, computers, or outside company shares are Capital Expenditures/Investments recorded as Assets."
+  },
+  {
+    "id": "mgt101-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Balance Sheet & Working Capital",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What is the primary objective of preparing a Balance Sheet (Statement of Financial Position)?",
+    "o": [
+      "To measure only cash receipts and payments",
+      "To calculate Gross Profit on merchandise sales",
+      "To ascertain the true financial position (Assets, Liabilities, and Equity) on a specific date",
+      "To verify the arithmetic accuracy of ledger postings"
+    ],
+    "a": 2,
+    "e": "The Balance Sheet reports what an entity owns (Assets), owes (Liabilities), and retains for owners (Equity) at a specific reporting date, revealing its true financial position."
+  },
+  {
+    "id": "mgt101-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Balance Sheet & Working Capital",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which of the following correctly lists Current Assets in DESCENDING order of liquidity (most liquid first) on a Balance Sheet?",
+    "o": [
+      "Stock, Bank, Cash, Debtors",
+      "Cash, Bank, Debtors, Stock",
+      "Stock, Debtors, Bank, Cash",
+      "Debtors, Stock, Bank, Cash"
+    ],
+    "a": 1,
+    "e": "In descending liquidity order, the most immediately spendable assets appear first: Cash in Hand → Cash at Bank → Trade Debtors → Inventory (Stock), which takes longest to sell and collect."
+  },
+  {
+    "id": "mgt101-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Balance Sheet & Working Capital",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which condition is TRUE when a company has NEGATIVE Working Capital?",
+    "o": [
+      "Current Assets < Current Liabilities",
+      "Current Assets > Current Liabilities",
+      "Current Assets = Current Liabilities",
+      "Fixed Assets < Long-Term Liabilities"
+    ],
+    "a": 0,
+    "e": "Working Capital = Current Assets − Current Liabilities. When Current Assets are less than Current Liabilities, Working Capital turns negative, indicating potential short-term liquidity difficulty."
+  },
+  {
+    "id": "mgt101-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Balance Sheet & Working Capital",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "A firm has Opening Capital Rs. 180,000, Drawings Rs. 25,000, Additional Capital introduced Rs. 20,000, and Closing Capital Rs. 235,000. What was the Net Profit for the year?",
+    "o": [
+      "Rs. 80,000",
+      "Rs. 30,000",
+      "Rs. 55,000",
+      "Rs. 60,000"
+    ],
+    "a": 3,
+    "e": "Closing Capital = Opening Capital + Additional Capital + Net Profit − Drawings → 235,000 = 180,000 + 20,000 + Net Profit − 25,000 → 235,000 = 175,000 + Net Profit → Net Profit = Rs. 60,000."
+  },
+  {
+    "id": "mgt101-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Balance Sheet & Working Capital",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Patents, Copyrights, Trademarks, and Purchased Goodwill are collectively classified on the Balance Sheet as:",
+    "o": [
+      "Operating Expenses",
+      "Current Assets",
+      "Intangible Non-Current Assets",
+      "Fictitious Liabilities"
+    ],
+    "a": 2,
+    "e": "Intangible Assets lack physical substance yet confer long-term legal or economic rights to the business; Patents, Copyrights, Trademarks, and Goodwill are Non-Current Intangible Assets."
+  },
+  {
+    "id": "mgt101-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "When a Bank Statement (Pass Book) shows a DEBIT balance, what does it signify for the business?",
+    "o": [
+      "A favorable cash surplus in the bank",
+      "An unfavorable Bank Overdraft balance",
+      "Unpresented cheques exceed cash in hand",
+      "A favorable Debit balance as per the Cash Book"
+    ],
+    "a": 1,
+    "e": "Under the mirror-sign rule, deposits are a liability to the bank (Credit = favorable), so a Debit balance on the Bank Statement means the customer owes the bank—an unfavorable Bank Overdraft."
+  },
+  {
+    "id": "mgt101-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "A cheque written and sent by our business to a supplier that has NOT yet cleared through the banking system by month-end is called:",
+    "o": [
+      "An unpresented cheque",
+      "A dishonored cheque",
+      "A standing order",
+      "An uncredited deposit"
+    ],
+    "a": 0,
+    "e": "An unpresented (outstanding) cheque has already been credited in our Cash Book when issued, but the supplier has not yet presented it to the bank for payment."
+  },
+  {
+    "id": "mgt101-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which statement accurately describes the nature of a Bank Reconciliation Statement (BRS)?",
+    "o": [
+      "It replaces the need to maintain a Cash Book",
+      "It is sent by the bank whenever the customer overdraws the account",
+      "It is part of the double-entry General Ledger system",
+      "It is drawn up by the business as a memorandum schedule to reconcile Cash Book and Bank Statement balances"
+    ],
+    "a": 3,
+    "e": "A Bank Reconciliation Statement (BRS) is an internal control schedule prepared by the firm—NOT part of double-entry books and NOT prepared by the bank—to verify and explain balance differences."
+  },
+  {
+    "id": "mgt101-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Adjusted Cash Book shows a favorable Debit balance of Rs. 38,000. Unpresented cheques total Rs. 9,500 and uncredited deposits (deposits in transit) total Rs. 4,500. What is the Bank Statement balance?",
+    "o": [
+      "Rs. 33,000 Credit",
+      "Rs. 24,000 Credit",
+      "Rs. 43,000 Credit",
+      "Rs. 52,000 Credit"
+    ],
+    "a": 2,
+    "e": "Starting from favorable Adjusted Cash Book (Rs. 38,000): Add Unpresented Cheques (+Rs. 9,500) minus Uncredited Deposits (−Rs. 4,500) = Rs. 43,000 favorable (Credit) balance on the Bank Statement."
+  },
+  {
+    "id": "mgt101-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "q": "A business has an Unfavorable (Overdraft) Adjusted Cash Book balance of Rs. 12,000 (Cr). Unpresented cheques are Rs. 5,000 and uncredited cheques are Rs. 3,000. What balance appears on the Bank Statement?",
+    "o": [
+      "Rs. 20,000 Overdraft (Dr)",
+      "Rs. 10,000 Overdraft (Dr)",
+      "Rs. 4,000 Favorable (Cr)",
+      "Rs. 14,000 Overdraft (Dr)"
+    ],
+    "a": 1,
+    "e": "Using signed arithmetic: Adjusted Cash Book = −12,000; Add Unpresented (+5,000) minus Uncredited (−3,000) = −10,000 → Rs. 10,000 Bank Overdraft (Debit balance on Bank Statement)."
+  },
+  {
+    "id": "mgt101-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bank Reconciliation Statement (BRS)",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which of the following items requires a CREDIT entry in the Adjusted Cash Book (rather than appearing inside the Bank Reconciliation Statement)?",
+    "o": [
+      "Bank service charges and a dishonored (Non-Sufficient Funds (NSF)) customer cheque",
+      "Direct deposit made by a debtor into the bank",
+      "Unpresented cheques issued to suppliers",
+      "Uncredited deposits in transit"
+    ],
+    "a": 0,
+    "e": "Bank charges and dishonored Non-Sufficient Funds (NSF) cheques have already been deducted by the bank and must be Credited in the Adjusted Cash Book to bring the business's records up to date."
+  },
+  {
+    "id": "mgt101-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What is the PRIMARY accounting objective of charging Depreciation on fixed assets each year?",
+    "o": [
+      "To accumulate physical cash reserves to replace the asset",
+      "To report fixed assets at current resale market value",
+      "To legally minimize shareholder dividends",
+      "To allocate the asset's cost over its useful life and calculate true periodic profit"
+    ],
+    "a": 3,
+    "e": "Under International Accounting Standard 16 (IAS-16) and the Matching Concept, depreciation systematically spreads a fixed asset's depreciable cost over its useful life to determine true profit; it is non-cash and does not create a replacement fund."
+  },
+  {
+    "id": "mgt101-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Under International Accounting Standard 16 (IAS-16), which cost is NOT capitalizable as part of the acquisition cost of a new machine?",
+    "o": [
+      "Site preparation and installation wages",
+      "Initial delivery and handling charges",
+      "General administrative overhead and carriage outwards",
+      "Non-refundable import duty"
+    ],
+    "a": 2,
+    "e": "Only costs directly attributable to bringing the asset to its location and working condition are capitalized. General administrative overhead and carriage outwards are expensed immediately."
+  },
+  {
+    "id": "mgt101-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "All costs incurred on an incomplete fixed asset under construction up to the Balance Sheet date must be transferred to which account?",
+    "o": [
+      "Accumulated Depreciation Account",
+      "Capital Work in Progress Account",
+      "Capital Account",
+      "Profit & Loss Account"
+    ],
+    "a": 1,
+    "e": "Incomplete long-term construction projects are accumulated in Capital Work in Progress (CWIP) until completed and ready for use, when they transfer to the relevant Fixed Asset account and begin depreciating."
+  },
+  {
+    "id": "mgt101-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In the Trial Balance and Balance Sheet, Accumulated Depreciation (Provision for Depreciation) is classified as which type of account?",
+    "o": [
+      "Contra-Asset Account (Credit balance)",
+      "Current Asset (Debit balance)",
+      "Current Liability (Credit balance)",
+      "Operating Expense (Debit balance)"
+    ],
+    "a": 0,
+    "e": "Accumulated Depreciation is a Contra-Asset Account carrying a Credit balance; on the Balance Sheet it is deducted directly from the asset's Original Cost to show Written Down Value (WDV)."
+  },
+  {
+    "id": "mgt101-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "A firm buys machinery for Rs. 160,000 with an expected useful life of 5 years and a residual (salvage) value of Rs. 10,000. What is the annual depreciation under the Straight-Line Method (SLM)?",
+    "o": [
+      "Rs. 34,000",
+      "Rs. 25,000",
+      "Rs. 32,000",
+      "Rs. 30,000"
+    ],
+    "a": 3,
+    "e": "Under the Straight-Line Method (SLM), Annual Depreciation = (Original Cost − Residual Value) ÷ Useful Life = (Rs. 160,000 − Rs. 10,000) ÷ 5 = Rs. 150,000 ÷ 5 = Rs. 30,000 per year."
+  },
+  {
+    "id": "mgt101-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "Equipment costing Rs. 320,000 is depreciated at 25% per year using the Reducing Balance Method (RBM). What is its Written Down Value (WDV) at the end of Year 2?",
+    "o": [
+      "Rs. 200,000",
+      "Rs. 160,000",
+      "Rs. 180,000",
+      "Rs. 240,000"
+    ],
+    "a": 2,
+    "e": "Year 1 Depreciation = 25% × 320,000 = Rs. 80,000 → End Year 1 WDV = Rs. 240,000. Year 2 Depreciation = 25% × 240,000 = Rs. 60,000 → End Year 2 Written Down Value (WDV) = 240,000 − 60,000 = Rs. 180,000."
+  },
+  {
+    "id": "mgt101-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "An asset costs Rs. 100,000, has a Residual Value (RV) of Rs. 20,000, and a useful life of 3 years. Using the exact Reducing Balance Method (RBM) formula r = 1 − (RV / Cost)^(1/n), what is the approximate annual depreciation rate?",
+    "o": [
+      "20%",
+      "42%",
+      "27%",
+      "58%"
+    ],
+    "a": 1,
+    "e": "Compute (20,000 / 100,000)^(1/3) = (0.20)^(1/3) ≈ 0.5848. Therefore r = 1 − 0.5848 = 0.4152 ≈ 42% per year under the Reducing Balance Method (RBM)."
+  },
+  {
+    "id": "mgt101-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "A machine costing Rs. 400,000 (5-year life, zero residual value, Straight-Line Method (SLM)) is sold at the end of Year 4 for Rs. 40,000 cash. What is the Gain or Loss on Disposal?",
+    "o": [
+      "Loss of Rs. 40,000",
+      "Loss of Rs. 80,000",
+      "Gain of Rs. 80,000",
+      "Gain of Rs. 40,000"
+    ],
+    "a": 0,
+    "e": "Annual SLM Depreciation = 400,000 ÷ 5 = Rs. 80,000. After 4 years, Accumulated Depreciation = Rs. 320,000 and Written Down Value (WDV) = 400,000 − 320,000 = Rs. 80,000. Proceeds (40,000) − WDV (80,000) = Loss of Rs. 40,000."
+  },
+  {
+    "id": "mgt101-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 15,
+    "questionType": "numerical",
+    "q": "Sanders Construction sold plant originally costing Rs. 80,000 for Rs. 52,000 cash and correctly reported a Gain on Disposal of Rs. 5,000. What was the Accumulated Depreciation at the date of sale?",
+    "o": [
+      "Rs. 47,000",
+      "Rs. 23,000",
+      "Rs. 28,000",
+      "Rs. 33,000"
+    ],
+    "a": 3,
+    "e": "Since Sale Proceeds − Written Down Value (WDV) = Gain, Rs. 52,000 − WDV = Rs. 5,000 → WDV = Rs. 47,000. Since WDV = Cost − Accumulated Depreciation, Accumulated Depreciation = Rs. 80,000 − Rs. 47,000 = Rs. 33,000."
+  },
+  {
+    "id": "mgt101-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "Fixed Assets & Depreciation",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "A building with Original Cost Rs. 500,000 and Accumulated Depreciation Rs. 166,667 is revalued to a fair value of Rs. 600,000. What is the Revaluation Surplus?",
+    "o": [
+      "Rs. 100,000",
+      "Rs. 333,333",
+      "Rs. 266,667",
+      "Rs. 433,333"
+    ],
+    "a": 2,
+    "e": "Carrying Amount (WDV) = Rs. 500,000 − Rs. 166,667 = Rs. 333,333. Revaluation Surplus = Revalued Amount (Rs. 600,000) − WDV (Rs. 333,333) = Rs. 266,667 credited to Revaluation Reserve."
+  },
+  {
+    "id": "mgt101-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bad & Doubtful Debts",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When actual Bad Debts are given as a year-end adjustment outside the Trial Balance, what is the correct journal entry to write them off?",
+    "o": [
+      "Debit Trading A/c; Credit Bad Debts A/c",
+      "Debit Bad Debts A/c; Credit Sundry Debtors A/c",
+      "Debit Provision for Doubtful Debts; Credit Cash A/c",
+      "Debit Debtors A/c; Credit Bad Debts A/c"
+    ],
+    "a": 1,
+    "e": "Writing off confirmed bad debts recognizes an expense (Debit Bad Debts Account) and removes the uncollectible balance from the customer asset (Credit Sundry Debtors Account)."
+  },
+  {
+    "id": "mgt101-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bad & Doubtful Debts",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Trial Balance Sundry Debtors are Rs. 33,200, Further Bad Debts to be written off are Rs. 2,400, and a 10% Provision for Doubtful Debts is required. What TOTAL amount is deducted from Trial Balance Debtors on the Balance Sheet?",
+    "o": [
+      "Rs. 5,480",
+      "Rs. 5,720",
+      "Rs. 2,400",
+      "Rs. 3,080"
+    ],
+    "a": 0,
+    "e": "Good Debtors = 33,200 − 2,400 = Rs. 30,800. New Provision = 10% × 30,800 = Rs. 3,080. Total deducted from Trial Balance Debtors = Further Bad Debts (2,400) + New Provision (3,080) = Rs. 5,480."
+  },
+  {
+    "id": "mgt101-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bad & Doubtful Debts",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "Old Provision for Doubtful Debts brought forward is Rs. 2,500. Year-end Sundry Debtors are Rs. 40,000 and the required New Provision is 5%. What adjusting entry updates the Provision Account?",
+    "o": [
+      "Debit Profit & Loss Rs. 2,000; Credit Provision Rs. 2,000",
+      "Debit Profit & Loss Rs. 500; Credit Provision Rs. 500",
+      "Debit Provision Rs. 2,000; Credit Profit & Loss Rs. 2,000",
+      "Debit Provision Rs. 500; Credit Profit & Loss Rs. 500"
+    ],
+    "a": 3,
+    "e": "Required New Provision = 5% × Rs. 40,000 = Rs. 2,000. Because the Old Provision was Rs. 2,500, the provision DECREASES by Rs. 500, which is a gain: Debit Provision Rs. 500, Credit Profit & Loss Rs. 500."
+  },
+  {
+    "id": "mgt101-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "Bad & Doubtful Debts",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "If a company completely fails to record estimated Doubtful Debts expense at year-end, what is the financial statement effect?",
+    "o": [
+      "Net Realizable Value of receivables is understated",
+      "Liabilities are overstated",
+      "Expenses are understated and Trade Receivables are overstated",
+      "Revenues are understated and Net Profit is understated"
+    ],
+    "a": 2,
+    "e": "Omitting estimated bad debts leaves Profit & Loss expenses too low (overstating Net Profit) and omits the contra-asset provision (overstating Trade Debtors on the Balance Sheet)."
+  },
+  {
+    "id": "mgt101-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "Control Accounts",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which of the following items appears on the CREDIT side of a Creditors Control Account (Purchases Ledger Control Account)?",
+    "o": [
+      "Cash paid to trade suppliers",
+      "Credit Purchases of goods during the period",
+      "Discount Received from suppliers",
+      "Return Outwards to suppliers"
+    ],
+    "a": 1,
+    "e": "Creditors Control Account is a Liability account (Credit-normal). Credit Purchases increase amounts owed to suppliers and are posted on the Credit side; payments, returns outwards, and discounts received go on the Debit side."
+  },
+  {
+    "id": "mgt101-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "Control Accounts",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When a cheque previously received from a credit customer bounces (Dishonored Cheque), on which side of the Debtors Control Account is it recorded?",
+    "o": [
+      "Debit side, because the customer's debt is reinstated",
+      "Credit side, because cash was received",
+      "Excluded from the Control Account completely",
+      "Debit side of Creditors Control Account"
+    ],
+    "a": 0,
+    "e": "A dishonored customer cheque reverses the earlier receipt and restores the amount owed by the debtor, so it is posted to the Debit side of the Debtors Control Account."
+  },
+  {
+    "id": "mgt101-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Inventory Valuation (IAS-2)",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Under International Accounting Standard 2 (IAS-2), which inventory costing method is STRICTLY PROHIBITED?",
+    "o": [
+      "Weighted Average Cost (AVCO)",
+      "Specific Identification",
+      "First-In First-Out (FIFO)",
+      "Last-In First-Out (LIFO)"
+    ],
+    "a": 3,
+    "e": "International Accounting Standard 2 (IAS-2) permits Specific Identification, First-In First-Out (FIFO), and Weighted Average Cost (AVCO), while prohibiting Last-In First-Out (LIFO) because LIFO leaves outdated historical costs on the Balance Sheet."
+  },
+  {
+    "id": "mgt101-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "Inventory Valuation (IAS-2)",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "Inventory layers are: Jan 2 Opening 100 units @ Rs. 18; Mar 4 Purchase 400 units @ Rs. 19; May 8 Purchase 800 units @ Rs. 20; Nov 3 Purchase 500 units @ Rs. 21. If 400 units remain unsold, what is Ending Inventory under First-In First-Out (FIFO)?",
+    "o": [
+      "Rs. 8,000",
+      "Rs. 7,500",
+      "Rs. 8,400",
+      "Rs. 7,978"
+    ],
+    "a": 2,
+    "e": "Under First-In First-Out (FIFO), oldest layers are sold first, so the 400 unsold units remain from the latest purchase (Nov 3 @ Rs. 21 per unit): 400 × Rs. 21 = Rs. 8,400."
+  },
+  {
+    "id": "mgt101-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Inventory Valuation (IAS-2)",
+    "topicOrder": 25,
+    "questionType": "numerical",
+    "q": "An inventory item has a historical Cost of Rs. 12,000, an Estimated Selling Price of Rs. 13,000, and Estimated Selling & Completion Costs of Rs. 1,800. Under International Accounting Standard 2 (IAS-2), at what value must it appear on the Balance Sheet?",
+    "o": [
+      "Rs. 13,000",
+      "Rs. 11,200",
+      "Rs. 12,000",
+      "Rs. 10,200"
+    ],
+    "a": 1,
+    "e": "Net Realizable Value (NRV) = Estimated Selling Price (Rs. 13,000) − Selling/Completion Costs (Rs. 1,800) = Rs. 11,200. Under International Accounting Standard 2 (IAS-2), report Lower of Cost (12,000) or NRV (11,200) = Rs. 11,200."
+  },
+  {
+    "id": "mgt101-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Accounts",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Opening Raw Material is Rs. 100,000, Raw Material Purchases are Rs. 200,000, and Closing Raw Material is Rs. 85,000. What is the Cost of Raw Material Consumed?",
+    "o": [
+      "Rs. 215,000",
+      "Rs. 285,000",
+      "Rs. 315,000",
+      "Rs. 185,000"
+    ],
+    "a": 0,
+    "e": "Direct Material Consumed = Opening Raw Material (100,000) + Purchases (200,000) − Closing Raw Material (85,000) = Rs. 215,000."
+  },
+  {
+    "id": "mgt101-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Accounts",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "If Direct Material Consumed is Rs. 15,000, Factory Overhead is Rs. 5,000, and Total Manufacturing (Factory) Cost is Rs. 30,000, what is the amount of Prime Cost?",
+    "o": [
+      "Rs. 45,000",
+      "Rs. 20,000",
+      "Rs. 25,000",
+      "Rs. 35,000"
+    ],
+    "a": 2,
+    "e": "Since Total Manufacturing Cost = Prime Cost + Factory Overhead, Prime Cost = Rs. 30,000 − Rs. 5,000 = Rs. 25,000 (implying Direct Labor is Rs. 10,000)."
+  },
+  {
+    "id": "mgt101-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Accounts",
+    "topicOrder": 3,
+    "questionType": "numerical",
+    "q": "If Total Manufacturing Cost is Rs. 30,000, Closing Work-in-Process (WIP) Inventory is Rs. 10,000, and Cost of Goods Manufactured (COGM) is Rs. 35,000, what was Opening Work-in-Process (WIP) Inventory?",
+    "o": [
+      "Rs. 5,000",
+      "Rs. 15,000",
+      "Rs. 25,000",
+      "Rs. 45,000"
+    ],
+    "a": 1,
+    "e": "COGM = Manufacturing Cost + Opening WIP − Closing WIP → 35,000 = 30,000 + Opening WIP − 10,000 → 35,000 = 20,000 + Opening WIP → Opening Work-in-Process (WIP) = Rs. 15,000."
+  },
+  {
+    "id": "mgt101-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Accounts",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "q": "Cost of Goods Manufactured (COGM) is Rs. 210,000, Opening Finished Goods Inventory is Rs. 100,000, and Closing Finished Goods Inventory is Rs. 10,000. What is Cost of Goods Sold (COGS)?",
+    "o": [
+      "Rs. 320,000",
+      "Rs. 220,000",
+      "Rs. 120,000",
+      "Rs. 300,000"
+    ],
+    "a": 3,
+    "e": "Cost of Goods Sold (COGS) = Opening Finished Goods (100,000) + Cost of Goods Manufactured (210,000) − Closing Finished Goods (10,000) = Rs. 300,000."
+  },
+  {
+    "id": "mgt101-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Manufacturing Accounts",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which of the following expenses is EXCLUDED from Factory Overhead in a Manufacturing Account and charged instead to the Profit & Loss Account?",
+    "o": [
+      "Showroom rent and office sales staff salaries",
+      "Factory electricity and indirect lubricants",
+      "Factory supervisor salaries",
+      "Depreciation of factory plant and machinery"
+    ],
+    "a": 0,
+    "e": "Showroom rent and sales staff salaries are selling and administrative Period Costs charged to the Profit & Loss Account; only factory production costs enter Factory Overhead."
+  },
+  {
+    "id": "mgt101-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Accounting",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "When a partnership maintains Fixed Capital Accounts, which account is DEBITED when a partner makes personal cash drawings?",
+    "o": [
+      "Partner's Fixed Capital Account",
+      "Profit & Loss Appropriation Account",
+      "Individual Partner's Current Account",
+      "Goodwill Account"
+    ],
+    "a": 2,
+    "e": "Under the Fixed Capital Method, permanent Capital Accounts remain unchanged; drawings, salaries, interest, and profit shares are recorded in each Individual Partner's Current Account."
+  },
+  {
+    "id": "mgt101-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Accounting",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "Partners A and B share profits equally. Net Income is Rs. 95,000, Markup on Capital for A is Rs. 2,500, and Markup on Drawings for B is Rs. 2,800. What is the Residual Distributable Profit?",
+    "o": [
+      "Rs. 94,700",
+      "Rs. 95,300",
+      "Rs. 100,300",
+      "Rs. 89,700"
+    ],
+    "a": 1,
+    "e": "Distributable Profit = Net Profit (95,000) + Markup on Drawings (2,800) − Markup on Capital (2,500) = Rs. 95,300. Markup on drawings is income to the firm; markup on capital is an appropriation out of profit."
+  },
+  {
+    "id": "mgt101-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Accounting",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Partners A and B invested Rs. 50,000 and Rs. 65,000 respectively with an equal profit-sharing ratio. Net Income is Rs. 85,000, Markup on Capital for A is Rs. 2,000, and Markup on Drawings for B is Rs. 3,000. What is Partner B's residual profit share?",
+    "o": [
+      "Rs. 42,500",
+      "Rs. 40,000",
+      "Rs. 45,000",
+      "Rs. 43,000"
+    ],
+    "a": 3,
+    "e": "Residual Distributable Profit = 85,000 + 3,000 (Markup on Drawings) − 2,000 (Markup on Capital) = Rs. 86,000. Sharing equally (1:1), Partner B receives 86,000 ÷ 2 = Rs. 43,000."
+  },
+  {
+    "id": "mgt101-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Accounting",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "In the absence of a written Partnership Deed, how must partnership profits and losses be distributed among partners?",
+    "o": [
+      "Equally among all partners with no interest on capital or partner salaries",
+      "In proportion to initial capital invested",
+      "Based strictly on hours worked by each partner",
+      "Retained permanently inside General Reserve"
+    ],
+    "a": 0,
+    "e": "Under default Partnership law, when no written Partnership Deed specifies otherwise, profits and losses are shared strictly equally, and partners receive no salary or interest on capital."
+  },
+  {
+    "id": "mgt101-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Partnership Accounting",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Under which of the following events is an existing partnership agreement legally dissolved (requiring reconstitution)?",
+    "o": [
+      "Death of an existing partner",
+      "Admission of a new partner",
+      "Retirement or resignation of a partner",
+      "All of the above events"
+    ],
+    "a": 3,
+    "e": "Any change in partner membership—death, admission of a new partner, or retirement/resignation—legally terminates the existing partnership agreement and requires revaluing assets and adjusting goodwill."
+  },
+  {
+    "id": "mgt101-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "A Private Limited Company can legally commence its business operations immediately upon receiving which document?",
+    "o": [
+      "Prospectus Approval Letter",
+      "Certificate of Commencement of Business",
+      "Certificate of Incorporation from the Registrar of Companies",
+      "Stock Exchange Listing Certificate"
+    ],
+    "a": 2,
+    "e": "A Private Limited Company may begin operations immediately upon receiving its Certificate of Incorporation; only a Public Limited Company must wait for a separate Certificate of Commencement of Business."
+  },
+  {
+    "id": "mgt101-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "The initial founders who sign the Memorandum of Association (MOA) and Articles of Association (AOA) and contribute initial share capital are called:",
+    "o": [
+      "Debenture Holders",
+      "Subscribers / Sponsors",
+      "External Auditors",
+      "Liquidators"
+    ],
+    "a": 1,
+    "e": "Subscribers (also called Sponsors) are the founding signatories to the Memorandum of Association (MOA) and Articles of Association (AOA) who commit to take the initial shares of the company."
+  },
+  {
+    "id": "mgt101-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "All formation expenses incurred up to the stage of incorporation of a limited company (registration fees, legal drafting) are termed:",
+    "o": [
+      "Accrued Overheads",
+      "Factory Expenses",
+      "Installation Expenses",
+      "Preliminary Expenses"
+    ],
+    "a": 3,
+    "e": "Preliminary Expenses are costs incurred to form and register a company prior to incorporation; legally, Share Premium Reserve may be utilized to write them off."
+  },
+  {
+    "id": "mgt101-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Share Premium Reserve may legally be utilized for ALL of the following purposes EXCEPT:",
+    "o": [
+      "Distributing cash dividends among ordinary shareholders",
+      "Meeting expenses or commission on the issue of shares",
+      "Issuing fully paid Bonus Shares to existing shareholders",
+      "Writing off Preliminary Expenses of incorporation"
+    ],
+    "a": 0,
+    "e": "Share Premium is a statutory Non-Distributable (Capital) Reserve; company law strictly forbids paying cash dividends out of Share Premium, though it can fund bonus shares or write off preliminary/issue costs."
+  },
+  {
+    "id": "mgt101-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Which of the following reserves is classified as a NON-DISTRIBUTABLE reserve that cannot be used for cash dividends?",
+    "o": [
+      "Accumulated Profit (Retained Earnings)",
+      "General Reserve",
+      "Revaluation Reserve",
+      "Unappropriated Profit and Loss Credit Balance"
+    ],
+    "a": 2,
+    "e": "Revaluation Reserve represents unrealized appreciation of fixed assets and is strictly Non-Distributable; General Reserve and Accumulated Profit are Distributable Reserves available for cash dividends."
+  },
+  {
+    "id": "mgt101-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "XYZ Limited has Paid-Up Capital of 20,000 ordinary shares of Rs. 100 each. It offers existing shareholders a Right Issue of 3 new shares at Rs. 125 for every 5 shares held. How many Right Shares are offered?",
+    "o": [
+      "15,000 right shares",
+      "12,000 right shares",
+      "25,000 right shares",
+      "6,000 right shares"
+    ],
+    "a": 1,
+    "e": "Right Shares = 20,000 existing shares × (3 ÷ 5) = 12,000 new right shares (generating Rs. 1,200,000 par capital plus Rs. 300,000 Share Premium)."
+  },
+  {
+    "id": "mgt101-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "On a limited company's Balance Sheet, Debentures issued to raise long-term funds are classified as:",
+    "o": [
+      "Distributable Reserves",
+      "Shareholders' Equity",
+      "Non-Current Assets",
+      "Non-Current Liabilities"
+    ],
+    "a": 3,
+    "e": "Debentures are formal long-term debt instruments carrying fixed interest regardless of profit; therefore, they are classified as Non-Current Liabilities, never as Equity."
+  },
+  {
+    "id": "mgt101-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Limited Companies & Share Capital",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "Beginning Retained Earnings were Rs. 75,000, Cash Dividends paid were Rs. 15,000, and Ending Retained Earnings are Rs. 50,000. What was the Net Income or Net Loss for the year?",
+    "o": [
+      "Net Loss of Rs. 10,000",
+      "Net Income of Rs. 10,000",
+      "Net Loss of Rs. 25,000",
+      "Net Income of Rs. 40,000"
+    ],
+    "a": 0,
+    "e": "Ending Retained Earnings = Beginning (75,000) + Net Income − Dividends (15,000) → 50,000 = 60,000 + Net Income → Net Income = −Rs. 10,000, meaning a Net Loss of Rs. 10,000."
+  },
+  {
+    "id": "mgt101-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7)",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Under International Accounting Standard 7 (IAS-7), short-term marketable investments and Treasury Bills maturing within 90 days of acquisition are classified as:",
+    "o": [
+      "Non-Current Investments",
+      "Financing Liabilities",
+      "Cash Equivalents",
+      "Trade Receivables"
+    ],
+    "a": 2,
+    "e": "International Accounting Standard 7 (IAS-7) defines Cash Equivalents as short-term, highly liquid investments readily convertible to known cash amounts with original maturity of 90 days (three months) or less."
+  },
+  {
+    "id": "mgt101-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7)",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which of the following items is NOT a cash flow in the Statement of Cash Flows under International Accounting Standard 7 (IAS-7)?",
+    "o": [
+      "Income tax paid in cash",
+      "Annual depreciation charge on machinery",
+      "Cash dividends paid to shareholders",
+      "Cash proceeds from selling surplus plant"
+    ],
+    "a": 1,
+    "e": "Depreciation is a pure accounting allocation (non-cash expense) involving zero cash outflow; under the Indirect Method, it is added back to Net Profit solely to undo its non-cash reduction of profit."
+  },
+  {
+    "id": "mgt101-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7)",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "A company pays cash to purchase shares of another corporation in an unrelated industry as a long-term investment. How is this cash outflow classified under IAS-7?",
+    "o": [
+      "Operating Activity",
+      "Financing Activity",
+      "Excluded as a non-cash event",
+      "Investing Activity"
+    ],
+    "a": 3,
+    "e": "Acquiring equity or debt securities of another entity (regardless of industry) is a cash outflow from Investing Activities; Financing Activities apply only to the company's own shares and borrowings."
+  },
+  {
+    "id": "mgt101-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7)",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "A firm earns a strong Net Profit during the year, yet ends the year with LESS cash in the bank than at the start. Which single factor explains this?",
+    "o": [
+      "A sharp increase in unpaid Trade Debtors over the year",
+      "Selling surplus fixed assets for cash",
+      "Recording a higher non-cash depreciation charge",
+      "Delaying payments to trade creditors"
+    ],
+    "a": 0,
+    "e": "When Trade Debtors increase sharply, accrual sales revenue boosts Net Profit while actual cash stays tied up with customers—causing a working-capital cash outflow under Operating Activities."
+  },
+  {
+    "id": "mgt101-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Statement of Cash Flows (IAS-7)",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which of the following is an example of a Cash Flow from OPERATING Activities under International Accounting Standard 7 (IAS-7)?",
+    "o": [
+      "Cash received from issuing long-term debentures",
+      "Cash paid to purchase factory land",
+      "Cash paid to suppliers for merchandise inventory and utilities",
+      "Cash received from issuing ordinary shares"
+    ],
+    "a": 2,
+    "e": "Cash payments to inventory suppliers, employees, and operating utilities belong to Operating Activities (core daily operations); buying land is Investing, and issuing shares or debentures is Financing."
+  },
+  {
+    "id": "mgt101-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "Financial Statement Ratios",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "A company reports Debentures Rs. 150,000, Ordinary Share Capital Rs. 200,000, General Reserve Rs. 90,000, and Accumulated Profit Rs. 60,000. What is its Debt-to-Equity Ratio?",
+    "o": [
+      "3 : 4",
+      "3 : 7",
+      "5 : 8",
+      "1 : 2"
+    ],
+    "a": 1,
+    "e": "Total Debt (Debentures) = Rs. 150,000. Total Shareholders' Equity = Share Capital (200,000) + General Reserve (90,000) + Accumulated Profit (60,000) = Rs. 350,000. Ratio = 150,000 : 350,000 = 3 : 7."
+  },
+  {
+    "id": "mgt101-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "Financial Statement Ratios",
+    "topicOrder": 25,
+    "questionType": "numerical",
+    "q": "A company has 10,000 issued ordinary shares of Rs. 10 par value, Net Profit After Tax of Rs. 20,000, and pays a 10% dividend. What is its Earnings Per Share (EPS)?",
+    "o": [
+      "Rs. 3.00",
+      "Rs. 10.00",
+      "Rs. 1.00",
+      "Rs. 2.00"
+    ],
+    "a": 3,
+    "e": "Earnings Per Share (EPS) = Net Profit After Tax (before dividend appropriation) ÷ Number of Ordinary Shares = Rs. 20,000 ÷ 10,000 shares = Rs. 2.00 per share (dividends paid do not reduce EPS)."
+  }
+]

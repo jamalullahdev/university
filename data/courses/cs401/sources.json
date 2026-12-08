@@ -1,0 +1,66 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401",
+  "handouts": [
+    {
+      "title": "Virtual University Official CS401 Handouts — Assembly Language Programming Lecture Notes (Belal Hashmi, Lectures 1–45)",
+      "type": "Official VU Course Handout",
+      "coverage": "Complete 17-chapter textbook covering 8088 architecture, addressing modes, branching, bit manipulation, subroutines, VGA display memory, strings, interrupts, TSRs, PIT/PIC, debugging, multitasking, BIOS/DOS services, serial/parallel I/O, protected mode, C interfacing, and 68K/SPARC comparison.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "title": "Netwide Assembler (NASM) & Intel 8088/iAPX88 Programmer Reference Manual",
+      "type": "Assembler & Architecture Reference",
+      "coverage": "Instruction encodings, FLAGS behavior, segmented addressing, string prefixes, and real/protected-mode register semantics.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "title": "VU CS401 Audited Midterm & Final Solved Corpus (25 Midterm + 4 Final Exam Papers)",
+      "type": "Audited Past-Paper Workbook",
+      "coverage": "Curated, technically verified MCQs and worked assembly traces across all 5 syllabus phases.",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    }
+  ],
+  "videoLectures": [
+    {
+      "term": "midterm",
+      "phase": 1,
+      "title": "VU CS401 Lectures 1–7: 8088 Registers, Segmented Memory & Addressing Modes",
+      "instructor": "Mr. Belal Muhammad Hashmi",
+      "lectureRange": "Lectures 1–7",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "term": "midterm",
+      "phase": 2,
+      "title": "VU CS401 Lectures 8–13: FLAGS Register, CMP, Conditional Jumps & Sorting",
+      "instructor": "Mr. Belal Muhammad Hashmi",
+      "lectureRange": "Lectures 8–13",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "term": "midterm",
+      "phase": 3,
+      "title": "VU CS401 Lectures 14–22: Bitwise Masking, Shifts/Rotates & Extended Arithmetic",
+      "instructor": "Mr. Belal Muhammad Hashmi",
+      "lectureRange": "Lectures 14–22",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "term": "final",
+      "phase": 4,
+      "title": "VU CS401 Lectures 23–31: Stack Frames, Subroutines, IVT, Software Interrupts & TSR Hooking",
+      "instructor": "Mr. Belal Muhammad Hashmi",
+      "lectureRange": "Lectures 23–31",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    },
+    {
+      "term": "final",
+      "phase": 5,
+      "title": "VU CS401 Lectures 32–45: VGA Display, String Instructions, 8259 PIC, BIOS/DOS, Multitasking & Protected Mode",
+      "instructor": "Mr. Belal Muhammad Hashmi",
+      "lectureRange": "Lectures 32–45",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+    }
+  ],
+  "pastPapersNote": "Virtual University CS401 exams test exact hardware trace accuracy and Netwide Assembler (NASM) code precision. Midterm papers (Lectures 1–22) focus heavily on 20-bit physical address calculation, legal vs illegal Effective Address (EA) brackets, Little-Endian byte ordering, FLAGS state after SUB/CMP, signed (JG/JL) vs unsigned (JA/JB) branching, bit-masking with AND/OR/XOR/TEST, SAR vs SHR, RCL/RCR through Carry Flag (CF), and MUL/DIV implicit registers. Final papers (Lectures 23–45) emphasize BP stack frames and C vs Pascal parameter cleanup, Interrupt Vector Table (IVT) byte offsets (n * 4), atomic CLI/STI Terminate and Stay Resident (TSR) hooking and chaining, 0xB800:0000 VGA text offsets and attribute bytes, REP string loops, 8259 Programmable Interrupt Controller (PIC) End of Interrupt (EOI) on port 0x20, BIOS INT 10h/13h/14h vs DOS INT 21h services, Process Control Block (PCB) multitasking, and Protected Mode CR0/GDT/IDT concepts."
+}

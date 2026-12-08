@@ -1,0 +1,235 @@
+{
+  "root": "CS403 — Database Management Systems",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: DBMS Architecture & ER/EER",
+      "children": [
+        {
+          "label": "ANSI-SPARC 3 Tiers",
+          "details": [
+            {
+              "label": "External / Conceptual / Internal",
+              "keyFact": "Separates user Views from global schema and disk files"
+            },
+            {
+              "label": "Logical vs Physical Indep.",
+              "keyFact": "Maps shield higher tiers from schema or storage edits"
+            }
+          ]
+        },
+        {
+          "label": "ER Entities & Keys",
+          "details": [
+            {
+              "label": "Weak Entity Rules",
+              "keyFact": "Double box + owner Primary Key (PK) + dashed partial key"
+            },
+            {
+              "label": "Key Hierarchy",
+              "keyFact": "Superkey -> Candidate Key (minimal) -> Primary + Alternate"
+            }
+          ]
+        },
+        {
+          "label": "Extended ER (EER)",
+          "details": [
+            {
+              "label": "Disjoint vs Overlapping",
+              "keyFact": "d allows max 1 subtype; o permits multiple subtypes"
+            },
+            {
+              "label": "Total vs Partial",
+              "keyFact": "Double line forces every supertype row into a subtype"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Mapping & Relational Algebra",
+      "children": [
+        {
+          "label": "Integrity & Schema Rules",
+          "details": [
+            {
+              "label": "Entity & Referential Integrity",
+              "keyFact": "Primary Key NEVER NULL; Foreign Key (FK) matches parent PK"
+            },
+            {
+              "label": "Degree vs Cardinality",
+              "keyFact": "Degree counts columns; Cardinality counts rows in relation"
+            }
+          ]
+        },
+        {
+          "label": "ER-to-Table Conversion",
+          "details": [
+            {
+              "label": "1:N vs M:N Foreign Keys",
+              "keyFact": "1:N puts PK in N-side; M:N creates composite Bridge table"
+            },
+            {
+              "label": "Multi-Valued Split",
+              "keyFact": "Always converts into child table (OwnerPK, Val)"
+            }
+          ]
+        },
+        {
+          "label": "Algebra Operators",
+          "details": [
+            {
+              "label": "Unary & Set Rules",
+              "keyFact": "Selection filters rows; Union requires matching degree/domains"
+            },
+            {
+              "label": "Joins & Division",
+              "keyFact": "Natural Join drops dup col; Division checks ALL matches"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: Functional Deps & Normalization",
+      "children": [
+        {
+          "label": "Anomalies & Closures",
+          "details": [
+            {
+              "label": "Update Anomalies",
+              "keyFact": "Insert, Delete, Update duplication in unnormalized tables"
+            },
+            {
+              "label": "Attribute Closure X+",
+              "keyFact": "Proves Candidate Keys systematically using Armstrong rules"
+            }
+          ]
+        },
+        {
+          "label": "Normal Forms (1NF -> BCNF)",
+          "details": [
+            {
+              "label": "1NF & 2NF Checks",
+              "keyFact": "Atomic cells (1NF) + no Partial key FDs (2NF)"
+            },
+            {
+              "label": "3NF vs Strict BCNF",
+              "keyFact": "3NF removes Non-Prime chains; BCNF forces ALL LHS = Superkey"
+            }
+          ]
+        },
+        {
+          "label": "Physical Tuning & Splits",
+          "details": [
+            {
+              "label": "Lossless Join Test",
+              "keyFact": "Intersection (R1 ∩ R2) must determine R1 or R2"
+            },
+            {
+              "label": "Partition & Denormalize",
+              "keyFact": "Horizontal splits rows; Vertical splits cols; joins traded for reads"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: SQL DDL, DML & Queries",
+      "children": [
+        {
+          "label": "DDL & Null Logic",
+          "details": [
+            {
+              "label": "CREATE / ALTER / TRUNCATE",
+              "keyFact": "DDL defines schemas; TRUNCATE clears rows fast vs DROP"
+            },
+            {
+              "label": "IS NULL & Aggregates",
+              "keyFact": "NULL = NULL is Unknown; AVG/COUNT(col) skip NULLs, COUNT(*) keeps"
+            }
+          ]
+        },
+        {
+          "label": "Execution Flow & Grouping",
+          "details": [
+            {
+              "label": "6-Stage Order",
+              "keyFact": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
+            },
+            {
+              "label": "WHERE vs HAVING",
+              "keyFact": "WHERE filters single rows pre-group; HAVING filters buckets"
+            }
+          ]
+        },
+        {
+          "label": "Joins, Subqueries & Views",
+          "details": [
+            {
+              "label": "Outer Joins & NOT EXISTS",
+              "keyFact": "LEFT JOIN keeps A; avoid NOT IN when list has NULL"
+            },
+            {
+              "label": "Virtual Views",
+              "keyFact": "Saved SELECT recipe; WITH CHECK OPTION guards updates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Indexing, ACID & Recovery",
+      "children": [
+        {
+          "label": "Storage, Hashing & B+ Trees",
+          "details": [
+            {
+              "label": "Blocking Factor (bfr)",
+              "keyFact": "floor(Block / Record); Primary Index Sparse vs Secondary Dense"
+            },
+            {
+              "label": "Hash vs B+ Tree",
+              "keyFact": "Hash O(1) equality only; B+ linked leaves dominate ranges"
+            }
+          ]
+        },
+        {
+          "label": "ACID & Serializability",
+          "details": [
+            {
+              "label": "ACID Guarantees",
+              "keyFact": "Atomicity, Consistency, Isolation, Durability prevent lost updates"
+            },
+            {
+              "label": "Precedence Graph",
+              "keyFact": "R-W, W-R, W-W conflicts; Acyclic graph = Conflict Serializable"
+            }
+          ]
+        },
+        {
+          "label": "2PL Locking & WAL Logs",
+          "details": [
+            {
+              "label": "Strict 2PL Rules",
+              "keyFact": "S+S shared ok; X exclusive held until COMMIT prevents cascade"
+            },
+            {
+              "label": "Write-Ahead Log (WAL)",
+              "keyFact": "Flush log before disk page; Deferred = NO-UNDO/REDO"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

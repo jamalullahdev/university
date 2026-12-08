@@ -1,0 +1,36 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101",
+  "handouts": [
+    {
+      "title": "VU Official CS101 Handouts (Dr. M. Tanvir Afzal — Brookshear CS Overview Alignment)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Topics 1–40",
+      "title": "Binary/Hex Representation, Gates, Memory, 2s Comp, Floating-Point & Compression",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101"
+    },
+    {
+      "range": "Topics 41–108",
+      "title": "CPU Machine Cycle, Pipelining, OS Booting & Deadlocks, TCP/IP & Security",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101"
+    },
+    {
+      "range": "Topics 109–165",
+      "title": "Algorithms, Pseudocode, Search/Sort, Recursion, Complexity & Halting Problem",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101"
+    },
+    {
+      "range": "Topics 166–234",
+      "title": "Programming Paradigms, SDLC Software Engineering, Relational SQL & AI Ethics",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101"
+    }
+  ],
+  "pastPapersNote": "Aligned with Dr. M. Tanvir Afzal CS101 Introduction to Computing syllabus (Brookshear Computer Science: An Overview)."
+}

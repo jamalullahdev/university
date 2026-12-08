@@ -1,0 +1,268 @@
+[
+  {
+    "term": "Random Access Memory (RAM)",
+    "abbr": "RAM",
+    "definition": "Volatile byte-addressable main memory storing active programs and working data.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Read-Only Memory (ROM)",
+    "abbr": "ROM",
+    "definition": "Non-volatile permanent chip holding boot firmware (BIOS/UEFI) needed when PC powers on.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Hard Disk & Solid-State Drive (HDD / SSD)",
+    "abbr": "SSD",
+    "definition": "Spinning magnetic platters (Seek+Rotation latency) vs silent electronic Flash storage.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Hexadecimal & 2s Complement",
+    "abbr": null,
+    "definition": "Base-16 (4 bits/char) shorthand and invert-plus-1 signed integer encoding.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Excess Notation & Floating-Point",
+    "abbr": null,
+    "definition": "Biased exponent plus normalized Mantissa storing fractional real numbers with round-off limits.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Lossless vs Lossy Compression",
+    "abbr": null,
+    "definition": "Exact reversible shrinking (RLE, Huffman, ZIP) vs perceptual media trimming (JPEG, MP3).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Central Processing Unit & ALU (CPU / ALU)",
+    "abbr": "CPU",
+    "definition": "Control Unit + Arithmetic Logic Unit executing Fetch-Decode-Execute cycles.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Program Counter & Instruction Register (PC / IR)",
+    "abbr": "PC",
+    "definition": "Registers holding next RAM instruction address (PC) and currently decoding instruction (IR).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Direct Memory Access (DMA)",
+    "abbr": "DMA",
+    "definition": "Bus controller streaming device I/O blocks directly into RAM without CPU per-byte polling.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Reduced / Complex Instruction Set (RISC / CISC)",
+    "abbr": "RISC",
+    "definition": "Uniform pipeline-friendly instruction set (ARM) vs rich multi-cycle variable set (x86).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "CISC Architecture (CISC)",
+    "abbr": "CISC",
+    "definition": "Complex Instruction Set Computer executing multi-step variable-length machine instructions.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "SIMD & MIMD Parallelism",
+    "abbr": "SIMD",
+    "definition": "Flynn taxonomy: Single Instruction Multiple Data vectors vs Multiple Instruction Multiple Data multi-core.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "MIMD Architecture (MIMD)",
+    "abbr": "MIMD",
+    "definition": "Multiple Instruction, Multiple Data parallel multi-core/distributed processing.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Operating System Bootstrapping & Spooling",
+    "abbr": "OS",
+    "definition": "ROM BIOS -> Boot Loader -> Kernel startup, and queuing print jobs to disk to stop deadlocks.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Basic Input/Output System (BIOS)",
+    "abbr": "BIOS",
+    "definition": "Permanent ROM startup firmware testing hardware (POST) and loading OS boot sector.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Switch vs Router",
+    "abbr": null,
+    "definition": "Link-layer MAC forwarder inside one LAN vs Network-layer IP router linking separate networks.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "CSMA/CD vs CSMA/CA",
+    "abbr": null,
+    "definition": "Wired Ethernet Collision Detection backoff vs Wi-Fi Collision Avoidance (RTS/CTS).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "TCP vs UDP",
+    "abbr": "TCP",
+    "definition": "Reliable acknowledged ordered stream (TCP) vs fast low-latency connectionless datagrams (UDP).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "User Datagram Protocol (UDP)",
+    "abbr": "UDP",
+    "definition": "Connectionless transport protocol skipping retries for minimum latency in voice, video, and DNS.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Domain Name System & IP (DNS / IP)",
+    "abbr": "DNS",
+    "definition": "Translates domain names to 32-bit IPv4 or 128-bit IPv6 routing addresses.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "AES & RSA Cryptography",
+    "abbr": "AES",
+    "definition": "Fast shared-secret symmetric cipher (AES) vs asymmetric Public/Private key cipher (RSA).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Rivest-Shamir-Adleman Public-Key (RSA)",
+    "abbr": "RSA",
+    "definition": "Asymmetric cryptography powering HTTPS key exchange and Private-Key Digital Signatures.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Virus vs Worm vs Trojan",
+    "abbr": null,
+    "definition": "Host-attached Virus vs self-propagating network Worm vs disguised Trojan Horse.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Binary Search & Loop Invariant",
+    "abbr": null,
+    "definition": "O(log n) sorted halving search and correctness condition held across loop steps.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Halting Problem & Tractability",
+    "abbr": null,
+    "definition": "Turing’s unsolvable self-contradiction theorem and P (O(n^k)) vs Exponential O(2^n) limits.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Software Development Life Cycle (SDLC)",
+    "abbr": "SDLC",
+    "definition": "Requirements, Design, Coding, Testing, and Maintenance phases (Waterfall vs Agile).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Object-Oriented Programming (OOP)",
+    "abbr": "OOP",
+    "definition": "Modular paradigm grouping private data and methods inside Class blueprints.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Cohesion & Coupling",
+    "abbr": null,
+    "definition": "Internal single-purpose focus (keep HIGH) vs cross-module dependency (keep LOW).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Database Management System (DBMS / SQL)",
+    "abbr": "DBMS",
+    "definition": "Relational software organizing rows/columns queried via SELECT, PROJECT, and JOIN.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Structured Query Language (SQL)",
+    "abbr": "SQL",
+    "definition": "Declarative database language extracting and joining relational tables.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Artificial Intelligence & Machine Learning (AI / ML)",
+    "abbr": "AI",
+    "definition": "Rational heuristic search agents (AI) and weighted Neural Network pattern learners (ML).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Machine Learning (ML)",
+    "abbr": "ML",
+    "definition": "Training statistical/neural models from labeled data rather than hardcoding static rules.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Least & Most Significant Bit (LSB / MSB)",
+    "abbr": "LSB",
+    "definition": "Lowest-weight rightmost bit (2^0) vs highest-weight leftmost sign/value bit.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Most Significant Bit (MSB)",
+    "abbr": "MSB",
+    "definition": "Leftmost highest-order bit acting as Sign bit in 2s Complement integers.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Pulse Code Modulation (PCM)",
+    "abbr": "PCM",
+    "definition": "Digitizing analog sound by periodically sampling waveform amplitude and quantizing each sample into binary digits.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Memory Management Unit (MMU)",
+    "abbr": "MMU",
+    "definition": "CPU hardware translating process virtual memory addresses into physical RAM page frames with isolation.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Static Random Access Memory (SRAM)",
+    "abbr": "SRAM",
+    "definition": "Fast six-transistor flip-flop memory used in CPU L1/L2 caches needing no periodic capacitor refresh.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Breadth-First Search (BFS)",
+    "abbr": "BFS",
+    "definition": "Level-by-level state-space/graph search using a FIFO queue to guarantee the shallowest goal path.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

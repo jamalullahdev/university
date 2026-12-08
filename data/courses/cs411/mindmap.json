@@ -1,0 +1,235 @@
+{
+  "root": "CS411 · Visual Programming",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1 · Event-Driven & C# Core",
+      "children": [
+        {
+          "label": "Runtime & OOP Foundations",
+          "details": [
+            {
+              "label": "CLR, IL & JIT",
+              "keyFact": "C# compiles to IL bytecode JIT-compiled to native CPU with GC"
+            },
+            {
+              "label": "Value vs Reference",
+              "keyFact": "Stack structs copy data; Heap classes copy references"
+            }
+          ]
+        },
+        {
+          "label": "Interfaces, Properties & Indexers",
+          "details": [
+            {
+              "label": "Properties & this[i]",
+              "keyFact": "Controlled get/set fields and array-style Indexer syntax"
+            },
+            {
+              "label": "Interface vs Abstract",
+              "keyFact": "Multiple interface contracts vs single base inheritance"
+            }
+          ]
+        },
+        {
+          "label": "Delegates, Events, Exceptions & XML",
+          "details": [
+            {
+              "label": "Multicast Delegate + event",
+              "keyFact": "event restricts outsiders strictly to += and -="
+            },
+            {
+              "label": "XmlReader vs XmlDocument",
+              "keyFact": "O(1) fast stream vs random-access DOM memory tree"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2 · WPF, XAML & Property Trees",
+      "children": [
+        {
+          "label": "XAML Declarative Architecture",
+          "details": [
+            {
+              "label": "Attribute vs Property Elem",
+              "keyFact": "TypeConverters parse strings; nested tags build objects"
+            },
+            {
+              "label": "x:Class & Partial Classes",
+              "keyFact": "InitializeComponent() loads compiled BAML before access"
+            }
+          ]
+        },
+        {
+          "label": "Logical vs Visual Element Trees",
+          "details": [
+            {
+              "label": "Logical Tree",
+              "keyFact": "Author elements driving FontSize inheritance & resources"
+            },
+            {
+              "label": "Visual Tree",
+              "keyFact": "Expanded template primitives driving DirectX hit-tests"
+            }
+          ]
+        },
+        {
+          "label": "Dependency & Attached Properties",
+          "details": [
+            {
+              "label": "DependencyProperty Savings",
+              "keyFact": "Sparse storage + Animation > Local > Style precedence"
+            },
+            {
+              "label": "Attached Grid.Row",
+              "keyFact": "Parent panel defines property stamped cleanly onto child"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3 · Layout Panels & Routed Input",
+      "children": [
+        {
+          "label": "WPF Panels & Grid Math",
+          "details": [
+            {
+              "label": "Grid Fixed, Auto & *",
+              "keyFact": "Subtract Fixed + Auto first, split leftover by * weights"
+            },
+            {
+              "label": "Stack / Wrap / Dock / Canvas",
+              "keyFact": "Stack overflows infinitely unless wrapped in ScrollViewer"
+            }
+          ]
+        },
+        {
+          "label": "Transforms & Overflow Control",
+          "details": [
+            {
+              "label": "Layout vs RenderTransform",
+              "keyFact": "Pre-Measure reflow vs fast Post-Arrange GPU transform"
+            },
+            {
+              "label": "ScrollViewer & Viewbox",
+              "keyFact": "Adds scrollbars vs proportionally scaling whole content"
+            }
+          ]
+        },
+        {
+          "label": "Routed Events & Multi-Touch",
+          "details": [
+            {
+              "label": "Tunnel Preview* vs Bubble",
+              "keyFact": "Window->Source first (Preview*), then Source->Window up"
+            },
+            {
+              "label": "ManipulationDelta",
+              "keyFact": "Needs IsManipulationEnabled=True for pan/scale/rotate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4 · Commands, Binding & Async TPL",
+      "children": [
+        {
+          "label": "Commands, Navigation & Resources",
+          "details": [
+            {
+              "label": "ICommand Execute/CanExecute",
+              "keyFact": "Auto-disables bound Menus/Buttons when CanExecute=false"
+            },
+            {
+              "label": "Static vs DynamicResource",
+              "keyFact": "One-time load lookup vs live runtime theme updates"
+            }
+          ]
+        },
+        {
+          "label": "Data Binding & Collections",
+          "details": [
+            {
+              "label": "INotifyPropertyChanged",
+              "keyFact": "Pushes source property edits instantly to bound OneWay/TwoWay UI"
+            },
+            {
+              "label": "CollectionView & Trees",
+              "keyFact": "Live sort/filter views + HierarchicalDataTemplate recursion"
+            }
+          ]
+        },
+        {
+          "label": "Threads, async/await & Concurrent",
+          "details": [
+            {
+              "label": "async/await UI Marshal",
+              "keyFact": "Frees Dispatcher during I/O, resumes safely on UI Thread"
+            },
+            {
+              "label": "Concurrent Collections",
+              "keyFact": "ConcurrentDictionary.GetOrAdd & BlockingCollection safety"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5 · Web DOM/AJAX & iOS Mobile",
+      "children": [
+        {
+          "label": "HTML, CSS, DOM & jQuery",
+          "details": [
+            {
+              "label": "DOM & $(document).ready",
+              "keyFact": "Live HTML tree queried after DOM builds via CSS selectors"
+            },
+            {
+              "label": "jQuery Event Delegation",
+              "keyFact": "$(parent).on(\"click\", child) catches dynamic AJAX nodes"
+            }
+          ]
+        },
+        {
+          "label": "Asynchronous Web Requests (AJAX)",
+          "details": [
+            {
+              "label": "Non-Blocking JSON/XML",
+              "keyFact": "Updates partial DOM inside callbacks without page reload"
+            },
+            {
+              "label": "Async Continuation Rule",
+              "keyFact": "Response data arrives strictly inside success/then handler"
+            }
+          ]
+        },
+        {
+          "label": "Objective-C, CoreLocation & GCD",
+          "details": [
+            {
+              "label": "weak Delegates & [msg]",
+              "keyFact": "Message to nil is safe no-op; weak avoids ARC retain cycles"
+            },
+            {
+              "label": "Blocks ^ & GCD Queues",
+              "keyFact": "Run global_queue work, redraw UI on main_queue cleanly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+[
+  {
+    "id": "cs403-p1-s01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ANSI-SPARC 3-Level Architecture",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain the three levels of the ANSI-SPARC Database Architecture and differentiate Physical Data Independence from Logical Data Independence with concrete examples.",
+    "formulaOrRule": "External Views (user slices) <-> Conceptual Schema (logical tables) <-> Internal Schema (physical disk layout/indexes).",
+    "steps": [
+      "1. External Level (View Schema): Defines customized role-based slices seen by specific end users (e.g., Accountant views FeeLedger without seeing Hostel logs).",
+      "2. Conceptual Level (Logical Schema): Describes ALL enterprise entities, columns, data types, relationships, and integrity constraints independent of disk storage.",
+      "3. Internal Level (Physical Schema): Specifies exact byte offsets, file organizations (Heap vs Hashing), compression, and `B+` Tree indexes on storage devices.",
+      "Logical vs Physical Data Independence: **Physical Data Independence** lets a Database Administrator (DBA) move tables across SSD volumes or rebuild `B+` Tree indexes without modifying Conceptual schemas or SQL queries. **Logical Data Independence** lets the Conceptual Schema add a column or split a table without breaking existing External Views via updated View mappings."
+    ],
+    "finalAnswer": "ANSI-SPARC cleanly separates External Views, Conceptual Schema, and Internal Storage; Physical Data Independence insulates logical tables from storage tuning, while Logical Data Independence insulates views from conceptual schema edits.",
+    "examTip": "Always name WHICH mapping absorbs the edit (`Conceptual/Internal` for Physical, `External/Conceptual` for Logical) and note Logical is harder to maintain."
+  },
+  {
+    "id": "cs403-p1-s02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DBMS vs Traditional File Systems",
+    "topicOrder": 2,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Describe four major weaknesses of legacy independent File-Processing Systems and explain how a centralized Database Management System (DBMS) resolves each.",
+    "formulaOrRule": "Centralized Data Dictionary + Controlled Concurrency + ACID Recovery replace duplicated per-application flat files.",
+    "steps": [
+      "Redundancy & Update Inconsistency: Legacy apps duplicate Customer records per department; updating one leaves stale copies elsewhere. A DBMS stores one normalized truth row.",
+      "Program-Data Dependence: Legacy C/COBOL programs hardcode record byte offsets (`char name[20]`); changing a file breaks every program. A DBMS exposes Schema Abstraction via the System Catalog.",
+      "Weak Concurrent Sharing: Two cashiers overwriting the same flat file corrupt balances (`Lost Update`). A DBMS enforces locking and Isolation automatically.",
+      "Fragile Crash Recovery & Security: Flat files offer coarse OS file permissions and partial writes on power loss; a DBMS provides row/view `GRANT` security and atomic Write-Ahead Logging (WAL) recovery."
+    ],
+    "finalAnswer": "A DBMS replaces fragmented Program-Data-dependent files with single-source normalized storage, Schema Independence, row-level `GRANT` security, concurrent locking, and crash recovery.",
+    "examTip": "Include concrete pairs (`File problem -> DBMS fix`) rather than listing generic buzzwords."
+  },
+  {
+    "id": "cs403-p1-s03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Weak Entities & Attributes",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Differentiate Strong vs Weak Entities and contrast Composite, Multi-Valued, and Derived attributes in Entity-Relationship (ER) modeling with an Employee-Dependent example.",
+    "formulaOrRule": "Weak Entity = Double Rectangle + Dashed Partial Key + Double Identifying Diamond + Double-line Total Participation.",
+    "steps": [
+      "Strong vs Weak Entity: `Employee` is a Strong Entity with an independent Primary Key (`EmpID`). `Dependent` (employee's insured child) is a Weak Entity whose existence depends on an `Employee`, using only a **Partial Key** (`FirstName`, dashed underline) combined with `EmpID` via an Identifying Relationship (`Has_Dependent`, double diamond) with Total Participation (double line).",
+      "Composite Attribute: `FullName` decomposes cleanly into atomic parts (`FirstName`, `MiddleInit`, `LastName`)—flattened into separate columns during mapping.",
+      "Multi-Valued Attribute (Double Oval): `PhoneNumbers` allows zero, one, or multiple phones per employee—requiring its own separate `1NF` table `(EmpID, Phone)`.",
+      "Derived Attribute (Dashed Oval): `Age` or `YearsOfService` is calculated on demand from stored `DateOfBirth` / `HireDate` and is not stored directly on disk."
+    ],
+    "finalAnswer": "Strong Entities hold standalone keys while Weak Entities borrow Owner PK + Partial Key under total identifying links; Multi-Valued spawns child tables while Derived attributes compute dynamically from stored columns.",
+    "examTip": "Underline keys strictly: solid line = Primary Key, dashed line = Partial Key of Weak Entity."
+  },
+  {
+    "id": "cs403-p1-s04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Key Hierarchy Analysis",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Given relation `Student(SID, CNIC, UniEmail, FullName, City)` where `SID`, `CNIC`, and `UniEmail` are each globally unique across students while `FullName` and `City` repeat, classify every subset into Superkey, Candidate Key, Primary Key, Alternate Key, and Secondary Key.",
+    "formulaOrRule": "Candidate Key = Minimal Superkey; Primary Key = 1 chosen CK; Alternate Keys = unchosen CKs; Secondary Key = non-unique lookup field.",
+    "steps": [
+      "Superkeys: Any superset containing at least one unique identifier—e.g., `{SID}`, `{CNIC}`, `{SID, FullName}`, `{CNIC, City}`, `{SID, CNIC, UniEmail}`.",
+      "Candidate Keys (Minimal Superkeys—removing any member breaks uniqueness): `{SID}`, `{CNIC}`, and `{UniEmail}` (only 1-column sets here; `{SID, Name}` is NOT a CK because `Name` is redundant).",
+      "Primary Key vs Alternate Keys: Choosing `{SID}` as Primary Key (compact surrogate integer, non-null) immediately leaves `{CNIC}` and `{UniEmail}` as **Alternate Keys** (enforced `UNIQUE`).",
+      "Secondary Key: `{City}` or `{FullName}`—not guaranteed unique, yet indexed to retrieve groups (`WHERE City = 'Multan'`) quickly."
+    ],
+    "finalAnswer": "Candidate Keys: `{SID}`, `{CNIC}`, `{UniEmail}`. Choose PK = `{SID}` -> Alternate Keys = `{CNIC}`, `{UniEmail}`; Non-minimal supersets like `{SID, City}` are Superkeys only; `{City}` is a Secondary Key.",
+    "examTip": "Remember the subset rule: Every Candidate Key IS a Superkey, whereas non-minimal Superkeys (`{SID, City}`) are NEVER Candidate Keys!"
+  },
+  {
+    "id": "cs403-p1-s05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "EER Specialization Constraints",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain Disjoint (`d`) vs Overlapping (`o`) and Total vs Partial completeness constraints in Extended Entity-Relationship (EER) Supertype/Subtype hierarchies with university scenarios.",
+    "formulaOrRule": "Disjointness answers 'how many subtypes can ONE instance join simultaneously?'; Completeness answers 'must EVERY supertype instance join at least one subtype?'",
+    "steps": [
+      "Disjointness (`d` vs `o`): **Disjoint (`d`)** restricts each supertype row to AT MOST ONE subtype (e.g., `Vehicle` is either `Car` OR `Motorcycle`). **Overlapping (`o`)** allows a single instance to belong simultaneously to multiple subtypes (e.g., `Person` can be BOTH `Student` AND `Employee`).",
+      "Completeness (Total vs Partial): **Total Specialization** (drawn with a double line from Supertype to circle) demands EVERY supertype instance participate in at least one subtype (every `Account` MUST be `Checking` or `Savings`). **Partial Specialization** (single line) permits supertype entities belonging to NO subtype (some `Staff` fit neither `Faculty` nor `LabTech`).",
+      "Combined 4 Matrix Cases: `(Total, d)`, `(Partial, d)`, `(Total, o)`, `(Partial, o)`—plus **Attribute Inheritance**, ensuring all subtypes automatically inherit the Supertype's Primary Key and relationships."
+    ],
+    "finalAnswer": "`d`/`o` governs single vs multi-subtype membership; Total (`double line`) vs Partial (`single line`) governs whether unspecialized supertype instances are allowed.",
+    "examTip": "Test every real-world word problem with two quick questions: 'Can one be BOTH?' (`o` vs `d`) and 'Can one be NEITHER?' (`Partial` vs `Total`)."
+  },
+  {
+    "id": "cs403-p1-s06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cardinality & Participation",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "trace",
+    "q": "Translate `(min, max)` ER participation/cardinality notation for `Professor — Advises — Student` where each Student MUST have 1 Faculty Advisor, while a Professor advises 0 to 15 Students.",
+    "formulaOrRule": "Reading rule near Entity E in Chen/Elmasri `(min, max)` notation: each instance of Entity E participates at least `min` and at most `max` times in the relationship.",
+    "steps": [
+      "Student side `(1, 1)` toward `Advises`: Minimum = `1` (Mandatory / Total Participation, drawn as double line—no orphan unadvised student allowed); Maximum = `1` (at most one advisor).",
+      "Professor side `(0, 15)` toward `Advises`: Minimum = `0` (Optional / Partial Participation—newly hired research professors may advise 0 students initially); Maximum = `15` (capped 1:N ratio).",
+      "Overall Ratio: `Professor (1) : Student (N)` (1-to-Many), placing `AdvisorProfID` as a `NOT NULL` Foreign Key inside `Student` during Relational mapping."
+    ],
+    "finalAnswer": "`Student (1,1)` [Total] — `Advises` — `(0,15) [Partial] Professor`; overall `1:N` link where `Student` stores `NOT NULL AdvisorID` FK.",
+    "examTip": "Double-check textbook convention (`min, max` adjacent to the entity vs crow's-foot opposite end)—clearly state which end each `(min, max)` pair describes!"
+  },
+  {
+    "id": "cs403-p2-s01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ER-to-Relational Mapping",
+    "topicOrder": 1,
+    "marks": 7,
+    "questionType": "trace",
+    "q": "Convert an E-Commerce ER design into complete Relational Table Schemas showing Primary Keys (PK) and Foreign Keys (FK): `Customer(CID, Name, Phones[Multi])` places `Orders(OID, OrderDate)` (`1:N`, mandatory Order); `Orders` contains `Products(PID, Title, Price)` (`M:N` with `Qty` and `UnitPrice`); `Customer` has Weak Entity `ShippingAddr(Label, Street, City)` (`Label` is partial key).",
+    "formulaOrRule": "Strong -> Table; Multi-Valued -> Child Table; Weak -> Owner PK + Partial Key; 1:N -> PK of 1-side inside N-side; M:N -> Bridge Table.",
+    "steps": [
+      "Step 1 Strong Entities: `Customer(CID PK, Name)` and `Product(PID PK, Title, Price)`.",
+      "Step 2 Multi-Valued `Phones`: Spawn atomic `CustomerPhone(CID FK -> Customer, Phone)` with Composite PK `(CID, Phone)`.",
+      "Step 3 Weak Entity `ShippingAddr`: Borrow Owner `CID` -> `ShippingAddr(CID FK -> Customer, Label, Street, City)` with Composite PK `(CID, Label)` (`ON DELETE CASCADE`).",
+      "Step 4 `1:N` (`Customer` places `Orders`): Put `1`-side PK inside `N`-side -> `Orders(OID PK, OrderDate, CID FK NOT NULL -> Customer)`.",
+      "Step 5 `M:N` (`Orders` contains `Product`): Create Associative Bridge -> `OrderItem(OID FK -> Orders, PID FK -> Product, Qty, UnitPrice)` with Composite PK `(OID, PID)`."
+    ],
+    "finalAnswer": "6 Normalized Relations: `Customer`, `CustomerPhone`, `ShippingAddr`, `Product`, `Orders(FK CID)`, and `OrderItem(PK OID+PID, Qty, UnitPrice)`.",
+    "examTip": "Notice storing `UnitPrice` inside `OrderItem` freezes historical checkout prices even if `Product.Price` rises next semester!"
+  },
+  {
+    "id": "cs403-p2-s02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Entity & Referential Integrity",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "State both Relational Integrity Constraints precisely and trace all 3 Foreign Key repair actions when deleting a referenced Parent row (`ON DELETE RESTRICT`, `CASCADE`, `SET NULL`).",
+    "formulaOrRule": "Entity Integrity protects PK non-null uniqueness; Referential Integrity guarantees child FK matches parent PK (or NULL).",
+    "steps": [
+      "Entity Integrity Constraint: No component attribute of a relation's Primary Key may ever take the value `NULL` (essential even for multi-column Composite PKs).",
+      "Referential Integrity Constraint: A Foreign Key value in child table `R2` must either equal an existing Primary Key value in parent `R1`, or be wholly `NULL` (when optional).",
+      "Deleting Parent Row Options: (1) `RESTRICT / NO ACTION`: Rejects deleting parent `Department` if any child `Employee` still points to it; (2) `CASCADE`: Automatically deletes parent `Department` AND every referencing child row (ideal for Weak Entities like `OrderItem`); (3) `SET NULL`: Deletes parent while setting child FK column to `NULL` (requires nullable FK)."
+    ],
+    "finalAnswer": "Entity Integrity forbids NULL in PKs; Referential Integrity forbids dangling FKs and maintains consistency on Parent Delete via `RESTRICT`, `CASCADE`, or `SET NULL`.",
+    "examTip": "Remember `ON DELETE SET NULL` FAILS if the Foreign Key column also carries a `NOT NULL` constraint!"
+  },
+  {
+    "id": "cs403-p2-s03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Algebra Queries",
+    "topicOrder": 3,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Given `Student(SID, Name, City, GPA)` and `Enrolls(SID, CID, Grade)`, write Relational Algebra expressions to: (a) find Names of students in `'Karachi'` with `GPA >= 3.5`; (b) find `SID`s enrolled in `'CS403'` but NOT `'CS604'`; (c) find Names of students taking `'CS403'`.",
+    "formulaOrRule": "Push `sigma` selections down before `⋈` joins, and use Set Difference `-` for exclusion.",
+    "steps": [
+      "(a) Filter rows first (`sigma`), then project `Name`: `pi_{Name}(sigma_{City='Karachi' AND GPA>=3.5}(Student))`.",
+      "(b) Compute `'CS403'` takers and subtract `'CS604'` takers (both degree-1 Union Compatible): `pi_{SID}(sigma_{CID='CS403'}(Enrolls)) - pi_{SID}(sigma_{CID='CS604'}(Enrolls))`.",
+      "(c) Filter `'CS403'` rows early before Natural Joining with `Student`: `pi_{Name}(Student ⋈ sigma_{CID='CS403'}(Enrolls))`."
+    ],
+    "finalAnswer": "(a) `pi_{Name}(sigma_{City='Karachi' ^ GPA>=3.5}(Student))`; (b) `pi_{SID}(sigma_{CID='CS403'}(Enrolls)) - pi_{SID}(sigma_{CID='CS604'}(Enrolls))`; (c) `pi_{Name}(Student ⋈ sigma_{CID='CS403'}(Enrolls))`.",
+    "examTip": "Always project matching single columns (`pi_{SID}`) BEFORE using `-` or `∩` so both branches stay Union Compatible!"
+  },
+  {
+    "id": "cs403-p2-s04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Outer Joins & Unmatched Rows",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Given `Dept(DID, DName)` = `{(1,'CS'), (2,'Math'), (3,'AI')}` and `Faculty(FID, FName, DID)` = `{(10,'Ali',1), (11,'Sara',1), (12,'Omar',NULL)}`, list exact rows returned by: (a) Inner Natural Join `Dept ⋈ Faculty`, (b) Left Outer Join `Dept ⟕ Faculty`, and (c) Full Outer Join `Dept ⟗ Faculty`.",
+    "formulaOrRule": "Inner keeps matching pairs only; Left keeps all left rows + unmatched NULLs; Full keeps ALL unmatched rows from BOTH sides.",
+    "steps": [
+      "(a) Natural Join `Dept ⋈ Faculty` (matches on `DID`): `(1, 'CS', 10, 'Ali')`, `(1, 'CS', 11, 'Sara')` -> 2 rows (`Math`, `AI`, and `Omar` excluded).",
+      "(b) Left Outer Join `Dept ⟕ Faculty`: keeps all 2 matched `CS` rows PLUS unmatched left rows `(2, 'Math', NULL, NULL)` and `(3, 'AI', NULL, NULL)` -> 4 rows (`Omar` still excluded).",
+      "(c) Full Outer Join `Dept ⟗ Faculty`: keeps all 4 Left-Join rows PLUS unmatched right row `(NULL, NULL, 12, 'Omar')` -> 5 rows total."
+    ],
+    "finalAnswer": "Natural Join = 2 rows; Left Outer Join = 4 rows (`Math` & `AI` padded NULL); Full Outer Join = 5 rows (also preserves `Omar`).",
+    "examTip": "Notice `DID` appears ONCE in Natural Join schema `(DID, DName, FID, FName)` rather than twice."
+  },
+  {
+    "id": "cs403-p2-s05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Division Proof",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Table `WorksOn(Emp, Proj) = {(Ali,P1), (Ali,P2), (Ali,P3), (Zara,P1), (Zara,P3), (Bilal,P1), (Bilal,P2)}` and divisor `CoreProj(Proj) = {(P1), (P2)}`. Compute `WorksOn ÷ CoreProj` and express Division using primitive operators `pi, x, -`.",
+    "formulaOrRule": "`R(X, Y) ÷ S(Y) = pi_X(R) - pi_X((pi_X(R) x S) - R)` (All X's minus disqualified X's missing at least one Y in S).",
+    "steps": [
+      "Inspect each employee's project set against `CoreProj = {P1, P2}`: Ali works on `{P1, P2, P3}` (contains BOTH P1 & P2 -> PASS); Zara has `{P1, P3}` (missing P2 -> FAIL); Bilal has `{P1, P2}` (contains BOTH -> PASS).",
+      "Algebraic Derivation: `pi_Emp(WorksOn) x CoreProj` generates all required pairs `{(Ali,P1),(Ali,P2),(Zara,P1),(Zara,P2),(Bilal,P1),(Bilal,P2)}`.",
+      "Subtract actual `WorksOn` leaving disqualifying missing pair `{(Zara, P2)}`; project `Emp` -> `{Zara}`; subtract from `{Ali, Zara, Bilal}` -> `{Ali, Bilal}`."
+    ],
+    "finalAnswer": "`WorksOn ÷ CoreProj = {(Ali), (Bilal)}` (excluding `Zara` who missed `P2`); derived identity: `pi_X(R) - pi_X((pi_X(R) x S) - R)`.",
+    "examTip": "Notice `Ali` ALSO works on `P3` and still passes—Division means AT LEAST every item in `S`, not exclusively `S`!"
+  },
+  {
+    "id": "cs403-p2-s06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "EER-to-Relational Mapping Options",
+    "topicOrder": 6,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Compare the three standard Relational Mapping choices for an EER Supertype `Employee(EID, Name)` with Subtypes `Salaried(MonthlyPay)` and `Hourly(Rate, Hours)`.",
+    "formulaOrRule": "Choose Multi-Table (general), Subtype-Only (Total+Disjoint only), or Single Wide Table (zero joins, NULL tradeoff).",
+    "steps": [
+      "Option 1 (Separate Supertype + Subtype Tables): `Employee(EID PK, Name)`, `Salaried(EID PK/FK, MonthlyPay)`, `Hourly(EID PK/FK, Rate, Hours)`. Zero NULL waste and works cleanly for ANY combination (Total/Partial/Disjoint/Overlapping), though reading full employee data requires a Join.",
+      "Option 2 (Subtype Tables Only—duplicate Supertype attributes into each Subtype): `Salaried(EID PK, Name, MonthlyPay)` and `Hourly(EID PK, Name, Rate, Hours)`. Works ONLY when Specialization is **Total** (nobody is supertype-only); best if **Disjoint** (`d`) to avoid repeating `Name` across subtypes.",
+      "Option 3 (Single Denormalized Table with Type Discriminator): `Employee(EID PK, Name, EmpType, MonthlyPay, Rate, Hours)`. Fastest reads (zero Joins), yet creates widespread NULLs across inactive subtype fields."
+    ],
+    "finalAnswer": "Option 1 handles all EER constraints cleanly; Option 2 requires Total completeness (best with Disjoint); Option 3 eliminates joins at the cost of NULL sparsity.",
+    "examTip": "Explicitly check **Partial** vs **Total** before recommending Option 2—Partial specialization CANNOT use Option 2 because unspecialized rows would lose their table!"
+  },
+  {
+    "id": "cs403-p3-s01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Finding All Candidate Keys",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Given relation `R(A, B, C, D, E)` and Functional Dependencies `F = {AB -> C, C -> D, D -> B, D -> E}`, compute all minimal Candidate Keys using Attribute Closures (`X+`).",
+    "formulaOrRule": "Classify attributes into Must-Include (absent from all RHS), Never-Needed-Solo, and Cycle Members; test closures systematically.",
+    "steps": [
+      "Inspect FD right-hand sides (`C, D, B, E`): Attribute `A` NEVER appears on ANY RHS! Thus `A` MUST belong to EVERY Candidate Key.",
+      "Test single `A+`: `A+ = {A}` (not superkey). Test 2-attribute combinations starting with `A`: `(AB)+ = {A, B, C, D, E}` -> **Superkey!** Check minimality: neither `A+` nor `B+={B}` gives all 5 -> **`AB` is Candidate Key #1**.",
+      "Since `D -> B` and `C -> D`, test `(AC)+` and `(AD)+`: `(AC)+`: start `{A,C} -> D` -> `{A,C,D} -> B,E` -> `{A,B,C,D,E}` (**`AC` is Candidate Key #2**). `(AD)+`: `{A,D} -> B,E` -> `{A,B,D,E} -> C` -> `{A,B,C,D,E}` (**`AD` is Candidate Key #3**).",
+      "Check `(AE)+ = {A, E}` (stuck because `E` has no outgoing FD). Any 3+ set containing `AB`, `AC`, or `AD` is non-minimal."
+    ],
+    "finalAnswer": "All three minimal Candidate Keys: **`AB`**, **`AC`**, and **`AD`** (Prime Attributes = `{A, B, C, D}`; Non-Prime = `{E}`).",
+    "examTip": "Notice how quickly checking RHS-absent attributes (`A`) eliminates 80% of useless subsets in exam key-discovery problems!"
+  },
+  {
+    "id": "cs403-p3-s02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "1NF -> 2NF -> 3NF Step-by-Step",
+    "topicOrder": 2,
+    "marks": 7,
+    "questionType": "numerical",
+    "q": "Normalize an Invoice table `OrderDoc(OrderNo, OrderDate, CustID, CustName, CustCity, [ItemNo, ItemDesc, Qty, Price])` step by step from Unnormalized Form (0NF) through 1NF, 2NF, and 3NF.",
+    "formulaOrRule": "0NF->1NF flattens repeating `[Items]`; 1NF->2NF removes Partial Dependencies on `OrderNo` or `ItemNo`; 2NF->3NF splits `CustID -> CustName, CustCity`.",
+    "steps": [
+      "1NF (Eliminate Repeating Item Group): Split header and repeating lines or flatten into atomic rows with PK `(OrderNo, ItemNo)`: `Orders1NF(OrderNo, OrderDate, CustID, CustName, CustCity)` [PK `OrderNo`] and `LineItem1NF(OrderNo, ItemNo, ItemDesc, Qty, Price)` [PK `(OrderNo, ItemNo)`].",
+      "2NF (Eliminate Partial Dependencies on Composite PK `(OrderNo, ItemNo)`): Inside `LineItem1NF`, `ItemDesc` and `Price` depend ONLY on `ItemNo` (partial subset of PK!), while `Qty` depends on full `(OrderNo, ItemNo)`. Split out `Item(ItemNo PK, ItemDesc, Price)` leaving `LineItem(OrderNo FK, ItemNo FK, Qty)`.",
+      "3NF (Eliminate Transitive Dependency): Inside `Orders1NF` (PK `OrderNo`), `OrderNo -> CustID` and `CustID -> CustName, CustCity` creates a Non-Key -> Non-Key transitive chain! Split out `Customer(CustID PK, CustName, CustCity)` leaving `OrderHeader(OrderNo PK, OrderDate, CustID FK)`."
+    ],
+    "finalAnswer": "Four 3NF/BCNF tables: `Customer(CustID PK, CustName, CustCity)`, `OrderHeader(OrderNo PK, OrderDate, CustID FK)`, `Item(ItemNo PK, ItemDesc, Price)`, and `LineItem(OrderNo FK, ItemNo FK, Qty [PK OrderNo+ItemNo])`.",
+    "examTip": "Write the exact offending FD (`ItemNo -> ItemDesc, Price` for 2NF; `CustID -> CustName, CustCity` for 3NF) at every decomposition step."
+  },
+  {
+    "id": "cs403-p3-s03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "3NF vs BCNF Edge Case",
+    "topicOrder": 3,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "Analyze `CourseAssign(Student, Course, Instructor)` where each `Student` takes multiple `Course`s, each `Instructor` teaches ONLY ONE `Course` (`Instructor -> Course`), and for any `(Student, Course)` pair there is ONE `Instructor` (`(Student, Course) -> Instructor`). Prove why this table satisfies 3NF yet FAILS BCNF, and decompose it cleanly.",
+    "formulaOrRule": "3NF permits `X -> A` if `A` is Prime; BCNF rejects `X -> A` unless `X` itself is a Superkey.",
+    "steps": [
+      "Find Candidate Keys: `{(Student, Course)}` (`(Student, Course)+` gives `Instructor`) and `{(Student, Instructor)}` (since `Instructor -> Course`, `(Student, Instructor)+` gives `Course`). Thus ALL THREE attributes `{Student, Course, Instructor}` are **Prime**.",
+      "Check 3NF on `Instructor -> Course`: Left-hand side `Instructor` is NOT a Superkey (`Instructor+ = {Instructor, Course}` misses `Student`), YET right-hand side `Course` IS a Prime Attribute! Therefore **3NF PASSES**.",
+      "Check BCNF on `Instructor -> Course`: `Instructor` is NOT a Superkey -> **BCNF FAILS!** (Update anomaly: cannot store who teaches `AI` before a student registers).",
+      "BCNF Decomposition along `Instructor -> Course`: `R1(Instructor PK, Course)` and `R2(Student FK, Instructor FK)` with PK `(Student, Instructor)`."
+    ],
+    "finalAnswer": "Satisfies 3NF (all columns Prime) yet fails BCNF (`Instructor` is not a Superkey). BCNF split: `Teaches(Instructor PK, Course)` + `Enroll(Student, Instructor)` (Lossless via `Instructor`).",
+    "examTip": "Notice that in BCNF, `(Student, Course) -> Instructor` can no longer be checked inside a single table—illustrating why strict BCNF can trade away Dependency Preservation."
+  },
+  {
+    "id": "cs403-p3-s04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Lossless vs Lossy Decomposition Proof",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Given `R(A, B, C)` with single FD `{A -> B}` (Candidate Key = `AC`). Test whether splitting `R` into `R1(A, B)` and `R2(B, C)` is Lossless or Lossy, and show a better Lossless BCNF split.",
+    "formulaOrRule": "Decomposition `{R1, R2}` is Lossless iff `(R1 ∩ R2)+` contains `R1` or `R2` (common columns must form a Superkey of at least one piece).",
+    "steps": [
+      "Compute intersection of `R1(A, B)` and `R2(B, C)`: `R1 ∩ R2 = {B}`.",
+      "Compute closure `{B}+` under `{A -> B}`: `{B}+ = {B}` — contains NEITHER `R1(A,B)` NOR `R2(B,C)`! (Concrete counterexample: tuples `(a1, b1, c1)` and `(a2, b1, c2)` share `b1`, so joining `R1 ⋈ R2` spawns fake cross-tuples `(a1, b1, c2)` and `(a2, b1, c1)`!). -> **LOSSY!**",
+      "Proper BCNF Lossless Split using offending FD `A -> B`: `S1(A PK, B)` and `S2(A FK, C)` with PK `(A, C)`.",
+      "Verify intersection of `{S1, S2}`: `S1 ∩ S2 = {A}`, and `{A}+ = {A, B} = S1` (Superkey of `S1`) -> **100% LOSSLESS BCNF!**"
+    ],
+    "finalAnswer": "`R1(A,B), R2(B,C)` is **Lossy** (`B` is not a key in either); splitting along `A -> B` into `S1(A, B)` and `S2(A, C)` guarantees Lossless BCNF.",
+    "examTip": "Whenever a test asks for a Lossy proof, checking `(R1 ∩ R2)+` takes 10 seconds and proves spurious tuples immediately."
+  },
+  {
+    "id": "cs403-p3-s05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Canonical Cover (Minimal FDs)",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "Find a Minimal / Canonical Cover `F_c` for `F = {A -> BC, B -> C, A -> B, AB -> C}`.",
+    "formulaOrRule": "1) Split RHS to singletons; 2) Remove redundant attributes from LHS; 3) Delete any FD derivable from remaining FDs.",
+    "steps": [
+      "Step 1 Singleton RHS: `{A -> B, A -> C, B -> C, A -> B, AB -> C}` -> deduplicate `{A -> B, A -> C, B -> C, AB -> C}`.",
+      "Step 2 Test LHS redundancy in `AB -> C`: Compute `A+` using all FDs (`A -> B` then `B -> C` yields `C`), so `B` on LHS of `AB -> C` is extraneous -> simplifies to `A -> C` (already present!). Remaining set: `{A -> B, A -> C, B -> C}`.",
+      "Step 3 Test redundant FDs: Temporarily drop `A -> C` and compute `A+` under `{A -> B, B -> C}`: `A+ = {A, B, C}` still produces `C` via Transitivity! So `A -> C` is redundant."
+    ],
+    "finalAnswer": "Minimal Canonical Cover `F_c = {A -> B, B -> C}` (only 2 clean non-redundant rules!).",
+    "examTip": "Always test dropping EACH remaining rule one at a time against the CURRENT remaining set—never against the deleted rules!"
+  },
+  {
+    "id": "cs403-p3-s06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Partitioning & Denormalization Strategy",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Contrast Horizontal Partitioning, Vertical Partitioning, and Controlled Denormalization as physical database tuning tools, citing when each helps vs hurts.",
+    "formulaOrRule": "Horizontal splits rows; Vertical splits columns sharing PK; Denormalization re-introduces strategic redundancy for fast OLAP reads.",
+    "steps": [
+      "Horizontal Partitioning (Sharding/Range): Divides large tables row-by-row (e.g., `Invoices_2025`, `Invoices_2026`). Helps time-range queries scan far fewer blocks and makes archival trivial; hurts cross-partition scans slightly.",
+      "Vertical Partitioning: Separates narrow frequently-queried columns (`StudentID, Name, CGPA`) from bulky rarely-read fields (`TranscriptPDF, Photo`) linked by shared PK. Packs more hot rows per disk page (`higher bfr`), reducing disk I/O cleanly.",
+      "Controlled Denormalization: Deliberately stores derived totals (`Order.TotalAmount`) or duplicates `DeptName` inside `Emp` to bypass costly multi-table `JOIN`s on read-heavy Online Analytical Processing (OLAP) dashboards—requiring triggers or transactions so writes never drift out of sync."
+    ],
+    "finalAnswer": "Use Horizontal Partitioning for massive chronological tables, Vertical Partitioning for mixed hot/BLOB columns, and Denormalization strictly on verified read-heavy bottlenecks.",
+    "examTip": "Never confuse Denormalization (changing table schema cleanly post-normalization) with sloppy 0NF unnormalized design!"
+  },
+  {
+    "id": "cs403-p4-s01",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL DDL & Constraints",
+    "topicOrder": 1,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Write clean SQL `CREATE TABLE` DDL statements for `Department(DeptID, DName, Budget)` and `Employee(EmpID, Name, Salary, DeptID)` enforcing: positive Salary (`>= 25000`), unique Department names, default Salary `30000`, and cascading delete on Department removal.",
+    "formulaOrRule": "Place table constraints (`UNIQUE`, `CHECK`, `DEFAULT`, `PRIMARY KEY`, `FOREIGN KEY ... ON DELETE CASCADE`) in parent-first creation order.",
+    "steps": [
+      "Create Parent table `Department` FIRST so `Employee`'s Foreign Key target exists:",
+      "`CREATE TABLE Department (DeptID INT PRIMARY KEY, DName VARCHAR(60) NOT NULL UNIQUE, Budget DECIMAL(12,2) CHECK (Budget >= 0));`",
+      "Create Child table `Employee` referencing `Department(DeptID)` with default, check, and cascade rules:",
+      "`CREATE TABLE Employee (EmpID INT PRIMARY KEY, Name VARCHAR(80) NOT NULL, Salary DECIMAL(10,2) DEFAULT 30000 CHECK (Salary >= 25000), DeptID INT NOT NULL, CONSTRAINT fk_emp_dept FOREIGN KEY (DeptID) REFERENCES Department(DeptID) ON DELETE CASCADE);`"
+    ],
+    "finalAnswer": "Parent `Department` precedes `Employee`; constraints `UNIQUE`, `DEFAULT 30000`, `CHECK (Salary >= 25000)`, and `FOREIGN KEY (DeptID) REFERENCES Department(DeptID) ON DELETE CASCADE` lock all rules cleanly in DDL.",
+    "examTip": "Always create Parent tables BEFORE Child tables in SQL scripts—otherwise Foreign Key creation fails immediately."
+  },
+  {
+    "id": "cs403-p4-s02",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Execution Flow & WHERE vs HAVING",
+    "topicOrder": 2,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Trace the 6 logical execution stages of a SQL `SELECT` statement and explain using a concrete query why `WHERE` and `HAVING` are NOT interchangeable.",
+    "formulaOrRule": "`FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`.",
+    "steps": [
+      "Logical Order: (1) `FROM / JOIN` assembles working rows -> (2) `WHERE` filters single raw tuples -> (3) `GROUP BY` collapses identical keys into buckets -> (4) `HAVING` filters whole buckets using aggregate tests -> (5) `SELECT` projects columns/aliases -> (6) `ORDER BY` sorts final result.",
+      "Why `WHERE` cannot replace `HAVING`: Writing `WHERE SUM(Qty) > 100` fails because stage (2) executes BEFORE groups exist at stage (3).",
+      "Optimization Rule: Always filter non-aggregated row conditions (`WHERE Year = 2026`) in `WHERE` rather than `HAVING` so useless rows are discarded BEFORE sorting/grouping."
+    ],
+    "finalAnswer": "`WHERE` filters raw tuples pre-grouping; `HAVING` filters summary buckets post-grouping (`FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`).",
+    "examTip": "Explain why column aliases declared in `SELECT` work in `ORDER BY` yet throw 'Unknown column' errors inside `WHERE` or `HAVING`!"
+  },
+  {
+    "id": "cs403-p4-s03",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Grouping, Joins & Subqueries",
+    "topicOrder": 3,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Given `Emp(EmpID, Name, DeptID, Salary)` and `Dept(DeptID, DName, City)`, write SQL queries to: (a) list each Department Name and average salary for Lahore departments having >= 3 employees; (b) find employees earning STRICTLY MORE than their own department's average salary.",
+    "formulaOrRule": "(a) Join + WHERE City + GROUP BY + HAVING COUNT >= 3; (b) Correlated Subquery comparing `e.Salary > (SELECT AVG(Salary) ... WHERE DeptID = e.DeptID)`.",
+    "steps": [
+      "Query (a): Filter `City = 'Lahore'` early in `WHERE`, join `Dept` & `Emp`, group by `(d.DeptID, d.DName)` (to satisfy strict SQL grouping), filter `HAVING COUNT(e.EmpID) >= 3`, and project `AVG(e.Salary)`.",
+      "`SELECT d.DName, AVG(e.Salary) AS AvgSal FROM Dept d JOIN Emp e ON d.DeptID = e.DeptID WHERE d.City = 'Lahore' GROUP BY d.DeptID, d.DName HAVING COUNT(e.EmpID) >= 3;`",
+      "Query (b) Correlated Subquery: Outer candidate `e` passes `e.DeptID` into the inner `AVG` filter:",
+      "`SELECT e.EmpID, e.Name, e.Salary FROM Emp e WHERE e.Salary > (SELECT AVG(e2.Salary) FROM Emp e2 WHERE e2.DeptID = e.DeptID);`"
+    ],
+    "finalAnswer": "Query (a) pairs `WHERE d.City = 'Lahore'` with `GROUP BY d.DeptID, d.DName HAVING COUNT(*) >= 3`; Query (b) uses a Correlated Subquery matching `e2.DeptID = e.DeptID`.",
+    "examTip": "Notice Query (b) can alternatively use a clean Derived Table join on `DeptID`, yet Correlated Subquery syntax directly tests `CS403` lecture material."
+  },
+  {
+    "id": "cs403-p4-s04",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Three-Valued NULL & NOT IN Trap",
+    "topicOrder": 4,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Suppose `Emp(ID, MgrID)` has managers `{10, 20, NULL}` and you want all employees who are NOT managers of anyone. Compare why `WHERE ID NOT IN (SELECT MgrID FROM Emp)` fails silently while `NOT EXISTS` works cleanly.",
+    "formulaOrRule": "`x NOT IN (a, b, NULL)` expands to `x!=a AND x!=b AND x!=NULL`, evaluating to `UNKNOWN` for EVERY row!",
+    "steps": [
+      "Expand `WHERE ID NOT IN (10, 20, NULL)` for `ID = 5`: `(5 != 10) AND (5 != 20) AND (5 != NULL)` -> `TRUE AND TRUE AND UNKNOWN` -> **`UNKNOWN`** (treated as FALSE by `WHERE`, returning 0 rows!).",
+      "Fix 1 (Filter NULL out): `WHERE ID NOT IN (SELECT MgrID FROM Emp WHERE MgrID IS NOT NULL)`.",
+      "Fix 2 (`NOT EXISTS` Correlated Check — safest standard): `SELECT e.ID FROM Emp e WHERE NOT EXISTS (SELECT 1 FROM Emp sub WHERE sub.MgrID = e.ID);` — since `NULL = 5` evaluates UNKNOWN (`sub` fails to match), `NOT EXISTS` returns `TRUE` cleanly for `ID = 5`!"
+    ],
+    "finalAnswer": "`NOT IN` collapses to 0 rows whenever its subquery yields any `NULL`; always guard with `IS NOT NULL` or use `NOT EXISTS`.",
+    "examTip": "Memorize the 3-valued truth table: `TRUE AND UNKNOWN = UNKNOWN`, whereas `TRUE OR UNKNOWN = TRUE`!"
+  },
+  {
+    "id": "cs403-p4-s05",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Self-Join & Outer Unmatched",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Using `Emp(EmpID, Name, ManagerID, Salary)` (where `ManagerID` references `EmpID`), write SQL to: (a) display every Employee Name alongside their Manager Name (including the CEO who has `ManagerID = NULL`); (b) list Managers who earn LESS than at least one direct report.",
+    "formulaOrRule": "Use `LEFT JOIN Emp m ON e.ManagerID = m.EmpID` so NULL-manager CEO stays visible instead of vanishing in an Inner Join.",
+    "steps": [
+      "(a) Alias the `Emp` table twice (`e` = subordinate, `m` = manager) and use `LEFT JOIN` so the CEO (`ManagerID = NULL`) stays in the output: `SELECT e.Name AS Employee, COALESCE(m.Name, 'Top Executive') AS Manager FROM Emp e LEFT JOIN Emp m ON e.ManagerID = m.EmpID;`",
+      "(b) To compare salaries vertically across reporting hierarchies, join `e.ManagerID = m.EmpID` via `INNER JOIN` and keep only rows where `e.Salary > m.Salary`.",
+      "Wrap `m.EmpID, m.Name` with `SELECT DISTINCT` so a manager out-earned by several subordinates appears strictly once: `SELECT DISTINCT m.EmpID, m.Name FROM Emp e JOIN Emp m ON e.ManagerID = m.EmpID WHERE e.Salary > m.Salary;`."
+    ],
+    "finalAnswer": "(a) `LEFT JOIN` self-join keeps NULL-manager CEO rows cleanly; (b) `INNER JOIN` on `e.ManagerID = m.EmpID` with `e.Salary > m.Salary` + `DISTINCT` lists out-earned managers.",
+    "examTip": "Include `DISTINCT` in (b) so a manager out-earned by 4 subordinates appears only once."
+  },
+  {
+    "id": "cs403-p4-s06",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Views & Updatability Rules",
+    "topicOrder": 6,
+    "marks": 4,
+    "questionType": "conceptual",
+    "q": "Explain 3 practical advantages of SQL Virtual Views (`CREATE VIEW`), state 4 SQL rules restricting when a View is updatable, and show what `WITH CHECK OPTION` enforces.",
+    "formulaOrRule": "Views stay dynamic (zero duplicate data) providing security, query simplicity, and Logical Data Independence.",
+    "steps": [
+      "Three View Advantages: (1) Row/column security hiding sensitive salary/CNIC columns; (2) Logical Data Independence shielding apps via updated Views when base tables split; (3) Simplifying complex multi-table joins into clean reusable names.",
+      "4 Conditions Making a View READ-ONLY (Non-Updatable): Presence of (1) `JOIN`s across multiple tables, (2) Aggregate functions (`SUM, AVG, COUNT`) or `GROUP BY / HAVING`, (3) `DISTINCT` keyword, or (4) omitted `NOT NULL` base columns lacking `DEFAULT`s.",
+      "`WITH CHECK OPTION`: Blocks any `INSERT` or `UPDATE` sent through the View if the resulting row would violate the View's own `WHERE` filter (preventing disappearing rows)."
+    ],
+    "finalAnswer": "Views enhance security, Logical Independence, and query reuse without copying data; views with JOINs, aggregates, `GROUP BY`, or `DISTINCT` are read-only, while `WITH CHECK OPTION` guards View writes.",
+    "examTip": "Remember: altering or dropping a base column breaks dependent views (`Schema Binding` catches this early)."
+  },
+  {
+    "id": "cs403-p5-s01",
+    "term": "final",
+    "phase": 5,
+    "topic": "File Storage & Blocking Factor",
+    "topicOrder": 1,
+    "marks": 5,
+    "questionType": "numerical",
+    "q": "A student file holds `50,000` fixed-length records of `180 bytes` stored unspanned inside `4096-byte` disk blocks (`32-byte` block header reserved per block). Compute usable space/block, Blocking Factor (`bfr`), total disk blocks needed, and wasted padding bytes per block.",
+    "formulaOrRule": "`bfr = floor(UsableBlockSize / RecordSize)`; Total Blocks = `ceil(N / bfr)`.",
+    "steps": [
+      "Compute usable space per block after subtracting 32-byte block header: `4096 - 32 = 4064 bytes`.",
+      "Blocking Factor (`bfr`, unspanned): `floor(4064 / 180) = 22` full records per block (`22 * 180 = 3960 bytes` used).",
+      "Internal wasted space per block: `4064 - 3960 = 104 wasted bytes/block`.",
+      "Total blocks required: `ceil(50,000 / 22) = ceil(2272.72) = 2,273` blocks."
+    ],
+    "finalAnswer": "Usable bytes = `4064`, `bfr = 22` records/block, wasted space = `104 bytes/block`, Total blocks = `2,273`.",
+    "examTip": "Never forget to subtract the block header BEFORE dividing by record size when a header size is stated!"
+  },
+  {
+    "id": "cs403-p5-s02",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sparse vs Dense & B+ Tree Fanout",
+    "topicOrder": 2,
+    "marks": 6,
+    "questionType": "numerical",
+    "q": "A `B+` Tree index uses `4096-byte` nodes where search keys are `9 bytes` and tree child block pointers are `7 bytes`. (a) Compute the maximum order (children pointers `p`) of an Internal node. (b) Contrast Sparse Primary Indexes with Dense Secondary Indexes.",
+    "formulaOrRule": "Internal `B+` node equation: `p * P_block + (p - 1) * K_size <= NodeSize`; solve cleanly for integer `p`.",
+    "steps": [
+      "Solve Internal node fanout `p`: `p * 7 + (p - 1) * 9 <= 4096` -> `7p + 9p - 9 <= 4096` -> `16p <= 4105` -> `p = floor(4105 / 16) = 256` child pointers (and `255` routing keys per internal node!). Note how even 3 levels index `256^2 * leaves` = millions of rows!",
+      "Sparse Primary Index: Built ONLY when the physical data file is sorted on that index key; stores 1 `<firstKey, blockPtr>` entry per disk block (compact, fits RAM easily).",
+      "Dense Secondary Index: Required whenever rows are NOT sorted physically on the indexed column; stores 1 `<key, recordPtr>` entry for EVERY single record."
+    ],
+    "finalAnswer": "Max internal `B+` order `p = 256` children (`255` keys/node); Primary sorted files permit compact Sparse indexes while unsorted Secondary keys mandate Dense indexes.",
+    "examTip": "Check carefully whether `B+` Tree leaf nodes include 1 extra sibling `nextLeaf` pointer (`(p_leaf - 1) * (K + P_rec) + P_block <= B`) when calculating leaf capacity."
+  },
+  {
+    "id": "cs403-p5-s03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Static & Extendible Hashing Trace",
+    "topicOrder": 3,
+    "marks": 5,
+    "questionType": "trace",
+    "q": "Insert keys `[15, 22, 36, 43, 50]` sequentially into a Static Hash Table with `M = 7` buckets (`h(k) = k mod 7`), 1 slot per bucket, resolving collisions by Linear Probing (`(h(k) + i) mod 7`), and contrast Linear Probing with Overflow Chaining & Extendible Hashing.",
+    "formulaOrRule": "Linear probing steps forward `(idx + 1) mod M` on collision, risking Primary Clustering.",
+    "steps": [
+      "`h(15) = 15 mod 7 = 1` -> Bucket `1: [15]`.",
+      "`h(22) = 22 mod 7 = 1` (Collision!) -> Probe Bucket `2: [22]`.",
+      "`h(36) = 36 mod 7 = 1` (Collision at 1 & 2!) -> Probe Bucket `3: [36]`.",
+      "`h(43) = 43 mod 7 = 1` (Collision at 1, 2, 3!) -> Probe Bucket `4: [43]`.",
+      "`h(50) = 50 mod 7 = 1` -> Probe Bucket `5: [50]`. Notice severe **Primary Clustering** filling `1..5` consecutively! Separate Overflow Chaining links overflow lists cleanly without clogging neighbor buckets, while **Extendible Hashing** dynamically splits full buckets via binary prefix bit-depth directories."
+    ],
+    "finalAnswer": "Keys pack into Buckets `1:[15], 2:[22], 3:[36], 4:[43], 5:[50]` (heavy Primary Clustering); Chaining isolates overflows while Extendible Hashing grows buckets dynamically without full rehashing.",
+    "examTip": "Note that Open Addressing (`Linear Probing`) cannot simply empty a deleted slot—it needs a Tombstone marker so future searches don't stop prematurely!"
+  },
+  {
+    "id": "cs403-p5-s04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Precedence Graph & Serializability",
+    "topicOrder": 4,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "Test whether Schedule `S` over `T1, T2, T3` is Conflict Serializable using a Precedence Graph and find an equivalent serial order if valid: `T1:R(X), T2:R(Y), T3:R(Y), T2:W(Y), T1:W(X), T3:W(X), T2:R(Z), T2:W(Z)`.",
+    "formulaOrRule": "Add directed edge `Ti -> Tj` iff `Ti` performs `op1` on `D`, `Tj` later performs `op2` on `D`, and at least one of `{op1, op2}` is a `Write`.",
+    "steps": [
+      "Analyze item `X` (`T1:R(X) -> T1:W(X) -> T3:W(X)`): `T1:R(X)` and `T1:W(X)` precede `T3:W(X)` -> directed edge **`T1 -> T3`**.",
+      "Analyze item `Y` (`T2:R(Y) -> T3:R(Y) -> T2:W(Y)`): `T2:R(Y)` vs `T3:R(Y)` do NOT conflict (Read-Read). However, `T3:R(Y)` precedes `T2:W(Y)` -> directed edge **`T3 -> T2`**!",
+      "Analyze item `Z`: Accessed strictly by `T2` alone -> zero cross-transaction edges.",
+      "Inspect Precedence Graph edges: **`T1 -> T3 -> T2`** (strictly Acyclic!). Topological sort gives the unique equivalent serial order `<T1, T3, T2>`."
+    ],
+    "finalAnswer": "Precedence Graph has edges `T1 -> T3 -> T2` (ZERO cycles) -> Schedule `S` IS **Conflict Serializable**, equivalent to serial order **`T1 -> T3 -> T2`**.",
+    "examTip": "Double-check ALL pairs sequentially per shared item (`X`, `Y`, `Z`)—missing just one `R -> W` edge like `T3:R(Y) -> T2:W(Y)` flips the entire answer!"
+  },
+  {
+    "id": "cs403-p5-s05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Two-Phase Locking (2PL) & Deadlocks",
+    "topicOrder": 5,
+    "marks": 5,
+    "questionType": "conceptual",
+    "q": "Explain Basic 2PL vs Strict 2PL vs Rigorous 2PL, trace why `T1` holding an `S-Lock` upgrading to `X-Lock` while `T2` holds `S-Lock` deadlocks, and compare Wait-Die vs Wound-Wait prevention.",
+    "formulaOrRule": "Growing Phase acquires S/X locks -> Lock Point -> Shrinking Phase releases; Strict 2PL retains X-locks until COMMIT/ABORT.",
+    "steps": [
+      "Lock Modes: `S` (Shared) permits multiple concurrent readers; `X` (Exclusive) allows only 1 writer with zero concurrent readers or writers.",
+      "2PL Variants: Basic 2PL prohibits acquiring new locks after releasing any lock (guarantees Conflict Serializability, yet early `X`-unlock risks Cascading Aborts). **Strict 2PL** holds ALL `X`-locks until COMMIT/ABORT (prevents Cascading Rollbacks!). **Rigorous 2PL** holds ALL locks (`S` AND `X`) until COMMIT/ABORT.",
+      "Upgrade Deadlock: `T1` and `T2` both acquire `S(A)`, then BOTH attempt to upgrade to `X(A)` simultaneously—neither can upgrade while the other holds `S(A)` -> Deadlock!",
+      "Timestamp Deadlock Prevention: Under **Wait-Die** (non-preemptive), older requests wait while younger requesting a lock held by older aborts ('dies'). Under **Wound-Wait** (preemptive), older forces younger holder to abort ('wounds') and takes the lock immediately."
+    ],
+    "finalAnswer": "Strict 2PL holds X-locks to COMMIT preventing Cascading Aborts; upgrade deadlocks resolve via Wait-Die (older waits, younger dies) or Wound-Wait (older preempts younger).",
+    "examTip": "Remember timestamps NEVER regenerate on restart in Wait-Die/Wound-Wait—aborted young transactions keep their original timestamp so they eventually become oldest and never starve!"
+  },
+  {
+    "id": "cs403-p5-s06",
+    "term": "final",
+    "phase": 5,
+    "topic": "Write-Ahead Logging Crash Recovery",
+    "topicOrder": 6,
+    "marks": 6,
+    "questionType": "trace",
+    "q": "A database crashes right after writing the WAL entries below under Immediate Update recovery: `[<T1 Start>, <T1, A, 100, 150>, <T1 Commit>, <CHECKPOINT>, <T2 Start>, <T2, B, 500, 300>, <T3 Start>, <T3, C, 80, 95>, <T2 Commit>, Crash!]`. Determine the Undo list, Redo list, and final recovered values for `A, B, C`.",
+    "formulaOrRule": "Committed transactions present after/across crash require REDO (NewVal); Incomplete uncommitted transactions require UNDO (OldVal).",
+    "steps": [
+      "Identify transaction states at Crash: `T1` committed BEFORE `<CHECKPOINT>` (already safely flushed to disk at Checkpoint—skip!), `T2` has `<T2 Commit>` AFTER `<CHECKPOINT>` -> add **`T2` to REDO list**, `T3` never committed before Crash -> add **`T3` to UNDO list**.",
+      "Execute UNDO phase backward from Crash for uncommitted list `{T3}`: Restore `C` back to `OldVal = 80` (writing `<T3 Abort>`).",
+      "Execute REDO phase forward from `<CHECKPOINT>` for committed list `{T2}`: Reapply `B = NewVal = 300` safely (and `A` remains `150` from pre-checkpoint `T1`)."
+    ],
+    "finalAnswer": "Redo = `{T2}`, Undo = `{T3}` (`T1` safely checkpointed). Final recovered database values: `A = 150`, `B = 300`, `C = 80`.",
+    "examTip": "Always run **UNDO backward** (newest-to-oldest so multiple writes revert cleanly) and **REDO forward** (oldest-to-newest)!"
+  }
+]

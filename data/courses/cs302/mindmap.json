@@ -1,0 +1,235 @@
+{
+  "root": "CS302 — Digital Logic Design",
+  "branches": [
+    {
+      "phaseId": 1,
+      "term": "midterm",
+      "label": "Phase 1: Codes, Gates & K-Maps",
+      "children": [
+        {
+          "label": "Codes & 2s Complement",
+          "details": [
+            {
+              "label": "Signed Overflow",
+              "keyFact": "Cin(MSB) XOR Cout(MSB); range [-2^(n-1), 2^(n-1)-1]"
+            },
+            {
+              "label": "BCD & Gray Code",
+              "keyFact": "BCD 0..9 only (10..15 invalid); Gray flips 1 bit/step"
+            }
+          ]
+        },
+        {
+          "label": "Gates & Boolean Algebra",
+          "details": [
+            {
+              "label": "TTL vs CMOS",
+              "keyFact": "CMOS uses minimal static power; NAND/NOR are Universal"
+            },
+            {
+              "label": "De Morgan & Consensus",
+              "keyFact": "(AB)'=A'+B' converts SOP cleanly to NAND-NAND gates"
+            }
+          ]
+        },
+        {
+          "label": "Karnaugh Maps (K-Maps)",
+          "details": [
+            {
+              "label": "Power-of-2 Groups",
+              "keyFact": "Size 1/2/4/8 with wrap-around edges & 4-corner quads"
+            },
+            {
+              "label": "Don’t-Care (X) Rule",
+              "keyFact": "Include X only to enlarge a group; never X-only groups"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 2,
+      "term": "midterm",
+      "label": "Phase 2: Combinational MSI Logic",
+      "children": [
+        {
+          "label": "Adders & Arithmetic",
+          "details": [
+            {
+              "label": "FA & Carry Look-Ahead",
+              "keyFact": "FA = 2 HA + OR; CLA precomputes Gi=AB & Pi=A^B"
+            },
+            {
+              "label": "BCD Adder (+0110)",
+              "keyFact": "Add +6 whenever raw sum >= 10 (K + Z8Z4 + Z8Z2)"
+            }
+          ]
+        },
+        {
+          "label": "Comparators & Parity",
+          "details": [
+            {
+              "label": "74XX85 Cascade",
+              "keyFact": "Bitwise XNOR ANDed for =; chains lower->upper A>B, =, <"
+            },
+            {
+              "label": "Even / Odd Parity",
+              "keyFact": "XOR tree flags single-bit flips (Even vs XNOR Odd)"
+            }
+          ]
+        },
+        {
+          "label": "Decoders, Encoders & MUX",
+          "details": [
+            {
+              "label": "74XX138 + NAND",
+              "keyFact": "Active-LOW outputs need NAND (not OR) to sum minterms"
+            },
+            {
+              "label": "MUX Function Fold",
+              "keyFact": "8:1 MUX realizes ANY 4-var fn via {0, 1, D, D'}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 3,
+      "term": "midterm",
+      "label": "Phase 3: PLDs & Flip-Flops",
+      "children": [
+        {
+          "label": "PROM, PLA, PAL & GAL16V8",
+          "details": [
+            {
+              "label": "Fuse Planes Compare",
+              "keyFact": "PROM: Fixed AND/Prog OR | PLA: Both | PAL: Prog AND/Fixed OR"
+            },
+            {
+              "label": "GAL16V8 OLMC & ABEL",
+              "keyFact": "EEPROM reprogrammable macrocells; := marks CLK assign"
+            }
+          ]
+        },
+        {
+          "label": "Latches & Flip-Flops",
+          "details": [
+            {
+              "label": "Latch vs Edge FF",
+              "keyFact": "Latch tracks EN level; FF triggers only at Clock edge"
+            },
+            {
+              "label": "J-K Toggle & Excite",
+              "keyFact": "J=K=1 toggles Q'; Excite: 00:0X, 01:1X, 10:X1, 11:X0"
+            }
+          ]
+        },
+        {
+          "label": "Async Controls & 555 Timer",
+          "details": [
+            {
+              "label": "Setup/Hold & PRE'/CLR'",
+              "keyFact": "Hold stable t_su..t_h around CLK; Active-LOW overrides CLK"
+            },
+            {
+              "label": "555 Astable Math",
+              "keyFact": "f = 1.44 / ((R1+2R2)C); Duty Cycle always > 50%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 4,
+      "term": "final",
+      "label": "Phase 4: Counters, Shift Regs & FSMs",
+      "children": [
+        {
+          "label": "Ripple vs Sync Counters",
+          "details": [
+            {
+              "label": "Delay & Glitching",
+              "keyFact": "Ripple sums n*t_pd & glitches; Sync clocks ALL FFs at once"
+            },
+            {
+              "label": "Mod-10 Truncation",
+              "keyFact": "Decode 1010 (10) via NAND(Q3, Q1) to async CLR'"
+            }
+          ]
+        },
+        {
+          "label": "Shift Regs & Ring/Johnson",
+          "details": [
+            {
+              "label": "SISO / SIPO / PISO / PIPO",
+              "keyFact": "SIPO converts serial->byte; PISO converts byte->serial"
+            },
+            {
+              "label": "Mod-N vs Mod-2N",
+              "keyFact": "N-FF Ring = N states; N-FF Johnson (Q'->D0) = 2N states"
+            }
+          ]
+        },
+        {
+          "label": "Moore & Mealy Controllers",
+          "details": [
+            {
+              "label": "State-Only vs Input",
+              "keyFact": "Moore outputs depend solely on State; Mealy includes Input"
+            },
+            {
+              "label": "Elevator / Traffic FSM",
+              "keyFact": "Unused states should self-correct cleanly back into cycle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phaseId": 5,
+      "term": "final",
+      "label": "Phase 5: Memory, FPGAs & DAC/ADC",
+      "children": [
+        {
+          "label": "RAM, ROM & Expansion",
+          "details": [
+            {
+              "label": "SRAM vs DRAM",
+              "keyFact": "6T latch (Cache, no refresh) vs 1T+1C (Main, needs refresh)"
+            },
+            {
+              "label": "Chip Count & Decode",
+              "keyFact": "Total = (CapRatio)*(WidthRatio); extra addr bits -> Decoder"
+            }
+          ]
+        },
+        {
+          "label": "Special RAM & FPGAs",
+          "details": [
+            {
+              "label": "FLASH / CAM Memory",
+              "keyFact": "FLASH erases multi-KB blocks; CAM searches content parallel"
+            },
+            {
+              "label": "FPGA k-Input LUT",
+              "keyFact": "Look-Up Table holds 2^k SRAM truth bits per logic cell"
+            }
+          ]
+        },
+        {
+          "label": "DAC & ADC Converters",
+          "details": [
+            {
+              "label": "R-2R vs Weighted DAC",
+              "keyFact": "R-2R uses only R and 2R resistors; %Res = 100/(2^n - 1)"
+            },
+            {
+              "label": "Flash vs SAR ADC",
+              "keyFact": "Flash: 1 step, 2^n-1 comps | SAR: N clocks, 1 comparator"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

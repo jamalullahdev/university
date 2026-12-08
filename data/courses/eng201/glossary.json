@@ -1,0 +1,282 @@
+[
+  {
+    "term": "Reader-Centered Writing",
+    "abbr": "RCW",
+    "definition": "Communication approach that prioritizes the reader's goals, technical level, and decision-making tasks rather than the writer's internal thought sequence.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Primary Reader",
+    "abbr": "Primary",
+    "definition": "The main decision-maker (such as a client Vice President or Chief Technology Officer) who holds authority to approve, fund, or reject a document's recommendation.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Secondary Reader",
+    "abbr": "Secondary",
+    "definition": "Technical, financial, or legal specialists who advise the primary reader or implement the approved plan and rely on detailed specifications or appendices.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Gatekeeper Reader",
+    "abbr": "Gatekeeper",
+    "definition": "First-level reviewer (such as a supervisor, procurement officer, or compliance clerk) who screens a document for format and policy adherence before forwarding it.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Phantom Reader",
+    "abbr": "Phantom",
+    "definition": "Real but unnamed future audiences—such as external auditors, regulators, attorneys, or future employees—who may read a preserved workplace document.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "General Expert vs. Specific Expert",
+    "abbr": "Experts",
+    "definition": "General experts possess broad technical fluency across a field without deep specialization in the document's exact sub-topic, whereas specific experts understand the exact subsystem and formulas.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Seven C's of Effective Communication",
+    "abbr": "7 C's",
+    "definition": "Seven quality criteria governing business writing: Completeness, Conciseness, Consideration, Concreteness, Clarity, Courtesy, and Correctness.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "You-Attitude (Consideration)",
+    "abbr": "You-Attitude",
+    "definition": "Reader-focused framing that emphasizes the recipient's benefits, needs, and positive solutions rather than writer-centered 'I' or 'we' demands.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Document, Stylistic & Technical Accuracy",
+    "abbr": "Accuracy",
+    "definition": "Three layers of precision: Document Accuracy (correct numbers/dates), Stylistic Accuracy (careful, unambiguous wording), and Technical Accuracy (sound domain concepts).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Three-Step Writing Process",
+    "abbr": "3-Step",
+    "definition": "Structured communication workflow dividing effort across Planning (about 50% of time), Composing (about 25%), and Revising (about 25%).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Direct (Deductive) Organizational Plan",
+    "abbr": "Direct Plan",
+    "definition": "Message structure placing the main idea, request, or good news in the opening sentence, followed by supporting details and a courteous action close; suited for receptive or neutral audiences.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Indirect (Inductive) Organizational Plan",
+    "abbr": "Indirect Plan",
+    "definition": "Message structure placing a neutral buffer and objective reasons before the main refusal or persuasive request; suited for skeptical, resistant, or disappointed audiences.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Memorandum (Memo)",
+    "abbr": "MEMO",
+    "definition": "Standard internal workplace document formatted with a four-line heading block (TO, FROM, DATE, SUBJECT) for policies, announcements, and internal updates.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Full-Block vs. Modified-Block Letter",
+    "abbr": "Letter Format",
+    "definition": "In Full-Block format every line starts flush at the left margin, whereas Modified-Block centers or right-aligns the date, complimentary close, and signature block.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bad-News Buffer",
+    "abbr": "Buffer",
+    "definition": "Neutral, courteous opening statement in an indirect bad-news message that establishes common ground or appreciation without falsely implying 'yes' or revealing the refusal.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "AIDA Persuasive Model",
+    "abbr": "AIDA",
+    "definition": "Attention, Interest, Desire, Action — four-stage persuasive framework that hooks the reader, explains relevant features, builds desire through reader benefits, and requests a low-friction next step.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Curriculum Vitae (CV) / Résumé",
+    "abbr": "CV",
+    "definition": "Structured career summary presenting qualifications and achievements either in reverse-chronological order (steady work history) or functional order (skills-grouped for career changers).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Letter of Transmittal",
+    "abbr": "Transmittal",
+    "definition": "Front-matter memo or letter introducing a formal report to its recipient, stating authorization, highlighting key takeaways, and acknowledging contributors.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Table of Contents (TOC)",
+    "abbr": "TOC",
+    "definition": "Front-matter navigation map listing formal report headings and subheadings with exact starting page numbers (Roman numerals for front matter, Arabic numerals for the body).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Executive Summary",
+    "abbr": "Exec Summary",
+    "definition": "Standalone ~10% condensation placed in a formal report's front matter (though drafted last) summarizing purpose, key findings, conclusions, and recommendations for busy decision-makers.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Feasibility Report",
+    "abbr": "Feasibility",
+    "definition": "Analytical decision report that evaluates competing alternatives against weighted criteria (cost, schedule, technical viability) to recommend whether a project should proceed.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Empirical Research Report (IMRaD)",
+    "abbr": "IMRaD",
+    "definition": "Scientific or technical investigation report organized into Introduction, Methods, Results, and Discussion to verify hypotheses through observed data.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Progress Report",
+    "abbr": "Progress",
+    "definition": "Periodic status report detailing work completed, work currently underway, remaining schedule, and budget or technical obstacles on an ongoing project.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Request for Proposal (RFP)",
+    "abbr": "RFP",
+    "definition": "Formal solicitation document issued by a client inviting vendors to submit a detailed technical solution, schedule, and cost proposal for a complex project.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Request for Quotation (RFQ)",
+    "abbr": "RFQ",
+    "definition": "Procurement notice asking suppliers for exact unit pricing and delivery terms on standardized, already-specified goods or services.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Solicited vs. Unsolicited Proposal",
+    "abbr": "Proposal",
+    "definition": "A solicited proposal responds directly to a client's Request for Proposal (RFP), whereas an unsolicited proposal is self-initiated by the writer to persuade a reader that a problem exists and merits funding.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "ANSI/ISO Hazard Hierarchy",
+    "abbr": "Hazard Levels",
+    "definition": "Four-level safety callout standard from the American National Standards Institute (ANSI) and International Organization for Standardization (ISO): Note (helpful tip), Caution (equipment/minor harm), Warning (serious injury), Danger (imminent death/severe injury).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Gantt Chart",
+    "abbr": "Gantt",
+    "definition": "Horizontal bar-timeline visual aid mapping project tasks against calendar weeks or months to show durations, overlaps, and milestones.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Flowchart",
+    "abbr": "Flowchart",
+    "definition": "Step-by-step procedural diagram using standardized boxes and decision diamonds connected by directional arrows to illustrate workflows or algorithms.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Technical Specification",
+    "abbr": "Specs",
+    "definition": "Exact, legally enforceable engineering or procurement document defining required materials, dimensions, tolerances, performance thresholds, and acceptance tests.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Nominalization (Buried Verb)",
+    "abbr": "Nominalization",
+    "definition": "Turning an energetic action verb into an abstract noun paired with a weak verb (e.g., 'make an evaluation of' instead of 'evaluate'), inflating sentence length.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Parallelism",
+    "abbr": "Parallelism",
+    "definition": "Syntactic balance requiring equal or listed ideas—such as items in a series or bullet points—to share the exact same grammatical form.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Dangling & Misplaced Modifier",
+    "abbr": "Modifiers",
+    "definition": "A misplaced modifier sits too far from the word it describes, while a dangling modifier lacks an explicit doer in the main clause (e.g., 'Testing the valve, a leak appeared').",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Comma Splice & Fused Sentence",
+    "abbr": "Run-On",
+    "definition": "Punctuation errors joining two independent clauses with only a comma (comma splice) or no punctuation at all (fused sentence), fixed via period, semicolon, or comma + coordinating conjunction.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Key Performance Indicator (KPI)",
+    "abbr": "KPI",
+    "definition": "Quantifiable metric used in business analysis reports and executive dashboards to measure progress toward operational or financial targets.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Strengths, Weaknesses, Opportunities, Threats (SWOT)",
+    "abbr": "SWOT",
+    "definition": "Strategic business analysis matrix evaluating internal Strengths and Weaknesses alongside external Opportunities and Threats inside feasibility and analysis reports.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Active Listening",
+    "abbr": "Listening",
+    "definition": "Focused five-stage communication process (Receiving, Decoding, Retaining, Evaluating, Responding) that resists prejudgment, distraction, and selective hearing.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Open-Ended vs. Closed-Ended Questions",
+    "abbr": "Questions",
+    "definition": "Open-ended questions invite detailed narrative explanations ('How did you resolve the outage?'), whereas closed-ended questions elicit brief factual or yes/no answers ('Did the test pass?').",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Meeting Agenda & Minutes",
+    "abbr": "Agenda/Minutes",
+    "definition": "An Agenda distributes time-boxed discussion topics before a meeting; Minutes provide an objective post-meeting record of attendance, motions, decisions, and action owners with deadlines.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Extemporaneous Delivery",
+    "abbr": "Extempore",
+    "definition": "Recommended oral presentation mode prepared thoroughly from a concise keyword outline rather than memorized word-for-word or read stiffly from a full script.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "universalJunkPatterns": [
+    "AL-JUNA",
+    "PREPARED\\s+BY\\s*(?:AL-|FOR\\s+ANY\\s+QUERY|MOAAZ|WAQAR|$)",
+    "FEEL FREE TO ASK",
+    "INSTITUE OF",
+    "INSTITUTE OF GROUP",
+    "MOAAZ",
+    "WAQAR SIDDHU",
+    "JOIN OUR WHATSAPP",
+    "►",
+    "QUESTION\\s+\\d+\\s*:"
+  ],
+  "fakeExplanationPatterns": [
+    "^Correct Answer:.*Verified from .* solved past papers",
+    "^The correct option is\\s+[A-D]\\.?$",
+    "^Option\\s+[A-D]\\s+is correct\\.?$",
+    "Official [A-Z]{2,3}\\d{3} syllabus concept\\)?\\.?$"
+  ],
+  "templateSubjectivePatterns": [
+    "^Define and explain .* in [A-Z]{2,3}\\d{3}"
+  ],
+  "safeUniversalAbbreviations": [
+    "VU", "PKR", "FAQ", "URL", "PDF", "SVG", "ID", "OK", "NO", "OR", "AND", "THE", "FOR", "NOT", "ALL", "YES",
+    "MCQ", "MCQS", "QA", "VS", "IE", "EG", "AM", "PM", "BC", "AD", "BH", "SWT", "AS",
+    "US", "UK", "UN", "EU", "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "XIII", "XIV", "XV",
+    "CS", "IT", "BS", "MS", "PHD", "DR", "MR", "MRS", "MS", "TV", "CD", "PC", "OS", "IO", "AI", "ML", "UI", "UX",
+    "KB", "MB", "GB", "TB", "HZ", "KHZ", "MHZ", "GHZ", "BPS", "KBPS", "MBPS", "GBPS", "DB", "MS", "NS", "US",
+    "RS", "CR", "DR", "YR", "YR1", "YR2", "NO", "FX", "DX", "DY", "DT", "DU", "DV", "PI", "LN", "SIN", "COS", "TAN",
+    "SEC", "CSC", "COT", "MAX", "MIN", "LIM", "SUM", "AVG", "EXP", "LOG", "ABS", "MOD", "GCD", "LCM",
+    "HTML", "CSS", "JS", "SQL", "XML", "JSON", "HTTP", "HTTPS", "API", "CPU", "RAM", "ROM", "ALU", "IP", "TCP", "UDP",
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+    "AX", "BX", "CX", "DX", "AL", "AH", "BL", "BH", "CL", "CH", "DL", "DH", "SI", "DI", "SP", "BP", "IP", "CS", "DS", "ES", "SS",
+    "CF", "ZF", "SF", "OF", "PF", "AF", "IF", "DF", "TF", "MOV", "ADD", "SUB", "MUL", "DIV", "INC", "DEC", "CMP", "JMP", "JE", "JNE",
+    "JZ", "JNZ", "JA", "JB", "JG", "JL", "SHL", "SHR", "SAL", "SAR", "ROL", "ROR", "RCL", "RCR", "AND", "OR", "XOR", "NOT", "PUSH", "POP",
+    "CALL", "RET", "IRET", "INT", "CLI", "STI", "HLT", "NOP", "LEA", "LDS", "LES", "REP", "MOVS", "LODS", "STOS", "SCAS", "CMPS", "LOOP",
+    "DB", "DW", "DD", "ORG", "EQU", "END", "PROC", "ENDP", "BYTE", "WORD", "DWORD", "NEAR", "FAR",
+    "SELECT", "FROM", "WHERE", "JOIN", "GROUP", "ORDER", "INSERT", "INTO", "UPDATE", "DELETE", "CREATE", "TABLE", "ALTER", "DROP", "HAVING", "DISTINCT", "NULL", "TRUE", "FALSE", "ASC", "DESC", "COUNT", "VALUES",
+    "FIFO", "LIFO", "OOP", "WPF", "DOM", "GUI", "CLI", "BIOS", "CMOS", "SATA", "NVME", "USB", "LAN", "WAN", "MAN", "PAN", "NIC", "MAC", "DNS", "ARP", "NAT", "FTP", "SSH", "SMTP", "POP3", "IMAP", "DHCP", "ICMP", "BGP", "OSPF", "RIP", "ATM", "CRC", "PCM", "FDM", "TDM", "WDM", "CDM", "ASK", "FSK", "PSK", "QAM", "NRZ", "AMI", "TDM", "OSI", "LLC", "STP", "VLAN", "SSID", "WPA2", "CIDR", "VLSM", "IPV4", "IPV6",
+    "PK", "FK", "UK", "ER", "EER", "BCNF", "1NF", "2NF", "3NF", "4NF", "5NF", "ACID", "WAL", "MVCC", "OLTP", "OLAP", "DDL", "DML", "DCL", "TCL", "DBMS", "RDBMS",
+    "BST", "AVL", "BFS", "DFS", "DAG", "MST", "ADT", "STL", "PTR", "INT", "CHAR", "BOOL", "VOID", "CONST", "ENUM", "MAIN", "COUT", "CIN", "ENDL", "NEW",
+    "NAND", "NOR", "XNOR", "XOR", "BCD", "MSB", "LSB", "SOP", "POS", "MUX", "DEMUX", "PROM", "EPROM", "EEPROM", "SRAM", "DRAM", "ADC", "DAC", "PLA", "PAL", "GAL", "FPGA", "TTL", "CMOS", "CLK", "SR", "JK", "FF",
+    "PCB", "IPC", "FCFS", "SJF", "SRTF", "RR", "TLB", "MMU", "DMA", "IRQ", "ISR", "IVT", "TSR", "SRC", "RTL", "ISA", "RISC", "CISC", "CPI", "MIPS", "MFLOPS", "RAID", "SIMD", "MIMD", "SISD", "MISD", "LRU", "LFU", "OPT", "FAT", "NTFS", "EXT4", "POSIX",
+    "XAML", "MVVM", "LINQ", "JSON", "AJAX", "CORS", "REST", "SOAP", "CLR", "CTS", "CLS", "JIT", "MSIL", "CIL", "NET", "WPF", "UWP", "IOS", "SDK", "IDE",
+    "GAAP", "IFRS", "IAS", "ICAP", "SLM", "RBM", "WDV", "AVCO", "COGS", "COGM", "FIFO", "LIFO", "NRV", "BRS", "NSF", "FOB", "EBIT", "EBITDA", "EPS", "ROI", "ROE", "ROA", "NPV", "IRR", "VAT", "GST", "WHT", "TB", "PL", "BS", "CF", "DR", "CR", "A/C", "LTD", "PLC", "PVT", "AGM", "IPO", "MOA", "AOA",
+    "FTC", "MVT", "IVT", "EVT", "LHR", "RHR", "RHS", "LHS", "ODE", "PDE", "DOM", "RNG", "INF", "SUP",
+    "SVO", "SVOO", "SVOC", "SVA", "NOUN", "VERB", "ADJ", "ADV", "PREP", "CONJ", "PRON", "CV", "RFP", "RFQ", "MEMO", "SOP", "KPI", "SWOT", "AIDA", "TOC", "APA", "MLA", "CEO", "CFO", "COO", "HR", "PR", "B2B", "B2C", "FYI", "ASAP", "RSVP", "CC", "BCC", "PS",
+    "AIML", "INC", "NWFP", "KPK", "FATA", "AJK", "GB", "CPEC", "OIC", "SAARC", "ECO", "SCO", "NATO", "SEATO", "CENTO", "LFO", "PCO", "EBDO", "PRODA", "BPC", "RTC", "CMLA", "COAS", "PM", "CM", "MNA", "MPA", "ECP", "WAPDA", "PIA", "SBP", "NFC", "CCI", "UNSC", "LOC", "IWT", "RAW", "ISI"
+  ],
+  "mustExpandInCourseText": {
+    "GLOBAL": [
+      "DMA", "RTL", "ISR", "IVT", "TSR", "SLM", "RBM", "WDV", "AVCO", "NRV", "BRS", "COGS", "COGM", "GAAP", "IFRS", "IAS",
+      "MVT", "FTC", "IVT", "EVT", "BCNF", "ACID", "MVCC", "WAL", "TLB", "MMU", "PCB", "IPC", "FCFS", "SJF", "SRTF", "LRU",
+      "CPI", "ISA", "RISC", "CISC", "RAID", "SIMD", "MIMD", "CRC", "PCM", "FDM", "TDM", "WDM", "ASK", "FSK", "PSK", "QAM", "NRZ",
+      "CIDR", "VLSM", "OSPF", "BGP", "RIP", "ARP", "NAT", "DHCP", "ICMP", "ATM", "LLC", "STP", "VLAN", "MVVM", "LINQ", "XAML", "CLR", "JIT", "MSIL",
+      "SOP", "POS", "BCD", "MSB", "LSB", "PROM", "EPROM", "EEPROM", "SRAM", "DRAM", "ADC", "DAC", "PLA", "PAL", "FPGA", "TTL",
+      "BST", "AVL", "BFS", "DFS", "DAG", "MST", "ADT", "STL", "RFP", "RFQ", "AIDA", "SWOT", "AIML", "LFO", "BPC", "RTC", "SEATO", "CENTO", "SAARC", "OIC", "CPEC", "IWT",
+      "DEAD", "CLIC", "VIP", "PBUH", "CE", "RA", "AH"
+    ]
+  },
+  "courseForbiddenPatterns": {
+    "ISL202": [
+      "\\bOSI\\s+layer\\b", "\\bTCP/IP\\b", "\\b8088\\b", "\\bregister\\s+AX\\b", "\\bSQL\\s+query\\b",
+      "\\bK-Map\\b", "\\bKarnaugh\\b", "\\bbalance\\s+sheet\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b",
+      "\\bderivative\\s+of\\b", "\\bRiemann\\s+sum\\b", "\\bpointer\\s+arithmetic\\b", "\\bC\\+\\+\\b", "\\bXAML\\b", "\\bWPF\\b"
+    ],
+    "MTH101": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\bZakah\\b", "\\bKhulafa\\b", "\\bOSI\\s+layer\\b", "\\bTCP/IP\\b",
+      "\\bbalance\\s+sheet\\b", "\\bjournal\\s+entry\\b", "\\bdepreciation\\b", "\\b8088\\b", "\\bSQL\\b", "\\bXAML\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "MGT101": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\bOSI\\s+layer\\b", "\\bTCP/IP\\b", "\\b8088\\b", "\\bregister\\s+AX\\b",
+      "\\bRiemann\\s+sum\\b", "\\bTaylor\\s+series\\b", "\\bKarnaugh\\b", "\\bXAML\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "PAK301": [
+      "\\bOSI\\s+layer\\b", "\\bTCP/IP\\b", "\\b8088\\b", "\\bregister\\s+AX\\b", "\\bKarnaugh\\b",
+      "\\bRiemann\\s+sum\\b", "\\bTaylor\\s+series\\b", "\\btrial\\s+balance\\b", "\\bSQL\\s+query\\b", "\\bXAML\\b"
+    ],
+    "ENG101": [
+      "\\bOSI\\s+layer\\b", "\\b8088\\b", "\\bregister\\s+AX\\b", "\\bKarnaugh\\b", "\\bRiemann\\s+sum\\b",
+      "\\btrial\\s+balance\\b", "\\bHadith\\s+classification\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "ENG201": [
+      "\\bOSI\\s+layer\\b", "\\b8088\\b", "\\bregister\\s+AX\\b", "\\bKarnaugh\\b", "\\bRiemann\\s+sum\\b",
+      "\\bHadith\\s+classification\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS401": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b", "\\bRiemann\\s+sum\\b"
+    ],
+    "CS501": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b", "\\bRiemann\\s+sum\\b"
+    ],
+    "CS601": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b", "\\bRiemann\\s+sum\\b"
+    ],
+    "CS610": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b", "\\bRiemann\\s+sum\\b"
+    ],
+    "CS101": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b", "\\breading\\s+passage\\b"
+    ],
+    "CS201": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS301": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS302": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS304": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS403": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS411": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ],
+    "CS604": [
+      "\\bHadith\\b", "\\bSurah\\b", "\\btrial\\s+balance\\b", "\\bdepreciation\\b", "\\bLahore\\s+Resolution\\b"
+    ]
+  }
+}

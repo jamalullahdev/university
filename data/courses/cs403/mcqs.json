@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs403-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DBMS vs File Systems",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which limitation of traditional independent file-processing systems directly triggers conflicting values when updating a shared address across multiple departments?",
+    "o": [
+      "Data Redundancy and Update Inconsistency",
+      "Referential Cascade Constraints",
+      "Physical Data Independence",
+      "Three-Schema Abstraction"
+    ],
+    "a": 0,
+    "e": "Duplicating identical records across separate department files causes Data Redundancy, leading to Update Inconsistency whenever only one copy is changed."
+  },
+  {
+    "id": "cs403-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ANSI-SPARC Architecture",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In the ANSI-SPARC Three-Level Database Architecture, which level defines the complete community logical structure of all tables, relationships, and constraints independent of disk layout?",
+    "o": [
+      "External (View) Level",
+      "Conceptual (Logical) Level",
+      "Internal (Physical) Level",
+      "Hardware Firmware Level"
+    ],
+    "a": 1,
+    "e": "The Conceptual Level captures the entire enterprise logical schema (entities, types, constraints) without physical storage details."
+  },
+  {
+    "id": "cs403-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Data Independence",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "A Database Administrator (DBA) converts a sequential disk file into a B+ Tree indexed file without rewriting any SQL tables or user screens. Which property makes this possible?",
+    "o": [
+      "Logical Data Independence",
+      "Entity Integrity Rule",
+      "Physical Data Independence",
+      "Schema Intension Lock"
+    ],
+    "a": 2,
+    "e": "Physical Data Independence isolates the Conceptual Schema from changes made to Internal physical file organizations or indexes."
+  },
+  {
+    "id": "cs403-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Data Independence",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why is Logical Data Independence generally harder to achieve than Physical Data Independence?",
+    "o": [
+      "Physical storage never affects disk speed",
+      "Users directly edit binary disk blocks",
+      "Internal schemas do not store indexes",
+      "Modifying Conceptual tables forces updates to External-Conceptual View mappings so existing applications remain intact"
+    ],
+    "a": 3,
+    "e": "Logical Data Independence requires updating External-to-Conceptual mappings cleanly whenever tables split, merge, or add attributes."
+  },
+  {
+    "id": "cs403-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Schema vs Instance",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "How does Database Schema (Intension) differ from Database Instance (Extension)?",
+    "o": [
+      "Schema is the overall structural blueprint that rarely changes, whereas Instance is the snapshot of data rows at a specific instant",
+      "Schema is deleted after every transaction; Instance stays permanent",
+      "Both describe live row counts only",
+      "Instance stores DDL triggers exclusively"
+    ],
+    "a": 0,
+    "e": "Database Schema (Intension) defines structure stably, while Database Instance (Extension) changes dynamically with every insert/delete."
+  },
+  {
+    "id": "cs403-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DBMS Architecture & Roles",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which component of a Database Management System (DBMS) stores metadata describing table columns, constraints, indexes, and authorization rules?",
+    "o": [
+      "Log Buffer Cache",
+      "Data Dictionary / System Catalog",
+      "Query Execution Engine",
+      "Tape Recovery Spool"
+    ],
+    "a": 1,
+    "e": "The Data Dictionary (System Catalog) acts as the central repository of database schemas, users, keys, and storage statistics."
+  },
+  {
+    "id": "cs403-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "DBMS Users & Roles",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "An airline ticket clerk interacts exclusively through pre-built GUI forms without ever writing SQL commands. Which database user category fits this role?",
+    "o": [
+      "Sophisticated End User",
+      "Application Programmer",
+      "Naive / Parametric End User",
+      "Database Administrator"
+    ],
+    "a": 2,
+    "e": "Naive (Parametric) end users run pre-tested canned transactions and menu-driven forms daily without writing ad-hoc queries."
+  },
+  {
+    "id": "cs403-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Database Development Process",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Arrange the top-down Database Design phases in their correct methodological progression:",
+    "o": [
+      "Physical Design -> Conceptual ER Design -> Logical Design",
+      "Internal Schema -> External ER Diagram -> User Survey",
+      "Logical Design -> Requirements Drop -> Physical Reset",
+      "Conceptual ER Design -> Logical Relational Mapping -> Physical Storage Design"
+    ],
+    "a": 3,
+    "e": "Database design flows cleanly from technology-independent Conceptual ER Modeling -> Relational Logical Mapping -> DBMS-specific Physical Design."
+  },
+  {
+    "id": "cs403-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Entity Types",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "In standard Entity-Relationship (ER) notation, which visual symbols represent a Weak Entity Type and its Identifying Relationship?",
+    "o": [
+      "Double-lined Rectangle and Double-lined Diamond",
+      "Single Oval and Single Rectangle",
+      "Dashed Oval and Single Triangle",
+      "Solid Hexagon and Dotted Line"
+    ],
+    "a": 0,
+    "e": "Weak Entities appear as double-bordered rectangles paired with double-bordered Identifying Relationship diamonds and double-line total participation."
+  },
+  {
+    "id": "cs403-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Weak Entities",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Which statement MUST hold true for every Weak Entity (such as `Dependent` belonging to `Employee`)?",
+    "o": [
+      "It possesses an autonomous globally unique Primary Key",
+      "It must have Total Participation in an Identifying Relationship with an Owner Strong Entity and carries a dashed Partial Key",
+      "It can exist without any parent Strong Entity",
+      "It forbids Foreign Key constraints"
+    ],
+    "a": 1,
+    "e": "A Weak Entity lacks a standalone full PK, uses a dashed Partial Key (Discriminator), and MUST participate totally with its Owner Strong Entity."
+  },
+  {
+    "id": "cs403-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Attributes",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "An `Employee` entity tracks `CNIC`, `FullName` (split into `First` + `Last`), `PhoneNumbers` (multiple numbers), and `Age` (computed from `DateOfBirth`). How is `Age` drawn in ER diagrams?",
+    "o": [
+      "Double-lined Oval (Multi-Valued)",
+      "Underlined Oval (Key)",
+      "Dashed-border Oval (Derived Attribute)",
+      "Single Rectangle"
+    ],
+    "a": 2,
+    "e": "Derived attributes computed from other stored base attributes (Age from DOB) appear as dashed ovals and are not stored directly."
+  },
+  {
+    "id": "cs403-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Attributes",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which ER attribute category MUST be converted into a separate child table rather than a single column in the parent table during Relational Mapping?",
+    "o": [
+      "Simple Single-Valued Attribute",
+      "Candidate Key Attribute",
+      "Stored Timestamp Attribute",
+      "Multi-Valued Attribute (Double Oval)"
+    ],
+    "a": 3,
+    "e": "Relational tables enforce 1NF atomicity, forcing every Multi-Valued Attribute (e.g., Skills or PhoneNumbers) into its own separate table."
+  },
+  {
+    "id": "cs403-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Key Hierarchy",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Suppose `{StudentID}` uniquely identifies every row in `Students`. Which term accurately describes `{StudentID, Name, City}`?",
+    "o": [
+      "Non-Minimal Superkey",
+      "Minimal Primary Key",
+      "Candidate Key",
+      "Partial Key"
+    ],
+    "a": 0,
+    "e": "Because `StudentID` alone already guarantees uniqueness, adding `Name` and `City` yields a redundant Superkey that is NOT minimal (hence not a Candidate Key)."
+  },
+  {
+    "id": "cs403-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Key Hierarchy",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "In a relation having three minimal Candidate Keys `{CNIC}`, `{Email}`, and `{RollNo}`, if `{CNIC}` is selected as the Primary Key, what are `{Email}` and `{RollNo}` officially called?",
+    "o": [
+      "Composite Keys",
+      "Alternate Keys",
+      "Partial Keys",
+      "Recursive Foreign Keys"
+    ],
+    "a": 1,
+    "e": "Candidate Keys that are NOT chosen as the single Primary Key are termed Alternate Keys (often enforced via UNIQUE constraints)."
+  },
+  {
+    "id": "cs403-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Key Hierarchy",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Unlike a Candidate Key, what distinguishes a Secondary Key used in database searching?",
+    "o": [
+      "Secondary Keys cannot contain characters",
+      "Secondary Keys forbid indexes",
+      "Secondary Keys need not uniquely identify a single row and serve primarily for fast retrieval indexing (e.g., LastName or City)",
+      "Secondary Keys always match the Primary Key"
+    ],
+    "a": 2,
+    "e": "A Secondary Key is a non-unique attribute (or combination) commonly indexed to speed up lookup queries returning matching groups."
+  },
+  {
+    "id": "cs403-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Relationship Degree",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "An `Employee` entity relates to itself via `Manages` (`One manager oversees many subordinates`). What is the Degree of this relationship?",
+    "o": [
+      "Zero-degree Nullary",
+      "Ternary (Degree 3)",
+      "Binary (Degree 2)",
+      "Unary / Recursive (Degree 1)"
+    ],
+    "a": 3,
+    "e": "A relationship linking instances of the SAME entity type (`Employee` -> `Employee` with Supervisor/Subordinate roles) has Degree 1 (Unary / Recursive)."
+  },
+  {
+    "id": "cs403-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cardinality & Participation",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "In an ER diagram connecting `Department` and `Employee`, every Employee MUST belong to a Department, whereas a newly formed Department might initially have zero Employees. How are participations drawn?",
+    "o": [
+      "Total (double line) on Employee side; Partial (single line) on Department side",
+      "Total (double line) on BOTH sides",
+      "Partial on Employee side; Total on Department side",
+      "Weak boxes on both"
+    ],
+    "a": 0,
+    "e": "Because every Employee MUST match a Department, Employee -> Manages has Total participation (double line); Department is optional (Partial, single line)."
+  },
+  {
+    "id": "cs403-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Cardinality Ratios",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What does Maximum Cardinality `(0, N)` placed next to an Entity in `(min, max)` ER notation indicate?",
+    "o": [
+      "Mandatory participation of at least 1 row",
+      "Optional participation (min = 0) and up to Many relationships (max = N)",
+      "Maximum zero rows permitted",
+      "Exact one-to-one mapping"
+    ],
+    "a": 1,
+    "e": "Minimum 0 signals optional participation while Maximum N permits linking with multiple partner tuples."
+  },
+  {
+    "id": "cs403-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "EER Specialization",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "In an Extended Entity-Relationship (EER) hierarchy, an `Account` is either `Checking` OR `Savings` (never both simultaneously), and every Account must be one of the two. Which constraint pair applies?",
+    "o": [
+      "Partial, Overlapping (o)",
+      "Partial, Disjoint (d)",
+      "Total, Disjoint (d)",
+      "Total, Overlapping (o)"
+    ],
+    "a": 2,
+    "e": "Because no account can be both types simultaneously it is Disjoint (d), and because all accounts belong to a subtype it is Total (double line)."
+  },
+  {
+    "id": "cs403-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "EER Specialization",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "What does Overlapping (`o`) completeness mean in an EER Supertype-Subtype inheritance diagram?",
+    "o": [
+      "Subtypes share zero attributes with the Supertype",
+      "Inheritance is deleted at mapping",
+      "Every instance is forced into zero subtypes",
+      "A single Supertype instance may simultaneously belong to more than one Subtype (e.g., Graduate Student AND Teaching Assistant)"
+    ],
+    "a": 3,
+    "e": "Overlapping (`o`) permits one entity instance to appear in multiple specialized subtypes concurrently, unlike mutually exclusive Disjoint (`d`)."
+  },
+  {
+    "id": "cs403-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "EER Attribute Inheritance",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How does Attribute and Relationship Inheritance behave in EER Generalization?",
+    "o": [
+      "Every Subtype automatically inherits all attributes and relationships of its parent Supertype plus its own specific fields",
+      "Supertype inherits attributes down from Subtypes",
+      "Subtypes discard Supertype Primary Keys",
+      "Inheritance works only on Weak Entities"
+    ],
+    "a": 0,
+    "e": "Subtype entities inherit the Primary Key, all local attributes, and all relationship participations of their ancestor Supertype."
+  },
+  {
+    "id": "cs403-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ternary Relationships",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When should a Ternary Relationship (`Supplier`, `Part`, `Project` -> `Supplies(Quantity)`) NOT be broken into three independent Binary Relationships?",
+    "o": [
+      "Whenever Quantity does not exist",
+      "Whenever each shipment uniquely binds ONE specific Supplier, Part, and Project together with Quantity",
+      "Whenever tables have Primary Keys",
+      "Always—ternary diamonds are forbidden in SQL"
+    ],
+    "a": 1,
+    "e": "Breaking a genuine Ternary link into pairs loses exact 3-way association constraints (which Supplier supplied which Part to which Project)."
+  },
+  {
+    "id": "cs403-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Design Practice",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "In an ER diagram, where should `Grade` be attached for students taking multiple courses across semesters?",
+    "o": [
+      "Inside Entity `Student`",
+      "Inside Entity `Course`",
+      "As a Descriptive Attribute attached directly on the `M:N` relationship `Enrolls`",
+      "As a Primary Key of `Department`"
+    ],
+    "a": 2,
+    "e": "Grade belongs neither to Student alone nor Course alone—it characterizes the specific `M:N` pairing on the `Enrolls` relationship."
+  },
+  {
+    "id": "cs403-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ER Roles",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why are explicit Role Names (such as `Supervisor` and `Subordinate`) essential on Unary / Recursive ER relationships?",
+    "o": [
+      "To create duplicate rows automatically",
+      "To convert 1:N into M:N",
+      "To drop Foreign Keys during DDL",
+      "To clarify the distinct functional meaning of each connecting line touching the same Entity"
+    ],
+    "a": 3,
+    "e": "Role labels disambiguate which side of a recursive link acts as parent/manager versus child/subordinate when mapping Foreign Keys."
+  },
+  {
+    "id": "cs403-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "ANSI-SPARC Views",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Which ANSI-SPARC benefit ensures sensitive salary columns stay invisible to regular scheduling staff while HR accesses full payroll rows?",
+    "o": [
+      "Role-Customized External View Schemas",
+      "Internal File Clustering",
+      "Disk Block Parity Striping",
+      "Wait-Die Deadlock Control"
+    ],
+    "a": 0,
+    "e": "External Level Views tailor restricted attribute subsets per user role cleanly without altering the shared Conceptual table."
+  },
+  {
+    "id": "cs403-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Terminology",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "A table `Book(ISBN, Title, Author, Price, Pages)` currently stores 1,240 book rows. What are its exact Degree and Cardinality?",
+    "o": [
+      "Degree = 1240, Cardinality = 5",
+      "Degree = 5, Cardinality = 1240",
+      "Degree = 1, Cardinality = 6200",
+      "Degree = 4, Cardinality = 1240"
+    ],
+    "a": 1,
+    "e": "Degree measures column (attribute) count = 5; Cardinality measures live row (tuple) count = 1,240."
+  },
+  {
+    "id": "cs403-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Entity Integrity",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which update attempt violates the Relational Entity Integrity Constraint immediately?",
+    "o": [
+      "Inserting `NULL` into an optional `MiddleName` column",
+      "Updating `Salary` from 50000 to 60000",
+      "Inserting a tuple with `(EmpID = NULL)` when `EmpID` is part of the Primary Key",
+      "Setting an optional Foreign Key `ManagerID` to `NULL`"
+    ],
+    "a": 2,
+    "e": "Entity Integrity strictly prohibits ANY attribute of a Primary Key from containing NULL, preserving guaranteed tuple identity."
+  },
+  {
+    "id": "cs403-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Referential Integrity",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Table `Order(OID, CustID)` declares `CustID` as a Foreign Key (FK) referencing `Customer(CID)`. Which condition satisfies Referential Integrity?",
+    "o": [
+      "`CustID` holds an unknown value `9999` absent from `Customer`",
+      "`Customer(CID)` contains duplicates",
+      "`CustID` must equal `OID` on every row",
+      "Every non-null `CustID` in `Order` equals an existing `CID` in `Customer` (or is `NULL` if optional)"
+    ],
+    "a": 3,
+    "e": "Referential Integrity mandates that non-null Foreign Key values always point to valid existing Primary Key values in the referenced relation."
+  },
+  {
+    "id": "cs403-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ER-to-Relational Mapping",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "When mapping a `1:N` relationship (`1` Department has `N` Employees) into Relational tables, where MUST the Foreign Key reside?",
+    "o": [
+      "Inside `Employee` pointing to `Department.DeptID` (on the N-side)",
+      "Inside `Department` pointing to `Employee`",
+      "Neither table needs keys",
+      "A brand new mandatory Bridge table with 4 PKs"
+    ],
+    "a": 0,
+    "e": "In 1:N mapping, the Primary Key of the `1`-side (`Department`) migrates as a Foreign Key column inside the `N`-side (`Employee`)."
+  },
+  {
+    "id": "cs403-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ER-to-Relational Mapping",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "How must every `M:N` binary relationship (`Author` writes `Book` with `RoyaltyPct`) be represented in Relational tables?",
+    "o": [
+      "Put BookID inside Author only",
+      "Create a third Bridge (Associative) table containing both Primary Keys as Foreign Keys forming a Composite PK plus `RoyaltyPct`",
+      "Put AuthorID inside Book only",
+      "Delete both entities"
+    ],
+    "a": 1,
+    "e": "Because M:N cannot fit cleanly in one scalar column on either side without breaking 1NF, it always spawns an Associative Bridge relation."
+  },
+  {
+    "id": "cs403-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ER-to-Relational Mapping",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "In mapping a `1:1` relationship between Entity A (Optional) and Entity B (Mandatory / Total Participation), which design avoids wasteful NULL Foreign Keys?",
+    "o": [
+      "Create 3 empty tables",
+      "Place PK of B inside A (Optional side)",
+      "Place PK of A as a Foreign Key inside B (Total Participation side)",
+      "Use a M:N bridge with NULL keys"
+    ],
+    "a": 2,
+    "e": "Putting the Foreign Key on the Total Participation side guarantees every row holds a populated FK with zero wasted NULLs."
+  },
+  {
+    "id": "cs403-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Weak Entity Mapping",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "When mapping Weak Entity `Dependent(DepName, BirthDate)` owned by `Employee(EmpID)`, what becomes the Primary Key of the `Dependent` table?",
+    "o": [
+      "`(DepName)` alone",
+      "`(BirthDate)` alone",
+      "`(EmpID)` alone",
+      "Composite Primary Key `(EmpID, DepName)` combining Owner PK + Partial Key"
+    ],
+    "a": 3,
+    "e": "A Weak Entity inherits its Owner PK as a Foreign Key and combines `{OwnerPK, PartialKey}` as its full Composite Primary Key."
+  },
+  {
+    "id": "cs403-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Multi-Valued Mapping",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Entity `Student(SID, Name)` includes a Multi-Valued attribute `Languages`. How many Relational tables result after proper mapping?",
+    "o": [
+      "2 tables: `Student(SID PK, Name)` and `Student_Language(SID FK, Language)` with composite PK `(SID, Language)`",
+      "1 table storing comma strings in Languages",
+      "3 tables with dummy nulls",
+      "0 tables because multi-valued fields fail SQL"
+    ],
+    "a": 0,
+    "e": "Multi-Valued attributes spin out into a child relation `(OwnerPK, SingleValue)` so each atomic value sits in its own row."
+  },
+  {
+    "id": "cs403-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "EER Mapping Strategies",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which Relational mapping option maps a Supertype-Subtype hierarchy using ONE single wide table storing all Supertype + Subtype columns plus a Type Discriminator column?",
+    "o": [
+      "Strict Subtype-Only Option discarding Supertype fields",
+      "Single-Relation Option (Good for few disjoint attributes; trades off NULLs for zero joins)",
+      "Normalized Cross-Product Option",
+      "Hash Partitioning Option"
+    ],
+    "a": 1,
+    "e": "Single-Relation mapping merges Supertype and Subtype attributes into one table with a Discriminator flag, eliminating joins while introducing NULLs."
+  },
+  {
+    "id": "cs403-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Algebra Selection",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What effect does Relational Algebra Selection `sigma_{GPA >= 3.5}(Student)` have on a table of Degree 6 and Cardinality 200?",
+    "o": [
+      "Degree doubles to 12; Cardinality is squared",
+      "Degree shrinks to 1; Cardinality stays 200",
+      "Degree stays 6; Cardinality becomes <= 200",
+      "Duplicate rows are created"
+    ],
+    "a": 2,
+    "e": "Selection filters horizontal ROWS only—it never deletes columns (Degree remains 6) and returns at most 200 tuples."
+  },
+  {
+    "id": "cs403-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Algebra Projection",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Unlike SQL `SELECT col` (which retains duplicates unless `DISTINCT` is written), how does pure Relational Algebra Projection `pi_{Dept}(Employee)` handle duplicate values?",
+    "o": [
+      "Retains every duplicate automatically",
+      "Sorts descending without deduplicating",
+      "Throws a Primary Key error",
+      "Eliminates all duplicate tuples automatically because relations are strict mathematical Sets"
+    ],
+    "a": 3,
+    "e": "Relational Algebra uses pure set semantics, so Projection `pi` deduplicates identical projected tuples automatically."
+  },
+  {
+    "id": "cs403-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Algebra Commutativity",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Can you safely commute `pi_{Name}(sigma_{City='Lahore'}(Student))` to `sigma_{City='Lahore'}(pi_{Name}(Student))`?",
+    "o": [
+      "NO—after projecting away `City`, the outer `sigma` cannot filter on `City` because that column no longer exists!",
+      "Yes, always identical",
+      "Yes, if `Name` is a Foreign Key",
+      "Only inside Outer Joins"
+    ],
+    "a": 0,
+    "e": "Selection and Projection commute ONLY when the Projection keeps every attribute referenced by the Selection predicate (`City`)."
+  },
+  {
+    "id": "cs403-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Union Compatibility",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Before executing Set Union `R ∪ S`, Intersection `R ∩ S`, or Difference `R - S`, what strict rule must `R` and `S` satisfy?",
+    "o": [
+      "Identical row counts (`|R| = |S|`)",
+      "Union Compatibility: identical Degree (number of attributes) AND matching column Domains pairwise",
+      "Shared Foreign Keys",
+      "Same table name"
+    ],
+    "a": 1,
+    "e": "Set operators require Union Compatibility—same number of attributes with compatible types in corresponding positions."
+  },
+  {
+    "id": "cs403-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Cartesian Product Math",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "Relation `A` has 3 columns and 8 rows; Relation `B` has 4 columns and 5 rows. What are the Degree and Cardinality of Cartesian Product `A x B`?",
+    "o": [
+      "Degree = 12, Cardinality = 13",
+      "Degree = 4, Cardinality = 8",
+      "Degree = 7, Cardinality = 40",
+      "Degree = 7, Cardinality = 13"
+    ],
+    "a": 2,
+    "e": "Cartesian Product sums degrees (`3 + 4 = 7` cols) and multiplies cardinalities (`8 * 5 = 40` rows)."
+  },
+  {
+    "id": "cs403-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Natural Join vs Equijoin",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "How does Natural Join (`R ⋈ S`) differ structurally from an Equijoin (`R ⋈_{R.id = S.id} S`) on a shared `id` column?",
+    "o": [
+      "Equijoin drops unmatched rows; Natural Join keeps NULL rows",
+      "They have identical column counts",
+      "Natural Join squares the rows",
+      "Equijoin preserves BOTH duplicate join columns (`R.id` and `S.id`), whereas Natural Join matches same-named columns and removes the redundant column"
+    ],
+    "a": 3,
+    "e": "Natural Join automatically equates attributes sharing identical names and projects out the duplicate copy; Equijoin keeps both."
+  },
+  {
+    "id": "cs403-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Natural Join Edge Case",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What does `R ⋈ S` (Natural Join) reduce to if `R` and `S` share ZERO identically named attributes?",
+    "o": [
+      "Full Cartesian Product `R x S`",
+      "Empty relation (0 rows)",
+      "Syntax exception",
+      "Left Outer Union"
+    ],
+    "a": 0,
+    "e": "With zero common attribute names, there is no equality constraint to filter `R x S`, so Natural Join degenerates into Cartesian Product."
+  },
+  {
+    "id": "cs403-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Outer Joins",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "If every `Department` (including brand-new departments with zero employees) must appear in a report alongside its employees, which Join works cleanly?",
+    "o": [
+      "Inner Join (`Department ⋈ Employee`)",
+      "Left Outer Join (`Department ⟕ Employee`)",
+      "Cross Product (`x`)",
+      "Set Intersection (`∩`)"
+    ],
+    "a": 1,
+    "e": "Left Outer Join keeps every row of the left relation (`Department`), padding empty `Employee` columns with `NULL` where no match exists."
+  },
+  {
+    "id": "cs403-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Relational Division",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which Relational Algebra operator directly expresses universal quantification (\"Find Customers who purchased EVERY product in table `PromoItems`\")?",
+    "o": [
+      "Cartesian Product (`x`)",
+      "Set Difference (`-`)",
+      "Division (`Purchased(CustID, ItemID) ÷ PromoItems(ItemID)`)",
+      "Natural Join (`⋈`)"
+    ],
+    "a": 2,
+    "e": "Relational Division `R(X, Y) ÷ S(Y)` extracts every `X` value paired with ALL `Y` values present in divisor `S`."
+  },
+  {
+    "id": "cs403-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Set Intersection Equivalence",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Because Set Intersection (`R ∩ S`) is a derived Relational Algebra operator, which basic expression equals `R ∩ S`?",
+    "o": [
+      "`R U S`",
+      "`R x S`",
+      "`S - R`",
+      "`R - (R - S)`"
+    ],
+    "a": 3,
+    "e": "Removing items unique to `R` (`R - S`) from `R` leaves strictly elements shared by both `R` and `S`: `R - (R - S)`."
+  },
+  {
+    "id": "cs403-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Codd Relations Rules",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which property MUST hold for any valid Mathematical Relation in Codd’s model?",
+    "o": [
+      "All rows (tuples) are unique (no two identical rows), and cell values are atomic",
+      "Rows follow insertion order permanently",
+      "Columns can contain nested arrays",
+      "Column order changes semantic identity"
+    ],
+    "a": 0,
+    "e": "In the pure Relational Model, tuples form an unordered set (distinct, order-independent) with atomic attribute domains."
+  },
+  {
+    "id": "cs403-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Composite Primary Key",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "If an Associative relation `OrderLine(OrderID, ProductID, Qty)` uses Composite PK `(OrderID, ProductID)`, which insertion succeeds without violating Entity Integrity?",
+    "o": [
+      "`(NULL, 105, 2)`",
+      "`(1001, 105, 2)` followed by `(1001, 106, 1)`",
+      "`(1001, NULL, 2)`",
+      "`(1001, 105, 2)` twice identically"
+    ],
+    "a": 1,
+    "e": "Neither half of a Composite PK may be `NULL`, and the full pair `(OrderID, ProductID)` must stay unique—so changing `ProductID` to `106` succeeds."
+  },
+  {
+    "id": "cs403-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Referential Actions",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When deleting a parent `Department(id=5)` that has 20 `Employee` child rows, which Foreign Key rule prevents orphaned children by deleting all 20 child employees automatically?",
+    "o": [
+      "`ON DELETE NO ACTION`",
+      "`ON DELETE RESTRICT`",
+      "`ON DELETE CASCADE`",
+      "`ON UPDATE DEFAULT`"
+    ],
+    "a": 2,
+    "e": "`ON DELETE CASCADE` automatically propagates parent row deletion down to all referencing Foreign Key child rows."
+  },
+  {
+    "id": "cs403-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Query Optimization Heuristic",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "To accelerate `pi_{Name}(sigma_{City='Islamabad'}(Student ⋈ Enrollment))`, why does a query optimizer push `sigma_{City='Islamabad'}` BELOW the Join (`⋈`)?",
+    "o": [
+      "Algebra forbids pushing filters",
+      "Selection increases row counts before join",
+      "Join requires unsorted nulls first",
+      "Pushing selection shrinks input table size BEFORE executing the expensive Join"
+    ],
+    "a": 3,
+    "e": "Pushing Selections down the query tree reduces intermediate tuple counts early, slashing Join memory and I/O drastically."
+  },
+  {
+    "id": "cs403-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Semi-Join Concept",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "What does a Left Semi-Join `R ⋉ S` return compared to a full Natural Join `R ⋈ S`?",
+    "o": [
+      "Only rows from `R` that have at least one match in `S`, keeping ONLY `R` attributes without `S` columns",
+      "Only rows from `S` with nulls",
+      "Full Cartesian product",
+      "Unmatched rows of `R`"
+    ],
+    "a": 0,
+    "e": "Semi-join filters `R` to tuples matching `S` while returning only `R` columns—avoiding duplicate widening in distributed queries."
+  },
+  {
+    "id": "cs403-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Rename Operator",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why is the Rename operator (`rho`) mathematically indispensable in Relational Algebra?",
+    "o": [
+      "To drop Primary Keys",
+      "To run Self-Joins combining a relation with a renamed copy of itself without ambiguous column names",
+      "To enable non-atomic arrays",
+      "To disable Entity Integrity"
+    ],
+    "a": 1,
+    "e": "Self-joins (e.g., comparing Employee salaries to Manager salaries inside the same `Emp` table) require `rho` to alias two distinct copies."
+  },
+  {
+    "id": "cs403-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Update Anomalies",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "In flat table `Enroll(SID, SName, CID, CTitle, Fee)`, deleting the sole student enrolled in `CS999` accidentally erases `CS999` title and fee from the database. Name this anomaly:",
+    "o": [
+      "Modification Anomaly",
+      "Insertion Anomaly",
+      "Deletion Anomaly",
+      "Phantom Locking Anomaly"
+    ],
+    "a": 2,
+    "e": "Deletion Anomaly occurs when deleting facts about one entity (Enrollment) unintentionally destroys the last copy of another entity (Course)."
+  },
+  {
+    "id": "cs403-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Update Anomalies",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "In the same unnormalized `Enroll(SID, SName, CID, CTitle)` table, why can a university NOT record a brand-new `Course` before any student registers for it?",
+    "o": [
+      "Deletion Anomaly",
+      "Lost Update Anomaly",
+      "Modification Anomaly",
+      "Insertion Anomaly (cannot enter Course without a valid non-null Student Primary Key `SID`)"
+    ],
+    "a": 3,
+    "e": "Insertion Anomaly prevents adding independent Course details because composite PK `(SID, CID)` forbids inserting NULL into `SID`."
+  },
+  {
+    "id": "cs403-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Functional Dependency Meaning",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "What does Functional Dependency `EmpID -> DeptID` guarantee across all valid tuples in relation `Employee`?",
+    "o": [
+      "Whenever two tuples share identical `EmpID`, they MUST share identical `DeptID`",
+      "Every `DeptID` has only one `EmpID`",
+      "Whenever two tuples share `DeptID`, they share `EmpID`",
+      "`EmpID` is always NULL"
+    ],
+    "a": 0,
+    "e": "`X -> Y` is a one-way functional constraint: identical X determinant values guarantee identical Y values (multiple employees can still share one DeptID)."
+  },
+  {
+    "id": "cs403-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Armstrong Axioms",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Using Armstrong’s Inference Axioms, which rule justifies inferring `XZ -> YZ` directly from a known dependency `X -> Y`?",
+    "o": [
+      "Reflexivity",
+      "Augmentation",
+      "Transitivity",
+      "Pseudo-Closure Elimination"
+    ],
+    "a": 1,
+    "e": "Armstrong’s Augmentation axiom states that adding identical attribute(s) `Z` to both LHS and RHS preserves functional dependency validity."
+  },
+  {
+    "id": "cs403-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Trivial Dependencies",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which Functional Dependency is strictly Trivial (always holds automatically without constraining data)?",
+    "o": [
+      "`StudentID -> Name`",
+      "`CourseID -> Credits`",
+      "`{StudentID, CourseID} -> StudentID`",
+      "`ZipCode -> City`"
+    ],
+    "a": 2,
+    "e": "An FD `X -> Y` is Trivial whenever the right-hand side `Y` is a subset of the left-hand side `X` (`Y ⊆ X`)."
+  },
+  {
+    "id": "cs403-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Attribute Closure",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "Given `R(A, B, C, D, E)` with FDs `{A -> B, BC -> D, D -> E}`, compute the Attribute Closure `(A, C)+`:",
+    "o": [
+      "`{A, C}`",
+      "`{A, B, C}`",
+      "`{B, C, D}`",
+      "`{A, B, C, D, E}`"
+    ],
+    "a": 3,
+    "e": "Start `{A,C}` -> `A->B` gives `{A,B,C}` -> `BC->D` gives `{A,B,C,D}` -> `D->E` gives `{A,B,C,D,E}` (proving `AC` is a Superkey/Candidate Key!)."
+  },
+  {
+    "id": "cs403-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Candidate Key Discovery",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "For `R(A, B, C, D)` with `{A -> B, B -> C}` (note `D` appears in NO FD), which attribute(s) MUST appear in every single Candidate Key?",
+    "o": [
+      "`A` and `D` (since neither ever appears on any FD right-hand side)",
+      "`B` and `C`",
+      "`C` alone",
+      "`D` alone"
+    ],
+    "a": 0,
+    "e": "Attributes absent from all non-trivial FD right-hand sides (`A` and `D`) cannot be derived from anything else—so `(AD)+ = {A,B,C,D}` is the unique Candidate Key."
+  },
+  {
+    "id": "cs403-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "First Normal Form (1NF)",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which violation breaks First Normal Form (1NF) in a relational table?",
+    "o": [
+      "Having a Transitive Dependency",
+      "Storing a repeating list of comma-separated phone numbers inside one single `Phones` cell",
+      "Having two Candidate Keys",
+      "Missing a Foreign Key"
+    ],
+    "a": 1,
+    "e": "1NF mandates single atomic domain values per cell and zero repeating groups or embedded nested arrays."
+  },
+  {
+    "id": "cs403-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Second Normal Form (2NF)",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "When is a 1NF table GUARANTEED to already satisfy Second Normal Form (2NF) automatically with zero checks?",
+    "o": [
+      "When it contains repeating lists",
+      "When the table has more than 10 columns",
+      "When all Candidate Keys consist of a single attribute (only 1 column per key)",
+      "When it uses a Composite Primary Key"
+    ],
+    "a": 2,
+    "e": "Partial Dependency requires depending on a strict subset of a multi-column key; single-attribute Candidate Keys cannot have non-empty proper subsets!"
+  },
+  {
+    "id": "cs403-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Second Normal Form (2NF)",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Table `Grades(SID, CID, SName, Mark)` has PK `(SID, CID)` and FDs `{(SID, CID) -> Mark, SID -> SName}`. Why does it fail 2NF?",
+    "o": [
+      "`Mark` depends on both PK parts",
+      "It lacks atomic values",
+      "There are zero FDs",
+      "`SName` is a non-prime attribute functionally dependent on `SID`, which is only PART of the composite PK `(SID, CID)`"
+    ],
+    "a": 3,
+    "e": "Non-prime `SName` depends solely on `SID` (a proper subset of Candidate Key `(SID, CID)`), creating a classic Partial Dependency violating 2NF."
+  },
+  {
+    "id": "cs403-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Third Normal Form (3NF)",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Table `Emp(EmpID PK, DeptID, DeptBudget)` satisfies 2NF and has `{EmpID -> DeptID, DeptID -> DeptBudget}`. Which Normal Form rule is broken?",
+    "o": [
+      "3NF Transitive Dependency (`EmpID -> DeptID -> DeptBudget` where non-prime `DeptID` determines non-prime `DeptBudget`)",
+      "1NF Repeating Groups",
+      "Lossless Join Rule",
+      "Entity Integrity"
+    ],
+    "a": 0,
+    "e": "Because non-key attribute `DeptID` determines non-key `DeptBudget`, a Transitive Dependency exists—failing 3NF (split `DeptID -> DeptBudget` out)."
+  },
+  {
+    "id": "cs403-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Prime vs Non-Prime",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In `R(A, B, C)` with Candidate Keys `{AB}` and `{BC}`, classify attribute `B` and check whether `C -> A` breaks 3NF vs BCNF:",
+    "o": [
+      "`B` is Non-Prime and fails 1NF",
+      "`A, B, C` are ALL Prime Attributes (every column lies inside a Candidate Key), so `C -> A` satisfies 3NF but FAILS Boyce-Codd Normal Form (BCNF)!",
+      "`C -> A` breaks 2NF",
+      "Both 3NF and BCNF pass"
+    ],
+    "a": 1,
+    "e": "3NF allows Non-Superkey `C -> A` because `A` is Prime (part of CK `AB`); BCNF strictly rejects `C -> A` since `C` is NOT a Superkey."
+  },
+  {
+    "id": "cs403-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "BCNF Rule",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "State the single precise mathematical definition of Boyce-Codd Normal Form (BCNF):",
+    "o": [
+      "Every non-prime column depends only on PK",
+      "The table has zero Foreign Keys",
+      "For EVERY non-trivial Functional Dependency `X -> Y` holding in `R`, determinant `X` MUST be a Superkey of `R`",
+      "Only numeric Primary Keys exist"
+    ],
+    "a": 2,
+    "e": "BCNF requires every non-trivial FD left-hand side `X` to be a Superkey—stricter than 3NF whenever overlapping composite Candidate Keys exist."
+  },
+  {
+    "id": "cs403-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Normal Form Containment",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "Which inclusion hierarchy among relational normal forms is ALWAYS mathematically true?",
+    "o": [
+      "Every 1NF table is also BCNF",
+      "3NF is strictly stronger than BCNF",
+      "Every 2NF relation is automatically BCNF",
+      "Every BCNF relation is automatically in 3NF, 2NF, and 1NF"
+    ],
+    "a": 3,
+    "e": "Strength increases monotonically: `BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF`, so any BCNF schema automatically fulfills 3NF, 2NF, and 1NF."
+  },
+  {
+    "id": "cs403-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Lossless Join Test",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Relation `R(A, B, C)` decomposes into `R1(A, B)` and `R2(B, C)`. What guarantees a Lossless Join when re-joining `R1 ⋈ R2`?",
+    "o": [
+      "Common attribute `B` MUST be a Superkey of either `R1` (`B -> A`) OR `R2` (`B -> C`)",
+      "Common attribute `B` must contain NULLs",
+      "Tables share zero attributes",
+      "Attribute `A` equals `C`"
+    ],
+    "a": 0,
+    "e": "Binary decomposition `(R1, R2)` is Lossless iff `(R1 ∩ R2) -> R1` or `(R1 ∩ R2) -> R2` holds—preventing spurious fake tuples on Natural Join."
+  },
+  {
+    "id": "cs403-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "BCNF vs Dependency Preservation",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What rare tradeoff can occur when normalizing an overlapping-key schema all the way from 3NF to BCNF?",
+    "o": [
+      "SQL SELECT becomes impossible",
+      "BCNF decomposition always preserves Lossless Join, yet occasionally sacrifices single-table Dependency Preservation for a cross-table FD",
+      "Rows automatically double",
+      "Entity Integrity breaks"
+    ],
+    "a": 1,
+    "e": "Every schema admits a Lossless + Dependency-Preserving 3NF decomposition, whereas strict BCNF is always Lossless but not always Dependency-Preserving."
+  },
+  {
+    "id": "cs403-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Denormalization Tradeoffs",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Why might an Online Analytical Processing (OLAP) reporting warehouse deliberately Denormalize a normalized BCNF schema?",
+    "o": [
+      "To intentionally slow down reads",
+      "To remove Primary Keys",
+      "To eliminate expensive multi-table Joins during read-heavy reporting queries, accepting extra storage and trigger-managed writes",
+      "To enforce 1NF errors"
+    ],
+    "a": 2,
+    "e": "Denormalization boosts read throughput on complex analytical dashboards by pre-joining hot columns, trading off higher write/maintenance cost."
+  },
+  {
+    "id": "cs403-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Horizontal Partitioning",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "A bank splits a 500-million-row `Transactions` table into `Trans_2024`, `Trans_2025`, and `Trans_2026` tables with identical columns. Name this technique:",
+    "o": [
+      "Vertical Partitioning",
+      "Foreign Key Concatenation",
+      "BCNF Transitive Split",
+      "Horizontal Partitioning (Sharding/Row Splitting)"
+    ],
+    "a": 3,
+    "e": "Horizontal Partitioning divides table ROWS across distinct partitions sharing the identical schema—accelerating range scans and archival drops."
+  },
+  {
+    "id": "cs403-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Vertical Partitioning",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Splitting `User(UID PK, Username, Email, ProfilePhotoBlob, BioText)` into `UserCore(UID PK, Username, Email)` and `UserMedia(UID PK, ProfilePhotoBlob, BioText)` illustrates:",
+    "o": [
+      "Vertical Partitioning (Column Splitting preserving shared PK)",
+      "Horizontal Partitioning",
+      "Cartesian Joining",
+      "1NF Violation"
+    ],
+    "a": 0,
+    "e": "Vertical Partitioning isolates small frequently-scanned columns from heavy rarely-read BLOB/text columns while duplicating the Primary Key to re-join cleanly."
+  },
+  {
+    "id": "cs403-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Canonical Cover / Minimal FDs",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Given `{A -> BC, B -> C}`, why is `C` redundant on the right-hand side of `A -> BC`?",
+    "o": [
+      "Because `C` is always NULL",
+      "Because `A -> B` and `B -> C` already derive `A -> C` by Transitivity",
+      "Because `A` is a weak entity",
+      "Because 1NF drops `C`"
+    ],
+    "a": 1,
+    "e": "Using Transitivity (`A -> B` and `B -> C`), removing `C` from `A -> BC` preserves exact closure equivalence in minimal canonical cover `{A -> B, B -> C}`."
+  },
+  {
+    "id": "cs403-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "4NF Multivalued Dependency",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Which anomaly specifically motivates Fourth Normal Form (4NF) even after a table already satisfies BCNF?",
+    "o": [
+      "Transitive Keys",
+      "Partial Keys",
+      "Independent Multi-Valued Dependencies (e.g., an all-key table `Instructor(ProfID, Course, Hobby)` pairing unrelated Hobbies with every Course)",
+      "Missing Primary Keys"
+    ],
+    "a": 2,
+    "e": "An all-key relation is trivially BCNF yet still suffers combinatorial duplication from two independent multi-valued facts (`Course` and `Hobby`); 4NF splits them."
+  },
+  {
+    "id": "cs403-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Highest Normal Form Check",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "`Order(OID PK, CustID, CustCity, OrderDate)` has FDs `{OID -> CustID, CustID -> CustCity, OID -> OrderDate}`. Identify its highest current Normal Form:",
+    "o": [
+      "Unnormalized (0NF)",
+      "BCNF",
+      "3NF",
+      "2NF (passes 1NF and single-key 2NF, fails 3NF via `OID -> CustID -> CustCity`)"
+    ],
+    "a": 3,
+    "e": "Single PK `OID` guarantees 2NF automatically, yet non-key `CustID` determines non-key `CustCity`, breaking 3NF—so highest satisfied form is 2NF."
+  },
+  {
+    "id": "cs403-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Data Volume Usage Analysis",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why do physical database architects perform Data Volume and Usage Analysis right after BCNF normalization?",
+    "o": [
+      "To estimate row growth, table sizes, and hot query paths guiding index selection, partitioning, and selective denormalization",
+      "To delete indexes permanently",
+      "To disable Entity Integrity",
+      "To abolish Foreign Keys"
+    ],
+    "a": 0,
+    "e": "Data Volume & Usage Analysis quantifies transaction frequencies and table growth so physical tuning matches real read/write bottlenecks."
+  },
+  {
+    "id": "cs403-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Surrogate Keys",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why do enterprise databases frequently introduce an auto-incrementing integer Surrogate Key (`UserID`) instead of a 4-column composite natural key?",
+    "o": [
+      "Surrogate keys disable B+ Trees",
+      "Compact single-integer PKs shrink all child Foreign Key columns and narrow non-clustered indexes for faster joins",
+      "Composite keys break 1NF",
+      "Surrogates forbid UNIQUE indexes on natural codes"
+    ],
+    "a": 1,
+    "e": "A small immutable Surrogate Key avoids wide repeated multi-column Foreign Keys across child tables while natural keys stay enforced via `UNIQUE`."
+  },
+  {
+    "id": "cs403-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Replication vs Partitioning",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Contrast Database Replication against Horizontal Partitioning across distributed servers:",
+    "o": [
+      "Replication stores only DDL",
+      "Both delete backups",
+      "Replication copies identical data onto multiple nodes (boosting availability & read scale), whereas Partitioning splits disjoint slices across nodes",
+      "Partitioning duplicates 100% of rows everywhere"
+    ],
+    "a": 2,
+    "e": "Replication stores redundant copies for fault tolerance/read scaling; Partitioning distributes distinct subsets to scale storage and write capacity."
+  },
+  {
+    "id": "cs403-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL DDL vs DML",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Which Structured Query Language (SQL) statement family includes `CREATE`, `ALTER`, `DROP`, and `TRUNCATE`?",
+    "o": [
+      "Data Manipulation Language (DML)",
+      "Transaction Control Language (TCL)",
+      "Data Control Language (DCL)",
+      "Data Definition Language (DDL)"
+    ],
+    "a": 3,
+    "e": "Data Definition Language (DDL) manages database structures (`CREATE/ALTER/DROP/TRUNCATE`), whereas DML handles data rows (`SELECT/INSERT/UPDATE/DELETE`)."
+  },
+  {
+    "id": "cs403-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "DELETE vs TRUNCATE vs DROP",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How does `TRUNCATE TABLE Logs;` differ fundamentally from `DELETE FROM Logs;` and `DROP TABLE Logs;`?",
+    "o": [
+      "`TRUNCATE` wipes all rows rapidly keeping the empty table schema; `DROP` deletes both rows AND table structure",
+      "`TRUNCATE` deletes individual logged rows slowly like `DELETE`",
+      "`DROP` keeps the columns intact",
+      "`DELETE` removes the table definition permanently"
+    ],
+    "a": 0,
+    "e": "TRUNCATE quickly deallocates data pages keeping schema intact; DELETE removes row-by-row with WHERE filtering; DROP destroys schema + data completely."
+  },
+  {
+    "id": "cs403-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Constraints",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which SQL constraint prevents inserting a negative product price (`Price <= 0`) directly at the schema validation level?",
+    "o": [
+      "`UNIQUE(Price)`",
+      "`CHECK (Price > 0)`",
+      "`FOREIGN KEY(Price)`",
+      "`INDEX(Price)`"
+    ],
+    "a": 1,
+    "e": "A `CHECK` constraint validates every inserted or updated value against a boolean domain rule cleanly before committing the row."
+  },
+  {
+    "id": "cs403-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL NULL Three-Valued Logic",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why does `SELECT * FROM Emp WHERE Bonus = NULL;` always return ZERO rows even when employees have missing bonuses?",
+    "o": [
+      "SQL forbids querying Bonus columns",
+      "`=` treats NULL as numeric zero",
+      "Comparing anything to `NULL` with `=` evaluates to `UNKNOWN`, never `TRUE` — you MUST write `WHERE Bonus IS NULL`",
+      "NULL cannot sit inside tables"
+    ],
+    "a": 2,
+    "e": "Because `NULL` represents unknown/missing value in SQL 3-valued logic, `Bonus = NULL` evaluates to UNKNOWN; `IS NULL` is mandatory."
+  },
+  {
+    "id": "cs403-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Wildcards & Operators",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "What strings match the SQL pattern `WHERE Code LIKE 'CS_0%'`?",
+    "o": [
+      "Strings ending in `_` only",
+      "Only the literal string `CS_0%`",
+      "Any string containing zero characters before `CS`",
+      "Any string starting with `CS`, followed by EXACTLY ONE character, `0`, and zero or more trailing characters (e.g., `CS403`, `CS101`)"
+    ],
+    "a": 3,
+    "e": "In SQL `LIKE`, underscore `_` matches exactly one arbitrary character while percent `%` matches zero or more characters."
+  },
+  {
+    "id": "cs403-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL BETWEEN & IN",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How is `WHERE Marks BETWEEN 70 AND 80` evaluated in standard SQL?",
+    "o": [
+      "Inclusive of both endpoints (`Marks >= 70 AND Marks <= 80`)",
+      "Strictly exclusive (`70 < Marks < 80`)",
+      "Checks values 70 OR 80 only",
+      "Reverses descending order"
+    ],
+    "a": 0,
+    "e": "SQL `BETWEEN a AND b` always includes both boundary values `a` and `b` (`a <= col <= b`)."
+  },
+  {
+    "id": "cs403-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Execution Order",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What is the logical execution order in which a SQL query engine processes query clauses?",
+    "o": [
+      "`SELECT -> FROM -> WHERE -> ORDER BY -> GROUP BY`",
+      "`FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`",
+      "`ORDER BY -> SELECT -> WHERE -> FROM`",
+      "`GROUP BY -> FROM -> HAVING -> WHERE`"
+    ],
+    "a": 1,
+    "e": "SQL builds the row source (`FROM`), filters individual rows (`WHERE`), forms groups (`GROUP BY`), filters groups (`HAVING`), projects (`SELECT`), then sorts (`ORDER BY`)."
+  },
+  {
+    "id": "cs403-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "Aggregates & NULLs",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Table `Scores(val)` holds 5 rows: `(10), (20), (NULL), (30), (NULL)`. Evaluate `COUNT(*)` and `AVG(val)`:",
+    "o": [
+      "`COUNT(*) = 3`, `AVG(val) = 12`",
+      "`COUNT(*) = 5`, `AVG(val) = 12`",
+      "`COUNT(*) = 5`, `AVG(val) = 20`",
+      "`COUNT(*) = 3`, `AVG(val) = NULL`"
+    ],
+    "a": 2,
+    "e": "`COUNT(*)` counts all 5 physical rows (= 5); `AVG(val)` ignores both `NULL` rows and averages `(10+20+30)/3 = 20`."
+  },
+  {
+    "id": "cs403-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "WHERE vs HAVING",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why does `SELECT DeptID, COUNT(*) FROM Emp WHERE COUNT(*) > 5 GROUP BY DeptID;` fail with a SQL syntax error?",
+    "o": [
+      "`COUNT(*)` returns strings",
+      "Multiple departments cannot share counts",
+      "`GROUP BY` forbids `COUNT`",
+      "`WHERE` runs BEFORE `GROUP BY`, so group counts do not exist yet — aggregate group filters MUST use `HAVING COUNT(*) > 5`"
+    ],
+    "a": 3,
+    "e": "`WHERE` filters individual tuples prior to aggregation; post-aggregation group filters belong exclusively in `HAVING`."
+  },
+  {
+    "id": "cs403-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "GROUP BY Rule",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "If a SQL query specifies `SELECT DeptID, JobTitle, AVG(Salary) FROM Emp GROUP BY ...`, which columns MUST appear inside `GROUP BY`?",
+    "o": [
+      "Both non-aggregated columns: `GROUP BY DeptID, JobTitle`",
+      "Only `AVG(Salary)`",
+      "All columns including `EmpID`",
+      "No `GROUP BY` is needed"
+    ],
+    "a": 0,
+    "e": "Standard SQL requires every column listed in `SELECT` outside an aggregate function to appear in the `GROUP BY` clause."
+  },
+  {
+    "id": "cs403-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Joins",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "How can you use `LEFT JOIN` to find ALL `Customers` who have NEVER placed any `Order`?",
+    "o": [
+      "`FROM Customer c INNER JOIN Orders o ON c.id = o.custId`",
+      "`FROM Customer c LEFT JOIN Orders o ON c.id = o.custId WHERE o.custId IS NULL`",
+      "`FROM Customer c CROSS JOIN Orders o`",
+      "`WHERE o.custId = 0`"
+    ],
+    "a": 1,
+    "e": "A Left Join retains unmatched customers with `NULL` right-side columns; filtering `WHERE o.custId IS NULL` isolates zero-order customers."
+  },
+  {
+    "id": "cs403-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "Self-Join Pattern",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In `Employee(EmpID, Name, ManagerID)` where `ManagerID` references `EmpID` in the SAME table, how do you retrieve each employee alongside their manager name?",
+    "o": [
+      "Single-table `GROUP BY ManagerID`",
+      "Cartesian union without ON",
+      "Self-Join aliasing the table twice: `FROM Employee e JOIN Employee m ON e.ManagerID = m.EmpID`",
+      "Creating a duplicate database"
+    ],
+    "a": 2,
+    "e": "A Self-Join links two distinct aliases (`e` for subordinate, `m` for manager) on the same table."
+  },
+  {
+    "id": "cs403-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "NOT IN vs NULL Trap",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Suppose `SELECT mgrId FROM Dept` returns `{10, 20, NULL}`. What rows does `SELECT * FROM Emp WHERE id NOT IN (SELECT mgrId FROM Dept);` return?",
+    "o": [
+      "All employees except IDs 10 and 20",
+      "SQL crashes with divide-by-zero",
+      "Only employee ID 10",
+      "ZERO rows (empty set!), because `id != NULL` yields `UNKNOWN` inside the `AND`-chain of `NOT IN`"
+    ],
+    "a": 3,
+    "e": "`x NOT IN (10, 20, NULL)` expands to `x != 10 AND x != 20 AND x != NULL`, which collapses to UNKNOWN (`FALSE`) for EVERY row! Use `NOT EXISTS` or `WHERE mgrId IS NOT NULL`."
+  },
+  {
+    "id": "cs403-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "Correlated Subqueries",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "What makes a SQL Subquery a **Correlated Subquery** rather than a standard nested subquery?",
+    "o": [
+      "The inner query references a column from the outer query and therefore re-evaluates once per candidate outer row",
+      "It executes once before the outer query starts",
+      "It only runs inside DDL statements",
+      "It forbids `EXISTS`"
+    ],
+    "a": 0,
+    "e": "Correlated subqueries depend on outer-query row values (`WHERE inner.dept = outer.dept`), running once for each outer row."
+  },
+  {
+    "id": "cs403-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL UNION vs UNION ALL",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "How does `UNION ALL` compare with `UNION` when stacking two query result sets?",
+    "o": [
+      "`UNION ALL` drops all columns",
+      "`UNION` removes duplicate rows (requiring a sort/hash pass), whereas `UNION ALL` keeps all rows directly without deduplication cost",
+      "`UNION` multiplies rows like Cross Join",
+      "Both delete unmatched NULLs"
+    ],
+    "a": 1,
+    "e": "`UNION` performs expensive duplicate elimination across both sets; `UNION ALL` appends all rows rapidly when duplicates are impossible or desired."
+  },
+  {
+    "id": "cs403-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL Views",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Does executing `CREATE VIEW CS_Students AS SELECT SID, Name FROM Student WHERE Dept = 'CS';` copy student rows onto separate disk blocks?",
+    "o": [
+      "Yes, permanently duplicates storage",
+      "Yes, every hour automatically",
+      "NO—a standard Virtual View saves only its SQL query definition and computes fresh rows dynamically when queried",
+      "Only if Primary Keys are absent"
+    ],
+    "a": 2,
+    "e": "Standard Views are virtual stored queries occupying almost zero data space; only explicit Materialized Views cache physical rows."
+  },
+  {
+    "id": "cs403-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "View Updatability",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "Which SQL View does NOT allow direct `INSERT` or `UPDATE` statements through the view name?",
+    "o": [
+      "A single-table view preserving Primary Key and all `NOT NULL` columns",
+      "A simple updatable projection with `CHECK OPTION`",
+      "A view selecting 3 simple columns from `Product` including its PK",
+      "An aggregate View containing `GROUP BY DeptID`, `SUM(Salary)`, or `DISTINCT`"
+    ],
+    "a": 3,
+    "e": "DBMSs cannot reverse aggregates (`SUM`, `AVG`, `GROUP BY`, `DISTINCT`) back to unique underlying physical base tuples."
+  },
+  {
+    "id": "cs403-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "WITH CHECK OPTION",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "What protection does `WITH CHECK OPTION` add to `CREATE VIEW HighPay AS SELECT * FROM Emp WHERE Salary > 80000`?",
+    "o": [
+      "Rejects any `INSERT` or `UPDATE` via `HighPay` that attempts to set `Salary <= 80000` (disappearing from the view)",
+      "Speeds up ORDER BY queries",
+      "Locks the base table permanently",
+      "Deletes rows automatically"
+    ],
+    "a": 0,
+    "e": "`WITH CHECK OPTION` prevents view modifications from creating or mutating rows that violate the view’s own `WHERE` predicate."
+  },
+  {
+    "id": "cs403-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "DCL Security Commands",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Which Data Control Language (DCL) commands manage user read/write authorization on SQL tables and Views?",
+    "o": [
+      "`COMMIT` and `ROLLBACK`",
+      "`GRANT` and `REVOKE`",
+      "`ALTER` and `DROP`",
+      "`JOIN` and `HAVING`"
+    ],
+    "a": 1,
+    "e": "`GRANT` bestows privileges (`SELECT`, `INSERT`, `UPDATE`) onto users/roles; `REVOKE` withdraws them."
+  },
+  {
+    "id": "cs403-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "SQL String & Scalar Helpers",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which SQL function safely replaces a `NULL` commission with `0` inside arithmetic expressions like `Salary + Commission`?",
+    "o": [
+      "`DISTINCT(Commission, 0)`",
+      "`COUNT(Commission)`",
+      "`COALESCE(Commission, 0)`",
+      "`HAVING(Commission)`"
+    ],
+    "a": 2,
+    "e": "`COALESCE(expr, fallback)` returns the first non-null argument, preventing `Salary + NULL` from collapsing total pay to `NULL`."
+  },
+  {
+    "id": "cs403-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "DISTINCT Placement",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "What does `SELECT COUNT(DISTINCT DeptID) FROM Emp;` return if 100 employees spread across 4 unique departments?",
+    "o": [
+      "`100`",
+      "`NULL`",
+      "`25`",
+      "`4`"
+    ],
+    "a": 3,
+    "e": "`COUNT(DISTINCT DeptID)` deduplicates department values before counting, returning `4` distinct departments."
+  },
+  {
+    "id": "cs403-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "ANY vs ALL Subquery",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When is `WHERE Salary > ALL (SELECT Salary FROM Emp WHERE Dept = 3)` satisfied?",
+    "o": [
+      "When Salary strictly exceeds the MAXIMUM salary in Dept 3 (and Dept 3 contains no NULL values)",
+      "When Salary beats the lowest salary in Dept 3",
+      "When Salary equals average Dept 3 pay",
+      "When Dept 3 is empty only"
+    ],
+    "a": 0,
+    "e": "`> ALL (...)` requires beating every single returned value—mathematically equivalent to `> MAX(...)`."
+  },
+  {
+    "id": "cs403-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "Composite DDL Syntax",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "How MUST a 2-column Composite Primary Key `(StudentID, CourseID)` be declared in SQL `CREATE TABLE`?",
+    "o": [
+      "Add `PRIMARY KEY` inline on BOTH columns separately",
+      "Declare a single table-level constraint `PRIMARY KEY (StudentID, CourseID)` at the bottom of `CREATE TABLE`",
+      "Use `FOREIGN KEY` instead",
+      "Declare two `UNIQUE NULL` fields"
+    ],
+    "a": 1,
+    "e": "SQL allows at most ONE `PRIMARY KEY` clause per table, so multi-column PKs MUST use table-level `PRIMARY KEY (col1, col2)` syntax."
+  },
+  {
+    "id": "cs403-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "ORDER BY Alias Scope",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why can an alias defined inside `SELECT Salary * 12 AS AnnualPay` be used cleanly in `ORDER BY AnnualPay DESC` yet fails inside `WHERE AnnualPay > 50000`?",
+    "o": [
+      "`WHERE` forbids multiplication",
+      "Aliases cannot compare integers",
+      "`ORDER BY` executes AFTER `SELECT` creates the alias, whereas `WHERE` executes BEFORE `SELECT`",
+      "`ORDER BY` strips decimals"
+    ],
+    "a": 2,
+    "e": "Because `SELECT` runs after `WHERE`/`GROUP BY`/`HAVING`, column aliases only become visible to the final `ORDER BY` sorting stage."
+  },
+  {
+    "id": "cs403-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "Application DB Connectivity",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why should backend applications pass user form values via Parameterized Queries / Prepared Statements rather than string-concatenated SQL?",
+    "o": [
+      "String concatenation boosts B+ Tree speed",
+      "Prepared statements require disabling ACID",
+      "Concatenation prevents Foreign Keys",
+      "Prepared statements bind parameters strictly as data literals—neutralizing SQL Injection attacks and caching compiled query plans"
+    ],
+    "a": 3,
+    "e": "Parameterized queries separate SQL syntax from user data completely, making SQL Injection impossible while reusing execution plans."
+  },
+  {
+    "id": "cs403-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "Blocking Factor Calculation",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "q": "Unspanned 120-byte fixed-length records are stored in `4096-byte` disk blocks. Calculate the exact Blocking Factor (`bfr`) per disk block:",
+    "o": [
+      "34 records/block (`floor(4096 / 120)`)",
+      "35 records/block",
+      "34.13 split records/block",
+      "40 records/block"
+    ],
+    "a": 0,
+    "e": "Unspanned storage forbids splitting one record across two blocks, so `bfr = floor(4096 / 120) = 34` complete records per block."
+  },
+  {
+    "id": "cs403-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "File Organizations",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Which File Organization optimizes rapid `O(1)` sequential append inserts (ideal for logging) yet suffers slow `O(n)` full-table scans on equality searches?",
+    "o": [
+      "Sorted Sequential File",
+      "Heap (Unordered) File",
+      "B+ Tree Clustered File",
+      "Extendible Hash File"
+    ],
+    "a": 1,
+    "e": "Heap files append new records directly to the final block in `O(1)` without sorting overhead, requiring `O(n)` scan without secondary indexes."
+  },
+  {
+    "id": "cs403-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "Hash Indexing Limits",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "When does a Static or Extendible Hash Index perform poorly compared to a `B+` Tree Index?",
+    "o": [
+      "Exact equality match `WHERE RollNo = 1042`",
+      "Point Primary Key lookups",
+      "Range queries (`WHERE Marks BETWEEN 70 AND 90`) or `ORDER BY` sorted scans, since hash functions scatter keys randomly across buckets",
+      "Deduplicating exact integer IDs"
+    ],
+    "a": 2,
+    "e": "Hashing destroys key ordering, rendering range (`>`, `<`, `BETWEEN`) and sorted scans useless (`O(N)` bucket sweep), whereas `B+` leaves stay sorted."
+  },
+  {
+    "id": "cs403-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "Dynamic Hashing",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What problem does Extendible Hashing solve compared to fixed-size Static Hashing?",
+    "o": [
+      "Deletes duplicate tuples automatically",
+      "Forces range sorting in RAM",
+      "Disables disk blocks",
+      "Eliminates bucket overflow chains during file growth by dynamically splitting individual full buckets and doubling a small directory of pointers"
+    ],
+    "a": 3,
+    "e": "Extendible Hashing uses Global/Local bit depths so overflowing buckets split incrementally without expensive full-file rehashing."
+  },
+  {
+    "id": "cs403-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "Sparse vs Dense Indexes",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Why MUST a Secondary Index on an unsorted attribute (`StudentName`) be **Dense** (1 index entry per record), whereas a Primary Index on the physical sort key (`SID`) can be **Sparse**?",
+    "o": [
+      "In a sorted file, 1 Sparse anchor per disk block locates any key via block scan; on an unsorted column, adjacent rows hold random names requiring 1 pointer per row",
+      "Dense indexes take less space",
+      "Primary Indexes disallow unique keys",
+      "Secondary Indexes do not store keys"
+    ],
+    "a": 0,
+    "e": "Sparse indexing relies strictly on physical block order; an unsorted Secondary attribute spreads matching records randomly across every block."
+  },
+  {
+    "id": "cs403-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "B+ Tree vs B-Tree",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Why do virtually all modern Relational DBMSs prefer `B+` Trees over classic `B`-Trees for disk indexes?",
+    "o": [
+      "`B+` Trees allow unbalanced leaf heights",
+      "`B+` Trees keep ALL data record pointers strictly in horizontally linked Leaf Nodes, giving internal nodes higher branching fanout (fewer disk seeks) and fast leaf range scans",
+      "`B`-Trees forbid equality searches",
+      "`B+` Trees never split nodes"
+    ],
+    "a": 1,
+    "e": "Omitting bulky record pointers from internal nodes increases `B+` Tree fanout, shrinking height, while doubly-linked leaves make range scans sequential."
+  },
+  {
+    "id": "cs403-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "RAID Storage Levels",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "Which Redundant Array of Independent Disks (RAID) level stripes data blocks evenly across disks for speed (`RAID 0` lacks redundancy) versus full disk mirroring for fault tolerance?",
+    "o": [
+      "`RAID 5` = Zero parity",
+      "`RAID 0` = Full Mirroring; `RAID 1` = Zero Backup",
+      "`RAID 0` = Pure Striping (fast, 0 redundancy); `RAID 1` = Mirroring (100% copy, survives single-drive failure)",
+      "Both destroy ACID Durability"
+    ],
+    "a": 2,
+    "e": "Redundant Array of Independent Disks (RAID) level 0 boosts throughput via block striping with zero fault tolerance; RAID 1 duplicates blocks across mirrored drives."
+  },
+  {
+    "id": "cs403-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "ACID Atomicity",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "During a funds transfer, power cuts out after deducting Rs 10,000 from Account A and BEFORE crediting Account B. Which ACID property requires rolling back the partial debit?",
+    "o": [
+      "Isolation",
+      "Hashing Collision",
+      "Normal Form 3NF",
+      "Atomicity (All-or-Nothing transaction execution)"
+    ],
+    "a": 3,
+    "e": "Atomicity mandates that a transaction either completes every operation permanently or aborts completely, undoing partial updates."
+  },
+  {
+    "id": "cs403-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "ACID Durability",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which ACID guarantee ensures that once a transaction receives `COMMIT` confirmation, its updates survive a sudden crash even if dirty buffer pages have not yet flushed to disk?",
+    "o": [
+      "Durability (enforced via stable disk Write-Ahead Logging / Redo)",
+      "Atomicity Undo",
+      "Isolation S-Locks",
+      "External View Mapping"
+    ],
+    "a": 0,
+    "e": "Durability guarantees committed updates remain permanently saved by flushing redo log records to non-volatile disk before returning COMMIT."
+  },
+  {
+    "id": "cs403-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Transaction Lifecycle States",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In the standard 5-State Transaction diagram (`Active -> Partially Committed -> Committed / Failed -> Aborted`), when does a transaction enter `Partially Committed`?",
+    "o": [
+      "Before reading any disk blocks",
+      "Immediately after its final SQL statement executes, right while log records flush to disk before permanent Commit",
+      "After failing a Foreign Key check",
+      "During deadlock termination"
+    ],
+    "a": 1,
+    "e": "Partially Committed marks completion of the final query step right before permanent log flushes seal the `Committed` state."
+  },
+  {
+    "id": "cs403-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Dirty Read Anomaly",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Transaction `T1` modifies `Balance = 500 -> 900`, `T2` reads `900`, and then `T1` executes `ROLLBACK` back to `500`. Name `T2`’s error:",
+    "o": [
+      "Lost Update",
+      "Phantom Division",
+      "Dirty Read (Uncommitted Dependency)",
+      "Physical Data Independence"
+    ],
+    "a": 2,
+    "e": "Dirty Read happens when `T2` reads uncommitted changes produced by `T1` which later rolls back, leaving `T2` acting on phantom data."
+  },
+  {
+    "id": "cs403-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Lost Update Anomaly",
+    "topicOrder": 12,
+    "questionType": "trace",
+    "q": "Two cashiers read `Seats = 10` concurrently; T1 saves `10 - 2 = 8`, then T2 overwrites blindly using its stale `10` and saves `10 - 1 = 9`. What concurrency hazard occurred?",
+    "o": [
+      "Dirty Read",
+      "Cascade Abort Recovery",
+      "Deadlock Starvation",
+      "Lost Update Anomaly"
+    ],
+    "a": 3,
+    "e": "Lost Update happens when two transactions read the identical initial state and the second write silently overwrites the first update."
+  },
+  {
+    "id": "cs403-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Conflict Serializability",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Which pair of operations on the SAME data item `X` by two distinct transactions `T1` and `T2` do NOT conflict (and may swap order freely)?",
+    "o": [
+      "`T1: Read(X)` and `T2: Read(X)` (Read-Read)",
+      "`T1: Write(X)` and `T2: Read(X)`",
+      "`T1: Read(X)` and `T2: Write(X)`",
+      "`T1: Write(X)` and `T2: Write(X)`"
+    ],
+    "a": 0,
+    "e": "Reads never modify data; only pairs involving at least ONE `Write` on the same item across distinct transactions (`R-W, W-R, W-W`) conflict."
+  },
+  {
+    "id": "cs403-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Precedence Graph Test",
+    "topicOrder": 14,
+    "questionType": "trace",
+    "q": "Schedule `S`: `T1:R(A), T2:R(A), T2:W(A), T1:W(A)`. Constructing the Precedence Graph reveals edge `T1 -> T2` (`T1:R(A)` before `T2:W(A)`) AND `T2 -> T1` (`T2:R(A)` before `T1:W(A)`). What is proven?",
+    "o": [
+      "Schedule `S` is Conflict Serializable",
+      "Precedence Graph contains a cycle (`T1 <-> T2`), proving `S` is NOT Conflict Serializable",
+      "Schedule uses Strict 2PL cleanly",
+      "Both transactions read committed views"
+    ],
+    "a": 1,
+    "e": "A directed cycle inside the Precedence Graph proves mathematically that no serial execution produces identical conflict ordering."
+  },
+  {
+    "id": "cs403-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Lock Compatibility",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Under Shared (`S`) and Exclusive (`X`) locking rules, when can Transaction `T2` be granted an `S-Lock` on item `Q` immediately?",
+    "o": [
+      "Only when `T1` holds an `X-Lock`",
+      "Whenever `T2` ignores 2PL",
+      "When no lock exists on `Q`, OR another transaction currently holds ONLY an `S-Lock` (Shared-Shared compatible)",
+      "Never while `T1` reads `Q`"
+    ],
+    "a": 2,
+    "e": "Multiple transactions may share concurrent Read (`S`) locks seamlessly; any `X-Lock` blocks both new `S` and `X` requests."
+  },
+  {
+    "id": "cs403-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "Two-Phase Locking (2PL)",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "What core rule defines Basic Two-Phase Locking (2PL) to guarantee Conflict Serializability?",
+    "o": [
+      "Release locks immediately after reading each row",
+      "Abort every transaction after 5 ms",
+      "Use only Shared locks for Writes",
+      "Acquire all needed locks during a Growing Phase; once ANY lock is unlocked (Shrinking Phase starts), zero new locks may be requested"
+    ],
+    "a": 3,
+    "e": "2PL splits execution into a lock-acquiring Growing Phase and lock-releasing Shrinking Phase—forcing commit/serialization order by lock point."
+  },
+  {
+    "id": "cs403-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "Strict 2PL & Cascading Rollback",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "How does **Strict 2PL** improve over Basic 2PL to prevent Dirty Reads and Cascading Rollbacks?",
+    "o": [
+      "Holds ALL Exclusive (`X`) Locks strictly until the transaction reaches final `COMMIT` or `ABORT`",
+      "Releases `X-Locks` early mid-transaction",
+      "Disables deadlocks mathematically",
+      "Skips Write-Ahead Logging"
+    ],
+    "a": 0,
+    "e": "Holding `X-Locks` until COMMIT guarantees no outside transaction can ever observe uncommitted modifications, eliminating Cascading Aborts."
+  },
+  {
+    "id": "cs403-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "Wait-Die vs Wound-Wait",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "In timestamp deadlock prevention, older `T_old` (TS=10) requests a lock currently held by younger `T_young` (TS=25). How do Wait-Die and Wound-Wait react?",
+    "o": [
+      "Wait-Die aborts `T_old`",
+      "Wait-Die: `T_old` waits for `T_young`; Wound-Wait: `T_old` preempts (\"wounds\") `T_young` forcing `T_young` to abort",
+      "Wound-Wait lets `T_young` kill `T_old`",
+      "Both deadlock immediately"
+    ],
+    "a": 1,
+    "e": "Under non-preemptive Wait-Die, older waits for younger (younger dies if waiting on older); under preemptive Wound-Wait, older wounds/restarts younger."
+  },
+  {
+    "id": "cs403-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "Write-Ahead Logging (WAL)",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "What strict ordering invariant does the Write-Ahead Logging (WAL) protocol enforce prior to disk buffer eviction?",
+    "o": [
+      "Flush dirty database RAM pages FIRST, then write logs later",
+      "Keep logs strictly in volatile RAM",
+      "Write and flush `<T, Item, OldVal, NewVal>` log records to stable disk strictly BEFORE the corresponding dirty data page reaches disk",
+      "Delete logs on COMMIT"
+    ],
+    "a": 2,
+    "e": "Flushing logs before dirty data pages hit disk guarantees Recovery can ALWAYS UNDO uncommitted writes after a sudden crash."
+  },
+  {
+    "id": "cs403-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "Deferred vs Immediate Update",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "During crash recovery under **Deferred Update** (writes hit DB disk only AFTER `<T COMMIT>` reaches log), which recovery actions run?",
+    "o": [
+      "Both UNDO and REDO",
+      "Full database reformat",
+      "UNDO only, zero REDO",
+      "NO-UNDO / REDO (uncommitted transactions never touched disk DB; committed transactions get REDOed cleanly)"
+    ],
+    "a": 3,
+    "e": "Deferred Update withholds all physical DB writes until COMMIT, making UNDO unnecessary (`NO-UNDO / REDO`)."
+  },
+  {
+    "id": "cs403-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "Immediate Update Recovery",
+    "topicOrder": 21,
+    "questionType": "trace",
+    "q": "Power fails under Immediate Update recovery: Log shows `<T1 Start>, <T1, A, 50, 80>, <T1 Commit>, <T2 Start>, <T2, B, 200, 120>` (no T2 Commit). What MUST recovery restore for `A` and `B`?",
+    "o": [
+      "REDO committed `T1` (`A = 80`) and UNDO uncommitted `T2` (`B = 200`)",
+      "Undo `A=50`, Redo `B=120`",
+      "Leave both corrupted",
+      "Delete both records"
+    ],
+    "a": 0,
+    "e": "Under Immediate Update, transactions with a COMMIT log (`T1`) are REDOed to NewVal (`A=80`), while incomplete transactions (`T2`) are UNDOed to OldVal (`B=200`)."
+  },
+  {
+    "id": "cs403-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "Checkpoints in Recovery",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Why do Database Management Systems periodically write `<CHECKPOINT>` markers into the transaction log?",
+    "o": [
+      "To freeze SQL DDL forever",
+      "To flush dirty RAM pages safely so crash recovery only scans backward to the latest Checkpoint rather than replaying gigabytes since day one",
+      "To bypass WAL rules",
+      "To erase old COMMIT records before backup"
+    ],
+    "a": 1,
+    "e": "Checkpoints bound crash recovery scan distance dramatically by guaranteeing all pre-checkpoint committed buffers sit safely on disk."
+  },
+  {
+    "id": "cs403-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Undo & Redo Idempotence",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why MUST Crash Recovery REDO (`set X = newVal`) and UNDO (`set X = oldVal`) operations be mathematically Idempotent?",
+    "o": [
+      "To double transaction fees",
+      "Because logs hold relative increments only",
+      "Because power could fail again mid-recovery, forcing the DBMS to replay recovery multiple times with identical final values",
+      "To skip checkpoints"
+    ],
+    "a": 2,
+    "e": "Repeating `Redo(Redo(X))` or `Undo(Undo(X))` after a crash during recovery must yield the exact same state as running recovery once."
+  },
+  {
+    "id": "cs403-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "SQL Isolation Levels",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Which standard SQL Transaction Isolation Level eliminates Dirty Reads, Unrepeatable Reads, AND Phantom Rows simultaneously?",
+    "o": [
+      "`READ UNCOMMITTED`",
+      "`READ COMMITTED`",
+      "`REPEATABLE READ`",
+      "`SERIALIZABLE`"
+    ],
+    "a": 3,
+    "e": "Only `SERIALIZABLE` protects against Dirty Reads, Unrepeatable Reads, and Phantom Rows (newly inserted matching range rows)."
+  },
+  {
+    "id": "cs403-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "MVCC vs Locking",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "How does Multi-Version Concurrency Control (MVCC, used in PostgreSQL/Oracle) keep Readers from blocking Writers?",
+    "o": [
+      "Writers create a new timestamped tuple version while concurrent Readers cleanly view an older consistent committed snapshot",
+      "Readers lock the entire database",
+      "MVCC turns off Atomicity",
+      "MVCC stores everything in 1 CSV file"
+    ],
+    "a": 0,
+    "e": "Multi-Version Concurrency Control (MVCC) retains previous committed row snapshots so Read queries never block behind active Writers."
+  }
+]

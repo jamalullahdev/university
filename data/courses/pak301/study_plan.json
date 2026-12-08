@@ -1,0 +1,204 @@
+{
+  "midterm": {
+    "label": "Midterm Examination (Weeks 1-8 · Phases 1-3 · Lectures 1-16)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Ideology of Pakistan & Evolution of Two-Nation Theory",
+        "lectureRange": "Lectures 1-2",
+        "phaseId": 1,
+        "goals": [
+          "Define political ideology and trace the historical roots of separate Muslim identity from 712 Common Era (CE) through Sheikh Ahmad Sirhindi and Shah Waliullah",
+          "Compare the four foundational pillars of the Two-Nation Theory: Religious, Cultural, Political, and Economic",
+          "Analyze statements of Allama Muhammad Iqbal (1930 Allahabad Address) and Quaid-e-Azam Muhammad Ali Jinnah (1935-1947) defining Muslims as a distinct nation"
+        ],
+        "checkpoint": "Review Phase 1 Section 1 diagram and solve MCQs 1-13 of Phase 1."
+      },
+      {
+        "week": 2,
+        "title": "Sir Syed Ahmad Khan & The Aligarh Movement (1857-1898)",
+        "lectureRange": "Lectures 3-4",
+        "phaseId": 1,
+        "goals": [
+          "Understand post-1857 British repression of Muslims and Sir Syed Ahmad Khan's three-pillar strategy of reconciliation, modern education, and political restraint",
+          "Memorize exact dates of Aligarh milestones: Asbab-e-Baghawat-e-Hind (1858), Muradabad (1859), Scientific Society (1864), MAO School (1875) & College (1877)",
+          "Explain how the 1867 Urdu-Hindi Controversy in Benares convinced Sir Syed that Hindus and Muslims constituted two separate nations"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 1."
+      },
+      {
+        "week": 3,
+        "title": "Bengal Partition (1905), Simla Deputation, AIML (1906) & Lucknow Pact (1916)",
+        "lectureRange": "Lecture 5",
+        "phaseId": 2,
+        "goals": [
+          "Explain administrative causes of the 1905 Partition of Bengal, the Swadeshi agitation, and the December 1911 annulment",
+          "Summarize the October 1906 Simla Deputation demands (Separate Electorates and weightage) and the December 30, 1906 founding of the All-India Muslim League (AIML) at Dhaka",
+          "Master the 1913 shift in AIML goals toward self-government and the 1916 Lucknow Pact provisions earning Jinnah the title Ambassador of Hindu-Muslim Unity"
+        ],
+        "checkpoint": "Review Phase 2 Section 1 milestone flow SVG and solve MCQs 1-9 of Phase 2."
+      },
+      {
+        "week": 4,
+        "title": "Khilafat Movement (1919-24), Nehru Report (1928) & Fourteen Points (1929)",
+        "lectureRange": "Lectures 6-7",
+        "phaseId": 2,
+        "goals": [
+          "Evaluate the goals, Non-Cooperation phase, Hijrat Movement (1920), Chauri Chaura incident (1922), and 1924 abolition of the Ottoman Caliphate",
+          "Contrast the 1927 Delhi Muslim Proposals with the anti-Muslim recommendations of the August 1928 Nehru Report",
+          "Memorize the core safeguards of Quaid-e-Azam's March 1929 Fourteen Points including federalism, one-third central seats, and Sindh separation"
+        ],
+        "checkpoint": "Solve MCQs 10-17 of Phase 2 and draft a 5-mark comparison of the Nehru Report and Fourteen Points."
+      },
+      {
+        "week": 5,
+        "title": "Allahabad Address (1930), Chaudhry Rahmat Ali, RTCs & Congress Ministries (1937-39)",
+        "lectureRange": "Lectures 8-10",
+        "phaseId": 2,
+        "goals": [
+          "Analyze Allama Iqbal's December 1930 Allahabad Address amalgamating Punjab, North-West Frontier Province (NWFP), Sindh, and Balochistan, plus Chaudhry Rahmat Ali's 1933 pamphlet Now or Never",
+          "Trace the three Round Table Conferences (RTCs, 1930-1932), the 1932 Communal Award, and the Government of India Act 1935",
+          "Examine 1937 election results, anti-Muslim policies under Congress Ministries (Bande Mataram, Wardha Scheme, Pirpur/Shareef Reports), and the December 22, 1939 Day of Deliverance"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 2."
+      },
+      {
+        "week": 6,
+        "title": "Lahore Resolution (1940), Cripps Mission (1942) & 1945-46 Elections",
+        "lectureRange": "Lectures 11-12",
+        "phaseId": 3,
+        "goals": [
+          "Master the core text, movers (A. K. Fazlul Haq), and constitutional significance of the March 23, 1940 Lahore Resolution",
+          "Explain why both Congress and the Muslim League rejected the 1942 Cripps Mission and why the 1944 Gandhi-Jinnah Talks and 1945 Simla Conference failed",
+          "Recall exact 1945-46 election numbers (30/30 central Muslim seats, Punjab 79/86, Bengal 113/119) and the three-tier provincial grouping in the 1946 Cabinet Mission Plan"
+        ],
+        "checkpoint": "Review Phase 3 Section 1 timeline SVG and solve MCQs 1-13 of Phase 3."
+      },
+      {
+        "week": 7,
+        "title": "Road to 14 August 1947 & Constitutional Evolution in British India",
+        "lectureRange": "Lectures 13-14",
+        "phaseId": 3,
+        "goals": [
+          "Trace Direct Action Day (August 16, 1946), Interim Government entry, the 3rd June 1947 Partition Plan, and the Indian Independence Act (July 1947)",
+          "Evaluate how each province joined Pakistan (Punjab/Bengal vote, Sindh Assembly, NWFP/Sylhet referendums, Balochistan Shahi Jirga) and injustices of the Radcliffe Award",
+          "Compare British constitutional milestones: Indian Councils Acts (1861, 1892), Minto-Morley Reforms (1909), Montagu-Chelmsford Reforms (1919 Diarchy), and the 1935 Act"
+        ],
+        "checkpoint": "Solve MCQs 14-20 of Phase 3 and review provincial accession mechanisms."
+      },
+      {
+        "week": 8,
+        "title": "Problems of the New State (1947-48), Objectives Resolution (1949) & Midterm Consolidation",
+        "lectureRange": "Lectures 15-16",
+        "phaseId": 3,
+        "goals": [
+          "Analyze Pakistan's five initial survival crises: refugee influx, withheld financial (PKR 750M vs 200M) and military assets, Princely States (Junagadh, Hyderabad, Kashmir), April 1948 canal water cut, and administrative shortages",
+          "Master every clause of the March 12, 1949 Objectives Resolution moved by Prime Minister Liaquat Ali Khan and why it became the Preamble of all three Constitutions",
+          "Run a timed Midterm mock review across Phases 1-3 covering MCQs and 3/5-mark analytical timelines"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 subjectives of Phase 3; verify full Midterm readiness across Phases 1-3."
+      }
+    ]
+  },
+  "final": {
+    "label": "Final Examination (Weeks 9-16 · Phases 4-5 · Lectures 17-30)",
+    "weeks": [
+      {
+        "week": 9,
+        "title": "Constitutional Deadlocks (1947-55): Federalism, BPC Reports, Bogra Formula & One Unit",
+        "lectureRange": "Lectures 17-18",
+        "phaseId": 4,
+        "goals": [
+          "Diagnose the six core constitutional deadlocks: Federalism, East-West Representation, Electorate Mode, National Language, Executive System, and Islamic State Role",
+          "Compare the 1st Basic Principles Committee (BPC) Report (1950), 2nd BPC Report (1952), and the October 1953 Muhammad Ali Bogra Formula",
+          "Trace the 1954 dissolution of the 1st Constituent Assembly (Maulvi Tamizuddin case) and the October 14, 1955 One Unit Scheme"
+        ],
+        "checkpoint": "Review Phase 4 Section 1 matrix SVG and solve MCQs 1-8 of Phase 4."
+      },
+      {
+        "week": 10,
+        "title": "Comparative Study of the 1956, 1962, and 1973 Constitutions",
+        "lectureRange": "Lectures 19-21",
+        "phaseId": 4,
+        "goals": [
+          "Contrast the 1956 Constitution (234 Articles, Parliamentary, Unicameral) and 1962 Constitution (250 Articles, Presidential, Basic Democracies)",
+          "Master the 1973 Constitution (280 Articles, Bicameral National Assembly + Senate, Islam as State Religion under Article 2, Article 6 High Treason)",
+          "Track major amendments including the 8th Amendment (1985, Article 2A and Article 58(2)(b)), 13th Amendment (1997), and 17th Amendment (2003)"
+        ],
+        "checkpoint": "Solve MCQs 9-16 of Phase 4 and draft a 5-mark comparative table of Pakistan's three Constitutions."
+      },
+      {
+        "week": 11,
+        "title": "Political History Part I (1947-1971): Instability, Ayub Era & Fall of Dhaka",
+        "lectureRange": "Lecture 22",
+        "phaseId": 4,
+        "goals": [
+          "Trace the 1947-1958 ministerial instability (seven Prime Ministers in eleven years) leading to the October 7, 1958 Martial Law",
+          "Evaluate Ayub Khan's 1958-1969 policies: Elective Bodies Disqualification Order (EBDO), Basic Democracies, Green Revolution, 1965 War, and Tashkent Declaration",
+          "Analyze Yahya Khan's 1970 Legal Framework Order (LFO), December 1970 Elections (Awami League 160 vs Pakistan People's Party 81), and the December 16, 1971 separation of East Pakistan"
+        ],
+        "checkpoint": "Review Phase 4 Section 2 overview SVG and solve MCQs 17-21 of Phase 4."
+      },
+      {
+        "week": 12,
+        "title": "Political History Part II (1972-2003): Bhutto, Zia, Democratic Decade & Musharraf",
+        "lectureRange": "Lecture 23",
+        "phaseId": 4,
+        "goals": [
+          "Examine Zulfikar Ali Bhutto's 1972-1977 era: Simla Agreement (1972), 1973 Constitution, nationalization of industries/banks, and 1977 electoral crisis",
+          "Summarize General Zia-ul-Haq's 1977-1988 Islamization measures (Federal Shariat Court 1981, Zakat/Ushr), 1984 referendum, and 8th Amendment",
+          "Contrast the 1988-1999 alternating Benazir Bhutto and Nawaz Sharif governments (including May 28, 1998 nuclear tests) with Pervez Musharraf's 1999-2003 devolution and 2002 LFO"
+        ],
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 4."
+      },
+      {
+        "week": 13,
+        "title": "Geography, Boundaries, Neighborhoods & Natural Resources",
+        "lectureRange": "Lectures 24-25",
+        "phaseId": 5,
+        "goals": [
+          "Master Pakistan's area (796,095 sq km), latitude/longitude (24-37°N, 61-75°E), four physiographic regions, and population trends across the 1951-1998 censuses",
+          "Memorize Pakistan's four land borders (India ~1,400 miles + Line of Control, Afghanistan ~1,200 miles Durand Line, Iran ~590 miles, China ~600 km) and 450-mile Arabian Sea coast",
+          "Identify mineral locations and uses (Chromite, Sulphur, Gypsum, Iron Ore, Coal, Sui Natural Gas, Uranium) alongside forest cover (4-5% vs 25% ideal)"
+        ],
+        "checkpoint": "Review Phase 5 Section 1 SVG and solve MCQs 1-8 of Phase 5."
+      },
+      {
+        "week": 14,
+        "title": "Indus Basin Agriculture, Indus Waters Treaty & Industrial Development",
+        "lectureRange": "Lectures 25-26",
+        "phaseId": 5,
+        "goals": [
+          "Distinguish Rabi (Wheat, Gram, Oilseeds) and Kharif (Rice, Cotton, Sugarcane) crop seasons and explain the September 1960 Indus Waters Treaty (IWT) river split",
+          "Diagnose agricultural constraints (waterlogging, salinity, fragmented holdings) and land reforms (1959, 1972, 1977)",
+          "Trace industrial milestones: Industrial Development Board (1948), Pakistan Industrial Development Corporation (PIDC, 1950), Industrial Development Bank of Pakistan (IDBP, 1961), 1970s nationalization, 1990s privatization, and CPEC Special Economic Zones"
+        ],
+        "checkpoint": "Solve MCQs 9-15 of Phase 5 and draft a 5-mark analysis on Industrialization & CPEC."
+      },
+      {
+        "week": 15,
+        "title": "Education Challenges in Pakistan & Core Foreign Policy Principles",
+        "lectureRange": "Lectures 27-28",
+        "phaseId": 5,
+        "goals": [
+          "Identify structural barriers in Pakistan's education sector (low budgetary share, ~46% literacy, ghost schools, dropout rates, rote exams) and distance education via Allama Iqbal Open University and Virtual University (VU)",
+          "Explain Quaid-e-Azam's 1948 foreign policy vision and Article 40 of the 1973 Constitution",
+          "Analyze Pakistan's Cold War pacts (SEATO 1954, CENTO 1955), strategic ties with China and the United States, and its principled Kashmir stance under United Nations Security Council (UNSC) resolutions"
+        ],
+        "checkpoint": "Review Phase 5 Section 2 foreign policy SVG and solve MCQs 16-20 of Phase 5."
+      },
+      {
+        "week": 16,
+        "title": "Pakistan & The Muslim World, Multilateral Blocs & Final Revision",
+        "lectureRange": "Lectures 29-30",
+        "phaseId": 5,
+        "goals": [
+          "Master Pakistan's leadership role in the Organisation of Islamic Cooperation (OIC, 1969 Rabat & 1974 Lahore Summit) and bilateral ties with Saudi Arabia, Iran, and Turkey",
+          "Compare Pakistan's roles in the United Nations (UN, joined Sept 30, 1947), South Asian Association for Regional Cooperation (SAARC, 1985), Economic Cooperation Organization (ECO, 1985 successor to RCD), and Shanghai Cooperation Organisation (SCO, full member 2017)",
+          "Complete all 25 MCQs and 6 subjectives of Phase 5 and run a timed Final Term revision across Phases 4-5"
+        ],
+        "checkpoint": "Complete Phase 5 loop and verify 85%+ mastery across all 125 MCQs and 30 Subjectives."
+      }
+    ]
+  }
+}

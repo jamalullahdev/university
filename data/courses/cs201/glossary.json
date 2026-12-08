@@ -1,0 +1,177 @@
+[
+  {
+    "term": "Integrated Development Environment (IDE)",
+    "abbr": "IDE",
+    "definition": "Combined code editor, preprocessor, compiler, linker, and debugger suite.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Random Access Memory (RAM)",
+    "abbr": "RAM",
+    "definition": "Volatile main workspace holding running program code, stack frames, and dynamic heap.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Preprocessor, Compiler & Linker",
+    "abbr": null,
+    "definition": "Translation pipeline: #include/#define text pass -> .obj syntax/machine gen -> library linking.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Integer Division Truncation",
+    "abbr": null,
+    "definition": "Discarding fractional remainder when dividing two integers (`7 / 2 == 3`) before float assignment.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Short-Circuit Evaluation",
+    "abbr": null,
+    "definition": "Stopping boolean evaluation early once `&&` left is false or `||` left is true.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Switch Fall-Through",
+    "abbr": null,
+    "definition": "Execution continuing into subsequent case labels whenever `break;` is omitted.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Call-by-Value vs Call-by-Reference",
+    "abbr": null,
+    "definition": "Passing an isolated stack copy (safe) vs binding a direct alias `&` to caller memory.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "static Local Variable",
+    "abbr": null,
+    "definition": "Function-scoped variable initialized once whose value persists across calls until program exit.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Array-to-Pointer Decay",
+    "abbr": null,
+    "definition": "Implicit passing of an array name as `&arr[0]` (`T*`), shrinking `sizeof(arr)` inside functions.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Pointer Arithmetic Scaling",
+    "abbr": null,
+    "definition": "Advancing `ptr + k` by `k * sizeof(*ptr)` bytes automatically in C/C++.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "const Pointer Reading Rule",
+    "abbr": null,
+    "definition": "Read right-to-left: `const int*` locks data; `int* const` locks pointer address.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Null Terminator (\\0)",
+    "abbr": null,
+    "definition": "Zero-value ASCII byte marking the end of every C-style `char[]` string (`strlen` vs `sizeof`).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "End-of-File (EOF)",
+    "abbr": "EOF",
+    "definition": "Stream termination condition triggered only AFTER reading past the last byte (`while (fin >> x)`).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "File Append Mode (ios::app)",
+    "abbr": null,
+    "definition": "File open flag appending new writes at EOF instead of truncating existing file contents.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bitwise Masking (& | ^ ~)",
+    "abbr": null,
+    "definition": "Using bit patterns to test/clear (`&`, `& ~`), set (`|`), or toggle (`^`) target bits.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Preprocessor Macro (#define)",
+    "abbr": null,
+    "definition": "Blind text replacement lacking type safety; needs full `((x)*(x))` parentheses and avoids `x++`.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "malloc vs calloc vs new",
+    "abbr": null,
+    "definition": "Raw bytes (`malloc`), zero-filled (`calloc`), vs type-safe C++ constructor-invoking (`new`).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Memory Leak & Dangling Pointer",
+    "abbr": null,
+    "definition": "Unfreed unreachable heap allocation vs pointer still referencing already-freed RAM.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Object-Oriented Programming (OOP)",
+    "abbr": "OOP",
+    "definition": "Design paradigm modeling software around encapsulated objects built from Class blueprints.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Reference vs Pointer",
+    "abbr": null,
+    "definition": "Permanent non-null alias bound at creation (`T&`) vs nullable reassignable address variable (`T*`).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Sticky vs Non-Sticky Manipulators",
+    "abbr": null,
+    "definition": "Persistent `<iomanip>` settings (`fixed`, `setfill`, `setprecision`) vs one-item `setw(n)`.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "User-Defined Stream Manipulator",
+    "abbr": null,
+    "definition": "Helper matching `ostream& fn(ostream& out)` enabling `cout << fn;` syntax.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Deep Copy vs Shallow Copy",
+    "abbr": null,
+    "definition": "Cloning heap buffers into independent allocations instead of sharing raw pointers (`Double-Free`).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Self-Assignment Guard",
+    "abbr": null,
+    "definition": "`if (this == &rhs) return *this;` preventing `a = a` from freeing its own buffer before copying.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Function & Class Templates",
+    "abbr": null,
+    "definition": "Generic `template <typename T>` compile-time code generators defined in `.h` header files.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

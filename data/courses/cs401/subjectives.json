@@ -1,0 +1,591 @@
+[
+  {
+    "id": "cs401-s1-01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Given Segment DS = 3A20h and Offset BX = 04F8h in an Intel 8088 processor: (a) compute the 20-bit physical address, (b) find two alternative Segment:Offset pairs that alias the exact same physical byte, and (c) calculate the physical address of FFFFh:0040h explaining 8088 wraparound.",
+    "given": "DS = 3A20h, BX = 04F8h; wraparound pair FFFFh:0040h on a 20-bit address bus (A19..A0).",
+    "formulaOrRule": "Physical Address (20-bit) = (Segment * 16) + Offset = (Segment << 4) + Offset; 1 paragraph = 16 bytes (10h); carry past FFFFFh wraps modulo 2^20.",
+    "steps": [
+      "Step 1 (Shift Segment left 4 bits): Multiply DS = 3A20h by 16 (append one hex zero) -> 3A200h.",
+      "Step 2 (Add 16-bit Offset): 3A200h + 04F8h = 3A6F8h (the 20-bit physical address driven onto address lines A19..A0).",
+      "Step 3 (Segment Aliasing): Pick two nearby segment bases, e.g., 3A60h (shifted 3A600h -> Offset = 3A6F8h - 3A600h = 00F8h => 3A60h:00F8h) and 3A6Fh (shifted 3A6F0h -> Offset = 3A6F8h - 3A6F0h = 0008h => 3A6Fh:0008h).",
+      "Step 4 (20-bit Wraparound): For FFFFh:0040h, FFFF0h + 0040h = 100030h. Because the Intel 8088 has only 20 address pins (max FFFFFh), the 21st carry bit is dropped, wrapping to 00030h."
+    ],
+    "finalAnswer": "(a) Physical Address = 3A6F8h; (b) Aliases: 3A60h:00F8h and 3A6Fh:0008h; (c) FFFFh:0040h wraps to 00030h.",
+    "examTip": "Always append 0h to the 4-digit hex Segment BEFORE adding the Offset in hex; never add Segment + Offset directly."
+  },
+  {
+    "id": "cs401-s1-02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Storage",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "A Netwide Assembler (NASM) data block starts at DS:0200h with \"val1: dw 0x8C3A\" followed immediately by \"val2: dd 0x11223344\". Show the exact byte stored at each offset from 0200h to 0205h and state what AX receives after MOV AX, [0x0201].",
+    "given": "DS:0200h holds dw 0x8C3A (2 bytes) followed by dd 0x11223344 (4 bytes) on Little-Endian Intel 8088.",
+    "formulaOrRule": "x86 Little-Endian Byte Order stores the Least Significant Byte (LSB) at the lowest memory address and the Most Significant Byte (MSB) at the highest address.",
+    "steps": [
+      "Step 1 (Decode dw 0x8C3A): Least Significant Byte (LSB) 3Ah goes to offset 0200h; Most Significant Byte (MSB) 8Ch goes to offset 0201h.",
+      "Step 2 (Decode dd 0x11223344): Bytes are laid out from lowest to highest address as [0202h] = 44h, [0203h] = 33h, [0204h] = 22h, [0205h] = 11h.",
+      "Step 3 (Trace MOV AX, [0x0201]): Reading a 16-bit word starting at 0201h places [0201h] = 8Ch into AL (low byte) and [0202h] = 44h into AH (high byte)."
+    ],
+    "finalAnswer": "Memory map: [0200h]=3Ah, [0201h]=8Ch, [0202h]=44h, [0203h]=33h, [0204h]=22h, [0205h]=11h; MOV AX, [0x0201] loads AX = 448Ch.",
+    "examTip": "Memory is byte-addressable, not word-aligned-only on 8088: reading a word at an odd offset swaps the surrounding bytes in Little-Endian order (low byte from [addr], high byte from [addr+1])."
+  },
+  {
+    "id": "cs401-s1-03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Evaluate each of the following four NASM instructions for legality on the Intel 8088, identify its addressing mode (or exact hardware rule violated), and compute the 20-bit physical address where legal given DS = 2000h, SS = 5000h, ES = 7000h, BX = 0100h, BP = 0200h, SI = 0040h.",
+    "given": "DS = 2000h, SS = 5000h, ES = 7000h, BX = 0100h, BP = 0200h, SI = 0040h. Instructions: (1) MOV AX, [BX+SI+0x10], (2) MOV DX, [BP+0x08], (3) MOV CX, [BX+BP], (4) MOV AL, [ES:SI].",
+    "formulaOrRule": "Legal Effective Address (EA) = {BX or BP} + {SI or DI} + Displacement; BP/SP default to SS, whereas BX/SI/DI default to DS unless overridden.",
+    "steps": [
+      "Step 1: MOV AX, [BX+SI+0x10] -> LEGAL (Base + Index + Displacement). Uses default DS = 2000h. EA = 0100h + 0040h + 0010h = 0150h -> Physical = 20000h + 0150h = 20150h.",
+      "Step 2: MOV DX, [BP+0x08] -> LEGAL (Base + Displacement). Because BP is used, default segment is Stack Segment (SS = 5000h). EA = 0200h + 0008h = 0208h -> Physical = 50000h + 0208h = 50208h.",
+      "Step 3: MOV CX, [BX+BP] -> ILLEGAL. Hardware allows at most ONE base register (BX or BP) inside [ ]; combining two base registers violates 8088 Effective Address (EA) encoding.",
+      "Step 4: MOV AL, [ES:SI] -> LEGAL (Register Indirect with Segment Override). Overrides DS with ES = 7000h. EA = SI = 0040h -> Physical = 70000h + 0040h = 70040h."
+    ],
+    "finalAnswer": "(1) Legal, 20150h; (2) Legal, 50208h (uses SS); (3) Illegal (two base registers); (4) Legal, 70040h (ES override).",
+    "examTip": "Whenever you see BP inside brackets without a segment prefix, immediately switch your segment base from DS to SS!"
+  },
+  {
+    "id": "cs401-s1-04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 4,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Explain the exact difference between MOV byte [num1], 5 and MOV word [num1], 5, why MOV [num1], 5 fails to assemble in Netwide Assembler (NASM), and why MOV [num1], [num2] is also illegal.",
+    "given": "Label num1 points to a memory address in the data area; constant 5 is an immediate operand.",
+    "formulaOrRule": "Every x86 instruction must specify an unambiguous operand width (8-bit byte or 16-bit word) and at most one memory operand.",
+    "steps": [
+      "Step 1 (Size Ambiguity): In MOV [num1], 5, neither [num1] (an untyped memory address in NASM) nor the immediate constant 5 reveals whether 1 byte or 2 bytes should be written, causing an assembly error.",
+      "Step 2 (Byte vs Word Resolution): MOV byte [num1], 5 writes 8-bit 05h at [num1] only; MOV word [num1], 5 treats num1 as a 16-bit word and writes 05h at [num1] and 00h at [num1+1] in Little-Endian order.",
+      "Step 3 (Memory-to-Memory Ban): MOV [num1], [num2] is illegal because general x86 instructions have only one memory address path per instruction; copy via a register instead: MOV AX, [num2]; MOV [num1], AX."
+    ],
+    "finalAnswer": "byte/word resolves immediate-to-memory width (05h vs 0005h); memory-to-memory MOV is banned by 8088 encoding and requires a register intermediary.",
+    "examTip": "Remember that in NASM, labels carry no data type—unlike C variables, dw/db only allocates bytes, so [label] with an immediate always needs byte or word."
+  },
+  {
+    "id": "cs401-s1-05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Intel 8088 Internal Registers & Basic Program Structure",
+    "topicOrder": 5,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Trace the exact contents of AX, AH, AL, and DS through the following 8088 initialization block, and explain the purpose of [org 0x0100] and INT 0x21 with AX = 0x4C00.",
+    "given": "Code: [org 0x0100] / mov ax, 0x2B40 / mov ds, ax / mov ah, 0x09 / mov al, 0xFF / mov ax, 0x4C00 / int 0x21.",
+    "formulaOrRule": "General registers AX–DX split into High (bits 15..8) and Low (bits 7..0) halves; Segment registers load via general registers; .COM code starts after the 256-byte Program Segment Prefix (PSP).",
+    "steps": [
+      "Step 1 ([org 0x0100]): Tells NASM that DOS loads the 256-byte Program Segment Prefix (PSP) at 0000h–00FFh, so label offsets start at 0x0100.",
+      "Step 2 (MOV AX, 0x2B40; MOV DS, AX): Sets AX = 2B40h (AH = 2Bh, AL = 40h) and legally initializes Data Segment DS = 2B40h via AX.",
+      "Step 3 (MOV AH, 0x09; MOV AL, 0xFF): First replaces high byte AH -> AX = 0940h; then replaces low byte AL -> AX = 09FFh.",
+      "Step 4 (MOV AX, 0x4C00; INT 0x21): Sets AH = 4Ch (DOS terminate program service) and AL = 00h (return code 0) and invokes DOS interrupt 21h to exit cleanly."
+    ],
+    "finalAnswer": "After step 2: DS=2B40h; after step 3: AX=09FFh (AH=09h, AL=FFh); step 4 exits cleanly via DOS INT 21h AH=4Ch.",
+    "examTip": "In .COM programs, forgetting [org 0x0100] shifts every label offset by 256 bytes, causing MOV AX, [num1] to read the wrong memory location."
+  },
+  {
+    "id": "cs401-s1-06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "8088 Addressing Modes, Effective Address Rules & Size Directives",
+    "topicOrder": 6,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a short Netwide Assembler (NASM) .COM fragment that sums a 4-word array \"arr: dw 10, 20, 30, 40\" into AX using Register Indirect addressing ([BX]), and explain why MOV [sum], AX is needed instead of adding directly into memory each step.",
+    "given": "Array arr of four 16-bit words (8 bytes total) and destination word \"sum: dw 0\".",
+    "formulaOrRule": "16-bit array elements advance pointer BX by 2 bytes per element; register accumulation minimizes memory bus cycles.",
+    "steps": [
+      "Step 1 (Setup): [org 0x0100] / jmp start / arr: dw 10, 20, 30, 40 / sum: dw 0.",
+      "Step 2 (Initialize): start: mov bx, arr (loads offset of arr) / xor ax, ax (accumulator = 0) / mov cx, 4 (element count).",
+      "Step 3 (Loop Body): add_loop: add ax, [bx] (reads 16-bit word via DS:BX) / add bx, 2 (advance by 2 bytes per word) / loop add_loop.",
+      "Step 4 (Store & Exit): mov [sum], ax (stores 100 = 0x0064 in Little-Endian) / mov ax, 0x4C00 / int 0x21."
+    ],
+    "finalAnswer": "AX accumulates 10+20+30+40 = 100 (0x0064) and writes it to [sum]; using register AX avoids repeated read-modify-write bus cycles on [sum].",
+    "examTip": "Always advance the index/base pointer by 2 (not 1!) when stepping through a dw (16-bit word) array."
+  },
+  {
+    "id": "cs401-s2-01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Trace the resulting byte in AL and the exact binary values of all six Status Flags (CF, PF, AF, ZF, SF, OF) after executing SUB AL, BL where AL = 0x35 and BL = 0x7A.",
+    "given": "8-bit registers AL = 0x35 (0011_0101b = +53) and BL = 0x7A (0111_1010b = +122).",
+    "formulaOrRule": "SUB performs dst - src in two's complement: CF=1 on unsigned borrow, OF=1 on signed range overflow, AF=1 on nibble borrow (bit 4 to bit 3), PF=1 for even 1-bits in low byte, SF=MSB, ZF=1 if zero.",
+    "steps": [
+      "Step 1 (Subtraction): 0011_0101b (0x35) - 0111_1010b (0x7A) = 1011_1011b (0xBB = 187 unsigned = -69 signed).",
+      "Step 2 (CF and AF): Unsigned 53 < 122 required a borrow out of bit 8 -> Carry Flag (CF) = 1. Lower nibble 5h < Ah required a borrow from bit 4 -> Auxiliary Carry Flag (AF) = 1.",
+      "Step 3 (ZF, SF, PF): Result 0xBB != 0 -> Zero Flag (ZF) = 0. MSB of 1011_1011b is 1 -> Sign Flag (SF) = 1. Count of 1-bits in 1011_1011b is 6 (even) -> Parity Flag (PF) = 1.",
+      "Step 4 (OF): Signed (+53) - (+122) = -69, which fits inside [-128, +127] (two positives subtracted cannot overflow signed 8-bit range) -> Overflow Flag (OF) = 0."
+    ],
+    "finalAnswer": "AL = 0xBB; CF = 1, PF = 1, AF = 1, ZF = 0, SF = 1, OF = 0.",
+    "examTip": "Verify AF independently using just the lower nibbles (5 - 10 requires borrow -> AF=1), and verify PF by counting all 1-bits in the 8-bit result."
+  },
+  {
+    "id": "cs401-s2-02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Compare the effects on Carry Flag (CF) and Overflow Flag (OF) for two 8-bit additions: (a) ADD AL, BL with AL = 0x70, BL = 0x20, and (b) ADD AL, BL with AL = 0xF0, BL = 0x20.",
+    "given": "Case (a): 0x70 (+112) + 0x20 (+32). Case (b): 0xF0 (240 unsigned / -16 signed) + 0x20 (32 unsigned / +32 signed).",
+    "formulaOrRule": "CF monitors unsigned carry out of bit 7; OF monitors signed two's-complement overflow (same-sign inputs yielding opposite-sign output).",
+    "steps": [
+      "Step 1 (Case a): 0x70 + 0x20 = 0x90 (144 unsigned, -112 signed). Fits in unsigned 0..255 so CF = 0; two positive signed inputs (+112 and +32) gave negative 0x90 so OF = 1.",
+      "Step 2 (Case b): 0xF0 + 0x20 = 0x110 -> AL = 0x10 with carry-out 1, so CF = 1 (240 + 32 = 272 > 255).",
+      "Step 3 (Case b signed check): (-16) + (+32) = +16 (0x10), which is exact in signed arithmetic (different-sign inputs can never overflow) -> OF = 0."
+    ],
+    "finalAnswer": "Case (a): AL=0x90, CF=0, OF=1; Case (b): AL=0x10, CF=1, OF=0.",
+    "examTip": "Rule of thumb: adding numbers of OPPOSITE signs can never set OF = 1; adding numbers of the SAME sign sets OF = 1 whenever the result's sign bit flips."
+  },
+  {
+    "id": "cs401-s2-03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 5,
+    "q": "Given AX = 0xFFFE and BX = 0x0002, execute CMP AX, BX and determine whether each of the following jumps is TAKEN or NOT TAKEN, proving your answer from the flags: JA, JB, JG, JL, JE.",
+    "given": "AX = 0xFFFE (65,534 unsigned / -2 signed) and BX = 0x0002 (2 unsigned / +2 signed).",
+    "formulaOrRule": "CMP computes AX - BX without altering AX/BX. Unsigned: JA (CF=0 & ZF=0), JB (CF=1). Signed: JG (ZF=0 & SF=OF), JL (SF!=OF). Equality: JE (ZF=1).",
+    "steps": [
+      "Step 1 (Internal Subtraction): FFFEh - 0002h = FFFCh.",
+      "Step 2 (Flag Evaluation): Unsigned 65534 >= 2 -> CF = 0; FFFCh != 0 -> ZF = 0; MSB is 1 -> SF = 1; signed (-2) - (+2) = -4 fits in 16 bits -> OF = 0.",
+      "Step 3 (Unsigned Jumps): JA requires CF=0 and ZF=0 -> TRUE, TAKEN (65,534 > 2). JB requires CF=1 -> FALSE, NOT TAKEN.",
+      "Step 4 (Signed & Equality Jumps): JG requires ZF=0 and SF=OF, but SF(1) != OF(0) -> NOT TAKEN. JL requires SF != OF -> TRUE, TAKEN (-2 < +2). JE requires ZF=1 -> NOT TAKEN."
+    ],
+    "finalAnswer": "Flags: CF=0, ZF=0, SF=1, OF=0 -> TAKEN: JA, JL; NOT TAKEN: JB, JG, JE.",
+    "examTip": "Never mix up JA/JB (unsigned addresses, array lengths, ASCII) with JG/JL (signed integers)."
+  },
+  {
+    "id": "cs401-s2-04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Compare Short, Near, and Far unconditional jumps in Intel 8088 assembly in terms of instruction size, displacement/address encoding, and segment reachability.",
+    "given": "Three jump encodings of JMP on the 8088: Short, Near, and Far.",
+    "formulaOrRule": "Short and Near are position-relative (IP += signed displacement within CS); Far is absolute (CS:IP replaced directly).",
+    "steps": [
+      "Step 1 (Short Jump): 2 bytes (opcode + signed 8-bit offset), reaching -128 to +127 bytes relative to the next instruction's IP within the current Code Segment (CS). All conditional jumps are Short.",
+      "Step 2 (Near Jump): 3 bytes (opcode + signed 16-bit offset), reaching -32,768 to +32,767 bytes (the full 64 KB window) relative to IP inside the current CS.",
+      "Step 3 (Far Jump): 5 bytes (opcode + 16-bit absolute offset + 16-bit absolute segment), not position-relative—loads both CS and IP directly to jump anywhere in 1 MB RAM."
+    ],
+    "finalAnswer": "Short = 2B relative (+-127B); Near = 3B relative (+-32KB in CS); Far = 5B absolute (updates both CS and IP).",
+    "examTip": "Remember that relative jump offsets are always measured from the IP of the instruction IMMEDIATELY FOLLOWING the jump, not from the jump instruction's own start offset."
+  },
+  {
+    "id": "cs401-s2-05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
+    "topicOrder": 5,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a Netwide Assembler (NASM) assembly loop implementing one outer/inner pass of Bubble Sort on an array \"data: dw 60, 20, 45, 10\" (4 signed words) in ascending order, and highlight which conditional jump prevents unnecessary swaps.",
+    "given": "4 signed 16-bit words at label data; ascending sort.",
+    "formulaOrRule": "Compare adjacent words [data+bx] and [data+bx+2]; skip swap with JLE (signed Jump if Less or Equal) and preserve FLAGS across LOOP.",
+    "steps": [
+      "Step 1 (Outer Pass Setup): mov cx, 3 (N-1 = 3 comparisons per pass) / xor bx, bx (index offset = 0).",
+      "Step 2 (Compare Adjacent Elements): inner: mov ax, [data + bx] / cmp ax, [data + bx + 2] / jle noswap (already in signed ascending order).",
+      "Step 3 (Swap Routine): mov dx, [data + bx + 2] / mov [data + bx + 2], ax / mov [data + bx], dx.",
+      "Step 4 (Advance & Loop): noswap: add bx, 2 / loop inner (decrements CX without altering FLAGS; wrap in outer swap-flag loop for full sort)."
+    ],
+    "finalAnswer": "Uses CMP AX, [data+bx+2] followed by signed JLE noswap, swapping via DX when AX > [data+bx+2] and advancing BX by 2 bytes.",
+    "examTip": "Using JBE instead of JLE would sort unsigned values (treating negative numbers like -5 = FFFBh as larger than +10)!"
+  },
+  {
+    "id": "cs401-s2-06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "The 16-Bit FLAGS Register: Status Flags & Control Flags",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Trace why INC CX and LOOP label do NOT break a multi-step Carry Flag (CF) check, whereas ADD CX, 1 does, and state what happens if CX = 0 before LOOP executes.",
+    "given": "Instructions INC CX, LOOP label, and ADD CX, 1 when Carry Flag (CF) = 1 and CX = 0.",
+    "formulaOrRule": "INC/DEC preserve CF; LOOP decrements CX without altering any FLAGS; ADD modifies all six Status Flags.",
+    "steps": [
+      "Step 1 (INC vs ADD): INC CX updates ZF, SF, OF, PF, and AF, but hardware explicitly preserves Carry Flag (CF = 1) so carry chains remain intact. ADD CX, 1 overwrites CF with 0.",
+      "Step 2 (LOOP Flag Safety): LOOP label decrements CX by 1 and checks CX != 0 without modifying ANY bit in the FLAGS register.",
+      "Step 3 (CX = 0 Edge Case): If CX = 0000h when LOOP runs, CX decrements first to FFFFh; since FFFFh != 0, LOOP branches and executes 65,536 iterations unless guarded by JCXZ."
+    ],
+    "finalAnswer": "INC preserves CF and LOOP preserves all FLAGS; ADD overwrites CF; LOOP with initial CX=0 runs 65,536 times.",
+    "examTip": "Always place JCXZ before a LOOP block whenever the iteration count in CX could potentially be zero."
+  },
+  {
+    "id": "cs401-s3-01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 1,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Given a hardware status byte in AL = 0x5A (0101_1010b), write a 4-instruction NASM sequence to: (1) clear bits 0–1, (2) set bit 7, (3) toggle bit 4, and (4) test non-destructively whether bit 3 is 1, showing AL after each step.",
+    "given": "Initial AL = 0x5A (0101_1010b). Targets: clear bits 0–1, set bit 7, toggle bit 4, test bit 3.",
+    "formulaOrRule": "AND with 0 clears bits; OR with 1 sets bits; XOR with 1 toggles bits; TEST inspects bits by updating ZF without altering destination.",
+    "steps": [
+      "Step 1 (Clear bits 0–1): AND AL, 0xFC (1111_1100b) -> 0101_1010b & 1111_1100b = 0101_1000b (0x58), CF=0, OF=0.",
+      "Step 2 (Set bit 7): OR AL, 0x80 (1000_0000b) -> 0101_1000b | 1000_0000b = 1101_1000b (0xD8).",
+      "Step 3 (Toggle bit 4): XOR AL, 0x10 (0001_0000b) -> 1101_1000b ^ 0001_0000b = 1100_1000b (0xC8).",
+      "Step 4 (Test bit 3): TEST AL, 0x08 (0000_1000b) -> 1100_1000b & 0000_1000b = 0000_1000b != 0 -> sets ZF = 0 (meaning bit 3 is 1) while AL remains 0xC8."
+    ],
+    "finalAnswer": "Sequence: AND AL, 0xFC -> OR AL, 0x80 -> XOR AL, 0x10 -> TEST AL, 0x08; final AL = 0xC8 and ZF = 0.",
+    "examTip": "Remember TEST AL, mask sets Zero Flag (ZF) = 1 when the tested bit is ZERO (use JZ if bit=0, JNZ if bit=1)."
+  },
+  {
+    "id": "cs401-s3-02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Starting with AL = 0xC6 (1100_0110b = -58 signed / 198 unsigned) and CF = 1, trace AL and Carry Flag (CF) independently from that initial state for: (a) SHR AL, 1, (b) SAR AL, 1, (c) ROR AL, 1, and (d) RCR AL, 1.",
+    "given": "Initial state before each operation: AL = 1100_0110b (0xC6), CF = 1.",
+    "formulaOrRule": "SHR inserts 0 at MSB; SAR replicates sign bit at MSB; ROR wraps bit 0 to bit 7 and CF; RCR rotates 9 bits through CF (old CF -> bit 7, bit 0 -> CF).",
+    "steps": [
+      "Step 1 (SHR AL, 1): Shifts right, inserting 0 at bit 7 and pushing bit 0 (0) into CF -> AL = 0110_0011b (0x63 = +99, unsigned 198/2), CF = 0.",
+      "Step 2 (SAR AL, 1): Shifts right, replicating MSB (1) into bit 7 and pushing bit 0 (0) into CF -> AL = 1110_0011b (0xE3 = -29, signed -58/2), CF = 0.",
+      "Step 3 (ROR AL, 1): Rotates 8 bits right: bit 0 (0) wraps into bit 7 and copies into CF -> AL = 0110_0011b (0x63), CF = 0.",
+      "Step 4 (RCR AL, 1): Rotates 9 bits [AL, CF] right: old CF (1) enters bit 7, and old bit 0 (0) moves to CF -> AL = 1110_0011b (0xE3), CF = 0."
+    ],
+    "finalAnswer": "(a) SHR: 0x63, CF=0; (b) SAR: 0xE3, CF=0; (c) ROR: 0x63, CF=0; (d) RCR: 0xE3, CF=0.",
+    "examTip": "Always verify SAR vs SHR on negative numbers: SAR preserves the sign bit (keeping -58/2 = -29), whereas SHR turns negative numbers positive."
+  },
+  {
+    "id": "cs401-s3-03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 3,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a Netwide Assembler (NASM) 8-bit Shift-and-Add multiplication routine that multiplies unsigned AL (multiplicand = 13) by BL (multiplier = 5) into DX without using MUL, and trace all 4 iterations for a 4-bit multiplier.",
+    "given": "AL = 13 (0x0D), BL = 5 (0101b, 4 active bits), AX zero-extended from AL after transferring multiplicand to temp SI = 0x000D, Accumulator DX = 0.",
+    "formulaOrRule": "Shift multiplier right into CF; if CF = 1, add shifted multiplicand to result; shift multiplicand left by 1 each bit position.",
+    "steps": [
+      "Step 1 (Setup): xor ah, ah / mov si, ax (16-bit shifted multiplicand = 13) / xor dx, dx (product = 0) / mov cx, 4 (4 multiplier bits).",
+      "Step 2 (Iter 1, BL bit 0 = 1): shr bl, 1 (BL = 02h, CF = 1) -> add dx, si -> DX = 0 + 13 = 13; shl si, 1 -> SI = 26.",
+      "Step 3 (Iter 2, BL bit 1 = 0): shr bl, 1 (BL = 01h, CF = 0) -> skip add; shl si, 1 -> SI = 52; (Iter 3, bit 2 = 1): shr bl, 1 -> CF = 1 -> add dx, si -> DX = 13 + 52 = 65; shl si, 1 -> SI = 104.",
+      "Step 4 (Iter 4, BL bit 3 = 0): shr bl, 1 (BL = 00h, CF = 0) -> skip add; loop ends with final 16-bit product DX = 65 (0x0041)."
+    ],
+    "finalAnswer": "DX = 65 decimal (0x0041), verified identically to 13 * 5 after all 4 bit-test iterations without using MUL.",
+    "examTip": "Keep the shifted multiplicand in a 16-bit register (SI or AX) and zero-extend AL before looping so left-shifts into bit 8+ never overflow out of 8 bits."
+  },
+  {
+    "id": "cs401-s3-04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 4,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a Netwide Assembler (NASM) routine to compute a 32-bit shift-left by 1 bit AND a 32-bit addition on two double-word values stored in memory (numA: dd 0x0003B400, numB: dd 0x00027C00), explaining why Add with Carry (ADC) and RCL are mandatory.",
+    "given": "Two 32-bit little-endian numbers numA and numB in Data Segment (DS).",
+    "formulaOrRule": "32-bit addition uses ADD on low word [addr] + ADC on high word [addr+2]; 32-bit shift left uses SHL on low word + RCL on high word.",
+    "steps": [
+      "Step 1 (Load 32-bit numA into DX:AX): mov ax, [numA] (low word B400h) / mov dx, [numA+2] (high word 0003h).",
+      "Step 2 (32-bit Add with ADC): add ax, [numB] (B400h + 7C00h = 13000h -> AX = 3000h, CF = 1) / adc dx, [numB+2] (0003h + 0002h + CF(1) = 0006h -> DX:AX = 0006_3000h).",
+      "Step 3 (32-bit Shift Left by 1): shl ax, 1 (3000h << 1 = 6000h, bit 15 = 0 -> CF = 0) / rcl dx, 1 (0006h rotated left through CF -> DX = 000Ch -> DX:AX = 000C_6000h).",
+      "Step 4 (Why Mandatory): Plain ADD on DX would lose the carry from B400h+7C00h, and plain SHL on DX would insert 0 instead of bit 15 carried out of AX."
+    ],
+    "finalAnswer": "Sum DX:AX = 00063000h; after 32-bit SHL/RCL, DX:AX = 000C6000h.",
+    "examTip": "Remember Little-Endian word layout: for \"dd val\", [val] is ALWAYS the low 16 bits and [val+2] is ALWAYS the high 16 bits."
+  },
+  {
+    "id": "cs401-s3-05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Extended Precision Arithmetic, Shift-Add Multiplication & MUL/DIV",
+    "topicOrder": 5,
+    "questionType": "numerical",
+    "marks": 3,
+    "q": "Trace the exact register outputs (and any CPU trap) for: (a) MUL CX where AX = 0x1000 and CX = 0x0020, (b) DIV BL where AX = 0x0325 and BL = 0x02, and (c) DIV BX where DX = 0x0001, AX = 0x0000, BX = 0x0003.",
+    "given": "Three hardware MUL/DIV cases on the Intel 8088.",
+    "formulaOrRule": "MUL r16 -> DX:AX (sets CF=OF=1 if DX!=0); DIV r8 -> AX/r8 gives AL(Q), AH(R); DIV r16 -> DX:AX/r16 gives AX(Q), DX(R); quotient overflow triggers INT 0.",
+    "steps": [
+      "Step 1 (Case a - MUL CX): 1000h * 0020h = 0002_0000h -> DX = 0002h, AX = 0000h. Because upper word DX != 0, Carry Flag (CF) = 1 and Overflow Flag (OF) = 1.",
+      "Step 2 (Case b - DIV BL): AX = 0325h (805 decimal), BL = 02h (2 decimal). Quotient = 402 decimal, which exceeds 8-bit AL maximum (255)! CPU raises Divide Overflow (INT 0).",
+      "Step 3 (Case c - DIV BX): Dividend DX:AX = 0001_0000h (65,536 decimal), Divisor BX = 3. 65,536 / 3 = 21,845 (5555h) remainder 1 -> AX = 5555h (quotient), DX = 0001h (remainder)."
+    ],
+    "finalAnswer": "(a) DX=0002h, AX=0000h, CF=OF=1; (b) Divide Overflow INT 0; (c) AX=5555h, DX=0001h.",
+    "examTip": "Always check whether an 8-bit DIV quotient exceeds 255 (or 16-bit quotient exceeds 65,535)—that is the #1 Divide Overflow exam trap."
+  },
+  {
+    "id": "cs401-s3-06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 6,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Explain how to convert an ASCII digit character ('0'..'9', codes 0x30..0x39) in AL to its numeric integer (0..9) and back, and how to test if an integer in AX is odd or even without altering AX.",
+    "given": "ASCII digits 0x30..0x39; register AX containing an arbitrary integer.",
+    "formulaOrRule": "ASCII digits have upper nibble 3h; AND 0x0F strips 30h, OR 0x30 restores it; TEST AX, 1 checks bit 0 non-destructively.",
+    "steps": [
+      "Step 1 (ASCII to Integer): Execute AND AL, 0x0F (masks out upper nibble 3h), turning '7' (0x37) into numeric 0x07.",
+      "Step 2 (Integer to ASCII): Execute OR AL, 0x30 (or ADD AL, 0x30), turning numeric 0x07 back into '7' (0x37).",
+      "Step 3 (Odd/Even Check): Execute TEST AX, 0x0001. If AX is even (bit 0 = 0), ZF = 1 (branch via JZ is_even); if odd (bit 0 = 1), ZF = 0 (JNZ is_odd), while AX stays unchanged."
+    ],
+    "finalAnswer": "AND AL, 0x0F converts ASCII digit to binary; OR AL, 0x30 converts back; TEST AX, 1 tests parity via ZF without modifying AX.",
+    "examTip": "Using TEST AX, 1 is cleaner and faster than dividing by 2 or copying AX to check even/odd."
+  },
+  {
+    "id": "cs401-s4-01",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Given SS = 2000h, SP = 0100h, AX = 0x1A2B, and BX = 0x3C4D, trace SP and the exact bytes written in stack memory during: (1) PUSH AX, (2) PUSH BX, (3) Near CALL helper at CS:0150h (next instruction at CS:0153h), and (4) RET inside helper.",
+    "given": "SS = 2000h, SP = 0100h, AX = 1A2Bh, BX = 3C4Dh; return IP after CALL = 0153h.",
+    "formulaOrRule": "8088 stack is Last-In First-Out (LIFO) and grows downward: PUSH does SP -= 2 then writes Little-Endian word at SS:SP; POP/RET reads SS:SP then does SP += 2.",
+    "steps": [
+      "Step 1 (PUSH AX): SP becomes 0100h - 2 = 00FEh. Writes 1A2Bh at 200FEh: [200FEh] = 2Bh (LSB), [200FFh] = 1Ah (MSB).",
+      "Step 2 (PUSH BX): SP becomes 00FEh - 2 = 00FCh. Writes 3C4Dh at 200FCh: [200FCh] = 4Dh, [200FDh] = 3Ch.",
+      "Step 3 (Near CALL helper): Pushes return IP = 0153h -> SP becomes 00FAh; [200FAh] = 53h, [200FBh] = 01h; IP jumps to helper.",
+      "Step 4 (RET): Pops word at SS:00FAh into IP (restoring IP = 0153h) and increments SP by 2 back to 00FCh (where BX remains until popped)."
+    ],
+    "finalAnswer": "After PUSH BX: SP=00FCh; after CALL: SP=00FAh ([200FAh]=53h, [200FBh]=01h); after RET: IP=0153h, SP=00FCh.",
+    "examTip": "Every PUSH decrements SP BEFORE writing, so SP always points directly to the most recently pushed top word."
+  },
+  {
+    "id": "cs401-s4-02",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 2,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write a complete Netwide Assembler (NASM) subroutine \"add_with_local\" using a Base Pointer (BP) stack frame that accepts two 16-bit parameters on the stack (Pascal convention: left-to-right push, callee cleanup), allocates one 16-bit local variable, saves BX, returns the sum in AX, and diagram the stack frame offsets.",
+    "given": "Caller pushes arg1 then arg2 and calls Near subroutine add_with_local.",
+    "formulaOrRule": "Prologue: PUSH BP; MOV BP, SP; SUB SP, 2; PUSH BX. Offsets: [BP+6]=arg1, [BP+4]=arg2, [BP+2]=return IP, [BP]=old BP, [BP-2]=local. Cleanup: RET 4.",
+    "steps": [
+      "Step 1 (Prologue & Local): add_with_local: push bp / mov bp, sp / sub sp, 2 / push bx.",
+      "Step 2 (Frame Offsets): [BP+6] = arg1 (first pushed), [BP+4] = arg2 (second pushed), [BP+2] = Near return IP, [BP] = saved old BP, [BP-2] = 16-bit local variable, [BP-4] = saved BX.",
+      "Step 3 (Compute via BP): mov ax, [bp+6] / add ax, [bp+4] / mov [bp-2], ax / mov ax, [bp-2].",
+      "Step 4 (Epilogue & Pascal Cleanup): pop bx / mov sp, bp (frees locals) / pop bp / ret 4 (pops IP and adds 4 bytes to SP to discard arg1 and arg2)."
+    ],
+    "finalAnswer": "Subroutine uses [BP+6] and [BP+4] for args, [BP-2] for local temp, MOV SP, BP + POP BP to restore frame, and RET 4 for callee cleanup.",
+    "examTip": "Always restore SP with MOV SP, BP before POP BP whenever you allocated locals via SUB SP, n—otherwise POP BP reads the local variable instead of old BP!"
+  },
+  {
+    "id": "cs401-s4-03",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Architecture (SS:SP), Subroutines & BP-Anchored Stack Frames",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "marks": 3,
+    "q": "Contrast the C and Pascal parameter-passing conventions on the 8088 stack, explaining why C allows variable-argument functions (like printf) while Pascal produces slightly smaller machine code.",
+    "given": "C calling convention vs Pascal calling convention on stack-passed arguments.",
+    "formulaOrRule": "C: right-to-left push + caller cleanup (ADD SP, n). Pascal: left-to-right push + callee cleanup (RET n).",
+    "steps": [
+      "Step 1 (Push Order): C pushes parameters from right to left so the first (format/count) argument sits closest to the top at [BP+4]. Pascal pushes parameters from left to right.",
+      "Step 2 (Stack Cleanup): In C, the caller cleans the stack after CALL returns (ADD SP, n), because only the caller knows how many arguments it pushed in variadic calls like printf.",
+      "Step 3 (Code Size): In Pascal, the fixed-argument callee cleans the stack once inside the subroutine via RET n, avoiding repeated ADD SP, n instructions at every call site."
+    ],
+    "finalAnswer": "C pushes right-to-left with caller cleanup (supports variadic functions); Pascal pushes left-to-right with callee RET n cleanup (smaller call-site code).",
+    "examTip": "Because C pushes right-to-left, parameter #1 is always at the fixed offset [BP+4] regardless of how many extra arguments follow."
+  },
+  {
+    "id": "cs401-s4-04",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 4,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "Explain the layout of the real-mode Interrupt Vector Table (IVT), calculate the exact physical IVT bytes for INT 16h and INT 21h, and list the 6-step hardware execution sequence of INT n versus IRET.",
+    "given": "Real-mode 8088 Interrupt Vector Table (IVT) at 0000:0000–0000:03FF; vectors INT 16h and INT 21h.",
+    "formulaOrRule": "IVT[n] occupies 4 bytes at physical address n * 4: [n*4, n*4+1] = IP (Offset), [n*4+2, n*4+3] = CS (Segment).",
+    "steps": [
+      "Step 1 (IVT Size & Layout): The Interrupt Vector Table (IVT) spans 1,024 bytes (1 KB) at 0000:0000–0000:03FF, holding 256 4-byte far pointers (Offset first, Segment second).",
+      "Step 2 (Vector Addresses): For INT 16h: 16h * 4 = 58h -> IP at 00058h–00059h, CS at 0005Ah–0005Bh. For INT 21h: 21h * 4 = 84h -> IP at 00084h–00085h, CS at 00086h–00087h.",
+      "Step 3 (INT n Sequence): CPU pushes FLAGS (1), clears IF = 0 and TF = 0 (2), pushes CS (3), pushes next IP (4), loads IP from [0000:n*4] and CS from [0000:n*4+2] (5), and runs the Interrupt Service Routine (ISR) (6).",
+      "Step 4 (IRET Sequence): IRET pops IP, pops CS, and pops FLAGS in reverse order, restoring the caller's original IF and TF states."
+    ],
+    "finalAnswer": "INT 16h at 00058h–0005Bh; INT 21h at 00084h–00087h; INT pushes FLAGS/CS/IP and clears IF/TF, while IRET pops IP/CS/FLAGS.",
+    "examTip": "Do not confuse IVT order (Offset at n*4, Segment at n*4+2) with stack push order (FLAGS first, then CS, then IP)."
+  },
+  {
+    "id": "cs401-s4-05",
+    "term": "final",
+    "phase": 4,
+    "topic": "Software Interrupts (INT n), Interrupt Vector Table (IVT) & Debug Interrupts",
+    "topicOrder": 5,
+    "questionType": "code",
+    "marks": 3,
+    "q": "Explain how a debugger implements Single-Step execution using INT 1 (Trap Flag TF) and Breakpoints using INT 3 (0xCC), showing the exact instruction inside INT 1's ISR to turn single-stepping off.",
+    "given": "Trap Flag (TF) = bit 8 of FLAGS (mask 0x0100); INT 1 Interrupt Service Routine (ISR) starts with PUSH BP; MOV BP, SP.",
+    "formulaOrRule": "INT 1 fires after every instruction while TF=1; INT 3 uses 1-byte opcode 0xCC; FLAGS sits at [BP+6] on the interrupt stack frame.",
+    "steps": [
+      "Step 1 (INT 3 Breakpoint): INT 3 has a unique 1-byte opcode (0xCC), allowing a debugger to overwrite the first byte of ANY target instruction safely while saving the original byte.",
+      "Step 2 (INT 1 Single-Step Entry): Setting Trap Flag (TF = bit 8 = 1) makes the CPU fire INT 1 automatically after each instruction; INT 1 entry clears TF so the debugger itself is not single-stepped.",
+      "Step 3 (Disabling TF on Stack): Inside INT 1 after PUSH BP; MOV BP, SP, stack holds [BP]=old BP, [BP+2]=IP, [BP+4]=CS, [BP+6]=saved FLAGS. Executing \"AND word [BP+6], 0xFEFF\" clears TF before POP BP and IRET (or OR with 0x0100 to keep stepping)."
+    ],
+    "finalAnswer": "INT 3 uses 1-byte 0xCC to patch any opcode; INT 1 clears TF on entry and modifies caller FLAGS at [BP+6] (AND 0xFEFF clears TF, OR 0x0100 sets TF).",
+    "examTip": "Remember why FLAGS is at [BP+6] inside an ISR (not [BP+4]): INT pushed FLAGS, then CS, then IP, and prologue pushed BP."
+  },
+  {
+    "id": "cs401-s4-06",
+    "term": "final",
+    "phase": 4,
+    "topic": "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR) Programs",
+    "topicOrder": 6,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write the complete NASM steps for a Terminate and Stay Resident (TSR) program that safely hooks keyboard hardware interrupt INT 9 (IRQ 1), chains to the original Interrupt Service Routine (ISR), and stays resident for 1,280 bytes.",
+    "given": "Target vector INT 9 (IVT offset 9 * 4 = 0x0024); resident program size = 1,280 bytes (0x0500 bytes).",
+    "formulaOrRule": "Save oldisr dd 0; wrap IVT writes in CLI/STI; access TSR data via CS: override; chain with JMP FAR [cs:oldisr]; stay resident via INT 21h AH=31h (DX paragraphs).",
+    "steps": [
+      "Step 1 (Save Old Vector): xor ax, ax / mov es, ax / mov ax, [es:9*4] / mov [oldisr], ax / mov ax, [es:9*4+2] / mov [oldisr+2], ax.",
+      "Step 2 (Atomic Hook): cli / mov word [es:9*4], kb_isr / mov [es:9*4+2], cs / sti (prevents torn pointer between IP and CS writes).",
+      "Step 3 (ISR & Chaining): kb_isr: push ax / in al, 0x60 (read scan code) / ... (handle using [cs:flag]) / pop ax / jmp far [cs:oldisr] (original ISR executes EOI and IRET).",
+      "Step 4 (TSR Residency): 1,280 bytes / 16 = 80 (0x0050) paragraphs -> mov dx, 0x0050 (or (end_tsr - start + 0x100 + 15) >> 4) / mov ax, 0x3100 / int 0x21."
+    ],
+    "finalAnswer": "Atomic CLI/STI IVT patching at 0000:0024h, [cs:oldisr] tail JMP chaining, and INT 21h AH=31h with DX = 80 (0x0050) paragraphs.",
+    "examTip": "Never forget [cs:...] inside a TSR ISR—when an external program is interrupted, DS points to that program's data segment, not your TSR's!"
+  },
+  {
+    "id": "cs401-s5-01",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 1,
+    "questionType": "numerical",
+    "marks": 5,
+    "q": "In 80x25 Video Graphics Array (VGA) color text mode (ES = 0xB800): (a) compute the byte offset and 20-bit physical address for row 14, column 25, (b) construct the 8-bit attribute byte for blinking bright-cyan foreground on blue background, and (c) give the single 16-bit word moved to [ES:DI] to display 'V' (ASCII 0x56) with that attribute.",
+    "given": "Row = 14 (0-indexed), Column = 25 (0-indexed), ASCII 'V' = 0x56, Blink=1, Bg=Blue, Intensity=1, Fg=Cyan (Green+Blue).",
+    "formulaOrRule": "Offset = (row * 80 + col) * 2; Attribute byte = [Bit7 Blink | Bits6-4 Bg RGB | Bit3 Intensity | Bits2-0 Fg RGB]; Word = (Attr << 8) | ASCII.",
+    "steps": [
+      "Step 1 (Offset Calculation): cell = 14 * 80 + 25 = 1,120 + 25 = 1,145. Byte offset = 1,145 * 2 = 2,290 decimal = 0x08F2.",
+      "Step 2 (20-bit Physical Address): (0xB800 << 4) + 0x08F2 = 0xB8000 + 0x08F2 = 0xB88F2.",
+      "Step 3 (Attribute Byte Encoding): Blink = 1 (bit 7); Background Blue = 001b (bits 6..4: R=0, G=0, B=1); Intensity = 1 (bit 3); Foreground Cyan (Green+Blue) = 011b (bits 2..0: R=0, G=1, B=1) -> binary 1001_1011b = 0x9B.",
+      "Step 4 (16-bit Word): Combine attribute in high byte (9Bh) and ASCII 'V' in low byte (56h) -> MOV word [ES:0x08F2], 0x9B56."
+    ],
+    "finalAnswer": "Offset = 2,290 (0x08F2), Physical = 0xB88F2, Attribute = 0x9B, Instruction = MOV word [ES:0x08F2], 0x9B56.",
+    "examTip": "Remember RGB bit order is Red=bit 2 (or 6), Green=bit 1 (or 5), Blue=bit 0 (or 4)—Blue is the lowest bit of each 3-bit color nibble."
+  },
+  {
+    "id": "cs401-s5-02",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 2,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Write two Netwide Assembler (NASM) string-instruction routines: (a) computing the length of a null-terminated string pointed to by ES:DI using SCASB, and (b) scrolling the 80x25 VGA text screen up by 1 line using MOVSW and STOSW.",
+    "given": "Part (a): null-terminated string at ES:DI. Part (b): 80x25 VGA buffer at 0xB800:0000 (1 row = 80 words = 160 bytes, 24 rows = 1,920 words).",
+    "formulaOrRule": "CLD sets DF=0 (auto-increment); REPNE SCASB decrements CX until AL=[ES:DI] sets ZF=1; REP MOVSW copies CX words from DS:SI to ES:DI.",
+    "steps": [
+      "Step 1 (String Length with SCASB): cld / mov cx, 0xFFFF / xor al, al (search for null 0x00) / push di / repne scasb.",
+      "Step 2 (Compute Length): On match, DI points 1 byte past the null terminator (or CX = 0xFFFF - (len + 1)). Sub DI, saved_DI then dec DI (or mov ax, 0xFFFE; sub ax, cx) yields exact string length.",
+      "Step 3 (Scroll Up 1 Line with MOVSW): mov ax, 0xB800 / mov ds, ax / mov es, ax / mov si, 160 (row 1) / xor di, di (row 0) / mov cx, 1920 (24*80 words) / cld / rep movsw.",
+      "Step 4 (Blank Bottom Row with STOSW): After MOVSW, DI sits at row 24 (offset 3,840). Execute mov ax, 0x0720 / mov cx, 80 / rep stosw to clear the last row."
+    ],
+    "finalAnswer": "Length via CLD + AL=0 + CX=0xFFFF + REPNE SCASB; Scroll via DS:SI=B800:160, ES:DI=B800:0, CX=1920, REP MOVSW, then 80 spaces via REP STOSW.",
+    "examTip": "When scrolling DOWN (copying row 23 -> 24 downward), you MUST use STD (DF=1) starting from the bottom so overlapping rows do not overwrite source data!"
+  },
+  {
+    "id": "cs401-s5-03",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 3,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Explain how the Intel 8259 Programmable Interrupt Controller (PIC) prioritizes hardware Interrupt Requests (IRQs), what ports 0x20 and 0x21 control, and what happens if a hardware ISR forgets to send End of Interrupt (EOI).",
+    "given": "Intel 8259 PIC wired to IRQ 0..IRQ 7 and CPU INTR pin.",
+    "formulaOrRule": "Port 0x20 = Control/Command (write 0x20 for EOI); Port 0x21 = Interrupt Mask Register (bit=1 disables that IRQ); IRQ 0 has highest priority.",
+    "steps": [
+      "Step 1 (Priority & Multiplexing): The 8259 Programmable Interrupt Controller (PIC) accepts 8 hardware Interrupt Request (IRQ) inputs (IRQ 0 highest priority timer down to IRQ 7 lowest priority parallel port) and drives 1 output line to the CPU.",
+      "Step 2 (Ports 0x20 & 0x21): Port 0x21 is the Interrupt Mask Register (IMR)—setting bit k masks IRQ k. Port 0x20 is the control port receiving End of Interrupt (EOI = 0x20) via MOV AL, 0x20; OUT 0x20, AL.",
+      "Step 3 (Missing EOI Failure): Without EOI before IRET, the PIC keeps that IRQ's In-Service bit set indefinitely, blocking that IRQ and all lower-priority IRQs from ever firing again."
+    ],
+    "finalAnswer": "8259 PIC prioritizes 8 IRQs onto 1 CPU line; port 0x21 masks IRQs, port 0x20 receives EOI (0x20); omitting EOI freezes equal/lower hardware interrupts.",
+    "examTip": "Always send OUT 0x20, AL (with AL=0x20) in any custom hardware ISR that handles an IRQ directly instead of chaining to the BIOS handler."
+  },
+  {
+    "id": "cs401-s5-04",
+    "term": "final",
+    "phase": 5,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 4,
+    "questionType": "analysis",
+    "marks": 3,
+    "q": "Contrast BIOS services (INT 10h video, INT 13h disk, INT 14h serial) against DOS services (INT 21h), giving specific function codes (AH values) and return registers for reading a disk sector, writing a graphics pixel, and reading a character with echo.",
+    "given": "BIOS interrupts INT 10h, INT 13h, INT 14h vs DOS interrupt INT 21h.",
+    "formulaOrRule": "BIOS exposes raw hardware (pixels, raw CHS sectors, serial line status); DOS exposes logical streams, buffered input, and file handles.",
+    "steps": [
+      "Step 1 (Video - INT 10h): AH = 00h sets video mode (e.g., AL = 0Dh for 320x200 graphics); AH = 0Ch writes a graphics pixel at (CX, DX) in color AL; text vs graphics maps ASCII vs dots.",
+      "Step 2 (Disk - INT 13h vs INT 21h): BIOS INT 13h sees raw storage (AH = 02h Read Sectors, AH = 03h Write Sectors, AH = 42h Extended Read; CF = error, AH = code). DOS INT 21h sees logical files (AH = 3Ch Create/Truncate File, AH = 4Bh Load/Execute Program).",
+      "Step 3 (Character & Serial): DOS INT 21h AH = 01h reads a char with echo into AL (AH = 0Ah puts actual count in byte 2 of buffer); BIOS INT 14h serial read returns line status in AH and received character in AL."
+    ],
+    "finalAnswer": "BIOS provides raw hardware access (INT 10h AH=0Ch pixel, INT 13h AH=02h/03h/42h sectors, INT 14h AH/AL serial); DOS INT 21h provides logical files/console (AH=01h, 0Ah, 3Ch, 4Bh).",
+    "examTip": "Remember that BIOS disk services signal errors via Carry Flag (CF = 1) with an error code in AH, whereas DOS file handles return in AX."
+  },
+  {
+    "id": "cs401-s5-05",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 5,
+    "questionType": "code",
+    "marks": 5,
+    "q": "Design the Process Control Block (PCB) structure and trace the exact IRQ 0 (Timer) preemptive multitasking context switch between two threads, noting how Programmable Interval Timer (PIT) port 0x40 adjusts multitasking speed.",
+    "given": "Two active threads registered dynamically in a circular PCB linked list; hardware timer IRQ 0.",
+    "formulaOrRule": "PCB stores full thread context (AX..DI, DS, ES, SS, SP, next pointer); IRQ 0 ISR saves current thread, rotates current = pcb[current].next, sends EOI, restores next thread.",
+    "steps": [
+      "Step 1 (PCB Layout & Dynamic Registration): Each Process Control Block (PCB) stores saved registers, SS, SP, and a next-PCB link. Dynamic thread registration (e.g., via INT 0x80) initializes the thread's private stack with initial CS, IP, and FLAGS (IF=1) and links it into the scheduler list.",
+      "Step 2 (Save Outgoing Thread): When IRQ 0 fires, CPU pushes Thread A's FLAGS, CS, IP. The timer ISR pushes AX..DI, DS, ES onto Thread A's stack and saves SS:SP into pcb[current].ss and pcb[current].sp.",
+      "Step 3 (Switch & Send EOI): Scheduler advances current = pcb[current].next (Thread B), loads SS = pcb[current].ss and SP = pcb[current].sp, and sends End of Interrupt (EOI): MOV AL, 0x20; OUT 0x20, AL.",
+      "Step 4 (Resume & PIT Speed): Pop ES, DS, DI..AX from Thread B's stack and execute IRET (popping Thread B's IP, CS, FLAGS). Reprogramming Programmable Interval Timer (PIT) port 0x40 (e.g., divisor 1100 for ~1 ms ticks instead of 55 ms) makes switching feel smoother."
+    ],
+    "finalAnswer": "IRQ 0 ISR saves Thread A's registers and SS:SP in its PCB, switches to Thread B's PCB, sends EOI (0x20 to 0x20), pops Thread B's registers, and executes IRET.",
+    "examTip": "New thread stacks must be pre-seeded with FLAGS (IF=1!), CS, IP, and dummy general registers so the very first context-switch POP + IRET launches the thread cleanly."
+  },
+  {
+    "id": "cs401-s5-06",
+    "term": "final",
+    "phase": 5,
+    "topic": "8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode & Processor Comparison",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "marks": 5,
+    "q": "Explain how the x86 processor switches into 32-bit Protected Mode (4 GB memory), how a Segment Selector and Segment Descriptor work with the Global Descriptor Table (GDT) and Interrupt Descriptor Table (IDT), and summarize how Motorola 68K and Sun SPARC differ from x86.",
+    "given": "32-bit Protected Mode transition via CR0; GDT/IDT tables; Motorola 68K and Sun SPARC architectures.",
+    "formulaOrRule": "Set bit 0 (PE) of CR0 after LGDT; Selector bit 2 (TI=0 GDT, TI=1 LDT) indexes 8-byte Descriptor; IDTR points to IDT.",
+    "steps": [
+      "Step 1 (Switching to 32-bit Protected Mode): Build a Global Descriptor Table (GDT) defining 32-bit code/data descriptors (4 GB reach), load its base/limit into GDTR via LGDT, and set bit 0 (Protection Enable, PE) of Control Register 0 (CR0) followed by a far jump.",
+      "Step 2 (Selector vs Descriptor & IDT): In Protected Mode, segment registers hold 16-bit Selectors: Table Indicator (TI = 0 for GDT, 1 for LDT) and Index select an 8-byte Segment Descriptor containing the actual 32-bit base address, limit, and privilege level. Interrupts move from IVT to the Interrupt Descriptor Table (IDT), pointed to by IDTR.",
+      "Step 3 (Graphics & C Linking): High-resolution Protected Mode graphics use VESA VBE 2.0 (16-bit 5:6:5 RGB linear frame buffers), while NASM links with C using GLOBAL (export) and EXTERN (import).",
+      "Step 4 (68K & SPARC Comparison): Unlike segmented 16-bit 8088, Motorola 68K provides 16 32-bit registers (D0–D7, A0–A7) and a flat 32-bit Program Counter (PC); Sun SPARC is a Reduced Instruction Set Computer (RISC) load/store CPU with fixed-length opcodes and overlapping register windows."
+    ],
+    "finalAnswer": "CR0 bit 0 enables Protected Mode (4 GB); Selectors (TI=0 for GDT) look up base/limit Descriptors and IDTR locates IDT; 68K uses 16 32-bit regs + 32-bit PC while SPARC uses RISC load/store.",
+    "examTip": "Remember: in Protected Mode, you NEVER multiply a selector by 16—the hardware uses the Descriptor's 32-bit base address instead."
+  }
+]

@@ -1,0 +1,2127 @@
+[
+  {
+    "id": "cs610-p1-q01",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Framing & Byte Stuffing",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why do Data Link protocols apply Byte Stuffing before transmitting variable-length binary frames?",
+    "o": [
+      "To prevent data bytes matching frame delimiter flags like SOH or EOT from prematurely ending the frame",
+      "To encrypt payload data with a secret key",
+      "To convert coaxial analog signals into fiber light pulses",
+      "To compress trailing zeros"
+    ],
+    "a": 0,
+    "e": "Byte Stuffing inserts an Escape (ESC) prefix before payload occurrences of control characters so the receiver treats them as literal data."
+  },
+  {
+    "id": "cs610-p1-q02",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Framing & Byte Stuffing",
+    "topicOrder": 2,
+    "questionType": "numerical",
+    "q": "Suppose control characters are SOH, EOT, and ESC. What stuffed payload is transmitted for the raw sequence [A] [ESC] [EOT] [B]?",
+    "o": [
+      "[A] [SOH EOT] [B]",
+      "[ESC] [A] [ESC] [EOT] [B]",
+      "[SOH] [A] [ESC] [EOT] [B] [EOT]",
+      "[SOH] [A] [ESC ESC] [ESC EOT] [B] [EOT]"
+    ],
+    "a": 3,
+    "e": "Every literal ESC and EOT inside the data payload must be preceded by an Escape (ESC) byte, bracketed by outer Start of Header (SOH) and End of Transmission (EOT)."
+  },
+  {
+    "id": "cs610-p1-q03",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Framing & Byte Stuffing",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "In Bit-Oriented Framing (such as HDLC), what bit sequence acts as the special frame delimiter flag, and when is a 0 bit stuffed?",
+    "o": [
+      "Flag 10101010; pad frames to 100 bytes",
+      "Flag 11111111; stuff a 1 after every eight bits",
+      "Flag 01111110; stuff a 0 after five consecutive 1 bits in the payload",
+      "Flag 00000000; invert odd bytes"
+    ],
+    "a": 2,
+    "e": "High-Level Data Link Control uses 01111110 (six 1s); stuffing a 0 after five consecutive 1s ensures user data never mimics the closing flag."
+  },
+  {
+    "id": "cs610-p1-q04",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which single-bit error-detection method FAILS whenever two bits inside the same codeword flip simultaneously?",
+    "o": [
+      "Cyclic Redundancy Check (CRC-32)",
+      "Single Even Parity Check",
+      "Hamming Single-Error Correcting Code",
+      "Bipolar Violation Check"
+    ],
+    "a": 1,
+    "e": "Two bit flips keep the total count of 1-bits even, leaving a Single Even Parity check unable to detect the double corruption."
+  },
+  {
+    "id": "cs610-p1-q05",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which arithmetic operation implements both addition and subtraction in modulo-2 polynomial Cyclic Redundancy Check (CRC) division?",
+    "o": [
+      "Bitwise XOR without carries or borrows",
+      "Floating-point multiplication",
+      "Modular division with base-10 rounding",
+      "Two’s complement subtraction with borrows"
+    ],
+    "a": 0,
+    "e": "Cyclic Redundancy Check (CRC) performs polynomial arithmetic modulo-2, where adding or subtracting bits is simply a carry-free bitwise XOR."
+  },
+  {
+    "id": "cs610-p1-q06",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "When computing a Cyclic Redundancy Check (CRC) using the 4-bit generator polynomial G = 1011, how many zero bits are initially appended to data word M?",
+    "o": [
+      "8 zeros",
+      "4 zeros",
+      "2 zeros",
+      "3 zeros"
+    ],
+    "a": 3,
+    "e": "An (r+1)-bit generator has degree r (here 4 - 1 = 3), so the sender appends r = 3 zero bits before modulo-2 division."
+  },
+  {
+    "id": "cs610-p1-q07",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "What is the Cyclic Redundancy Check (CRC) remainder when data M = 1101 is divided modulo-2 by generator G = 1011 (padded dividend = 1101000)?",
+    "o": [
+      "100",
+      "011",
+      "001",
+      "110"
+    ],
+    "a": 2,
+    "e": "Padded dividend 1101000 divided modulo-2 (XOR without borrows) by 1011 yields intermediate differences 0110 -> 0111 -> 0101 -> final 3-bit remainder 001."
+  },
+  {
+    "id": "cs610-p1-q08",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "How does hardware compute Cyclic Redundancy Check (CRC) codes rapidly at multi-gigabit Ethernet line rates?",
+    "o": [
+      "Analog low-pass filters",
+      "Linear Feedback Shift Registers (LFSR) built from flip-flops and XOR gates",
+      "Manual decimal tables",
+      "Software double-precision division loops"
+    ],
+    "a": 1,
+    "e": "Linear Feedback Shift Registers (LFSR) execute modulo-2 polynomial division bit-by-bit in single clock cycles using simple XOR feedback taps."
+  },
+  {
+    "id": "cs610-p1-q09",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Why does the standard Internet Checksum operate in 16-bit one’s-complement arithmetic instead of CRC?",
+    "o": [
+      "Software routers and CPUs execute 16-bit word additions much faster in software than bit-level CRC",
+      "UDP forbids bitwise additions",
+      "16-bit checksums catch 100% of burst errors",
+      "CRC cannot work above Layer 1"
+    ],
+    "a": 0,
+    "e": "Checksums execute quickly inside general-purpose CPU software stacks for IPv4/UDP/TCP, whereas hardware Ethernet NICs execute strong CRC-32."
+  },
+  {
+    "id": "cs610-p1-q10",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Error Detection & CRC",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Inside an Ethernet frame, where does the 4-byte Cyclic Redundancy Check (CRC-32) Frame Check Sequence (FCS) sit?",
+    "o": [
+      "Immediately before the Preamble",
+      "Between Source and Destination MAC addresses",
+      "Inside the EtherType header",
+      "At the very end (trailer) of the frame"
+    ],
+    "a": 3,
+    "e": "Placing the Frame Check Sequence (FCS) in the trailer lets NICs compute the CRC on the fly as bytes stream out without buffering entire frames first."
+  },
+  {
+    "id": "cs610-p1-q11",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What does Collision Detection mean in Carrier Sense Multiple Access with Collision Detection (CSMA/CD)?",
+    "o": [
+      "Asking a central master switch for a token every millisecond",
+      "Deleting collided switches permanently",
+      "Monitoring the wire while transmitting so a station aborts immediately if signal collision corrupts its frame",
+      "Encrypting colliding packets so hackers cannot read them"
+    ],
+    "a": 2,
+    "e": "In Carrier Sense Multiple Access with Collision Detection (CSMA/CD), transmitters listen during transmission, emit a Jam signal on clash, and back off."
+  },
+  {
+    "id": "cs610-p1-q12",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 12,
+    "questionType": "numerical",
+    "q": "After a station experiences its 3rd consecutive collision (k = 3) under CSMA/CD Binary Exponential Backoff, from what integer set are random slot waits selected?",
+    "o": [
+      "{0..15}",
+      "{0, 1, 2, 3, 4, 5, 6, 7}",
+      "{0, 1, 2}",
+      "{1, 2, 3, 4, 5, 6, 7, 8}"
+    ],
+    "a": 1,
+    "e": "Binary Exponential Backoff picks uniformly from {0, 1, ..., 2^k - 1}; for k = 3, 2^3 - 1 = 7, giving slots {0..7}."
+  },
+  {
+    "id": "cs610-p1-q13",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why is Carrier Sense Multiple Access with Collision Detection (CSMA/CD) NOT used over full-duplex switched twisted-pair Ethernet links?",
+    "o": [
+      "Dedicated transmit and receive wire pairs eliminate contention and collisions completely",
+      "Twisted pair uses fiber-only signaling",
+      "Switches convert frames into ATM cells",
+      "Twisted pair caps speed at 1 Mbps"
+    ],
+    "a": 0,
+    "e": "Each full-duplex port has separate Tx/Rx channels directly to the switch buffer, so simultaneous two-way frames never collide."
+  },
+  {
+    "id": "cs610-p1-q14",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "If maximum one-way propagation delay across a 10 Mbps coaxial Ethernet LAN is 25.6 microseconds, what minimum frame size (in bytes) guarantees collision detection?",
+    "o": [
+      "128 bytes",
+      "512 bytes",
+      "32 bytes",
+      "64 bytes"
+    ],
+    "a": 3,
+    "e": "Min bits = Bandwidth × 2 × Propagation Delay = 10^7 bps × 51.2e-6 s = 512 bits = 64 bytes."
+  },
+  {
+    "id": "cs610-p1-q15",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & CSMA/CD",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Which 8-byte physical synchronization pattern precedes the Destination MAC address in IEEE 802.3 Ethernet?",
+    "o": [
+      "8-byte IPv4 Header",
+      "4-byte Preamble + 4-byte FCS",
+      "7-byte Preamble (alternating 10101010) + 1-byte Start Frame Delimiter (SFD = 10101011)",
+      "8-byte VLAN Tag"
+    ],
+    "a": 2,
+    "e": "The 7-byte Preamble locks receiver clock timing, and the final \"11\" in the 1-byte Start Frame Delimiter (SFD) signals frame start."
+  },
+  {
+    "id": "cs610-p1-q16",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "How many bits long is an IEEE 802.3 Media Access Control (MAC) address, and how is it formatted?",
+    "o": [
+      "32 bits written as 4 decimal octets",
+      "48 bits (6 bytes) usually displayed as 6 colon/dash-separated hexadecimal pairs",
+      "64 bits in binary only",
+      "128 bits written with ::"
+    ],
+    "a": 1,
+    "e": "Every Ethernet Network Interface Card (NIC) burns a 48-bit (6-byte) hardware Media Access Control (MAC) address."
+  },
+  {
+    "id": "cs610-p1-q17",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What are the two 24-bit halves inside a globally unique 48-bit Media Access Control (MAC) address?",
+    "o": [
+      "Organizationally Unique Identifier (OUI) vendor prefix + Vendor-assigned NIC Serial",
+      "Source Port + Destination Port",
+      "VPI + VCI",
+      "Subnet Mask + Host ID"
+    ],
+    "a": 0,
+    "e": "The IEEE assigns the upper 24-bit Organizationally Unique Identifier (OUI) to each vendor, who assigns unique lower 24-bit serial numbers."
+  },
+  {
+    "id": "cs610-p1-q18",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Which 48-bit MAC address represents the Layer-2 Local Area Network (LAN) Broadcast address delivered to every NIC on the segment?",
+    "o": [
+      "255.255.255.255",
+      "00:00:00:00:00:00",
+      "12:34:56:78:9A:BC",
+      "FF:FF:FF:FF:FF:FF"
+    ],
+    "a": 3,
+    "e": "All 48 bits set to 1 (FF:FF:FF:FF:FF:FF) tells every switch and NIC on the broadcast domain to accept and inspect the frame."
+  },
+  {
+    "id": "cs610-p1-q19",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "In an Ethernet frame, which EtherType hexadecimal value identifies an IPv4 packet versus an ARP message?",
+    "o": [
+      "0x86DD for IPv4; 0x0800 for ARP",
+      "0x0001 for both",
+      "0x0800 for IPv4; 0x0806 for ARP",
+      "0xFFFF for IPv4"
+    ],
+    "a": 2,
+    "e": "EtherType 0x0800 indicates IPv4 payload, 0x0806 indicates Address Resolution Protocol (ARP), and 0x86DD indicates IPv6."
+  },
+  {
+    "id": "cs610-p1-q20",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Ethernet & MAC Addressing",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Under IEEE 802.3 Ethernet, what is the standard Maximum Transmission Unit (MTU) payload limit inside a regular untagged frame?",
+    "o": [
+      "512 bytes",
+      "1,500 bytes",
+      "65,535 bytes",
+      "64 bytes"
+    ],
+    "a": 1,
+    "e": "Standard Ethernet caps payload at 1,500 bytes (1,518 bytes total including 14-byte header + 4-byte FCS)."
+  },
+  {
+    "id": "cs610-p1-q21",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NIC Hardware & Transmission",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "How does a modern Network Interface Card (NIC) transfer bursts of incoming Ethernet frames into system RAM without burning CPU cycles per byte?",
+    "o": [
+      "Direct Memory Access (DMA) descriptors pushing whole frames to memory before asserting a CPU interrupt",
+      "Writing frames to magnetic tape first",
+      "Manual keyboard interrupts",
+      "Slow serial polling every millisecond"
+    ],
+    "a": 0,
+    "e": "Direct Memory Access (DMA) lets the Network Interface Card (NIC) write received frames straight into pre-allocated RAM ring buffers."
+  },
+  {
+    "id": "cs610-p1-q22",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NIC Hardware & Transmission",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which NIC receiver mode is used by network packet analyzers like Wireshark to capture every frame crossing a segment?",
+    "o": [
+      "Sleep mode",
+      "Half-duplex loopback mode",
+      "CRC bypass mode",
+      "Promiscuous mode (accepts frames regardless of Destination MAC)"
+    ],
+    "a": 3,
+    "e": "Normally a NIC discards unicast frames not addressed to its own MAC; promiscuous mode passes all frames upward for capture."
+  },
+  {
+    "id": "cs610-p1-q23",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NIC Hardware & Transmission",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why do twisted-pair Ethernet cables (Cat5e/Cat6) twist opposing copper wire pairs together?",
+    "o": [
+      "To convert copper wires into optical fibers",
+      "To carry high-voltage AC mains power",
+      "To cancel electromagnetic interference and crosstalk across adjacent pairs",
+      "To reduce physical cable length"
+    ],
+    "a": 2,
+    "e": "Twisting pairs ensures both wires experience equal external noise, which differential receivers subtract cleanly."
+  },
+  {
+    "id": "cs610-p1-q24",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "NIC Hardware & Transmission",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Compared to Category 6 unshielded twisted-pair copper cabling, why do backbone links deploy fiber-optic cables?",
+    "o": [
+      "Fiber connectors require zero precision",
+      "Fiber resists electromagnetic interference completely, offers massive multi-Gbps bandwidth, and runs kilometers without repeaters",
+      "Fiber carries DC power easily",
+      "Copper is immune to attenuation"
+    ],
+    "a": 1,
+    "e": "Optical fiber guides modulated light pulses free from electrical crosstalk and handles dramatically higher distance-bandwidth products."
+  },
+  {
+    "id": "cs610-p1-q25",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Framing & Byte Stuffing",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In Manchester physical encoding used on classic 10BASE-T Ethernet, how is clock synchronization guaranteed continuously?",
+    "o": [
+      "Every single bit cell has a mid-bit voltage transition (high-to-low or low-to-high)",
+      "A separate dedicated clock wire carries ticks",
+      "Long runs of zeros remain flat zero volts",
+      "Only start bits transition"
+    ],
+    "a": 0,
+    "e": "Self-clocking Manchester coding guarantees a voltage edge in the middle of every bit interval, preventing clock drift."
+  },
+  {
+    "id": "cs610-p2-q01",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Repeaters, Bridges & Switching",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "At which layer do Repeaters and classic Ethernet Hubs operate, and how do they affect collision domains?",
+    "o": [
+      "Layer 3 (Network); they strip MAC headers",
+      "Layer 4 (Transport); they balance TCP flows",
+      "Layer 2 (Data Link); each port gets a separate collision domain",
+      "Layer 1 (Physical); they merge all connected ports into ONE shared collision domain"
+    ],
+    "a": 3,
+    "e": "Repeaters and Hubs simply amplify raw Layer-1 electrical/optical signals out every port blindly, extending one shared collision domain."
+  },
+  {
+    "id": "cs610-p2-q02",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Repeaters, Bridges & Switching",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "How does a Transparent Bridge or Layer-2 Ethernet Switch initially build its MAC forwarding table?",
+    "o": [
+      "Reading Destination IP addresses",
+      "Static manual typing by users only",
+      "Reading the Source MAC address and incoming port of every arriving frame (backward learning)",
+      "Querying DNS root servers"
+    ],
+    "a": 2,
+    "e": "Learning bridges inspect the Source MAC of incoming frames to map where senders reside, aging out stale entries over time."
+  },
+  {
+    "id": "cs610-p2-q03",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Repeaters, Bridges & Switching",
+    "topicOrder": 3,
+    "questionType": "scenario",
+    "q": "What action does a Layer-2 Switch take when a frame arrives whose Destination MAC is NOT yet in its MAC table?",
+    "o": [
+      "Drops the frame silently",
+      "Floods the frame out ALL ports EXCEPT the incoming port",
+      "Returns an ICMP Unreachable message",
+      "Sends an ARP Request itself"
+    ],
+    "a": 1,
+    "e": "Unknown unicast frames (like broadcast frames) are flooded out every port except the source port so the target can hear and reply."
+  },
+  {
+    "id": "cs610-p2-q04",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Spanning Tree Protocol (STP)",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why do physically redundant switch loops cause severe network meltdown without the Spanning Tree Protocol (STP)?",
+    "o": [
+      "Ethernet frames have no Time-To-Live (TTL) hop limit, causing broadcasts to duplicate endlessly around loops",
+      "Switches automatically turn into Wi-Fi routers",
+      "TCP shuts down every loop in 1 microsecond",
+      "MAC addresses exceed 64 bytes"
+    ],
+    "a": 0,
+    "e": "Without an IP-like Time-To-Live (TTL) counter, Layer-2 broadcast frames circulate forever around loops, saturating CPU and bandwidth."
+  },
+  {
+    "id": "cs610-p2-q05",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Spanning Tree Protocol (STP)",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "During Spanning Tree Protocol (STP) Root Bridge election, which switch wins?",
+    "o": [
+      "The newest switch booted last",
+      "The switch with the highest MAC address",
+      "The switch with the most Ethernet ports",
+      "The switch advertising the LOWEST Bridge ID (Priority + MAC tie-breaker)"
+    ],
+    "a": 3,
+    "e": "Bridges compare Bridge Protocol Data Units (BPDUs); the lowest 8-byte Bridge ID (default Priority 32768 + smallest MAC) wins Root Bridge."
+  },
+  {
+    "id": "cs610-p2-q06",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Spanning Tree Protocol (STP)",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "What happens if an active forwarding link fails in an STP-managed switched topology?",
+    "o": [
+      "The entire campus permanently stays offline",
+      "All VLAN tags are stripped",
+      "Blocked redundant ports transition back to Forwarding automatically to restore reachability",
+      "Routers disable Ethernet frames"
+    ],
+    "a": 2,
+    "e": "Blocked ports keep monitoring BPDUs; when hello updates cease on a failed path, STP recalculates and opens the backup port."
+  },
+  {
+    "id": "cs610-p2-q07",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Virtual LANs (VLANs)",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "How many total distinct collision domains and broadcast domains exist on an 8-port Layer-2 Switch with NO VLANs configured?",
+    "o": [
+      "8 collision domains, 8 broadcast domains",
+      "8 collision domains, 1 broadcast domain",
+      "1 collision domain, 8 broadcast domains",
+      "1 collision domain, 1 broadcast domain"
+    ],
+    "a": 1,
+    "e": "Each switch port isolates its own collision domain (8 total), while all ports still share 1 common broadcast domain until segmented by VLANs or a router."
+  },
+  {
+    "id": "cs610-p2-q08",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Virtual LANs (VLANs)",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "Which standard inserts a 4-byte tag carrying a 12-bit VLAN Identifier into Ethernet frames crossing switch Trunk links?",
+    "o": [
+      "IEEE 802.1Q",
+      "RFC 1918",
+      "IEEE 802.11",
+      "IEEE 802.3u"
+    ],
+    "a": 0,
+    "e": "IEEE 802.1Q adds a 4-byte tag inside the Ethernet header so one Trunk cable carries multiple logically isolated Virtual Local Area Networks (VLANs)."
+  },
+  {
+    "id": "cs610-p2-q09",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Virtual LANs (VLANs)",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Can two hosts attached to the same physical switch but placed in VLAN 10 and VLAN 20 communicate directly without a router or Layer-3 switch?",
+    "o": [
+      "Yes, using ARP broadcasts",
+      "Yes, if they share the same password",
+      "Yes, whenever STP is disabled",
+      "No, because different VLANs are separate Layer-2 broadcast domains requiring Layer-3 routing"
+    ],
+    "a": 3,
+    "e": "Traffic crossing between separate broadcast domains (distinct IP subnets/VLANs) must pass through a Layer-3 router."
+  },
+  {
+    "id": "cs610-p2-q10",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Switching Hardware & Latency",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "Contrast Store-and-Forward switching with Cut-Through switching:",
+    "o": [
+      "Store-and-Forward cannot read MAC addresses",
+      "Both wait 1 full second per frame",
+      "Store-and-Forward validates trailing CRC before forwarding; Cut-Through forwards immediately after reading Destination MAC (faster but may forward bad frames)",
+      "Cut-Through drops all frames over 100 bytes"
+    ],
+    "a": 2,
+    "e": "Store-and-Forward buffers the whole frame to verify CRC accuracy, eliminating junk propagation at slightly higher latency than Cut-Through."
+  },
+  {
+    "id": "cs610-p2-q11",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "Which underlying graph algorithm powers Distance-Vector routing protocols such as classic RIP?",
+    "o": [
+      "Spanning Tree election",
+      "Distributed Bellman-Ford equation",
+      "Dijkstra’s Shortest Path First algorithm",
+      "RSA public-key factoring"
+    ],
+    "a": 1,
+    "e": "Distance-Vector routing computes shortest paths iteratively using the Bellman-Ford equation based strictly on neighbor cost vectors."
+  },
+  {
+    "id": "cs610-p2-q12",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In Link-State routing, what do routers flood across the network via Link-State Advertisements (LSAs)?",
+    "o": [
+      "The status and cost of their own directly attached neighbor links only",
+      "Complete routing tables targeting final destinations",
+      "Raw application passwords",
+      "Ethernet MAC learning tables"
+    ],
+    "a": 0,
+    "e": "Each Link-State router floods compact Link-State Advertisements (LSAs) describing its immediate link costs so all routers assemble an identical global topology graph."
+  },
+  {
+    "id": "cs610-p2-q13",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Which flaw affects Distance-Vector routing when a link goes down and neighboring routers bounce inflated hop estimates back and forth?",
+    "o": [
+      "Bufferbloat",
+      "Split-brain multicast",
+      "ARP poisoning",
+      "Count-to-Infinity routing loop"
+    ],
+    "a": 3,
+    "e": "Count-to-Infinity occurs because neighbors trust old indirect paths through each other; techniques like Split Horizon prevent advertising routes back onto the interface they arrived on."
+  },
+  {
+    "id": "cs610-p2-q14",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 14,
+    "questionType": "conceptual",
+    "q": "How does Split Horizon mitigate Distance-Vector routing loops?",
+    "o": [
+      "It drops all packets with odd TTL",
+      "It splits packets evenly across two ISPs",
+      "A router never advertises a route back out the same interface from which it learned that route",
+      "It restricts Ethernet to half duplex"
+    ],
+    "a": 2,
+    "e": "Preventing a neighbor from echoing back your own stale path blocks two-node bounce loops during topology failure."
+  },
+  {
+    "id": "cs610-p2-q15",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Routing Algorithms",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "In a router forwarding table, why must the router maintain a Default Route (0.0.0.0/0)?",
+    "o": [
+      "To delete packets arriving on port 80",
+      "To forward traffic matching no specific longer prefix toward an upstream gateway",
+      "To speed up Ethernet CRC calculations",
+      "To replace MAC addresses on LAN switches"
+    ],
+    "a": 1,
+    "e": "Edge routers lack full tables for every remote LAN; a Default Route matches any prefix via Longest Prefix Match fallback."
+  },
+  {
+    "id": "cs610-p2-q16",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 16,
+    "questionType": "numerical",
+    "q": "What is the exact fixed size and internal structure of an Asynchronous Transfer Mode (ATM) cell?",
+    "o": [
+      "53 bytes = 5-byte header + 48-byte payload",
+      "128 bytes = 20 header + 108 payload",
+      "1,500 bytes = 20 header + 1,480 payload",
+      "64 bytes = 16 header + 48 payload"
+    ],
+    "a": 0,
+    "e": "Asynchronous Transfer Mode (ATM) uses fixed 53-byte cells (5-byte VPI/VCI header + 48-byte payload) as a compromise between low-latency voice and data efficiency."
+  },
+  {
+    "id": "cs610-p2-q17",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 17,
+    "questionType": "numerical",
+    "q": "What percentage of raw link capacity in Asynchronous Transfer Mode (ATM) carries actual 48-byte user payload vs 5-byte cell header overhead?",
+    "o": [
+      "75.0% payload",
+      "50.0% payload",
+      "99.9% payload",
+      "90.57% payload (~9.43% cell tax overhead)"
+    ],
+    "a": 3,
+    "e": "Payload efficiency = 48 / 53 = 90.57%, meaning 5 / 53 = 9.43% goes toward fixed cell headers."
+  },
+  {
+    "id": "cs610-p2-q18",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Why does Asynchronous Transfer Mode (ATM) enforce fixed 53-byte short cells instead of large variable 1,500-byte packets?",
+    "o": [
+      "Large packets cannot travel over fiber optic glass",
+      "ATM lacks virtual circuits",
+      "Fixed tiny cells allow deterministic hardware switching and minimal queueing jitter for real-time voice and video",
+      "48 bytes equals 4 IPv6 addresses"
+    ],
+    "a": 2,
+    "e": "Short fixed cells prevent an interactive voice packet from waiting long behind a huge data frame on shared WAN trunks."
+  },
+  {
+    "id": "cs610-p2-q19",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Which two numerical identifiers inside every 5-byte ATM cell header change hop-by-hop as cells traverse ATM switches?",
+    "o": [
+      "TCP Sequence and ACK",
+      "Virtual Path Identifier (VPI) and Virtual Channel Identifier (VCI)",
+      "EtherType and VLAN Tag",
+      "Source IP and Destination IP"
+    ],
+    "a": 1,
+    "e": "ATM switches consult local Virtual Path Identifier (VPI) and Virtual Channel Identifier (VCI) label tables to forward cells without global destination lookup."
+  },
+  {
+    "id": "cs610-p2-q20",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "ATM & WAN Technologies",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Which ATM sublayer splits variable-length upper-layer IP packets into 48-byte cell chunks at the sender and reassembles them at the receiver?",
+    "o": [
+      "Segmentation and Reassembly (SAR) inside the ATM Adaptation Layer",
+      "CSMA/CD Controller",
+      "ARP Sublayer",
+      "Spanning Tree Sublayer"
+    ],
+    "a": 0,
+    "e": "The Segmentation and Reassembly (SAR) sublayer handles slicing packets into 48-byte ATM payloads and reconstructing them on exit."
+  },
+  {
+    "id": "cs610-p2-q21",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Network Service & Performance",
+    "topicOrder": 21,
+    "questionType": "numerical",
+    "q": "How long is the Transmission Delay (L/R) to push a 2,000-byte packet onto a 10 Mbps Ethernet link?",
+    "o": [
+      "0.2 ms",
+      "16 ms",
+      "200 ms",
+      "1.6 ms"
+    ],
+    "a": 3,
+    "e": "Convert bytes to bits: L = 2,000 × 8 = 16,000 bits. Transmission Delay = 16,000 / 10,000,000 = 0.0016 s = 1.6 ms."
+  },
+  {
+    "id": "cs610-p2-q22",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Network Service & Performance",
+    "topicOrder": 22,
+    "questionType": "numerical",
+    "q": "If signal propagation speed is 2.0 × 10^8 m/s across a 1,000 km WAN link, what is the one-way Propagation Delay (d/s)?",
+    "o": [
+      "50 ms",
+      "200 ms",
+      "5.0 ms",
+      "0.5 ms"
+    ],
+    "a": 2,
+    "e": "d = 1,000 km = 1,000,000 m. Propagation Delay = 1,000,000 / 200,000,000 = 0.005 s = 5.0 ms."
+  },
+  {
+    "id": "cs610-p2-q23",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Network Service & Performance",
+    "topicOrder": 23,
+    "questionType": "numerical",
+    "q": "Calculate the Bandwidth-Delay Product (in bits) for a 50 Mbps fiber path with Round-Trip Time (RTT) = 40 ms:",
+    "o": [
+      "50,000 bits",
+      "2,000,000 bits (2 Mbits)",
+      "2,000 bits",
+      "200,000 bits"
+    ],
+    "a": 1,
+    "e": "Bandwidth-Delay Product = 50,000,000 bps × 0.040 s = 2,000,000 bits (250,000 bytes in flight continuously)."
+  },
+  {
+    "id": "cs610-p2-q24",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Network Service & Performance",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Compare Connection-Oriented versus Connectionless WAN/Network service models:",
+    "o": [
+      "Connection-oriented sets up path state (e.g., ATM VC) before sending; Connectionless routes each datagram independently (e.g., IP)",
+      "Connectionless requires dial-up handshakes first",
+      "Connection-oriented prohibits routing tables",
+      "Only Connectionless supports switches"
+    ],
+    "a": 0,
+    "e": "Connection-oriented networks reserve or label paths upfront (SVC/PVC), while connectionless IP datagrams inspect destination prefixes hop-by-hop."
+  },
+  {
+    "id": "cs610-p2-q25",
+    "term": "midterm",
+    "phase": 2,
+    "topic": "Switching & Bridges",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "What is Jitter in packet-switched WAN networks, and which applications suffer most from high jitter?",
+    "o": [
+      "Total cable attenuation; plain text emails fail",
+      "Number of hops; DNS fails",
+      "Average link speed; bulk file downloads suffer most",
+      "Variation in packet inter-arrival delays; interactive real-time voice and video calls suffer most"
+    ],
+    "a": 3,
+    "e": "High delay variance disrupts live audio/video streams unless playout buffers absorb fluctuations."
+  },
+  {
+    "id": "cs610-p3-q01",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "Why does every IPv4 host carry BOTH a 48-bit MAC address and a 32-bit IP address?",
+    "o": [
+      "Switches require IPv4 addresses to isolate ports",
+      "MAC addresses expire every 30 minutes",
+      "MAC provides flat hardware identification on a local link; IP provides hierarchical network+host routing globally",
+      "IPv4 runs strictly at Layer 1"
+    ],
+    "a": 2,
+    "e": "Hierarchical IP prefixes let Internet routers aggregate millions of destinations into compact prefix entries, while MAC handles local wire delivery."
+  },
+  {
+    "id": "cs610-p3-q02",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Under original Classful IPv4 addressing, what first-octet decimal range belongs to Class B?",
+    "o": [
+      "1 – 126",
+      "128 – 191",
+      "192 – 223",
+      "224 – 239"
+    ],
+    "a": 1,
+    "e": "Class A starts with binary 0 (1–126), Class B starts with 10 (128–191), Class C starts with 110 (192–223), and Class D starts with 1110 (224–239)."
+  },
+  {
+    "id": "cs610-p3-q03",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Which IPv4 address block is strictly reserved for host software Loopback self-testing (never transmitted onto external wires)?",
+    "o": [
+      "127.0.0.0/8 (e.g., 127.0.0.1)",
+      "169.254.0.0/16",
+      "224.0.0.0/4",
+      "10.0.0.0/8"
+    ],
+    "a": 0,
+    "e": "Packets sent to 127.0.0.1 loop internally through the local OS TCP/IP stack without hitting any physical NIC."
+  },
+  {
+    "id": "cs610-p3-q04",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Which set contains ONLY valid RFC 1918 Private IPv4 address blocks?",
+    "o": [
+      "192.168.0.0/24 only",
+      "11.0.0.0/8, 172.32.0.0/16, 192.0.2.0/24",
+      "127.0.0.0/8, 224.0.0.0/4, 8.8.8.0/24",
+      "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+    ],
+    "a": 3,
+    "e": "RFC 1918 defines 10.0.0.0/8, 172.16.0.0–172.31.255.255 (/12), and 192.168.0.0/16 for private organizational LANs."
+  },
+  {
+    "id": "cs610-p3-q05",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Addressing & Classes",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which address range is reserved for IPv4 Class D Multicast groups?",
+    "o": [
+      "128.0.0.0 – 191.255.255.255",
+      "192.0.0.0 – 223.255.255.255",
+      "224.0.0.0 – 239.255.255.255",
+      "240.0.0.0 – 255.255.255.255"
+    ],
+    "a": 2,
+    "e": "Class D (leading bits 1110, first octet 224–239) targets one-to-many multicast subscriber groups."
+  },
+  {
+    "id": "cs610-p3-q06",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 6,
+    "questionType": "numerical",
+    "q": "What dotted-decimal subnet mask corresponds to the Classless Inter-Domain Routing (CIDR) prefix /26?",
+    "o": [
+      "255.255.255.224",
+      "255.255.255.192",
+      "255.255.255.240",
+      "255.255.255.128"
+    ],
+    "a": 1,
+    "e": "/26 leaves 24 network bits plus 2 bits in the 4th octet (128 + 64 = 192), yielding 255.255.255.192."
+  },
+  {
+    "id": "cs610-p3-q07",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 7,
+    "questionType": "numerical",
+    "q": "How many usable host IP addresses are available inside a single /27 IPv4 subnet?",
+    "o": [
+      "30",
+      "62",
+      "14",
+      "32"
+    ],
+    "a": 0,
+    "e": "/27 leaves 32 - 27 = 5 host bits -> 2^5 - 2 = 30 usable hosts (32 total minus Network ID and Broadcast)."
+  },
+  {
+    "id": "cs610-p3-q08",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "For the host IP 192.168.12.77/26, determine its exact Network (Subnet) Address and Broadcast Address:",
+    "o": [
+      "Network .0, Broadcast .63",
+      "Network .64, Broadcast .95",
+      "Network .0, Broadcast .255",
+      "Network .64, Broadcast .127"
+    ],
+    "a": 3,
+    "e": "Block size for /26 (256 - 192) = 64. Subnets step 0, 64, 128... Host 77 falls inside .64–.127 (Network .64, Broadcast .127)."
+  },
+  {
+    "id": "cs610-p3-q09",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 9,
+    "questionType": "numerical",
+    "q": "Why is a /30 prefix (255.255.255.252) standard for point-to-point serial links connecting two routers?",
+    "o": [
+      "It disables subnetting",
+      "It doubles Ethernet speed",
+      "With 2 host bits, 2^2 - 2 = exactly 2 usable host IPs (one per router end) with zero wasted addresses",
+      "It allows 254 routers on one link"
+    ],
+    "a": 2,
+    "e": "A point-to-point link only connects 2 interfaces; /30 provides 4 addresses (Network, Host1, Host2, Broadcast) wasting zero usable IPs."
+  },
+  {
+    "id": "cs610-p3-q10",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 10,
+    "questionType": "numerical",
+    "q": "Given the Class B block 172.16.0.0/16, if an organization borrows 4 bits (/20), how many subnets and usable hosts per subnet result?",
+    "o": [
+      "32 subnets, 2,046 hosts each",
+      "16 subnets, 4,094 hosts each",
+      "8 subnets, 8,190 hosts each",
+      "14 subnets, 4,096 hosts each"
+    ],
+    "a": 1,
+    "e": "4 borrowed bits -> 2^4 = 16 subnets; 32 - 20 = 12 host bits -> 2^12 - 2 = 4,094 usable hosts per subnet."
+  },
+  {
+    "id": "cs610-p3-q11",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Combine (supernet/aggregate) these 4 contiguous /24 prefixes into one exact CIDR summary route: 192.168.8.0/24, .9.0/24, .10.0/24, .11.0/24:",
+    "o": [
+      "192.168.8.0/22",
+      "192.168.8.0/23",
+      "192.168.0.0/16",
+      "192.168.8.0/21"
+    ],
+    "a": 0,
+    "e": "Aggregating 4 contiguous /24 blocks shrinks prefix length by log2(4) = 2 bits: /24 - 2 = /22 (192.168.8.0/22 covers .8..11)."
+  },
+  {
+    "id": "cs610-p3-q12",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "VLSM Design",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "In Variable-Length Subnet Masking (VLSM), in what order MUST you allocate blocks from a parent prefix to prevent overlapping subnets?",
+    "o": [
+      "Smallest requirement first",
+      "Alphabetically by department name",
+      "Randomly",
+      "Largest host requirement FIRST, moving down to the smallest requirement last"
+    ],
+    "a": 3,
+    "e": "Power-of-two binary boundaries align cleanly without fragmentation ONLY when carving largest subnets before smaller ones."
+  },
+  {
+    "id": "cs610-p3-q13",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "VLSM Design",
+    "topicOrder": 13,
+    "questionType": "numerical",
+    "q": "Which tightest CIDR prefix supports a campus Wi-Fi subnet needing at least 550 concurrent student host IPs?",
+    "o": [
+      "/21",
+      "/24",
+      "/22 (1,022 usable hosts)",
+      "/23"
+    ],
+    "a": 2,
+    "e": "/23 gives only 2^9 - 2 = 510 usable hosts (too small for 550); /22 gives 2^10 - 2 = 1,022 usable hosts cleanly."
+  },
+  {
+    "id": "cs610-p3-q14",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "If the 4-bit Internet Header Length (IHL) field inside an IPv4 datagram holds decimal value 7, how many bytes of IPv4 header (including options) are present?",
+    "o": [
+      "7 bytes",
+      "28 bytes",
+      "20 bytes",
+      "56 bytes"
+    ],
+    "a": 1,
+    "e": "Internet Header Length (IHL) measures header length in 32-bit (4-byte) words: 7 × 4 = 28 bytes (20 standard + 8 bytes of options)."
+  },
+  {
+    "id": "cs610-p3-q15",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "What exact operation does EVERY router perform on the 8-bit Time-To-Live (TTL) and 16-bit Header Checksum fields of a forwarded IPv4 packet?",
+    "o": [
+      "Decrements TTL by 1 and recomputes the Header Checksum (dropping if TTL reaches 0)",
+      "Doubles TTL and checks TCP payload checksum",
+      "Resets TTL to 255 at every hop",
+      "Leaves both untouched"
+    ],
+    "a": 0,
+    "e": "Every hop decrements Time-To-Live (TTL) by 1 to kill forwarding loops and updates the header-only checksum accordingly."
+  },
+  {
+    "id": "cs610-p3-q16",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In an IPv4 header, what Protocol field numbers identify ICMP, TCP, and UDP payloads respectively?",
+    "o": [
+      "4 = TCP, 6 = UDP",
+      "6 = ICMP, 17 = TCP, 1 = UDP",
+      "80 = TCP, 53 = UDP, 21 = ICMP",
+      "1 = ICMP, 6 = TCP, 17 = UDP"
+    ],
+    "a": 3,
+    "e": "IPv4 demultiplexes upper transport/control protocols using Protocol = 1 (ICMP), 6 (TCP), 17 (UDP), and 89 (OSPF)."
+  },
+  {
+    "id": "cs610-p3-q17",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When a packet enters a link whose Maximum Transmission Unit (MTU) is smaller than the packet AND its Don’t Fragment (DF) flag is set to 1, what occurs?",
+    "o": [
+      "Router fragments it anyway",
+      "Switch strips the IP header",
+      "Router drops the packet and sends an ICMP Fragmentation Needed message back to the sender",
+      "TTL jumps to 0 silently"
+    ],
+    "a": 2,
+    "e": "Setting Don’t Fragment (DF = 1) instructs routers never to fragment, which enables Path MTU Discovery using ICMP feedback."
+  },
+  {
+    "id": "cs610-p3-q18",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Fragmentation Math",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "In what unit is the 13-bit IPv4 Fragment Offset field expressed, and what constraint does that impose on non-final fragments?",
+    "o": [
+      "16-byte blocks",
+      "8-byte (64-bit) blocks; every fragment except the last must carry payload divisible by 8 bytes",
+      "64-byte Ethernet frames",
+      "Bits; any integer accepted"
+    ],
+    "a": 1,
+    "e": "Because 13 bits must index up to a 65,535-byte packet (65536 / 8 = 8192), Fragment Offset counts 8-byte chunks."
+  },
+  {
+    "id": "cs610-p3-q19",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Fragmentation Math",
+    "topicOrder": 19,
+    "questionType": "numerical",
+    "q": "A 1,400-byte IPv4 datagram (20-byte header + 1,380-byte payload) passes through a link with MTU = 600 bytes. What is the maximum payload each initial fragment may carry?",
+    "o": [
+      "576 bytes (largest multiple of 8 <= 580)",
+      "512 bytes",
+      "600 bytes",
+      "580 bytes"
+    ],
+    "a": 0,
+    "e": "Subtract 20-byte header: 600 - 20 = 580 bytes. Since 580 % 8 = 4, round down to 576 bytes (576 = 72 × 8)."
+  },
+  {
+    "id": "cs610-p3-q20",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Fragmentation Math",
+    "topicOrder": 20,
+    "questionType": "numerical",
+    "q": "Continuing the previous question (MTU data max = 576 B per fragment), what Fragment Offset value appears in Fragment 2?",
+    "o": [
+      "576",
+      "144",
+      "288",
+      "72"
+    ],
+    "a": 3,
+    "e": "Fragment 2 starts at payload byte 576. Fragment Offset = 576 / 8 = 72."
+  },
+  {
+    "id": "cs610-p3-q21",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Fragmentation Math",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "Where in the network are fragmented IPv4 datagrams reassembled into the original packet?",
+    "o": [
+      "At intermediate Layer-2 switches",
+      "Inside DNS servers",
+      "Strictly at the final destination host (using ID + Fragment Offset + MF=0)",
+      "At the very next router with a larger MTU"
+    ],
+    "a": 2,
+    "e": "Reassembling mid-path would slow routers and break asymmetric multi-path routes, so ONLY the final destination reassembles fragments."
+  },
+  {
+    "id": "cs610-p3-q22",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Forwarding & Longest Match",
+    "topicOrder": 22,
+    "questionType": "scenario",
+    "q": "A router table holds 10.20.0.0/16 (Port A), 10.20.12.0/24 (Port B), and 0.0.0.0/0 (Port C). Where does a packet destined for 10.20.12.44 go?",
+    "o": [
+      "Dropped automatically",
+      "Port B (/24 — Longest Prefix Match)",
+      "Port A (/16)",
+      "Port C (Default)"
+    ],
+    "a": 1,
+    "e": "Although all three entries match 10.20.12.44, IP routers always select the most specific Longest Prefix Match (/24 over /16 and /0)."
+  },
+  {
+    "id": "cs610-p3-q23",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "What is the maximum possible value of the 16-bit Total Length field inside an IPv4 datagram?",
+    "o": [
+      "65,535 bytes",
+      "1,500 bytes",
+      "32,767 bytes",
+      "16,777,215 bytes"
+    ],
+    "a": 0,
+    "e": "A 16-bit unsigned integer encodes values from 0 up to 2^16 - 1 = 65,535 bytes (header + payload combined)."
+  },
+  {
+    "id": "cs610-p3-q24",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "CIDR & Subnetting Math",
+    "topicOrder": 24,
+    "questionType": "numerical",
+    "q": "What is the Directed Broadcast address of subnet 10.1.4.0/22?",
+    "o": [
+      "10.1.5.255",
+      "10.255.255.255",
+      "10.1.4.255",
+      "10.1.7.255"
+    ],
+    "a": 3,
+    "e": "/22 has 2 bits in the 3rd octet -> block size 4 (0, 4, 8...). Thus 10.1.4.0/22 spans 10.1.4.0 through 10.1.7.255 (Broadcast = 10.1.7.255)."
+  },
+  {
+    "id": "cs610-p3-q25",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "IPv4 Header & Forwarding",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Why does the IPv4 Header Checksum cover ONLY header fields rather than checking the entire packet payload?",
+    "o": [
+      "IPv4 forbids options",
+      "Routers cannot read payload memory",
+      "Upper layers (TCP/UDP) already compute end-to-end payload checksums, saving intermediate routers from scanning 1,500+ bytes per hop",
+      "Payloads have fixed zero bytes"
+    ],
+    "a": 2,
+    "e": "Keeping the router checksum scoped to the small 20-byte header keeps forwarding throughput fast on high-speed links."
+  },
+  {
+    "id": "cs610-p4-q01",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Address Resolution",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "How are an ARP Request and an ARP Reply transmitted across an Ethernet LAN?",
+    "o": [
+      "Both are global IP broadcasts",
+      "ARP Request = Layer-2 Broadcast (FF:FF:FF:FF:FF:FF); ARP Reply = Layer-2 Unicast directly back to the requester",
+      "ARP Request = Multicast; ARP Reply = Broadcast",
+      "Both ride over TCP port 80"
+    ],
+    "a": 1,
+    "e": "The requester must broadcast to find who owns the target IP, whereas the owner already knows the requester’s MAC and answers cleanly via unicast."
+  },
+  {
+    "id": "cs610-p4-q02",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Address Resolution",
+    "topicOrder": 2,
+    "questionType": "scenario",
+    "q": "Host A (192.168.1.5/24) sends an HTTP packet to external server 8.8.8.8 via Default Gateway 192.168.1.1. Which IP address does Host A query in its local ARP Request?",
+    "o": [
+      "192.168.1.1 (Default Gateway)",
+      "255.255.255.255",
+      "127.0.0.1",
+      "8.8.8.8"
+    ],
+    "a": 0,
+    "e": "Because 8.8.8.8 sits outside Host A’s local /24 subnet, Host A sends an ARP request for its next-hop Default Gateway (192.168.1.1) MAC."
+  },
+  {
+    "id": "cs610-p4-q03",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Address Resolution",
+    "topicOrder": 3,
+    "questionType": "scenario",
+    "q": "As an IP packet travels from Host A across 3 routers to Web Server Z (with NO NAT), what changes at each router hop?",
+    "o": [
+      "Nothing changes in L2 frames",
+      "Source & Destination IP addresses swap at every router; MAC addresses never change",
+      "TCP port numbers increment by 1 each hop",
+      "Source & Destination IP stay fixed end-to-end; Source & Destination MAC rewrite at EVERY router link"
+    ],
+    "a": 3,
+    "e": "IP headers stay end-to-end (Host A -> Server Z) across hops, while Layer-2 Ethernet headers rewrite Source/Destination MAC for each physical link."
+  },
+  {
+    "id": "cs610-p4-q04",
+    "term": "final",
+    "phase": 4,
+    "topic": "ARP Address Resolution",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "What happens to a host’s dynamic ARP cache entries over time if no refresh traffic occurs?",
+    "o": [
+      "They remain permanently until hardware replacement",
+      "They convert into BGP routes",
+      "Dynamic ARP entries age out and expire after a short timeout (typically a few minutes) to handle changed NICs",
+      "They double their IP values"
+    ],
+    "a": 2,
+    "e": "Caching entries temporarily avoids repeating broadcasts on every packet while letting stale MAC mappings clear if hardware swaps."
+  },
+  {
+    "id": "cs610-p4-q05",
+    "term": "final",
+    "phase": 4,
+    "topic": "ICMP Diagnostics & Errors",
+    "topicOrder": 5,
+    "questionType": "conceptual",
+    "q": "Which two Internet Control Message Protocol (ICMP) message types power the classic ping utility?",
+    "o": [
+      "Type 11 Time Exceeded only",
+      "Type 8 Echo Request and Type 0 Echo Reply",
+      "SYN and SYN-ACK",
+      "Type 3 Destination Unreachable and Type 5 Redirect"
+    ],
+    "a": 1,
+    "e": "Ping sends an ICMP Type 8 Echo Request encapsulated in IPv4 (Protocol 1) and measures RTT upon receiving an ICMP Type 0 Echo Reply."
+  },
+  {
+    "id": "cs610-p4-q06",
+    "term": "final",
+    "phase": 4,
+    "topic": "ICMP Diagnostics & Errors",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "How does traceroute uncover the IP address of every intermediate router between sender and destination?",
+    "o": [
+      "Transmits probes with incrementally increasing TTL values (1, 2, 3...) triggering ICMP Type 11 Time Exceeded replies from each hop",
+      "Uses TCP port 0",
+      "Sends ARP broadcasts across the Internet",
+      "Queries DNS Root servers for router tables"
+    ],
+    "a": 0,
+    "e": "Setting TTL = 1 causes router 1 to drop and report ICMP Time Exceeded; TTL = 2 reaches router 2, revealing the hop-by-hop path."
+  },
+  {
+    "id": "cs610-p4-q07",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What is the bit width and standard base header length of Internet Protocol version 6 (IPv6)?",
+    "o": [
+      "64-bit addresses with 24-byte variable header",
+      "128-bit addresses with 20-byte header",
+      "256-bit addresses with 60-byte header",
+      "128-bit addresses with a fixed 40-byte base header"
+    ],
+    "a": 3,
+    "e": "IPv6 expands address space to 128 bits while simplifying router hardware parsing with a fixed 40-byte base header and extension chain."
+  },
+  {
+    "id": "cs610-p4-q08",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 8,
+    "questionType": "numerical",
+    "q": "Select the valid canonical compressed representation of IPv6 address 2001:0db8:0000:0000:0012:0000:0000:0001:",
+    "o": [
+      "2001:db8:0:0:12:0:0:1",
+      "2001:0db8::12::01",
+      "2001:db8::12:0:0:1",
+      "2001:db8::12::1"
+    ],
+    "a": 2,
+    "e": "Leading zeros drop cleanly (0db8 -> db8, 0012 -> 12), and :: may appear ONCE replacing a zero run (2001:db8::12:0:0:1)."
+  },
+  {
+    "id": "cs610-p4-q09",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Which two IPv4 router bottlenecks were completely removed in IPv6 to accelerate high-speed forwarding?",
+    "o": [
+      "QoS Traffic Class",
+      "Per-hop Header Checksum recalculation and intermediate-router Fragmentation",
+      "Source IP and Destination IP",
+      "TTL/Hop Limit counters"
+    ],
+    "a": 1,
+    "e": "L2 CRC + L4 checksums already catch bit corruption, and senders discover Path MTU upfront, eliminating per-hop checksums and router fragmentation."
+  },
+  {
+    "id": "cs610-p4-q10",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "What replaces IPv4 broadcast-based ARP resolution inside IPv6 local networks?",
+    "o": [
+      "Neighbor Discovery Protocol (NDP) built cleanly on multicast ICMPv6",
+      "Static hosts files only",
+      "BGP over port 179",
+      "DHCPv4 Option 43"
+    ],
+    "a": 0,
+    "e": "IPv6 drops broadcast packets completely; Neighbor Discovery Protocol (NDP) uses solicited-node multicast ICMPv6 Neighbor Solicitation and Advertisement."
+  },
+  {
+    "id": "cs610-p4-q11",
+    "term": "final",
+    "phase": 4,
+    "topic": "UDP vs TCP Transport",
+    "topicOrder": 11,
+    "questionType": "conceptual",
+    "q": "What four exact fields make up the minimal 8-byte User Datagram Protocol (UDP) header?",
+    "o": [
+      "Sequence Num, Ack Num, Flags, Window",
+      "VPI, VCI, Payload Type, CRC",
+      "Src IP, Dst IP, TTL, Length",
+      "Source Port (16b), Destination Port (16b), Length (16b), Checksum (16b)"
+    ],
+    "a": 3,
+    "e": "UDP adds just four 16-bit fields (8 bytes total) for application port multiplexing and lightweight integrity checking."
+  },
+  {
+    "id": "cs610-p4-q12",
+    "term": "final",
+    "phase": 4,
+    "topic": "UDP vs TCP Transport",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which exact combination of fields uniquely identifies a single active TCP connection socket on a server?",
+    "o": [
+      "Client Initial Sequence Number only",
+      "Destination Port alone",
+      "The 4-tuple: (Source IP, Source Port, Destination IP, Destination Port)",
+      "Source MAC and Protocol Number"
+    ],
+    "a": 2,
+    "e": "Because thousands of clients connect simultaneously to port 443, the OS demultiplexes sockets using the full 4-tuple."
+  },
+  {
+    "id": "cs610-p4-q13",
+    "term": "final",
+    "phase": 4,
+    "topic": "UDP vs TCP Transport",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why do DNS queries, DHCP leases, and live VoIP audio prefer UDP over TCP?",
+    "o": [
+      "UDP encrypts traffic faster",
+      "They prioritize minimal 1-RTT latency without handshake overhead or head-of-line retransmission stalls",
+      "UDP guarantees zero packet drops",
+      "TCP restricts payloads under 100 bytes"
+    ],
+    "a": 1,
+    "e": "Single request-response protocols (DNS) and real-time streams cannot tolerate handshake delays or waiting on retransmitted stale audio frames."
+  },
+  {
+    "id": "cs610-p4-q14",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Three-Way Handshake",
+    "topicOrder": 14,
+    "questionType": "numerical",
+    "q": "During a TCP Three-Way Handshake, if Client starts with Initial Sequence Number (ISN) = 2,500 and Server chooses ISN = 9,000, what Sequence and ACK numbers appear in Step 2 (SYN+ACK)?",
+    "o": [
+      "Seq = 9,000, Ack = 2,501",
+      "Seq = 9,001, Ack = 2,500",
+      "Seq = 2,501, Ack = 9,000",
+      "Seq = 2,500, Ack = 9,001"
+    ],
+    "a": 0,
+    "e": "Server sends its own Initial Sequence Number (ISN = 9,000) and acknowledges Client SYN (which consumed 1 sequence number) with Ack = 2,501."
+  },
+  {
+    "id": "cs610-p4-q15",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Three-Way Handshake",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why does TCP select pseudo-random Initial Sequence Numbers (ISNs) instead of always starting connections at Sequence = 0?",
+    "o": [
+      "Switches reject Seq=0",
+      "To compress application headers",
+      "TCP cannot count starting from zero",
+      "To stop delayed old segments from an earlier closed connection on the same port pair from corrupting a new session"
+    ],
+    "a": 3,
+    "e": "Randomized Initial Sequence Numbers (ISNs) prevent zombie packets from previous connections or spoofed off-path injection from matching the active window."
+  },
+  {
+    "id": "cs610-p4-q16",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Three-Way Handshake",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "Why does graceful TCP connection termination require four steps (FIN, ACK, FIN, ACK) rather than one shared teardown?",
+    "o": [
+      "Routers drop odd-count FIN packets",
+      "UDP steals the third packet",
+      "TCP is full-duplex, so client->server and server->client streams close independently (half-close support)",
+      "Ports take 4 seconds to unlock"
+    ],
+    "a": 2,
+    "e": "One endpoint can finish transmitting (send FIN) while still receiving remaining response bytes from the peer until the peer sends its own FIN."
+  },
+  {
+    "id": "cs610-p4-q17",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "What problem does TCP Flow Control (rwnd Advertised Window) solve versus Congestion Control (cwnd)?",
+    "o": [
+      "Both adjust Ethernet cable speed",
+      "Flow Control prevents overflowing the destination receiver socket buffer; Congestion Control prevents overloading intermediate network links/routers",
+      "rwnd disables retransmissions",
+      "Flow Control handles MAC addresses; Congestion Control encrypts DNS"
+    ],
+    "a": 1,
+    "e": "A fast server could overwhelm either a slow smartphone buffer (rwnd) or a narrow shared WAN bottleneck (cwnd); TCP honors min(cwnd, rwnd)."
+  },
+  {
+    "id": "cs610-p4-q18",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 18,
+    "questionType": "numerical",
+    "q": "If Sender Congestion Window cwnd = 32 KB and Receiver Advertised Window rwnd = 18 KB, what is the maximum unacknowledged data in flight allowed?",
+    "o": [
+      "18 KB",
+      "14 KB",
+      "50 KB",
+      "32 KB"
+    ],
+    "a": 0,
+    "e": "Effective send limit = min(cwnd, rwnd) = min(32 KB, 18 KB) = 18 KB so the receiver buffer cannot overflow."
+  },
+  {
+    "id": "cs610-p4-q19",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "How does TCP Slow Start probe available network bandwidth at the start of a connection?",
+    "o": [
+      "Increases linearly by 1 byte per hour",
+      "Blasts 100 MB immediately on packet 1",
+      "Disables acknowledgments completely",
+      "Starts cwnd at 1 Maximum Segment Size and DOUBLES cwnd every Round-Trip Time (exponential growth) until hitting threshold or loss"
+    ],
+    "a": 3,
+    "e": "Each valid ACK adds 1 segment during Slow Start, doubling cwnd each RTT smoothly until crossing threshold into linear AIMD growth."
+  },
+  {
+    "id": "cs610-p4-q20",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "Under TCP Reno Fast Retransmit, receiving 3 Duplicate ACKs triggers what action BEFORE the retransmission timer expires?",
+    "o": [
+      "Doubles cwnd immediately",
+      "Switches automatically to UDP",
+      "Immediately retransmits the missing segment and halves cwnd (Fast Recovery) without waiting for timeout",
+      "Kills the entire connection with RST"
+    ],
+    "a": 2,
+    "e": "Three duplicate ACKs prove later packets are still reaching the receiver, signaling mild packet drop rather than total blackout."
+  },
+  {
+    "id": "cs610-p4-q21",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Flow & Congestion Control",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "In a TCP segment header, what does Cumulative Acknowledgment Ack = 4001 communicate?",
+    "o": [
+      "Header length equals 4001 bits",
+      "All bytes up through 4000 arrived reliably in sequence, and the receiver now expects byte 4001 next",
+      "Only byte 4001 arrived",
+      "4001 segments dropped"
+    ],
+    "a": 1,
+    "e": "Cumulative ACKs confirm contiguous receipt up to Ack - 1 so an occasional lost ACK is harmlessly covered by subsequent ACKs."
+  },
+  {
+    "id": "cs610-p4-q22",
+    "term": "final",
+    "phase": 4,
+    "topic": "ICMP Diagnostics & Errors",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "When a destination UDP port has NO listening process running on a reachable host, what ICMP reply does the host return?",
+    "o": [
+      "ICMP Type 3 Code 3 — Destination Port Unreachable",
+      "ICMP Echo Reply",
+      "TCP SYN-ACK",
+      "ARP Request"
+    ],
+    "a": 0,
+    "e": "Receiving host sends ICMP Destination Unreachable (Port Unreachable); traceroute exploits this on high unused UDP ports!"
+  },
+  {
+    "id": "cs610-p4-q23",
+    "term": "final",
+    "phase": 4,
+    "topic": "IPv6 Architecture",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Which special IPv6 unicast address prefix (fe80::/10) is automatically configured on every IPv6 interface for local single-subnet communication?",
+    "o": [
+      "Loopback ::1",
+      "Multicast ff02::/8",
+      "Global Unicast Address",
+      "Link-Local Address"
+    ],
+    "a": 3,
+    "e": "Every IPv6 NIC auto-generates a Link-Local fe80:: address so neighbors can run Neighbor Discovery (NDP) and routing before global DHCP."
+  },
+  {
+    "id": "cs610-p4-q24",
+    "term": "final",
+    "phase": 4,
+    "topic": "UDP vs TCP Transport",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Why does UDP calculate its checksum over a Pseudo-Header containing Source IP, Destination IP, Protocol, and UDP Length?",
+    "o": [
+      "To replace MAC addresses",
+      "To increase header size to 20 bytes",
+      "To catch misrouted IP headers/corrupted addresses before passing corrupted datagrams to an app socket",
+      "To allow router fragmentation"
+    ],
+    "a": 2,
+    "e": "If a router flips a bit inside an IP address without checking Layer 3 properly, the UDP/TCP pseudo-header checksum detects misdelivery."
+  },
+  {
+    "id": "cs610-p4-q25",
+    "term": "final",
+    "phase": 4,
+    "topic": "TCP Three-Way Handshake",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "Which TCP flag immediately aborts an invalid or half-open connection rather than waiting for graceful FIN/ACK teardown?",
+    "o": [
+      "PSH (Push)",
+      "RST (Reset)",
+      "URG (Urgent)",
+      "SYN (Synchronize)"
+    ],
+    "a": 1,
+    "e": "Sending a segment with RST = 1 terminates the TCP state immediately when a port is closed or state becomes unsynchronized."
+  },
+  {
+    "id": "cs610-p5-q01",
+    "term": "final",
+    "phase": 5,
+    "topic": "DHCP Automated Addressing",
+    "topicOrder": 1,
+    "questionType": "conceptual",
+    "q": "What is the exact four-message DORA sequence used by Dynamic Host Configuration Protocol (DHCP) to lease an IPv4 address?",
+    "o": [
+      "Discover, Offer, Request, Acknowledge",
+      "Data, Option, Reply, Abort",
+      "Dial, Obtain, Renew, Assign",
+      "Detect, Open, Route, Acknowledge"
+    ],
+    "a": 0,
+    "e": "Client broadcasts DHCP Discover -> Server sends DHCP Offer -> Client accepts via DHCP Request -> Server finalizes via DHCP Ack."
+  },
+  {
+    "id": "cs610-p5-q02",
+    "term": "final",
+    "phase": 5,
+    "topic": "DHCP Automated Addressing",
+    "topicOrder": 2,
+    "questionType": "conceptual",
+    "q": "Why does a newly booted client send DHCP Discover to Destination IP 255.255.255.255 from Source IP 0.0.0.0?",
+    "o": [
+      "DHCP servers forbid subnet masks",
+      "To reach DNS Root servers",
+      "255.255.255.255 is the loopback IP",
+      "The client has no valid IP yet and does not know which local server holds available leases"
+    ],
+    "a": 3,
+    "e": "Using 0.0.0.0 source and limited broadcast 255.255.255.255 lets an unconfigured host query any DHCP server sitting on the local LAN."
+  },
+  {
+    "id": "cs610-p5-q03",
+    "term": "final",
+    "phase": 5,
+    "topic": "DHCP Automated Addressing",
+    "topicOrder": 3,
+    "questionType": "conceptual",
+    "q": "Over which UDP transport port numbers does standard IPv4 DHCP communicate?",
+    "o": [
+      "TCP ports 80 and 443",
+      "UDP port 53",
+      "UDP port 67 (Server) and UDP port 68 (Client)",
+      "TCP port 25"
+    ],
+    "a": 2,
+    "e": "DHCP Servers listen on UDP 67 while Clients listen on UDP 68 (no TCP handshake required before obtaining an IP)."
+  },
+  {
+    "id": "cs610-p5-q04",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 4,
+    "questionType": "conceptual",
+    "q": "Why must enterprise and home edge routers implement Network Address Port Translation (NAPT) on RFC 1918 traffic?",
+    "o": [
+      "Public IPs cannot cross Ethernet cables",
+      "Private addresses are non-routable on the public Internet and thousands of users share one public ISP IPv4",
+      "BGP drops any packet with a TCP header",
+      "NAPT encrypts HTTP traffic automatically"
+    ],
+    "a": 1,
+    "e": "Network Address Port Translation (NAPT) rewrites private Source IP + Port onto unique public ports of one shared ISP IPv4 address."
+  },
+  {
+    "id": "cs610-p5-q05",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 5,
+    "questionType": "scenario",
+    "q": "Two LAN laptops (10.0.0.5 and 10.0.0.6) both send TCP requests using Source Port 5500 through a NAPT router (WAN 198.51.100.1). How does the router separate return traffic?",
+    "o": [
+      "Maps each laptop onto distinct translated WAN port numbers (e.g., 198.51.100.1:40001 and :40002) in its NAT state table",
+      "Rewrites DNS servers",
+      "Drops laptop 2 silently",
+      "Switches to Static NAT"
+    ],
+    "a": 0,
+    "e": "Assigning distinct external ports (40001 vs 40002) lets the NAPT router demultiplex inbound server responses accurately back to the right LAN host."
+  },
+  {
+    "id": "cs610-p5-q06",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 6,
+    "questionType": "conceptual",
+    "q": "Which header checksums MUST a NAT/NAPT router update immediately after modifying a packet’s Source IP and Source TCP Port?",
+    "o": [
+      "Ethernet CRC only",
+      "No checksum changes needed",
+      "OSPF LSA checksum",
+      "BOTH the IPv4 Header Checksum AND the TCP/UDP Pseudo-Header Checksum"
+    ],
+    "a": 3,
+    "e": "Because IP addresses sit inside BOTH the IPv4 header and the TCP/UDP pseudo-header, changing an IP invalidates both checksums unless updated."
+  },
+  {
+    "id": "cs610-p5-q07",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 7,
+    "questionType": "conceptual",
+    "q": "What key architectural drawback occurs when placing internal web servers behind pure dynamic many-to-one NAPT?",
+    "o": [
+      "Bandwidth drops by 50%",
+      "ARP breaks inside the LAN",
+      "External Internet clients cannot initiate unsolicited inbound connections unless Static NAT / Port Forwarding is configured",
+      "LAN users cannot browse the web"
+    ],
+    "a": 2,
+    "e": "Dynamic NAPT tables only create entries when internal clients initiate outbound packets; hosting public servers needs explicit static port mapping."
+  },
+  {
+    "id": "cs610-p5-q08",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 8,
+    "questionType": "conceptual",
+    "q": "What is the maximum valid Hop Count in Routing Information Protocol (RIP), and what does metric = 16 indicate?",
+    "o": [
+      "Max valid = 100 Mbps",
+      "Max valid = 15 hops; metric 16 means Destination Unreachable (Infinity)",
+      "Max valid = 255 hops; 16 is default gateway",
+      "Max valid = 64 hops"
+    ],
+    "a": 1,
+    "e": "Routing Information Protocol (RIP) caps its hop diameter at 15, treating 16 as unreachable to bound Bellman-Ford count-to-infinity behavior."
+  },
+  {
+    "id": "cs610-p5-q09",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 9,
+    "questionType": "conceptual",
+    "q": "Compare the transport headers and update triggers of RIP versus Open Shortest Path First (OSPF):",
+    "o": [
+      "RIP runs over UDP 520 broadcasting every 30s; OSPF runs directly over IP Protocol 89 flooding triggered LSAs only on change",
+      "RIP runs on TCP 179; OSPF runs on UDP 53",
+      "Both use ICMP Echo messages",
+      "OSPF never sends updates"
+    ],
+    "a": 0,
+    "e": "Open Shortest Path First (OSPF) converges rapidly with bandwidth-based cost trees and triggered updates inside hierarchical Area 0."
+  },
+  {
+    "id": "cs610-p5-q10",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 10,
+    "questionType": "conceptual",
+    "q": "In large enterprise Open Shortest Path First (OSPF) deployments, what special role does Area 0 perform?",
+    "o": [
+      "Allocates private IPv4 DHCP leases",
+      "Translates MAC addresses",
+      "Quarantines broken switches",
+      "Serves as the central Backbone Area interconnecting all other regional OSPF areas cleanly without loops"
+    ],
+    "a": 3,
+    "e": "Requiring all non-backbone areas to connect through Backbone Area 0 enforces a hub-and-spoke area hierarchy preventing inter-area routing loops."
+  },
+  {
+    "id": "cs610-p5-q11",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 11,
+    "questionType": "numerical",
+    "q": "Using standard OSPF Cost = Reference Bandwidth (100 Mbps) / Link Bandwidth, what is the OSPF cost of a 10 Mbps link vs a 100 Mbps link?",
+    "o": [
+      "10 Mbps cost = 100",
+      "10 Mbps cost = 1; 100 Mbps cost = 10",
+      "10 Mbps cost = 10; 100 Mbps cost = 1 (OSPF picks 100 Mbps)",
+      "Both cost 15"
+    ],
+    "a": 2,
+    "e": "Lower OSPF cost means better path: 100/100 = 1 (best) whereas 100/10 = 10 (slower backup)."
+  },
+  {
+    "id": "cs610-p5-q12",
+    "term": "final",
+    "phase": 5,
+    "topic": "Inter-Domain Routing: BGP",
+    "topicOrder": 12,
+    "questionType": "conceptual",
+    "q": "Which Exterior Gateway Protocol connects independent Internet Autonomous Systems (ISPs, universities, clouds) together?",
+    "o": [
+      "RIP v2",
+      "Border Gateway Protocol (BGP) running over TCP Port 179",
+      "OSPF Area 0",
+      "Spanning Tree Protocol (STP)"
+    ],
+    "a": 1,
+    "e": "Border Gateway Protocol (BGP) is the global Exterior Gateway Protocol routing prefixes across Autonomous Systems using TCP port 179."
+  },
+  {
+    "id": "cs610-p5-q13",
+    "term": "final",
+    "phase": 5,
+    "topic": "Inter-Domain Routing: BGP",
+    "topicOrder": 13,
+    "questionType": "conceptual",
+    "q": "Why is Border Gateway Protocol (BGP) categorized as a Path-Vector protocol rather than Distance-Vector or Link-State?",
+    "o": [
+      "Every prefix advertisement carries the explicit ordered AS-PATH list traversed, enabling instant loop rejection and commercial policy routing",
+      "It broadcasts every 30 seconds across LANs",
+      "It drops routes > 15 hops",
+      "It calculates shortest GPS air miles"
+    ],
+    "a": 0,
+    "e": "Inspecting the Autonomous System path array lets an ISP discard any route containing its own ASN immediately and enforce commercial policies."
+  },
+  {
+    "id": "cs610-p5-q14",
+    "term": "final",
+    "phase": 5,
+    "topic": "Inter-Domain Routing: BGP",
+    "topicOrder": 14,
+    "questionType": "scenario",
+    "q": "Router in AS 65001 receives an external BGP update for 203.0.113.0/24 showing AS-PATH [65004, 65001, 65009]. What does AS 65001 do?",
+    "o": [
+      "Strips AS 65009 and floods locally",
+      "Accepts it as optimal",
+      "Adds 1 to hop count",
+      "Rejects the advertisement immediately because its own Autonomous System Number (ASN 65001) appears in AS-PATH (loop detected)"
+    ],
+    "a": 3,
+    "e": "BGP loop prevention checks AS-PATH for the local Autonomous System Number (ASN); seeing 65001 guarantees a loop and drops the route."
+  },
+  {
+    "id": "cs610-p5-q15",
+    "term": "final",
+    "phase": 5,
+    "topic": "Inter-Domain Routing: BGP",
+    "topicOrder": 15,
+    "questionType": "conceptual",
+    "q": "Why do Internet BGP routes carry commercial Policy preferences (Customer > Peer > Transit Provider) rather than blindly picking shortest hop count?",
+    "o": [
+      "Routers cannot count hops above 15",
+      "TCP forbids policy filtering",
+      "ISPs must avoid paying expensive transit fees to carry traffic between two rival transit providers freely",
+      "DNS prohibits short paths"
+    ],
+    "a": 2,
+    "e": "Customer links generate revenue and peers settle transit-free; ISP policies override raw hop counts to remain economically viable."
+  },
+  {
+    "id": "cs610-p5-q16",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 16,
+    "questionType": "conceptual",
+    "q": "In the Domain Name System (DNS), trace the hierarchical query path when resolving lms.vu.edu.pk from a cold cache:",
+    "o": [
+      "BGP over port 179 -> DHCP Offer",
+      "Local Resolver -> Root (.) -> .pk Top-Level Domain (TLD) -> Authoritative edu.pk / vu.edu.pk Server",
+      "Browser asks Router MAC only",
+      "Direct ARP broadcast to lms.vu.edu.pk"
+    ],
+    "a": 1,
+    "e": "Cold recursive resolution walks top-down from Root hints -> Top-Level Domain (TLD) -> Authoritative nameserver and caches the result."
+  },
+  {
+    "id": "cs610-p5-q17",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 17,
+    "questionType": "conceptual",
+    "q": "When does the Domain Name System (DNS) switch from UDP Port 53 to TCP Port 53?",
+    "o": [
+      "For large responses exceeding 512 bytes (truncated TC flag) and authoritative Zone Transfers",
+      "Only for IPv6 loopback queries",
+      "For every single A-record lookup",
+      "Never; DNS is purely UDP"
+    ],
+    "a": 0,
+    "e": "Standard small Domain Name System (DNS) lookups use fast UDP 53; full Zone Transfers between servers switch to reliable TCP 53."
+  },
+  {
+    "id": "cs610-p5-q18",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 18,
+    "questionType": "conceptual",
+    "q": "Contrast Iterative vs Recursive DNS queries:",
+    "o": [
+      "Iterative uses TCP; Recursive uses ARP",
+      "Recursive cannot use caching",
+      "They are identical terms",
+      "In Recursive, the queried server fetches the final answer completely; in Iterative, the server returns the best referral address to query next"
+    ],
+    "a": 3,
+    "e": "Stub host OS sends a Recursive request to its local resolver, which then performs fast Iterative referrals from Root down to Authoritative."
+  },
+  {
+    "id": "cs610-p5-q19",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 19,
+    "questionType": "conceptual",
+    "q": "Match these standard Application Protocols to their correct well-known TCP/UDP port numbers:",
+    "o": [
+      "DNS 80, FTP 53, SSH 25",
+      "DHCP 179, BGP 67",
+      "HTTP 80, HTTPS 443, SSH 22, SMTP 25",
+      "HTTP 25, HTTPS 22, SSH 80, SMTP 443"
+    ],
+    "a": 2,
+    "e": "HTTP = TCP 80, HTTPS = TCP 443, SSH = TCP 22, SMTP = TCP 25, FTP Control/Data = TCP 21/20, DNS = 53."
+  },
+  {
+    "id": "cs610-p5-q20",
+    "term": "final",
+    "phase": 5,
+    "topic": "DNS & Application Layer",
+    "topicOrder": 20,
+    "questionType": "conceptual",
+    "q": "What DNS Resource Record types store IPv4 addresses, IPv6 addresses, and incoming mail exchanger servers respectively?",
+    "o": [
+      "MX (IPv4), SRV (IPv6), A (Mail)",
+      "A (IPv4), AAAA (IPv6), MX (Mail Exchanger)",
+      "CNAME (IPv4), PTR (IPv6), TXT (Mail)",
+      "NS (IPv4), SOA (IPv6), A (Mail)"
+    ],
+    "a": 1,
+    "e": "DNS uses A records for 32-bit IPv4, AAAA (quad-A) for 128-bit IPv6, CNAME for aliases, NS for nameservers, and MX for email routing."
+  },
+  {
+    "id": "cs610-p5-q21",
+    "term": "final",
+    "phase": 5,
+    "topic": "End-to-End Synthesis",
+    "topicOrder": 21,
+    "questionType": "conceptual",
+    "q": "When a student opens https://vu-prephub.web.app on a fresh laptop, in what chronological network order do protocols fire?",
+    "o": [
+      "DHCP (get IP/DNS) -> DNS (resolve domain) -> ARP (find gateway MAC) -> TCP 3-Way Handshake (port 443) -> TLS & HTTP GET",
+      "TCP SYN -> HTTP GET -> DHCP -> ARP",
+      "BGP -> STP -> DNS -> DHCP",
+      "ICMP -> CRC -> TCP FIN -> DNS"
+    ],
+    "a": 0,
+    "e": "A host first obtains IP/Gateway/DNS via DHCP, resolves target IP via DNS, learns Gateway MAC via ARP, establishes TCP+TLS, and requests HTTPS."
+  },
+  {
+    "id": "cs610-p5-q22",
+    "term": "final",
+    "phase": 5,
+    "topic": "End-to-End Synthesis",
+    "topicOrder": 22,
+    "questionType": "conceptual",
+    "q": "Which Transport port ranges are classified as Well-Known Ports versus Dynamic/Ephemeral Client Ports?",
+    "o": [
+      "All ports 1–100 are ephemeral",
+      "Well-Known = 50000–65535",
+      "Well-Known = 1024–49151; Ephemeral = 0–1023",
+      "Well-Known = 0–1023; Ephemeral = 49152–65535"
+    ],
+    "a": 3,
+    "e": "IANA splits ports into Well-Known (0–1023), Registered (1024–49151), and Dynamic/Private Ephemeral client ports (49152–65535)."
+  },
+  {
+    "id": "cs610-p5-q23",
+    "term": "final",
+    "phase": 5,
+    "topic": "Interior Routing: RIP vs OSPF",
+    "topicOrder": 23,
+    "questionType": "conceptual",
+    "q": "Why does Open Shortest Path First (OSPF) scale seamlessly inside large national backbone networks where RIP fails completely?",
+    "o": [
+      "OSPF eliminates IP addresses",
+      "OSPF uses zero memory on routers",
+      "OSPF tracks bandwidth cost metrics, avoids count-to-infinity loops, uses fast triggered updates, and splits large topologies into Area hierarchies",
+      "OSPF runs over HTTP"
+    ],
+    "a": 2,
+    "e": "Unlike RIP’s flat 15-hop limit and blind 30s dumps, OSPF computes loop-free Dijkstra shortest paths weighted by real bandwidth."
+  },
+  {
+    "id": "cs610-p5-q24",
+    "term": "final",
+    "phase": 5,
+    "topic": "NAT & NAPT Translation",
+    "topicOrder": 24,
+    "questionType": "conceptual",
+    "q": "Which technology permanently eliminates the need for consumer NAPT port translation by restoring end-to-end global host addressing?",
+    "o": [
+      "Switching from /24 to /30",
+      "Deploying native IPv6 (128-bit huge address space)",
+      "Turning off Ethernet switches",
+      "Changing RIP timers to 5 seconds"
+    ],
+    "a": 1,
+    "e": "IPv6 gives every campus and household trillions of globally routable addresses, ending IPv4 scarcity workarounds like multi-layer NAT."
+  },
+  {
+    "id": "cs610-p5-q25",
+    "term": "final",
+    "phase": 5,
+    "topic": "End-to-End Synthesis",
+    "topicOrder": 25,
+    "questionType": "conceptual",
+    "q": "In the 5-Layer TCP/IP Reference Model, order the exact encapsulation wrapper from outermost wire header inward:",
+    "o": [
+      "Ethernet Header -> IP Header -> TCP Header -> Application Data -> Ethernet FCS Trailer",
+      "TCP Header -> Ethernet Header -> IP Header -> App Data",
+      "Application Data -> Ethernet Header -> TCP Header -> IP Header",
+      "IP Header -> TCP Header -> App Data -> Ethernet Header -> FCS"
+    ],
+    "a": 0,
+    "e": "Each layer prepends its own header downward (App -> TCP Segment -> IP Packet -> Ethernet Frame Header + trailing CRC-32 FCS)."
+  }
+]

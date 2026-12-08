@@ -1,0 +1,261 @@
+[
+  {
+    "term": "Most Significant Bit (MSB)",
+    "abbr": "MSB",
+    "definition": "Leftmost highest-order bit in a binary word (acts as the Sign bit in 2s Complement arithmetic).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Least Significant Bit (LSB)",
+    "abbr": "LSB",
+    "definition": "Rightmost lowest-order bit (2^0 = 1 weight) determining odd/even parity and quantization step size.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Binary-Coded Decimal (BCD)",
+    "abbr": "BCD",
+    "definition": "4-bit encoding per base-10 digit (0000 to 1001); codes 1010–1111 (10–15) are invalid.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Gray Code",
+    "abbr": null,
+    "definition": "Unweighted binary code where consecutive numbers differ by strictly 1 bit, preventing multi-bit transition skew.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Transistor-Transistor Logic (TTL)",
+    "abbr": "TTL",
+    "definition": "5V bipolar-junction logic family (74LSxx) known for sturdy drive strength and higher static power than CMOS.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Complementary Metal-Oxide-Semiconductor (CMOS)",
+    "abbr": "CMOS",
+    "definition": "Low-power MOSFET logic family (74HCxx) combining NMOS and PMOS pairs with wide 2–6V supply tolerance.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Sum-of-Products (SOP)",
+    "abbr": "SOP",
+    "definition": "Two-level OR-of-ANDs Boolean expression matching K-Map 1-minterms (maps directly to NAND-NAND circuits).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Product-of-Sums (POS)",
+    "abbr": "POS",
+    "definition": "Two-level AND-of-ORs Boolean expression matching K-Map 0-maxterms (maps directly to NOR-NOR circuits).",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Karnaugh Map (K-Map)",
+    "abbr": "K-Map",
+    "definition": "Gray-ordered tabular grid visualizing Boolean terms so adjacent powers-of-2 loops eliminate variables.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Arithmetic Logic Unit (ALU)",
+    "abbr": "ALU",
+    "definition": "Combinational processor core executing binary arithmetic (Add/Sub) and bitwise logic (AND/OR/XOR).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Carry Look-Ahead Adder (CLA)",
+    "abbr": "CLA",
+    "definition": "High-speed parallel adder eliminating ripple lag via Generate (AB) and Propagate (A XOR B) logic.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "BCD Adder",
+    "abbr": null,
+    "definition": "Two-stage 4-bit decimal adder adding 0110 (+6) whenever raw binary sum exceeds 9 or Carry-Out sets.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Multiplexer (MUX)",
+    "abbr": "MUX",
+    "definition": "Data selector steering one of 2^n inputs to 1 output; n-select MUX implements any (n+1)-variable function.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Demultiplexer (DEMUX)",
+    "abbr": "DEMUX",
+    "definition": "Data distributor routing 1 input stream onto 1 of 2^n output lines (identical to an Enabled Decoder).",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "74XX138 Decoder",
+    "abbr": null,
+    "definition": "3-to-8 binary decoder featuring Active-LOW outputs (Y0'..Y7') and three enable lines (G1, G2A', G2B').",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Programmable Read-Only Memory (PROM)",
+    "abbr": "PROM",
+    "definition": "PLD featuring a Fixed AND full-minterm decoder driving a Programmable OR array.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Programmable Logic Array (PLA)",
+    "abbr": "PLA",
+    "definition": "Flexible PLD where BOTH the AND array and OR array are user-programmable to share product terms.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Programmable Array Logic (PAL)",
+    "abbr": "PAL",
+    "definition": "High-speed PLD pairing a Programmable AND plane with a Fixed OR gate matrix.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "GAL16V8 & OLMC",
+    "abbr": "OLMC",
+    "definition": "Electrically erasable EEPROM Generic Array Logic chip featuring 8 configurable Output Logic Macrocells.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "J-K Flip-Flop",
+    "abbr": null,
+    "definition": "Edge-triggered memory element resolving S-R invalid (1,1) into Toggle (Q -> Q').",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Setup & Hold Time",
+    "abbr": null,
+    "definition": "Mandatory quiet stability intervals immediately before (t_setup) and after (t_hold) active clock edge.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "555 Timer (Astable / Monostable)",
+    "abbr": null,
+    "definition": "Versatile timer IC running free oscillations (f = 1.44 / ((R1+2R2)C)) or single one-shot pulses (1.1RC).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Asynchronous Ripple Counter",
+    "abbr": null,
+    "definition": "Chain counter clocking each Flip-Flop from prior output Q, incurring n * t_pd propagation delay.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Synchronous Counter",
+    "abbr": null,
+    "definition": "Parallel counter driving all Flip-Flop clock inputs simultaneously for glitch-free maximum speed.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Ring & Johnson Counters",
+    "abbr": null,
+    "definition": "Circular shift counters: N-FF Ring provides Mod-N states; N-FF twisted Johnson (Q'->D0) gives Mod-2N states.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "SISO / SIPO / PISO / PIPO",
+    "abbr": "SIPO",
+    "definition": "Shift Register transfer topologies bridging serial 1-wire streams and parallel multi-bit buses.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Moore vs Mealy Finite State Machine (FSM)",
+    "abbr": "FSM",
+    "definition": "Sequential state controllers whose outputs depend on State only (Moore) vs State + live Inputs (Mealy).",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Static RAM (SRAM)",
+    "abbr": "SRAM",
+    "definition": "Fast 6-transistor flip-flop RAM requiring zero refresh cycles (used in CPU L1/L2/L3 caches).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Dynamic RAM (DRAM)",
+    "abbr": "DRAM",
+    "definition": "Compact 1-transistor + 1-capacitor main memory requiring periodic refresh pulses every few milliseconds.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Erasable Programmable ROM (EPROM)",
+    "abbr": "EPROM",
+    "definition": "Non-volatile programmable memory erased completely by Ultraviolet (UV) light exposure through a quartz window.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Electrically Erasable PROM (EEPROM)",
+    "abbr": "EEPROM",
+    "definition": "Non-volatile memory allowing individual bytes (or GAL16V8 E2CMOS fuses) to be erased and rewritten electrically in-circuit.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Asynchronous Clear Pin (CLR)",
+    "abbr": "CLR",
+    "definition": "Direct Active-LOW (CLR') asynchronous flip-flop reset pin forcing Q = 0 immediately independent of clock edges.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Translation Lookaside Buffer (TLB)",
+    "abbr": "TLB",
+    "definition": "Fast Content-Addressable Memory (CAM) hardware cache storing recent virtual-to-physical page table translations.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Content-Addressable Memory (CAM)",
+    "abbr": "CAM",
+    "definition": "Associative parallel search memory returning matching address in 1 clock cycle (used in CPU TLBs).",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Field-Programmable Gate Array (FPGA)",
+    "abbr": "FPGA",
+    "definition": "Reconfigurable IC built from 2^k-bit Look-Up Tables (LUTs), Flip-Flops, and programmable interconnects.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Digital-to-Analog Converter (DAC)",
+    "abbr": "DAC",
+    "definition": "R-2R Ladder or Binary-Weighted converter outputting proportional analog voltage per N-bit code.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Analog-to-Digital Converter (ADC / Flash / SAR)",
+    "abbr": "ADC",
+    "definition": "Quantizer sampling analog voltages via 2^n-1 Flash comparators (1 step) or Successive-Approximation (N clocks).",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

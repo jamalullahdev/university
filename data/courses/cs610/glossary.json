@@ -1,0 +1,373 @@
+[
+  {
+    "term": "Start of Header (SOH)",
+    "abbr": "SOH",
+    "definition": "Special control byte marking the beginning of a character-oriented Data Link frame.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "End of Transmission (EOT)",
+    "abbr": "EOT",
+    "definition": "Control byte marking the end of a frame; escaped with ESC if present inside payload bytes.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Escape Byte (ESC)",
+    "abbr": "ESC",
+    "definition": "Stuffing byte inserted immediately before embedded frame control characters inside user payload.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Cyclic Redundancy Check (CRC)",
+    "abbr": "CRC",
+    "definition": "Error-detecting polynomial modulo-2 division technique appending an r-bit remainder to each frame.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Frame Check Sequence (FCS)",
+    "abbr": "FCS",
+    "definition": "4-byte CRC-32 error-detection field at the end of an IEEE 802.3 Ethernet frame.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Linear Feedback Shift Register (LFSR)",
+    "abbr": "LFSR",
+    "definition": "Hardware shift register wired with XOR gates to compute CRC bits at wire speed.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Carrier Sense Multiple Access with Collision Detection (CSMA/CD)",
+    "abbr": "CSMA/CD",
+    "definition": "Shared Ethernet arbitration protocol listening before transmitting and backing off upon collision detection.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Start Frame Delimiter (SFD)",
+    "abbr": "SFD",
+    "definition": "Byte 10101011 concluding the Ethernet Preamble immediately before Destination MAC.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Media Access Control (MAC)",
+    "abbr": "MAC",
+    "definition": "48-bit hardware interface identifier burned into every Ethernet network adapter.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Organizationally Unique Identifier (OUI)",
+    "abbr": "OUI",
+    "definition": "First 24 bits (3 bytes) of a 48-bit MAC address assigned to a hardware manufacturer.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Network Interface Card (NIC)",
+    "abbr": "NIC",
+    "definition": "Physical adapter hardware handling frame serialization, MAC filtering, and CRC checking.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Direct Memory Access (DMA)",
+    "abbr": "DMA",
+    "definition": "Hardware bus capability allowing NICs to transfer frames directly into RAM buffers.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Local Area Network (LAN)",
+    "abbr": "LAN",
+    "definition": "Privately managed network spanning a room, building, or local campus.",
+    "phase": 1,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Spanning Tree Protocol (STP)",
+    "abbr": "STP",
+    "definition": "IEEE 802.1D loop-prevention protocol electing a Root Bridge and blocking redundant switch links.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Bridge Protocol Data Unit (BPDU)",
+    "abbr": "BPDU",
+    "definition": "Control frames exchanged among switches to maintain a loop-free spanning tree.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Virtual Local Area Network (VLAN)",
+    "abbr": "VLAN",
+    "definition": "IEEE 802.1Q logical partition isolating Layer-2 broadcast domains across switches.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Wide Area Network (WAN)",
+    "abbr": "WAN",
+    "definition": "Long-haul telecommunications network connecting geographically dispersed sites.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Asynchronous Transfer Mode (ATM)",
+    "abbr": "ATM",
+    "definition": "Connection-oriented WAN cell-switching technology carrying fixed 53-byte cells.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Link-State Advertisement (LSA)",
+    "abbr": "LSA",
+    "definition": "Routing update packet flooding neighbor and link-cost state across Link-State areas.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Shortest Path First (SPF)",
+    "abbr": "SPF",
+    "definition": "Dijkstra graph algorithm computing lowest-cost routes from complete Link-State topology.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Permanent Virtual Circuit (PVC)",
+    "abbr": "PVC",
+    "definition": "Statically provisioned virtual circuit path in ATM or Frame Relay WANs.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Switched Virtual Circuit (SVC)",
+    "abbr": "SVC",
+    "definition": "On-demand virtual circuit dynamically signaled per session and torn down after use.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Virtual Path Identifier (VPI)",
+    "abbr": "VPI",
+    "definition": "ATM header field identifying a logical bundle of virtual channels across a trunk.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Virtual Channel Identifier (VCI)",
+    "abbr": "VCI",
+    "definition": "ATM header field identifying an individual end-to-end cell stream inside a VPI.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Segmentation and Reassembly (SAR)",
+    "abbr": "SAR",
+    "definition": "ATM sublayer chopping user packets into 48-byte cell payloads and restoring them.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Round-Trip Time (RTT)",
+    "abbr": "RTT",
+    "definition": "Elapsed duration for a packet to traverse from sender to destination and an acknowledgment back.",
+    "phase": 2,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Internet Protocol version 4 (IPv4)",
+    "abbr": "IPv4",
+    "definition": "32-bit connectionless network-layer addressing and packet forwarding protocol.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Internet Header Length (IHL)",
+    "abbr": "IHL",
+    "definition": "4-bit IPv4 field counting header size in 32-bit words (min 5 = 20 bytes).",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Time-To-Live (TTL)",
+    "abbr": "TTL",
+    "definition": "8-bit hop limit decremented by 1 at every router to eliminate infinite routing loops.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Maximum Transmission Unit (MTU)",
+    "abbr": "MTU",
+    "definition": "Largest IP packet size in bytes accepted by a physical Data Link without fragmentation.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Don’t Fragment (DF)",
+    "abbr": "DF",
+    "definition": "IPv4 header flag forcing routers to drop packets rather than split them if oversized.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "More Fragments (MF)",
+    "abbr": "MF",
+    "definition": "IPv4 flag set to 1 on initial/middle fragments and 0 on the final fragment.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Classless Inter-Domain Routing (CIDR)",
+    "abbr": "CIDR",
+    "definition": "Variable-prefix IP addressing notation (/n) enabling flexible subnet allocation and supernet aggregation.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Variable-Length Subnet Mask (VLSM)",
+    "abbr": "VLSM",
+    "definition": "Hierarchical subnetting allocating distinct prefix lengths matched precisely to each subnet’s host count.",
+    "phase": 3,
+    "termScope": "midterm"
+  },
+  {
+    "term": "Address Resolution Protocol (ARP)",
+    "abbr": "ARP",
+    "definition": "Protocol resolving a next-hop IPv4 address to its 48-bit local MAC address via LAN broadcast.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Internet Control Message Protocol (ICMP)",
+    "abbr": "ICMP",
+    "definition": "Error reporting and diagnostic protocol powering Ping and Traceroute.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Internet Protocol version 6 (IPv6)",
+    "abbr": "IPv6",
+    "definition": "128-bit Internet Protocol with fixed 40-byte header and :: hex notation.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Neighbor Discovery Protocol (NDP)",
+    "abbr": "NDP",
+    "definition": "IPv6 ICMPv6 mechanism resolving link-layer addresses and discovering default routers.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "User Datagram Protocol (UDP)",
+    "abbr": "UDP",
+    "definition": "Minimal 8-byte connectionless transport protocol for low-latency datagram exchange.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Transmission Control Protocol (TCP)",
+    "abbr": "TCP",
+    "definition": "Reliable, full-duplex byte-stream transport with handshake, ACKs, flow & congestion control.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Initial Sequence Number (ISN)",
+    "abbr": "ISN",
+    "definition": "Randomized initial 32-bit byte offset picked during TCP Three-Way Handshake.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Additive Increase Multiplicative Decrease (AIMD)",
+    "abbr": "AIMD",
+    "definition": "TCP congestion avoidance ramping window linearly (+1/RTT) and halving on loss.",
+    "phase": 4,
+    "termScope": "final"
+  },
+  {
+    "term": "Dynamic Host Configuration Protocol (DHCP)",
+    "abbr": "DHCP",
+    "definition": "Automatic IPv4 lease assignment protocol using DORA messages over UDP ports 67/68.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Network Address Translation (NAT)",
+    "abbr": "NAT",
+    "definition": "Gateway rewriting of private RFC 1918 LAN addresses to routable public WAN addresses.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Network Address Port Translation (NAPT)",
+    "abbr": "NAPT",
+    "definition": "Port-multiplexing NAT sharing one public IP among many private LAN hosts.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Autonomous System Number (ASN)",
+    "abbr": "ASN",
+    "definition": "Globally unique identifier representing an administrative routing domain in BGP.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Interior Gateway Protocol (IGP)",
+    "abbr": "IGP",
+    "definition": "Routing protocol (RIP, OSPF) operating inside a single Autonomous System.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Exterior Gateway Protocol (EGP)",
+    "abbr": "EGP",
+    "definition": "Inter-AS routing protocol (BGP) interconnecting separate Autonomous Systems.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Routing Information Protocol (RIP)",
+    "abbr": "RIP",
+    "definition": "Distance-Vector IGP (UDP 520) capped at a 15-hop maximum diameter.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Open Shortest Path First (OSPF)",
+    "abbr": "OSPF",
+    "definition": "Link-State IGP (IP 89) using Dijkstra SPF, bandwidth Cost, and Area 0 backbone.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Border Gateway Protocol (BGP)",
+    "abbr": "BGP",
+    "definition": "Path-Vector EGP (TCP 179) routing Internet prefixes across Autonomous Systems.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Domain Name System (DNS)",
+    "abbr": "DNS",
+    "definition": "Hierarchical distributed directory translating domain names to IP records over port 53.",
+    "phase": 5,
+    "termScope": "final"
+  },
+  {
+    "term": "Top-Level Domain (TLD)",
+    "abbr": "TLD",
+    "definition": "Highest sub-root namespace in DNS such as .com, .edu, .org, or .pk.",
+    "phase": 5,
+    "termScope": "final"
+  }
+]

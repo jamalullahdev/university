@@ -1,0 +1,25 @@
+{
+  "code": "CS201",
+  "title": "Introduction to Programming",
+  "shortTitle": "Intro to Programming",
+  "track": "prog",
+  "credits": 3,
+  "instructor": "Dr. Naveed A. Malik (ScD Electrical Engineering, MIT, USA)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS201",
+  "overview": "Complete Virtual University CS201 Introduction to Programming curriculum: C/C++ Compilation, Control Structures, Functions & Scope, Arrays, Pointers & C-Strings, File Streams, Structures, Bitwise Ops & Macros, Dynamic Memory (malloc vs new), C++ Classes, Streams/Manipulators, Copy Constructor Deep Copy, and Templates.",
+  "midtermLectures": "Lectures 1–22 (Weeks 1–8)",
+  "finalLectures": "Lectures 23–45 (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "Given `int arr[] = {10, 20, 30, 40}; int* p = arr;`, what value does `*(p + 2)` evaluate to on a 64-bit compiler (`sizeof(int) = 4`)?",
+    "o": [
+      "Address `arr + 2 bytes`",
+      "`30` (pointer arithmetic scales `+ 2` by `sizeof(int)`, jumping `8` bytes cleanly to `arr[2]`)",
+      "`12` (`*p + 2`)",
+      "`20`"
+    ],
+    "a": 1,
+    "e": "C/C++ pointer arithmetic scales offsets automatically by `sizeof(*p)` (`2 * 4 = 8` bytes), so `*(p + 2)` dereferences `arr[2] = 30` cleanly.",
+    "term": "midterm",
+    "topic": "Pointers & Arrays"
+  }
+}

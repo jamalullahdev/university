@@ -1,0 +1,30 @@
+{
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101",
+  "handouts": [
+    {
+      "title": "Virtual University Official ENG101 Complete Handouts (Lectures 1–45)",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101",
+      "coverage": "Lectures 1–45: Dictionary Skills, Phonetics, Reading Strategies, Word Formation, Inferences, Fact vs. Opinion, Sentence Architecture, Agreement, Paragraph Unity, Essay Organization, Paraphrasing, Summary/Précis Writing, Tenses, Voice, Articles, and Language Functions"
+    },
+    {
+      "title": "ENG101 Reading Passages, Grammar Diagnostics & Précis Practice Compendium",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101",
+      "coverage": "Structured exercises for cloze comprehension, sentence error correction, paragraph coherence analysis, and one-third précis reduction"
+    }
+  ],
+  "videoLectures": [
+    {
+      "range": "Lectures 1–22",
+      "title": "Midterm Video Lecture Series — Dictionary Use, Reading Comprehension, Vocabulary & Critical Assessment",
+      "term": "midterm",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101"
+    },
+    {
+      "range": "Lectures 23–45",
+      "title": "Final Term Video Lecture Series — Effective Sentences, Paragraphs, Academic Essays, Summary Writing & Usage",
+      "term": "final",
+      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=English&course=ENG101"
+    }
+  ],
+  "pastPapersNote": "All 125 Multiple Choice Questions (MCQs) and 30 worked 3-mark and 5-mark subjective answers are freshly authored and verified against the official Virtual University ENG101 45-lecture curriculum, standard English grammar conventions, and recurring Midterm and Final examination patterns with zero scraped watermarks or cross-course contamination."
+}

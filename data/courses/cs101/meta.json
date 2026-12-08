@@ -1,0 +1,25 @@
+{
+  "code": "CS101",
+  "title": "Introduction to Computing",
+  "shortTitle": "Intro to Computing",
+  "track": "arch",
+  "credits": 3,
+  "instructor": "Dr. M. Tanvir Afzal (PhD, Graz University of Technology, Austria)",
+  "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS101",
+  "overview": "Complete Virtual University CS101 Introduction to Computing breadth-first curriculum: Binary/Hex/Floating-Point Data Storage, Compression, Boolean Gates, CPU Fetch-Decode-Execute Machine Cycle, OS Booting & Deadlocks, TCP/IP Networking & Security, Algorithms & Pseudocode, SDLC Software Engineering, Databases, and Artificial Intelligence.",
+  "midtermLectures": "Modules 1–108 / Midterm Core (Weeks 1–8)",
+  "finalLectures": "Modules 109–234 / Final Core (Weeks 9–16)",
+  "sampleMcq": {
+    "q": "During the CPU Machine Cycle, which sequence executes cleanly for every single machine instruction?",
+    "o": [
+      "Execute -> Decode -> Fetch",
+      "Fetch instruction from RAM via Program Counter -> Decode opcode inside Control Unit -> Execute in ALU",
+      "Store -> Compile -> Fetch",
+      "Interrupt -> Format Disk -> Boot"
+    ],
+    "a": 1,
+    "e": "Every CPU repeats the three-step Machine Cycle: Fetch (using Program Counter), Decode (Control Unit), and Execute (ALU/Memory).",
+    "term": "midterm",
+    "topic": "CPU Machine Cycle"
+  }
+}
