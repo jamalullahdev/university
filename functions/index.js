@@ -99,6 +99,30 @@ exports.paymentMessageWebhook = onRequest(
   }
 );
 
+/**
+ * VU runs two semester seasons per year:
+ *  - Fall Semester: October 1 -> end of February (Feb 28/29 23:59:59 PKT)
+ *  - Spring Semester: March 1 -> end of September (Sep 30 23:59:59 PKT)
+ */
+function getVuSemesterEndTimestamp(now = new Date()) {
+  const pktOffsetMs = 5 * 60 * 60 * 1000;
+  const pkt = new Date(now.getTime() + pktOffsetMs);
+  const year = pkt.getUTCFullYear();
+  const month = pkt.getUTCMonth(); // 0=Jan .. 11=Dec
+  let endUtcMs;
+  if (month >= 9) {
+    // Oct–Dec -> end of February next year (day 0 of March = last day of Feb)
+    endUtcMs = Date.UTC(year + 1, 2, 0, 23, 59, 59, 999) - pktOffsetMs;
+  } else if (month <= 1) {
+    // Jan–Feb -> end of February this year
+    endUtcMs = Date.UTC(year, 2, 0, 23, 59, 59, 999) - pktOffsetMs;
+  } else {
+    // Mar–Sep -> end of September this year
+    endUtcMs = Date.UTC(year, 8, 30, 23, 59, 59, 999) - pktOffsetMs;
+  }
+  return admin.firestore.Timestamp.fromMillis(endUtcMs);
+}
+
 async function tryAutoMatchQrOrder(transactionId) {
   const receiptRef = db.collection("paymentMessageReceipts").doc(transactionId);
   const claimRef = db.collection("qrPaymentClaims").doc(transactionId);
@@ -122,7 +146,7 @@ async function tryAutoMatchQrOrder(transactionId) {
     const existing = userSnap.exists ? userSnap.data() : {};
     const mergedCourses = [...new Set([...(existing.entitledCourses || []), ...(order.courses || [])])];
     const now = admin.firestore.FieldValue.serverTimestamp();
-    const semesterExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 180 * 24 * 60 * 60 * 1000);
+    const semesterExpiresAt = getVuSemesterEndTimestamp();
 
     tx.create(usedRef, { transactionId, orderId: claim.orderId, uid: claim.uid, amountPaisa: receipt.amountPaisa, approvedAt: now });
     tx.update(receiptRef, { status: "approved", matchedOrderId: claim.orderId, approvedAt: now, autoApproved: true });
@@ -454,7 +478,7 @@ exports.claimQrPayment = onCall({ region: "asia-south1" }, async (req) => {
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     if (receiptSnap.exists && receiptSnap.data().status === "needs_review" && Number(receiptSnap.data().amountPaisa) === Number(order.amountPaisa)) {
-      const semesterExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 180 * 24 * 60 * 60 * 1000);
+      const semesterExpiresAt = getVuSemesterEndTimestamp();
       tx.create(usedRef, { transactionId, orderId, uid: req.auth.uid, amountPaisa: order.amountPaisa, approvedAt: now });
       tx.update(receiptRef, { status: "approved", matchedOrderId: orderId, approvedAt: now, autoApproved: true });
       tx.update(orderRef, {
