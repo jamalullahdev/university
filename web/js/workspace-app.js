@@ -143,7 +143,10 @@ const state = {
 
   // Glossary state
   glossTerm: "all",
-  glossQuery: ""
+  glossQuery: "",
+
+  // Study note depth: "detailed" | "summary"
+  noteDepth: "detailed"
 };
 
 const mainEl = document.getElementById("wsMain");
@@ -598,7 +601,7 @@ function renderPathsTab() {
       <header class="ws-path-header">
         <p class="ws-course-label">${esc(meta?.code || state.courseCode)} · ${esc(meta?.title)}</p>
         <h1>Choose how to study</h1>
-        ${nextLesson ? `<p class="ws-next-lesson"><a class="vp-btn vp-btn-primary" href="${esc(courseRoute("study", nextLesson.term, nextLesson.id).href)}" data-lesson-link="${esc(nextLesson.id)}">${resume ? "Continue studying" : "Open lesson"}</a> <span>${esc(nextLesson.title)}</span></p>` : ""}
+        ${nextLesson ? `<p class="ws-next-lesson"><a class="vp-btn vp-btn-primary" href="${esc(courseRoute("study", nextLesson.term, nextLesson.id).href)}" data-lesson-link="${esc(nextLesson.id)}">${resume ? "Continue studying" : "Start journey (no time limit)"}</a> <span>${esc(nextLesson.title)}</span></p>` : ""}
       </header>
       <div class="ws-path-options" aria-label="Study paths">
         ${paths.map((path) => `
@@ -609,8 +612,8 @@ function renderPathsTab() {
       </div>
       <section class="ws-planner" aria-labelledby="wsPlannerTitle">
         <header>
-          <h2 id="wsPlannerTitle">Build my plan</h2>
-          <p>Set your exam term and available time. You can choose a path or take the recommendation.</p>
+          <h2 id="wsPlannerTitle">Optional study goal</h2>
+          <p>You can start studying immediately without any timer or deadline, or optionally set a goal below.</p>
         </header>
         <form id="wsPlannerForm">
           <label>Exam term
@@ -619,17 +622,18 @@ function renderPathsTab() {
               <option value="final" ${term === "final" ? "selected" : ""}>Final</option>
             </select>
           </label>
-          <label>Study days available
-            <input name="days" type="number" min="1" max="365" required value="${esc(plan?.days ?? 35)}" />
-          </label>
-          <label>Minutes per study day
-            <input name="minutes" type="number" min="15" max="720" required value="${esc(plan?.minutes ?? 45)}" />
-          </label>
-          <label>Study priority
+          <label>Study goal
             <select name="goal">
-              <option value="learn">Understand the material</option>
+              <option value="open" ${!plan?.goal || plan?.goal === "open" ? "selected" : ""}>Master at my own pace (no time limit)</option>
+              <option value="learn" ${plan?.goal === "learn" ? "selected" : ""}>Understand the material</option>
               <option value="practice" ${plan?.goal === "practice" ? "selected" : ""}>Practice for the exam</option>
             </select>
+          </label>
+          <label>Study days (optional)
+            <input name="days" type="number" min="1" max="365" value="${esc(plan?.days ?? "")}" placeholder="No deadline" />
+          </label>
+          <label>Minutes per day (optional)
+            <input name="minutes" type="number" min="15" max="720" value="${esc(plan?.minutes ?? "")}" placeholder="At your own pace" />
           </label>
           <label>Study path
             <select name="path">
@@ -704,9 +708,11 @@ function renderPathsTab() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const values = new FormData(form);
-    const days = Number(values.get("days"));
-    const minutes = Number(values.get("minutes"));
-    const goal = values.get("goal");
+    const daysRaw = Number(values.get("days"));
+    const minutesRaw = Number(values.get("minutes"));
+    const days = daysRaw > 0 ? daysRaw : 35;
+    const minutes = minutesRaw > 0 ? minutesRaw : 45;
+    const goal = values.get("goal") || "open";
     const choice = values.get("path");
     const nextPlan = {
       term: values.get("term"),
@@ -812,6 +818,11 @@ function renderStudyPlanTab() {
   const customizerHtml = `
     <div class="ws-customizer vp-glass" aria-label="Reading sheet customization">
       <div class="ws-cust-group">
+        <span class="ws-cust-label">Notes</span>
+        <button type="button" class="ws-chip-sm ${state.noteDepth === "detailed" ? "is-active" : ""}" data-note-depth="detailed">Deep Detailed</button>
+        <button type="button" class="ws-chip-sm ${state.noteDepth === "summary" ? "is-active" : ""}" data-note-depth="summary">Complete Summary</button>
+      </div>
+      <div class="ws-cust-group">
         <span class="ws-cust-label">Sheet Width</span>
         ${["focused", "balanced", "wide"].map((w) => `<button type="button" class="ws-chip-sm ${state.sheet.width === w ? "is-active" : ""}" data-sheet-width="${w}">${w[0].toUpperCase() + w.slice(1)}</button>`).join("")}
       </div>
@@ -877,6 +888,30 @@ function renderStudyPlanTab() {
       const secAbbr = buildAbbrMap(glossary, sec.termsUsed, state.activePhaseId);
       const ex = sec.workedExample;
       const ef = sec.examFocus;
+      if (state.noteDepth === "summary") {
+        return `
+          <article class="ws-topic-card" id="wsLessonSection${sIdx}" tabindex="-1">
+            <span class="vp-badge">Topic ${state.activePhaseId}.${sIdx + 1} · Complete Summary</span>
+            <h3 style="font-size:1.35rem;margin-top:8px;">${esc(sec.heading)}</h3>
+            ${sec.foundationNote ? `<div class="ws-hook-note"><strong>Core Concept:</strong> ${formatRichText(sec.foundationNote, secAbbr, true)}</div>` : ""}
+            ${Array.isArray(sec.termsUsed) && sec.termsUsed.length ? `
+              <div class="ws-terms-row">
+                ${sec.termsUsed.map((t) => `<span class="ws-term-chip"><strong>${esc(t.abbr)}</strong> (${esc(t.full)}): ${esc(t.plainMeaning)}</span>`).join("")}
+              </div>
+            ` : ""}
+            ${Array.isArray(sec.keyPoints) && sec.keyPoints.length ? `
+              <div style="margin:12px 0;">
+                <strong style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.03em;" class="mono">All Key Points &amp; Rules</strong>
+                <ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px;">
+                  ${sec.keyPoints.map((kp) => `<li>${formatRichText(kp, secAbbr)}</li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+            ${ex && ex.takeaway ? `<p style="margin:10px 0;font-size:0.92rem;"><strong>Worked Example Takeaway:</strong> ${formatRichText(ex.takeaway, secAbbr)}</p>` : ""}
+            ${ef ? `<p style="margin:8px 0 0;font-size:0.9rem;color:var(--accent);"><strong>Exam Focus:</strong> ${formatRichText(typeof ef === "string" ? ef : (ef.mcqTrap || ef.subjectiveTip || ""), secAbbr)}</p>` : ""}
+          </article>
+        `;
+      }
       return `
         <article class="ws-topic-card" id="wsLessonSection${sIdx}" tabindex="-1">
           <span class="vp-badge">Topic ${state.activePhaseId}.${sIdx + 1}</span>
@@ -1108,6 +1143,12 @@ function renderStudyPlanTab() {
     });
   };
   applySheetKey("data-sheet-width", "width");
+  document.querySelectorAll("[data-note-depth]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.noteDepth = btn.dataset.noteDepth === "summary" ? "summary" : "detailed";
+      renderStudyPlanTab();
+    });
+  });
   applySheetKey("data-sheet-size", "size");
   applySheetKey("data-sheet-tint", "tint");
   applySheetKey("data-sheet-leading", "leading");
