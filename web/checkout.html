@@ -54,9 +54,9 @@
           <div class="vp-status-box" id="checkoutStatus" role="status" hidden></div>
           <div class="vp-qr-payment-panel" id="qrPaymentPanel" hidden>
             <div class="vp-qr-amount"><span>Pay exactly</span><strong id="qrAmountLabel">PKR 0</strong></div>
-            <p>Scan the QR and enter the exact amount shown. The amount is not filled in automatically.</p>
-            <a class="vp-merchant-qr" href="/assets/merchant-raast-qr.jpg" target="_blank" rel="noopener" aria-label="Open full-size JazzCash and Raast merchant QR image">
-              <img src="/assets/merchant-raast-qr.jpg" alt="JazzCash and Raast merchant QR for MUHAMMAD Shop, Till ID 985167606" width="1132" height="1600" />
+            <p id="qrScanHint">Scan this dynamic QR with JazzCash or any Raast app — the exact amount is pre-filled automatically.</p>
+            <a class="vp-merchant-qr" id="merchantQrLink" href="/assets/merchant-raast-qr.jpg" target="_blank" rel="noopener" aria-label="Open JazzCash and Raast merchant QR">
+              <img id="merchantQrImg" src="/assets/merchant-raast-qr.jpg" alt="JazzCash and Raast merchant QR for MUHAMMAD Shop, Till ID 985167606" width="1132" height="1600" />
             </a>
             <p class="vp-checkout-merchant">Merchant <strong>MUHAMMAD Shop</strong> · Till ID <strong>985167606</strong><br /><a href="/assets/merchant-raast-qr.jpg" target="_blank" rel="noopener">Open full-size QR</a></p>
             <div class="vp-qr-order-ref">Your order reference <strong id="qrOrderId"></strong></div>
@@ -91,7 +91,8 @@
 
   <script src="/js/public-catalog.js?v=12"></script>
   <script type="module" src="/js/public-chrome.js?v=16"></script>
-  <script type="module" src="/js/checkout-app.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script type="module" src="/js/checkout-app.js?v=3"></script>
 
 </body>
 </html>

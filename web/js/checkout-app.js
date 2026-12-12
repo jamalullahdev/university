@@ -82,11 +82,60 @@ function renderCourses() {
 renderCourses();
 byId("checkoutCourseSearch").addEventListener("input", renderCourses);
 
+function buildDynamicRaastPayload(amountPKR) {
+  const amt = String(Math.round(Number(amountPKR) || 0));
+  if (!amt || amt === "0") return null;
+  const amtTag = "54" + String(amt.length).padStart(2, "0") + amt;
+  const head =
+    "000201" +
+    "010212" +
+    "2606000205" +
+    "2876003222ba31adc143423f992daa16e6fa69310108WMBLPKKA0224PK31JCMA0010103116641218" +
+    "52045734" +
+    "5802PK" +
+    "5913MUHAMMAD Shop" +
+    "6006Multan" +
+    "5303586" +
+    amtTag +
+    "62460214+92-31166412180611031166412180709985167606" +
+    "6304";
+  let crc = 0xFFFF;
+  for (let i = 0; i < head.length; i++) {
+    crc ^= (head.charCodeAt(i) << 8);
+    for (let j = 0; j < 8; j++) {
+      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      crc &= 0xFFFF;
+    }
+  }
+  return head + crc.toString(16).toUpperCase().padStart(4, "0");
+}
+
+function renderDynamicQr(amountPKR) {
+  const img = byId("merchantQrImg");
+  const link = byId("merchantQrLink");
+  const hint = byId("qrScanHint");
+  const payload = buildDynamicRaastPayload(amountPKR);
+  if (!img || !payload || typeof window.qrcode !== "function") return;
+  try {
+    const qr = window.qrcode(0, "M");
+    qr.addData(payload);
+    qr.make();
+    const dataUrl = qr.createDataURL(8, 12);
+    img.src = dataUrl;
+    img.width = 320;
+    img.height = 320;
+    img.alt = `Dynamic JazzCash Raast QR for PKR ${amountPKR} (MUHAMMAD Shop)`;
+    if (link) link.href = dataUrl;
+    if (hint) hint.textContent = `Scan this dynamic QR with JazzCash or any Raast app — PKR ${Number(amountPKR).toLocaleString()} is pre-filled automatically.`;
+  } catch (_) {}
+}
+
 function showOrder(order, scroll = false) {
   activeOrder = order;
   byId("qrAmountLabel").textContent = `PKR ${Number(order.totalPKR).toLocaleString()}`;
   byId("qrOrderId").textContent = order.orderId;
   byId("qrTransactionId").value = order.claimedQrTransactionId || "";
+  renderDynamicQr(order.totalPKR);
   byId("qrPaymentPanel").hidden = false;
   byId("goToPaymentBtn").hidden = true;
   byId("checkoutAuthHint").hidden = true;
