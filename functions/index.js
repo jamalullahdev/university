@@ -4,7 +4,8 @@
  *
  * Security Guarantees:
  *  1. Owner access requires the configured verified email or a server-issued admin claim.
- *  2. All other students must complete verified JazzCash payment via server-side HMAC-SHA256 + PaymentInquiry.
+ *  2. QR orders require owner-reviewed merchant evidence; gateway orders require
+ *     server-side HMAC-SHA256 and PaymentInquiry before access is granted.
  *  3. Pricing is computed strictly server-side in PKR & paisa (never trusts client amounts).
  *  4. Anti-replay ledger (usedTransactions/{pp_TxnRefNo}) prevents reusing one receipt across accounts.
  *  5. Paid study content & exam banks live strictly behind authenticated APIs (`content-api.js`);
@@ -63,7 +64,8 @@ exports.paymentMessageWebhook = onRequest(
       return;
     }
     const expected = PAYMENT_MESSAGE_BRIDGE_TOKEN.value();
-    const supplied = String(req.get("X-VUP-Bridge-Token") || "");
+    const bearer = String(req.get("Authorization") || "").match(/^Bearer ([^\s]+)$/i);
+    const supplied = String(req.get("X-VUP-Bridge-Token") || bearer?.[1] || "");
     const expectedBytes = Buffer.from(expected || "");
     const suppliedBytes = Buffer.from(supplied);
     if (expectedBytes.length < 32 || suppliedBytes.length !== expectedBytes.length ||
@@ -72,12 +74,16 @@ exports.paymentMessageWebhook = onRequest(
       return;
     }
     const body = req.body && typeof req.body === "object" ? req.body : {};
-    const receipt = parseReceivedQrPayment(body.message);
+    const receipt = parseReceivedQrPayment(body.message ?? body.text);
     if (!receipt) {
       res.status(422).json({ error: "Not a received QR payment message" });
       return;
     }
-    const sender = String(body.sender || "").trim().slice(0, 40);
+    const sender = String(body.sender || body.from || "").trim().slice(0, 40);
+    if (sender !== "8558") {
+      res.status(422).json({ error: "Unrecognized merchant SMS sender" });
+      return;
+    }
     const receiptRef = db.collection("paymentMessageReceipts").doc(receipt.transactionId);
     try {
       await receiptRef.create({
@@ -87,8 +93,7 @@ exports.paymentMessageWebhook = onRequest(
         source: "owner_phone_message",
         receivedAt: admin.firestore.FieldValue.serverTimestamp()
       });
-      const autoUnlocked = await tryAutoMatchQrOrder(receipt.transactionId);
-      res.status(201).json({ accepted: true, autoUnlocked });
+      res.status(201).json({ accepted: true, needsReview: true });
     } catch (error) {
       if (error.code === 6 || error.code === "already-exists") {
         res.status(200).json({ accepted: true, duplicate: true });
@@ -98,69 +103,6 @@ exports.paymentMessageWebhook = onRequest(
     }
   }
 );
-
-/**
- * VU runs two semester seasons per year:
- *  - Fall Semester: October 1 -> end of February (Feb 28/29 23:59:59 PKT)
- *  - Spring Semester: March 1 -> end of September (Sep 30 23:59:59 PKT)
- */
-function getVuSemesterEndTimestamp(now = new Date()) {
-  const pktOffsetMs = 5 * 60 * 60 * 1000;
-  const pkt = new Date(now.getTime() + pktOffsetMs);
-  const year = pkt.getUTCFullYear();
-  const month = pkt.getUTCMonth(); // 0=Jan .. 11=Dec
-  let endUtcMs;
-  if (month >= 9) {
-    // Oct–Dec -> end of February next year (day 0 of March = last day of Feb)
-    endUtcMs = Date.UTC(year + 1, 2, 0, 23, 59, 59, 999) - pktOffsetMs;
-  } else if (month <= 1) {
-    // Jan–Feb -> end of February this year
-    endUtcMs = Date.UTC(year, 2, 0, 23, 59, 59, 999) - pktOffsetMs;
-  } else {
-    // Mar–Sep -> end of September this year
-    endUtcMs = Date.UTC(year, 8, 30, 23, 59, 59, 999) - pktOffsetMs;
-  }
-  return admin.firestore.Timestamp.fromMillis(endUtcMs);
-}
-
-async function tryAutoMatchQrOrder(transactionId) {
-  const receiptRef = db.collection("paymentMessageReceipts").doc(transactionId);
-  const claimRef = db.collection("qrPaymentClaims").doc(transactionId);
-  const usedRef = db.collection("usedQrReceipts").doc(transactionId);
-  return db.runTransaction(async (tx) => {
-    const [receiptSnap, claimSnap, usedSnap] = await Promise.all([
-      tx.get(receiptRef), tx.get(claimRef), tx.get(usedRef)
-    ]);
-    if (!receiptSnap.exists || !claimSnap.exists || usedSnap.exists) return false;
-    const receipt = receiptSnap.data();
-    const claim = claimSnap.data();
-    if (receipt.status !== "needs_review") return false;
-    const orderRef = db.collection("orders").doc(claim.orderId);
-    const userRef = db.collection("users").doc(claim.uid);
-    const [orderSnap, userSnap] = await Promise.all([tx.get(orderRef), tx.get(userRef)]);
-    if (!orderSnap.exists) return false;
-    const order = orderSnap.data();
-    if (order.status !== "pending" || order.paymentMethod !== "jazzcash_qr") return false;
-    if (Number(receipt.amountPaisa) !== Number(order.amountPaisa)) return false;
-
-    const existing = userSnap.exists ? userSnap.data() : {};
-    const mergedCourses = [...new Set([...(existing.entitledCourses || []), ...(order.courses || [])])];
-    const now = admin.firestore.FieldValue.serverTimestamp();
-    const semesterExpiresAt = getVuSemesterEndTimestamp();
-
-    tx.create(usedRef, { transactionId, orderId: claim.orderId, uid: claim.uid, amountPaisa: receipt.amountPaisa, approvedAt: now });
-    tx.update(receiptRef, { status: "approved", matchedOrderId: claim.orderId, approvedAt: now, autoApproved: true });
-    tx.update(orderRef, { status: "paid", paidAt: now, verifiedBy: "auto_qr_sms_bridge", matchedTransactionId: transactionId });
-    tx.set(userRef, {
-      entitledCourses: mergedCourses,
-      planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
-      paymentStatus: "paid",
-      semesterExpiresAt,
-      updatedAt: now
-    }, { merge: true });
-    return true;
-  });
-}
 
 /** Recent QR receipt candidates for the owner review screen. */
 exports.listPaymentMessageReceipts = onCall({ region: "asia-south1" }, async (req) => {
@@ -197,10 +139,11 @@ exports.approveQrEnrollment = onCall({ region: "asia-south1" }, async (req) => {
   const orderId = String(req.data?.orderId || "").trim();
   const transactionId = String(req.data?.transactionId || "").trim().toUpperCase();
   const reviewNote = String(req.data?.reviewNote || "").trim();
+  const merchantConfirmed = req.data?.merchantConfirmed === true;
   if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId) ||
       !/^[0-9A-Z-]{8,40}$/.test(transactionId) ||
-      reviewNote.length < 8 || reviewNote.length > 200) {
-    throw new HttpsError("invalid-argument", "Order ID, QR transaction ID, and review note of 8–200 characters are required.");
+      reviewNote.length < 8 || reviewNote.length > 200 || !merchantConfirmed) {
+    throw new HttpsError("invalid-argument", "Order ID, QR transaction ID, merchant confirmation, and review note of 8–200 characters are required.");
   }
 
   const orderRef = db.collection("orders").doc(orderId);
@@ -259,7 +202,7 @@ exports.approveQrEnrollment = onCall({ region: "asia-south1" }, async (req) => {
     tx.update(orderRef, {
       status: "paid", retrievalRefNo: transactionId,
       verifiedBy: req.auth.token.email || req.auth.uid,
-      verificationSource: "owner_qr_review", manualReviewNote: reviewNote,
+      verificationSource: "owner_qr_review", merchantConfirmed: true, manualReviewNote: reviewNote,
       verifiedAt: admin.firestore.FieldValue.serverTimestamp()
     });
     tx.set(userRef, {
@@ -297,6 +240,9 @@ async function settleOrderAndGrantEntitlements({
       throw new HttpsError("not-found", "Order reference not found.");
     }
     const order = orderSnap.data();
+    if (order.paymentMethod === "jazzcash_qr") {
+      throw new HttpsError("failed-precondition", "QR payments require a claimed receipt and owner QR review.");
+    }
     const userRef = db.collection("users").doc(order.uid);
     const userSnap = await tx.get(userRef);
     if (userSnap.exists && userSnap.data().accessHold === true && source !== "owner_manual") {
@@ -370,6 +316,7 @@ exports.checkStudentAccess = onCall({ region: "asia-south1" }, async (req) => {
     email: access.email,
     emailVerified: access.emailVerified,
     paymentStatus: access.paymentStatus,
+    expiresAt: access.expiresAt,
     entitledCourses: access.entitledCourses
   };
 });
@@ -428,7 +375,7 @@ exports.createOrder = onCall({ region: "asia-south1" }, async (req) => {
   };
 });
 
-/** Student claim for a QR transfer; matching receipts still require owner review. */
+/** A student claim reserves a transaction ID for review; it never grants access. */
 exports.claimQrPayment = onCall({ region: "asia-south1" }, async (req) => {
   if (!req.auth || !req.auth.token.email_verified) {
     throw new HttpsError("unauthenticated", "A verified account is required.");
@@ -471,51 +418,12 @@ exports.claimQrPayment = onCall({ region: "asia-south1" }, async (req) => {
         createdAt: admin.firestore.FieldValue.serverTimestamp()
       });
     }
-    const userRef = db.collection("users").doc(req.auth.uid);
-    const userSnap = await tx.get(userRef);
-    const existing = userSnap.exists ? userSnap.data() : {};
-    const mergedCourses = [...new Set([...(existing.entitledCourses || []), ...(order.courses || [])])];
-    const now = admin.firestore.FieldValue.serverTimestamp();
-
-    if (receiptSnap.exists && receiptSnap.data().status === "needs_review" && Number(receiptSnap.data().amountPaisa) === Number(order.amountPaisa)) {
-      const semesterExpiresAt = getVuSemesterEndTimestamp();
-      tx.create(usedRef, { transactionId, orderId, uid: req.auth.uid, amountPaisa: order.amountPaisa, approvedAt: now });
-      tx.update(receiptRef, { status: "approved", matchedOrderId: orderId, approvedAt: now, autoApproved: true });
-      tx.update(orderRef, {
-        claimedQrTransactionId: transactionId,
-        qrMatchStatus: "approved",
-        status: "paid",
-        paidAt: now,
-        verifiedBy: "auto_qr_sms_bridge",
-        matchedTransactionId: transactionId,
-        claimSubmittedAt: now
-      });
-      tx.set(userRef, {
-        entitledCourses: mergedCourses,
-        planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
-        paymentStatus: "paid",
-        expiresAt: semesterExpiresAt,
-        updatedAt: now
-      }, { merge: true });
-      return { status: "paid", autoApproved: true, orderId };
-    }
-
-    const provisionalExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 24 * 60 * 60 * 1000);
     tx.update(orderRef, {
       claimedQrTransactionId: transactionId,
-      qrMatchStatus: "provisional_access",
-      claimSubmittedAt: now
+      qrMatchStatus: receiptSnap.exists ? "receipt_seen" : "awaiting_receipt",
+      claimSubmittedAt: admin.firestore.FieldValue.serverTimestamp()
     });
-    if (existing.paymentStatus !== "paid") {
-      tx.set(userRef, {
-        entitledCourses: mergedCourses,
-        planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
-        paymentStatus: "provisional",
-        expiresAt: provisionalExpiresAt,
-        updatedAt: now
-      }, { merge: true });
-    }
-    return { status: "provisional", provisionalHours: 24, orderId };
+    return { status: receiptSnap.exists ? "receipt_seen" : "pending_review", orderId };
   });
 });
 
