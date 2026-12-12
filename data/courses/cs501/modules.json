@@ -174,6 +174,81 @@
           "examFocus": {
             "testedRule": "Always compare machines by Execution Time = (IC × CPI) / f, never by MIPS alone—a machine with higher MIPS can have a worse execution time if its IC is much larger.",
             "commonMistake": "Applying S_enh directly to total time instead of dividing only F_enh by S_enh in Amdahl's Law, or confusing behavioral RTL (<-) with alias naming (:=)."
+          },
+          "learningGuide": {
+            "topicId": "calculate-processor-execution-time",
+            "title": "Calculate processor execution time",
+            "aliases": [
+              "CPU time",
+              "execution time",
+              "CPI",
+              "instruction count",
+              "clock frequency",
+              "clock rate",
+              "weighted CPI"
+            ],
+            "source": {
+              "title": "Virtual University CS501 Advance Computer Architecture Lecture Handouts",
+              "fileName": "CS501_vu_updated_1H-UF1W7.pdf",
+              "sections": [
+                "Lecture 3, Measures of Performance and Execution Time"
+              ],
+              "pdfPages": [
+                42
+              ],
+              "printedPages": [
+                42
+              ]
+            },
+            "beginner": {
+              "summary": "A program needs a certain number of instructions. Each instruction needs some clock ticks. Once you know how many ticks the whole job needs, divide by the number of ticks the processor gets per second.",
+              "steps": [
+                "Get the executed instruction count for the job.",
+                "Multiply by the average cycles per instruction to get total cycles.",
+                "Divide the total cycles by cycles per second to get seconds."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "For a Central Processing Unit (CPU), estimate processor time as instruction count × average cycles per instruction (CPI) × clock period. Clock period is seconds per cycle, so you can divide by clock frequency in cycles per second instead.",
+                "If instruction classes have distinct costs, weight the cycles per instruction by the number or fraction of executed instructions in each class. Using instruction count × weighted CPI gives the same total as adding the cycles for the individual classes. Compare the same task under stated measurement conditions. A higher clock frequency alone does not establish shorter execution time."
+              ],
+              "example": {
+                "prompt": "A program executes 80 million instructions at 2 cycles each and 20 million instructions at 5 cycles each. The clock runs at 2 gigahertz (GHz). Find the average cycles per instruction and processor time.",
+                "steps": [
+                  "The two classes use 160 million cycles and 100 million cycles. Their total is 260 million cycles.",
+                  "Divide 260 million cycles by 100 million instructions to get 2.6 cycles per instruction.",
+                  "A 2 GHz clock completes 2 billion cycles per second. Divide 260 million by 2 billion to get 0.13 seconds."
+                ],
+                "answer": "Average CPI = 2.6. Processor time = 0.13 seconds."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Find total cycles before converting to time.",
+                "Weight cycles per instruction by executed instruction counts, not by the number of instruction classes.",
+                "Divide by frequency in cycles per second. Compare execution times for the same task."
+              ]
+            },
+            "practice": {
+              "prompt": "A 2.5 GHz processor executes 120 million instructions averaging 2 cycles per instruction. A 2 GHz processor runs the same task using 90 million instructions averaging 2 cycles per instruction. Which has the shorter processor time?",
+              "hint": "Calculate total cycles for each processor before dividing by frequency.",
+              "steps": [
+                "The first processor uses 240 million cycles. Divide by 2.5 billion cycles per second to obtain 0.096 seconds.",
+                "The second processor uses 180 million cycles. Divide by 2 billion cycles per second to obtain 0.090 seconds.",
+                "Compare the two durations in the same unit."
+              ],
+              "answer": "The 2 GHz processor finishes sooner, at 0.090 seconds rather than 0.096 seconds."
+            },
+            "practiceQuestionIds": [
+              "cs501_p1_m20",
+              "cs501_p1_m21"
+            ],
+            "diagram": {
+              "alt": "The worked program uses 160 million cycles for its first class and 100 million for its second. Add them to get 260 million cycles, then divide by 2 billion cycles per second to get 0.13 seconds.",
+              "caption": "Add the class costs in cycles and convert to seconds once.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 365\" role=\"img\" font-family=\"Arial, sans-serif\"><title>Turn instruction counts into processor time</title><desc>The worked program uses 160 million cycles for its first class and 100 million for its second. Add them to get 260 million cycles, then divide by 2 billion cycles per second to get 0.13 seconds.</desc><rect x=\"1\" y=\"1\" width=\"548\" height=\"363\" rx=\"15\" fill=\"#fbfcff\" stroke=\"#b8c6d9\"/><rect x=\"16\" y=\"15\" width=\"518\" height=\"40\" rx=\"9\" fill=\"#122a4d\"/><text x=\"29\" y=\"41\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">Turn instruction counts into processor time</text><rect x=\"26\" y=\"67\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"101\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"94\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">80 million × 2 and 20 million × 5</text><text x=\"76\" y=\"118\" font-size=\"16\" fill=\"#243a58\">160 million + 100 million cycles</text><rect x=\"26\" y=\"154\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"188\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"181\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Add both classes</text><text x=\"76\" y=\"205\" font-size=\"16\" fill=\"#243a58\">260 million total cycles</text><rect x=\"26\" y=\"241\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#e9f5f0\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"275\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Divide by clock frequency</text><text x=\"76\" y=\"292\" font-size=\"16\" fill=\"#243a58\">0.13 seconds</text><path d=\"M51 136 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><path d=\"M51 223 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><text x=\"26\" y=\"334\" font-size=\"14\" fill=\"#243a58\">Clock frequency = 2 billion cycles per second</text></svg>"
+            }
           }
         }
       ]
@@ -555,7 +630,7 @@
               "Cycle 2 (1,0 -> A <- A - M): A = 10011; ASR -> A=11001, Q=10110, Q_-1=1.",
               "Cycle 3 (0,1 -> A <- A + M): A = 11001 + 01101 = 00110; ASR -> A=00011, Q=01011, Q_-1=0.",
               "Cycle 4 (1,0 -> A <- A - M): A = 00011 + 10011 = 10110; ASR -> A=11011, Q=00101, Q_-1=1.",
-              "Cycle 5 (1,1 -> Shift): ASR -> A=11101, Q=10010, Q_-1=1. Read 10-bit product (A, Q) = 111101_10010? Wait: A=11101, Q=10010 -> 1111010010? Let us check decimal: 1111010010 in 2's complement = -(0000101101 + 1) = -(45+1)... wait check Cycle 1-5 bit by bit: Init A=00000 Q=11010 Q-1=0. C1(00): ASR -> A=00000 Q=01101 Q-1=0. C2(10): A=10011; ASR -> A=11001 Q=10110 Q-1=1. C3(01): A=11001+01101=00110; ASR -> A=00011 Q=01011 Q-1=0. C4(10): A=00011+10011=10110; ASR -> A=11011 Q=00101 Q-1=1. C5(11): ASR -> A=11101 Q=10010 Q-1=1. Value of 1110110010_2 = -512 + 256 + 128 + 64 + 16 + 2 = -46? Wait: why? Let us check Cycle 4 ASR of A=10110, Q=01011: shifting 10110_01011 right arithmetic gives A=11011, Q=00101, Q-1=1 (correct!). Why did 1110110010 give -46? Because (-6) in 5-bit 2's complement is 32 - 6 = 26 = 11010_2! Wait: 11101_10010 = -512 + 256 + 128 + 64 + 16 + 2 = -46? No! 256+128+64 = 448; 448 + 16 + 2 = 466; 466 - 512 = -46! Why -46 instead of -78?! Aha! Look at Cycle 4: Q was 01011 before Cycle 4, Q0=1, Q-1=0 -> 10 -> A=00011 + 10011 = 10110. Shift right: A=11011, Q=00101? NO! The LSB of A=10110 was 0, so Q gets 0 at MSB -> Q becomes 00101! Wait: in Cycle 3: A=00110, Q=10110 -> shift right: A=00011, Q=01011, Q-1=0! Then Cycle 4: Q0=1, Q-1=0 -> 10 -> A-M: 00011 + 10011 = 10110. Shift right: A=11011, Q=00101, Q-1=1. Cycle 5: Q0=1, Q-1=1 -> 11 -> Shift right: A=11101, Q=10010, Q-1=1! Wait why did +13 * -6 give -46?! Check -M! M = +13 = 01101. Invert: 10010 + 1 = 10011 (-13). Check Cycle 2: A = 10011 (-13). ASR -> 11001 (-7? Wait: -13 / 2 in arithmetic shift is -6.5 -> -7 with bit 1 entering Q!). Wait: -78 in 10-bit 2's complement is 1024 - 78 = 946 = 512+256+128+32+16+2 = 1110110010_2!! AHA! Look at my mental arithmetic: 512-256-128-64-16-2? NO, 256+128+64 = 448, and 1110110010 has bit 5 (32) = 1? Look at A=11101 (bits 9..5: 1,1,1,0,1 -> 512, 256, 128, 0, 32!!) NOT 64!! Bit 8=256, Bit 7=128, Bit 6=0, Bit 5=32! 416+32+16+2 = 434 -> 434 - 512 = -78!! YES! 11101_10010_2 IS -78!!"
+              "Cycle 5 (1,1 → Shift): ASR gives A = 11101, Q = 10010, and Q_-1 = 1. Join A and Q to get the signed 10-bit result 1110110010. The unsigned value is 946, so the signed value is 946 − 1024 = −78."
             ],
             "answer": "Final 10-bit product (A, Q) = 1110110010_2 = -512 + 256 + 128 + 32 + 16 + 2 = -78, which equals (+13) × (-6) exactly."
           },

@@ -15,7 +15,8 @@
           "Apply the Iron Law: CPU Time = Instruction Count (IC) × Clocks Per Instruction (CPI) × Clock Cycle Time (T).",
           "Evaluate MIPS, MFLOPS, SPEC ratios, and Amdahl's Law speedup bounds for partial hardware improvements."
         ],
-        "checkpoint": "Compute CPU Time and weighted CPI for two instruction mixes and determine maximum Amdahl speedup when 75% of execution is accelerated by 5×."
+        "checkpoint": "Compute CPU Time and weighted CPI for two instruction mixes and determine maximum Amdahl speedup when 75% of execution is accelerated by 5×.",
+        "lessonSection": 1
       },
       {
         "week": 2,

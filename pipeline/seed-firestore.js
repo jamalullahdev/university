@@ -23,6 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const { loadCourseDir, validateCourseObject, REQUIRED_FILES } = require("./validate-data");
 const { CANONICAL_COURSES } = require("../functions/auth-guard");
+const { buildLessonOutline } = require("../functions/lesson-outline");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_DATA_DIR = path.join(ROOT, "data", "courses");
@@ -72,6 +73,7 @@ function buildFirestoreDocsForCourse(pkg, updatedAt = new Date().toISOString()) 
       meta: pkg.meta,
       studyPlan: pkg.study_plan,
       sources: pkg.sources,
+      lessons: buildLessonOutline(pkg.modules),
       glossary: pkg.glossary,
       schemaVersion: "2.0.0",
       updatedAt

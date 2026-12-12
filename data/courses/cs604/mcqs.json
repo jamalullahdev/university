@@ -60,12 +60,12 @@
     "q": "When an I/O interrupt finishes reading disk data requested by a Waiting (Blocked) process, which exact state does the process transition into next?",
     "o": [
       "Running immediately",
-      "Ready Queue",
+      "Ready",
       "New",
       "Terminated"
     ],
     "a": 1,
-    "e": "I/O completion unblocks the process into the Ready Queue; it must still wait cleanly for the Short-Term Dispatcher to allocate CPU time."
+    "e": "When the requested I/O completes, the process transitions from Waiting to Ready. It can run when the scheduler next selects it for a processor."
   },
   {
     "id": "cs604-p1-q05",

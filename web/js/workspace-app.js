@@ -1,6 +1,5 @@
 /**
- * VU PrepHub — Unified 4-Tab Authenticated Study Workspace Controller
- * Tabs: Study Plan | Mind Map | Exam Portal | Glossary & Sources
+ * VU PrepHub authenticated study workspace.
  */
 import {
   callBackend,
@@ -8,6 +7,7 @@ import {
   subscribeAuth,
   isLoopbackHost
 } from "/js/firebase-client.js";
+import { paths, recommendPath, buildStudyDays } from "/js/study-paths.js";
 
 const SHEET_PREFS_KEY = "vu_sheet_prefs";
 const LAST_COURSE_KEY = "vu_last_course";
@@ -41,13 +41,23 @@ function esc(str) {
     .replace(/'/g, "&#39;");
 }
 
-function buildAbbrMap(glossary, termsUsed) {
+function buildAbbrMap(glossary, termsUsed, phaseId) {
   const map = new Map();
+  const entriesByAbbr = new Map();
   (Array.isArray(glossary) ? glossary : []).forEach((g) => {
     if (g && g.abbr && g.term) {
-      map.set(String(g.abbr).trim(), `${g.term}: ${g.definition || ""}`);
+      const abbr = String(g.abbr).trim();
+      if (!entriesByAbbr.has(abbr)) entriesByAbbr.set(abbr, []);
+      entriesByAbbr.get(abbr).push(g);
     }
   });
+  for (const [abbr, entries] of entriesByAbbr) {
+    const matching = entries.filter((g) => Number(g.phase) === phaseId);
+    const eligible = matching.length ? matching : entries;
+    if (new Set(eligible.map((g) => g.term)).size !== 1) continue;
+    const [entry] = eligible;
+    map.set(abbr, `${entry.term}: ${entry.definition || ""}`);
+  }
   (Array.isArray(termsUsed) ? termsUsed : []).forEach((t) => {
     if (t && t.abbr && t.full) {
       map.set(String(t.abbr).trim(), `${t.full} (${t.abbr}): ${t.plainMeaning || ""}`);
@@ -56,7 +66,7 @@ function buildAbbrMap(glossary, termsUsed) {
   return map;
 }
 
-function formatRichText(raw, abbrMap) {
+function formatRichText(raw, abbrMap, interactive = false) {
   let html = esc(raw || "")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -66,7 +76,7 @@ function formatRichText(raw, abbrMap) {
 
   // Decorate uppercase abbreviations ONLY inside plain text segments (skip HTML tags)
   const parts = html.split(/(<[^>]+>)/g);
-  const keys = Array.from(abbrMap.keys()).filter((k) => /^[A-Z0-9]{2,8}$/.test(k));
+  const keys = Array.from(abbrMap.keys()).filter((k) => /^[A-Za-z0-9]{2,8}$/.test(k));
   if (!keys.length) return html;
   const regex = new RegExp(`\\b(${keys.join("|")})\\b`, "g");
 
@@ -74,6 +84,7 @@ function formatRichText(raw, abbrMap) {
     if (seg.startsWith("<")) return seg;
     return seg.replace(regex, (m) => {
       const tip = abbrMap.get(m);
+      if (tip && interactive) return `<button type="button" class="ws-inline-term" aria-description="${esc(tip)}">${m}</button>`;
       return tip ? `<abbr class="vp-abbr" title="${esc(tip)}">${m}</abbr>` : m;
     });
   }).join("");
@@ -84,7 +95,14 @@ const state = {
   entitledCourses: [],
   progress: {},
   courseCode: "",
-  activeTab: "study",
+  activeTab: "paths",
+  courseRequest: 0,
+  viewRequest: 0,
+  planner: null,
+  lessonMode: "beginner",
+  focusedLesson: null,
+  routeNotice: "",
+  courseQuery: "",
   studyTerm: "midterm",
   activePhaseId: 1,
   practiceOrder: "topic",
@@ -112,11 +130,16 @@ const state = {
   examPhaseFilter: "all",
   examCount: "20",
   examMinutes: 25,
+  examTimed: true,
   examSession: null,
   examAnswers: {},
   examResult: null,
+  examReviewFilter: "missed",
+  examWorkedQuestions: [],
   examTimerHandle: null,
   examSecondsLeft: 0,
+  examStarting: false,
+  examSubmitting: null,
 
   // Glossary state
   glossTerm: "all",
@@ -127,6 +150,65 @@ const mainEl = document.getElementById("wsMain");
 const courseSelectEl = document.getElementById("wsCourseSelect");
 const progressPillEl = document.getElementById("wsProgressPill");
 const userLabelEl = document.getElementById("wsUserLabel");
+const inlineHint = document.getElementById("wsInlineHint");
+let activeHintTerm;
+let hintPinned = false;
+let hintTimer;
+
+function closeInlineHint() {
+  clearTimeout(hintTimer);
+  inlineHint.hidden = true;
+  activeHintTerm = null;
+  hintPinned = false;
+}
+
+function showInlineHint(term) {
+  clearTimeout(hintTimer);
+  activeHintTerm = term;
+  inlineHint.textContent = term.getAttribute("aria-description");
+  inlineHint.hidden = false;
+  const rect = term.getBoundingClientRect();
+  const above = rect.top - inlineHint.offsetHeight - 5;
+  inlineHint.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - inlineHint.offsetWidth - 8))}px`;
+  inlineHint.style.top = `${above >= 6 ? above : rect.bottom + 5}px`;
+}
+
+mainEl.addEventListener("focusin", (event) => {
+  const term = event.target.closest(".ws-inline-term");
+  if (!term) return;
+  if (activeHintTerm !== term) hintPinned = false;
+  showInlineHint(term);
+});
+mainEl.addEventListener("focusout", (event) => {
+  if (activeHintTerm && event.target === activeHintTerm && !hintPinned) closeInlineHint();
+});
+mainEl.addEventListener("pointerover", (event) => {
+  const term = event.target.closest(".ws-inline-term");
+  if (term && !hintPinned && event.pointerType !== "touch") showInlineHint(term);
+});
+function deferHintClose() {
+  clearTimeout(hintTimer);
+  if (activeHintTerm && !hintPinned && document.activeElement !== activeHintTerm) {
+    hintTimer = setTimeout(closeInlineHint, 180);
+  }
+}
+mainEl.addEventListener("pointerout", (event) => {
+  if (event.target === activeHintTerm) deferHintClose();
+});
+inlineHint.addEventListener("pointerenter", () => clearTimeout(hintTimer));
+inlineHint.addEventListener("pointerleave", deferHintClose);
+document.addEventListener("click", (event) => {
+  const term = event.target.closest(".ws-inline-term");
+  if (term && (!hintPinned || activeHintTerm !== term)) {
+    hintPinned = true;
+    showInlineHint(term);
+  } else if (!inlineHint.contains(event.target)) closeInlineHint();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && activeHintTerm) closeInlineHint();
+});
+window.addEventListener("scroll", closeInlineHint, { passive: true, capture: true });
+window.addEventListener("resize", closeInlineHint);
 
 function initWorkspaceTheme() {
   const btn = document.getElementById("wsThemeBtn");
@@ -186,13 +268,28 @@ function renderGateMessage(title, msg, ctaHref, ctaLabel) {
   `;
 }
 
-async function selectCourse(code) {
+function signInHref() {
+  const params = new URLSearchParams({ next: `/workspace${window.location.search}` });
+  return `/login?${params}`;
+}
+
+async function selectCourse(code, route = new URLSearchParams()) {
+  const request = ++state.courseRequest;
+  state.viewRequest++;
   clearExamTimer();
   state.examSession = null;
   state.examResult = null;
+  state.examWorkedQuestions = [];
   state.examAnswers = {};
+  state.examSubmitting = null;
   state.mmSelectedFact = null;
   state.courseCode = code;
+  state.examCount = code === "CS401" ? "all" : "20";
+  state.examTimed = code !== "CS401";
+  state.overview = null;
+  state.courseQuery = "";
+  state.mmQuery = "";
+  state.glossQuery = "";
   try { localStorage.setItem(LAST_COURSE_KEY, code); } catch (_) {}
 
   if (courseSelectEl) courseSelectEl.value = code;
@@ -201,29 +298,28 @@ async function selectCourse(code) {
   mainEl.innerHTML = `<div class="vp-panel vp-glass" style="max-width:520px;margin:40px auto;text-align:center;">Loading <strong>${esc(code)}</strong> study data...</div>`;
 
   try {
-    state.overview = await callBackend("getCourseOverview", { courseCode: code });
-    await ensurePhaseLoaded(state.activePhaseId);
-    renderActiveTab();
+    const overview = await callBackend("getCourseOverview", { courseCode: code });
+    if (request !== state.courseRequest) return;
+    state.overview = overview;
+    state.planner = loadPlanner();
+    await applyRoute(route, false);
   } catch (err) {
+    if (request !== state.courseRequest) return;
     renderGateMessage("Unable to Load Course", err.message || "Check enrollment access for this subject.", "/checkout", "Go to Checkout");
   }
 }
 
-async function ensurePhaseLoaded(phaseId) {
-  const modKey = `${state.courseCode}:${phaseId}`;
-  if (!state.phaseModules.has(modKey)) {
-    const res = await callBackend("getCourseModule", { courseCode: state.courseCode, phaseId });
-    state.phaseModules.set(modKey, res.phase);
-  }
-  const pracKey = `${state.courseCode}:${phaseId}:${state.practiceOrder}`;
-  if (!state.phasePracticeCache.has(pracKey)) {
-    const prac = await callBackend("getPhasePractice", {
-      courseCode: state.courseCode,
-      phaseId,
-      order: state.practiceOrder
-    });
-    state.phasePracticeCache.set(pracKey, prac);
-  }
+async function ensurePhaseLoaded(phaseId, loadPractice = true) {
+  const courseCode = state.courseCode;
+  const order = state.practiceOrder;
+  const modKey = `${courseCode}:${phaseId}`;
+  const pracKey = `${courseCode}:${phaseId}:${order}`;
+  await Promise.all([
+    state.phaseModules.has(modKey) || callBackend("getCourseModule", { courseCode, phaseId })
+      .then((res) => state.phaseModules.set(modKey, res.phase)),
+    !loadPractice || state.phasePracticeCache.has(pracKey) || callBackend("getPhasePractice", { courseCode, phaseId, order })
+      .then((prac) => state.phasePracticeCache.set(pracKey, prac))
+  ]);
 }
 
 async function ensureMindmapLoaded() {
@@ -232,38 +328,467 @@ async function ensureMindmapLoaded() {
   }
 }
 
-function setActiveTab(tab) {
+const routes = { paths: "plan", study: "learn", exam: "practice", mindmap: "mind-map", glossary: "glossary", search: "search" };
+
+function courseRoute(tab, term, lessonId, phaseId) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("course", state.courseCode);
+  url.searchParams.set("term", term);
+  url.searchParams.set("view", routes[tab]);
+  if (lessonId) url.searchParams.set("lesson", lessonId);
+  else url.searchParams.delete("lesson");
+  if (phaseId) url.searchParams.set("phase", String(phaseId));
+  else url.searchParams.delete("phase");
+  url.hash = "";
+  return url;
+}
+
+function lessonOutline(term) {
+  return (state.overview?.lessons || []).filter((lesson) => lesson.term === term);
+}
+
+function resumeKey(term) {
+  return `vu_resume:${state.userInfo.uid || state.userInfo.email}:${state.courseCode}:${term}`;
+}
+
+function rememberedLesson(term) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(resumeKey(term)));
+    const lesson = lessonOutline(term).find((item) => item.id === saved?.id);
+    return lesson ? { lesson, mode: saved.mode } : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function rememberLesson(lesson) {
+  try {
+    localStorage.setItem(resumeKey(lesson.term), JSON.stringify({ id: lesson.id, mode: state.lessonMode }));
+  } catch (_) {}
+}
+
+function openLesson(lesson, mode = "beginner", writeHistory = true) {
+  state.studyTerm = lesson.term;
+  state.activePhaseId = lesson.phaseId;
+  state.focusedLesson = lesson;
+  state.routeNotice = "";
+  state.lessonMode = lessonModes.some(([id]) => id === mode) ? mode : "beginner";
+  return setActiveTab("study", true, `wsLessonSection${lesson.sectionIndex}`, writeHistory);
+}
+
+function applyRoute(params, focus) {
+  const term = params.get("term") === "final" ? "final" : "midterm";
+  const tab = Object.keys(routes).find((key) => routes[key] === params.get("view")) || "paths";
+  const requestedId = params.get("lesson");
+  const target = lessonOutline(term).find((lesson) => lesson.id === requestedId);
+  state.studyTerm = term;
+  if (!state.examSession) updateExamTerm(term);
+  const phases = term === "final" ? [4, 5] : [1, 2, 3];
+  const requestedPhase = Number(params.get("phase"));
+  state.activePhaseId = tab === "study" && phases.includes(requestedPhase) ? requestedPhase : phases[0];
+  state.focusedLesson = null;
+  state.routeNotice = "";
+  if (tab === "study" && requestedId) {
+    if (target) {
+      const resume = rememberedLesson(term);
+      return openLesson(target, resume?.lesson.id === target.id ? resume.mode : "beginner", false);
+    }
+    state.routeNotice = "This lesson link is unavailable for this term. Choose a lesson from the course outline.";
+  }
+  return setActiveTab(tab, focus, "", false);
+}
+
+function setActiveTab(tab, focusContent = false, sectionId = "", writeHistory = true) {
+  if (!state.overview) return Promise.resolve();
+  const course = state.courseCode;
+  const lesson = state.focusedLesson;
   state.activeTab = tab;
+  const term = tab === "exam" ? state.examTerm : state.studyTerm;
+  if (writeHistory) {
+    const url = courseRoute(tab, term, tab === "study" ? lesson?.id : "", tab === "study" && !lesson ? state.activePhaseId : null);
+    if (url.href !== window.location.href) history.pushState(null, "", url);
+  }
   document.querySelectorAll("[data-ws-tab]").forEach((btn) => {
     const on = btn.getAttribute("data-ws-tab") === tab;
     btn.classList.toggle("is-active", on);
-    btn.setAttribute("aria-selected", String(on));
+    if (on) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
-  renderActiveTab();
+  return renderActiveTab().then(() => {
+    if (focusContent && state.activeTab === tab && course === state.courseCode && lesson === state.focusedLesson) {
+      if (tab === "search") {
+        document.getElementById("wsCourseSearch")?.focus();
+        return;
+      }
+      const section = sectionId && document.getElementById(sectionId);
+      if (section) {
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: "start", behavior: "instant" });
+      } else {
+        mainEl.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+  });
 }
 
 document.querySelectorAll("[data-ws-tab]").forEach((btn) => {
-  btn.addEventListener("click", () => setActiveTab(btn.getAttribute("data-ws-tab")));
+  btn.addEventListener("click", () => setActiveTab(btn.getAttribute("data-ws-tab"), true));
+});
+
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("course")?.trim().toUpperCase() || state.initialCourse;
+  if (!state.entitledCourses.includes(code)) return;
+  if (code !== state.courseCode) selectCourse(code, params);
+  else if (state.overview) applyRoute(params, true);
 });
 
 async function renderActiveTab() {
   if (!state.overview) return;
-  if (state.activeTab === "study") {
-    await ensurePhaseLoaded(state.activePhaseId);
-    renderStudyPlanTab();
-  } else if (state.activeTab === "mindmap") {
-    mainEl.innerHTML = `<div class="vp-panel vp-glass" style="text-align:center;margin:30px auto;max-width:440px;">Loading interactive Mind Map...</div>`;
-    await ensureMindmapLoaded();
-    renderMindmapTab();
-  } else if (state.activeTab === "exam") {
-    renderExamTab();
-  } else if (state.activeTab === "glossary") {
-    renderGlossaryTab();
+  closeInlineHint();
+  const view = ++state.viewRequest;
+  try {
+    if (state.activeTab === "paths") {
+      renderPathsTab();
+    } else if (state.activeTab === "study") {
+      await ensurePhaseLoaded(state.activePhaseId, !state.focusedLesson);
+      if (view === state.viewRequest) {
+        renderStudyPlanTab();
+        if (state.focusedLesson && document.getElementById(`wsLessonSection${state.focusedLesson.sectionIndex}`)) {
+          rememberLesson(state.focusedLesson);
+        }
+      }
+    } else if (state.activeTab === "mindmap") {
+      mainEl.innerHTML = '<p class="ws-paths" role="status">Loading mind map…</p>';
+      await ensureMindmapLoaded();
+      if (view === state.viewRequest) renderMindmapTab();
+    } else if (state.activeTab === "exam") {
+      renderExamTab();
+    } else if (state.activeTab === "glossary") {
+      renderGlossaryTab();
+    } else if (state.activeTab === "search") {
+      renderCourseSearch();
+    }
+  } catch (error) {
+    if (view !== state.viewRequest) return;
+    mainEl.innerHTML = `<section class="ws-paths" role="alert"><h1>Could not load this section</h1><p>${esc(error.message)}</p><button type="button" class="vp-btn vp-btn-ghost" id="wsRetry">Try again</button></section>`;
+    document.getElementById("wsRetry")?.addEventListener("click", renderActiveTab);
   }
+}
+
+function plannerKey() {
+  return `vu_study_plan:${state.userInfo.email}:${state.courseCode}`;
+}
+
+function loadPlanner() {
+  try {
+    return JSON.parse(localStorage.getItem(plannerKey())) || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function savePlanner() {
+  try {
+    localStorage.setItem(plannerKey(), JSON.stringify(state.planner));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function openPlanPhase(term, phaseId, mode, lessonSection) {
+  const target = lessonOutline(term).find((lesson) => lesson.phaseId === phaseId && String(lesson.sectionIndex) === lessonSection);
+  if (target) return openLesson(target, mode);
+  state.focusedLesson = null;
+  state.routeNotice = "";
+  state.studyTerm = term;
+  state.activePhaseId = phaseId;
+  state.lessonMode = mode;
+  setActiveTab("study", true, lessonSection === undefined ? "" : `wsLessonSection${lessonSection}`);
+}
+
+function renderCourseSearch() {
+  const term = state.studyTerm;
+  mainEl.innerHTML = `
+    <section class="ws-paths">
+      <header class="ws-path-header">
+        <p class="ws-course-label">${esc(state.courseCode)} · ${term === "final" ? "Final" : "Midterm"}</p>
+        <h1>Search course</h1>
+      </header>
+      <div class="ws-planner">
+        <label for="wsCourseSearch">Lesson or glossary term</label>
+        <input type="search" id="wsCourseSearch" value="${esc(state.courseQuery)}" placeholder="Search by topic or abbreviation" autocomplete="off" />
+        <p id="wsSearchCount" role="status"></p>
+        <div id="wsSearchResults"></div>
+      </div>
+    </section>`;
+  const input = document.getElementById("wsCourseSearch");
+  const results = document.getElementById("wsSearchResults");
+  const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  function updateResults() {
+    state.courseQuery = input.value;
+    const query = normalize(input.value);
+    document.getElementById("wsSearchCount").textContent = "";
+    if (!query) {
+      results.replaceChildren();
+      return;
+    }
+    const matches = (value) => {
+      const item = normalize(value);
+      return query.length <= 3 ? item.split(" ").includes(query) : query.split(" ").every((word) => item.includes(word));
+    };
+    const lessons = lessonOutline(term).filter((lesson) => [lesson.title, ...lesson.aliases].some(matches));
+    const glossary = (state.overview.glossary || []).filter((item) =>
+      (!item.termScope || item.termScope === "all" || item.termScope === term) &&
+      [item.abbr, item.term].some(matches)).sort((first, second) =>
+      Number(normalize(second.abbr) === query) - Number(normalize(first.abbr) === query));
+    document.getElementById("wsSearchCount").textContent = `${lessons.length + glossary.length} results`;
+    results.innerHTML = `
+      ${lessons.length ? `<h2>Lessons</h2><ul>${lessons.map((lesson) =>
+        `<li><a href="${esc(courseRoute("study", term, lesson.id).href)}" data-lesson-link="${esc(lesson.id)}">${esc(lesson.title)}</a> <span>${esc(lesson.chapter)}</span></li>`).join("")}</ul>` : ""}
+      ${glossary.length ? `<h2>Glossary</h2><dl>${glossary.map((item) =>
+        `<dt>${esc(item.abbr)} · ${esc(item.term)}</dt><dd>${esc(item.definition)}</dd>`).join("")}</dl>` : ""}
+      ${!lessons.length && !glossary.length ? '<p>Try a different term, or <button type="button" class="ws-topic-link" id="wsBrowseFromSearch">browse lessons</button>.</p>' : ""}
+    `;
+    bindLessonLinks(results);
+    document.getElementById("wsBrowseFromSearch")?.addEventListener("click", () => {
+      state.focusedLesson = null;
+      setActiveTab("study", true);
+    });
+  }
+  input.addEventListener("input", updateResults);
+  updateResults();
+}
+
+function bindLessonLinks(parent = mainEl) {
+  parent.querySelectorAll("[data-lesson-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const lesson = state.overview?.lessons.find((item) => item.id === link.dataset.lessonLink);
+      if (!lesson) return;
+      event.preventDefault();
+      const saved = rememberedLesson(lesson.term);
+      openLesson(lesson, saved?.lesson.id === lesson.id ? saved.mode : "beginner");
+    });
+  });
+}
+
+function reviewLessonLink(lesson) {
+  return lesson ? `<p><a class="ws-topic-link" href="${esc(courseRoute("study", lesson.term, lesson.id).href)}" data-lesson-link="${esc(lesson.id)}">Review lesson · ${esc(lesson.title)}</a></p>` : "";
+}
+
+function renderPathsTab() {
+  const { meta, studyPlan } = state.overview;
+  const plan = state.planner;
+  const term = plan?.term ?? state.studyTerm;
+  const weeks = Array.isArray(studyPlan?.[term]?.weeks) ? studyPlan[term].weeks : [];
+  const schedule = plan ? buildStudyDays(weeks, plan.days, plan.minutes, plan.path) : [];
+  const completed = new Set(Array.isArray(plan?.completed) ? plan.completed : []);
+  const nextDay = schedule.find((day) => !completed.has(day.day))?.day;
+  const chunks = Array.from({ length: Math.ceil(schedule.length / 7) }, (_, i) => schedule.slice(i * 7, i * 7 + 7));
+  const chosen = paths.find((path) => path.id === plan?.path);
+  const recommendation = paths.find((path) => path.id === recommendPath(plan?.days, plan?.goal));
+  const resume = rememberedLesson(state.studyTerm);
+  const nextLesson = resume?.lesson || lessonOutline(state.studyTerm)[0];
+
+  mainEl.innerHTML = `
+    <div class="ws-paths">
+      <header class="ws-path-header">
+        <p class="ws-course-label">${esc(meta?.code || state.courseCode)} · ${esc(meta?.title)}</p>
+        <h1>Choose how to study</h1>
+        ${nextLesson ? `<p class="ws-next-lesson"><a class="vp-btn vp-btn-primary" href="${esc(courseRoute("study", nextLesson.term, nextLesson.id).href)}" data-lesson-link="${esc(nextLesson.id)}">${resume ? "Continue studying" : "Open lesson"}</a> <span>${esc(nextLesson.title)}</span></p>` : ""}
+      </header>
+      <div class="ws-path-options" aria-label="Study paths">
+        ${paths.map((path) => `
+          <button class="ws-path-option" type="button" data-path-choice="${path.id}">
+            <strong>${path.title}</strong>
+            <span>${path.description}</span>
+          </button>`).join("")}
+      </div>
+      <section class="ws-planner" aria-labelledby="wsPlannerTitle">
+        <header>
+          <h2 id="wsPlannerTitle">Build my plan</h2>
+          <p>Set your exam term and available time. You can choose a path or take the recommendation.</p>
+        </header>
+        <form id="wsPlannerForm">
+          <label>Exam term
+            <select name="term">
+              <option value="midterm">Midterm</option>
+              <option value="final" ${term === "final" ? "selected" : ""}>Final</option>
+            </select>
+          </label>
+          <label>Study days available
+            <input name="days" type="number" min="1" max="365" required value="${esc(plan?.days ?? 35)}" />
+          </label>
+          <label>Minutes per study day
+            <input name="minutes" type="number" min="15" max="720" required value="${esc(plan?.minutes ?? 45)}" />
+          </label>
+          <label>Study priority
+            <select name="goal">
+              <option value="learn">Understand the material</option>
+              <option value="practice" ${plan?.goal === "practice" ? "selected" : ""}>Practice for the exam</option>
+            </select>
+          </label>
+          <label>Study path
+            <select name="path">
+              <option value="auto">Recommend a path</option>
+              ${paths.map((path) => `<option value="${path.id}" ${plan?.choice === path.id ? "selected" : ""}>${path.title}</option>`).join("")}
+            </select>
+          </label>
+          <button class="vp-btn vp-btn-primary" type="submit">${plan ? "Update plan" : "Create plan"}</button>
+        </form>
+        <p id="wsPlannerNotice" role="status"></p>
+      </section>
+      ${chosen ? `
+        <section class="ws-schedule" aria-labelledby="wsScheduleTitle">
+          <header class="ws-schedule-header">
+            <div>
+              <p class="ws-course-label">${term === "final" ? "Final" : "Midterm"} · ${esc(plan.minutes)} min a day</p>
+              <h2 id="wsScheduleTitle" tabindex="-1">${chosen.title}</h2>
+            </div>
+            <button class="vp-btn vp-btn-ghost" type="button" id="wsGoPractice">Open exam practice</button>
+          </header>
+          ${chosen.id === "sprint" ? "<p>This plan prioritizes review. Use Guided study when you have time to build full coverage.</p>" : ""}
+          ${plan.choice === "auto" ? `<p>Recommended for ${esc(plan.days)} available ${plan.days === 1 ? "day" : "days"} and your study priority.</p>` :
+            chosen.id !== recommendation?.id ? `<p>The planner suggests ${esc(recommendation?.title)} for these settings. Your selection is still active.</p>` : ""}
+          ${!chunks.length ? "<p>A schedule is unavailable for this term. You can still open practice or switch terms.</p>" : ""}
+          ${chunks.length ? `<p id="wsScheduleProgress" aria-live="polite">${completed.size} / ${schedule.length} study days complete</p>` : ""}
+          ${chunks.map((chunk, i) => `
+            <details class="ws-schedule-group" ${(nextDay ? chunk.some((day) => day.day === nextDay) : i === 0) ? "open" : ""}>
+              <summary>${chunk.length === 1 ? `Day ${chunk[0].day}` : `Days ${chunk[0].day}–${chunk.at(-1).day}`}</summary>
+              <ol start="${chunk[0].day}">
+                ${chunk.map((day) => `
+                  <li>
+                    <details ${day.day === nextDay ? "open" : ""}>
+                      <summary>${esc(day.task)}</summary>
+                      ${day.objective ? `<p>${esc(day.objective)}</p>` : ""}
+                      <ul class="ws-schedule-times">${day.steps.map(([time, action]) => `<li>${esc(time)} min · ${esc(action)}</li>`).join("")}</ul>
+                      <ul class="ws-schedule-topics">
+                        ${day.units.map((unit) => `
+                          <li>
+                            <strong>${esc(unit.title)}</strong>
+                            <span>${esc(unit.lectureRange)}${unit.checkpoint ? ` · ${esc(unit.checkpoint)}` : ""}</span>
+                            <button type="button" class="ws-topic-link" data-plan-phase="${esc(unit.phaseId)}" ${Number.isInteger(unit.lessonSection) ? `data-plan-section="${unit.lessonSection}"` : ""}>
+                              ${Number.isInteger(unit.lessonSection) ? "Open topic" : `Open phase ${esc(unit.phaseId)} lessons`}
+                            </button>
+                          </li>`).join("")}
+                      </ul>
+                      <label class="ws-day-complete"><input type="checkbox" data-complete-day="${day.day}" ${completed.has(day.day) ? "checked" : ""} /> Mark day ${day.day} complete</label>
+                    </details>
+                  </li>`).join("")}
+              </ol>
+            </details>`).join("")}
+        </section>` : ""}
+    </div>`;
+
+  const form = document.getElementById("wsPlannerForm");
+  bindLessonLinks();
+  mainEl.querySelectorAll("[data-path-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const path = button.dataset.pathChoice;
+      if (path === "practice") {
+        if (!state.examSession) {
+          updateExamTerm(form.elements.term.value);
+          state.examPhaseFilter = "all";
+        }
+        setActiveTab("exam", true);
+        return;
+      }
+      form.elements.path.value = path;
+      if (path === "sprint") form.elements.days.value = 1;
+      form.elements.days.focus();
+    });
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const days = Number(values.get("days"));
+    const minutes = Number(values.get("minutes"));
+    const goal = values.get("goal");
+    const choice = values.get("path");
+    const nextPlan = {
+      term: values.get("term"),
+      days,
+      minutes,
+      goal,
+      choice,
+      path: choice === "auto" ? recommendPath(days, goal) : choice
+    };
+    const samePlan = ["term", "days", "minutes", "path"].every((key) => plan?.[key] === nextPlan[key]);
+    state.planner = { ...nextPlan, completed: samePlan ? [...completed] : [] };
+    const saved = savePlanner();
+    renderPathsTab();
+    document.getElementById("wsPlannerNotice").textContent = saved ? "Plan saved on this device." : "Plan ready for this visit.";
+    document.getElementById("wsScheduleTitle")?.focus();
+  });
+  mainEl.querySelectorAll("[data-complete-day]").forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      const day = Number(checkbox.dataset.completeDay);
+      if (checkbox.checked) completed.add(day);
+      else completed.delete(day);
+      state.planner.completed = [...completed];
+      savePlanner();
+      document.getElementById("wsScheduleProgress").textContent = `${completed.size} / ${schedule.length} study days complete`;
+    });
+  });
+  mainEl.querySelectorAll("[data-plan-phase]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openPlanPhase(term, Number(button.dataset.planPhase), chosen.id === "guided" ? "core" : chosen.id, button.dataset.planSection);
+    });
+  });
+  document.getElementById("wsGoPractice")?.addEventListener("click", () => {
+    if (!state.examSession) {
+      updateExamTerm(term);
+      state.examPhaseFilter = "all";
+      const drillMinutes = chosen.id === "sprint" ? schedule[0]?.steps.at(-1)[0] : plan.minutes;
+      state.examMinutes = Math.min(50, drillMinutes ?? plan.minutes);
+    }
+    setActiveTab("exam", true);
+  });
+}
+
+const lessonModes = [["beginner", "Beginner"], ["core", "In depth"], ["sprint", "Exam sprint"], ["practice", "Recall check"]];
+
+function diagramImage(svg, alt) {
+  if (typeof svg !== "string" || !/^\s*<svg[\s>]/i.test(svg)) return "";
+  const source = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  return `<img loading="lazy" src="${esc(source)}" alt="${esc(alt)}" />`;
+}
+
+function renderLearningGuide(guide, mode, sectionIndex, abbrMap) {
+  if (!guide) return "";
+  const rich = (text) => formatRichText(text, abbrMap, true);
+  const list = (items, tag = "ul") => `<${tag}>${items.map((item) => `<li>${rich(item)}</li>`).join("")}</${tag}>`;
+  const paragraphs = (items) => items.map((item) => `<p>${rich(item)}</p>`).join("");
+  const example = guide.core.example;
+  const content = {
+    beginner: () => paragraphs([guide.beginner.summary]) + list(guide.beginner.steps, "ol"),
+    core: () => paragraphs(guide.core.paragraphs) + `<h4>Worked example</h4><p>${rich(example.prompt)}</p>` +
+      list(example.steps, "ol") + `<p><strong>${rich(example.answer)}</strong></p>`,
+    sprint: () => list(guide.sprint.takeaways),
+    practice: () => `<p>${rich(guide.practice.prompt)}</p>
+      <details><summary>Show hint</summary><p>${rich(guide.practice.hint)}</p></details>
+      <details><summary>Check answer</summary><p>${rich(guide.practice.answer)}</p>${list(guide.practice.steps, "ol")}</details>`
+  };
+  const diagram = (mode === "beginner" || mode === "core") && guide.diagram;
+  return `
+    <section class="ws-learning-guide" aria-labelledby="wsGuideTitle${sectionIndex}">
+      <h4 id="wsGuideTitle${sectionIndex}">${esc(guide.title)}</h4>
+      <div class="ws-lesson-modes" role="group" aria-label="Lesson depth">
+        ${lessonModes.map(([id, label]) => `<button type="button" class="ws-chip-sm" data-lesson-mode="${id}" aria-pressed="${id === mode}">${label}</button>`).join("")}
+      </div>
+      <div class="ws-lesson-copy">${content[mode]()}</div>
+      ${diagram ? `<figure class="ws-svg-frame">${diagramImage(diagram.svg, diagram.alt)}<figcaption class="ws-svg-caption">${esc(diagram.caption)}</figcaption></figure>` : ""}
+      <p class="ws-guide-source">${esc(guide.source.title)} · ${esc(guide.source.sections.join(", "))} · PDF pages ${esc(guide.source.pdfPages.join(", "))}</p>
+    </section>`;
 }
 
 /* ==================== TAB 1: STUDY PLAN + SHEET CUSTOMIZER + 20 MCQS + 5 SUBJECTIVES ==================== */
 function renderStudyPlanTab() {
+  closeInlineHint();
+  const readingOptionsOpen = Boolean(mainEl.querySelector(".ws-reading-options[open]"));
   const meta = (state.overview && state.overview.meta) || {};
   const studyPlan = (state.overview && state.overview.studyPlan) || {};
   const glossary = (state.overview && state.overview.glossary) || [];
@@ -278,7 +803,11 @@ function renderStudyPlanTab() {
   const practiceData = state.phasePracticeCache.get(pracKey);
   const weeks = (termBlock && Array.isArray(termBlock.weeks) ? termBlock.weeks : []).filter((w) => Number(w.phaseId) === state.activePhaseId);
   const doneNow = getPhaseCompleted(state.courseCode, state.activePhaseId);
-  const abbrGlobal = buildAbbrMap(glossary, []);
+  const abbrGlobal = buildAbbrMap(glossary, [], state.activePhaseId);
+  const lessons = lessonOutline(state.studyTerm);
+  const focused = state.focusedLesson;
+  const lessonLinks = lessons.map((lesson) => `
+    <a class="ws-topic-link" href="${esc(courseRoute("study", lesson.term, lesson.id).href)}" data-lesson-link="${esc(lesson.id)}" ${lesson.id === focused?.id ? 'aria-current="location"' : ""}>${esc(lesson.title)}</a>`).join("");
 
   const customizerHtml = `
     <div class="ws-customizer vp-glass" aria-label="Reading sheet customization">
@@ -344,15 +873,19 @@ function renderStudyPlanTab() {
     ` : ""}
 
     ${sections.map((sec, sIdx) => {
-      const secAbbr = buildAbbrMap(glossary, sec.termsUsed);
+      if (focused && sIdx !== focused.sectionIndex) return "";
+      const secAbbr = buildAbbrMap(glossary, sec.termsUsed, state.activePhaseId);
       const ex = sec.workedExample;
       const ef = sec.examFocus;
       return `
-        <article class="ws-topic-card">
+        <article class="ws-topic-card" id="wsLessonSection${sIdx}" tabindex="-1">
           <span class="vp-badge">Topic ${state.activePhaseId}.${sIdx + 1}</span>
           <h3 style="font-size:1.4rem;margin-top:8px;">${esc(sec.heading)}</h3>
-          ${sec.foundationNote ? `<div class="ws-hook-note"><strong>Why it matters:</strong> ${formatRichText(sec.foundationNote, secAbbr)}</div>` : ""}
-          <div>${formatRichText(sec.explanation, secAbbr)}</div>
+          ${renderLearningGuide(sec.learningGuide, state.lessonMode, sIdx, secAbbr)}
+          ${focused ? `<button type="button" id="wsShowPhasePractice" class="vp-btn vp-btn-ghost">Open phase practice</button>` : ""}
+          ${focused ? `<details class="ws-reading-options" ${state.lessonMode === "core" ? "open" : ""}><summary>Full topic notes</summary>` : ""}
+          ${sec.foundationNote ? `<div class="ws-hook-note"><strong>Why it matters:</strong> ${formatRichText(sec.foundationNote, secAbbr, Boolean(focused))}</div>` : ""}
+          <div>${formatRichText(sec.explanation, secAbbr, Boolean(focused))}</div>
 
           ${Array.isArray(sec.termsUsed) && sec.termsUsed.length ? `
             <div class="ws-terms-row">
@@ -371,7 +904,7 @@ function renderStudyPlanTab() {
 
           ${sec.visual && sec.visual.content ? `
             <figure class="ws-svg-frame">
-              ${sec.visual.content}
+              ${diagramImage(sec.visual.content, sec.visual.alt || sec.visual.caption || sec.heading)}
               <figcaption class="ws-svg-caption">${esc(sec.visual.caption || "")}</figcaption>
             </figure>
           ` : ""}
@@ -393,6 +926,7 @@ function renderStudyPlanTab() {
               <span style="color:var(--ink-muted);"><strong>Avoid Mistake:</strong> ${formatRichText(ef.commonMistake, secAbbr)}</span>
             </div>
           ` : ""}
+          ${focused ? "</details>" : ""}
         </article>
       `;
     }).join("")}
@@ -408,7 +942,7 @@ function renderStudyPlanTab() {
   }
 
   const practiceHtml = `
-    <section class="ws-step-divider" id="wsPhasePractice">
+    <section class="ws-step-divider" id="wsPhasePractice" tabindex="-1">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
         <div>
           <span class="vp-badge">Step 2 · Phase ${state.activePhaseId} Check</span>
@@ -423,6 +957,7 @@ function renderStudyPlanTab() {
       ${pracMcqs.map((q, idx) => {
         const chosen = savedPracAns[q.id];
         const rev = reviewMap.get(q.id);
+        const lesson = rev && lessons.find((item) => item.practiceQuestionIds?.includes(q.id));
         return `
           <div class="ws-practice-q">
             <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
@@ -440,10 +975,11 @@ function renderStudyPlanTab() {
                   cls += " is-active";
                 }
                 const styleSelected = (!rev && chosen === oi) ? 'style="border-color:var(--accent);background:var(--accent-soft);"' : "";
-                return `<button type="button" class="${cls}" ${styleSelected} data-prac-q="${esc(q.id)}" data-prac-o="${oi}"><span class="mono">${String.fromCharCode(65 + oi)}.</span><span>${formatRichText(opt, abbrGlobal)}</span></button>`;
+                return `<button type="button" class="${cls}" ${styleSelected} aria-pressed="${chosen === oi}" data-prac-q="${esc(q.id)}" data-prac-o="${oi}"><span class="mono">${String.fromCharCode(65 + oi)}.</span><span>${formatRichText(opt, abbrGlobal)}</span></button>`;
               }).join("")}
             </div>
             ${rev ? `<div class="vp-sample-feedback"><strong>${rev.ok ? "Correct!" : "Explanation:"}</strong> ${formatRichText(rev.explanation, abbrGlobal)}</div>` : ""}
+            ${reviewLessonLink(lesson)}
           </div>
         `;
       }).join("")}
@@ -488,12 +1024,14 @@ function renderStudyPlanTab() {
   `;
 
   mainEl.innerHTML = `
+    ${state.routeNotice ? `<p class="ws-route-notice" role="status">${esc(state.routeNotice)}</p>` : ""}
     <div class="ws-grid-layout">
       <aside class="ws-sidebar vp-glass">
         <div class="ws-term-bar" role="group" aria-label="Exam Term">
           <button type="button" class="ws-term-btn ${state.studyTerm === "midterm" ? "is-active" : ""}" data-study-term="midterm">Midterm (1–3)</button>
           <button type="button" class="ws-term-btn ${state.studyTerm === "final" ? "is-active" : ""}" data-study-term="final">Final (4–5)</button>
         </div>
+        ${lessonLinks ? `<nav class="ws-lesson-outline" aria-label="Reviewed lessons">${lessonLinks}</nav>` : ""}
         <div style="font-size:0.8rem;color:var(--ink-muted);">
           ${state.studyTerm === "midterm" ? esc(meta.midtermLectures || "Weeks 1–8") : esc(meta.finalLectures || "Weeks 9–16")}
         </div>
@@ -515,30 +1053,47 @@ function renderStudyPlanTab() {
       </aside>
 
       <div>
-        ${customizerHtml}
+        <details class="ws-reading-options" ${readingOptionsOpen ? "open" : ""}><summary>Reading settings</summary>${customizerHtml}</details>
         <div class="ws-paper" data-width="${state.sheet.width}" data-size="${state.sheet.size}" data-tint="${state.sheet.tint}" data-leading="${state.sheet.leading}">
           ${learnHtml}
-          ${practiceHtml}
+          ${focused ? "" : practiceHtml}
         </div>
       </div>
     </div>
   `;
+  bindLessonLinks();
+  document.getElementById("wsShowPhasePractice")?.addEventListener("click", () => {
+    state.focusedLesson = null;
+    setActiveTab("study", true, "wsPhasePractice");
+  });
+
+  mainEl.querySelectorAll("[data-lesson-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const sectionId = button.closest(".ws-topic-card").id;
+      state.lessonMode = button.dataset.lessonMode;
+      if (focused) rememberLesson(focused);
+      renderStudyPlanTab();
+      document.getElementById(sectionId)?.querySelector(`[data-lesson-mode="${state.lessonMode}"]`)?.focus();
+    });
+  });
 
   // Wire Sidebar Term & Phase switches
   mainEl.querySelectorAll("[data-study-term]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       state.studyTerm = btn.getAttribute("data-study-term");
       state.activePhaseId = state.studyTerm === "final" ? 4 : 1;
-      await ensurePhaseLoaded(state.activePhaseId);
-      renderStudyPlanTab();
+      state.focusedLesson = null;
+      state.routeNotice = "";
+      setActiveTab("study", true);
     });
   });
 
   mainEl.querySelectorAll("[data-select-phase]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       state.activePhaseId = Number(btn.getAttribute("data-select-phase"));
-      await ensurePhaseLoaded(state.activePhaseId);
-      renderStudyPlanTab();
+      state.focusedLesson = null;
+      state.routeNotice = "";
+      setActiveTab("study", true);
     });
   });
 
@@ -559,10 +1114,9 @@ function renderStudyPlanTab() {
 
   // Wire Phase Order Toggle (By-Topic vs Random)
   mainEl.querySelectorAll("[data-prac-order]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       state.practiceOrder = btn.getAttribute("data-prac-order");
-      await ensurePhaseLoaded(state.activePhaseId);
-      renderStudyPlanTab();
+      setActiveTab("study");
     });
   });
 
@@ -574,11 +1128,13 @@ function renderStudyPlanTab() {
       if (!state.practiceAnswers[pracKey]) state.practiceAnswers[pracKey] = {};
       state.practiceAnswers[pracKey][qid] = oi;
       renderStudyPlanTab();
+      restoreAnswerFocus("prac", qid, oi);
     });
   });
 
   // Grade Phase 20-MCQ Drill on Server
   document.getElementById("wsGradePhaseDrillBtn")?.addEventListener("click", async () => {
+    const view = state.viewRequest;
     const ans = state.practiceAnswers[pracKey] || {};
     const payloadAns = {};
     pracMcqs.forEach((q) => {
@@ -592,23 +1148,28 @@ function renderStudyPlanTab() {
         answers: payloadAns
       });
       state.practiceResults[pracKey] = result;
-      renderStudyPlanTab();
+      if (view === state.viewRequest) renderStudyPlanTab();
     } catch (err) {
-      alert(err.message || "Could not grade phase check.");
+      if (view === state.viewRequest) alert(err.message || "Could not grade phase check.");
     }
   });
 
   // Wire Phase Complete Buttons
   const toggleComplete = async () => {
+    const view = state.viewRequest;
     const nextDone = !getPhaseCompleted(state.courseCode, state.activePhaseId);
-    const res = await callBackend("saveStudyProgress", {
-      courseCode: state.courseCode,
-      phaseId: state.activePhaseId,
-      completed: nextDone
-    });
-    if (res && res.progress) state.progress = res.progress;
-    updateProgressPill();
-    renderStudyPlanTab();
+    try {
+      const res = await callBackend("saveStudyProgress", {
+        courseCode: state.courseCode,
+        phaseId: state.activePhaseId,
+        completed: nextDone
+      });
+      if (res && res.progress) state.progress = res.progress;
+      updateProgressPill();
+      if (view === state.viewRequest) renderStudyPlanTab();
+    } catch (err) {
+      if (view === state.viewRequest) alert(err.message || "Could not update phase progress.");
+    }
   };
   document.getElementById("wsTogglePhaseDone")?.addEventListener("click", toggleComplete);
   document.getElementById("wsBottomPhaseDone")?.addEventListener("click", toggleComplete);
@@ -638,14 +1199,14 @@ function renderMindmapTab() {
             <button type="button" class="vp-term-btn ${state.mmTerm === "midterm" ? "is-active" : ""}" data-mm-term="midterm">Midterm (1–3)</button>
             <button type="button" class="vp-term-btn ${state.mmTerm === "final" ? "is-active" : ""}" data-mm-term="final">Final (4–5)</button>
           </div>
-          <input type="search" class="vp-search-input" id="mmSearchInput" style="min-width:210px;padding:7px 12px;" value="${esc(state.mmQuery)}" placeholder="Highlight concept..." />
+          <input type="search" class="vp-search-input" id="mmSearchInput" aria-label="Highlight mind map concepts" style="min-width:210px;padding:7px 12px;" value="${esc(state.mmQuery)}" placeholder="Highlight concept..." />
         </div>
 
         <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomOut">-</button>
+          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomOut" aria-label="Zoom out">-</button>
           <span class="mono" style="min-width:52px;text-align:center;font-size:0.84rem;" id="mmZoomReadout">${Math.round(state.mmZoom * 100)}%</span>
-          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomIn">+</button>
-          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomFit">Fit</button>
+          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="mmZoomFit" aria-label="Fit mind map to view">Fit</button>
         </div>
       </div>
 
@@ -675,7 +1236,7 @@ function renderMindmapTab() {
                     ${(ch.details || []).map((dt) => {
                       const hit = q && (dt.label.toLowerCase().includes(q) || dt.keyFact.toLowerCase().includes(q));
                       return `
-                        <button type="button" class="mm-detail-btn" data-mm-fact='${esc(JSON.stringify(dt))}' style="${hit ? "border-color:var(--amber);background:var(--amber-soft);" : ""}">
+                        <button type="button" class="mm-detail-btn${hit ? " is-highlighted" : ""}" data-mm-fact='${esc(JSON.stringify(dt))}'>
                           <strong>${esc(dt.label)}</strong>
                           <div style="font-size:0.78rem;color:var(--ink-muted);">${esc(dt.keyFact)}</div>
                         </button>
@@ -700,7 +1261,10 @@ function renderMindmapTab() {
 
   document.getElementById("mmSearchInput")?.addEventListener("input", (e) => {
     state.mmQuery = e.target.value || "";
-    renderMindmapTab();
+    const query = state.mmQuery.trim().toLowerCase();
+    mainEl.querySelectorAll("[data-mm-fact]").forEach((fact) => {
+      fact.classList.toggle("is-highlighted", Boolean(query && fact.textContent.toLowerCase().includes(query)));
+    });
   });
 
   const applyZoom = (z) => {
@@ -734,6 +1298,15 @@ function renderMindmapTab() {
 }
 
 /* ==================== TAB 3: EXAM PORTAL (MIDTERM VS FINAL + 1-50 MIN SLIDER + SERVER GRADING) ==================== */
+function updateExamTerm(term) {
+  if (term !== state.examTerm) state.examPhaseFilter = "all";
+  state.examTerm = term;
+}
+
+function restoreAnswerFocus(scope, id, option) {
+  mainEl.querySelector(`[data-${scope}-q="${CSS.escape(id)}"][data-${scope}-o="${option}"]`)?.focus({ preventScroll: true });
+}
+
 function renderExamTab() {
   const glossary = (state.overview && state.overview.glossary) || [];
   const abbrGlobal = buildAbbrMap(glossary, []);
@@ -741,8 +1314,11 @@ function renderExamTab() {
   // View 3: Graded Server Result
   if (state.examResult) {
     const res = state.examResult;
+    const missedCount = (res.review || []).filter((item) => !item.ok).length;
+    const shownReview = state.examReviewFilter === "missed" ? (res.review || []).filter((item) => !item.ok) : (res.review || []);
     const topics = Object.values(res.byTopic || {});
     const qLookup = new Map((state.examSession?.questions || []).map((q) => [q.id, q]));
+    const lessons = lessonOutline(state.examTerm);
 
     mainEl.innerHTML = `
       <div class="vp-panel vp-glass" style="max-width:960px;margin:0 auto;">
@@ -767,9 +1343,27 @@ function renderExamTab() {
           </div>
         ` : ""}
 
-        <div style="display:grid;gap:12px;">
-          ${(res.review || []).map((r, i) => {
+        ${state.examWorkedQuestions.length ? `
+          <details class="ws-subj-card" style="margin-bottom:20px;">
+            <summary>${state.examWorkedQuestions.length} worked written questions from this term</summary>
+            ${state.examWorkedQuestions.map((s) => `
+              <details class="ws-subj-card" style="margin-top:12px;">
+                <summary>${esc(s.q)}</summary>
+                <ol>${(s.steps || []).map((step) => `<li>${formatRichText(step, abbrGlobal)}</li>`).join("")}</ol>
+                <p><strong>Answer</strong> ${formatRichText(s.finalAnswer, abbrGlobal)}</p>
+              </details>
+            `).join("")}
+          </details>` : ""}
+
+        <div class="vp-term-switch" style="margin-bottom:16px;" role="group" aria-label="Review questions">
+          <button type="button" class="vp-term-btn ${state.examReviewFilter === "missed" ? "is-active" : ""}" data-ex-review="missed">Missed (${missedCount})</button>
+          <button type="button" class="vp-term-btn ${state.examReviewFilter === "all" ? "is-active" : ""}" data-ex-review="all">All (${res.total})</button>
+        </div>
+        ${shownReview.length ? `<div style="display:grid;gap:12px;">
+          ${shownReview.map((r) => {
+            const i = (res.review || []).indexOf(r);
             const orig = qLookup.get(r.id);
+            const lesson = lessons.find((item) => item.practiceQuestionIds?.includes(r.id));
             return `
               <div class="ws-practice-q">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -784,12 +1378,18 @@ function renderExamTab() {
                   </div>
                 ` : ""}
                 <div class="vp-sample-feedback" style="margin-top:6px;">${formatRichText(r.explanation, abbrGlobal)}</div>
+                ${reviewLessonLink(lesson)}
               </div>
             `;
           }).join("")}
-        </div>
+        </div>` : `<p style="color:var(--ink-muted);">No missed questions in this session.</p>`}
       </div>
     `;
+    bindLessonLinks();
+    mainEl.querySelectorAll("[data-ex-review]").forEach((button) => button.addEventListener("click", () => {
+      state.examReviewFilter = button.dataset.exReview;
+      renderExamTab();
+    }));
     document.getElementById("exNewExamBtn")?.addEventListener("click", () => {
       state.examResult = null;
       state.examSession = null;
@@ -810,11 +1410,11 @@ function renderExamTab() {
         <div class="ex-timer-bar vp-glass">
           <div>
             <strong class="mono" style="color:var(--accent);">${esc(sess.courseCode)} · ${sess.term.toUpperCase()} EXAM</strong>
-            <span style="margin-left:12px;font-size:0.86rem;color:var(--ink-muted);">${answeredCount} / ${sess.questions.length} answered · Order: ${esc(sess.order)}</span>
+            <span style="margin-left:12px;font-size:0.86rem;color:var(--ink-muted);" id="exAnsweredCount">${answeredCount} / ${sess.questions.length} answered · Order: ${esc(sess.order)}</span>
           </div>
           <div style="display:flex;align-items:center;gap:14px;">
-            <span class="mono" id="exCountdownClock" style="font-size:1.18rem;font-weight:700;color:${state.examSecondsLeft <= 60 ? "var(--rose)" : "var(--ink-primary)"};">
-              ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}
+            <span class="mono" id="exCountdownClock" style="font-size:1.18rem;font-weight:700;color:${state.examTimed && state.examSecondsLeft <= 60 ? "var(--rose)" : "var(--ink-primary)"};">
+              ${state.examTimed ? `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}` : "Untimed"}
             </span>
             <button type="button" class="vp-btn vp-btn-primary vp-btn-sm" id="exSubmitNowBtn">Submit &amp; Grade</button>
           </div>
@@ -825,12 +1425,12 @@ function renderExamTab() {
           return `
             <div class="ws-practice-q">
               <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                <span class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:700;">Question ${idx + 1} of ${sess.questions.length} · ${esc(q.topic)} (Phase ${q.phase})</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:700;">Question ${idx + 1} of ${sess.questions.length} · ${esc(q.topic)}</span>
               </div>
               <p style="margin:0 0 10px;font-weight:600;">${formatRichText(q.q, abbrGlobal)}</p>
               <div class="vp-sample-opts">
                 ${q.o.map((opt, oi) => `
-                  <button type="button" class="vp-sample-opt" style="${chosen === oi ? "border-color:var(--accent);background:var(--accent-soft);font-weight:600;" : ""}" data-ex-q="${esc(q.id)}" data-ex-o="${oi}">
+                  <button type="button" class="vp-sample-opt" style="${chosen === oi ? "border-color:var(--accent);background:var(--accent-soft);font-weight:600;" : ""}" aria-pressed="${chosen === oi}" data-ex-q="${esc(q.id)}" data-ex-o="${oi}">
                     <span class="mono">${String.fromCharCode(65 + oi)}.</span>
                     <span>${formatRichText(opt, abbrGlobal)}</span>
                   </button>
@@ -849,8 +1449,18 @@ function renderExamTab() {
 
     mainEl.querySelectorAll("[data-ex-q]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.examAnswers[btn.getAttribute("data-ex-q")] = Number(btn.getAttribute("data-ex-o"));
-        renderExamTab();
+        const id = btn.getAttribute("data-ex-q");
+        const option = Number(btn.getAttribute("data-ex-o"));
+        state.examAnswers[id] = option;
+        btn.closest(".vp-sample-opts")?.querySelectorAll("[data-ex-q]").forEach((choice) => {
+          const selected = Number(choice.getAttribute("data-ex-o")) === option;
+          choice.setAttribute("aria-pressed", String(selected));
+          choice.style.borderColor = selected ? "var(--accent)" : "";
+          choice.style.background = selected ? "var(--accent-soft)" : "";
+          choice.style.fontWeight = selected ? "600" : "";
+        });
+        const progress = document.getElementById("exAnsweredCount");
+        if (progress) progress.textContent = `${Object.keys(state.examAnswers).length} / ${sess.questions.length} answered · Order: ${sess.order}`;
       });
     });
 
@@ -866,52 +1476,56 @@ function renderExamTab() {
     return;
   }
 
-  // View 1: Exam Portal Configuration (Midterm vs Final + By-Topic/Random + 1-50 Min Brightness Slider)
+  // View 1: Exam practice configuration
   const pct = Math.round(((state.examMinutes - 1) / 49) * 100);
-  const phaseChoices = state.examTerm === "final" ? [4, 5] : [1, 2, 3];
+  const phaseChoices = state.examTerm === "final" ? [4, 5] : state.courseCode === "CS401" ? [1, 2, 3, 4, 5] : [1, 2, 3];
 
   mainEl.innerHTML = `
     <div class="vp-panel vp-glass" style="max-width:780px;margin:0 auto;">
       <span class="vp-badge">Exam Simulator · Server-Graded</span>
       <h2 style="font-size:1.85rem;margin:10px 0 8px;">${esc(state.courseCode)} Practice &amp; Timed Mock Exam</h2>
-      <p style="margin:0 0 20px;color:var(--ink-muted);">Answer keys never leave the server before submission. Separate Midterm and Final banks completely, choose question sequence, and tune exam time between 1 and 50 minutes.</p>
-
       <div class="vp-field">
-        <label>1. Exam Scope (Strict Separation)</label>
+        <label>Term</label>
         <div class="ws-term-bar">
-          <button type="button" class="ws-term-btn ${state.examTerm === "midterm" ? "is-active" : ""}" data-ex-term="midterm">Midterm Examination (Phases 1–3)</button>
-          <button type="button" class="ws-term-btn ${state.examTerm === "final" ? "is-active" : ""}" data-ex-term="final">Final Examination (Phases 4–5)</button>
+          <button type="button" class="ws-term-btn ${state.examTerm === "midterm" ? "is-active" : ""}" data-ex-term="midterm">Midterm</button>
+          <button type="button" class="ws-term-btn ${state.examTerm === "final" ? "is-active" : ""}" data-ex-term="final">Final</button>
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;" class="ex-config-row">
         <div class="vp-field">
-          <label for="exOrderSel">2. Question Sequence</label>
+          <label for="exOrderSel">Question order</label>
           <select class="vp-input" id="exOrderSel">
             <option value="topic" ${state.examOrder === "topic" ? "selected" : ""}>By Topic / In-Phase Sequence</option>
             <option value="random" ${state.examOrder === "random" ? "selected" : ""}>Random Shuffle</option>
           </select>
         </div>
         <div class="vp-field">
-          <label for="exPhaseSel">3. Phase Filter</label>
+          <label for="exPhaseSel">Custom practice phase</label>
           <select class="vp-input" id="exPhaseSel">
-            <option value="all" ${state.examPhaseFilter === "all" ? "selected" : ""}>All ${state.examTerm === "final" ? "Final" : "Midterm"} Phases</option>
-            ${phaseChoices.map((p) => `<option value="${p}" ${String(state.examPhaseFilter) === String(p) ? "selected" : ""}>Phase ${p} Only</option>`).join("")}
+            <option value="all" ${state.examPhaseFilter === "all" ? "selected" : ""}>Full ${state.examTerm} bank</option>
+            ${phaseChoices.map((p) => `<option value="${p}" ${String(state.examPhaseFilter) === String(p) ? "selected" : ""}>${state.courseCode === "CS401" && state.examTerm === "midterm" && p >= 4 ? p === 4 ? "Stack and subroutines" : "Display and strings" : `Phase ${p}`}</option>`).join("")}
           </select>
         </div>
         <div class="vp-field">
-          <label for="exCountSel">4. Question Count</label>
+          <label for="exCountSel">Custom question count</label>
           <select class="vp-input" id="exCountSel">
             ${["10", "20", "40", "all"].map((c) => `<option value="${c}" ${state.examCount === c ? "selected" : ""}>${c === "all" ? "Full Term Bank" : `${c} Questions`}</option>`).join("")}
           </select>
         </div>
       </div>
 
-      <div class="ex-slider-card">
+      <div class="vp-field" style="margin-top:18px;">
+        <label for="exTimedCheck" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="exTimedCheck" ${state.examTimed ? "checked" : ""} /> Timed practice
+        </label>
+        <p style="font-size:0.85rem;color:var(--ink-muted);margin:6px 0 0;">For a full question bank, untimed practice lets you work through every question at your own pace. Choose a shorter set for a timed drill.</p>
+      </div>
+
+      <div class="ex-slider-card" id="exTimerConfig" style="${state.examTimed ? "" : "display:none;"}">
         <div class="ex-slider-head">
           <div>
-            <strong>5. Adjustable Exam Timer Control</strong>
-            <div style="font-size:0.82rem;color:var(--ink-muted);">Slide continuously anywhere from 1 minute sprint to 50 minute full mock.</div>
+            <strong>Time limit</strong>
           </div>
           <div class="ex-time-readout" id="exSliderReadout">${String(state.examMinutes).padStart(2, "0")}:00</div>
         </div>
@@ -925,21 +1539,31 @@ function renderExamTab() {
         </div>
       </div>
 
-      <button type="button" class="vp-btn vp-btn-primary" id="exStartBtn" style="width:100%;">Start Timed ${state.examTerm === "final" ? "Final" : "Midterm"} Exam (${state.examMinutes} min) &rarr;</button>
+      <button type="button" class="vp-btn vp-btn-primary" id="exStartBtn" style="width:100%;">Start practice</button>
     </div>
   `;
 
   mainEl.querySelectorAll("[data-ex-term]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.examTerm = btn.getAttribute("data-ex-term");
+      updateExamTerm(btn.getAttribute("data-ex-term"));
       state.examPhaseFilter = "all";
-      renderExamTab();
+      state.studyTerm = state.examTerm;
+      if (state.focusedLesson?.term !== state.studyTerm) {
+        state.focusedLesson = null;
+        state.activePhaseId = state.studyTerm === "final" ? 4 : 1;
+      }
+      setActiveTab("exam");
     });
   });
 
   document.getElementById("exOrderSel")?.addEventListener("change", (e) => { state.examOrder = e.target.value; });
   document.getElementById("exPhaseSel")?.addEventListener("change", (e) => { state.examPhaseFilter = e.target.value; });
   document.getElementById("exCountSel")?.addEventListener("change", (e) => { state.examCount = e.target.value; });
+  document.getElementById("exTimedCheck")?.addEventListener("change", (e) => {
+    state.examTimed = e.target.checked;
+    const timerConfig = document.getElementById("exTimerConfig");
+    if (timerConfig) timerConfig.style.display = state.examTimed ? "" : "none";
+  });
 
   const slider = document.getElementById("exTimerSlider");
   const readout = document.getElementById("exSliderReadout");
@@ -950,10 +1574,14 @@ function renderExamTab() {
     const p = Math.round(((val - 1) / 49) * 100);
     slider.style.setProperty("--pct", `${p}%`);
     if (readout) readout.textContent = `${String(val).padStart(2, "0")}:00`;
-    if (startBtn) startBtn.textContent = `Start Timed ${state.examTerm === "final" ? "Final" : "Midterm"} Exam (${val} min) \u2192`;
   });
 
-  startBtn?.addEventListener("click", async () => {
+  const startExam = async (button) => {
+    const view = state.viewRequest;
+    const minutes = state.examMinutes;
+    if (state.examStarting) return;
+    state.examStarting = true;
+    button.disabled = true;
     try {
       const payload = {
         courseCode: state.courseCode,
@@ -964,13 +1592,17 @@ function renderExamTab() {
       if (state.examCount !== "all") payload.count = Number(state.examCount);
 
       const session = await callBackend("getExamSession", payload);
+      if (view !== state.viewRequest) return;
       state.examSession = session;
       state.examAnswers = {};
       state.examResult = null;
-      state.examSecondsLeft = state.examMinutes * 60;
+      state.examReviewFilter = "missed";
+      state.examSecondsLeft = state.examTimed ? minutes * 60 : 0;
       clearExamTimer();
-      state.examTimerHandle = setInterval(() => {
-        state.examSecondsLeft = Math.max(0, state.examSecondsLeft - 1);
+      if (state.examTimed) {
+        const deadline = Date.now() + state.examSecondsLeft * 1000;
+        state.examTimerHandle = setInterval(() => {
+        state.examSecondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         const clk = document.getElementById("exCountdownClock");
         if (clk) {
           const mm = Math.floor(state.examSecondsLeft / 60);
@@ -981,31 +1613,55 @@ function renderExamTab() {
           clearExamTimer();
           submitActiveExam();
         }
-      }, 1000);
+        }, 1000);
+      }
       renderExamTab();
     } catch (err) {
-      alert(err.message || "Could not start exam session.");
+      if (view === state.viewRequest) alert(err.message || "Could not start exam session.");
+    } finally {
+      state.examStarting = false;
+      button.disabled = false;
     }
-  });
+  };
+  startBtn?.addEventListener("click", (event) => startExam(event.currentTarget));
 }
 
 async function submitActiveExam() {
-  if (!state.examSession) return;
+  const session = state.examSession;
+  if (!session || state.examSubmitting === session || state.examResult) return;
+  state.examSubmitting = session;
   clearExamTimer();
   const payloadAns = {};
-  state.examSession.questions.forEach((q) => {
+  session.questions.forEach((q) => {
     payloadAns[q.id] = state.examAnswers[q.id] !== undefined ? state.examAnswers[q.id] : null;
   });
   try {
-    state.examResult = await callBackend("gradeExamAttempt", {
-      courseCode: state.courseCode,
-      term: state.examSession.term,
-      sessionId: state.examSession.sessionId,
+    const result = await callBackend("gradeExamAttempt", {
+      courseCode: session.courseCode,
+      term: session.term,
+      sessionId: session.sessionId,
       answers: payloadAns
     });
-    renderExamTab();
+    if (state.examSession !== session) return;
+    state.examResult = result;
+      if (session.courseCode === "CS401" && !session.phaseId) {
+        try {
+          const worked = await callBackend("getPhasePractice", {
+            courseCode: session.courseCode,
+            term: session.term,
+            order: session.order
+          });
+          state.examWorkedQuestions = worked.subjectives || [];
+        } catch (_) {
+          state.examWorkedQuestions = [];
+        }
+      }
+      if (state.examSession !== session) return;
+    if (state.activeTab === "exam") renderExamTab();
   } catch (err) {
-    alert(err.message || "Failed to grade exam attempt.");
+    if (state.examSession === session) alert(err.message || "Failed to grade exam attempt.");
+  } finally {
+    if (state.examSubmitting === session) state.examSubmitting = null;
   }
 }
 
@@ -1013,17 +1669,32 @@ async function submitActiveExam() {
 function renderGlossaryTab() {
   const glossary = (state.overview && state.overview.glossary) || [];
   const sources = (state.overview && state.overview.sources) || {};
-  const q = state.glossQuery.trim().toLowerCase();
+  const safeSources = (items) => Array.isArray(items)
+    ? items.filter((item) => /^https?:\/\//i.test(item?.url || ""))
+    : [];
+  function matchingItems() {
+    const q = state.glossQuery.trim().toLowerCase();
+    return glossary.filter((g) => {
+      const term = String(g.termScope || "midterm").toLowerCase();
+      if (state.glossTerm !== "all" && term !== "all" && term !== state.glossTerm) return false;
+      return [g.term, g.abbr, g.definition].some((value) => String(value || "").toLowerCase().includes(q));
+    });
+  }
 
-  const items = glossary.filter((g) => {
-    if (state.glossTerm !== "all" && String(g.termScope || "").toLowerCase() !== state.glossTerm) return false;
-    if (!q) return true;
-    return (
-      String(g.term || "").toLowerCase().includes(q) ||
-      String(g.abbr || "").toLowerCase().includes(q) ||
-      String(g.definition || "").toLowerCase().includes(q)
-    );
-  });
+  function renderItems(items) {
+    if (!items.length) return "<p>No matching terms.</p>";
+    return items.map((g) => `
+      <article style="padding:14px;border-radius:12px;background:var(--bg-paper-white);border:1px solid var(--border-hairline);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+          <span class="mono" style="font-size:0.74rem;color:var(--accent);font-weight:700;">Phase ${esc(g.phase || 1)} · ${esc((g.termScope || "midterm").toUpperCase())}</span>
+          ${g.abbr ? `<span class="vp-badge">${esc(g.abbr)}</span>` : ""}
+        </div>
+        <strong style="display:block;color:var(--ink-primary);margin-bottom:4px;">${esc(g.term)}</strong>
+        <div style="font-size:0.88rem;color:var(--ink-muted);">${esc(g.definition)}</div>
+      </article>
+    `).join("");
+  }
+  const items = matchingItems();
 
   mainEl.innerHTML = `
     <div style="display:grid;gap:24px;">
@@ -1031,7 +1702,7 @@ function renderGlossaryTab() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
           <div>
             <span class="vp-badge">Acronyms &amp; Key Terms</span>
-            <h2 style="font-size:1.65rem;margin-top:6px;">${esc(state.courseCode)} Glossary (${items.length})</h2>
+            <h2 style="font-size:1.65rem;margin-top:6px;">${esc(state.courseCode)} Glossary <span id="glMatchCount" aria-live="polite">(${items.length})</span></h2>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <div class="vp-term-switch" style="margin:0;">
@@ -1039,43 +1710,40 @@ function renderGlossaryTab() {
               <button type="button" class="vp-term-btn ${state.glossTerm === "midterm" ? "is-active" : ""}" data-gl-term="midterm">Midterm</button>
               <button type="button" class="vp-term-btn ${state.glossTerm === "final" ? "is-active" : ""}" data-gl-term="final">Final</button>
             </div>
-            <input type="search" class="vp-search-input" id="glSearchInput" style="min-width:220px;" value="${esc(state.glossQuery)}" placeholder="Search term or acronym..." />
+            <input type="search" class="vp-search-input" id="glSearchInput" aria-label="Search glossary terms" style="min-width:220px;" value="${esc(state.glossQuery)}" placeholder="Search term or acronym..." />
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
-          ${items.map((g) => `
-            <article style="padding:14px;border-radius:12px;background:var(--bg-paper-white);border:1px solid var(--border-hairline);">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-                <span class="mono" style="font-size:0.74rem;color:var(--accent);font-weight:700;">Phase ${g.phase || 1} · ${esc((g.termScope || "midterm").toUpperCase())}</span>
-                ${g.abbr ? `<span class="vp-badge">${esc(g.abbr)}</span>` : ""}
-              </div>
-              <strong style="display:block;color:var(--ink-primary);margin-bottom:4px;">${esc(g.term)}</strong>
-              <div style="font-size:0.88rem;color:var(--ink-muted);">${esc(g.definition)}</div>
-            </article>
-          `).join("")}
-        </div>
+        <div id="glResults" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;">${renderItems(items)}</div>
       </section>
 
       <section class="vp-panel vp-glass">
         <span class="vp-badge vp-badge-emerald">Verified Official VU Links</span>
         <h2 style="font-size:1.5rem;margin:8px 0 12px;">VU OpenCourseWare Handouts &amp; Video Lectures</h2>
-        ${Array.isArray(sources.handouts) ? sources.handouts.map((h) => `
+        ${safeSources(sources.handouts).map((h) => `
           <div style="margin-bottom:10px;"><a class="vp-btn vp-btn-ghost vp-btn-sm" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)} &#8599;</a></div>
-        `).join("") : ""}
+        `).join("")}
         <div style="display:grid;gap:8px;margin-top:12px;">
-          ${(sources.videoLectures || []).map((v) => `
+          ${safeSources(sources.videoLectures).map((v) => `
             <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" style="padding:12px 14px;border-radius:11px;background:var(--bg-paper-white);border:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;gap:12px;">
               <div>
-                <span class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:700;">${esc(v.range)} (${esc(v.term)})</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:700;">${esc(v.lectureRange || v.range)} (${esc(v.term)})</span>
                 <div style="font-weight:600;color:var(--ink-primary);">${esc(v.title)}</div>
               </div>
               <span class="mono">&#8599;</span>
             </a>
           `).join("")}
         </div>
-        ${sources.pastPapersNote ? `<p style="margin:14px 0 0;font-size:0.86rem;color:var(--ink-muted);">${esc(sources.pastPapersNote)}</p>` : ""}
+        ${sources.pastPapersNote && !safeSources(sources.pastPapers).length ? `<p style="margin:14px 0 0;font-size:0.86rem;color:var(--ink-muted);">${esc(sources.pastPapersNote)}</p>` : ""}
       </section>
+      ${safeSources(sources.pastPapers).length ? `
+        <section class="vp-panel vp-glass">
+          <h2 style="font-size:1.5rem;margin:0 0 12px;">Past papers and student recalls</h2>
+          ${safeSources(sources.pastPapers).map((paper) => `
+            <p><a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">${esc(paper.title)} &#8599;</a><br>${esc(paper.description)}</p>
+          `).join("")}
+          <p style="margin-bottom:0;color:var(--ink-muted);">${esc(sources.pastPapersNote || "")}</p>
+        </section>` : ""}
     </div>
   `;
 
@@ -1083,12 +1751,15 @@ function renderGlossaryTab() {
     btn.addEventListener("click", () => {
       state.glossTerm = btn.getAttribute("data-gl-term");
       renderGlossaryTab();
+      mainEl.querySelector(`[data-gl-term="${state.glossTerm}"]`)?.focus();
     });
   });
 
   document.getElementById("glSearchInput")?.addEventListener("input", (e) => {
     state.glossQuery = e.target.value || "";
-    renderGlossaryTab();
+    const matches = matchingItems();
+    document.getElementById("glResults").innerHTML = renderItems(matches);
+    document.getElementById("glMatchCount").textContent = `(${matches.length})`;
   });
 }
 
@@ -1109,7 +1780,7 @@ async function bootstrapWorkspace() {
       renderGateMessage(
         "Sign In to Open Workspace",
         "Please sign in with your enrolled VU student account or owner credentials (Jamalullah830).",
-        "/login",
+        signInHref(),
         "Go to Sign In"
       );
       return;
@@ -1130,8 +1801,10 @@ async function bootstrapWorkspace() {
       if (courseSelectEl) courseSelectEl.innerHTML = `<option value="">No active courses</option>`;
       const msg = !dash.emailVerified && dash.role !== "owner"
         ? "Verify your email address first before entering the Study Workspace."
+        : dash.paymentStatus === "under_review"
+          ? "Your enrollment is under payment review. Course access is paused until the review is complete."
         : "Your account does not have an active semester course enrollment yet.";
-      renderGateMessage("Enrollment Required", msg, "/checkout", "Unlock Courses via JazzCash");
+      renderGateMessage(dash.paymentStatus === "under_review" ? "Payment Review" : "Enrollment Required", msg, dash.paymentStatus === "under_review" ? "/login" : "/checkout", dash.paymentStatus === "under_review" ? "Back to account" : "Choose Courses");
       return;
     }
 
@@ -1139,19 +1812,29 @@ async function bootstrapWorkspace() {
       .map((c) => `<option value="${esc(c)}">${esc(c)}</option>`)
       .join("");
     courseSelectEl.addEventListener("change", (e) => {
-      selectCourse(e.target.value);
+      const url = courseRoute("paths", state.studyTerm);
+      url.searchParams.set("course", e.target.value);
+      history.pushState(null, "", url);
+      selectCourse(e.target.value, url.searchParams);
     });
 
-    const urlCode = new URLSearchParams(window.location.search || "").get("course");
-    const savedCode = localStorage.getItem(LAST_COURSE_KEY);
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get("course")?.trim().toUpperCase();
+    let savedCode;
+    try { savedCode = localStorage.getItem(LAST_COURSE_KEY); } catch (_) {}
+    if (urlCode && !state.entitledCourses.includes(urlCode) && params.has("lesson")) {
+      renderGateMessage("Course Access Required", "This lesson is unavailable for your current enrollment.", "/checkout", "View enrollment");
+      return;
+    }
     const initial = [urlCode, savedCode, state.entitledCourses[0]]
       .map((c) => (c ? String(c).toUpperCase().trim() : ""))
       .find((c) => state.entitledCourses.includes(c)) || state.entitledCourses[0];
 
-    await selectCourse(initial);
+    state.initialCourse = initial;
+    await selectCourse(initial, params);
   } catch (err) {
     if (courseSelectEl) courseSelectEl.innerHTML = `<option value="">Sign in required</option>`;
-    renderGateMessage("Sign In to Open Workspace", err.message || "Please sign in with your enrolled VU account or Jamalullah830.", "/login", "Go to Sign In");
+    renderGateMessage("Sign In to Open Workspace", err.message || "Please sign in with your enrolled VU account.", signInHref(), "Go to Sign In");
   }
 }
 

@@ -212,7 +212,7 @@
     "questionType": "numerical",
     "q": "Before computing Shannon’s noisy channel capacity, convert **`SNR_dB = 20 dB`** cleanly into linear **`SNR`**:",
     "o": [
-      "**`100`** (`SNR = 10^(20 / 10) = 10^2 = 100`)",
+      "`100`",
       "`20`",
       "`2`",
       "`1,000`"
@@ -230,7 +230,7 @@
     "q": "Consider a **noiseless** `3 kHz` channel transmitting digital symbols with **`L = 8`** voltage levels. Compute maximum **Nyquist Bit Rate**:",
     "o": [
       "`3,000 bps`",
-      "**`18,000 bps`** (`2 * B * log_2(L) = 2 * 3000 * 3 = 18 kbps`)",
+      "`18,000 bps`",
       "`24,000 bps`",
       "`9,000 bps`"
     ],
@@ -248,7 +248,7 @@
     "o": [
       "`63 Mbps`",
       "`7 Mbps`",
-      "**`6 Mbps`** (`B * log_2(1 + 63) = 1 MHz * log_2(64) = 6 Mbps`)",
+      "`6 Mbps`",
       "`12 Mbps`"
     ],
     "a": 2,
@@ -261,15 +261,15 @@
     "topic": "Combined Shannon + Nyquist Levels",
     "topicOrder": 16,
     "questionType": "numerical",
-    "q": "If Shannon’s formula proves a noisy `5 kHz` link maxes out at **`30 kbps`**, what integer power-of-2 levels **`L`** should **Nyquist** target (`2 B log_2(L) = 30 kbps`)?",
+    "q": "A 5 kHz channel has a Shannon upper bound of 30 kbps. What power-of-two signal level count puts the ideal Nyquist bound at 30 kbps?",
     "o": [
       "`L = 4` levels",
       "`L = 6` levels",
       "`L = 16` levels",
-      "**`L = 8` levels** (`2 * 5000 * log_2(L) = 30,000` -> `log_2(L) = 3` -> `2^3 = 8`)"
+      "`L = 8` levels"
     ],
     "a": 3,
-    "e": "Shannon sets the noisy upper bound (`30 kbps`); Nyquist tells engineers how many levels (`L=8`) hit that ceiling cleanly."
+    "e": "Solve 30,000 = 2 × 5,000 × log₂(L). This gives log₂(L) = 3 and L = 8. Equating the two bounds is an ideal calculation. It does not establish that an eight-level implementation achieves 30 kbps on the noisy link."
   },
   {
     "id": "cs601-p1-q17",
@@ -1451,7 +1451,7 @@
     "topic": "CRC Syndrome Verification",
     "topicOrder": 11,
     "questionType": "conceptual",
-    "q": "At the receiver, the received `CRC` codeword (`Data + Remainder`) is divided again by `G(x)`. When does the receiver accept the frame as error-free?",
+    "q": "The receiver divides the received CRC codeword by G(x). When does the frame pass the CRC check?",
     "o": [
       "When Syndrome equals `1111`",
       "When the division remainder (**Syndrome**) equals **all zeros (`000...0`)**!",
@@ -1459,7 +1459,7 @@
       "When Syndrome is odd"
     ],
     "a": 1,
-    "e": "Since `(Data*2^r) XOR Rem` is an exact modulo-2 multiple of `G(x)`, uncorrupted reception divides with zero remainder."
+    "e": "An uncorrupted codeword is divisible by the generator, so its remainder is zero. A corrupt codeword also passes if its error pattern is divisible by the generator."
   },
   {
     "id": "cs601-p4-q12",
@@ -1468,15 +1468,15 @@
     "topic": "CRC Error Detection Guarantee Criteria",
     "topicOrder": 12,
     "questionType": "conceptual",
-    "q": "To guarantee catching EVERY **burst error up to `r` bits** AND every **2-bit error** (within span), what property must `CRC` polynomial `G(x)` satisfy?",
+    "q": "Which property of a degree-r CRC generator guarantees detection of every error burst of length at most r?",
     "o": [
       "Must equal `x^r` only",
       "Must have an odd number of 1s only",
-      "Must have **non-zero `x^0` (`+ 1`)** term AND at least two terms (and not divide `x^k + 1` over frame length), plus **`(x + 1)`** factor catches all odd errors!",
+      "Must have constant term 1",
       "Must be degree 1"
     ],
     "a": 2,
-    "e": "Having `x^0 = 1` prevents `G(x)` from dividing `x^i * B(x)` for bursts of length `<= r`!"
+    "e": "The nonzero constant term makes G(x) coprime to x. Divisibility of a shifted burst therefore requires G(x) to divide the burst polynomial itself, which has degree strictly below r."
   },
   {
     "id": "cs601-p4-q13",
@@ -1519,15 +1519,15 @@
     "topic": "PPP Byte Stuffing (ESC)",
     "topicOrder": 15,
     "questionType": "conceptual",
-    "q": "In byte-oriented **Point-to-Point Protocol (`PPP`)** using `FLAG` (`0x7E`) and `ESC` (`0x7D`), what does the sender insert if the raw user payload contains `ESC` followed by `FLAG`?",
+    "q": "In octet-stuffed Point-to-Point Protocol (PPP), what sequence replaces the two payload bytes 0x7D and 0x7E, in that order?",
     "o": [
-      "Deletes both bytes",
-      "Inserts **`ESC` BEFORE every data `ESC` and `FLAG`** (`ESC ESC ESC FLAG`)!",
-      "Switches to Bit Stuffing",
-      "Adds `CRC` in front"
+      "0x7D 0x7D 0x7D 0x7E",
+      "0x7D 0x5D 0x7D 0x5E",
+      "0x7D 0x5E 0x7D 0x5D",
+      "0x5D 0x7D 0x5E 0x7D"
     ],
     "a": 1,
-    "e": "Every literal `FLAG` or `ESC` byte inside payload must be escaped with an extra `ESC` prefix so receivers strip only the injected escape."
+    "e": "Per RFC 1662 section 4.2, PPP replaces each reserved data byte with 0x7D followed by the original byte XOR 0x20. This gives 0x7D 0x5D for 0x7D and 0x7D 0x5E for 0x7E."
   },
   {
     "id": "cs601-p4-q16",

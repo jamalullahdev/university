@@ -30,7 +30,8 @@
           "Differentiate Capital Expenditure vs Revenue Expenditure and Capital Receipts vs Revenue Receipts.",
           "Drill DEAD-CLIC Debit/Credit rules and traditional Real, Personal, and Nominal account rules."
         ],
-        "checkpoint": "Journalize 10 varied transactions—including installation wages, charity goods, owner drawings, and fixed asset sales—with 100% Dr = Cr accuracy."
+        "checkpoint": "Journalize 10 varied transactions—including installation wages, charity goods, owner drawings, and fixed asset sales—with 100% Dr = Cr accuracy.",
+        "lessonSection": 1
       },
       {
         "week": 3,

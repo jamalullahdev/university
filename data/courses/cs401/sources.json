@@ -6,61 +6,71 @@
       "type": "Official VU Course Handout",
       "coverage": "Complete 17-chapter textbook covering 8088 architecture, addressing modes, branching, bit manipulation, subroutines, VGA display memory, strings, interrupts, TSRs, PIT/PIC, debugging, multitasking, BIOS/DOS services, serial/parallel I/O, protected mode, C interfacing, and 68K/SPARC comparison.",
       "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
-    },
-    {
-      "title": "Netwide Assembler (NASM) & Intel 8088/iAPX88 Programmer Reference Manual",
-      "type": "Assembler & Architecture Reference",
-      "coverage": "Instruction encodings, FLAGS behavior, segmented addressing, string prefixes, and real/protected-mode register semantics.",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
-    },
-    {
-      "title": "VU CS401 Audited Midterm & Final Solved Corpus (25 Midterm + 4 Final Exam Papers)",
-      "type": "Audited Past-Paper Workbook",
-      "coverage": "Curated, technically verified MCQs and worked assembly traces across all 5 syllabus phases.",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
     }
   ],
   "videoLectures": [
     {
       "term": "midterm",
       "phase": 1,
-      "title": "VU CS401 Lectures 1–7: 8088 Registers, Segmented Memory & Addressing Modes",
+      "title": "8088 registers, segmented memory and addressing",
       "instructor": "Mr. Belal Muhammad Hashmi",
       "lectureRange": "Lectures 1–7",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+      "url": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
     },
     {
       "term": "midterm",
       "phase": 2,
-      "title": "VU CS401 Lectures 8–13: FLAGS Register, CMP, Conditional Jumps & Sorting",
+      "title": "Branching, jumps, bit operations and multiplication",
       "instructor": "Mr. Belal Muhammad Hashmi",
-      "lectureRange": "Lectures 8–13",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+      "lectureRange": "Lectures 8–12",
+      "url": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
     },
     {
       "term": "midterm",
       "phase": 3,
-      "title": "VU CS401 Lectures 14–22: Bitwise Masking, Shifts/Rotates & Extended Arithmetic",
+      "title": "Subroutines, stack, display memory, strings and interrupt basics",
       "instructor": "Mr. Belal Muhammad Hashmi",
-      "lectureRange": "Lectures 14–22",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+      "lectureRange": "Lectures 13–22",
+      "url": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
     },
     {
       "term": "final",
       "phase": 4,
-      "title": "VU CS401 Lectures 23–31: Stack Frames, Subroutines, IVT, Software Interrupts & TSR Hooking",
+      "title": "BIOS and DOS interrupts, ports, resident programs and debugging",
       "instructor": "Mr. Belal Muhammad Hashmi",
-      "lectureRange": "Lectures 23–31",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+      "lectureRange": "Lectures 23–29",
+      "url": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
     },
     {
       "term": "final",
       "phase": 5,
-      "title": "VU CS401 Lectures 32–45: VGA Display, String Instructions, 8259 PIC, BIOS/DOS, Multitasking & Protected Mode",
+      "title": "Multitasking, device services, protected mode and language interfacing",
       "instructor": "Mr. Belal Muhammad Hashmi",
-      "lectureRange": "Lectures 32–45",
-      "url": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401"
+      "lectureRange": "Lectures 30–45",
+      "url": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
     }
   ],
-  "pastPapersNote": "Virtual University CS401 exams test exact hardware trace accuracy and Netwide Assembler (NASM) code precision. Midterm papers (Lectures 1–22) focus heavily on 20-bit physical address calculation, legal vs illegal Effective Address (EA) brackets, Little-Endian byte ordering, FLAGS state after SUB/CMP, signed (JG/JL) vs unsigned (JA/JB) branching, bit-masking with AND/OR/XOR/TEST, SAR vs SHR, RCL/RCR through Carry Flag (CF), and MUL/DIV implicit registers. Final papers (Lectures 23–45) emphasize BP stack frames and C vs Pascal parameter cleanup, Interrupt Vector Table (IVT) byte offsets (n * 4), atomic CLI/STI Terminate and Stay Resident (TSR) hooking and chaining, 0xB800:0000 VGA text offsets and attribute bytes, REP string loops, 8259 Programmable Interrupt Controller (PIC) End of Interrupt (EOI) on port 0x20, BIOS INT 10h/13h/14h vs DOS INT 21h services, Process Control Block (PCB) multitasking, and Protected Mode CR0/GDT/IDT concepts."
+  "pastPapersNote": "Use the VU handout to check answers from student compilations. Midterm practice covers the full published lecture scope, including stack, display memory, and string instructions. The number and mix of questions can vary by paper.",
+  "pastPapers": [
+    {
+      "title": "Moaaz Siddiq — Midterm solved MCQs",
+      "description": "Student compilation with identifiable exam sections and handout references. Its early sections include text-mode colour questions.",
+      "url": "https://genrica.com/vupapers/CS401/CS401-Midterm%20Solved%20Mcqs%20With%20References%20By%20Moaaz.pdf"
+    },
+    {
+      "title": "Junaid Malik — Midterm solved MCQs, lectures 1–22",
+      "description": "Student compilation for objective-question practice, including display attributes and stack operations.",
+      "url": "https://vubuddy.com/courses/cs401/past-papers/cs401-midterm-solved-mcqs-junaid"
+    },
+    {
+      "title": "VUBuddy — Spring 2026 midterm recall analysis",
+      "description": "Recent student-reported topic evidence for display memory, stack, buses, shifts and segmented addressing.",
+      "url": "https://vubuddy.com/courses/cs401/handouts/cs401-midterm"
+    },
+    {
+      "title": "VUBuddy — CS401 midterm current-paper compilation",
+      "description": "Public preview lists flags, jumps, stack locals, MOVS and LODS, segment override, and display-attribute prompts. Dates of constituent sittings need verification.",
+      "url": "https://vubuddy.com/courses/cs401/past-papers/cs401-midterm-current-paper"
+    }
+  ]
 }

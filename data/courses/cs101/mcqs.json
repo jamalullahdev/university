@@ -26,12 +26,12 @@
     "q": "Which fundamental Boolean logic gate outputs **`1`** strictly when its two inputs **DIFFER** (`0,1` or `1,0`) and outputs `0` when identical?",
     "o": [
       "`AND`",
-      "**`XOR` (Exclusive OR)**",
+      "`XOR`",
       "`OR`",
       "`NAND`"
     ],
     "a": 1,
-    "e": "`XOR` outputs `1` iff inputs differ (`1^1 = 0`, unlike inclusive `OR` where `1+1 = 1`)."
+    "e": "Exclusive OR (XOR) gives 1 when its two bits differ. With inputs 1 and 1, XOR gives 0 while inclusive OR gives 1."
   },
   {
     "id": "cs101-p1-q03",

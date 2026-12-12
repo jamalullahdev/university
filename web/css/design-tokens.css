@@ -1,27 +1,28 @@
-/* VU PrepHub — Shared Design Tokens (Fraunces + Plus Jakarta Sans + IBM Plex Mono) */
+/* VU PrepHub — shared visual language */
 :root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, monospace;
 
-  --bg-page: #f5f7fb;
-  --bg-elevated: rgba(255, 255, 255, 0.88);
-  --bg-glass: rgba(255, 255, 255, 0.76);
-  --bg-glass-strong: rgba(255, 255, 255, 0.92);
-  --bg-subtle: #edf2f9;
+  --bg-page: #f7f8fc;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-glass-strong: #ffffff;
+  --bg-subtle: #eef2f9;
   --bg-paper-ivory: #fafaf7;
   --bg-paper-white: #ffffff;
   --bg-paper-cream: #fdf7ec;
 
-  --ink-primary: #0f2342;
-  --ink-body: #243652;
-  --ink-muted: #526480;
-  --border-hairline: rgba(18, 45, 86, 0.11);
-  --border-strong: rgba(26, 67, 135, 0.24);
+  --ink-primary: #141b2d;
+  --ink-body: #3c4860;
+  --ink-muted: #69758a;
+  --border-hairline: rgba(27, 43, 78, 0.11);
+  --border-strong: rgba(49, 85, 216, 0.3);
 
-  --accent: #1a4387;
-  --accent-bright: #2b63c9;
-  --accent-soft: rgba(26, 67, 135, 0.08);
+  --accent: #3155d8;
+  --accent-bright: #2446c2;
+  --accent-soft: rgba(49, 85, 216, 0.09);
   --accent-text: #ffffff;
 
   --emerald: #0d7a5f;
@@ -33,15 +34,15 @@
   --violet: #5b21b6;
   --violet-soft: rgba(91, 33, 182, 0.09);
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --shadow-glass: 0 12px 36px -10px rgba(15, 35, 66, 0.09), 0 2px 8px rgba(15, 35, 66, 0.04);
-  --shadow-lift: 0 20px 44px -12px rgba(15, 35, 66, 0.14);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --shadow-glass: 0 18px 48px -30px rgba(24, 39, 86, 0.28), 0 1px 2px rgba(24, 39, 86, 0.04);
+  --shadow-lift: 0 28px 54px -30px rgba(24, 39, 86, 0.34);
 }
 
 html[data-theme="dark"] {
-  --bg-page: #08101e;
+  --bg-page: #0d1322;
   --bg-elevated: rgba(15, 26, 46, 0.88);
   --bg-glass: rgba(15, 26, 46, 0.78);
   --bg-glass-strong: rgba(19, 32, 56, 0.94);
@@ -56,8 +57,8 @@ html[data-theme="dark"] {
   --border-hairline: rgba(148, 179, 227, 0.14);
   --border-strong: rgba(96, 165, 250, 0.34);
 
-  --accent: #60a5fa;
-  --accent-bright: #3b82f6;
+  --accent: #91a9ff;
+  --accent-bright: #b4c5ff;
   --accent-soft: rgba(96, 165, 250, 0.14);
   --accent-text: #071224;
 
@@ -75,6 +76,7 @@ html[data-theme="dark"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   scroll-behavior: smooth;
@@ -88,11 +90,8 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--ink-body);
-  background:
-    radial-gradient(900px 520px at 88% -8%, rgba(43, 99, 201, 0.12), transparent 60%),
-    radial-gradient(720px 440px at 8% 18%, rgba(13, 122, 95, 0.07), transparent 62%),
-    var(--bg-page);
-  line-height: 1.65;
+  background: var(--bg-page);
+  line-height: 1.58;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -107,8 +106,9 @@ html[data-theme="dark"] body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ink-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.18;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -120,11 +120,15 @@ code, .mono {
 }
 
 .vp-glass {
-  background: var(--bg-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-glass);
+}
+
+:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 .vp-btn {
@@ -133,7 +137,7 @@ code, .mono {
   justify-content: center;
   gap: 8px;
   padding: 11px 20px;
-  border-radius: 12px;
+  border-radius: 13px;
   font-family: var(--font-body);
   font-size: 0.94rem;
   font-weight: 600;
@@ -147,7 +151,7 @@ code, .mono {
 .vp-btn-primary {
   background: var(--accent);
   color: var(--accent-text);
-  box-shadow: 0 6px 18px -4px rgba(26, 67, 135, 0.36);
+  box-shadow: 0 12px 24px -14px rgba(49, 85, 216, 0.78);
 }
 .vp-btn-primary:hover {
   background: var(--accent-bright);
@@ -172,11 +176,11 @@ code, .mono {
   gap: 6px;
   padding: 4px 11px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--border-hairline);

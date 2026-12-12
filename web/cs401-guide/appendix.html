@@ -1,0 +1,383 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">COMPLETE FULL-BANK APPENDIX (Zero Questions Skipped)</h1>
+</header>
+<section class="guide-topic" id="topic-1">
+<h2>Appendix A: Remaining Full-Bank MCQs (Interrupt Hooking/TSR, BIOS/DOS Services, 8259 PIC &amp; Protected Mode)</h2>
+<section class="mcq-box" data-box="22">
+<div class="mcq-head"><h3>Practice MCQs — Step 4.5 (28 Bonus &amp; Final-Boundary Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.1.</strong> Why MUST CLI precede and STI follow direct writes to the Interrupt Vector Table (IVT) when hooking an interrupt?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>To prevent a hardware interrupt from firing between writing the new IP and writing the new CS, which would jump to a torn half-updated address</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>To flush the CPU instruction cache before updating DS</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because CLI automatically saves the old vector into DX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because memory segment 0000h is write-protected unless IF = 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Writing a 4-byte pointer takes two 16-bit writes (Offset then Segment). Clearing the Interrupt Flag (IF) via CLI guarantees atomic patching before STI re-enables interrupts.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.2.</strong> Inside a Terminate and Stay Resident (TSR) interrupt handler that hooks the keyboard (INT 9), how should it access its own static variables like [cs:oldisr]?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Using [ES:0] inside VGA memory</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Using [DS:oldisr] directly because DOS preserves DS during hardware interrupts</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Using [SS:oldisr] because variables sit on the stack</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Using a CS: segment override (e.g., [cs:oldisr]) because DS belongs to whatever foreground program was interrupted</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — When an asynchronous hardware interrupt fires, DS still points to the interrupted foreground application's data segment, whereas CS is guaranteed by the Interrupt Vector Table (IVT) to point to your resident Interrupt Service Routine (ISR).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.3.</strong> How does a hooked Interrupt Service Routine (ISR) perform tail-chaining so the original system handler finishes and executes IRET?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Execute CALL [cs:oldisr] and then RET</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Push 0x20 and execute INT 0x21</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Restore all saved registers and execute JMP FAR [cs:oldisr]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Execute IRET before jumping to [cs:oldisr]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — After popping any registers it pushed, JMP FAR [cs:oldisr] transfers control directly to the original Interrupt Service Routine (ISR) with the original FLAGS, CS, and IP still on the stack for its IRET.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.4.</strong> If a custom Interrupt Service Routine (ISR) needs the original handler to run FIRST and then return control to the hook for post-processing, how must it call oldisr?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Execute JMP FAR [cs:oldisr]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Execute PUSHF followed by CALL FAR [cs:oldisr]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Execute INT [cs:oldisr]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Execute CALL NEAR [cs:oldisr]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Because the original Interrupt Service Routine (ISR) ends with IRET (expecting FLAGS, CS, IP on the stack), simulating an interrupt with PUSHF + CALL FAR [cs:oldisr] returns cleanly to the next instruction.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.5.</strong> Which DOS INT 21h service exits a Terminate and Stay Resident (TSR) program while keeping DX paragraphs of memory allocated?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AH = 31h (Terminate and Stay Resident)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AH = 4Bh (Load and Execute Program)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AH = 4Ch (Standard Program Exit)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AH = 01h (Character Input with Echo)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — DOS INT 21h function AH = 31h terminates the setup phase of a Terminate and Stay Resident (TSR) program while retaining DX 16-byte paragraphs in RAM (unlike AH = 4Ch, which frees all program memory).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.6.</strong> A Terminate and Stay Resident (TSR) program occupies 0x0640 bytes (including its 256-byte Program Segment Prefix PSP). What paragraph count must be placed in DX for INT 21h AH = 31h?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x0640 (1,600 paragraphs)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x0032 (50 paragraphs)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x0010 (16 paragraphs)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x0064 (100 paragraphs)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — One paragraph equals 16 (0x10) bytes. Dividing 0x0640 by 16 (shifting right by 4 bits) gives 0x0064 (100 decimal paragraphs).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.7.</strong> Which two DOS INT 21h services read and update an Interrupt Vector Table (IVT) entry cleanly without manual segment 0000h writes?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AH = 3Ch and AH = 3Fh</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AH = 4Bh and AH = 4Ch</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AH = 35h (Get Vector into ES:BX) and AH = 25h (Set Vector from DS:DX)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AH = 01h and AH = 09h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — DOS provides INT 21h AH=35h (returning the existing Interrupt Service Routine ISR pointer in ES:BX) and AH=25h (safely installing the new handler at DS:DX).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.8.</strong> A TSR hooks the timer interrupt (INT 8) by saving oldisr and setting the new vector, but inside my_isr it executes IRET directly without chaining to oldisr or sending EOI. What fails?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The stack grows upward instead of downward</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>System time freezes and hardware interrupts (including keyboard IRQ 1) stop firing because oldisr never runs and no EOI was sent</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Only the cursor stops blinking while everything else works normally</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>DOS immediately unloads the TSR</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Skipping both chaining to oldisr and sending End of Interrupt (EOI) leaves the 8259 Programmable Interrupt Controller (PIC) in-service bit set, blocking timer ticks and lower-priority hardware Interrupt Requests (IRQs).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.9.</strong> What are the two broad categories of BIOS video services, and how does graphics mode map memory differently from text mode?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Monochrome mode and Vector mode; both store ASCII codes in 0xB800</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Real mode and Protected mode; BIOS supports only text mode</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Text mode and Graphics mode; in graphics mode each memory location maps to a dot (pixel) on screen rather than an ASCII code</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Static mode and Dynamic mode; text mode uses pixels while graphics uses fonts</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Basic Input/Output System (BIOS) video services (INT 10h) fall into text mode (memory holds ASCII + attribute rendered via font definitions) and graphics mode (memory values map directly to screen dots/pixels).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.10.</strong> In BIOS video interrupt INT 10h, which value of AH selects the "Write Graphics Pixel" service?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>00h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0Ch</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0Bh</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>13h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Calling INT 10h with AH = 0Ch plots a single pixel at column CX, row DX using color AL (whereas AH = 00h sets video mode and AH = 13h writes a string).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.11.</strong> How do BIOS disk services (INT 13h) and DOS disk services (INT 21h) differ in how they view secondary storage?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>BIOS sees disks as raw physical storage (cylinders, heads, sectors), whereas DOS provides a higher-level logical view (files and directories)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>BIOS sees logical files while DOS sees raw magnetic sectors</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Both BIOS and DOS see only raw sectors</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Neither BIOS nor DOS accesses disks via software interrupts</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Basic Input/Output System (BIOS) INT 13h reads/writes raw physical sectors (returning error status in CF and AH), whereas DOS INT 21h abstracts storage into logical files, directories, and handles.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.12.</strong> When calling DOS INT 21h service 01h (Read Character with Echo), which register receives the typed ASCII character?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>BL</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>DX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AH</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — INT 21h with AH = 01h waits for a keypress, echoes it to the console, and returns its ASCII code in AL. (For buffered input AH = 0Ah, the actual count read sits in the second byte of the buffer.)</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.13.</strong> In an 8 x 16 bitmap font table used for text-mode rendering, how many bytes are required to store the pixel pattern of one character?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>2 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>8 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>16 bytes (one 8-bit row byte per each of the 16 scanlines)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>128 bytes</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Each of the 16 vertical rows in an 8-pixel-wide glyph fits into 1 byte (8 bits), so one 8 x 16 font character requires exactly 16 bytes.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.14.</strong> How many Interrupt Request (IRQ) input signals and CPU interrupt output signals does an 8259 Programmable Interrupt Controller (PIC) have?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>1 input signal and 8 output signals</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>8 input signals (IRQ 0–IRQ 7) and 1 output signal to the processor</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>16 input signals and 2 output signals</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>8 input signals and 8 output signals</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — A single Intel 8259 Programmable Interrupt Controller (PIC) multiplexes eight prioritized hardware Interrupt Request (IRQ) inputs onto one interrupt output pin connected to the CPU.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.15.</strong> On the Intel 8259 Programmable Interrupt Controller (PIC), which I/O port is the Control/Command port used to send End of Interrupt (EOI = 0x20)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Port 0x20 (control/EOI port; port 0x21 is the Interrupt Mask Register)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Port 0x60</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Port 0x378</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Port 0x40</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Master 8259 Programmable Interrupt Controller (PIC) uses I/O port 0x20 for commands including End of Interrupt (EOI, byte 0x20) and port 0x21 for the Interrupt Mask Register (IMR).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.16.</strong> Match the standard PC hardware devices to their Interrupt Request (IRQ) lines: Timer, Keyboard, COM1 Serial, and Floppy Disk.</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Timer = IRQ 0, Keyboard = IRQ 2, COM1 = IRQ 4, Floppy = IRQ 5</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Timer = IRQ 1, Keyboard = IRQ 0, COM1 = IRQ 3, Floppy = IRQ 7</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Timer = IRQ 2, Keyboard = IRQ 1, COM1 = IRQ 6, Floppy = IRQ 4</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Timer = IRQ 0, Keyboard = IRQ 1, COM1 = IRQ 4, Floppy = IRQ 6</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — On the PC 8259 Programmable Interrupt Controller (PIC), IRQ 0 connects to the Programmable Interval Timer (PIT), IRQ 1 to the Keyboard, IRQ 3 to COM2, IRQ 4 to COM1, and IRQ 6 to the Floppy controller. Sharing one line causes an IRQ conflict.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.17.</strong> What is the default time interval between two consecutive Programmable Interval Timer (PIT) ticks on IRQ 0 (~18.2 Hz)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>10 ms</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>100 ms</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Approximately 55 ms</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>5 ms</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — With the 1.19318 MHz clock divided by the default 65,536 count, the Programmable Interval Timer (PIT) triggers IRQ 0 roughly 18.2 times per second, or every 55 ms.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.18.</strong> On a 9-pin DB-9 RS-232 serial port connector, which pin numbers carry Carrier Detect (CD), Received Data (RD), Transmitted Data (TD), Signal Ground, Data Set Ready (DSR), Clear To Send (CTS), and Ring Indicator (RI)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>RD=1, TD=2, CD=3, DSR=5, Ground=6, RI=8, CTS=9</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CD=1, RD=2, TD=3, Ground=5, DSR=6, CTS=8, RI=9</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Ground=1, CD=2, RD=3, TD=5, DSR=6, CTS=7, RI=8</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>TD=1, RD=2, Ground=3, CD=5, CTS=6, DSR=8, RI=9</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Standard 9-pin DB-9 assignments are Pin 1 Carrier Detect (CD), Pin 2 Received Data (RD), Pin 3 Transmitted Data (TD), Pin 5 Signal Ground, Pin 6 Data Set Ready (DSR), Pin 8 Clear To Send (CTS), and Pin 9 Ring Indicator (RI).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.19.</strong> In a DOS device driver's attribute word, which bit distinguishes a character device from a block device, and which parallel port pins (DB-25) are grounded?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Bit 15 decides character vs block device; pins 18–25 of the DB-25 parallel connector are grounded</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Bit 12 decides character vs block device; pins 25–32 are grounded</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Bit 0 decides character vs block device; pins 1–8 are grounded</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Bit 7 decides character vs block device; pins 10–18 are grounded</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Bit 15 of the DOS device attribute word is 1 for character devices and 0 for block devices; on a 25-pin parallel port connector, pins 18 through 25 serve as ground lines.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.20.</strong> In CS401 preemptive multitasking, how are threads created and how does the kernel track and switch between them?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Threads are strictly static; the assembler switches them at compile time</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Threads share a single stack without saving registers</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Threads run sequentially without any Interrupt Service Routine (ISR)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Threads are created dynamically; registration initializes a Process Control Block (PCB) and links it so the timer-driven scheduler gives each thread CPU turns</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Dynamic thread creation allocates and initializes a Process Control Block (PCB) storing registers, stack pointer, and local/parameter state, linking it into a circular list rotated by the scheduler.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.21.</strong> In CS401 multitasking kernel implementations, which software interrupt vector is commonly used to register or manage threads from user programs?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>INT 0x03</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>INT 0x10</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>INT 0x80</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>INT 0x00</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The CS401 TSR multitasking kernel installs its system-call interface at INT 0x80 while using hardware timer IRQ 0 (INT 8) for preemptive time-slicing.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.22.</strong> Which control bit enables 32-bit Protected Mode (opening 4 GB of memory) on 80386+ processors?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Bit 2 of Control Register 3 (CR3)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Bit 0 (Protection Enable, PE) of Control Register 0 (CR0)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Bit 8 (Trap Flag, TF) of FLAGS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Bit 15 of the Code Segment (CS)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — After loading a Global Descriptor Table (GDT) via LGDT, setting bit 0 (Protection Enable) of Control Register 0 (CR0) transitions the CPU into 32-bit Protected Mode.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.23.</strong> In Protected Mode, how do a Segment Selector and a Segment Descriptor collaborate to translate an address?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The Selector (with Table Indicator TI = 0 for GDT, 1 for LDT) picks an entry from the descriptor table, and the Descriptor defines the actual 32-bit base address, limit, and attributes</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The Selector stores the 32-bit physical base address directly without any table</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>The Descriptor is stored inside AL while the Selector sits in FLAGS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>TI = 1 selects the Global Descriptor Table (GDT) and TI = 0 selects the Interrupt Descriptor Table (IDT)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — In Protected Mode, segment registers hold 16-bit Selectors: setting Table Indicator (TI) = 0 selects the Global Descriptor Table (GDT), whose 8-byte Descriptor provides the segment's real base address and access rights.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.24.</strong> Which CPU register stores the physical base address and limit of the Interrupt Descriptor Table (IDT) in Protected Mode?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>IVT (Interrupt Vector Table)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CR0 (Control Register 0)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>GDTR (Global Descriptor Table Register)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>IDTR (Interrupt Descriptor Table Register)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Protected Mode replaces the fixed real-mode Interrupt Vector Table (IVT) with the relocatable Interrupt Descriptor Table (IDT), whose physical base and limit are held in IDTR.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.5.25.</strong> What is VESA VBE 2.0 designed for, and how does it organize 16-bit high-color pixels?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Floppy disk sector formatting in 5:5:5 format</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Low-resolution 80x25 text modes, organizing 16-bit color in 4:4:4:4 format</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>High-resolution graphics modes (with linear frame buffers), organizing 16-bit color in 5:6:5 (Red:Green:Blue) format</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Serial port flow control at 56,600 baud</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Video Electronics Standards Association (VESA) BIOS Extensions (VBE 2.0) standardize high-resolution linear frame buffers and pack 16-bit RGB color as 5 bits Red, 6 bits Green, and 5 bits Blue (5:6:5).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.5.26.</strong> In Netwide Assembler (NASM) when interfacing assembly with C/C++, which directives declare an imported symbol versus an exported symbol?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>GLOBAL declares an imported symbol; EXTERN declares an exported symbol</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>EXTERN (or external) declares an imported symbol; GLOBAL declares an exported symbol</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>PUBLIC declares an imported symbol; PRIVATE declares an exported symbol</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>IMPORT declares an imported symbol; EXPORT declares an exported symbol</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — To link assembly modules with C, NASM uses EXTERN to import symbols defined in C files and GLOBAL to export assembly subroutine labels to the linker.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.5.27.</strong> When comparing Intel 8088 against Motorola 68K processors in CS401, what register and Program Counter (PC) architecture does the Motorola 68K use?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>16 general-purpose 32-bit registers (eight 32-bit Data D0–D7 and eight 32-bit Address A0–A7) and a 32-bit Program Counter (PC)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>32 64-bit registers and a 20-bit segmented PC</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>8 8-bit registers and a 16-bit unsegmented PC</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>4 general-purpose 16-bit registers and a 16-bit segmented IP</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Unlike the segmented 16-bit 8088, Motorola 68K processors provide 16 32-bit registers (D0–D7 and A0–A7) and a flat 32-bit Program Counter (PC) holding the current instruction address.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.5.28.</strong> How does the Sun SPARC processor studied at the end of CS401 differ architecturally from the CISC Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Sun SPARC allows memory-to-memory arithmetic in every instruction</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Sun SPARC uses segmented 20-bit addressing with 4 general registers</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Sun SPARC executes variable-length x86 opcodes directly in hardware</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Sun SPARC is a Reduced Instruction Set Computer (RISC) load/store architecture with fixed-length instructions and sliding register windows</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Sun SPARC exemplifies Reduced Instruction Set Computer (RISC) design: only load/store instructions access RAM, instructions have uniform width, and overlapping register windows accelerate subroutine calls.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-2">
+<h2>Appendix B: Complete Worked Subjective &amp; Numerical Bank (30 Full University-Exam Solutions)</h2>
+<h3>Subjective 1 (Midterm · Phase 1 — Segmented Memory Model, 20-Bit Physical Addressing &amp; Little-Endian Storage)</h3>
+<p><strong>Question:</strong> Given Segment DS = 3A20h and Offset BX = 04F8h in an Intel 8088 processor: (a) compute the 20-bit physical address, (b) find two alternative Segment:Offset pairs that alias the exact same physical byte, and (c) calculate the physical address of FFFFh:0040h explaining 8088 wraparound.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 2 (Midterm · Phase 1 — Segmented Memory Model, 20-Bit Physical Addressing &amp; Little-Endian Storage)</h3>
+<p><strong>Question:</strong> A Netwide Assembler (NASM) data block starts at DS:0200h with "val1: dw 0x8C3A" followed immediately by "val2: dd 0x11223344". Show the exact byte stored at each offset from 0200h to 0205h and state what AX receives after MOV AX, [0x0201].</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 3 (Midterm · Phase 1 — 8088 Addressing Modes, Effective Address Rules &amp; Size Directives)</h3>
+<p><strong>Question:</strong> Evaluate each of the following four NASM instructions for legality on the Intel 8088, identify its addressing mode (or exact hardware rule violated), and compute the 20-bit physical address where legal given DS = 2000h, SS = 5000h, ES = 7000h, BX = 0100h, BP = 0200h, SI = 0040h.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 4 (Midterm · Phase 1 — 8088 Addressing Modes, Effective Address Rules &amp; Size Directives)</h3>
+<p><strong>Question:</strong> Explain the exact difference between MOV byte [num1], 5 and MOV word [num1], 5, why MOV [num1], 5 fails to assemble in Netwide Assembler (NASM), and why MOV [num1], [num2] is also illegal.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 5 (Midterm · Phase 1 — Intel 8088 Internal Registers &amp; Basic Program Structure)</h3>
+<p><strong>Question:</strong> Trace the exact contents of AX, AH, AL, and DS through the following 8088 initialization block, and explain the purpose of [org 0x0100] and INT 0x21 with AX = 0x4C00.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 6 (Midterm · Phase 1 — 8088 Addressing Modes, Effective Address Rules &amp; Size Directives)</h3>
+<p><strong>Question:</strong> Write a short Netwide Assembler (NASM) .COM fragment that sums a 4-word array "arr: dw 10, 20, 30, 40" into AX using Register Indirect addressing ([BX]), and explain why MOV [sum], AX is needed instead of adding directly into memory each step.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 7 (Midterm · Phase 2 — The 16-Bit FLAGS Register: Status Flags &amp; Control Flags)</h3>
+<p><strong>Question:</strong> Trace the resulting byte in AL and the exact binary values of all six Status Flags (CF, PF, AF, ZF, SF, OF) after executing SUB AL, BL where AL = 0x35 and BL = 0x7A.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 8 (Midterm · Phase 2 — The 16-Bit FLAGS Register: Status Flags &amp; Control Flags)</h3>
+<p><strong>Question:</strong> Compare the effects on Carry Flag (CF) and Overflow Flag (OF) for two 8-bit additions: (a) ADD AL, BL with AL = 0x70, BL = 0x20, and (b) ADD AL, BL with AL = 0xF0, BL = 0x20.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 9 (Midterm · Phase 2 — CMP, Signed vs Unsigned Jumps, Relative Addressing &amp; Sorting)</h3>
+<p><strong>Question:</strong> Given AX = 0xFFFE and BX = 0x0002, execute CMP AX, BX and determine whether each of the following jumps is TAKEN or NOT TAKEN, proving your answer from the flags: JA, JB, JG, JL, JE.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 10 (Midterm · Phase 2 — CMP, Signed vs Unsigned Jumps, Relative Addressing &amp; Sorting)</h3>
+<p><strong>Question:</strong> Compare Short, Near, and Far unconditional jumps in Intel 8088 assembly in terms of instruction size, displacement/address encoding, and segment reachability.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 11 (Midterm · Phase 2 — CMP, Signed vs Unsigned Jumps, Relative Addressing &amp; Sorting)</h3>
+<p><strong>Question:</strong> Write a Netwide Assembler (NASM) assembly loop implementing one outer/inner pass of Bubble Sort on an array "data: dw 60, 20, 45, 10" (4 signed words) in ascending order, and highlight which conditional jump prevents unnecessary swaps.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 12 (Midterm · Phase 2 — The 16-Bit FLAGS Register: Status Flags &amp; Control Flags)</h3>
+<p><strong>Question:</strong> Trace why INC CX and LOOP label do NOT break a multi-step Carry Flag (CF) check, whereas ADD CX, 1 does, and state what happens if CX = 0 before LOOP executes.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 13 (Midterm · Phase 3 — Bitwise Logic (AND, OR, XOR, TEST) &amp; Shift/Rotate Instructions)</h3>
+<p><strong>Question:</strong> Given a hardware status byte in AL = 0x5A (0101_1010b), write a 4-instruction NASM sequence to: (1) clear bits 0–1, (2) set bit 7, (3) toggle bit 4, and (4) test non-destructively whether bit 3 is 1, showing AL after each step.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 14 (Midterm · Phase 3 — Bitwise Logic (AND, OR, XOR, TEST) &amp; Shift/Rotate Instructions)</h3>
+<p><strong>Question:</strong> Starting with AL = 0xC6 (1100_0110b = -58 signed / 198 unsigned) and CF = 1, trace AL and Carry Flag (CF) independently from that initial state for: (a) SHR AL, 1, (b) SAR AL, 1, (c) ROR AL, 1, and (d) RCR AL, 1.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 15 (Midterm · Phase 3 — Extended Precision Arithmetic, Shift-Add Multiplication &amp; MUL/DIV)</h3>
+<p><strong>Question:</strong> Write a Netwide Assembler (NASM) 8-bit Shift-and-Add multiplication routine that multiplies unsigned AL (multiplicand = 13) by BL (multiplier = 5) into DX without using MUL, and trace all 4 iterations for a 4-bit multiplier.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 16 (Midterm · Phase 3 — Extended Precision Arithmetic, Shift-Add Multiplication &amp; MUL/DIV)</h3>
+<p><strong>Question:</strong> Write a Netwide Assembler (NASM) routine to compute a 32-bit shift-left by 1 bit AND a 32-bit addition on two double-word values stored in memory (numA: dd 0x0003B400, numB: dd 0x00027C00), explaining why Add with Carry (ADC) and RCL are mandatory.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 17 (Midterm · Phase 3 — Extended Precision Arithmetic, Shift-Add Multiplication &amp; MUL/DIV)</h3>
+<p><strong>Question:</strong> Trace the exact register outputs (and any CPU trap) for: (a) MUL CX where AX = 0x1000 and CX = 0x0020, (b) DIV BL where AX = 0x0325 and BL = 0x02, and (c) DIV BX where DX = 0x0001, AX = 0x0000, BX = 0x0003.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 18 (Midterm · Phase 3 — Bitwise Logic (AND, OR, XOR, TEST) &amp; Shift/Rotate Instructions)</h3>
+<p><strong>Question:</strong> Explain how to convert an ASCII digit character ('0'..'9', codes 0x30..0x39) in AL to its numeric integer (0..9) and back, and how to test if an integer in AX is odd or even without altering AX.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 19 (Final / Boundary · Phase 4 — Stack Architecture (SS:SP), Subroutines &amp; BP-Anchored Stack Frames)</h3>
+<p><strong>Question:</strong> Given SS = 2000h, SP = 0100h, AX = 0x1A2B, and BX = 0x3C4D, trace SP and the exact bytes written in stack memory during: (1) PUSH AX, (2) PUSH BX, (3) Near CALL helper at CS:0150h (next instruction at CS:0153h), and (4) RET inside helper.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 20 (Final / Boundary · Phase 4 — Stack Architecture (SS:SP), Subroutines &amp; BP-Anchored Stack Frames)</h3>
+<p><strong>Question:</strong> Write a complete Netwide Assembler (NASM) subroutine "add_with_local" using a Base Pointer (BP) stack frame that accepts two 16-bit parameters on the stack (Pascal convention: left-to-right push, callee cleanup), allocates one 16-bit local variable, saves BX, returns the sum in AX, and diagram the stack frame offsets.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 21 (Final / Boundary · Phase 4 — Stack Architecture (SS:SP), Subroutines &amp; BP-Anchored Stack Frames)</h3>
+<p><strong>Question:</strong> Contrast the C and Pascal parameter-passing conventions on the 8088 stack, explaining why C allows variable-argument functions (like printf) while Pascal produces slightly smaller machine code.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 22 (Final / Boundary · Phase 4 — Software Interrupts (INT n), Interrupt Vector Table (IVT) &amp; Debug Interrupts)</h3>
+<p><strong>Question:</strong> Explain the layout of the real-mode Interrupt Vector Table (IVT), calculate the exact physical IVT bytes for INT 16h and INT 21h, and list the 6-step hardware execution sequence of INT n versus IRET.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 23 (Final / Boundary · Phase 4 — Software Interrupts (INT n), Interrupt Vector Table (IVT) &amp; Debug Interrupts)</h3>
+<p><strong>Question:</strong> Explain how a debugger implements Single-Step execution using INT 1 (Trap Flag TF) and Breakpoints using INT 3 (0xCC), showing the exact instruction inside INT 1's ISR to turn single-stepping off.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 24 (Final / Boundary · Phase 4 — Interrupt Hooking, Chaining &amp; Terminate and Stay Resident (TSR) Programs)</h3>
+<p><strong>Question:</strong> Write the complete NASM steps for a Terminate and Stay Resident (TSR) program that safely hooks keyboard hardware interrupt INT 9 (IRQ 1), chains to the original Interrupt Service Routine (ISR), and stays resident for 1,280 bytes.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 25 (Final / Boundary · Phase 5 — VGA Text Memory (0xB800), String Instructions &amp; BIOS/DOS Services)</h3>
+<p><strong>Question:</strong> In 80x25 Video Graphics Array (VGA) color text mode (ES = 0xB800): (a) compute the byte offset and 20-bit physical address for row 14, column 25, (b) construct the 8-bit attribute byte for blinking bright-cyan foreground on blue background, and (c) give the single 16-bit word moved to [ES:DI] to display 'V' (ASCII 0x56) with that attribute.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 26 (Final / Boundary · Phase 5 — VGA Text Memory (0xB800), String Instructions &amp; BIOS/DOS Services)</h3>
+<p><strong>Question:</strong> Write two Netwide Assembler (NASM) string-instruction routines: (a) computing the length of a null-terminated string pointed to by ES:DI using SCASB, and (b) scrolling the 80x25 VGA text screen up by 1 line using MOVSW and STOSW.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 27 (Final / Boundary · Phase 5 — 8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode &amp; Processor Comparison)</h3>
+<p><strong>Question:</strong> Explain how the Intel 8259 Programmable Interrupt Controller (PIC) prioritizes hardware Interrupt Requests (IRQs), what ports 0x20 and 0x21 control, and what happens if a hardware ISR forgets to send End of Interrupt (EOI).</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 28 (Final / Boundary · Phase 5 — VGA Text Memory (0xB800), String Instructions &amp; BIOS/DOS Services)</h3>
+<p><strong>Question:</strong> Contrast BIOS services (INT 10h video, INT 13h disk, INT 14h serial) against DOS services (INT 21h), giving specific function codes (AH values) and return registers for reading a disk sector, writing a graphics pixel, and reading a character with echo.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 29 (Final / Boundary · Phase 5 — 8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode &amp; Processor Comparison)</h3>
+<p><strong>Question:</strong> Design the Process Control Block (PCB) structure and trace the exact IRQ 0 (Timer) preemptive multitasking context switch between two threads, noting how Programmable Interval Timer (PIT) port 0x40 adjusts multitasking speed.</p>
+<p><strong>Model Solution:</strong></p>
+<h3>Subjective 30 (Final / Boundary · Phase 5 — 8259 PIC, Hardware I/O, Multitasking PCB, Protected Mode &amp; Processor Comparison)</h3>
+<p><strong>Question:</strong> Explain how the x86 processor switches into 32-bit Protected Mode (4 GB memory), how a Segment Selector and Segment Descriptor work with the Global Descriptor Table (GDT) and Interrupt Descriptor Table (IDT), and summarize how Motorola 68K and Sun SPARC differ from x86.</p>
+<p><strong>Model Solution:</strong></p>
+</section>

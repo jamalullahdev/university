@@ -4,10 +4,10 @@ service firebase.storage {
     function isPlatformOwner() {
       return request.auth != null
         && (
-          request.auth.token.admin == true
+          request.auth.token.get('admin', false) == true
           || (
-            request.auth.token.email != null
-            && request.auth.token.email.lower().matches('^jamalullah830@.*')
+            request.auth.token.get('email_verified', false) == true
+            && request.auth.token.get('email', '').lower() == 'jamalullah830@gmail.com'
           )
         );
     }

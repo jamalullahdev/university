@@ -1077,15 +1077,15 @@
     "topic": "Exact Routed Event Trace Order",
     "topicOrder": 14,
     "questionType": "conceptual",
-    "q": "Element hierarchy: `Window -> StackPanel -> Button -> TextBlock`. User clicks the `TextBlock`. What is the exact firing sequence for `PreviewMouseDown` (T) and `MouseDown` (B)?",
+    "q": "The event route is Window → Panel → Tile and Tile is the source. All three elements have handlers for both events and none marks either event as handled. What is the handler order for PreviewMouseMove and MouseMove?",
     "o": [
-      "TextBlock(B)->Button(B)->StackPanel(B)->Window(B) first, then Tunnel",
-      "Random parallel order",
-      "Only `TextBlock(T)` and `Button(B)` fire",
-      "**Tunnel down:** `Window(T)->StackPanel(T)->Button(T)->TextBlock(T)`, **then Bubble up:** `TextBlock(B)->Button(B)->StackPanel(B)->Window(B)`!"
+      "Preview: Tile → Panel → Window. Bubble: Window → Panel → Tile.",
+      "Preview and bubble: Window → Panel → Tile.",
+      "Preview and bubble: Tile → Panel → Window.",
+      "Preview: Window → Panel → Tile. Bubble: Tile → Panel → Window."
     ],
     "a": 3,
-    "e": "Tunneling sweeps all the way down from Root to Hit Source first, then Bubbling climbs all the way back from Hit Source to Root."
+    "e": "PreviewMouseMove tunnels through the route from root to source before MouseMove bubbles from the source to the root."
   },
   {
     "id": "cs411-p3-q15",

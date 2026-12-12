@@ -10,6 +10,7 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
+  reload,
   onAuthStateChanged,
   signOut,
   deleteUser
@@ -41,7 +42,7 @@ export function isLoopbackHost() {
 }
 
 export function isOwnerEmail(email) {
-  return /^jamalullah830@/i.test(String(email || "").trim());
+  return String(email || "").trim().toLowerCase() === "jamalullah830@gmail.com";
 }
 
 export function getUiSession() {
@@ -154,6 +155,14 @@ export async function registerStudent({ name, email, password }) {
 export async function resendVerificationEmail() {
   if (!auth.currentUser) throw new Error("Sign in first.");
   await sendEmailVerification(auth.currentUser);
+}
+
+export async function refreshStudentVerification() {
+  if (!auth.currentUser) throw new Error("Sign in first.");
+  await reload(auth.currentUser);
+  await auth.currentUser.getIdToken(true);
+  setUiSession(auth.currentUser);
+  return auth.currentUser;
 }
 
 export async function resetStudentPassword(email) {

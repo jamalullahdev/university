@@ -10,15 +10,15 @@
   "midtermLectures": "Modules 1–115 / Midterm Core (Weeks 1–8)",
   "finalLectures": "Modules 116–220 / Final Core (Weeks 9–16)",
   "sampleMcq": {
-    "q": "Why does Ethernet (802.3) use Manchester or Differential Manchester encoding rather than raw Non-Return-to-Zero (`NRZ`) over copper wires?",
+    "q": "Why does Manchester encoding help a receiver stay synchronized?",
     "o": [
-      "Because `NRZ` sends 10 bits per Hertz",
-      "Because a mid-bit voltage transition on every bit embeds **self-synchronizing Clock Timing** and prevents **DC baseline drift** during long `0`/`1` runs!",
-      "Because Manchester skips the Physical Layer",
-      "Because `NRZ` requires optical fiber"
+      "It adds a transition in the middle of each bit period.",
+      "It sends a separate clock signal on another wire.",
+      "It removes transitions between adjacent bit periods.",
+      "It represents each bit using a different frequency."
     ],
-    "a": 1,
-    "e": "Every bit period in Manchester carries a guaranteed mid-bit transition, keeping sender/receiver clocks locked and eliminating DC bias.",
+    "a": 0,
+    "e": "The mid-bit transition gives the receiver a timing reference for every bit.",
     "term": "midterm",
     "topic": "Line Coding"
   }

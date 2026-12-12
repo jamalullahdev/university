@@ -44,7 +44,8 @@
           "Trace Half/Full Adders, Look-Ahead Carry propagation, and Binary-Coded Decimal (BCD) +6 (0110) correction.",
           "Design 4-bit Magnitude Comparators, Odd-Prime Detectors, and XOR/XNOR Odd-Parity Generators."
         ],
-        "checkpoint": "Explain why 74XX85 cascaded comparators tie lower-order A>B, A=B, A<B pins."
+        "checkpoint": "Explain why 74XX85 cascaded comparators tie lower-order A>B, A=B, A<B pins.",
+        "lessonSection": 0
       },
       {
         "week": 5,

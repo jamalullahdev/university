@@ -9,59 +9,59 @@
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
   <title>Semester Pricing — VU PrepHub</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
-  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=13" />
+  <link rel="stylesheet" href="/css/public.css?v=16" />
 </head>
-<body>
+<body class="vp-pricing-page">
   <div data-chrome="header"></div>
 
   <main class="vp-section">
     <div class="vp-container">
       <div class="vp-section-head">
         <span class="vp-badge">One-Time Semester Pass · 150 Days</span>
-        <h1>Fair student pricing built around your VU course load</h1>
-        <p>Pay once per semester for both Midterms and Finals. No auto-renewals, and every transaction settles strictly server-side through verified JazzCash MPIN.</p>
+        <h1>One pass for your semester.</h1>
+        <p>Choose your courses, pay once, and study for midterms and finals for 150 days. No auto-renewal.</p>
       </div>
 
       <div class="vp-pricing-grid">
         <article class="vp-price-card vp-glass">
-          <span class="vp-badge">Starter Plan</span>
-          <h3>1 to 3 VU Subjects</h3>
-          <div class="vp-price-amount">PKR 400 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);text-decoration:line-through;">800</small></div>
+          <span class="vp-badge">1–3 courses</span>
+          <h3>Start with what you need</h3>
+          <div class="vp-price-amount">PKR 400</div>
           <ul class="vp-price-list">
-            <li>Any 1, 2, or 3 courses from all 18 VU subjects</li>
-            <li>Full Midterm (Phases 1–3) + Final Term (Phases 4–5)</li>
-            <li>Guided 5-slot modules &amp; customizable paper sheets</li>
-            <li>20-MCQ phase drills + worked Subjectives</li>
+            <li>Choose any 1, 2, or 3 courses</li>
+            <li>Midterm and final study material</li>
+            <li>Topic notes and practice questions</li>
+            <li>150 days of access</li>
           </ul>
-          <a class="vp-btn vp-btn-ghost" href="/checkout" style="margin-top:auto;">Choose up to 3 Subjects</a>
+          <a class="vp-btn vp-btn-ghost" href="/login" style="margin-top:auto;">Choose up to 3 Subjects</a>
         </article>
 
         <article class="vp-price-card vp-glass is-popular">
-          <span class="vp-badge vp-badge-emerald">Most Popular</span>
-          <h3>4-Subject Semester Bundle</h3>
-          <div class="vp-price-amount">PKR 500 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);text-decoration:line-through;">1,200</small></div>
+          <span class="vp-badge vp-badge-emerald">4 courses</span>
+          <h3>A full course load</h3>
+          <div class="vp-price-amount">PKR 500</div>
           <ul class="vp-price-list">
-            <li>Any 4 VU courses unlocked simultaneously</li>
-            <li>Separate interactive Mind Maps for every subject</li>
-            <li>Flexible 1–50 minute Midterm &amp; Final Exam Portal</li>
-            <li>Server-graded score breakdown &amp; 150-day access</li>
+            <li>Choose any 4 courses</li>
+            <li>Midterm and final study material</li>
+            <li>Notes, practice, and progress in one workspace</li>
+            <li>150 days of access</li>
           </ul>
-          <a class="vp-btn vp-btn-primary" href="/checkout" style="margin-top:auto;">Build 4-Subject Bundle &rarr;</a>
+          <a class="vp-btn vp-btn-primary" href="/login" style="margin-top:auto;">Build 4-Subject Bundle &rarr;</a>
         </article>
 
         <article class="vp-price-card vp-glass">
-          <span class="vp-badge">Full Credit Load</span>
-          <h3>5+ Subjects (+PKR 200 each)</h3>
-          <div class="vp-price-amount">+PKR 200 <small class="mono" style="font-size:0.85rem;color:var(--ink-muted);">per extra course</small></div>
+          <span class="vp-badge">5+ courses</span>
+          <h3>Add the rest of your courses</h3>
+          <div class="vp-price-amount">+PKR 200 <small class="mono" style="font-size:0.85rem;color:#cbd3e4;">per extra course</small></div>
           <ul class="vp-price-list">
-            <li>Base 4 courses (PKR 500) + PKR 200 each additional</li>
-            <li>Example: 5 subjects = PKR 700 · 6 subjects = PKR 900</li>
-            <li>Anti-tamper server price enforcement</li>
-            <li>Single-device session protection for your account</li>
+            <li>PKR 500 for the first 4 courses</li>
+            <li>PKR 200 for each course after that</li>
+            <li>5 courses: PKR 700 · 6 courses: PKR 900</li>
+            <li>150 days of access</li>
           </ul>
-          <a class="vp-btn vp-btn-ghost" href="/checkout" style="margin-top:auto;">Customize Full Load</a>
+          <a class="vp-btn vp-btn-ghost" href="/login" style="margin-top:auto;">Customize Full Load</a>
         </article>
       </div>
     </div>
@@ -69,6 +69,6 @@
 
   <div data-chrome="footer"></div>
 
-  <script type="module" src="/js/public-chrome.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=16"></script>
 </body>
 </html>

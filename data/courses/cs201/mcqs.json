@@ -248,7 +248,7 @@
     "o": [
       "`01234`",
       "`4`",
-      "**`5`** (Stray `;` after `for(...)` makes the loop body EMPTY 5 times, then `cout << i;` prints `5` once!)",
+      "`5`",
       "Infinite loop"
     ],
     "a": 2,
@@ -266,7 +266,7 @@
       "`12345`",
       "`1245`",
       "`12`",
-      "**`124`** (`i=3` skips `cout` and still increments `i++`; `i=5` exits loop completely!)"
+      "`124`"
     ],
     "a": 3,
     "e": "`continue` skips the rest of iteration `3` (jumping to `for`’s `i++`), while `break` terminates the loop on `5`."

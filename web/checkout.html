@@ -3,76 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VU PrepHub Semester Checkout — Select your VU subjects and pay securely via JazzCash Mobile Account MPIN with instant server verification." />
+  <meta name="robots" content="noindex, noarchive, nosnippet" />
+  <meta name="description" content="Choose VU courses and pay the exact amount by JazzCash or Raast QR." />
   <link rel="canonical" href="https://vu-prephub.web.app/checkout" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
-  <title>JazzCash Semester Checkout — VU PrepHub</title>
+  <title>Course Checkout — VU PrepHub</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
-  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=13" />
+  <link rel="stylesheet" href="/css/public.css?v=23" />
 </head>
 <body>
   <div data-chrome="header"></div>
 
-  <main class="vp-section">
+  <main class="vp-checkout-page">
     <div class="vp-container">
-      <div class="vp-section-head">
-        <span class="vp-badge">Server-Secured JazzCash MWALLET Checkout</span>
-        <h1>Select Your Subjects &amp; Complete Payment</h1>
-        <p>Bundle totals are computed authoritatively on our Firebase Cloud Functions server in PKR. Submit your JazzCash mobile number &amp; last 6 CNIC digits to approve an official MPIN prompt on your phone.</p>
-      </div>
+      <header class="vp-checkout-header">
+        <a href="/pricing" class="vp-checkout-back">← Plans and pricing</a>
+        <h1>Choose your courses</h1>
+        <p>Build your Virtual University study plan. Your total updates as you choose.</p>
+      </header>
 
-      <div class="vp-split-grid">
-        <!-- Left: Course Bundle Builder -->
-        <section class="vp-panel vp-glass" aria-labelledby="bundleHeading">
-          <span class="vp-badge" style="margin-bottom:10px;">Step 1 · Course Bundle</span>
-          <h2 id="bundleHeading" style="font-size:1.45rem;margin-bottom:8px;">Choose Your VU Courses</h2>
-          <p style="margin:0 0 12px;font-size:0.89rem;color:var(--ink-muted);">1–3 courses = PKR 400 · 4 courses = PKR 500 · +PKR 200 per additional course.</p>
-
-          <div class="vp-chip-grid" id="checkoutCourseChips"></div>
-
-          <div style="margin-top:16px;padding:16px;border-radius:14px;background:var(--bg-subtle);border:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <div>
-              <div class="mono" style="font-size:0.78rem;color:var(--ink-muted);" id="checkoutCountLabel">0 courses selected</div>
-              <div style="font-size:1.35rem;font-weight:700;font-family:var(--font-display);color:var(--ink-primary);" id="checkoutTotalLabel">PKR 0</div>
-            </div>
-            <span class="vp-badge vp-badge-emerald">150-Day Full Access</span>
+      <div class="vp-checkout-grid">
+        <section class="vp-checkout-surface vp-checkout-courses" aria-labelledby="bundleHeading">
+          <div class="vp-checkout-section-title">
+            <div><span class="vp-checkout-eyebrow">Course selection</span><h2 id="bundleHeading">Your semester</h2></div>
+            <span class="vp-checkout-count" id="checkoutCountLabel">0 courses selected</span>
           </div>
+          <label class="vp-checkout-search-label" for="checkoutCourseSearch">Find a course</label>
+          <div class="vp-checkout-search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="checkoutCourseSearch" type="search" placeholder="Search by code or name" autocomplete="off" />
+          </div>
+          <div class="vp-checkout-course-list" id="checkoutCourseChips" aria-label="Available courses"></div>
+          <p class="vp-checkout-empty" id="checkoutCourseEmpty" hidden>No matching course.</p>
+          <div class="vp-checkout-pricing-note">1–3 courses · PKR 400 <span>4 courses · PKR 500</span> <span>Each additional course · PKR 200</span></div>
         </section>
 
-        <!-- Right: JazzCash MWALLET Payment Form -->
-        <section class="vp-panel vp-glass" aria-labelledby="payHeading">
-          <span class="vp-badge vp-badge-amber" style="margin-bottom:10px;">Step 2 · JazzCash MPIN Verification</span>
-          <h2 id="payHeading" style="font-size:1.45rem;margin-bottom:8px;">Pay via JazzCash Mobile Account</h2>
-          <p id="checkoutAuthHint" style="margin:0 0 14px;font-size:0.89rem;color:var(--ink-muted);">Checking sign-in state...</p>
+        <section class="vp-checkout-surface vp-checkout-payment" aria-labelledby="payHeading">
+          <div class="vp-checkout-section-title"><div><span class="vp-checkout-eyebrow">Order summary</span><h2 id="payHeading">Your payment</h2></div></div>
+          <div class="vp-checkout-total">
+            <div><span>Total</span><strong id="checkoutTotalLabel">PKR 0</strong></div>
+            <span class="vp-checkout-duration">150 days of access</span>
+          </div>
+          <p class="vp-checkout-auth" id="checkoutAuthHint">Checking sign-in state...</p>
+          <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="refreshEmailBtn" hidden>I've verified my email</button>
+          <button type="button" class="vp-btn vp-btn-primary vp-checkout-continue" id="goToPaymentBtn">Continue to payment <span aria-hidden="true">→</span></button>
+          <p class="vp-checkout-security">Pay with JazzCash or Raast. Access opens after your payment is verified.</p>
+          <div class="vp-status-box" id="checkoutStatus" role="status" hidden></div>
+          <div class="vp-qr-payment-panel" id="qrPaymentPanel" hidden>
+            <div class="vp-qr-amount"><span>Pay exactly</span><strong id="qrAmountLabel">PKR 0</strong></div>
+            <p>Scan the QR and enter the exact amount shown. The amount is not filled in automatically.</p>
+            <a class="vp-merchant-qr" href="/assets/merchant-raast-qr.jpg" target="_blank" rel="noopener" aria-label="Open full-size JazzCash and Raast merchant QR image">
+              <img src="/assets/merchant-raast-qr.jpg" alt="JazzCash and Raast merchant QR for MUHAMMAD Shop, Till ID 985167606" width="1132" height="1600" />
+            </a>
+            <p class="vp-checkout-merchant">Merchant <strong>MUHAMMAD Shop</strong> · Till ID <strong>985167606</strong><br /><a href="/assets/merchant-raast-qr.jpg" target="_blank" rel="noopener">Open full-size QR</a></p>
+            <div class="vp-qr-order-ref">Your order reference <strong id="qrOrderId"></strong></div>
+            <form id="qrClaimForm">
+              <div class="vp-field"><label for="qrTransactionId">Transaction ID after payment</label><input class="vp-input mono" id="qrTransactionId" type="text" pattern="[A-Za-z0-9-]{8,40}" maxlength="40" autocomplete="off" required placeholder="Enter the TxID from your receipt" /></div>
+              <button type="submit" class="vp-btn vp-btn-primary">Submit transaction ID</button>
+            </form>
+            <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="refreshQrOrderBtn">Check review status</button>
+          </div>
 
-          <form id="jazzcashForm">
-            <div class="vp-field">
-              <label for="jcMobile">JazzCash Mobile Number (11 digits)</label>
-              <input class="vp-input mono" id="jcMobile" type="tel" required pattern="03[0-9]{9}" placeholder="03XXXXXXXXX" />
-            </div>
-            <div class="vp-field">
-              <label for="jcCnic">Last 6 Digits of CNIC (registered with JazzCash)</label>
-              <input class="vp-input mono" id="jcCnic" type="text" required pattern="[0-9]{6}" maxlength="6" placeholder="123456" />
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="submit" class="vp-btn vp-btn-primary">Send JazzCash MPIN Prompt &rarr;</button>
-              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="verifyOrderBtn" hidden>Verify Payment Status</button>
-            </div>
-          </form>
-
-          <div class="vp-status-box" id="checkoutStatus" hidden></div>
-
-          <!-- Owner-Only Manual Approval Panel (jamalullah830 only) -->
+          <!-- Owner-only review tools; callable authorization remains server-side. -->
           <div id="ownerApproveBox" hidden style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--border-strong);">
-            <span class="vp-badge" style="margin-bottom:8px;">Owner Panel · Jamalullah830</span>
+            <span class="vp-badge" style="margin-bottom:8px;">Access management</span>
+            <div style="margin:10px 0 18px;">
+              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerRefreshReceiptsBtn">Show recent QR receipts</button>
+              <div id="ownerReceiptList" role="status" style="margin-top:10px;font-size:0.84rem;color:var(--ink-muted);"></div>
+            </div>
             <div class="vp-field" style="margin-bottom:10px;">
-              <label for="ownerOrderId">Manual Order Verification (TxnRefNo)</label>
+              <label for="ownerOrderId">Order reference</label>
               <input class="vp-input mono" id="ownerOrderId" type="text" placeholder="T2026..." />
             </div>
-            <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerApproveBtn">Verify &amp; Unlock Enrollment</button>
+            <div class="vp-field"><label for="ownerReason">Review note</label><input class="vp-input" id="ownerReason" type="text" maxlength="200" placeholder="Evidence checked or reason for revocation" /></div>
+            <div class="vp-field"><label for="ownerQrTransactionId">Received QR transaction ID</label><input class="vp-input mono" id="ownerQrTransactionId" type="text" autocomplete="off" placeholder="TxID from the received message" /></div>
+            <div class="vp-owner-actions"><button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerApproveQrBtn">Approve matched QR payment</button><button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerApproveBtn">Approve other verified payment</button><button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerRevokeBtn">Revoke plan</button><button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="ownerRestoreBtn">Restore reviewed plan</button></div>
           </div>
         </section>
       </div>
@@ -82,147 +90,8 @@
   <div data-chrome="footer"></div>
 
   <script src="/js/public-catalog.js?v=12"></script>
-  <script type="module" src="/js/public-chrome.js?v=12"></script>
-  <script type="module">
-    import {
-      previewBundlePKR,
-      callBackend,
-      subscribeAuth,
-      isOwnerEmail,
-      isLoopbackHost
-    } from "/js/firebase-client.js";
+  <script type="module" src="/js/public-chrome.js?v=16"></script>
+  <script type="module" src="/js/checkout-app.js?v=2"></script>
 
-    const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
-    const selected = new Set();
-
-    const params = new URLSearchParams(window.location.search || "");
-    const pre = (params.get("courses") || params.get("course") || "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
-    pre.forEach((c) => {
-      if (catalog.some((x) => x.code === c)) selected.add(c);
-    });
-    if (selected.size === 0 && catalog[0]) selected.add(catalog[0].code);
-
-    const chipsEl = document.getElementById("checkoutCourseChips");
-    const countLabel = document.getElementById("checkoutCountLabel");
-    const totalLabel = document.getElementById("checkoutTotalLabel");
-
-    function updateSummary() {
-      const p = previewBundlePKR(Array.from(selected));
-      countLabel.textContent = `${p.count} ${p.count === 1 ? "course" : "courses"} selected`;
-      totalLabel.textContent = `PKR ${p.totalPKR.toLocaleString()}`;
-    }
-
-    if (chipsEl) {
-      chipsEl.innerHTML = catalog.map((c) => `
-        <button type="button" class="vp-course-chip ${selected.has(c.code) ? "is-selected" : ""}" data-code="${c.code}">${c.code}</button>
-      `).join("");
-      chipsEl.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const code = btn.getAttribute("data-code");
-          if (selected.has(code)) {
-            selected.delete(code);
-            btn.classList.remove("is-selected");
-          } else {
-            selected.add(code);
-            btn.classList.add("is-selected");
-          }
-          updateSummary();
-        });
-      });
-    }
-    updateSummary();
-
-    const authHint = document.getElementById("checkoutAuthHint");
-    const ownerBox = document.getElementById("ownerApproveBox");
-    let currentUser = null;
-    let lastTxnRef = "";
-
-    subscribeAuth((user) => {
-      currentUser = user;
-      if (user && user.email) {
-        authHint.innerHTML = `Signed in as <strong class="mono">${user.email}</strong>.`;
-        ownerBox.hidden = !isOwnerEmail(user.email);
-      } else if (isLoopbackHost()) {
-        authHint.textContent = "Local preview mode active. On live production, students must sign in first.";
-        ownerBox.hidden = true;
-      } else {
-        authHint.innerHTML = 'Please <a href="/login" style="color:var(--accent);text-decoration:underline;">sign in or register first</a> before sending a payment.';
-        ownerBox.hidden = true;
-      }
-    });
-
-    const statusEl = document.getElementById("checkoutStatus");
-    const verifyBtn = document.getElementById("verifyOrderBtn");
-
-    function setStatus(msg, type = "") {
-      statusEl.hidden = false;
-      statusEl.className = "vp-status-box" + (type ? ` is-${type}` : "");
-      statusEl.textContent = msg;
-    }
-
-    document.getElementById("jazzcashForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (selected.size === 0) {
-        setStatus("Select at least 1 VU course first.", "error");
-        return;
-      }
-      if (!currentUser && !isLoopbackHost()) {
-        setStatus("Please sign in on the Login page first so your paid courses bind to your account.", "error");
-        return;
-      }
-      const mobileNumber = document.getElementById("jcMobile").value.trim();
-      const cnicLast6 = document.getElementById("jcCnic").value.trim();
-      const courses = Array.from(selected);
-
-      try {
-        setStatus("Contacting server to create verified JazzCash order...");
-        if (isLoopbackHost() && !currentUser) {
-          const order = await callBackend("createOrder", { courses, paymentMethod: "jazzcash_mwallet" });
-          lastTxnRef = order.txnRefNo;
-          verifyBtn.hidden = false;
-          setStatus(`Local mirror order created: ${order.txnRefNo} for PKR ${order.totalPKR}. (Live JazzCash MPIN triggers on deployed Firebase Cloud Functions.)`, "success");
-          return;
-        }
-        const res = await callBackend("jazzcashInitiateMWallet", { courses, mobileNumber, cnicLast6 });
-        lastTxnRef = res.txnRefNo;
-        verifyBtn.hidden = false;
-        if (res.status === "paid") {
-          setStatus(`Payment verified (${res.txnRefNo})! Redirecting to Workspace...`, "success");
-          window.location.href = "/workspace";
-        } else {
-          setStatus(res.message || `Approve the JazzCash MPIN prompt on your phone, then click Verify Payment Status (${res.txnRefNo}).`, "success");
-        }
-      } catch (err) {
-        setStatus(err.message || "Payment initiation failed.", "error");
-      }
-    });
-
-    verifyBtn.addEventListener("click", async () => {
-      if (!lastTxnRef) return;
-      try {
-        setStatus(`Checking server PaymentInquiry for ${lastTxnRef}...`);
-        const res = await callBackend("jazzcashVerifyStatus", { txnRefNo: lastTxnRef });
-        if (res.status === "paid") {
-          setStatus("Payment confirmed! Unlocking Workspace...", "success");
-          window.location.href = "/workspace";
-        } else {
-          setStatus(`Current order status: ${res.status}. Complete MPIN confirmation on phone and retry.`, "");
-        }
-      } catch (err) {
-        setStatus(err.message || "Verification check failed.", "error");
-      }
-    });
-
-    document.getElementById("ownerApproveBtn")?.addEventListener("click", async () => {
-      const orderId = document.getElementById("ownerOrderId").value.trim();
-      if (!orderId) return setStatus("Enter order TxnRefNo.", "error");
-      try {
-        await callBackend("verifyEnrollment", { orderId });
-        setStatus(`Order ${orderId} verified and courses unlocked.`, "success");
-      } catch (err) {
-        setStatus(err.message || "Approval failed.", "error");
-      }
-    });
-  </script>
 </body>
 </html>

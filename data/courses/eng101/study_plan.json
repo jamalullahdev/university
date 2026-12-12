@@ -36,7 +36,8 @@
           "Locate topic sentences in initial, medial, final, or split positions and synthesize implied main ideas",
           "Distinguish major supporting ideas (direct proofs/reasons) from minor supporting details (examples/statistics)"
         ],
-        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 1; mark Phase 1 mastered."
+        "checkpoint": "Complete all 25 MCQs and 6 structured subjective answers of Phase 1; mark Phase 1 mastered.",
+        "lessonSection": 1
       },
       {
         "week": 4,

@@ -75,6 +75,82 @@
           "examFocus": {
             "testedRule": "Solving |ax + b| <= c or |ax + b| > c and rational inequalities via sign charts with strict exclusion of denominator zeros.",
             "commonMistake": "Multiplying both sides of (x - 3)/(x + 2) >= 0 by (x + 2), which drops the case where (x + 2) is negative and flips the inequality, or mistakenly including x = -2 with a square bracket."
+          },
+          "learningGuide": {
+            "topicId": "absolute-value-inequalities",
+            "title": "Solve absolute value inequalities as distances",
+            "aliases": [
+              "absolute value",
+              "interval notation",
+              "distance inequality",
+              "number line"
+            ],
+            "source": {
+              "title": "Virtual University MTH101 Calculus and Analytical Geometry",
+              "fileName": "MTH101_vu_updated_1Iw91JTT.pdf",
+              "sections": [
+                "Lesson 2 · Absolute Values · Geometric Interpretation and Inequalities"
+              ],
+              "pdfPages": [
+                18,
+                19,
+                20
+              ],
+              "printedPages": [
+                18,
+                19,
+                20
+              ]
+            },
+            "beginner": {
+              "summary": "Absolute value can describe distance on a number line. An inequality tells you to look either close to a center or away from it.",
+              "steps": [
+                "For |x − a|, identify a as the center.",
+                "Use the positive bound as the distance from the center to each endpoint.",
+                "Choose inside or outside and check whether the endpoints count."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "For r > 0, |x − a| < r means a − r < x < a + r. Changing < to ≤ includes both endpoints. A distance greater than r instead gives two disjoint rays, x < a − r or x > a + r. A non-strict greater-than inequality also includes both endpoints.",
+                "If the expression inside the absolute value is linear with a nonunit coefficient, divide out the magnitude of the coefficient or solve the corresponding pair of inequalities. When manipulating inequalities, multiplying or dividing by a negative number reverses their order. The distance interpretation assumes a nonnegative distance and the formulas above assume r > 0."
+              ],
+              "example": {
+                "prompt": "Solve |2x − 8| < 6 and give the result in interval notation.",
+                "steps": [
+                  "Factor the expression to get 2|x − 4| < 6.",
+                  "Divide by positive 2 to get |x − 4| < 3.",
+                  "The center is 4 and the radius is 3, so 1 < x < 7. Exclude both endpoints."
+                ],
+                "answer": "The solution is the open interval (1, 7)."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Less than a positive distance bound gives an interval between the endpoints.",
+                "Greater than a positive distance bound gives two outer rays.",
+                "Equality includes the endpoints. Infinity always has a parenthesis."
+              ]
+            },
+            "practice": {
+              "prompt": "Solve |x + 2| ≥ 3 and give the answer in interval notation.",
+              "hint": "Rewrite the expression as |x − (−2)|. The solutions lie on the outside.",
+              "answer": "(−∞, −5] ∪ [1, ∞).",
+              "steps": [
+                "The center is −2. Moving left or right by 3 gives −5 and 1.",
+                "The inequality includes points at distance 3 or greater.",
+                "Write the two closed-end rays x ≤ −5 or x ≥ 1."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 220\"><title>Distance less than 3 from 4</title><desc>On a number line, open circles at 1 and 7 bound the solution. The shaded segment passes through the center 4 and shows all points between them.</desc><rect width=\"640\" height=\"220\" rx=\"12\" fill=\"#eff4fa\"/><g fill=\"#18334d\" font-family=\"system-ui,sans-serif\"><text x=\"26\" y=\"35\" font-size=\"23\" font-weight=\"700\">Distance less than 3 from 4</text><text x=\"26\" y=\"64\" font-size=\"16\">Solve |x − 4| &lt; 3</text><line x1=\"60\" y1=\"132\" x2=\"580\" y2=\"132\" stroke=\"#6e8aa7\" stroke-width=\"2\"/><path d=\"M60 132l10 -6v12z M580 132l-10 -6v12z\" fill=\"#6e8aa7\"/><line x1=\"155\" y1=\"132\" x2=\"485\" y2=\"132\" stroke=\"#245c9e\" stroke-width=\"7\"/><circle cx=\"155\" cy=\"132\" r=\"8\" fill=\"#fff\" stroke=\"#245c9e\" stroke-width=\"3\"/><circle cx=\"485\" cy=\"132\" r=\"8\" fill=\"#fff\" stroke=\"#245c9e\" stroke-width=\"3\"/><line x1=\"320\" y1=\"115\" x2=\"320\" y2=\"149\" stroke=\"#203b55\" stroke-width=\"2\"/><text x=\"155\" y=\"174\" text-anchor=\"middle\" font-size=\"18\">1</text><text x=\"320\" y=\"174\" text-anchor=\"middle\" font-size=\"18\">4</text><text x=\"485\" y=\"174\" text-anchor=\"middle\" font-size=\"18\">7</text><text x=\"237\" y=\"111\" text-anchor=\"middle\" font-size=\"15\">3 units</text><text x=\"403\" y=\"111\" text-anchor=\"middle\" font-size=\"15\">3 units</text><text x=\"320\" y=\"205\" text-anchor=\"middle\" font-size=\"15\">Solution interval (1, 7)</text></g></svg>",
+              "alt": "On a number line, open circles at 1 and 7 bound the solution. The shaded segment passes through the center 4 and shows all points between them.",
+              "caption": "Open circles show that the strict inequality excludes 1 and 7."
+            },
+            "practiceQuestionIds": [
+              "mth101-p1-03",
+              "mth101-p1-04"
+            ]
           }
         },
         {

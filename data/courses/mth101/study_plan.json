@@ -15,7 +15,8 @@
           "Solve linear, quadratic, and rational inequalities using critical-point sign charts.",
           "Apply the distance meaning of absolute value |x - a| < r and the Triangle Inequality."
         ],
-        "checkpoint": "Solve |2x - 5| <= 7 and (x - 3)/(x + 1) >= 0 without flipping inequality signs incorrectly."
+        "checkpoint": "Solve |2x - 5| <= 7 and (x - 3)/(x + 1) >= 0 without flipping inequality signs incorrectly.",
+        "lessonSection": 0
       },
       {
         "week": 2,

@@ -34,15 +34,15 @@ window.VU_PUBLIC_CATALOG = [
       "Final Examination Readiness Sign-off"
     ],
     "sampleMcq": {
-      "q": "Why does Ethernet (802.3) use Manchester or Differential Manchester encoding rather than raw Non-Return-to-Zero (`NRZ`) over copper wires?",
+      "q": "Why does Manchester encoding help a receiver stay synchronized?",
       "o": [
-        "Because `NRZ` sends 10 bits per Hertz",
-        "Because a mid-bit voltage transition on every bit embeds **self-synchronizing Clock Timing** and prevents **DC baseline drift** during long `0`/`1` runs!",
-        "Because Manchester skips the Physical Layer",
-        "Because `NRZ` requires optical fiber"
+        "It adds a transition in the middle of each bit period.",
+        "It sends a separate clock signal on another wire.",
+        "It removes transitions between adjacent bit periods.",
+        "It represents each bit using a different frequency."
       ],
-      "a": 1,
-      "e": "Every bit period in Manchester carries a guaranteed mid-bit transition, keeping sender/receiver clocks locked and eliminating DC bias.",
+      "a": 0,
+      "e": "The mid-bit transition gives the receiver a timing reference for every bit.",
       "term": "midterm",
       "topic": "Line Coding"
     }
@@ -54,41 +54,38 @@ window.VU_PUBLIC_CATALOG = [
     "track": "arch",
     "credits": 3,
     "instructor": "Mr. Belal Muhammad Hashmi (B.Sc. Electrical Engineering, UET Lahore)",
-    "overview": "CS401 builds low-level mastery of computer organization and Intel 8088/iAPX88 assembly language programming using Netwide Assembler (NASM) across 45 official Virtual University lectures. The Midterm curriculum (Lectures 1–22) covers CPU register architecture, 20-bit segmented physical addressing, Little-Endian storage, addressing modes, the 16-bit FLAGS register, signed versus unsigned conditional branching, bitwise masking, shift/rotate instructions, and multi-precision arithmetic. The Final curriculum (Lectures 23–45) develops stack frames and Base Pointer (BP) parameter passing, software and hardware interrupts, the Interrupt Vector Table (IVT), Terminate and Stay Resident (TSR) hooking, Video Graphics Array (VGA) text-mode display memory, string instructions, the 8259 Programmable Interrupt Controller (PIC), BIOS and DOS services, preemptive multitasking with a Process Control Block (PCB), Protected Mode descriptors, and high-level language interfacing.",
+    "overview": "CS401 covers computer organization and Intel 8088 assembly across 45 Virtual University lectures. Lectures 1–22 progress from registers, segmented addressing and branching through bit operations, subroutines, the stack, display memory, string instructions and introductory interrupt handling. Lectures 23–45 cover BIOS and DOS services, hardware interrupts, resident programs, debugging, multitasking, device I/O, protected mode and high-level language interfacing.",
     "midtermLectures": "Lectures 1–22",
     "finalLectures": "Lectures 23–45",
     "midtermTopics": [
-      "Basic Computer Architecture, Buses & 8088 Register File",
-      "Segmented Memory Model, 20-Bit Physical Addressing & Little-Endian Order",
-      "Data Declarations & 8088 Addressing Modes Matrix",
-      "The 16-Bit FLAGS Register & Comparison (CMP) Mechanics",
-      "Conditional/Unconditional Branching, Relative Addressing & Sorting",
-      "Bitwise Logical Operations & Bit Masking",
-      "Shift & Rotate Instructions (SHL, SHR, SAR, ROL, RCL)",
-      "Extended Arithmetic, MUL/DIV & Midterm Review"
+      "8088 registers, buses and assembly program structure",
+      "Segmented addressing, data declarations and addressing modes",
+      "Flags, comparisons and jumps",
+      "Bit masks, shifts, rotations and multiplication",
+      "Subroutines, the stack, parameters and local variables",
+      "Text-mode display memory, colour attributes and screen locations",
+      "String operations and introductory interrupt handling"
     ],
     "finalTopics": [
-      "Stack Architecture (SS:SP), PUSH/POP & Subroutines",
-      "BP Stack Frames, Parameter Passing & Local Variables",
-      "Software Interrupts (INT n), IVT & Debug Interrupts",
-      "Interrupt Hooking, Chaining & Terminate and Stay Resident (TSR)",
-      "VGA Text-Mode Video Memory (0xB800:0000) & Attribute Byte",
-      "String Instructions (MOVS, LODS, STOS, SCAS, CMPS) & REP",
-      "8259 PIC, PIT, BIOS/DOS Services & Parallel/Serial Ports",
-      "Preemptive Multitasking (PCB), Protected Mode & Processor Comparison"
+      "BIOS, DOS and hardware interrupts",
+      "Ports, interrupt chaining and resident programs",
+      "Timers, parallel ports and debugging",
+      "Multitasking and device services",
+      "Storage and serial communication",
+      "Protected mode, video frame buffers and language interfacing"
     ],
     "sampleMcq": {
-      "q": "Given DS = 1A40h and BX = 0320h in an Intel 8088 processor, what is the 20-bit physical memory address accessed by MOV AL, [BX]?",
+      "q": "During a near jump on the 8088, what happens to the code segment register (CS)?",
       "o": [
-        "1D600h",
-        "1A720h",
-        "1A72h",
-        "4C400h"
+        "It keeps its current value.",
+        "It receives the destination offset.",
+        "It copies the data segment register.",
+        "It moves to the next segment."
       ],
-      "a": 1,
-      "e": "In 8088 segmented addressing, Physical Address = (Segment * 16) + Offset. Shifting DS = 1A40h left by 4 bits (appending 0h) yields 1A400h. Adding Offset BX = 0320h produces 1A400h + 0320h = 1A720h.",
+      "a": 0,
+      "e": "A near jump changes the instruction offset within the current code segment. A far jump can load a new segment and offset.",
       "term": "midterm",
-      "topic": "Segmented Memory Model & 20-Bit Physical Addressing"
+      "topic": "Near and Far Jumps"
     }
   },
   {
@@ -301,7 +298,7 @@ window.VU_PUBLIC_CATALOG = [
       "q": "In WPF event routing, in what exact order do Tunneling (`PreviewMouseDown`) and Bubbling (`MouseDown`) routed events traverse the element tree when a Button inside a Grid is clicked?",
       "o": [
         "Button bubbles down to Window, then Window tunnels up to Button",
-        "Window tunnels down through Grid to Button (`PreviewMouseDown`), then Button bubbles back up through Grid to Window (`MouseDown`)",
+        "Window tunnels down through Grid to Button (PreviewMouseDown), then Button bubbles back up through Grid to Window (MouseDown)",
         "Only the Button receives the click event",
         "Tunneling runs after Bubbling completes"
       ],
@@ -388,10 +385,10 @@ window.VU_PUBLIC_CATALOG = [
     "sampleMcq": {
       "q": "Given `int arr[] = {10, 20, 30, 40}; int* p = arr;`, what value does `*(p + 2)` evaluate to on a 64-bit compiler (`sizeof(int) = 4`)?",
       "o": [
-        "Address `arr + 2 bytes`",
-        "`30` (pointer arithmetic scales `+ 2` by `sizeof(int)`, jumping `8` bytes cleanly to `arr[2]`)",
-        "`12` (`*p + 2`)",
-        "`20`"
+        "Address arr + 2 bytes",
+        "30 (pointer arithmetic scales + 2 by sizeof(int), jumping 8 bytes cleanly to arr[2])",
+        "12 (*p + 2)",
+        "20"
       ],
       "a": 1,
       "e": "C/C++ pointer arithmetic scales offsets automatically by `sizeof(*p)` (`2 * 4 = 8` bytes), so `*(p + 2)` dereferences `arr[2] = 30` cleanly.",
@@ -433,9 +430,9 @@ window.VU_PUBLIC_CATALOG = [
       "q": "An AVL Binary Search Tree receives sequential inserts `10 -> 20 -> 15`. Which single or double rotation restores height balance cleanly?",
       "o": [
         "Single Left (RR) Rotation",
-        "Right-Left (`RL`) Double Rotation (Right on 20, then Left on 10, lifting `15` to root)",
+        "Right-Left (RL) Double Rotation (Right on 20, then Left on 10, lifting 15 to root)",
         "Single Right (LL) Rotation",
-        "Left-Right (`LR`) Double Rotation"
+        "Left-Right (LR) Double Rotation"
       ],
       "a": 1,
       "e": "Inserting 15 as left child of 20 (which sits right of 10) creates an `RL` imbalance; RL rotation lifts middle node 15 as parent of 10 and 20.",
@@ -477,7 +474,7 @@ window.VU_PUBLIC_CATALOG = [
       "q": "What happens if a Base class pointer deletes a derived object (`delete basePtr;`) when the Base destructor is NOT marked `virtual`?",
       "o": [
         "Both Derived and Base destructors run in reverse order cleanly",
-        "Only Base destructor executes (`Static Binding`), skipping Derived destructor and leaking Derived heap resources",
+        "Only Base destructor executes (Static Binding), skipping Derived destructor and leaking Derived heap resources",
         "C++ compiler rejects compilation automatically",
         "Virtual Function Table repairs the leak at runtime"
       ],

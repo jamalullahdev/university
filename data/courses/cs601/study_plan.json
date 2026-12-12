@@ -22,7 +22,8 @@
           "Compute Period `T = 1/f`, Bandwidth, Latency, and Bandwidth-Delay Product (BDP).",
           "Apply noiseless Nyquist `2B log_2(L)` vs noisy Shannon `B log_2(1 + SNR)` limits."
         ],
-        "checkpoint": "Complete Phase 1 25-MCQ drill and Nyquist/Shannon/Latency numericals."
+        "checkpoint": "Complete Phase 1 25-MCQ drill and Nyquist/Shannon/Latency numericals.",
+        "lessonSection": 1
       },
       {
         "week": 3,

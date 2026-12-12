@@ -179,6 +179,81 @@
           "examFocus": {
             "testedRule": "Respect `op1` vs `op2` subtraction/division pop order and Right-Associative `^` stacking during Infix-to-Postfix conversion.",
             "commonMistake": "Evaluating `5 2 -` as `2 - 5 = -3` (swapping `op1` and `op2`!)."
+          },
+          "learningGuide": {
+            "topicId": "evaluate-postfix-with-a-stack",
+            "title": "Evaluate postfix with an operand stack",
+            "aliases": [
+              "postfix evaluation",
+              "operand stack",
+              "stack ADT",
+              "Reverse Polish notation",
+              "operand order",
+              "RPN"
+            ],
+            "source": {
+              "title": "Virtual University CS301 Data Structures handouts",
+              "fileName": "CS301_vu_updated_1mhg8XcE.pdf",
+              "sections": [
+                "Lecture 7 · Evaluating postfix expressions"
+              ],
+              "pdfPages": [
+                63,
+                64
+              ],
+              "printedPages": [
+                63,
+                64
+              ]
+            },
+            "beginner": {
+              "summary": "In postfix notation, an operator comes after its operands. A stack holds numbers until an operator is ready to use them.",
+              "steps": [
+                "Read one token at a time from the left. Push each number.",
+                "For a two-operand operator, pop the right operand first and the left operand second.",
+                "Apply the operator and push the result. One value should remain when the expression is complete."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "A stack returns the last value pushed. At a binary operator, the newest value is the right operand. If the first pop is `right` and the second pop is `left`, compute `left operator right`. This distinction matters for subtraction and division.",
+                "For the numeric exercises here, spaces separate tokens, so `20` is a single number. Running an operator with fewer than two values on the stack indicates missing operands. Finishing with more than one value indicates that the input did not combine them all."
+              ],
+              "example": {
+                "prompt": "Trace `20 6 2 - /` using a stack. Show the left and right operands for each operator.",
+                "steps": [
+                  "Push 20, 6 and 2. The top value is 2.",
+                  "On `-`, pop right 2 first, then left 6. Push 4 and leave the stack as 20, 4 from bottom to top.",
+                  "On `/`, pop right 4 first, then left 20. Push 5."
+                ],
+                "answer": "One value remains, so the expression evaluates to 5."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Numbers push. A binary operator pops two values and pushes one result.",
+                "The first pop goes on the right of the operator.",
+                "A complete valid expression leaves exactly one result."
+              ]
+            },
+            "practice": {
+              "prompt": "Evaluate `5 8 - 2 *`. What happens instead if the final `*` is missing?",
+              "hint": "Record the stack immediately after subtracting. The first pop belongs on the right.",
+              "answer": "The complete expression gives −6. Without `*`, two values remain, so the input is incomplete.",
+              "steps": [
+                "Pop right 8 and left 5. Push `5 - 8 = -3`.",
+                "Push 2, then multiply −3 by 2 to get −6. If multiplication never comes, the stack stays −3, 2."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 264\" role=\"img\" aria-labelledby=\"diagram-title diagram-desc\"><title id=\"diagram-title\">Evaluate postfix expression 20 6 2 − ÷</title><desc id=\"diagram-desc\">After pushing the numbers, stack bottom to top is 20, 6, 2. The subtraction pops 2 first and 6 second and pushes 4. Division pops 4 first and 20 second and pushes 5.</desc><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#28517e\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"558\" height=\"262\" rx=\"12\" fill=\"#f2f6fc\" stroke=\"#c4cfdf\"/><text x=\"24\" y=\"33\" font-family=\"system-ui, sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#15263d\" text-anchor=\"start\">Trace a postfix stack</text><text x=\"97\" y=\"66\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Push 20, 6, 2</text><text x=\"280\" y=\"66\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Subtract: 6 − 2</text><text x=\"464\" y=\"66\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Divide: 20 ÷ 4</text><rect x=\"47\" y=\"91\" width=\"100\" height=\"131\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><rect x=\"230\" y=\"91\" width=\"100\" height=\"131\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><rect x=\"414\" y=\"91\" width=\"100\" height=\"131\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><rect x=\"58\" y=\"99\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e2edff\" stroke=\"#bacbe0\"/><text x=\"97\" y=\"122\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">2</text><rect x=\"58\" y=\"138\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e2edff\" stroke=\"#bacbe0\"/><text x=\"97\" y=\"161\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">6</text><rect x=\"58\" y=\"177\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e3f3ed\" stroke=\"#bacbe0\"/><text x=\"97\" y=\"200\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">20</text><rect x=\"241\" y=\"138\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e2edff\" stroke=\"#bacbe0\"/><text x=\"280\" y=\"161\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">4</text><rect x=\"241\" y=\"177\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e3f3ed\" stroke=\"#bacbe0\"/><text x=\"280\" y=\"200\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">20</text><rect x=\"425\" y=\"177\" width=\"78\" height=\"33\" rx=\"4\" fill=\"#e3f3ed\" stroke=\"#bacbe0\"/><text x=\"464\" y=\"200\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">5</text><path d=\"M151 161 H224\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M333 161 H408\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><text x=\"24\" y=\"247\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#15263d\" text-anchor=\"start\">One value remains after the final operator.</text></svg>",
+              "alt": "After pushing the numbers, stack bottom to top is 20, 6, 2. The subtraction pops 2 first and 6 second and pushes 4. Division pops 4 first and 20 second and pushes 5.",
+              "caption": "Read vertical stacks from bottom to top. The top value is the next one to pop."
+            },
+            "practiceQuestionIds": [
+              "cs301-p2-q04",
+              "cs301-p2-q21"
+            ]
           }
         },
         {

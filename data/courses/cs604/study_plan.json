@@ -22,7 +22,8 @@
           "List all fields saved/restored inside a Process Control Block (PCB) during Context Switch.",
           "Predict process counts and PID return values across multi-fork() C snippets."
         ],
-        "checkpoint": "Trace nested fork() trees accurately and identify Zombie vs Orphan states."
+        "checkpoint": "Trace nested fork() trees accurately and identify Zombie vs Orphan states.",
+        "lessonSection": 0
       },
       {
         "week": 3,

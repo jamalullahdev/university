@@ -75,7 +75,7 @@ function validateSvgRichness(svg, label, codeU, errors) {
   if (!/viewBox\s*=\s*["'][^"']+["']/i.test(s)) {
     errors.push(`[${codeU}] SVG missing viewBox in ${label}`);
   }
-  if (!/<title>[\s\S]+?<\/title>/i.test(s) || !/<desc>[\s\S]+?<\/desc>/i.test(s)) {
+  if (!/<title(?:\s[^>]*)?>[\s\S]+?<\/title>/i.test(s) || !/<desc(?:\s[^>]*)?>[\s\S]+?<\/desc>/i.test(s)) {
     errors.push(`[${codeU}] SVG missing <title> or <desc> accessibility annotations in ${label}`);
   }
   if (s.length < minLen) {
@@ -181,6 +181,8 @@ function validateCourseObject(pkg) {
   }
   checkJunkAndPurity(`${meta.title} ${meta.overview}`, 'meta.json', codeU, errors);
 
+  const phases = (pkg.modules && Array.isArray(pkg.modules.phases)) ? pkg.modules.phases : [];
+
   // 3. Study Plan (Weeks 1-8 Midterm + Weeks 9-16 Final)
   const sp = pkg.study_plan || {};
   for (const termKey of ['midterm', 'final']) {
@@ -200,16 +202,22 @@ function validateCourseObject(pkg) {
           errors.push(`[${codeU}] study_plan.${termKey}.weeks[${idx}] missing "${f}".`);
         }
       }
+      if (w.lessonSection !== undefined) {
+        const phase = phases.find((entry) => entry.id === w.phaseId && entry.term === termKey);
+        if (!Number.isInteger(w.lessonSection) || !phase?.sections?.[w.lessonSection]) {
+          errors.push(`[${codeU}] study_plan.${termKey}.w${w.week} links to a missing lesson section.`);
+        }
+      }
       checkJunkAndPurity(`${w.title} ${(w.goals || []).join(' ')} ${w.checkpoint}`, `study_plan.${termKey}.w${w.week}`, codeU, errors);
     });
   }
 
   // 4. Modules (5 phases: 1-3 midterm, 4-5 final; 5-slot pedagogy + rich SVGs)
-  const phases = (pkg.modules && Array.isArray(pkg.modules.phases)) ? pkg.modules.phases : [];
   if (phases.length !== SCHEMA.files['modules.json'].phaseCount) {
     errors.push(`[${codeU}] modules.json must have exactly 5 phases (got ${phases.length}).`);
   }
   let svgCount = 0;
+  const lessonIds = new Set();
   phases.forEach((p, pidx) => {
     const expectedId = pidx + 1;
     const expectedTerm = expectedId <= 3 ? 'midterm' : 'final';
@@ -252,6 +260,45 @@ function validateCourseObject(pkg) {
         checkJunkAndPurity(sec.visual.content, `${label} SVG`, codeU, errors);
       } else if (!sec.visual || !sec.visual.content) {
         errors.push(`[${codeU}] ${label} missing visual diagram.`);
+      }
+      if (sec.learningGuide !== undefined) {
+        const guide = sec.learningGuide;
+        const fields = [guide?.topicId, guide?.title, guide?.source?.title, guide?.source?.fileName,
+          guide?.beginner?.summary, guide?.core?.example?.prompt, guide?.core?.example?.answer,
+          guide?.practice?.prompt, guide?.practice?.hint, guide?.practice?.answer,
+          guide?.diagram?.alt, guide?.diagram?.caption];
+        const lists = [guide?.source?.sections, guide?.beginner?.steps, guide?.core?.paragraphs,
+          guide?.core?.example?.steps, guide?.sprint?.takeaways, guide?.practice?.steps];
+        const textPresent = (value) => typeof value === 'string' && value.trim().length > 0;
+        const pagesPresent = (items) => Array.isArray(items) && items.length > 0 &&
+          items.every((page) => Number.isInteger(page) && page > 0);
+        if (!fields.every(textPresent) ||
+            !lists.every((items) => Array.isArray(items) && items.length > 0 && items.every(textPresent)) ||
+            !pagesPresent(guide?.source?.pdfPages) ||
+            (guide?.source?.printedPages !== null && !pagesPresent(guide?.source?.printedPages))) {
+          errors.push(`[${codeU}] ${label} learningGuide requires all modes, worked steps, diagram alt text, and handout page citations.`);
+        } else {
+          checkJunkAndPurity([...fields, ...lists.flat()].join(' '), `${label} learning guide`, codeU, errors);
+          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(guide.topicId) || lessonIds.has(guide.topicId)) {
+            errors.push(`[${codeU}] ${label} needs a unique, lowercase learning guide topicId.`);
+          }
+          lessonIds.add(guide.topicId);
+          for (const key of ['aliases', 'practiceQuestionIds']) {
+            if (guide[key] !== undefined && (!Array.isArray(guide[key]) || !guide[key].every(textPresent))) {
+              errors.push(`[${codeU}] ${label} learning guide ${key} must be a list of nonempty text values.`);
+            }
+          }
+          if (Array.isArray(guide.practiceQuestionIds)) {
+            const questionIds = new Set((Array.isArray(pkg.mcqs) ? pkg.mcqs : [])
+              .filter((question) => question.term === p.term && Number(question.phase) === p.id)
+              .map((question) => question.id));
+            for (const id of guide.practiceQuestionIds) {
+              if (!questionIds.has(id)) errors.push(`[${codeU}] ${label} links to unknown practice question "${id}".`);
+            }
+          }
+        }
+        validateSvgRichness(guide?.diagram?.svg, `${label} learning guide diagram`, codeU, errors);
+        if (guide?.diagram?.svg) svgCount++;
       }
     });
   });

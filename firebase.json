@@ -18,6 +18,8 @@
     "trailingSlash": false,
     "ignore": [
       "firebase.json",
+      "**/cs401-notes.html",
+      "**/cs401-guide/**",
       "**/.*",
       "**/node_modules/**"
     ],

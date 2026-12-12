@@ -134,6 +134,91 @@
           "examFocus": {
             "testedRule": "Physical Address = (Segment << 4) + Offset, segment aliasing across 16-byte paragraphs, and Little-Endian byte layout.",
             "commonMistake": "Adding Segment + Offset directly without shifting Segment left by one hex digit (multiplying by 16), or reversing Little-Endian bytes."
+          },
+          "learningGuide": {
+            "topicId": "segmented-physical-addressing",
+            "title": "Calculate an 8088 physical address",
+            "source": {
+              "title": "Virtual University CS401 — Assembly Language Programming Lecture Notes",
+              "fileName": "CS401_vu_updated_1nBuOO2P.pdf",
+              "sections": [
+                "1.8 Segmented Memory Model",
+                "2.7 Address Wraparound"
+              ],
+              "pdfPages": [
+                20,
+                21,
+                22,
+                34,
+                35
+              ],
+              "printedPages": [
+                12,
+                13,
+                14,
+                26,
+                27
+              ]
+            },
+            "beginner": {
+              "summary": "Picture memory as a long row of numbered byte slots. The segment tells the processor where its window starts. The offset counts how many bytes to move from that start. The physical address is the number of the slot you reach.",
+              "steps": [
+                "Read the left side of 2A3F:00D6 as the segment and the right side as the offset. Both numbers are in hexadecimal (base 16).",
+                "Append one hexadecimal zero to 2A3F. This multiplies it by 16 and gives the window start, 2A3F0.",
+                "Add the offset, 00D6, using hexadecimal addition. The destination is byte 2A4C6."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "The Intel 8088 has a 20-bit address bus, so it can select 2²⁰ byte addresses, from 00000h through FFFFFh. A 16-bit offset can select 2¹⁶ positions, or 64 kibibytes, within one segment window. Moving the window gives access to the rest of addressable memory. For instruction fetches, the Code Segment register (CS) selects the window and the Instruction Pointer (IP) supplies the offset.",
+                "A logical address is a segment:offset pair. Shift the segment left by four bits to form the physical base, then add the zero-extended offset. In hexadecimal, write the base as the segment followed by a zero and line up the offset at the right. Segment bases therefore begin on 16-byte boundaries. Consecutive segment values produce bases only 16 bytes apart, so windows can overlap and two logical addresses can select the same physical byte.",
+                "On the original 8088, the address bus carries the low 20 bits of the sum. A carry into a sixth hexadecimal digit is dropped. For example, FFFEh:0030h gives FFFE0h + 00030h = 100010h, so the physical address is 00010h. This is a separate step from forming a 16-bit effective offset. If offset arithmetic overflows, retain its low four hexadecimal digits before adding the segment base."
+              ],
+              "example": {
+                "prompt": "What byte does 2A3Fh:00D6h select? Would 2A4Ch:0006h select the same byte?",
+                "steps": [
+                  "Convert the first segment to its base, 2A3F0h.",
+                  "Right-align 000D6h under 2A3F0h. The last digit is 0 + 6 = 6. In the next column, F + D = 1C in hexadecimal, so write C and carry 1. Then 3 + 0 + 1 = 4. The sum is 2A4C6h.",
+                  "The second pair uses base 2A4C0h and offset 0006h. Their sum is also 2A4C6h."
+                ],
+                "answer": "Both logical addresses reach physical byte 2A4C6h."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Write the segment with a trailing zero and add the unchanged offset in hexadecimal.",
+                "Keep the rightmost five hexadecimal digits for the 8088 physical address.",
+                "Two segment:offset pairs can name the same byte. Compare the calculated addresses."
+              ]
+            },
+            "practice": {
+              "prompt": "Find the physical address of FFFDh:006Ah on the Intel 8088. Give a second logical address for the same byte using segment 0003h.",
+              "hint": "Shift FFFDh first. Check the 20-bit limit before finding the second offset.",
+              "answer": "The physical address is 0003Ah. A second logical address is 0003h:000Ah.",
+              "steps": [
+                "Shift FFFDh to get FFFD0h. Add 0006Ah to get 10003Ah.",
+                "Drop the carry beyond the fifth hexadecimal digit. The bus carries 0003Ah.",
+                "Segment 0003h gives base 00030h. Subtract it from 0003Ah to get the offset 000Ah, then verify 00030h + 000Ah = 0003Ah."
+              ]
+            },
+            "diagram": {
+              "alt": "The segment 2A3F becomes the base 2A3F0 after a four-bit shift. The offset 00D6 is right-aligned as 000D6. Adding in hexadecimal gives the physical address 2A4C6.",
+              "caption": "Shift the segment, right-align the offset, then add in hexadecimal.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 318\" role=\"img\" aria-labelledby=\"cs401-address-title cs401-address-description\"><title id=\"cs401-address-title\">From segment and offset to one memory address</title><desc id=\"cs401-address-description\">Append a zero to hexadecimal 2A3F, add hexadecimal 00D6, and read physical address 2A4C6.</desc><rect x=\"1\" y=\"1\" width=\"398\" height=\"316\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><g font-family=\"system-ui,sans-serif\" fill=\"#0f172a\"><text x=\"24\" y=\"38\" font-size=\"17\" font-weight=\"700\">8088 address calculation</text><text x=\"24\" y=\"65\" font-size=\"13\" fill=\"#475569\">All values are hexadecimal</text><rect x=\"24\" y=\"84\" width=\"352\" height=\"52\" rx=\"8\" fill=\"#e7eef8\"/><text x=\"38\" y=\"105\" font-size=\"13\" font-weight=\"700\">Segment base</text><text x=\"38\" y=\"123\" font-size=\"12\" fill=\"#334155\">2A3F shifted left 4 bits</text><rect x=\"24\" y=\"144\" width=\"352\" height=\"52\" rx=\"8\" fill=\"#eef2f6\"/><text x=\"38\" y=\"165\" font-size=\"13\" font-weight=\"700\">Offset</text><text x=\"38\" y=\"183\" font-size=\"12\" fill=\"#334155\">00D6, aligned to the right</text><line x1=\"226\" y1=\"209\" x2=\"356\" y2=\"209\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"222\" width=\"352\" height=\"56\" rx=\"8\" fill=\"#0f3b37\"/><text x=\"38\" y=\"255\" font-size=\"13\" font-weight=\"700\" fill=\"#f0fdfa\">Physical address</text><text x=\"24\" y=\"302\" font-size=\"12\" fill=\"#475569\">Five hex digits fit on the 20-bit address bus.</text></g><g font-family=\"Consolas,monospace\" font-weight=\"700\" font-size=\"25\" letter-spacing=\"2\" text-anchor=\"end\"><text x=\"352\" y=\"119\" fill=\"#163768\">2A3F0</text><text x=\"225\" y=\"179\" fill=\"#334155\">+</text><text x=\"352\" y=\"179\" fill=\"#334155\">000D6</text><text x=\"352\" y=\"259\" fill=\"#f0fdfa\">2A4C6</text></g></svg>"
+            },
+            "aliases": [
+              "Segmented addressing",
+              "Physical address",
+              "Segment and offset",
+              "8088 wraparound"
+            ],
+            "practiceQuestionIds": [
+              "cs401-p1-11",
+              "cs401-p1-12",
+              "cs401-p1-13",
+              "cs401-p1-14",
+              "cs401-p1-17"
+            ]
           }
         },
         {
@@ -326,6 +411,83 @@
           "examFocus": {
             "testedRule": "Mapping unsigned comparisons to JA/JB (CF, ZF) and signed comparisons to JG/JL (SF, OF, ZF), plus Short/Near (relative) vs Far (absolute) jumps.",
             "commonMistake": "Using JG/JL after comparing unsigned memory addresses or counters above 7FFFh, or thinking Short/Near jumps encode absolute offsets."
+          },
+          "learningGuide": {
+            "topicId": "calculate-relative-jumps",
+            "title": "Find where a relative jump lands",
+            "aliases": [
+              "JMP",
+              "displacement",
+              "short jump",
+              "near jump",
+              "relative addressing",
+              "branch target"
+            ],
+            "source": {
+              "title": "Virtual University CS401 · Assembly Language Programming lecture notes",
+              "fileName": "CS401_vu_updated_1nBuOO2P.pdf",
+              "sections": [
+                "3.4 Relative Addressing",
+                "3.5 Types of Jump"
+              ],
+              "pdfPages": [
+                45,
+                46
+              ],
+              "printedPages": [
+                37,
+                38
+              ]
+            },
+            "beginner": {
+              "summary": "A relative jump tells the processor how far to move from the next instruction. A positive distance moves forward and a negative distance moves backward.",
+              "steps": [
+                "Find the offset immediately after the complete jump instruction.",
+                "Read the displacement as a signed number.",
+                "Add it to the next-instruction offset to find the destination."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "For an 8088 short jump, the displacement is a signed byte with a range of −128 to +127. In hexadecimal, 00h through 7Fh represent zero through +127. Values 80h through FFh represent −128 through −1. To decode a byte in that second range, subtract 100h from its unsigned value.",
+                "Use the offset after the entire instruction as the base. A taken short jump updates the Instruction Pointer (IP) while the Code Segment (CS) stays the same. For a conditional jump that is not taken, execution continues at the next instruction instead.",
+                "A direct relative near jump carries a signed 16-bit displacement and stays in the same code segment. The immediate far form loads both CS and IP from its target. On the 8088, a conditional jump instruction itself uses a short displacement."
+              ],
+              "example": {
+                "prompt": "A two-byte short JMP starts at offset 0100h. Its displacement is 06h. What offset runs next?",
+                "steps": [
+                  "The two instruction bytes are at 0100h and 0101h, so the next-instruction offset is 0102h.",
+                  "The signed byte 06h is +6.",
+                  "Add 0102h + 06h to get 0108h."
+                ],
+                "answer": "The Instruction Pointer becomes 0108h and the code segment is unchanged."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Short relative target = next IP + signed displacement.",
+                "Short displacement is measured from the end of the instruction.",
+                "Decode FCh as −4. An 8088 short or relative near jump keeps CS unchanged."
+              ]
+            },
+            "practice": {
+              "prompt": "A two-byte conditional branch starts at 0210h and stores displacement FCh. Give the next offset when the branch is taken and when it is not taken.",
+              "hint": "The next-instruction offset is 0212h. FCh is a signed negative byte.",
+              "answer": "Taken: 020Eh. Not taken: 0212h.",
+              "steps": [
+                "The base is 0210h + 2 = 0212h.",
+                "FCh − 100h = −4.",
+                "A taken jump adds −4 to 0212h and reaches 020Eh. If the condition fails, execution stays at 0212h."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 236\">\n  <title>How a short relative jump finds its target</title>\n  <desc>A two-byte jump at offset 0100h uses the next instruction offset, 0102h, as its base. Adding its signed displacement, plus 06h, gives 0108h. The code segment remains the same.</desc>\n  <rect width=\"660\" height=\"236\" rx=\"12\" fill=\"#f5f7fb\"/>\n  <g fill=\"#15243a\" font-family=\"system-ui, sans-serif\" font-size=\"20\" font-weight=\"600\">\n    <text x=\"26\" y=\"37\">Short JMP · within the current code segment</text>\n  </g>\n  <g fill=\"#fff\" stroke=\"#c7d2df\" stroke-width=\"1.5\">\n    <rect x=\"26\" y=\"71\" width=\"174\" height=\"90\" rx=\"8\"/>\n    <rect x=\"243\" y=\"71\" width=\"174\" height=\"90\" rx=\"8\"/>\n    <rect x=\"460\" y=\"71\" width=\"174\" height=\"90\" rx=\"8\" fill=\"#e7efff\" stroke=\"#6c8fc4\"/>\n  </g>\n  <g fill=\"#334a66\" font-family=\"system-ui, sans-serif\" font-size=\"15\" text-anchor=\"middle\">\n    <text x=\"113\" y=\"100\">Jump instruction</text>\n    <text x=\"330\" y=\"100\">Next instruction</text>\n    <text x=\"547\" y=\"100\">Target offset</text>\n    <text x=\"330\" y=\"202\">Base for the calculation</text>\n    <text x=\"547\" y=\"202\">0102h + 06h</text>\n  </g>\n  <g fill=\"#17427d\" font-family=\"monospace\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\">\n    <text x=\"113\" y=\"138\">0100h</text>\n    <text x=\"330\" y=\"138\">0102h</text>\n    <text x=\"547\" y=\"138\">0108h</text>\n  </g>\n  <g stroke=\"#245da8\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M207 116h29m-6-6 6 6-6 6M424 116h29m-6-6 6 6-6 6\"/>\n  </g>\n</svg>",
+              "alt": "A two-byte short jump starts at 0100h. Its next-instruction offset is 0102h and its displacement is +06h, giving the target 0108h.",
+              "caption": "Add the signed displacement to the address after the jump instruction."
+            },
+            "practiceQuestionIds": [
+              "cs401-p2-24"
+            ]
           }
         }
       ]

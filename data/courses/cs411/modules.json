@@ -352,6 +352,83 @@
           "examFocus": {
             "testedRule": "Know `AddHandler(UIElement.MouseDownEvent, handler, handledEventsToo: true)` to observe events already handled by inner controls.",
             "commonMistake": "Forgetting `IsManipulationEnabled=\"True\"` when wiring `ManipulationDelta`!"
+          },
+          "learningGuide": {
+            "topicId": "trace-routed-events",
+            "title": "Trace a preview event and its bubbling partner",
+            "aliases": [
+              "routed events",
+              "event route",
+              "tunneling",
+              "bubbling",
+              "PreviewMouseMove",
+              "MouseMove",
+              "WPF"
+            ],
+            "source": {
+              "title": "Virtual University CS411 Visual Programming Lecture Notes",
+              "fileName": "CS411_vu_updated_1ETUUq2u.pdf",
+              "sections": [
+                "Input Events",
+                "Routing Strategies and PreviewMouseMove"
+              ],
+              "pdfPages": [
+                118,
+                119
+              ],
+              "printedPages": [
+                116,
+                117
+              ]
+            },
+            "beginner": {
+              "summary": "Imagine a window contains a panel, and the panel contains a tile. When the pointer moves over the tile, a preview handler can respond on the way down to it. A bubbling handler can respond on the way back up.",
+              "steps": [
+                "Draw the nesting from the root to the event source.",
+                "For the tunneling preview event, follow the path from the root down.",
+                "For its bubbling partner, start at the source and read the path in reverse."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "In Windows Presentation Foundation (WPF), a routed event can invoke handlers at different elements on its route. Tunneling follows the route from root toward source, bubbling follows it from source toward root, and a direct routed event is raised at its own source. PreviewMouseMove and MouseMove are a tunneling and bubbling input pair in that order.",
+                "Check the actual event and routing strategy rather than treating Preview as a guarantee for every event name. The sender in a handler identifies the element where that handler is attached. The event source can be a different element. If a handler marks the event as handled, ordinary handlers later in the route may be skipped."
+              ],
+              "example": {
+                "prompt": "A fictional element route is Window → Grid → Tile. Tile is the event source. Each element has both handlers, and none marks the event as handled. Trace PreviewMouseMove and MouseMove.",
+                "steps": [
+                  "PreviewMouseMove starts at Window, then reaches Grid and Tile.",
+                  "MouseMove starts at Tile, then reaches Grid and Window.",
+                  "When the Grid handler runs, its sender is Grid even though Tile is the event source in this example."
+                ],
+                "answer": "PreviewMouseMove: Window → Grid → Tile. MouseMove: Tile → Grid → Window."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Tunneling is root to source. Bubbling is source to root.",
+                "For the example input pair, the preview route comes first.",
+                "Separate the handler owner from the event source. Check whether the event was marked handled."
+              ]
+            },
+            "practice": {
+              "prompt": "A Canvas contains a Rectangle, and a Window contains the Canvas. The Rectangle is the source. All three elements have both handlers and handle nothing. Which element sees each event first and last?",
+              "hint": "Write Window → Canvas → Rectangle before reading either route.",
+              "steps": [
+                "For PreviewMouseMove, start at Window and finish at Rectangle.",
+                "For MouseMove, start at Rectangle and finish at Window.",
+                "Canvas sits in the middle on both routes."
+              ],
+              "answer": "Preview starts at Window and ends at Rectangle. Bubbling starts at Rectangle and ends at Window."
+            },
+            "practiceQuestionIds": [
+              "cs411-p3-q14"
+            ],
+            "diagram": {
+              "alt": "For the sample route Window, Grid, Tile, PreviewMouseMove travels from Window to Tile. MouseMove travels from Tile to Window. On either route a Grid handler has Grid as sender.",
+              "caption": "This input pair tunnels first and bubbles second when the expected handlers are registered and the event remains unhandled.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 365\" role=\"img\" font-family=\"Arial, sans-serif\"><title>Follow the same route in opposite directions</title><desc>For the sample route Window, Grid, Tile, PreviewMouseMove travels from Window to Tile. MouseMove travels from Tile to Window. On either route a Grid handler has Grid as sender.</desc><rect x=\"1\" y=\"1\" width=\"548\" height=\"363\" rx=\"15\" fill=\"#fbfcff\" stroke=\"#b8c6d9\"/><rect x=\"16\" y=\"15\" width=\"518\" height=\"40\" rx=\"9\" fill=\"#122a4d\"/><text x=\"29\" y=\"41\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">Follow the same route in opposite directions</text><rect x=\"26\" y=\"67\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"101\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"94\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">PreviewMouseMove · Tunnel</text><text x=\"76\" y=\"118\" font-size=\"16\" fill=\"#243a58\">Window → Grid → Tile</text><rect x=\"26\" y=\"154\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"188\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"181\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">MouseMove · Bubble</text><text x=\"76\" y=\"205\" font-size=\"16\" fill=\"#243a58\">Tile → Grid → Window</text><rect x=\"26\" y=\"241\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#e9f5f0\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"275\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Inside the Grid handler</text><text x=\"76\" y=\"292\" font-size=\"16\" fill=\"#243a58\">Sender = Grid. Source = Tile.</text><path d=\"M51 136 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><path d=\"M51 223 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><text x=\"26\" y=\"334\" font-size=\"14\" fill=\"#243a58\">Both paths use the same three elements</text></svg>"
+            }
           }
         }
       ]

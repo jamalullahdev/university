@@ -1,0 +1,552 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">PHASE 4 — Subroutines, Stack, Display Memory &amp; String Instructions (Chapters 5, 6, 7 + 8.1)</h1>
+</header>
+<section class="guide-topic" id="topic-4-1">
+<h2>4.1 The Stack &amp; Subroutines (Chapter 5 — Guaranteed Heavy Midterm Weight!)</h2>
+<h3>Simple Idea</h3>
+<p>Suppose your main program needs to clear the screen in 5 different places. If you use <code>JMP clrscr</code>, how would <code>clrscr</code> know which of the 5 places to jump back to? It couldn't!</p>
+<p>So the CPU uses a <strong>Stack</strong> — like a vertical spring-loaded stack of dinner plates in RAM (<strong>LIFO — Last In, First Out</strong>). Whenever you <code>CALL</code> a subroutine, the CPU writes the return page number on a plate and pushes it onto the top of the stack. When the subroutine executes <code>RET</code>, it pops the top plate and jumps right back!</p>
+<h3>University-Level Stack Rules (8088 Decrementing Stack)</h3>
+<ul>
+<li>The 8088 Stack lives in <code>SS:SP</code> and is a <strong>Decrementing Stack</strong> (grows <strong>downward</strong> from high memory addresses toward lower addresses).</li>
+<li><strong>Word-Only Operations:</strong> In 8088, <code>PUSH</code> and <code>POP</code> <strong>always move 16-bit words (2 bytes)</strong> — you can NEVER <code>push al</code>!</li>
+<li><strong>Exact <code>PUSH reg</code> steps:</strong> <code>1) SP = SP - 2</code> → <code>2) Write reg (2 bytes) at SS:SP</code>.</li>
+<li><strong>Exact <code>POP reg</code> steps:</strong> <code>1) Read 2 bytes from SS:SP into reg</code> → <code>2) SP = SP + 2</code>.</li>
+<li><strong><code>CALL</code> vs. <code>RET</code>:</strong></li>
+<li><strong>Near <code>CALL</code>:</strong> Pushes <code>IP</code> (2 bytes) onto stack, jumps to subroutine. <strong><code>RET</code></strong> pops <code>IP</code>.</li>
+<li><strong>Far <code>CALL</code>:</strong> Pushes <code>CS</code> first, then <code>IP</code> (4 bytes total). <strong><code>RETF</code></strong> pops <code>IP</code> first, then <code>CS</code>.</li>
+<li><strong>Saving &amp; Restoring Registers:</strong> A well-behaved subroutine pushes any registers it modifies (<code>push ax</code>, <code>push bx</code>, <code>push cx</code>) at the start, and pops them in <strong>exact reverse (LIFO) order</strong> (<code>pop cx</code>, <code>pop bx</code>, <code>pop ax</code>) right before <code>ret</code>.</li>
+</ul>
+<h3>Parameter Passing via Stack &amp; Local Variables (Ch. 5.5–5.6 — MUST KNOW!)</h3>
+<p>Why do we use <strong><code>BP</code> (Base Pointer)</strong> instead of <code>SP</code> to read arguments? Because <code>SP</code> keeps moving every time you <code>PUSH</code> or <code>POP</code> inside the subroutine, and <code>[sp+4]</code> is <strong>illegal</strong> in 8088 addressing! <code>BP</code> stays frozen as a stable anchor—and <code>BP</code> automatically defaults to <strong><code>SS</code> (Stack Segment)</strong>!</p>
+<p>Look at the exact <strong>Stack Frame</strong> inside a Near Subroutine with 2 parameters (<code>arg1</code>, <code>arg2</code>) and 1 local variable (<code>swap</code>):</p>
+<pre><code>
+; --- CALLER ---
+push word [arg1]       ; pushed 1st -&gt; ends up at [bp + 6]
+push word [arg2]       ; pushed 2nd -&gt; ends up at [bp + 4]
+call my_sub            ; pushes return IP -&gt; ends up at [bp + 2]
+
+; --- CALLEE (Subroutine) ---
+my_sub:
+    push bp            ; save caller's BP -&gt; ends up at [bp + 0]
+    mov bp, sp         ; freeze BP as our stack frame anchor!
+    sub sp, 2          ; allocate 2 bytes for 1 LOCAL VARIABLE at [bp - 2]!
+    push ax            ; save registers we use
+
+    mov ax, [bp + 4]   ; read arg2 (last pushed parameter)
+    add ax, [bp + 6]   ; read arg1 (first pushed parameter)
+    mov [bp - 2], ax   ; store into local variable!
+
+    pop ax             ; restore saved registers
+    mov sp, bp         ; DESTROY local variables cleanly (moves SP back to saved BP)!
+    pop bp             ; restore caller's BP
+    ret 4              ; CALLEE-CLEARS: pops IP AND does SP = SP + 4 to discard arg1 &amp; arg2!
+</code></pre>
+<ul>
+<li><strong>Caller-Cleared vs. Callee-Cleared Stack:</strong></li>
+<li><strong>Callee-Cleared (<code>RET 4</code> — Pascal/Stdcall style, Belal Hashmi's preferred method):</strong> Subroutine discards its own arguments cleanly with <code>ret n</code> (<code>n = 2 × number of word arguments</code>).</li>
+<li><strong>Caller-Cleared (<code>add sp, 4</code> after <code>call</code> — C style):</strong> Required when a function takes a variable number of arguments (like <code>printf</code>).</li>
+</ul>
+<figure class="guide-diagram">
+<a href="/cs401-guide/stack-frame.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/stack-frame.svg" alt="8088 Stack Growth Downward (SS:SP), 16-Bit PUSH/POP Mechanics, and Subroutine Stack Frame Layout anchored by BP." loading="lazy" decoding="async" /></a>
+<figcaption>8088 Stack Growth Downward (SS:SP), 16-Bit PUSH/POP Mechanics, and Subroutine Stack Frame Layout anchored by BP.</figcaption>
+</figure>
+<section class="mcq-box" data-box="18">
+<div class="mcq-head"><h3>Practice MCQs — Step 4.1 (12 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.1.1.</strong> What is a stack in Intel 8088 assembly programming, and which Segment:Offset pair yields its physical top address?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>A First-In First-Out (FIFO) queue addressed by DS:SI</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>A circular buffer addressed by ES:BP</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>A Last-In First-Out (LIFO) data structure addressed by SS:SP</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>A random-access table addressed by CS:IP</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The 8088 stack operates in Last-In First-Out (LIFO) order where the Stack Segment (SS) and Stack Pointer (SP) form the 20-bit physical address (SS * 16) + SP.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.1.2.</strong> On the Intel 8088 decrementing stack, what happens to the Stack Pointer (SP) during a PUSH AX instruction?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SP is decremented by 1 and only AL is pushed</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SP is decremented by 2 first, and then a copy of the 16-bit AX value is written to SS:SP</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AX is cleared to zero after moving into SS:SP</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AX is written to SS:SP first, and then SP is incremented by 2</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — The 8088 stack grows downward toward lower memory addresses: PUSH subtracts 2 from Stack Pointer (SP) first and then copies the 16-bit word onto the stack, leaving AX unchanged.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.1.3.</strong> If SS = 3000h and SP = 0100h, what are SP and the 20-bit physical address written after executing PUSH BX followed by PUSH CX?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SP = 00FCh, physical address = 300FCh</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SP = 00F8h, physical address = 300F8h</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SP = 0104h, physical address = 30104h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>SP = 00FEh, physical address = 300FEh</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Each PUSH decrements Stack Pointer (SP) by 2: PUSH BX moves SP to 00FEh, and PUSH CX moves SP to 00FCh. Physical address = 30000h + 00FCh = 300FCh.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.1.4.</strong> After executing a Near RET instruction at the end of a subroutine, what happens to IP and SP?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Both IP and CS are popped, and SP is decremented by 4</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SP is incremented by 4 while IP remains unchanged</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>IP is pushed onto the stack and SP is decremented by 2</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>The return offset is popped from SS:SP into IP, and SP is incremented by 2</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Near RET pops the 16-bit return offset saved by Near CALL back into the Instruction Pointer (IP) and increments Stack Pointer (SP) by 2.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.1.5.</strong> Which registers does a Far Return (RETF) instruction pop from the stack, and in what order?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>First DS, then SI</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>First FLAGS, then IP and CS</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>First the 16-bit offset into IP, then the 16-bit segment into CS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>First CS, then IP</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Far CALL pushes CS then IP onto the stack; therefore, RETF pops IP first and pops the saved segment into Code Segment (CS) second.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.1.6.</strong> Why do subroutines copy SP into Base Pointer (BP) via "PUSH BP; MOV BP, SP" before reading stack parameters?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because BP is the only register preserved by CALL</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because BP stays fixed as a frame anchor even if SP changes from local variables or saved registers, and BP defaults to SS</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because SP cannot be used inside square brackets [ ] on the 8088, and BP defaults to DS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because MOV BP, SP automatically allocates 16 bytes of local storage</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — In addition to [SP] being illegal in 8088 addressing, SP moves whenever values are pushed inside the function. Anchoring Base Pointer (BP) keeps [BP+4], [BP+6], and [BP-2] constant.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.1.7.</strong> A caller pushes two 16-bit parameters (P1 then P2) and executes a Near CALL to a subroutine that runs "PUSH BP; MOV BP, SP". At what offset is P2 (pushed second) located?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>[BP + 4]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>[BP + 2]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>[BP + 6]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>[BP - 2]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — With Base Pointer (BP) at [BP+0] holding old BP, [BP+2] holds the Near return Instruction Pointer (IP), [BP+4] holds the most recently pushed parameter (P2), and [BP+6] holds P1.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.1.8.</strong> If a subroutine allocates two 16-bit local variables on the stack using "SUB SP, 4" after "MOV BP, SP", at what offsets do those locals reside?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>[BP + 4] and [BP + 6]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>[SP + 2] and [SP + 4]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>[BP + 2] and [BP + 4]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>[BP - 2] and [BP - 4]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because the stack grows downward toward lower addresses, local variables allocated below Base Pointer (BP) sit at negative offsets [BP - 2] and [BP - 4].</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.1.9.</strong> How many prevalent high-level parameter-passing calling conventions are studied in CS401, and how do they differ?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>4 (Byte, Word, DWord, QWord)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>2 (Near and Far): Near uses BX while Far uses SI</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>2 (C and Pascal): C pushes right-to-left with caller cleanup, whereas Pascal pushes left-to-right with callee cleanup via RET n</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>3 (Intel, Motorola, SPARC)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Two prevalent calling conventions exist: C (right-to-left push, caller frees parameters via ADD SP, n) and Pascal (left-to-right push, callee frees parameters via RET n).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.1.10.</strong> What exact operation does the instruction RET 6 perform at the end of a Pascal-convention subroutine?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Returns 6 bytes in AX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Pops the 16-bit return address into IP and then adds 6 to SP to discard 3 pushed word parameters</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Pops 6 words off the stack into AX..SI</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Subtracts 6 from SP before popping IP</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — RET n pops the return Instruction Pointer (IP) (+2 to SP) and then adds n (6 bytes = 3 words) to Stack Pointer (SP), cleaning the caller's pushed arguments.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.1.11.</strong> What is the maximum number of parameters a subroutine can receive purely through registers on the Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>7 parameters (AX, BX, CX, DX, SI, DI, BP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>2 parameters (AX and BX only)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>13 parameters (including CS, DS, SS, ES, IP, SP)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>4 parameters (AX, BX, CX, DX only)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Because CS, DS, SS, ES, IP, and SP serve dedicated architectural roles, up to 7 general/index/base registers (AX, BX, CX, DX, SI, DI, BP) can carry parameters into a subroutine.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.1.12.</strong> A student writes "PUSH AX" inside a subroutine and forgets "POP AX" before executing RET. What happens when RET runs?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The assembler rejects the unbalanced PUSH at compile time</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The CPU automatically skips AX and pops the return address</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AX is safely cleared to 0 on return</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>RET pops the saved AX value into IP instead of the return address, causing the CPU to jump to a bogus code location and crash</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — RET blindly pops whatever word currently sits at SS:SP into Instruction Pointer (IP). Unbalanced PUSH/POP leaves saved register data on top of the return address.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-4-2">
+<h2>4.2 Display Memory, ASCII &amp; Number Printing (Chapter 6)</h2>
+<h3>Simple Idea</h3>
+<p>In DOS text mode, the monitor is constantly reading a special 4,000-byte shelf of RAM starting at <strong><code>0xB8000</code></strong> (<code>Segment 0xB800</code>). Whatever you write into that RAM shows up on screen instantaneously!</p>
+<h3>University-Level Details</h3>
+<ol>
+<li><strong>ASCII (American Standard Code for Information Interchange):</strong></li>
+</ol>
+<ul>
+<li>Standard 7-bit (<code>0–127</code>); Extended 8-bit (<code>128–255</code>).</li>
+<li><strong>Contiguous Ranges (Exam Tricks!):</strong></li>
+<li>Digits <code>'0'..'9'</code> = <strong><code>0x30</code>..<code>0x39</code></strong> → To turn a numeric digit (<code>0–9</code>) into printable ASCII, <strong>add <code>0x30</code></strong>!</li>
+<li>Uppercase <code>'A'..'Z'</code> = <strong><code>0x41</code>..<code>0x5A</code></strong></li>
+<li>Lowercase <code>'a'..'z'</code> = <strong><code>0x61</code>..<code>0x7A</code></strong> → Difference between <code>'A'</code> and <code>'a'</code> is <strong><code>0x20</code></strong> (<code>32</code>), so adding/subtracting/XORing <code>0x20</code> flips letter case!</li>
+<li>Space <code>' '</code> = <strong><code>0x20</code></strong>.</li>
+</ul>
+<ol>
+<li><strong>Display Memory Grid:</strong></li>
+</ol>
+<ul>
+<li><strong>Color Text Mode Base:</strong> Segment <strong><code>0xB800</code></strong> (Physical <code>0xB8000</code>); Monochrome Base = <code>0xB000</code>.</li>
+<li><strong>Screen Dimensions:</strong> <strong>80 columns × 25 rows</strong> = <strong><code>2,000</code> characters</strong> = <strong><code>4,000</code> bytes</strong>.</li>
+<li><strong>2 Bytes per Character (1 Word in Little Endian):</strong></li>
+<li><strong>Even Address (Low Byte / <code>AL</code>):</strong> ASCII character code.</li>
+<li><strong>Odd Address (High Byte / <code>AH</code>):</strong> <strong>8-Bit Attribute (Color) Byte</strong>:</li>
+<li><code>Bit 7</code>: <strong>Blink</strong> (<code>1</code> = blinking)</li>
+<li><code>Bits 6, 5, 4</code>: <strong>Background Color</strong> (<code>R, G, B</code>)</li>
+<li><code>Bit 3</code>: <strong>Intensity / Bright</strong> (<code>1</code> = bright foreground)</li>
+<li><code>Bits 2, 1, 0</code>: <strong>Foreground Color</strong> (<code>R, G, B</code>)</li>
+<li><em>Example:</em> <code>0x07</code> (<code>0000_0111</code>) = No blink, Black BG (<code>000</code>), Normal (<code>0</code>), White/Light-Gray FG (<code>111</code>). <code>0x71</code> = Gray BG, Blue FG. <code>0x84</code> = Blinking Red on Black!</li>
+</ul>
+<ol>
+<li><strong>Screen Offset Formula (Guaranteed Numerical!):</strong></li>
+</ol>
+<div class="formula">Byte Offset = 2 &times; (row &times; 80 + col)</div>
+<p>   <em>(Rows <code>0–24</code>, Columns <code>0–79</code>.)</em></p>
+<ol>
+<li><strong>Number Printing Algorithm (<code>printnum</code>, Ch. 6.4):</strong></li>
+</ol>
+<ul>
+<li>Binary <code>123</code> cannot be sent straight to <code>0xB800</code> (that prints <code>{</code>).</li>
+<li>Divide <code>AX</code> by <code>10</code> (<code>mov bx, 10</code>, <code>xor dx, dx</code>, <code>div bx</code> — divides 32-bit <code>DX:AX</code> by <code>BX</code>, putting Quotient in <code>AX</code> and Remainder <code>0–9</code> in <code>DX</code>).</li>
+<li>Because dividing by 10 extracts digits <strong>right-to-left (<code>3</code>, then <code>2</code>, then <code>1</code>)</strong>, <strong>push each remainder onto the Stack</strong> (<code>push dx</code>, <code>inc cx</code>) until <code>AX == 0</code>.</li>
+<li>Then pop <code>CX</code> times: <code>pop dx</code>, <code>add dl, 0x30</code> (to ASCII), <code>mov dh, 0x07</code> (attribute), <code>mov [es:di], dx</code>, <code>add di, 2</code>!</li>
+</ul>
+<figure class="guide-diagram">
+<a href="/cs401-guide/text-mode-memory.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/text-mode-memory.svg" alt="VGA Text-Mode Video Memory Mapping (0xB800:0000, 80x25 = 4,000 Bytes), Cell Offset Formula, and 8-Bit Attribute Byte Bitfield Decoder." loading="lazy" decoding="async" /></a>
+<figcaption>VGA Text-Mode Video Memory Mapping (0xB800:0000, 80x25 = 4,000 Bytes), Cell Offset Formula, and 8-Bit Attribute Byte Bitfield Decoder.</figcaption>
+</figure>
+<section class="mcq-box" data-box="19">
+<div class="mcq-head"><h3>Practice MCQs — Step 4.2 (7 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.2.1.</strong> In standard Video Graphics Array (VGA) color text mode at segment 0xB800:0000, what are the screen dimensions and bytes per character cell?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>80 columns by 25 rows, with 2 bytes per screen location (4,000 bytes total)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>80 rows by 25 columns, with 1 byte per screen location</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>40 columns by 25 rows, with 4 bytes per screen location</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>320 columns by 200 rows, with 2 bytes per pixel</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Standard Video Graphics Array (VGA) text mode displays 80 columns across 25 rows (2,000 cells). Each cell occupies 2 bytes (even = ASCII code, odd = color attribute), totaling 4,000 bytes.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.2.2.</strong> In VGA text memory, each screen location corresponds to a 16-bit word. What do the lower (even) byte and higher (odd) byte hold?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Both bytes hold 16-bit Unicode characters</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Lower byte holds the X coordinate; higher byte holds the Y coordinate</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Lower byte holds the color attribute; higher byte holds the ASCII character code</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Lower byte holds the ASCII character code; higher byte holds the color/blink attribute</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because x86 is Little-Endian, writing a 16-bit word places the low byte (American Standard Code for Information Interchange ASCII code) at the even offset and the high byte (foreground/background/blink attribute) at the odd offset.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.2.3.</strong> Executing "MOV word [ES:0], 0x0741" (with ES = 0xB800) displays character 'A' at top-left. What are the foreground and background colors?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Bright red foreground on a black background</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Black foreground on a white background</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Light gray (white) foreground on a black background</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Blue foreground on a white background</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Attribute byte 0x07 (0000_0111b) has background 000b (black), intensity 0, and foreground 111b (red+green+blue = light gray/white), while 41h is the ASCII code for 'A'.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.2.4.</strong> Executing "MOV word [ES:160], 0x1230" (with ES = 0xB800) displays character '0' at which screen position?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Last column of the first row</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>First column (column 0) of the second row (row 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>First column of the first row</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Second column of the second row</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Using offset = (row <em> 80 + col) </em> 2, each row takes 80 * 2 = 160 bytes. Byte offset 160 corresponds to row 1 (second row), column 0 (first column).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.2.5.</strong> Which bits of the 8-bit VGA text attribute byte represent the Red component of the foreground color and the Red component of the background color?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Bit 2 (foreground Red) and Bit 6 (background Red)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Bit 3 (foreground Red) and Bit 7 (background Red)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Bit 1 (foreground Red) and Bit 5 (background Red)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Bit 0 (foreground Red) and Bit 4 (background Red)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — In the VGA attribute byte [Blink(7) | Bg R(6) G(5) B(4) | Intensity(3) | Fg R(2) G(1) B(0)], Red is bit 2 for foreground and bit 6 for background (while Blue is bit 0 / bit 4).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.2.6.</strong> Why does the number-printing routine (printnum) push each remainder onto the Stack when dividing AX repeatedly by 10?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because DIV 10 can only store remainders in SS:SP</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because dividing by 10 extracts decimal digits right-to-left (least significant first), and pushing/popping on the LIFO stack reverses them into normal left-to-right order</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because ASCII digits cannot be stored in registers</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because Video Memory requires 32-bit numbers</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — For 123, dividing by 10 produces remainders 3, then 2, then 1. Pushing them onto the Last-In First-Out (LIFO) stack lets us pop them in the readable order 1, 2, 3, then add 0x30 to convert each digit to ASCII.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.2.7.</strong> What exact constant must be added to a single numeric digit (0 through 9) to convert it into its printable ASCII character code?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x20 (32)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x30 (48)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x41 (65)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x61 (97)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — ASCII digits '0' through '9' occupy contiguous codes 0x30 through 0x39, so adding 0x30 turns numeric 0..9 into printable '0'..'9'.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-4-3">
+<h2>4.3 String Instructions &amp; <code>LES</code> / <code>LDS</code> (Chapter 7)</h2>
+<h3>Simple Idea</h3>
+<p>Copying 2,000 words on screen one by one with <code>mov</code> and <code>add di, 2</code> takes 4 instructions per loop. Intel built <strong>5 special super-instructions</strong> that automatically read/write <code>DS:SI</code> and <code>ES:DI</code> AND advance the pointers (<code>+1</code> for byte <code>B</code>, <code>+2</code> for word <code>W</code>) in a single step—and when paired with <code>REP</code>, they loop automatically using <code>CX</code>!</p>
+<h3>All 5 String Instructions</h3>
+<table><thead><tr><th>Instruction</th><th>Operation (Byte <code>B</code> / Word <code>W</code>)</th><th>Default Pointers</th><th>Updates Flags?</th><th>Allowed <code>REP</code> Prefix</th></tr></thead><tbody>
+<tr><td><strong><code>MOVSB</code> / <code>MOVSW</code></strong></td><td>Copy <code>[DS:SI]</code> → <code>[ES:DI]</code></td><td><code>DS:SI</code>, <code>ES:DI</code></td><td>No</td><td><code>REP</code></td></tr>
+<tr><td><strong><code>STOSB</code> / <code>STOSW</code></strong></td><td>Store <code>AL</code>/<code>AX</code> → <code>[ES:DI]</code></td><td><code>ES:DI</code></td><td>No</td><td><code>REP</code></td></tr>
+<tr><td><strong><code>LODSB</code> / <code>LODSW</code></strong></td><td>Load <code>[DS:SI]</code> → <code>AL</code>/<code>AX</code></td><td><code>DS:SI</code></td><td>No</td><td><em>(Rarely used with <code>REP</code>!)</em></td></tr>
+<tr><td><strong><code>CMPSB</code> / <code>CMPSW</code></strong></td><td>Compare <code>[DS:SI] - [ES:DI]</code></td><td><code>DS:SI</code>, <code>ES:DI</code></td><td><strong>YES</strong></td><td><code>REPE</code>/<code>REPZ</code>, <code>REPNE</code>/<code>REPNZ</code></td></tr>
+<tr><td><strong><code>SCASB</code> / <code>SCASW</code></strong></td><td>Compare <code>AL</code>/<code>AX - [ES:DI]</code></td><td><code>ES:DI</code></td><td><strong>YES</strong></td><td><code>REPE</code>/<code>REPZ</code>, <code>REPNE</code>/<code>REPNZ</code></td></tr>
+</tbody></table>
+<ul>
+<li><strong>Direction Flag (<code>DF</code>):</strong></li>
+<li><strong><code>CLD</code></strong> (Clear Direction Flag, <code>DF = 0</code>) → <strong>Auto-Increment</strong> (<code>SI</code>/<code>DI</code> increase by <code>+1</code> or <code>+2</code>).</li>
+<li><strong><code>STD</code></strong> (Set Direction Flag, <code>DF = 1</code>) → <strong>Auto-Decrement</strong> (<code>SI</code>/<code>DI</code> decrease by <code>-1</code> or <code>-2</code>).</li>
+<li><strong>Repeat Prefixes (Uses <code>CX</code>):</strong></li>
+<li><strong><code>REP</code>:</strong> Repeat while <code>CX != 0</code> (<code>CX</code> decrements each iteration).</li>
+<li><strong><code>REPE</code> / <code>REPZ</code>:</strong> Repeat while <code>CX != 0</code> <strong>AND <code>ZF = 1</code></strong> (stops at first <strong>mismatch</strong> — used in <code>strcmp</code>!).</li>
+<li><strong><code>REPNE</code> / <code>REPNZ</code>:</strong> Repeat while <code>CX != 0</code> <strong>AND <code>ZF = 0</code></strong> (stops at first <strong>match</strong> — used in <code>strlen</code> searching for <code>0</code>!).</li>
+<li><strong>String Length Trick (<code>REPNE SCASB</code>, Ch. 7.4):</strong></li>
+</ul>
+<p>  ```nasm</p>
+<p>  mov cx, 0xffff     ; max count</p>
+<p>  xor al, al         ; search for null terminator 0</p>
+<p>  cld</p>
+<p>  repne scasb        ; scans ES:DI until byte == 0 (decrements CX once per byte INCLUDING the 0!)</p>
+<p>  mov ax, 0xffff</p>
+<p>  sub ax, cx         ; total bytes scanned (length + 1)</p>
+<p>  dec ax             ; exact string length (excluding null byte 0)!</p>
+<p>  ```</p>
+<ul>
+<li><strong><code>LES</code> and <code>LDS</code> Instructions (Ch. 7.5 — Exam Favorite!):</strong></li>
+<li>Load a 32-bit <code>Segment:Offset</code> far pointer from two consecutive words in memory in <strong>one instruction</strong>:</li>
+<li><code>lds si, [bp+4]</code> loads the lower-address word <code>[bp+4]</code> into <strong><code>SI</code></strong> (Offset) and the higher-address word <code>[bp+6]</code> into <strong><code>DS</code></strong> (Segment)!</li>
+<li><code>les di, [bp+4]</code> loads <code>[bp+4]</code> into <strong><code>DI</code></strong> and <code>[bp+6]</code> into <strong><code>ES</code></strong>!</li>
+<li><em>(Because Intel is Little Endian, push <strong>Segment first</strong> so it sits at <code>[bp+6]</code>, and push <strong>Offset second</strong> so it sits at <code>[bp+4]</code>!)</em></li>
+<li><strong>Overlapping Memory Copy / Screen Scrolling (Ch. 7.6):</strong></li>
+<li><strong>Scroll Up</strong> (copy Row 1..24 → Row 0..23): Destination is <strong>below</strong> Source (<code>DI &lt; SI</code>), so copy <strong>forward</strong> with <strong><code>CLD</code></strong>.</li>
+<li><strong>Scroll Down</strong> (copy Row 0..23 → Row 1..24): Destination is <strong>above</strong> Source (<code>DI &gt; SI</code>)! If you copy forward (<code>CLD</code>), Row 0 overwrites Row 1 <em>before</em> you copy Row 1—smearing Row 0 down the whole screen! Therefore, you MUST start at the <strong>bottom</strong> and copy <strong>backward</strong> using <strong><code>STD</code></strong>!</li>
+</ul>
+<section class="mcq-box" data-box="20">
+<div class="mcq-head"><h3>Practice MCQs — Step 4.3 (8 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.3.1.</strong> Which family of x86 instructions is the ONLY one capable of transferring data directly from memory to memory without an intermediate register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Stack instructions (PUSH / POP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Arithmetic instructions (ADD / SUB)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Data movement instructions (MOV / XCHG)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>String instructions (specifically MOVSB / MOVSW)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — While standard MOV [dst], [src] is illegal, string instructions such as MOVSB and MOVSW copy bytes or words directly from [DS:SI] to [ES:DI].</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.3.2.</strong> In x86 string instructions, which register pairs serve as the implied source and implied destination pointers?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>ES:DI for source and DS:SI for destination</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SS:SP for source and ES:BX for destination</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>DS:SI for source and ES:DI for destination</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CS:IP for source and DS:DX for destination</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — String instructions always read from Data Segment + Source Index (DS:SI) and write to Extra Segment + Destination Index (ES:DI).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.3.3.</strong> In the STOSB instruction, when Direction Flag (DF) = 0 (cleared via CLD), which pointer register is incremented by 1?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Base Pointer (BP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Destination Index (DI)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Stack Pointer (SP)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Source Index (SI)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — STOSB stores AL into [ES:DI] and updates DI (+1 when DF = 0, -1 when DF = 1). Similarly, STOSW updates DI by 2. (LODS updates SI, whereas STOS/SCAS update DI.)</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.3.4.</strong> When using the REP STOSW prefix to clear the screen, what happens to CX on each repetition, and which flags does REP modify?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CX is decremented by 1 per word stored, and no FLAGS bits are modified by REP</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CX is decremented by 1, and CF is toggled</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CX is decremented by 2, and ZF is set to 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CX is incremented by 1, and CF is cleared</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — REP counts items (words for STOSW, bytes for STOSB), decrementing CX by 1 after each iteration until CX = 0 without altering any bits in FLAGS.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.3.5.</strong> Which mathematical operation is executed internally by SCASB / SCASW and CMPSB / CMPSW to set flags, and how is strlen computed?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Addition; REPE LODSB finds a null terminator</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Bitwise XOR; REP MOVSB finds a null terminator</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Multiplication; REP STOSB clears the string</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Subtraction (AL/AX - [ES:DI] for SCAS, [DS:SI] - [ES:DI] for CMPS); REPNE SCASB with AL = 0 finds a null terminator</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Both SCAS and CMPS perform subtraction to update FLAGS without overwriting operands. Loading AL = 0, CX = 0xFFFF, and running REPNE SCASB scans ES:DI until the null byte sets ZF = 1.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.3.6.</strong> What does the single instruction "les di, [bp + 4]" load into DI and ES?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>It loads [bp + 4] into ES and [bp + 6] into DI</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>It loads the 16-bit word at [bp + 4] into DI (Offset) and the 16-bit word at [bp + 6] into ES (Segment)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>It loads only the 8-bit low byte at [bp + 4] into DI</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>It swaps ES and DI without touching memory</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — LES (Load Pointer using ES) reads a 32-bit far pointer in Little Endian order: lower address [bp+4] goes to the offset register DI, and higher address [bp+6] goes to segment register ES (so callers push Segment first, Offset second).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.3.7.</strong> Why MUST a Screen Scroll Down routine (copying rows 0..23 down into rows 1..24) set Direction Flag DF = 1 using STD?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because STOSW only works when DF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because the destination overlaps ABOVE the source (DI &gt; SI), so copying forward with CLD would overwrite row 1 with row 0 before row 1 is copied</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because video memory at 0xB800 is stored backwards</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because CX counts upward when STD is used</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — For overlapping memory blocks where Destination &gt; Source (like scrolling down), starting from the bottom row and copying backward with STD (auto-decrement) prevents overwriting unread source rows.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.3.8.</strong> In the REPNE SCASB string-length trick starting with CX = 0xFFFF and AL = 0, why do we execute "dec ax" after computing "mov ax, 0xffff; sub ax, cx"?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because SCASB skips the first character</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because REPNE SCASB also decrements CX on the final comparison that matches the null terminator (0), so (0xFFFF - CX) equals length + 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because CX starts at 0xFFFE automatically</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because strings in Assembly always lose 1 byte for the attribute</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Every scanned byte—including the terminating 0 byte—decrements CX by 1. Subtracting CX from 0xFFFF gives (length + 1), so decrementing AX by 1 yields the exact string length.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-4-4">
+<h2>4.4 Bonus — Software Interrupts &amp; IVT Basics (Chapter 8.1)</h2>
+<ul>
+<li><strong>Interrupt Vector Table (IVT):</strong> Stored at the very bottom of RAM (<code>0x0000:0x0000</code> to <code>0x0000:0x03FF</code>).</li>
+<li>Contains <strong><code>256</code> vectors</strong> (<code>INT 0</code> to <code>INT 255</code>), each taking <strong><code>4 bytes</code></strong> (<code>2-byte IP</code> at <code>n<em>4</code>, <code>2-byte CS</code> at <code>n</em>4 + 2</code>) → Total IVT size = <strong><code>1,024 bytes</code> (<code>1 KB</code>)</strong>.</li>
+<li><strong>What <code>INT n</code> does:</strong> Pushes <strong><code>FLAGS</code></strong>, then <strong><code>CS</code></strong>, then <strong><code>IP</code></strong> (6 bytes!), clears <code>IF</code> &amp; <code>TF</code>, and jumps to <code>CS:IP</code> from <code>0000:(n*4)</code>.</li>
+<li><strong>What <code>IRET</code> does:</strong> Pops <strong><code>IP</code></strong>, then <strong><code>CS</code></strong>, then <strong><code>FLAGS</code></strong> (restoring everything cleanly!).</li>
+</ul>
+<figure class="guide-diagram">
+<a href="/cs401-guide/interrupt-vector.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/interrupt-vector.svg" alt="8088 CALL/RET vs Software Interrupt (INT n) Execution Flow through the 1 KB Interrupt Vector Table (IVT 0000:0000–0000:03FF) and IRET." loading="lazy" decoding="async" /></a>
+<figcaption>8088 CALL/RET vs Software Interrupt (INT n) Execution Flow through the 1 KB Interrupt Vector Table (IVT 0000:0000–0000:03FF) and IRET.</figcaption>
+</figure>
+<section class="mcq-box" data-box="21">
+<div class="mcq-head"><h3>Practice MCQs — Step 4.4 (10 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.4.1.</strong> Where does the Interrupt Vector Table (IVT) reside in real-mode 8088 memory, and how large is it?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Physical F000:0000 to F000:FFFF (64 KB)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Physical B800:0000 to B800:0FA0 (4,000 bytes)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Physical 0000:0000 to 0000:03FF (1,024 bytes = 1 KB, holding 256 4-byte vectors)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Physical 0100:0000 to 0100:03FF (1 KB)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The Interrupt Vector Table (IVT) occupies the bottom 1 KB (1,024 bytes) of real-mode RAM from 0000:0000 to 0000:03FF, storing 256 4-byte CS:IP far pointers.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.4.2.</strong> At which physical addresses inside the Interrupt Vector Table (IVT) are the 16-bit Offset (IP) and 16-bit Segment (CS) of INT 21h stored?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CS at 0000:0084h and IP at 0000:0086h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>IP at 0000:0084h (bytes 84h–85h) and CS at 0000:0086h (bytes 86h–87h)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>IP at 0000:0042h and CS at 0000:0044h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>IP at 0000:0021h and CS at 0000:0023h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Each vector in the Interrupt Vector Table (IVT) is 4 bytes at n <em> 4 in Little-Endian order (Offset first, Segment second). For n = 21h, 21h </em> 4 = 84h, so IP is at 0084h and CS is at 0086h.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.4.3.</strong> What is the exact sequence pushed onto the stack when an INT n instruction executes?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>FLAGS is pushed first (then IF and TF are cleared), followed by CS, and finally IP</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>All general registers AX–DX are pushed automatically by hardware</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>IP is pushed first, followed by CS, and finally FLAGS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CS is pushed first, followed by IP only (FLAGS is not pushed)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — INT n pushes the 16-bit FLAGS register, clears Interrupt Flag (IF) and Trap Flag (TF), pushes Code Segment (CS), pushes Instruction Pointer (IP), and loads CS:IP from the Interrupt Vector Table (IVT).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.4.4.</strong> Why MUST an Interrupt Service Routine (ISR) terminate with IRET rather than RET or RETF?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>IRET also sends End of Interrupt (EOI) to the 8259 PIC automatically</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>RETF does not pop CS in real mode</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>IRET clears all general-purpose registers before returning</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>IRET pops IP, CS, and FLAGS in order, restoring IF and TF that INT cleared; RETF would leave FLAGS on the stack</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because INT pushed three words (FLAGS, CS, IP), an Interrupt Service Routine (ISR) must execute IRET to pop IP, CS, and FLAGS back in reverse order.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.4.5.</strong> What is the generic name of the routine stored in memory and pointed to by an Interrupt Vector Table (IVT) entry?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Process Control Block (PCB)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Global Descriptor Table (GDT)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Interrupt Service Routine (ISR)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Program Segment Prefix (PSP)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The handler procedure invoked through an Interrupt Vector Table (IVT) vector is called an Interrupt Service Routine (ISR).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.4.6.</strong> Which interrupt is designated as the Non-Maskable Interrupt (NMI) on Intel 8088 systems?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>INT 3</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>INT 2</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>INT 0</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>INT 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — INT 2 is the Non-Maskable Interrupt (NMI) line for critical hardware failures; it cannot be disabled even when the Interrupt Flag (IF) is cleared with CLI.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 4.4.7.</strong> How is the Single-Step Debug Interrupt (INT 1) triggered, and how is it categorized?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>It fires automatically after each instruction when Trap Flag (TF) = 1, just like Divide Error (INT 0) fires automatically on overflow</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>It is a hardware IRQ line connected to pin 1 of the 8259 PIC</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>It executes only when software writes INT 1 in code</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>It fires whenever the Direction Flag (DF) = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Both INT 0 (Divide by Zero) and INT 1 (Single-Step when Trap Flag TF = 1) are internal CPU-generated interrupts that fire automatically without an explicit INT instruction.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 4.4.8.</strong> Why does Intel assign INT 3 (Breakpoint Interrupt) a special 1-byte machine opcode (0xCC) instead of the normal 2-byte INT n encoding?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>So INT 3 runs twice as fast in Protected Mode</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>So INT 3 bypasses the Interrupt Vector Table (IVT)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>So INT 3 skips pushing FLAGS onto the stack</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>So a debugger can overwrite the first byte of ANY instruction—even a 1-byte instruction—without corrupting adjacent instructions</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because normal INT n takes 2 bytes (0xCD n), patching a 1-byte opcode like CLC or NOP would overwrite the next instruction. INT 3's 1-byte 0xCC opcode fits cleanly inside any instruction slot.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 4.4.9.</strong> Inside an INT 1 Interrupt Service Routine (ISR) after "PUSH BP; MOV BP, SP", at what stack offset does the interrupted program's saved FLAGS word sit?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>[BP - 2]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>[BP + 2]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>[BP + 6]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>[BP + 4]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — INT pushed FLAGS first, then CS, then IP; after PUSH BP, [BP] = old BP, [BP+2] = IP, [BP+4] = CS, and [BP+6] = saved FLAGS. Debuggers set or clear Trap Flag (TF) at [BP+6].</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 4.4.10.</strong> When a number is divided by zero (or quotient overflows), which instruction must the programmer execute to raise "Divide by Zero"?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>INT 0 must be coded after every DIV</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>None—the CPU generates INT 0 automatically upon DIV/IDIV error</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>INT 2 must be coded in the ISR</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>IRET triggers INT 0 automatically</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Divide-by-zero and divide-overflow traps are generated automatically by hardware into Interrupt Vector Table (IVT) entry 0 without any explicit INT 0 instruction.</div>
+</div>
+</section>
+<div class="cheat">
+<h3>Phase 4 Cheat Sheet</h3>
+<p style="margin:5px 0;">&bull; <strong>Stack Frame:</strong> <code>[bp-2]</code> = local var; <code>[bp+0]</code> = old <code>BP</code>; <code>[bp+2]</code> = return <code>IP</code>; <code>[bp+4]</code> = last pushed arg. Clean locals with <code>mov sp, bp</code>; clean args with <code>ret n</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>Display Memory:</strong> <code>0xB800</code>, <code>80×25</code> = <code>2,000</code> words = <code>4,000</code> bytes. <code>Offset = 2 × (row × 80 + col)</code>. Attribute = <code>Blink(7) | BG(6..4) | Bright(3) | FG(2..0)</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>ASCII:</strong> <code>'0' = 0x30</code>, <code>'A' = 0x41</code>, <code>'a' = 0x61</code>, Space = <code>0x20</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>Strings:</strong> <code>DS:SI</code> → <code>ES:DI</code>; <code>CLD</code> (<code>DF=0</code>) forward, <code>STD</code> (<code>DF=1</code>) backward (needed for Scroll Down!). <code>les di, [bp+4]</code> loads <code>DI</code> from <code>[bp+4]</code> and <code>ES</code> from <code>[bp+6]</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>IVT:</strong> <code>256 × 4 = 1,024 bytes</code> at <code>0x00000</code>. <code>INT</code> pushes <code>FLAGS, CS, IP</code>.</p>
+</div>
+</section>

@@ -3,229 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VU PrepHub — Calm, structured Virtual University study workspace with beginner-first notes, explanatory SVG diagrams, interactive Mind Maps, and Midterm/Final mastery." />
-  <meta property="og:title" content="VU PrepHub — Virtual University Exam &amp; Concept Mastery" />
-  <meta property="og:description" content="Master all 18 VU subjects step-by-step from foundation to exam readiness." />
+  <meta name="description" content="Prepare for Virtual University midterm and final exams with notes and practice across 18 courses." />
+  <meta property="og:title" content="VU PrepHub — Study with clarity" />
+  <meta property="og:description" content="Notes, practice and progress for Virtual University students." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vu-prephub.web.app/" />
-  <meta property="og:image" content="https://vu-prephub.web.app/assets/hero-editorial.jpg" />
   <link rel="canonical" href="https://vu-prephub.web.app/" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
-  <title>VU PrepHub — Calm Virtual University Exam Mastery</title>
+  <title>VU PrepHub — Study with clarity</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
-  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=14" />
+  <link rel="stylesheet" href="/css/public.css?v=20" />
 </head>
-<body>
+<body class="vp-home-page">
   <div data-chrome="header"></div>
-
   <main>
-    <section class="vp-hero">
-      <div class="vp-container vp-hero-grid">
-        <div class="vp-hero-copy">
-          <span class="vp-badge">18 VU Subjects · Midterm + Final Plans</span>
-          <h1>Understand the concept first. <span>Pass every exam calmly.</span></h1>
-          <p class="vp-hero-lead">Skip scattered 400-page handouts and broken past papers. Learn each Virtual University course in crisp 5-slot phases, step-by-step diagrams, and timed Midterm &amp; Final drills.</p>
-          <div class="vp-hero-cta">
-            <a class="vp-btn vp-btn-primary" href="/catalog">Browse 18 Courses &rarr;</a>
-            <a class="vp-btn vp-btn-ghost" href="/login">Sign In / Enroll</a>
-          </div>
-          <div class="vp-hero-proof">
-            <span>&#10003; Plain base before every topic</span>
-            <span>&#10003; Worked Numericals &amp; Subjectives</span>
-            <span>&#10003; From PKR 400 / semester</span>
-          </div>
+    <section class="vp-home-hero" aria-labelledby="homeTitle">
+      <div class="vp-home-orb vp-home-orb-one" aria-hidden="true"></div>
+      <div class="vp-home-orb vp-home-orb-two" aria-hidden="true"></div>
+      <div class="vp-home-glass">
+        <span class="vp-home-kicker">For Virtual University of Pakistan students</span>
+        <h1 id="homeTitle">Prepare for your<br /><span>VU exams.</span></h1>
+        <p>Notes and practice for 18 Virtual University courses.</p>
+        <div class="vp-home-actions">
+          <a class="vp-btn vp-btn-primary" href="/catalog">Explore courses <span aria-hidden="true">↗</span></a>
+          <a class="vp-btn vp-btn-ghost" href="/login">Create account</a>
         </div>
-
-        <figure class="vp-hero-media vp-glass">
-          <img src="/assets/hero-editorial.jpg" alt="Calm modern study workspace illustration showing organized concepts and notes" loading="eager" />
-          <figcaption class="vp-media-caption">
-            <span class="mono">Phase-Guided Mastery</span>
-            <span>Midterm (Weeks 1–8) &amp; Final (Weeks 9–16)</span>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="vp-home-hero-foot"><span>18 courses</span><span>Midterm &amp; final preparation</span><span>3 ways to study</span></div>
+    </section>
+    <section class="vp-home-section vp-home-intro" aria-labelledby="homeIntroTitle">
+      <div class="vp-container vp-home-intro-grid">
+        <div class="vp-home-intro-media">
+          <img class="vp-home-intro-main-photo" src="/assets/student-study-session.jpg" alt="Student working through notes beside a laptop" loading="lazy" />
+          <img class="vp-home-intro-detail-photo" src="/assets/study-desk-books.jpg" alt="Open books and a notebook ready for study" loading="lazy" />
+        </div>
+        <div class="vp-home-intro-copy"><span class="vp-home-overline">BUILT AROUND YOUR SEMESTER</span><h2 id="homeIntroTitle">Your course. Your next study session.</h2><p>Find your subject, choose midterm or final preparation, and move between notes and practice without losing your place.</p><a href="/catalog">See all 18 courses <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
-
-    <section class="vp-section">
+    <section class="vp-home-section" aria-labelledby="homeCoursesTitle">
       <div class="vp-container">
-        <div class="vp-section-head">
-          <span class="vp-badge">Interactive Sampler</span>
-          <h2>Try a live study sequence &amp; sample question</h2>
-          <p>Switch courses to inspect the exact Midterm vs Final weekly path and test one real concept question directly from the catalog.</p>
+        <div class="vp-home-section-head">
+          <div><span class="vp-home-overline">YOUR SUBJECTS</span><h2 id="homeCoursesTitle">Choose where to begin.</h2></div>
+          <a href="/catalog">View all courses <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="vp-demo-shell vp-glass">
-          <div class="vp-demo-tabs" id="demoCourseTabs" role="tablist" aria-label="Sample VU courses"></div>
-
-          <div class="vp-demo-grid">
-            <div class="vp-demo-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-                <div>
-                  <div class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:600;" id="demoCourseCode">CS601</div>
-                  <h3 id="demoCourseTitle" style="font-size:1.2rem;">Data Communication</h3>
-                </div>
-                <div class="vp-term-switch" role="group" aria-label="Midterm or Final toggle">
-                  <button type="button" class="vp-term-btn is-active" data-demo-term="midterm">Midterm (Wk 1–8)</button>
-                  <button type="button" class="vp-term-btn" data-demo-term="final">Final (Wk 9–16)</button>
-                </div>
-              </div>
-              <p id="demoCourseOverview" style="font-size:0.89rem;color:var(--ink-muted);margin:0 0 12px;"></p>
-              <ul class="vp-topic-list" id="demoTopicList"></ul>
-            </div>
-
-            <div class="vp-demo-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="vp-badge vp-badge-amber" id="demoMcqTag">Sample Check</span>
-                <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);" id="demoInstructor"></span>
-              </div>
-              <p id="demoMcqQuestion" style="font-weight:600;color:var(--ink-primary);margin:0 0 8px;"></p>
-              <div class="vp-sample-opts" id="demoMcqOptions"></div>
-              <div class="vp-sample-feedback" id="demoMcqFeedback" hidden></div>
-              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                <a class="vp-btn vp-btn-ghost vp-btn-sm" id="demoCatalogLink" href="/catalog">Full Course Syllabus</a>
-                <a class="vp-btn vp-btn-primary vp-btn-sm" id="demoEnrollLink" href="/checkout">Unlock Full Course &rarr;</a>
-              </div>
-            </div>
-          </div>
+        <div class="vp-home-course-grid" id="homeFeaturedCourses"></div>
+      </div>
+    </section>
+    <section class="vp-home-section vp-home-methods" aria-labelledby="homeMethodsTitle">
+      <div class="vp-container">
+        <div class="vp-home-section-head"><div><span class="vp-home-overline">STUDY YOUR WAY</span><h2 id="homeMethodsTitle">A route for every deadline.</h2></div><a href="/study-methods">Compare methods ↗</a></div>
+        <div class="vp-home-method-grid">
+          <a href="/study-methods#sprint"><span>01 / EXAM SOON</span><h3>Quick revision</h3><p>Find the essential ideas and test recall.</p><b aria-hidden="true">↗</b></a>
+          <a href="/study-methods#practice"><span>02 / KNOW THE BASICS</span><h3>Practice first</h3><p>Work questions, then review the explanation.</p><b aria-hidden="true">↗</b></a>
+          <a href="/study-methods#deep"><span>03 / TIME TO LEARN</span><h3>Study in depth</h3><p>Move through lessons and examples topic by topic.</p><b aria-hidden="true">↗</b></a>
         </div>
       </div>
     </section>
-
-    <section class="vp-section">
+    <section class="vp-home-section vp-home-flow" aria-labelledby="homeFlowTitle">
+      <div class="vp-container vp-home-flow-inner">
+        <div><span class="vp-home-overline">ONE WORKSPACE</span><h2 id="homeFlowTitle">Learn. Practise. Review.</h2></div>
+        <p>Move from a topic to its examples and questions without losing your place.</p>
+        <a class="vp-btn vp-btn-ghost" href="/pricing">See plans <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="vp-home-section vp-home-tools" aria-labelledby="homeToolsTitle">
       <div class="vp-container">
-        <div class="vp-section-head">
-          <span class="vp-badge">Three Calm Pillars</span>
-          <h2>Built for clarity, zero clutter, and real exam readiness</h2>
-        </div>
-
-        <div class="vp-feature-grid">
-          <article class="vp-feature-card vp-glass">
-            <img src="/assets/feature-mindmap.jpg" alt="Visual Mind Map knowledge tree illustration" loading="lazy" />
-            <h3>Separate Visual Mind Map</h3>
-            <p>See the whole syllabus as one clean expandable tree separating Midterm foundations from Final Term topics—click any node for key facts.</p>
-          </article>
-
-          <article class="vp-feature-card vp-glass">
-            <img src="/assets/feature-mastery.jpg" alt="Exam Mastery and custom reading sheet workspace illustration" loading="lazy" />
-            <h3>Learn &rarr; 20 MCQs &rarr; 5 Subjectives</h3>
-            <p>Each phase guides you calmly: read in a customizable paper sheet, drill 20 MCQs in Topic or Random order, study 5 worked answers, then tick complete.</p>
-          </article>
-
-          <article class="vp-feature-card vp-glass">
-            <div style="aspect-ratio:16/10;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);display:flex;flex-direction:column;justify-content:center;padding:20px;gap:10px;">
-              <span class="vp-badge vp-badge-emerald" style="align-self:flex-start;">Flexible Timer &amp; Verified Billing</span>
-              <div class="mono" style="font-size:1.35rem;font-weight:700;color:var(--ink-primary);">1 min &mdash; 50 min</div>
-              <div style="height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 55%, var(--border-strong) 55%);"></div>
-              <div style="font-size:0.82rem;color:var(--ink-muted);">Continuous Exam Portal slider + JazzCash MWALLET MPIN protection.</div>
-            </div>
-            <h3>Adjustable Exam Portal &amp; Anti-Scam JazzCash</h3>
-            <p>Practice by topic sequence or full shuffle from 1 to 50 minutes with instant server grading, protected by server-verified JazzCash checkout.</p>
-          </article>
+        <div class="vp-home-section-head"><div><span class="vp-home-overline">IN YOUR WORKSPACE</span><h2 id="homeToolsTitle">Everything has its place.</h2></div></div>
+        <div class="vp-home-tool-grid">
+          <article><span>READ</span><h3>Course notes</h3><p>Clear lessons with examples.</p></article>
+          <article><span>CHECK</span><h3>Practice</h3><p>Questions with answer review.</p></article>
+          <article><span>CONNECT</span><h3>Mind maps</h3><p>See how topics fit together.</p></article>
+          <article><span>LOOK UP</span><h3>Glossary</h3><p>Short definitions without losing your page.</p><a href="/glossary-guide">See glossary ↗</a></article>
         </div>
       </div>
     </section>
-
-    <section class="vp-section" style="padding-top:14px;">
-      <div class="vp-container">
-        <div class="vp-security-banner vp-glass">
-          <div>
-            <span class="vp-badge" style="margin-bottom:8px;">Ready for This Semester?</span>
-            <h2 style="font-size:1.7rem;">Pick up to 3 courses for PKR 400 or 4 for PKR 500</h2>
-            <p style="margin:6px 0 0;color:var(--ink-muted);">Full 150-day semester access across both Midterms and Finals. Verified instant activation via JazzCash MPIN.</p>
-          </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="vp-btn vp-btn-ghost" href="/pricing">See Pricing</a>
-            <a class="vp-btn vp-btn-primary" href="/checkout">Enroll via JazzCash &rarr;</a>
-          </div>
+    <section class="vp-home-section vp-home-access" aria-labelledby="homeAccessTitle">
+      <div class="vp-container vp-home-access-grid">
+        <div><span class="vp-home-overline">GETTING STARTED</span><h2 id="homeAccessTitle">Simple from the first click.</h2></div>
+        <div class="vp-home-access-list">
+          <p><strong>Create an account</strong><span>Use your email and password.</span></p>
+          <p><strong>Choose courses</strong><span>Pick only the subjects in your semester.</span></p>
+          <p><strong>Confirm payment</strong><span>Access opens after payment is verified.</span></p>
+          <a href="/how-it-works">How access works ↗</a>
         </div>
       </div>
+    </section>
+    <section class="vp-home-section vp-home-last" aria-labelledby="homeLastTitle">
+      <div class="vp-container"><span class="vp-home-overline">READY WHEN YOU ARE</span><h2 id="homeLastTitle">Start with one course.</h2><div><a class="vp-btn vp-btn-primary" href="/catalog">Explore courses ↗</a><a class="vp-btn vp-btn-ghost" href="/pricing">See pricing</a></div></div>
     </section>
   </main>
-
   <div data-chrome="footer"></div>
-
   <script src="/js/public-catalog.js?v=12"></script>
-  <script type="module" src="/js/public-chrome.js?v=12"></script>
-  <script type="module">
+  <script type="module" src="/js/public-chrome.js?v=16"></script>
+  <script>
     const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
-    const featuredCodes = ["CS601", "CS401", "CS411", "MTH101", "ISL202", "MGT101"];
-    const picks = featuredCodes.map((c) => catalog.find((x) => x.code === c)).filter(Boolean);
-    const tabsEl = document.getElementById("demoCourseTabs");
-
-    let activeCourse = picks[0] || catalog[0] || null;
-    let activeTerm = "midterm";
-
-    function renderDemo() {
-      if (!activeCourse) return;
-      document.getElementById("demoCourseCode").textContent = `${activeCourse.code} · ${activeCourse.credits} Cr`;
-      document.getElementById("demoCourseTitle").textContent = activeCourse.title;
-      document.getElementById("demoCourseOverview").textContent = activeCourse.overview;
-      document.getElementById("demoInstructor").textContent = activeCourse.instructor.split("(")[0].trim();
-      document.getElementById("demoEnrollLink").href = `/checkout?courses=${encodeURIComponent(activeCourse.code)}`;
-
-      const topics = (activeTerm === "final" ? activeCourse.finalTopics : activeCourse.midtermTopics) || [];
-      const listEl = document.getElementById("demoTopicList");
-      listEl.innerHTML = topics.slice(0, 5).map((t, i) => `
-        <li><span class="vp-topic-num">${activeTerm === "final" ? "F" : "M"}${i + 1}</span><span>${t}</span></li>
-      `).join("");
-
-      const q = activeCourse.sampleMcq;
-      const fbEl = document.getElementById("demoMcqFeedback");
-      fbEl.hidden = true;
-      fbEl.textContent = "";
-      if (q) {
-        document.getElementById("demoMcqTag").textContent = q.topic || "Sample Check";
-        document.getElementById("demoMcqQuestion").textContent = q.q;
-        const optsEl = document.getElementById("demoMcqOptions");
-        optsEl.innerHTML = q.o.map((opt, idx) => `
-          <button type="button" class="vp-sample-opt" data-opt-idx="${idx}">
-            <span class="mono" style="font-weight:700;">${String.fromCharCode(65 + idx)}.</span>
-            <span>${opt.replace(/\*\*/g, "").replace(/`/g, "")}</span>
-          </button>
-        `).join("");
-        optsEl.querySelectorAll("button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const chosen = Number(btn.getAttribute("data-opt-idx"));
-            optsEl.querySelectorAll("button").forEach((b, j) => {
-              b.classList.remove("is-correct", "is-wrong");
-              if (j === q.a) b.classList.add("is-correct");
-              else if (j === chosen) b.classList.add("is-wrong");
-            });
-            fbEl.hidden = false;
-            fbEl.innerHTML = `<strong>${chosen === q.a ? "Correct!" : "Review:"}</strong> ${q.e}`;
-          });
-        });
-      }
-    }
-
-    if (tabsEl && picks.length) {
-      tabsEl.innerHTML = picks.map((c, idx) => `
-        <button type="button" class="vp-pill ${idx === 0 ? "is-active" : ""}" data-code="${c.code}">${c.code}</button>
-      `).join("");
-      tabsEl.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tabsEl.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          activeCourse = picks.find((x) => x.code === btn.getAttribute("data-code")) || activeCourse;
-          renderDemo();
-        });
-      });
-    }
-
-    document.querySelectorAll("[data-demo-term]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-demo-term]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        activeTerm = btn.getAttribute("data-demo-term");
-        renderDemo();
-      });
+    const featured = ["CS401", "CS601", "MTH101", "CS201"];
+    const grid = document.getElementById("homeFeaturedCourses");
+    featured.map((code) => catalog.find((course) => course.code === code)).filter(Boolean).forEach((course) => {
+      const card = document.createElement("a");
+      card.className = "vp-home-course";
+      card.href = `/login?courses=${encodeURIComponent(course.code)}`;
+      const code = document.createElement("span");
+      code.className = "vp-home-course-code";
+      code.textContent = course.code;
+      const title = document.createElement("strong");
+      title.textContent = course.title;
+      const arrow = document.createElement("span");
+      arrow.className = "vp-home-course-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      card.append(code, title, arrow);
+      grid.append(card);
     });
-
-    renderDemo();
   </script>
 </body>
 </html>

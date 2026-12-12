@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 236">
+  <title>How a short relative jump finds its target</title>
+  <desc>A two-byte jump at offset 0100h uses the next instruction offset, 0102h, as its base. Adding its signed displacement, plus 06h, gives 0108h. The code segment remains the same.</desc>
+  <rect width="660" height="236" rx="12" fill="#f5f7fb"/>
+  <g fill="#15243a" font-family="system-ui, sans-serif" font-size="20" font-weight="600">
+    <text x="26" y="37">Short JMP · within the current code segment</text>
+  </g>
+  <g fill="#fff" stroke="#c7d2df" stroke-width="1.5">
+    <rect x="26" y="71" width="174" height="90" rx="8"/>
+    <rect x="243" y="71" width="174" height="90" rx="8"/>
+    <rect x="460" y="71" width="174" height="90" rx="8" fill="#e7efff" stroke="#6c8fc4"/>
+  </g>
+  <g fill="#334a66" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <text x="113" y="100">Jump instruction</text>
+    <text x="330" y="100">Next instruction</text>
+    <text x="547" y="100">Target offset</text>
+    <text x="330" y="202">Base for the calculation</text>
+    <text x="547" y="202">0102h + 06h</text>
+  </g>
+  <g fill="#17427d" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle">
+    <text x="113" y="138">0100h</text>
+    <text x="330" y="138">0102h</text>
+    <text x="547" y="138">0108h</text>
+  </g>
+  <g stroke="#245da8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M207 116h29m-6-6 6 6-6 6M424 116h29m-6-6 6 6-6 6"/>
+  </g>
+</svg>

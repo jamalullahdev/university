@@ -3,7 +3,7 @@
  * Cleanly separated from static frontend (web/).
  *
  * Security Guarantees:
- *  1. Single owner ONLY: Jamalullah830 (^jamalullah830@ or admin === true).
+ *  1. Owner access requires the configured verified email or a server-issued admin claim.
  *  2. All other students must complete verified JazzCash payment via server-side HMAC-SHA256 + PaymentInquiry.
  *  3. Pricing is computed strictly server-side in PKR & paisa (never trusts client amounts).
  *  4. Anti-replay ledger (usedTransactions/{pp_TxnRefNo}) prevents reusing one receipt across accounts.
@@ -13,6 +13,7 @@
 const { onCall, onRequest, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret, defineString } = require("firebase-functions/params");
 const admin = require("firebase-admin");
+const crypto = require("node:crypto");
 const {
   isOwnerAuth,
   resolveUserAccess,
@@ -39,12 +40,175 @@ const {
 
 admin.initializeApp();
 const db = admin.firestore();
+const { recordUnsettledOrderStatus } = require("./order-status");
+const { parseReceivedQrPayment } = require("./payment-message");
 
 // Firebase Secret Manager bindings (configured via `firebase functions:secrets:set ...`)
 const JAZZCASH_MERCHANT_ID = defineSecret("JAZZCASH_MERCHANT_ID");
 const JAZZCASH_PASSWORD = defineSecret("JAZZCASH_PASSWORD");
 const JAZZCASH_INTEGRITY_SALT = defineSecret("JAZZCASH_INTEGRITY_SALT");
 const JAZZCASH_ENV = defineString("JAZZCASH_ENV", { default: "sandbox" });
+const PAYMENT_MESSAGE_BRIDGE_TOKEN = defineSecret("PAYMENT_MESSAGE_BRIDGE_TOKEN");
+
+/**
+ * Owner-phone bridge intake. A receipt is only a review candidate: this
+ * endpoint never changes an order, payment status, or course entitlement.
+ * The bridge token is stored in Secret Manager and must not appear in Hosting.
+ */
+exports.paymentMessageWebhook = onRequest(
+  { region: "asia-south1", secrets: [PAYMENT_MESSAGE_BRIDGE_TOKEN] },
+  async (req, res) => {
+    if (req.method !== "POST") {
+      res.status(405).json({ error: "Method Not Allowed" });
+      return;
+    }
+    const expected = PAYMENT_MESSAGE_BRIDGE_TOKEN.value();
+    const supplied = String(req.get("X-VUP-Bridge-Token") || "");
+    const expectedBytes = Buffer.from(expected || "");
+    const suppliedBytes = Buffer.from(supplied);
+    if (expectedBytes.length < 32 || suppliedBytes.length !== expectedBytes.length ||
+        !crypto.timingSafeEqual(expectedBytes, suppliedBytes)) {
+      res.status(403).json({ error: "Forbidden" });
+      return;
+    }
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const receipt = parseReceivedQrPayment(body.message);
+    if (!receipt) {
+      res.status(422).json({ error: "Not a received QR payment message" });
+      return;
+    }
+    const sender = String(body.sender || "").trim().slice(0, 40);
+    const receiptRef = db.collection("paymentMessageReceipts").doc(receipt.transactionId);
+    try {
+      await receiptRef.create({
+        ...receipt,
+        sender,
+        status: "needs_review",
+        source: "owner_phone_message",
+        receivedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+      res.status(201).json({ accepted: true });
+    } catch (error) {
+      if (error.code === 6 || error.code === "already-exists") {
+        res.status(200).json({ accepted: true, duplicate: true });
+        return;
+      }
+      throw error;
+    }
+  }
+);
+
+/** Recent QR receipt candidates for the owner review screen. */
+exports.listPaymentMessageReceipts = onCall({ region: "asia-south1" }, async (req) => {
+  if (!isOwnerAuth(req.auth)) throw new HttpsError("permission-denied", "Owner access required.");
+  const snap = await db.collection("paymentMessageReceipts")
+    .orderBy("receivedAt", "desc")
+    .limit(20)
+    .get();
+  const claims = await Promise.all(snap.docs.map((doc) =>
+    db.collection("qrPaymentClaims").doc(doc.id).get()
+  ));
+  return {
+    receipts: snap.docs.map((doc, index) => {
+      const item = doc.data();
+      return {
+        transactionId: doc.id,
+        amountPKR: item.amountPaisa / 100,
+        payerLastDigits: item.payerLastDigits || "",
+        sender: item.sender || "",
+        claimedOrderId: claims[index].exists ? claims[index].data().orderId : "",
+        status: item.status || "needs_review",
+        receivedAt: item.receivedAt?.toDate?.().toISOString() || ""
+      };
+    })
+  };
+});
+
+/**
+ * Owner-reviewed QR settlement. SMS creates a candidate only; the owner must
+ * independently check the transaction in JazzCash Business before calling.
+ */
+exports.approveQrEnrollment = onCall({ region: "asia-south1" }, async (req) => {
+  if (!isOwnerAuth(req.auth)) throw new HttpsError("permission-denied", "Owner access required.");
+  const orderId = String(req.data?.orderId || "").trim();
+  const transactionId = String(req.data?.transactionId || "").trim().toUpperCase();
+  const reviewNote = String(req.data?.reviewNote || "").trim();
+  if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId) ||
+      !/^[0-9A-Z-]{8,40}$/.test(transactionId) ||
+      reviewNote.length < 8 || reviewNote.length > 200) {
+    throw new HttpsError("invalid-argument", "Order ID, QR transaction ID, and review note of 8–200 characters are required.");
+  }
+
+  const orderRef = db.collection("orders").doc(orderId);
+  const receiptRef = db.collection("paymentMessageReceipts").doc(transactionId);
+  const claimRef = db.collection("qrPaymentClaims").doc(transactionId);
+  const usedReceiptRef = db.collection("usedQrReceipts").doc(transactionId);
+  const usedOrderRef = db.collection("usedTransactions").doc(orderId);
+  const expiry = admin.firestore.Timestamp.fromMillis(Date.now() + 150 * 86400000);
+
+  return db.runTransaction(async (tx) => {
+    const [orderSnap, receiptSnap, claimSnap, usedReceiptSnap, usedOrderSnap] = await Promise.all([
+      tx.get(orderRef), tx.get(receiptRef), tx.get(claimRef), tx.get(usedReceiptRef), tx.get(usedOrderRef)
+    ]);
+    if (!orderSnap.exists || !receiptSnap.exists) {
+      throw new HttpsError("not-found", "Order or received QR transaction was not found.");
+    }
+    const order = orderSnap.data();
+    const receipt = receiptSnap.data();
+    const student = await admin.auth().getUser(order.uid);
+    if (!student.emailVerified) {
+      throw new HttpsError("failed-precondition", "Student email must be verified before QR approval.");
+    }
+    const userRef = db.collection("users").doc(order.uid);
+    const userSnap = await tx.get(userRef);
+    if (order.paymentMethod !== "jazzcash_qr" || order.status !== "pending") {
+      throw new HttpsError("failed-precondition", "A pending QR order is required.");
+    }
+    if (!claimSnap.exists || claimSnap.data().orderId !== orderId ||
+        claimSnap.data().uid !== order.uid || order.claimedQrTransactionId !== transactionId) {
+      throw new HttpsError("failed-precondition", "The student must claim this exact transaction ID for the order.");
+    }
+    if (userSnap.exists && userSnap.data().accessHold === true) {
+      throw new HttpsError("failed-precondition", "This account is under payment review.");
+    }
+    if (usedReceiptSnap.exists || usedOrderSnap.exists || receipt.status !== "needs_review") {
+      throw new HttpsError("already-exists", "This order or QR transaction has already been used.");
+    }
+    if (Number(receipt.amountPaisa) !== Number(order.amountPaisa)) {
+      throw new HttpsError("failed-precondition", "QR receipt amount does not match the order.");
+    }
+
+    tx.create(usedReceiptRef, {
+      transactionId, orderId, uid: order.uid, amountPaisa: receipt.amountPaisa,
+      approvedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    tx.create(usedOrderRef, {
+      txnRefNo: orderId, uid: order.uid, amountPaisa: order.amountPaisa,
+      retrievalRefNo: transactionId, source: "owner_qr_review",
+      settledAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    tx.update(receiptRef, {
+      status: "approved", matchedOrderId: orderId, reviewedBy: req.auth.uid,
+      reviewedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    tx.update(claimRef, { status: "approved", reviewedAt: admin.firestore.FieldValue.serverTimestamp() });
+    tx.update(orderRef, {
+      status: "paid", retrievalRefNo: transactionId,
+      verifiedBy: req.auth.token.email || req.auth.uid,
+      verificationSource: "owner_qr_review", manualReviewNote: reviewNote,
+      verifiedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    tx.set(userRef, {
+      email: order.email,
+      entitledCourses: admin.firestore.FieldValue.arrayUnion(...order.courses),
+      planTier: order.planTier, paymentStatus: "paid", accessHold: false,
+      expiresAt: expiry,
+      verifiedOrderIds: admin.firestore.FieldValue.arrayUnion(orderId),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    return { ok: true, orderId, transactionId, granted: order.courses };
+  });
+});
 
 /**
  * Atomically marks a verified JazzCash transaction as settled and grants course entitlements.
@@ -55,6 +219,7 @@ async function settleOrderAndGrantEntitlements({
   retrievalRefNo,
   verifiedBy,
   source,
+  reviewNote = "",
   semesterDays = 150
 }) {
   const orderRef = db.collection("orders").doc(txnRefNo);
@@ -68,6 +233,11 @@ async function settleOrderAndGrantEntitlements({
       throw new HttpsError("not-found", "Order reference not found.");
     }
     const order = orderSnap.data();
+    const userRef = db.collection("users").doc(order.uid);
+    const userSnap = await tx.get(userRef);
+    if (userSnap.exists && userSnap.data().accessHold === true && source !== "owner_manual") {
+      throw new HttpsError("failed-precondition", "This account is under payment review.");
+    }
 
     // Anti-replay: block redeeming a settled transaction for a different user
     if (usedSnap.exists) {
@@ -96,16 +266,18 @@ async function settleOrderAndGrantEntitlements({
       retrievalRefNo: retrievalRefNo || "",
       verifiedBy,
       verificationSource: source,
+      manualReviewNote: source === "owner_manual" ? reviewNote : "",
       verifiedAt: admin.firestore.FieldValue.serverTimestamp()
     });
 
     tx.set(
-      db.collection("users").doc(order.uid),
+      userRef,
       {
         email: order.email,
         entitledCourses: admin.firestore.FieldValue.arrayUnion(...order.courses),
         planTier: order.planTier,
         paymentStatus: "paid",
+        accessHold: false,
         expiresAt,
         verifiedOrderIds: admin.firestore.FieldValue.arrayUnion(txnRefNo),
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
@@ -144,6 +316,23 @@ exports.checkStudentAccess = onCall({ region: "asia-south1" }, async (req) => {
 exports.createOrder = onCall({ region: "asia-south1" }, async (req) => {
   if (!req.auth) throw new HttpsError("unauthenticated", "Sign in required to create an order.");
   const { courses, paymentMethod } = req.data || {};
+  const method = String(paymentMethod || "jazzcash_mwallet");
+  if (method !== "jazzcash_mwallet" && method !== "jazzcash_qr") {
+    throw new HttpsError("invalid-argument", "Unsupported payment method.");
+  }
+  if (method === "jazzcash_qr" && !req.auth.token.email_verified && !isOwnerAuth(req.auth)) {
+    throw new HttpsError("failed-precondition", "Verify your email before creating a QR order.");
+  }
+  if (method === "jazzcash_qr") {
+    const oneHourAgo = admin.firestore.Timestamp.fromMillis(Date.now() - 3600 * 1000);
+    const recent = await db.collection("orders")
+      .where("uid", "==", req.auth.uid)
+      .where("createdAt", ">=", oneHourAgo)
+      .limit(6).get();
+    if (recent.size >= 5) {
+      throw new HttpsError("resource-exhausted", "Too many payment orders. Please try again later.");
+    }
+  }
   const pricing = calculateBundlePKR(courses);
   const txnRefNo = generateTxnRefNo();
   const billRef = "VUP" + txnRefNo.slice(-10);
@@ -159,7 +348,7 @@ exports.createOrder = onCall({ region: "asia-south1" }, async (req) => {
     strikePKR: pricing.strikePKR,
     planTier: pricing.planTier,
     currency: "PKR",
-    paymentMethod: String(paymentMethod || "jazzcash_mwallet").slice(0, 40),
+    paymentMethod: method,
     status: "pending",
     createdAt: admin.firestore.FieldValue.serverTimestamp()
   };
@@ -172,6 +361,80 @@ exports.createOrder = onCall({ region: "asia-south1" }, async (req) => {
     ...pricing,
     currency: "PKR",
     status: "pending"
+  };
+});
+
+/** Student claim for a QR transfer; matching receipts still require owner review. */
+exports.claimQrPayment = onCall({ region: "asia-south1" }, async (req) => {
+  if (!req.auth || !req.auth.token.email_verified) {
+    throw new HttpsError("unauthenticated", "A verified account is required.");
+  }
+  const orderId = String(req.data?.orderId || "").trim();
+  const transactionId = String(req.data?.transactionId || "").trim().toUpperCase();
+  if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId) || !/^[0-9A-Z-]{8,40}$/.test(transactionId)) {
+    throw new HttpsError("invalid-argument", "Enter a valid order ID and QR transaction ID.");
+  }
+  const orderRef = db.collection("orders").doc(orderId);
+  const receiptRef = db.collection("paymentMessageReceipts").doc(transactionId);
+  const claimRef = db.collection("qrPaymentClaims").doc(transactionId);
+  const usedRef = db.collection("usedQrReceipts").doc(transactionId);
+  return db.runTransaction(async (tx) => {
+    const [orderSnap, receiptSnap, claimSnap, usedSnap] = await Promise.all([
+      tx.get(orderRef), tx.get(receiptRef), tx.get(claimRef), tx.get(usedRef)
+    ]);
+    if (!orderSnap.exists || orderSnap.data().uid !== req.auth.uid) {
+      throw new HttpsError("not-found", "Your QR order was not found.");
+    }
+    const order = orderSnap.data();
+    if (order.paymentMethod !== "jazzcash_qr" || order.status !== "pending") {
+      throw new HttpsError("failed-precondition", "A pending QR order is required.");
+    }
+    if (order.claimedQrTransactionId && order.claimedQrTransactionId !== transactionId) {
+      throw new HttpsError("failed-precondition", "This order already has a different transaction claim. Contact support to correct it.");
+    }
+    if (claimSnap.exists && claimSnap.data().orderId !== orderId) {
+      throw new HttpsError("already-exists", "This transaction ID has been claimed for another order.");
+    }
+    if (usedSnap.exists || (receiptSnap.exists && receiptSnap.data().status !== "needs_review")) {
+      throw new HttpsError("already-exists", "This transaction ID has already been reviewed.");
+    }
+    if (receiptSnap.exists && Number(receiptSnap.data().amountPaisa) !== Number(order.amountPaisa)) {
+      throw new HttpsError("failed-precondition", "The received amount does not match your order.");
+    }
+    if (!claimSnap.exists) {
+      tx.create(claimRef, {
+        transactionId, orderId, uid: req.auth.uid, amountPaisa: order.amountPaisa,
+        createdAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+    }
+    tx.update(orderRef, {
+      claimedQrTransactionId: transactionId,
+      qrMatchStatus: receiptSnap.exists ? "receipt_seen" : "awaiting_receipt",
+      claimSubmittedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    return { status: receiptSnap.exists ? "receipt_seen" : "awaiting_receipt", orderId };
+  });
+});
+
+/** Lets the student return to a pending QR order after leaving the payment app. */
+exports.getQrOrderStatus = onCall({ region: "asia-south1" }, async (req) => {
+  if (!req.auth) throw new HttpsError("unauthenticated", "Sign in required.");
+  const orderId = String(req.data?.orderId || "").trim();
+  if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId)) {
+    throw new HttpsError("invalid-argument", "Valid order ID required.");
+  }
+  const snap = await db.collection("orders").doc(orderId).get();
+  if (!snap.exists || snap.data().uid !== req.auth.uid || snap.data().paymentMethod !== "jazzcash_qr") {
+    throw new HttpsError("not-found", "Your QR order was not found.");
+  }
+  const order = snap.data();
+  return {
+    orderId,
+    status: order.status,
+    totalPKR: order.totalPKR,
+    courses: order.courses,
+    claimedQrTransactionId: order.claimedQrTransactionId || "",
+    qrMatchStatus: order.qrMatchStatus || ""
   };
 });
 
@@ -293,12 +556,17 @@ exports.jazzcashInitiateMWallet = onCall(
     // Pending MPIN or declined
     const code = String(jcRes.pp_ResponseCode || "UNKNOWN");
     const isPending = code === "124" || code === "157";
-    await db.collection("orders").doc(txnRefNo).update({
+    const currentOrder = await recordUnsettledOrderStatus(db, db.collection("orders").doc(txnRefNo), {
       status: isPending ? "pending_mpin" : "failed",
       gatewayResponseCode: code,
       gatewayResponseMessage: String(jcRes.pp_ResponseMessage || "").slice(0, 160),
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     });
+
+    if (!currentOrder) throw new HttpsError("not-found", "Order reference not found.");
+    if (currentOrder.status === "paid") {
+      return { status: "paid", txnRefNo, referenceId: billRef, granted: currentOrder.courses };
+    }
 
     return {
       status: isPending ? "pending_mpin" : "failed",
@@ -367,13 +635,20 @@ exports.jazzcashCallback = onRequest(
 
     // 2. Reject non-success responses without granting access
     if (String(payload.pp_ResponseCode) !== "000") {
-      await orderRef.update({
+      const currentOrder = await recordUnsettledOrderStatus(db, orderRef, {
         status: "failed",
         gatewayResponseCode: String(payload.pp_ResponseCode || ""),
         gatewayResponseMessage: String(payload.pp_ResponseMessage || "").slice(0, 160),
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       });
-      res.status(200).json({ pp_ResponseCode: "000", pp_ResponseMessage: "Failure recorded" });
+      if (!currentOrder) {
+        res.status(404).json({ pp_ResponseCode: "999", pp_ResponseMessage: "Unknown order" });
+        return;
+      }
+      res.status(200).json({
+        pp_ResponseCode: "000",
+        pp_ResponseMessage: currentOrder.status === "paid" ? "Order already paid" : "Failure recorded"
+      });
       return;
     }
 
@@ -486,18 +761,99 @@ exports.verifyEnrollment = onCall({ region: "asia-south1" }, async (req) => {
   if (!isOwnerAuth(req.auth)) {
     throw new HttpsError("permission-denied", "Only the platform owner (Jamalullah830) can manually approve enrollments.");
   }
-  const { orderId, semesterDays } = req.data || {};
+  const { orderId, semesterDays, reviewNote } = req.data || {};
   if (!orderId) throw new HttpsError("invalid-argument", "orderId is required.");
+  const note = String(reviewNote || "").trim();
+  if (note.length < 8 || note.length > 200) throw new HttpsError("invalid-argument", "A review note of 8–200 characters is required.");
 
   const result = await settleOrderAndGrantEntitlements({
     txnRefNo: String(orderId),
     retrievalRefNo: "OWNER-MANUAL",
     verifiedBy: req.auth.token.email || req.auth.uid,
     source: "owner_manual",
+    reviewNote: note,
     semesterDays
   });
 
   return { ok: true, ...result };
+});
+
+/** Owner review action for a disputed or reversed payment. Access is denied immediately. */
+exports.revokeEnrollment = onCall({ region: "asia-south1" }, async (req) => {
+  if (!isOwnerAuth(req.auth)) throw new HttpsError("permission-denied", "Owner access required.");
+  const orderId = String((req.data || {}).orderId || "").trim();
+  const reason = String((req.data || {}).reason || "").trim();
+  if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId) || reason.length < 8 || reason.length > 200) {
+    throw new HttpsError("invalid-argument", "Valid order reference and reason of 8–200 characters required.");
+  }
+  const orderRef = db.collection("orders").doc(orderId);
+  return db.runTransaction(async (tx) => {
+    const orderSnap = await tx.get(orderRef);
+    if (!orderSnap.exists) throw new HttpsError("not-found", "Order not found.");
+    const order = orderSnap.data() || {};
+    if (order.status !== "paid" && order.status !== "revoked") {
+      throw new HttpsError("failed-precondition", "Only a paid order can be revoked.");
+    }
+    const userRef = db.collection("users").doc(order.uid);
+    const userSnap = await tx.get(userRef);
+    if (!userSnap.exists) throw new HttpsError("not-found", "Enrollment account not found.");
+    if (order.status === "revoked" && userSnap.data().accessHold === true) return { ok: true, alreadyRevoked: true };
+    tx.update(orderRef, {
+      status: "revoked",
+      revokedAt: admin.firestore.FieldValue.serverTimestamp(),
+      revokedBy: req.auth.uid,
+      revocationReason: reason
+    });
+    tx.update(userRef, {
+      paymentStatus: "revoked",
+      accessHold: true,
+      revokedEntitlements: Array.isArray(userSnap.data().entitledCourses) ? userSnap.data().entitledCourses : [],
+      entitledCourses: [],
+      revokedAt: admin.firestore.FieldValue.serverTimestamp(),
+      revocationReason: reason,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    return { ok: true, alreadyRevoked: false };
+  });
+});
+
+/** Reinstates a reviewed plan without creating a new payment or extending its original expiry. */
+exports.restoreEnrollment = onCall({ region: "asia-south1" }, async (req) => {
+  if (!isOwnerAuth(req.auth)) throw new HttpsError("permission-denied", "Owner access required.");
+  const orderId = String((req.data || {}).orderId || "").trim();
+  const reviewNote = String((req.data || {}).reviewNote || "").trim();
+  if (!/^T[0-9A-Za-z-]{8,60}$/.test(orderId) || reviewNote.length < 8 || reviewNote.length > 200) {
+    throw new HttpsError("invalid-argument", "Valid order reference and review note of 8–200 characters required.");
+  }
+  const orderRef = db.collection("orders").doc(orderId);
+  return db.runTransaction(async (tx) => {
+    const orderSnap = await tx.get(orderRef);
+    if (!orderSnap.exists || orderSnap.data().status !== "revoked") {
+      throw new HttpsError("failed-precondition", "A revoked paid order is required.");
+    }
+    const order = orderSnap.data();
+    const userRef = db.collection("users").doc(order.uid);
+    const userSnap = await tx.get(userRef);
+    if (!userSnap.exists || userSnap.data().accessHold !== true) {
+      throw new HttpsError("failed-precondition", "Account is not under review.");
+    }
+    const previous = userSnap.data().revokedEntitlements;
+    const restoredCourses = Array.isArray(previous) && previous.length ? previous : order.courses;
+    tx.update(orderRef, {
+      status: "paid",
+      restoredAt: admin.firestore.FieldValue.serverTimestamp(),
+      restoredBy: req.auth.uid,
+      restoreReviewNote: reviewNote
+    });
+    tx.update(userRef, {
+      paymentStatus: "paid",
+      accessHold: false,
+      entitledCourses: restoredCourses,
+      revokedEntitlements: admin.firestore.FieldValue.delete(),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    return { ok: true, courses: restoredCourses };
+  });
 });
 
 /**

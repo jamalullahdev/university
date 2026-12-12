@@ -1,0 +1,643 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">PHASE 3 — Branching, Bubble Sort &amp; Bit Manipulations (Chapters 3 &amp; 4)</h1>
+</header>
+<section class="guide-topic" id="topic-3-1">
+<h2>3.1 Comparisons (<code>CMP</code>), Signed vs. Unsigned &amp; Conditional Jumps (Ch. 3.1–3.2)</h2>
+<h3>Simple Idea</h3>
+<p>The CPU does not have separate "greater than" or "equal to" circuits. Instead, to compare <code>A</code> and <code>B</code>, it simply <strong>subtracts <code>A - B</code></strong> (<code>CMP A, B</code>), looks at the Flag lights (<code>ZF</code>, <code>CF</code>, <code>SF</code>, <code>OF</code>), and throws away the subtraction answer so <code>A</code> stays untouched!</p>
+<ul>
+<li>If <code>A == B</code>, then <code>A - B = 0</code> → <strong><code>ZF = 1</code></strong>.</li>
+<li>If unsigned <code>A &lt; B</code>, subtraction has to borrow → <strong><code>CF = 1</code></strong>.</li>
+<li><strong>Why do we need separate Signed vs. Unsigned jumps?</strong> Look at the 8-bit number <code>0xFF</code> (<code>11111111</code>) vs <code>0x01</code> (<code>00000001</code>):</li>
+<li>As <strong>Unsigned</strong>, <code>0xFF = 255</code>, which is <strong>Above</strong> <code>1</code>!</li>
+<li>As <strong>Signed (2's Complement)</strong>, <code>0xFF = -1</code>, which is <strong>Less</strong> than <code>+1</code>!</li>
+</ul>
+<p>  The CPU doesn't know whether <em>you</em> meant <code>255</code> or <code>-1</code>, so <strong>you</strong> choose the right jump instruction!</p>
+<h3>Complete Conditional Jump Table (Memorize the Naming Rule!)</h3>
+<ul>
+<li><strong>Unsigned</strong> uses <strong>Above / Below</strong> (<code>A</code> / <code>B</code>).</li>
+<li><strong>Signed</strong> uses <strong>Greater / Less</strong> (<code>G</code> / <code>L</code>).</li>
+</ul>
+<table><thead><tr><th>Jump Mnemonic</th><th>Meaning</th><th>Exact Flag Condition Tested</th></tr></thead><tbody>
+<tr><td><code>JE</code> / <code>JZ</code></td><td>Jump if Equal / Zero</td><td><code>ZF = 1</code></td></tr>
+<tr><td><code>JNE</code> / <code>JNZ</code></td><td>Jump if Not Equal / Not Zero</td><td><code>ZF = 0</code></td></tr>
+<tr><td><code>JB</code> / <code>JNAE</code> / <code>JC</code></td><td>Unsigned Below / Carry</td><td><code>CF = 1</code></td></tr>
+<tr><td><code>JAE</code> / <code>JNB</code> / <code>JNC</code></td><td>Unsigned Above or Equal / No Carry</td><td><code>CF = 0</code></td></tr>
+<tr><td><code>JA</code> / <code>JNBE</code></td><td>Unsigned Above</td><td><code>CF = 0</code> <strong>AND</strong> <code>ZF = 0</code></td></tr>
+<tr><td><code>JBE</code> / <code>JNA</code></td><td>Unsigned Below or Equal</td><td><code>CF = 1</code> <strong>OR</strong> <code>ZF = 1</code></td></tr>
+<tr><td><code>JL</code> / <code>JNGE</code></td><td>Signed Less Than</td><td><code>SF != OF</code></td></tr>
+<tr><td><code>JGE</code> / <code>JNL</code></td><td>Signed Greater or Equal</td><td><code>SF = OF</code></td></tr>
+<tr><td><code>JG</code> / <code>JNLE</code></td><td>Signed Greater Than</td><td><code>ZF = 0</code> <strong>AND</strong> <code>SF = OF</code></td></tr>
+<tr><td><code>JLE</code> / <code>JNG</code></td><td>Signed Less or Equal</td><td><code>ZF = 1</code> <strong>OR</strong> <code>SF != OF</code></td></tr>
+<tr><td><code>JS</code> / <code>JNS</code></td><td>Sign / Not Sign</td><td><code>SF = 1</code> / <code>SF = 0</code></td></tr>
+<tr><td><code>JO</code> / <code>JNO</code></td><td>Overflow / No Overflow</td><td><code>OF = 1</code> / <code>OF = 0</code></td></tr>
+<tr><td><code>JP</code> / <code>JPE</code> &amp; <code>JNP</code> / <code>JPO</code></td><td>Parity Even / Parity Odd</td><td><code>PF = 1</code> / <code>PF = 0</code></td></tr>
+<tr><td><code>JCXZ</code></td><td>Jump if <code>CX</code> is Zero</td><td><code>CX = 0</code> (checks register <code>CX</code> directly, not flags!)</td></tr>
+</tbody></table>
+<figure class="guide-diagram">
+<a href="/cs401-guide/conditional-jumps.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/conditional-jumps.svg" alt="8088 CMP &amp; Conditional Jump Decision Tree: Unsigned (JA/JB using CF, ZF) vs Signed (JG/JL using SF, OF, ZF) with worked 0xFF vs 0x01 proof." loading="lazy" decoding="async" /></a>
+<figcaption>8088 CMP &amp; Conditional Jump Decision Tree: Unsigned (JA/JB using CF, ZF) vs Signed (JG/JL using SF, OF, ZF) with worked 0xFF vs 0x01 proof.</figcaption>
+</figure>
+<section class="mcq-box" data-box="12">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.1 (7 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.1.1.</strong> How does CMP AX, BX differ from SUB AX, BX?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CMP compares operands without modifying FLAGS</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CMP stores the result in BX while SUB stores it in AX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CMP works only on unsigned numbers whereas SUB works only on signed numbers</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CMP updates FLAGS from AX - BX without altering AX or BX, whereas SUB writes the difference into AX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — CMP dst, src executes the identical internal subtraction dst - src as SUB to update Carry Flag (CF), Zero Flag (ZF), Sign Flag (SF), and Overflow Flag (OF), but discards the difference so dst stays intact.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.1.2.</strong> After executing CMP AL, BL where AL = 0xFF and BL = 0x01, which pair of conditional jumps will be TAKEN?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>JA (Jump if Above) and JG (Jump if Greater)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>JB (Jump if Below) and JL (Jump if Less)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>JA (Jump if Above) and JL (Jump if Less)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>JB (Jump if Below) and JG (Jump if Greater)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — FFh - 01h = FEh gives CF=0, ZF=0, SF=1, OF=0. Unsigned 255 &gt; 1 satisfies JA (CF=0 and ZF=0), whereas signed -1 &lt; +1 satisfies JL (SF != OF).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.1.3.</strong> Which conditional jump mnemonics are designed strictly for UNSIGNED comparisons?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>JS, JNS, JO, JNO</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>JA, JAE, JB, JBE</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>JG, JGE, JL, JLE</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>JE, JNE, JZ, JNZ</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Unsigned comparisons use Above/Below terminology (JA, JAE, JB, JBE) testing Carry Flag (CF) and Zero Flag (ZF), whereas signed comparisons use Greater/Less terminology (JG, JGE, JL, JLE).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.1.4.</strong> What exact flag condition does the signed conditional jump JG (Jump if Greater) require?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>ZF = 0 AND SF = OF</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 0 AND ZF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SF != OF</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>ZF = 1 OR CF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — For signed dst &gt; src, dst - src must be nonzero (Zero Flag ZF = 0) and non-negative in true signed math (Sign Flag SF equals Overflow Flag OF, because a single signed overflow flips SF).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.1.5.</strong> Which two flags do the instructions JC (Jump if Carry) and JNC (Jump if No Carry) test?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The Overflow Flag (OF) alone</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The Sign Flag (SF) and Carry Flag (CF)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Both CF and ZF</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>The Carry Flag (CF) alone</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — JC branches when Carry Flag (CF) = 1 (equivalent to JB), and JNC branches when Carry Flag (CF) = 0 (equivalent to JAE).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.1.6.</strong> After executing CMP AX, BX where AX = 0x8000 (-32768 signed) and BX = 0x7FFF (+32767 signed), what are CF, SF, and OF?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = 0, SF = 1, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 1, SF = 0, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = 0, SF = 0, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = 1, SF = 1, OF = 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — 8000h - 7FFFh = 0001h. Unsigned 32768 &gt;= 32767 gives Carry Flag (CF) = 0; result 0001h has MSB 0 so Sign Flag (SF) = 0; subtracting positive 7FFFh from negative 8000h yielded positive 0001h, so Overflow Flag (OF) = 1.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.1.7.</strong> Why does JB (Jump if Below) trigger when Carry Flag (CF) = 1 after CMP dst, src?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = 1 signals that dst is greater than src</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 1 signals an unsigned borrow during dst - src, proving unsigned dst &lt; src</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = 1 signals that dst and src are equal</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = 1 signals signed overflow during dst - src</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — In unsigned subtraction dst - src, a borrow occurs (setting Carry Flag CF = 1) if and only if dst is strictly smaller (below) than src.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-3-2">
+<h2>3.2 Relative Addressing &amp; Types of Jump (Ch. 3.3–3.5)</h2>
+<ul>
+<li><strong>Position-Relative Addressing:</strong> When you write <code>jmp start</code>, NASM does NOT store the fixed address <code>0x0119</code> inside the machine code. Instead, it stores the <strong>signed distance (delta)</strong> from the next instruction (<code>IP = IP + delta</code>). Why? Because if the program is moved anywhere else in memory, relative jumps still land on the exact right instruction (<strong>position-independent code</strong>)!</li>
+<li><strong>Three Types of Jumps:</strong></li>
+</ul>
+<ol>
+<li><strong>Short Jump:</strong> 1-byte signed relative offset (<code>-128</code> to <code>+127</code> bytes). <strong>ALL conditional jumps in 8088 are Short Jumps!</strong></li>
+<li><strong>Near Jump:</strong> 2-byte signed relative offset (<code>-32,768</code> to <code>+32,767</code> bytes) within the <strong>same Code Segment</strong> — updates <strong><code>IP</code> only</strong>.</li>
+<li><strong>Far Jump (Inter-Segment):</strong> 4-byte absolute target (<code>2-byte Offset</code> + <code>2-byte Segment</code>, e.g., <code>jmp 0x2000:0x0100</code>). <strong>Exam Question:</strong> <em>Why must a Far Jump provide both Segment and Offset?</em> Because it jumps outside the current Code Segment, so the CPU must reload <strong>both <code>CS</code> and <code>IP</code></strong>.</li>
+</ol>
+<figure class="guide-diagram">
+<a href="/cs401-guide/relative-jump.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/relative-jump.svg" alt="Short JMP adds a signed displacement to the next instruction’s offset. In this example, 0102h + 06h = 0108h." loading="lazy" decoding="async" /></a>
+<figcaption>Short JMP adds a signed displacement to the next instruction’s offset. In this example, 0102h + 06h = 0108h.</figcaption>
+</figure>
+<section class="mcq-box" data-box="13">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.2 (5 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.2.1.</strong> What are the three types of unconditional JMP distances supported by the Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Local, Global, and External</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Byte, Word, and Double</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Short, Near, and Far</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Direct, Indirect, and Indexed</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The 8088 supports Short jumps (8-bit signed relative, -128 to +127 bytes), Near jumps (16-bit signed relative within the same Code Segment CS), and Far jumps (absolute 4-byte CS:IP).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.2.2.</strong> How is a Far jump encoded differently from Short and Near jumps in 8088 machine code?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>A Far jump encodes a 32-bit relative displacement added to IP only</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>A Far jump is NOT position-relative; it encodes an absolute 16-bit Segment and 16-bit Offset written into CS:IP</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>A Far jump uses an 8-bit signed offset relative to DS</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>A Far jump pushes IP onto the stack before jumping</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Short and Near jumps add a signed relative displacement to the Instruction Pointer (IP) inside the current Code Segment (CS), whereas a Far jump loads absolute new values into both CS and IP.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.2.3.</strong> What is the maximum forward and backward displacement range of ANY conditional jump (such as JNZ or JG) on the 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>-128 to +127 bytes from the next instruction</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>-65,536 to +65,535 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Unlimited within 1 MB RAM</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>-32,768 to +32,767 bytes within CS</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — All conditional jumps on the 8088 use a single signed 8-bit displacement byte, restricting their target to -128..+127 bytes from the Instruction Pointer (IP) following the jump.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.2.4.</strong> In an 8088 program at CS:0110h, a 2-byte Short jump sits at 0110h–0111h with displacement byte 0xFB (-5). Which offset does IP jump to if taken?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0105h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>010Bh</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0117h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>010Dh</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Relative offsets are always added to the Instruction Pointer (IP) of the NEXT instruction (0110h + 2 = 0112h). Adding -5 (0xFB signed) yields 0112h - 5 = 010Dh.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.2.5.</strong> Suppose an instruction sequence needs to jump to a label 500 bytes away ONLY when Zero Flag (ZF) = 1. How must you write this on the 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Write JZ far_label directly; the 8088 encodes a 16-bit JZ</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Use LOOP far_label with CX = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Use RET far_label</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>JNZ skip followed by JMP far_label (using JMP Near around a short JNZ)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because 8088 conditional jumps only reach +-127 bytes, exceeding that range requires inverting the condition (JNZ skip) to jump past an unconditional Near JMP far_label (+-32 KB).</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-3-3">
+<h2>3.3 Bubble Sort in Assembly (Ch. 3.6 — Classic Midterm Code Question!)</h2>
+<ul>
+<li><strong>Logic:</strong> Repeatedly walk through the array comparing adjacent elements <code>[data + bx]</code> and <code>[data + bx + 2]</code>. If left &gt; right (for ascending order), swap them and set a flag <code>byte [swap], 1</code>. Keep repeating passes until an entire pass completes with <code>swap == 0</code> (meaning the array is sorted!).</li>
+</ul>
+<pre><code>
+mainloop:
+    mov bx, 0                ; start at element 0
+    mov byte [swap], 0       ; assume no swap happened in this pass
+innerloop:
+    mov ax, [data + bx]      ; load current element
+    cmp ax, [data + bx + 2]  ; compare with next element
+    jbe noswap               ; unsigned &lt;= (use jle for signed): already in order
+    mov dx, [data + bx + 2]  ; swap using AX and DX
+    mov [data + bx + 2], ax
+    mov [data + bx], dx
+    mov byte [swap], 1       ; record that a swap occurred
+noswap:
+    add bx, 2                ; advance to next word
+    cmp bx, 18               ; for 10 words (20 bytes), last pair starts at offset 16 (stop at 18)
+    jne innerloop
+    cmp byte [swap], 1       ; did any swap occur in this pass?
+    je mainloop              ; if yes, do another pass
+</code></pre>
+<section class="mcq-box" data-box="14">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.3 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.3.1.</strong> What does the instruction LOOP start_loop do to register CX and the FLAGS register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Decrements CX by 1, sets ZF if CX becomes 0, and jumps if ZF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Increments CX by 1 and jumps while CX &lt; 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Decrements CX by 1 and jumps to start_loop if CX != 0, leaving all FLAGS unchanged</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Decrements AX by 1 and jumps if AX != 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — LOOP decrements CX by 1 and branches when CX != 0, intentionally leaving every bit in FLAGS untouched so prior comparison flags remain intact.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.3.2.</strong> In an assembly Bubble Sort comparing signed 16-bit integers stored in array [data + BX] and [data + BX + 2], which jump instruction skips swapping when the elements are already in ascending order?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>JG noswap (after CMP AX, [data + BX + 2])</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>JLE noswap (after CMP AX, [data + BX + 2])</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>JC noswap (after CMP AX, [data + BX + 2])</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>JBE noswap (after CMP AX, [data + BX + 2])</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — For signed ascending order, no swap is needed when the left element AX is Less than or Equal to the right element ([data+BX+2]), so JLE (Jump if Less or Equal) skips the swap.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.3.3.</strong> If CX = 0 before executing the instruction LOOP next_item, how many times will the loop body execute on an 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>65,536 times (CX wraps from 0000h to FFFFh and counts down)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>256 times</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0 times (LOOP checks CX before decrementing)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>1 time</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — LOOP decrements CX first (0000h - 1 = FFFFh) and then tests CX != 0. Because FFFFh != 0, the loop runs 65,536 iterations unless guarded by JCXZ beforehand.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-3-4">
+<h2>3.4 Bit Shifting, Rotating &amp; Extended 32-Bit Operations (Ch. 4.1–4.4)</h2>
+<h3>Simple Idea</h3>
+<p>In base-10, shifting <code>25</code> left by 1 digit (<code>250</code>) multiplies by <code>10</code>, and shifting right divides by <code>10</code>. In base-2 (binary), shifting bits left by 1 multiplies by <strong><code>2</code></strong>, and shifting right divides by <strong><code>2</code></strong>!</p>
+<h3>All 8 Shift &amp; Rotate Instructions (Know Every Single One!)</h3>
+<table><thead><tr><th>Instruction</th><th>Full Name</th><th>What Enters the Empty End</th><th>What Goes into <code>CF</code></th><th>Primary Use</th></tr></thead><tbody>
+<tr><td><strong><code>SHL</code></strong> / <strong><code>SAL</code></strong></td><td>Shift Logical / Arithmetic Left</td><td><code>0</code> enters on right (LSB)</td><td>Old MSB (leftmost bit)</td><td>Multiply by <code>2<sup>k</sup></code> (both <code>SHL</code> and <code>SAL</code> are identical!).</td></tr>
+<tr><td><strong><code>SHR</code></strong></td><td>Shift Logical Right</td><td><strong><code>0</code></strong> enters on left (MSB)</td><td>Old LSB (rightmost bit)</td><td><strong>Unsigned</strong> division by <code>2<sup>k</sup></code>.</td></tr>
+<tr><td><strong><code>SAR</code></strong></td><td>Shift Arithmetic Right</td><td><strong>Copy of old Sign Bit (MSB)</strong> enters on left!</td><td>Old LSB (rightmost bit)</td><td><strong>Signed</strong> division by <code>2<sup>k</sup></code> (keeps negative numbers negative!).</td></tr>
+<tr><td><strong><code>ROL</code></strong></td><td>Rotate Left</td><td>Old MSB wraps around to LSB</td><td>Copy of old MSB</td><td>Circular left bit rotation.</td></tr>
+<tr><td><strong><code>ROR</code></strong></td><td>Rotate Right</td><td>Old LSB wraps around to MSB</td><td>Copy of old LSB</td><td>Circular right bit rotation.</td></tr>
+<tr><td><strong><code>RCL</code></strong></td><td>Rotate Left through Carry</td><td>Old <strong><code>CF</code></strong> enters LSB</td><td>Old MSB moves into <code>CF</code></td><td><strong>32-bit Extended Left Shift!</strong></td></tr>
+<tr><td><strong><code>RCR</code></strong></td><td>Rotate Right through Carry</td><td>Old <strong><code>CF</code></strong> enters MSB</td><td>Old LSB moves into <code>CF</code></td><td><strong>32-bit Extended Right Shift!</strong></td></tr>
+</tbody></table>
+<ul>
+<li><strong>Worked Example (<code>SHR</code> vs. <code>SAR</code>):</strong> Suppose 8-bit <code>AL = 1000_0100</code> (<code>0x84</code> = <code>-124</code> signed, or <code>132</code> unsigned):</li>
+<li><code>SHR al, 1</code> → <code>0100_0010</code> (<code>0x42</code> = <code>66</code> unsigned, <code>CF = 0</code>) — notice the negative sign was destroyed!</li>
+<li><code>SAR al, 1</code> → <code>1100_0010</code> (<code>0xC2</code> = <code>-62</code> signed, <code>CF = 0</code>) — sign bit <code>1</code> was preserved!</li>
+</ul>
+<h3>Extended 32-Bit Operations (Ch. 4.4 — Very Frequently Tested!)</h3>
+<p>Since 8088 registers are only 16-bit, how do we shift or add <strong>32-bit numbers</strong> stored as two words (<code>[num]</code> = Low 16 bits, <code>[num+2]</code> = High 16 bits)?</p>
+<ol>
+<li><strong>32-Bit Left Shift (Multiply 32-bit by 2):</strong></li>
+</ol>
+<p>   ```nasm</p>
+<p>   shl word [num], 1     ; shift low 16 bits left; bit 15 falls into CF!</p>
+<p>   rcl word [num+2], 1   ; rotate high 16 bits left, pulling CF into bit 16!</p>
+<p>   ```</p>
+<ol>
+<li><strong>32-Bit Right Shift (Unsigned Divide 32-bit by 2):</strong></li>
+</ol>
+<p>   ```nasm</p>
+<p>   shr word [num+2], 1   ; shift high 16 bits right; bit 16 falls into CF!</p>
+<p>   rcr word [num], 1     ; rotate low 16 bits right, pulling CF into bit 15!</p>
+<p>   ```</p>
+<ol>
+<li><strong>32-Bit Addition (<code>ADD</code> + <code>ADC</code>):</strong></li>
+</ol>
+<p>   ```nasm</p>
+<p>   mov ax, [a]           ; low 16 bits of A</p>
+<p>   add ax, [b]           ; add low 16 bits of B (sets CF if overflow past 16 bits)</p>
+<p>   mov [res], ax</p>
+<p>   mov ax, [a+2]         ; high 16 bits of A</p>
+<p>   adc ax, [b+2]         ; Add With Carry: AX = high(A) + high(B) + CF!</p>
+<p>   mov [res+2], ax</p>
+<p>   ```</p>
+<ol>
+<li><strong>32-Bit Subtraction (<code>SUB</code> + <code>SBB</code>):</strong> Same pattern: <code>sub</code> on low word, <code>sbb</code> (Subtract with Borrow: <code>dest - src - CF</code>) on high word!</li>
+</ol>
+<figure class="guide-diagram">
+<a href="/cs401-guide/bit-operations.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/bit-operations.svg" alt="8088 Bitwise Masking (AND clear, OR set, XOR toggle, TEST) and Shift/Rotate Hardware Bit-Flow (SHL, SHR, SAR, ROL, RCL with Carry Flag)." loading="lazy" decoding="async" /></a>
+<figcaption>8088 Bitwise Masking (AND clear, OR set, XOR toggle, TEST) and Shift/Rotate Hardware Bit-Flow (SHL, SHR, SAR, ROL, RCL with Carry Flag).</figcaption>
+</figure>
+<section class="mcq-box" data-box="15">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.4 (13 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.4.1.</strong> Suppose AL contains 5 decimal (00000101b). What value does AL hold after two left shifts (MOV CL, 2; SHL AL, CL)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>5</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>10</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>15</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>20</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Each Left Shift (SHL) inserts 0 at the Least Significant Bit (LSB) and multiplies by 2. Shifting 5 left twice computes 5 <em> 2 </em> 2 = 20 (00010100b).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.4.2.</strong> If we want to divide a SIGNED two's-complement integer in AX by 2, which shift instruction preserves the sign bit?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SHR AX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SHL AX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SAR AX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>ROR AX, 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Arithmetic Right Shift (SAR) replicates the original sign bit at the Most Significant Bit (MSB) on each shift, preserving negative signs, whereas Logical Right Shift (SHR) inserts 0 at the MSB.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.4.3.</strong> Given AL = 0xE8 (11101000b = -24 signed), what are AL and CF after executing SAR AL, 1?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0xF4 (-12), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0xF4 (-12), CF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0xD0 (-48), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x74 (+116), CF = 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — SAR shifts every bit right by 1, moves old bit 0 (0) into Carry Flag (CF = 0), and copies the old Most Significant Bit (MSB = 1) back into bit 7, yielding 11110100b = 0xF4 (-12).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.4.4.</strong> An 8-bit diagram shows [ 0 ] -&gt; [ 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 ] -&gt; [ CF ]. Which instruction does this bit-flow depict?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SHR (Logical Right Shift)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>RCR (Rotate Through Carry Right)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SAR (Arithmetic Right Shift)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>ROR (Rotate Right)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Shifting all bits right while feeding a 0 into the Most Significant Bit (MSB) and pushing the Least Significant Bit (LSB) into the Carry Flag (CF) is the exact hardware datapath of SHR.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.4.5.</strong> Given AL = 0x85 (10000101b) and CF = 0, what are AL and CF after executing RCL AL, 1?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0x0B (00001011b), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0x0A (00001010b), CF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0x42 (01000010b), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x0A (00001010b), CF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — RCL rotates 9 bits [CF, AL] left by 1: old bit 7 (1) enters Carry Flag (CF = 1), bits 6..0 shift left, and old CF (0) enters bit 0, giving AL = 00001010b (0x0A).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.4.6.</strong> Given AL = 0x85 (10000101b) and CF = 0, what are AL and CF after executing ROL AL, 1 (instead of RCL)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0x0B (00001011b), CF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0x42 (01000010b), CF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0x0B (00001011b), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x0A (00001010b), CF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — ROL rotates only the 8 bits of AL: old bit 7 (1) wraps directly into bit 0 AND is copied into Carry Flag (CF = 1), producing AL = 00001011b (0x0B).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.4.7.</strong> On the Intel 8088, how must you encode a shift of AX left by 4 bits?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Execute SHL AX, 4h using immediate mode</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>MOV CL, 4 followed by SHL AX, CL</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Write SHL AX, 4 directly</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Write MOV CH, 4 followed by SHL AX, CH</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — The Intel 8088 only accepts an immediate shift count of 1; any variable or multi-bit shift/rotate count must first be loaded into register CL (e.g., MOV CL, 4; SHL AX, CL).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.4.8.</strong> Which two shift instructions produce the exact same bit transformation and opcode behavior?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>ROL and RCL</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>ROR and RCR</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SHR and SAR</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>SHL and SAL</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Because left shifting simply appends 0 at the Least Significant Bit (LSB) for both unsigned (SHL) and signed (SAL) values, SHL and SAL are synonyms.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.4.9.</strong> Given AL = 0x13 (00010011b) and CF = 1, what are AL and CF after executing RCR AL, 1?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0x27 (00100111b), CF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0x09 (00001001b), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0x89 (10001001b), CF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x89 (10001001b), CF = 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — RCR shifts right through Carry Flag (CF): old CF (1) enters bit 7, bits 7..1 shift right into bits 6..0 (0001001b), and old bit 0 (1) moves to CF = 1, yielding 10001001b = 0x89.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.4.10.</strong> How many operands (explicit plus implied) does the Add with Carry (ADC) instruction use?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>3 operands (destination, source, and the implied Carry Flag CF)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>1 operand (destination only)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>4 operands (AX, DX, source, and CF)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>2 operands (destination and source only)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Add with Carry (ADC) takes two written operands plus the implied Carry Flag (CF) as a third operand: dst = dst + src + CF, allowing multi-precision addition across 32, 64, or more bits.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.4.11.</strong> To add a 32-bit value in BX:CX to a 32-bit value in DX:AX (high:low), which instruction pair is required?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>ADD DX, BX followed by ADC AX, CX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>ADD AX, CX followed by ADD DX, BX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>ADC AX, CX followed by ADD DX, BX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>ADD AX, CX followed by ADC DX, BX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — You must add the low 16-bit words first with ADD AX, CX to generate any carry into Carry Flag (CF), then propagate that carry into the high words with Add with Carry (ADC DX, BX).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.4.12.</strong> Which two-instruction sequence shifts a 32-bit integer stored in DX:AX (high word in DX, low word in AX) left by 1 bit?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SHL DX, 1 followed by SHL AX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>RCL AX, 1 followed by SHL DX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>SHL AX, 1 followed by RCL DX, 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>SHL AX, 1 followed by ROL DX, 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — SHL AX, 1 shifts bit 15 of the low word into Carry Flag (CF), and RCL DX, 1 immediately rotates that CF bit into bit 0 of the high word DX.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.4.13.</strong> Which instruction propagates a borrow into the upper word during a 32-bit subtraction (DX:AX minus BX:CX)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SUB AX, CX followed by SBB DX, BX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>SUB DX, BX followed by SBB AX, CX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>ADD AX, CX followed by SBB DX, BX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>SUB AX, CX followed by SUB DX, BX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Subtract with Borrow (SBB DX, BX) computes DX = DX - BX - CF, accurately carrying any borrow produced by SUB AX, CX into the high word.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-3-5">
+<h2>3.5 Belal Hashmi's Shift-and-Add Binary Multiplication Algorithm (Ch. 4.1 &amp; 4.3)</h2>
+<p>How do you multiply two numbers without <code>MUL</code> (just like paper-and-pencil binary multiplication)?</p>
+<ol>
+<li>Initialize <code>result = 0</code>, <code>count = 4</code> (for 4-bit) or <code>16</code> (for 16-bit).</li>
+<li>Shift the <strong>multiplier</strong> right by 1 (<code>shr bl, 1</code>) so its rightmost bit drops into <strong><code>CF</code></strong>.</li>
+<li>Check <code>CF</code>:</li>
+</ol>
+<ul>
+<li>If <code>CF == 1</code> (<code>jnc skip</code>), add the <strong>multiplicand</strong> into <code>result</code> (<code>add [result], al</code> — or <code>add</code>/<code>adc</code> for 32-bit!).</li>
+<li>If <code>CF == 0</code>, skip addition.</li>
+</ul>
+<ol>
+<li>Shift the <strong>multiplicand</strong> left by 1 (<code>shl al, 1</code> — or <code>shl</code>/<code>rcl</code> for 32-bit) to align with the next binary place value.</li>
+<li>Decrement <code>count</code> (<code>dec cl</code>, <code>jnz checkbit</code>) and repeat!</li>
+</ol>
+<section class="mcq-box" data-box="16">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.5 (10 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.5.1.</strong> In the shift-and-add multiplication algorithm (without MUL), when is the shifted multiplicand added to the accumulator?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Only when the Zero Flag (ZF = 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Whenever the bit shifted out of the multiplier (via SHR or RCR) sets the Carry Flag (CF = 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Only when the multiplier is negative</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>On every iteration regardless of the multiplier bit</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Each bit of the multiplier represents a power of 2. Testing the multiplier bit via right-shift into Carry Flag (CF) adds the shifted multiplicand only when CF = 1.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.5.2.</strong> When executing the 8-bit division instruction DIV BL, where MUST the implied 16-bit dividend be stored beforehand?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CL</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>BX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>DX:AX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — For an 8-bit divisor (DIV r/m8), the 8088 always divides the 16-bit dividend in AX, placing the 8-bit quotient in AL and the 8-bit remainder in AH.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.5.3.</strong> When a 32-bit unsigned number in DX:AX is divided by a 16-bit divisor (DIV BX), what are the width and register of the quotient and remainder?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>16-bit quotient in DX and 16-bit remainder in AX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>8-bit quotient in AL and 8-bit remainder in AH</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>32-bit quotient in DX:AX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>16-bit quotient in AX and 16-bit remainder in DX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — DIV r/m16 divides the 32-bit value in DX:AX by the 16-bit operand, returning the 16-bit quotient in AX and the 16-bit remainder in DX.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.5.4.</strong> Given AX = 0x004B (75 decimal) and BL = 0x08, what are AL and AH after executing DIV BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0x09 (quotient), AH = 0x00 (remainder)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0x08 (quotient), AH = 0x0B (remainder)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0x09 (quotient), AH = 0x03 (remainder)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x03 (quotient), AH = 0x09 (remainder)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — 75 divided by 8 equals 9 remainder 3. DIV BL stores the 8-bit quotient (09h) in AL and the 8-bit remainder (03h) in AH.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.5.5.</strong> Given AL = 0x20 and BL = 0x10, what value is stored in AX after executing MUL BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x0020</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x0200</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x0030</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x2010</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — MUL BL multiplies unsigned AL (20h = 32) by BL (10h = 16) to produce 512 decimal = 0x0200 in 16-bit register AX (with AH = 02h, AL = 00h).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.5.6.</strong> What happens when a 16-bit multiplication (MUL BX) produces a product larger than 65,535 (so DX is nonzero)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The 32-bit result sits in DX:AX, and both Carry Flag (CF) and Overflow Flag (OF) are set to 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The CPU triggers a Divide Overflow interrupt (INT 0)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>The upper 16 bits are discarded and CF is cleared</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Only the Sign Flag (SF) is set to 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — MUL r/m16 always writes the full 32-bit product into DX:AX. Whenever the upper half (DX for 16-bit, AH for 8-bit) is nonzero, MUL sets CF = 1 and OF = 1.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.5.7.</strong> When a large dividend in AX is divided by a very small byte divisor in BL so the quotient exceeds 255 (does not fit in AL), what occurs?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The extra quotient bits spill into DX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The assembler detects it at compile time</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>The CPU sets Carry Flag (CF) = 1 and continues silently</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>The processor automatically raises a Divide Overflow error (Interrupt 0)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — If the divisor is 0 or the quotient exceeds the 8-bit (AL) or 16-bit (AX) destination range, the 8088 automatically fires INT 0 (Divide Overflow).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.5.8.</strong> Before dividing an unsigned 16-bit number in AX by a 16-bit register BX using DIV BX, which preparation instruction is essential?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>MOV BX, DX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CWD (to sign-extend AX into DX)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>XOR DX, DX (to zero the upper 16 bits of the DX:AX dividend)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CLC (to clear Carry Flag)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Because DIV BX always divides the 32-bit pair DX:AX, leaving stale nonzero data in DX corrupts the dividend and frequently triggers Divide Overflow (INT 0).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.5.9.</strong> Which instruction converts a signed 16-bit integer in AX into a signed 32-bit dividend in DX:AX prior to IDIV BX?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CBW (Convert Byte to Word)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CWD (Convert Word to Doubleword)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>XOR DX, DX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>NEG DX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — CWD replicates bit 15 (the sign bit) of AX across all 16 bits of DX so negative dividends remain properly sign-extended before signed IDIV.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.5.10.</strong> Given AX = 0xFFFE (-2 signed) and BL = 0x03 (+3 signed), what 16-bit signed product is placed in AX by IMUL BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0xFFF4 (-12)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x02FA (+762)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x0006 (+6)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0xFFFA (-6)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — IMUL performs signed two's-complement multiplication: (-2) * (+3) = -6, which in 16-bit two's complement is 0xFFFA.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-3-6">
+<h2>3.6 Bitwise Logic &amp; The 4 Masking Operations (Ch. 4.5–4.6)</h2>
+<table><thead><tr><th>Goal</th><th>Instruction</th><th>How the Mask Works</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Selective Bit Clearing (Force to <code>0</code>)</strong></td><td><strong><code>AND</code></strong></td><td>Put <code>0</code> where you want to clear, <code>1</code> where you want to keep.</td><td><code>and al, 0x0F</code> clears upper 4 bits, keeps lower 4 bits.</td></tr>
+<tr><td><strong>Selective Bit Setting (Force to <code>1</code>)</strong></td><td><strong><code>OR</code></strong></td><td>Put <code>1</code> where you want to set, <code>0</code> where you want to keep.</td><td><code>or al, 0x80</code> sets Bit 7 (blink bit) to <code>1</code>.</td></tr>
+<tr><td><strong>Selective Bit Toggling (Flip <code>0↔1</code>)</strong></td><td><strong><code>XOR</code></strong></td><td>Put <code>1</code> where you want to flip, <code>0</code> where you want to keep.</td><td><code>xor al, 0x20</code> toggles uppercase ↔ lowercase in ASCII! Also <code>xor ax, ax</code> clears <code>AX</code> to <code>0</code>.</td></tr>
+<tr><td><strong>Selective Bit Testing (Check without changing)</strong></td><td><strong><code>TEST</code></strong></td><td>Performs <code>AND</code> and updates <code>ZF</code>/<code>SF</code>/<code>PF</code> <strong>without</strong> modifying destination.</td><td><code>test al, 1</code> followed by <code>jz even</code> checks if <code>AL</code> is even!</td></tr>
+<tr><td><strong>1's Complement (Invert all bits)</strong></td><td><strong><code>NOT</code></strong></td><td>Flips every <code>0</code> to <code>1</code> and <code>1</code> to <code>0</code> (does <strong>NOT</strong> affect flags!).</td><td><code>not ax</code></td></tr>
+</tbody></table>
+<section class="mcq-box" data-box="17">
+<div class="mcq-head"><h3>Practice MCQs — Step 3.6 (7 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.6.1.</strong> Which single instruction clears bits 0 through 3 of register AL to zero while leaving bits 4 through 7 unchanged?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AND AL, 0xF0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>OR AL, 0x0F</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>XOR AL, 0x0F</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>TEST AL, 0xF0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Bitwise AND with 0 forces target bits to 0, while AND with 1 preserves original bits. Mask 0xF0 (11110000b) preserves the upper nibble and clears the lower nibble.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 3.6.2.</strong> Which bitwise instruction sets bits 6 and 7 of BL to 1 without altering bits 0 through 5?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>XOR BL, 0xC0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>NOT BL</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AND BL, 0xC0</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>OR BL, 0xC0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Bitwise OR with 1 forces target bits to 1 while OR with 0 leaves existing bits unchanged. Mask 0xC0 (11000000b) sets bits 7 and 6.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 3.6.3.</strong> Which instruction toggles (flips) bit 5 of AL (turning 0 into 1 and 1 into 0) while keeping all other bits untouched?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>TEST AL, 0x20</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>OR AL, 0x20</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>XOR AL, 0x20</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AND AL, 0xDF</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Bitwise XOR with 1 inverts the target bit and XOR with 0 preserves all other bits. Bit 5 corresponds to 2^5 = 32 = 0x20.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.6.4.</strong> How does TEST AL, 0x01 differ from AND AL, 0x01?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>TEST sets AL to 0x01 if bit 0 is set, whereas AND leaves AL unchanged</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>TEST updates ZF, SF, and PF without modifying AL, whereas AND overwrites AL with the masked result</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>TEST affects only CF while AND affects only ZF</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>TEST operates only on 16-bit registers</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — TEST performs a non-destructive bitwise AND solely to update Status Flags (clearing CF and OF and setting ZF=1 if the tested bits are all zero), leaving AL intact.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.6.5.</strong> Why do assembly programmers prefer XOR AX, AX over MOV AX, 0 when zeroing a register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>XOR AX, AX uses fewer bytes (2 vs 3 bytes) and also clears Carry Flag (CF) and Overflow Flag (OF) and sets ZF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>XOR AX, AX preserves all Status Flags whereas MOV AX, 0 clears them</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>XOR AX, AX clears both AX and DX simultaneously</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>MOV AX, 0 is illegal in Netwide Assembler (NASM)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — XOR AX, AX encodes in 2 bytes instead of 3 for MOV AX, 0, executes faster, sets Zero Flag (ZF) = 1, and clears Carry Flag (CF) = 0 and Overflow Flag (OF) = 0.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 3.6.6.</strong> What ASCII conversion is performed by executing OR AL, 0x20 on an uppercase letter 'A'..'Z' (0x41..0x5A)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>It converts the uppercase letter to lowercase ('a'..'z', 0x61..0x7A) by setting bit 5</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>It converts the lowercase letter to uppercase by clearing bit 5</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>It converts an ASCII digit to its binary integer value</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>It flips the parity bit of the character</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — In American Standard Code for Information Interchange (ASCII), uppercase and lowercase letters differ solely at bit 5 (0x20). Setting bit 5 via OR AL, 0x20 converts 'A' (0x41) to 'a' (0x61).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 3.6.7.</strong> What does executing NOT AX followed by ADD AX, 1 compute?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The unsigned division of AX by 2</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The exact two's-complement arithmetic negation (-AX) equivalent to NEG AX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>The one's complement minus 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Zeroing AX while clearing CF</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — NOT AX flips all 16 bits (one's complement) and ADD AX, 1 adds 1, producing the exact two's-complement negative of AX.</div>
+</div>
+</section>
+<div class="cheat">
+<h3>Phase 3 Cheat Sheet</h3>
+<p style="margin:5px 0;">&bull; <strong>Unsigned Jumps:</strong> Above/Below (<code>JA, JAE, JB, JBE</code>). <strong>Signed Jumps:</strong> Greater/Less (<code>JG, JGE, JL, JLE</code>).</p>
+<p style="margin:5px 0;">&bull; <strong>All Conditional Jumps</strong> are <strong>Short</strong> (<code>-128..+127</code>). <strong>Far Jump</strong> reloads both <code>CS</code> and <code>IP</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>32-Bit Extensions:</strong> Shift Left = <code>SHL</code> low + <code>RCL</code> high; Shift Right = <code>SHR</code> high + <code>RCR</code> low; Add = <code>ADD</code> + <code>ADC</code>; Sub = <code>SUB</code> + <code>SBB</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>4 Masks:</strong> <code>AND</code> = Clear, <code>OR</code> = Set, <code>XOR</code> = Toggle/Invert, <code>TEST</code> = Check non-destructively.</p>
+</div>
+</section>

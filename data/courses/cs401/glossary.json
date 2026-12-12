@@ -362,5 +362,19 @@
     "definition": "Modem ring-detection signal assigned to pin 9 on a 9-pin DB-9 serial connector.",
     "phase": 5,
     "termScope": "final"
+  },
+  {
+    "term": "Code Segment",
+    "abbr": "CS",
+    "definition": "Segment register used to fetch instructions.",
+    "phase": 1,
+    "termScope": "all"
+  },
+  {
+    "term": "Jump",
+    "abbr": "JMP",
+    "definition": "Instruction that transfers control to its target unconditionally.",
+    "phase": 2,
+    "termScope": "midterm"
   }
 ]

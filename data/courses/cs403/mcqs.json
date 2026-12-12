@@ -295,15 +295,15 @@
     "topic": "Cardinality Ratios",
     "topicOrder": 18,
     "questionType": "conceptual",
-    "q": "What does Maximum Cardinality `(0, N)` placed next to an Entity in `(min, max)` ER notation indicate?",
+    "q": "In an Entity-Relationship (ER) model, what does the pair (0, N) mean when counting how many partners one entity instance may have?",
     "o": [
-      "Mandatory participation of at least 1 row",
-      "Optional participation (min = 0) and up to Many relationships (max = N)",
-      "Maximum zero rows permitted",
-      "Exact one-to-one mapping"
+      "At least one partner is required, with no fixed maximum",
+      "No partner is required, and many partners are allowed",
+      "No partners are allowed",
+      "Exactly one partner is required"
     ],
     "a": 1,
-    "e": "Minimum 0 signals optional participation while Maximum N permits linking with multiple partner tuples."
+    "e": "The first number is the minimum and the second is the maximum. Zero makes participation optional, and N permits many partners."
   },
   {
     "id": "cs403-p1-q19",

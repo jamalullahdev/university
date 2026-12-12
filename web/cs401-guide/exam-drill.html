@@ -1,0 +1,127 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">PHASE 5 — Final Exam Drill (20 Worked Subjectives + 35 Rapid-Fire One-Liners)</h1>
+</header>
+<section class="guide-topic" id="topic-1">
+<h2>Part A: 20 High-Frequency Subjective &amp; Numerical Solutions</h2>
+<ol>
+<li><strong>Why is the Control Bus bidirectional even though Memory is a passive/dumb device?</strong></li>
+</ol>
+<p>   The CPU sends commands (Read/Write) to Memory/peripherals, <em>and</em> peripherals must be able to send status/error/synchronization signals back to the CPU (e.g., <code>READY</code>, wait states, or hardware <code>INTR</code> interrupts when a device needs attention).</p>
+<ol>
+<li><strong>Calculate the Physical Address for <code>DS = 0x3F20</code>, <code>BX = 0x1A50</code>.</strong></li>
+</ol>
+<p>   <code>0x3F200 + 0x1A50 = 0x40C50</code>.</p>
+<ol>
+<li><strong>Give two different <code>Segment:Offset</code> logical pairs for physical address <code>0x12340</code>.</strong></li>
+</ol>
+<p>   <code>0x1234:0x0000</code> (<code>0x12340 + 0</code>) and <code>0x1230:0x0040</code> (<code>0x12300 + 0x40</code>).</p>
+<ol>
+<li><strong>Trace Segment Wraparound: <code>DS = 0x1000</code>, <code>BX = 0xFF80</code>, instruction <code>mov ax, [bx + 0x0100]</code>. Find the physical address.</strong></li>
+</ol>
+<p>   Offset = <code>0xFF80 + 0x0100 = 0x10080</code> → 16-bit wrap drops carry → Offset = <code>0x0080</code>. Physical Address = <code>0x10000 + 0x0080 = 0x10080</code>.</p>
+<ol>
+<li><strong>Trace Physical Wraparound: <code>DS = 0xFFFF</code>, <code>SI = 0x0050</code>. Find the physical address on 8088.</strong></li>
+</ol>
+<p>   <code>0xFFFF0 + 0x0050 = 0x100040</code> → 20-bit bus drops bit 20 → <strong><code>0x00040</code></strong>.</p>
+<ol>
+<li><strong>Why are <code>mov [a], [b]</code>, <code>mov ds, 0xB800</code>, and <code>mov [bx], 5</code> illegal?</strong></li>
+</ol>
+<p>   (a) 8088 cannot access two memory locations in one instruction; (b) immediate-to-segment move is not supported in hardware; (c) size ambiguity (<code>byte</code> vs <code>word</code> must be specified).</p>
+<ol>
+<li><strong>Which registers are locked to segments and which can be overridden?</strong></li>
+</ol>
+<p>   <code>CS:IP</code> and <code>SS:SP</code> are hardware-locked. <code>BX, SI, DI</code> default to <code>DS</code> and <code>BP</code> defaults to <code>SS</code>, and can be overridden for one instruction using a segment override prefix like <code>[es:bx]</code>.</p>
+<ol>
+<li><strong>Explain Relative Addressing in jumps and why it is advantageous.</strong></li>
+</ol>
+<p>   Instead of encoding a fixed destination address, the jump opcode stores a signed displacement added to <code>IP</code>. This makes the machine code <strong>position-independent</strong> (relocatable anywhere in memory).</p>
+<ol>
+<li><strong>Why must a Far Jump provide both Segment and Offset?</strong></li>
+</ol>
+<p>   Because it transfers control outside the current 64 KB Code Segment, requiring the CPU to load <strong>both <code>CS</code> and <code>IP</code></strong>.</p>
+<ol>
+<li><strong>What is the difference between <code>SHR</code> and <code>SAR</code>? Trace both on <code>AL = 0x86</code> (<code>1000_0110</code>).</strong></li>
+</ol>
+<p>    <code>SHR</code> shifts right and inserts <code>0</code> at MSB (unsigned ÷ 2) → <code>0100_0011</code> (<code>0x43</code>, <code>CF=0</code>). <code>SAR</code> preserves the original sign bit <code>1</code> (signed ÷ 2) → <code>1100_0011</code> (<code>0xC3</code>, <code>CF=0</code>).</p>
+<ol>
+<li><strong>Write 2 instructions to shift a 32-bit number at <code>[val]</code> (low) and <code>[val+2]</code> (high) left by 1 bit.</strong></li>
+</ol>
+<p>    <code>shl word [val], 1</code> followed by <code>rcl word [val+2], 1</code>.</p>
+<ol>
+<li><strong>Write masking instructions to: (a) clear lower 4 bits of <code>AL</code>, (b) set bit 7 of <code>AL</code>, (c) flip bit 5 of <code>AL</code>, (d) test bit 0 of <code>AL</code> without modifying <code>AL</code>.</strong></li>
+</ol>
+<p>    (a) <code>and al, 0xF0</code> · (b) <code>or al, 0x80</code> · (c) <code>xor al, 0x20</code> · (d) <code>test al, 0x01</code>.</p>
+<ol>
+<li><strong>Explain the exact behavior of a decrementing stack on <code>PUSH AX</code> when <code>SP = 0x0100</code>.</strong></li>
+</ol>
+<p>    First <code>SP</code> decrements by 2 (<code>SP = 0x00FE</code>), then <code>AL</code> is written at <code>SS:0x00FE</code> and <code>AH</code> at <code>SS:0x00FF</code> (Little Endian).</p>
+<ol>
+<li><strong>Draw the Stack Frame after pushing 2 word arguments, calling a near subroutine, executing <code>push bp</code>, <code>mov bp, sp</code>, and <code>sub sp, 2</code>.</strong></li>
+</ol>
+<p>    <code>[bp+6]</code> = Arg1, <code>[bp+4]</code> = Arg2, <code>[bp+2]</code> = Return <code>IP</code>, <code>[bp+0]</code> = Saved <code>BP</code>, <code>[bp-2]</code> = Local Variable.</p>
+<ol>
+<li><strong>Compare Caller-Cleared vs. Callee-Cleared stack (<code>RET n</code>).</strong></li>
+</ol>
+<p>    Callee-Cleared uses <code>ret n</code> (adds <code>n</code> to <code>SP</code> after popping <code>IP</code>), keeping cleanup inside the subroutine once; Caller-Cleared uses <code>add sp, n</code> after <code>call</code>, which is necessary for variable-argument functions.</p>
+<ol>
+<li><strong>Calculate the video memory offset for Row <code>12</code>, Column <code>40</code>.</strong></li>
+</ol>
+<p>    <code>2 × (12 × 80 + 40) = 2 × (960 + 40) = 2 × 1000 = 2000</code> (<code>0x07D0</code>).</p>
+<ol>
+<li><strong>Construct the 8-bit Attribute Byte for Blinking, Blue Background (<code>001</code>), Bright White Foreground (<code>1111</code>).</strong></li>
+</ol>
+<p>    Bit 7 (<code>1</code>) | Bits 6–4 (<code>001</code>) | Bit 3 (<code>1</code>) | Bits 2–0 (<code>111</code>) = <code>1001_1111</code> = <strong><code>0x9F</code></strong>.</p>
+<ol>
+<li><strong>Why does <code>printnum</code> push remainders onto the stack before printing?</strong></li>
+</ol>
+<p>    Repeated division by <code>10</code> yields digits in reverse order (least significant digit first); pushing them onto the LIFO stack reverses them back to normal left-to-right order when popped, and adding <code>0x30</code> converts each to ASCII.</p>
+<ol>
+<li><strong>What does <code>les di, [bp+4]</code> load, and in what order must the caller push Segment and Offset?</strong></li>
+</ol>
+<p>    It loads the 16-bit word at <code>[bp+4]</code> into <code>DI</code> (Offset) and <code>[bp+6]</code> into <code>ES</code> (Segment). The caller must push <strong>Segment first</strong> (higher address) and <strong>Offset second</strong> (lower address).</p>
+<ol>
+<li><strong>Why must Screen Scroll Down use <code>STD</code> (backward copy) instead of <code>CLD</code>?</strong></li>
+</ol>
+<p>    Because the destination rows overlap <em>above</em> the source rows (<code>DI &gt; SI</code>). Copying forward with <code>CLD</code> overwrites source lines before they are read; starting from the bottom with <code>STD</code> copies safely without corruption.</p>
+
+</section>
+<section class="guide-topic" id="topic-2">
+<h2>Part B: 35 Rapid-Fire Exam-Morning One-Liners (Final 5-Minute Check)</h2>
+<ol>
+<li>Intel 8088 Address Bus width: <strong><code>20 bits</code> (<code>1 MB</code>)</strong>.</li>
+<li>Intel 8088 external Data Bus width: <strong><code>8 bits</code></strong> (<code>8086</code> is <code>16 bits</code>).</li>
+<li>Control Bus direction: <strong>Bidirectional</strong>.</li>
+<li>Little Endian stores <strong><code>0xABCD</code></strong> at <code>0x0100</code> as: <strong><code>CD</code> at <code>0x0100</code>, <code>AB</code> at <code>0x0101</code></strong>.</li>
+<li>Total registers inside 8088: <strong><code>14</code></strong> (all 16-bit).</li>
+<li>General-purpose register allowed as memory pointer <code>[...]</code>: <strong><code>BX</code> only</strong>.</li>
+<li>Register locked to <code>CS</code>: <strong><code>IP</code></strong>; Register locked to <code>SS</code>: <strong><code>SP</code></strong>.</li>
+<li>Default segment for <code>BP</code>: <strong><code>SS</code></strong>.</li>
+<li>Flag controlling Single-Step debugging: <strong><code>TF</code> (Trap Flag)</strong>.</li>
+<li>Flag enabling/disabling maskable hardware interrupts: <strong><code>IF</code> (Interrupt Flag)</strong>.</li>
+<li>Flag checking even number of <code>1</code>s in <strong>low byte only</strong>: <strong><code>PF</code> (Parity Flag)</strong>.</li>
+<li>Flag used for BCD lower-nibble carry: <strong><code>AF</code> (Auxiliary Carry Flag)</strong>.</li>
+<li>Size of one memory <strong>Paragraph</strong> (segment boundary): <strong><code>16 bytes</code></strong>.</li>
+<li>Maximum size of one 8088 segment: <strong><code>64 KB</code> (<code>65,536 bytes</code>)</strong>.</li>
+<li><code>[org 0x0100]</code> leaves room for the 256-byte: <strong>PSP (Program Segment Prefix)</strong>.</li>
+<li>DOS terminate service interrupt: <strong><code>mov ax, 0x4c00</code> + <code>int 0x21</code></strong>.</li>
+<li>Instructions that do <strong>NOT</strong> affect <code>CF</code>: <strong><code>INC</code> and <code>DEC</code></strong>.</li>
+<li>Instruction that does <strong>NOT</strong> affect any flags: <strong><code>MOV</code> and <code>NOT</code></strong>.</li>
+<li>Fastest instruction to zero <code>AX</code>: <strong><code>xor ax, ax</code></strong>.</li>
+<li>All conditional jumps in 8088 are: <strong>Short Jumps (<code>-128..+127</code> bytes)</strong>.</li>
+<li>Jump testing <code>CX = 0</code> directly without flags: <strong><code>JCXZ</code></strong>.</li>
+<li>Unsigned greater-than jump: <strong><code>JA</code> (<code>CF=0</code> and <code>ZF=0</code>)</strong>.</li>
+<li>Signed less-than jump: <strong><code>JL</code> (<code>SF != OF</code>)</strong>.</li>
+<li>Instruction dividing signed integer by 2 preserving sign: <strong><code>SAR</code></strong>.</li>
+<li>Instruction shifting upper 16 bits in a 32-bit left shift: <strong><code>RCL</code></strong>.</li>
+<li>Instruction clearing specific bits selectively: <strong><code>AND</code></strong>.</li>
+<li>Instruction setting specific bits selectively: <strong><code>OR</code></strong>.</li>
+<li>Instruction inverting/toggling specific bits selectively: <strong><code>XOR</code></strong>.</li>
+<li>Instruction testing bits without modifying operand: <strong><code>TEST</code></strong>.</li>
+<li>Bytes moved by <code>PUSH</code>/<code>POP</code> on 8088: <strong><code>2 bytes</code> (1 word)</strong>.</li>
+<li>Local variable offset after <code>push bp; mov bp, sp; sub sp, 2</code>: <strong><code>[bp - 2]</code></strong>.</li>
+<li>Color text-mode Video Memory base segment: <strong><code>0xB800</code></strong> (<code>4,000 bytes</code> total).</li>
+<li>ASCII difference between uppercase <code>'A'</code> (<code>0x41</code>) and lowercase <code>'a'</code> (<code>0x61</code>): <strong><code>0x20</code> (<code>32</code>)</strong>.</li>
+<li>Instruction scanning <code>ES:DI</code> for a matching byte in <code>AL</code>: <strong><code>SCASB</code></strong>.</li>
+<li>Size of Interrupt Vector Table (IVT) at <code>0x0000:0x0000</code>: <strong><code>1,024 bytes</code> (<code>256 × 4</code>)</strong>.</li>
+</ol>
+</section>

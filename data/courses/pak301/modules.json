@@ -91,6 +91,83 @@
           "examFocus": {
             "testedRule": "Examiners frequently ask you to trace the 4-stage ideological evolution (Historical base -> Iqbal philosophy -> Jinnah politics -> 1949 Objectives Resolution) and quote Iqbal 1930 or Jinnah 1940 statements.",
             "commonMistake": "Students often confuse the dates when Quaid-e-Azam joined the Indian National Congress (1906), joined the All-India Muslim League (1913), and resigned from Congress (1920)."
+          },
+          "learningGuide": {
+            "topicId": "trace-pakistan-ideology",
+            "title": "Distinguish four stages in the ideology of Pakistan",
+            "aliases": [
+              "ideology of Pakistan",
+              "Two-Nation Theory",
+              "Allama Iqbal",
+              "Quaid-e-Azam",
+              "Jinnah",
+              "Objectives Resolution",
+              "Constituent Assembly"
+            ],
+            "source": {
+              "title": "Virtual University PAK301 Pakistan Studies handout",
+              "fileName": "PAK301_vu_updated_1PGh2JeM.pdf",
+              "sections": [
+                "Lecture 1: Ideology of Pakistan",
+                "Evolution of the Two-Nation Theory"
+              ],
+              "pdfPages": [
+                1
+              ],
+              "printedPages": [
+                1
+              ]
+            },
+            "beginner": {
+              "summary": "The handout presents the ideology of Pakistan as developing over time. It assigns a different role to historical experience, Allama Iqbal, Quaid-e-Azam Muhammad Ali Jinnah, and the Constituent Assembly.",
+              "steps": [
+                "Start with the community's historical experience as the background for its political ideas.",
+                "Connect Iqbal to philosophical articulation and Jinnah to political leadership.",
+                "Place the Objectives Resolution after independence, with the Constituent Assembly in March 1949."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "The handout uses ideology to mean a shared set of beliefs and principles that can guide collective action. Its account of Pakistan's ideology begins with the experience of South Asian Muslims and their understanding of a distinct collective identity.",
+                "The handout assigns the philosophical explanation to Allama Iqbal. It assigns the work of turning the political demand into reality to Quaid-e-Azam Muhammad Ali Jinnah. The account identifies common Islamic faith as the basis for Muslim nationhood in this historical argument.",
+                "The Constituent Assembly's March 1949 Objectives Resolution belongs to the later constitutional stage. In an exam answer, separate it from the earlier political movement. The handout invokes the resolution to explain how the new state expressed its guiding principles after independence."
+              ],
+              "example": {
+                "prompt": "Two draft answers say that Iqbal and Jinnah performed the same role and that the Objectives Resolution first created the political demand. Rewrite their account using the handout's sequence.",
+                "steps": [
+                  "Begin with the historical experience that formed the background of South Asian Muslim political identity.",
+                  "Assign philosophical articulation to Iqbal and political leadership to Jinnah.",
+                  "Place the Constituent Assembly and the Objectives Resolution in March 1949 as the constitutional stage after independence."
+                ],
+                "answer": "Historical experience laid the foundation. Iqbal gave it a philosophical explanation, Jinnah turned the demand into a political reality, and the Constituent Assembly set out guiding constitutional principles in the March 1949 Objectives Resolution."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Use four roles: historical foundation, philosophical articulation, political action, constitutional statement.",
+                "In the handout's account, Iqbal explains the idea and Jinnah advances the political demand.",
+                "Connect the Objectives Resolution to the Constituent Assembly in March 1949."
+              ]
+            },
+            "practice": {
+              "prompt": "A short-answer question asks for the difference between philosophical articulation and constitutional statement in this topic. Name the actor or institution for each and explain the contrast in one sentence.",
+              "hint": "One contribution describes the idea. The other states principles for the new state's constitutional development.",
+              "steps": [
+                "Name Allama Iqbal for philosophical articulation.",
+                "Name the Constituent Assembly and its March 1949 Objectives Resolution for the constitutional statement.",
+                "Explain the different functions of clarifying an idea and setting out constitutional principles after independence."
+              ],
+              "answer": "Iqbal articulated the idea philosophically. The Constituent Assembly set out principles for constitutional development in the March 1949 Objectives Resolution."
+            },
+            "practiceQuestionIds": [
+              "PAK301-P1-Q01",
+              "PAK301-P1-Q02"
+            ],
+            "diagram": {
+              "alt": "Four cards show historical experience as the foundation, Iqbal as philosophical articulation, Jinnah as political action, and the Constituent Assembly's March 1949 Objectives Resolution as a constitutional statement.",
+              "caption": "The handout distinguishes the historical, philosophical, political, and constitutional contributions.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 272\" role=\"img\" aria-labelledby=\"title desc\" font-family=\"system-ui, sans-serif\"><title id=\"title\">Four roles in the handout's account</title><desc id=\"desc\">Four cards show historical experience as the foundation, Iqbal as philosophical articulation, Jinnah as political action, and the Constituent Assembly's March 1949 Objectives Resolution as a constitutional statement.</desc><rect width=\"600\" height=\"272\" rx=\"12\" fill=\"#fff\"/><text x=\"16\" y=\"31\" font-size=\"22\" font-weight=\"700\" fill=\"#183047\">Four roles in the handout's account</text><rect x=\"16\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">Historical experience</text><text x=\"30\" y=\"103\" font-size=\"14\" fill=\"#29445c\">South Asian Muslim experience</text><text x=\"30\" y=\"124\" font-size=\"14\" fill=\"#29445c\">provides the background.</text><rect x=\"306\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">Allama Iqbal</text><text x=\"320\" y=\"103\" font-size=\"14\" fill=\"#29445c\">Philosophical articulation</text><text x=\"320\" y=\"124\" font-size=\"14\" fill=\"#29445c\">gives the idea an explanation.</text><rect x=\"16\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">Muhammad Ali Jinnah</text><text x=\"30\" y=\"207\" font-size=\"14\" fill=\"#29445c\">Political leadership</text><text x=\"30\" y=\"228\" font-size=\"14\" fill=\"#29445c\">advances the demand.</text><rect x=\"306\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">Constituent Assembly</text><text x=\"320\" y=\"207\" font-size=\"14\" fill=\"#29445c\">March 1949 Objectives Resolution</text><text x=\"320\" y=\"228\" font-size=\"14\" fill=\"#29445c\">states constitutional principles.</text></svg>"
+            }
           }
         },
         {

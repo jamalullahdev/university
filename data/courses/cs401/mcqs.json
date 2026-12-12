@@ -82,7 +82,7 @@
       "Stack Pointer (SP)"
     ],
     "a": 0,
-    "e": "The Instruction Pointer (IP) pairs with the Code Segment (CS) as CS:IP to address the next instruction byte. Software cannot target IP with MOV; only jumps, calls, returns, and interrupts modify it."
+    "e": "The Instruction Pointer (IP) pairs with the Code Segment (CS) as CS:IP. It advances as instructions are executed and changes when control transfers."
   },
   {
     "id": "cs401-p1-06",
@@ -510,6 +510,40 @@
     "e": "As taught in CS401, the iAPX88 supports 7 memory-access combinations formed from Direct [disp], Base [BX/BP], Index [SI/DI], and their legal combinations with/without displacement."
   },
   {
+    "id": "cs401-p1-paper-31",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Assembler, Registers & Memory Representation",
+    "topicOrder": 31,
+    "questionType": "conceptual",
+    "q": "What does an assembler produce from an assembly-language source file?",
+    "o": [
+      "A corrected copy of the source",
+      "Machine instructions and data encoded as bytes",
+      "The output the program will print",
+      "A list of active register values"
+    ],
+    "a": 1,
+    "e": "An assembler encodes mnemonics and data directives into bytes. Those bytes include the instructions the processor can execute."
+  },
+  {
+    "id": "cs401-p1-paper-32",
+    "term": "midterm",
+    "phase": 1,
+    "topic": "Assembler, Registers & Memory Representation",
+    "topicOrder": 32,
+    "questionType": "conceptual",
+    "q": "When an 8088 stores a word in memory, which part goes in the lower-addressed byte?",
+    "o": [
+      "The high byte",
+      "The sign-extended byte",
+      "The low byte",
+      "The byte with the larger value"
+    ],
+    "a": 2,
+    "e": "The 8088 uses little-endian storage. The least significant byte of a word goes at the lower address and the most significant byte goes at the next address."
+  },
+  {
     "id": "cs401-p2-01",
     "term": "midterm",
     "phase": 2,
@@ -873,15 +907,15 @@
     "topic": "CMP, Signed vs Unsigned Jumps, Relative Addressing & Sorting",
     "topicOrder": 22,
     "questionType": "conceptual",
-    "q": "How is a Far jump encoded differently from Short and Near jumps in 8088 machine code?",
+    "q": "What does a direct far jump encode in 8088 machine code?",
     "o": [
       "A Far jump encodes a 32-bit relative displacement added to IP only",
-      "A Far jump is NOT position-relative; it encodes an absolute 16-bit Segment and 16-bit Offset written into CS:IP",
+      "A 16-bit destination offset and a 16-bit destination segment",
       "A Far jump uses an 8-bit signed offset relative to DS",
       "A Far jump pushes IP onto the stack before jumping"
     ],
     "a": 1,
-    "e": "Short and Near jumps add a signed relative displacement to the Instruction Pointer (IP) inside the current Code Segment (CS), whereas a Far jump loads absolute new values into both CS and IP."
+    "e": "A direct far jump holds the new 16-bit offset and 16-bit segment. Direct short and near jumps instead use a signed displacement from the offset of the next instruction. The 8088 also supports indirect jumps."
   },
   {
     "id": "cs401-p2-23",
@@ -1128,7 +1162,7 @@
     "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
     "topicOrder": 7,
     "questionType": "conceptual",
-    "q": "If we want to divide a SIGNED two's-complement integer in AX by 2, which shift instruction preserves the sign bit?",
+    "q": "Which instruction shifts the signed value in AX right by one bit while preserving its sign bit?",
     "o": [
       "SHR AX, 1",
       "SHL AX, 1",
@@ -1136,7 +1170,7 @@
       "ROR AX, 1"
     ],
     "a": 2,
-    "e": "Arithmetic Right Shift (SAR) replicates the original sign bit at the Most Significant Bit (MSB) on each shift, preserving negative signs, whereas Logical Right Shift (SHR) inserts 0 at the MSB."
+    "e": "Arithmetic Right Shift (SAR) copies the original sign bit into the high bit on every shift. Logical Right Shift (SHR) inserts zero. For negative odd integers, SAR rounds the halved value down."
   },
   {
     "id": "cs401-p3-08",
@@ -1530,6 +1564,78 @@
     "e": "IMUL performs signed two's-complement multiplication: (-2) * (+3) = -6, which in 16-bit two's complement is 0xFFFA."
   },
   {
+    "id": "cs401-p3-paper-31",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic & Multiword Arithmetic",
+    "topicOrder": 31,
+    "questionType": "conceptual",
+    "q": "Which instruction combines a register with a mask to set selected bits and leave all other bits as they were?",
+    "o": [
+      "AND",
+      "XOR",
+      "TEST",
+      "OR"
+    ],
+    "a": 3,
+    "e": "An OR mask contains ones in the positions to set. A mask bit of zero leaves the matching register bit unchanged."
+  },
+  {
+    "id": "cs401-p3-paper-32",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic & Multiword Arithmetic",
+    "topicOrder": 32,
+    "questionType": "conceptual",
+    "q": "When adding two multiword integers, why does the higher-word addition use ADC?",
+    "o": [
+      "The addition must include the carry from the low word",
+      "The higher word is automatically sign-extended",
+      "The addition must ignore the carry from the low word",
+      "The higher-word result must go into the flags register"
+    ],
+    "a": 0,
+    "e": "Add with Carry (ADC) adds the source, destination and current Carry Flag. It includes the carry produced by the low-word addition."
+  },
+  {
+    "id": "cs401-p3-web-33",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 33,
+    "questionType": "conceptual",
+    "q": "For selective bit testing, why use TEST with a mask instead of AND when the value must be preserved?",
+    "o": [
+      "TEST changes only the flags and leaves the value unchanged",
+      "TEST always sets every bit selected by the mask",
+      "TEST copies the selected bits into another register",
+      "TEST skips the instruction when no bits match"
+    ],
+    "a": 0,
+    "e": "TEST performs a bitwise AND for the purpose of setting flags, especially the Zero Flag, but it does not store the result in the destination. AND would overwrite the destination.",
+    "sourceType": "practice based on Fall 2026 student recall and VU handout",
+    "sourceUrl": "https://vusolvedpaper.com/virtual-university-midterm-papers-2026/"
+  },
+  {
+    "id": "cs401-p3-web-34",
+    "term": "midterm",
+    "phase": 3,
+    "topic": "Bitwise Logic (AND, OR, XOR, TEST) & Shift/Rotate Instructions",
+    "topicOrder": 34,
+    "questionType": "conceptual",
+    "q": "If TEST AL, 04h leaves the Zero Flag clear, what does that tell you about bit 2 of AL?",
+    "o": [
+      "Bit 2 is clear",
+      "Bit 2 is set",
+      "All bits of AL are clear",
+      "AL was overwritten with 04h"
+    ],
+    "a": 1,
+    "e": "The mask 04h selects bit 2. TEST computes the masked result for flags. A clear Zero Flag means the result is nonzero, so bit 2 was set in AL. AL remains unchanged.",
+    "sourceType": "original handout-based practice",
+    "sourceUrl": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
+  },
+  {
     "id": "cs401-p4-01",
     "term": "final",
     "phase": 4,
@@ -1544,7 +1650,8 @@
       "A random-access table addressed by CS:IP"
     ],
     "a": 2,
-    "e": "The 8088 stack operates in Last-In First-Out (LIFO) order where the Stack Segment (SS) and Stack Pointer (SP) form the 20-bit physical address (SS * 16) + SP."
+    "e": "The 8088 stack operates in Last-In First-Out (LIFO) order where the Stack Segment (SS) and Stack Pointer (SP) form the 20-bit physical address (SS * 16) + SP.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-02",
@@ -1561,7 +1668,8 @@
       "AX is written to SS:SP first, and then SP is incremented by 2"
     ],
     "a": 1,
-    "e": "The 8088 stack grows downward toward lower memory addresses: PUSH subtracts 2 from Stack Pointer (SP) first and then copies the 16-bit word onto the stack, leaving AX unchanged."
+    "e": "The 8088 stack grows downward toward lower memory addresses: PUSH subtracts 2 from Stack Pointer (SP) first and then copies the 16-bit word onto the stack, leaving AX unchanged.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-03",
@@ -1578,7 +1686,8 @@
       "SP = 00FEh, physical address = 300FEh"
     ],
     "a": 0,
-    "e": "Each PUSH decrements Stack Pointer (SP) by 2: PUSH BX moves SP to 00FEh, and PUSH CX moves SP to 00FCh. Physical address = 30000h + 00FCh = 300FCh."
+    "e": "Each PUSH decrements Stack Pointer (SP) by 2: PUSH BX moves SP to 00FEh, and PUSH CX moves SP to 00FCh. Physical address = 30000h + 00FCh = 300FCh.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-04",
@@ -1595,7 +1704,8 @@
       "The return offset is popped from SS:SP into IP, and SP is incremented by 2"
     ],
     "a": 3,
-    "e": "Near RET pops the 16-bit return offset saved by Near CALL back into the Instruction Pointer (IP) and increments Stack Pointer (SP) by 2."
+    "e": "Near RET pops the 16-bit return offset saved by Near CALL back into the Instruction Pointer (IP) and increments Stack Pointer (SP) by 2.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-05",
@@ -1612,7 +1722,8 @@
       "First CS, then IP"
     ],
     "a": 2,
-    "e": "Far CALL pushes CS then IP onto the stack; therefore, RETF pops IP first and pops the saved segment into Code Segment (CS) second."
+    "e": "Far CALL pushes CS then IP onto the stack; therefore, RETF pops IP first and pops the saved segment into Code Segment (CS) second.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-06",
@@ -1629,7 +1740,8 @@
       "Because MOV BP, SP automatically allocates 16 bytes of local storage"
     ],
     "a": 1,
-    "e": "In addition to [SP] being illegal in 8088 addressing, SP moves whenever values are pushed inside the function. Anchoring Base Pointer (BP) keeps [BP+4], [BP+6], and [BP-2] constant."
+    "e": "In addition to [SP] being illegal in 8088 addressing, SP moves whenever values are pushed inside the function. Anchoring Base Pointer (BP) keeps [BP+4], [BP+6], and [BP-2] constant.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-07",
@@ -1646,7 +1758,8 @@
       "[BP - 2]"
     ],
     "a": 0,
-    "e": "With Base Pointer (BP) at [BP+0] holding old BP, [BP+2] holds the Near return Instruction Pointer (IP), [BP+4] holds the most recently pushed parameter (P2), and [BP+6] holds P1."
+    "e": "With Base Pointer (BP) at [BP+0] holding old BP, [BP+2] holds the Near return Instruction Pointer (IP), [BP+4] holds the most recently pushed parameter (P2), and [BP+6] holds P1.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-08",
@@ -1663,7 +1776,8 @@
       "[BP - 2] and [BP - 4]"
     ],
     "a": 3,
-    "e": "Because the stack grows downward toward lower addresses, local variables allocated below Base Pointer (BP) sit at negative offsets [BP - 2] and [BP - 4]."
+    "e": "Because the stack grows downward toward lower addresses, local variables allocated below Base Pointer (BP) sit at negative offsets [BP - 2] and [BP - 4].",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-09",
@@ -1680,7 +1794,8 @@
       "3 (Intel, Motorola, SPARC)"
     ],
     "a": 2,
-    "e": "Two prevalent calling conventions exist: C (right-to-left push, caller frees parameters via ADD SP, n) and Pascal (left-to-right push, callee frees parameters via RET n)."
+    "e": "Two prevalent calling conventions exist: C (right-to-left push, caller frees parameters via ADD SP, n) and Pascal (left-to-right push, callee frees parameters via RET n).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-10",
@@ -1697,7 +1812,8 @@
       "Subtracts 6 from SP before popping IP"
     ],
     "a": 1,
-    "e": "RET n pops the return Instruction Pointer (IP) (+2 to SP) and then adds n (6 bytes = 3 words) to Stack Pointer (SP), cleaning the caller's pushed arguments."
+    "e": "RET n pops the return Instruction Pointer (IP) (+2 to SP) and then adds n (6 bytes = 3 words) to Stack Pointer (SP), cleaning the caller's pushed arguments.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-11",
@@ -1714,7 +1830,8 @@
       "4 parameters (AX, BX, CX, DX only)"
     ],
     "a": 0,
-    "e": "Because CS, DS, SS, ES, IP, and SP serve dedicated architectural roles, up to 7 general/index/base registers (AX, BX, CX, DX, SI, DI, BP) can carry parameters into a subroutine."
+    "e": "Because CS, DS, SS, ES, IP, and SP serve dedicated architectural roles, up to 7 general/index/base registers (AX, BX, CX, DX, SI, DI, BP) can carry parameters into a subroutine.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-12",
@@ -1728,10 +1845,11 @@
       "The assembler rejects the unbalanced PUSH at compile time",
       "The CPU automatically skips AX and pops the return address",
       "AX is safely cleared to 0 on return",
-      "RET pops the saved AX value into IP instead of the return address, causing the CPU to jump to a bogus code location and crash"
+      "RET pops the saved AX word into IP as a return address"
     ],
     "a": 3,
-    "e": "RET blindly pops whatever word currently sits at SS:SP into Instruction Pointer (IP). Unbalanced PUSH/POP leaves saved register data on top of the return address."
+    "e": "RET pops the word currently at SS:SP into the Instruction Pointer. The extra PUSH leaves the saved AX value above the intended return address, so control transfers to that value. The actual outcome depends on the value and memory contents.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-13",
@@ -1748,7 +1866,8 @@
       "Physical 0100:0000 to 0100:03FF (1 KB)"
     ],
     "a": 2,
-    "e": "The Interrupt Vector Table (IVT) occupies the bottom 1 KB (1,024 bytes) of real-mode RAM from 0000:0000 to 0000:03FF, storing 256 4-byte CS:IP far pointers."
+    "e": "The Interrupt Vector Table (IVT) occupies the bottom 1 KB (1,024 bytes) of real-mode RAM from 0000:0000 to 0000:03FF, storing 256 4-byte CS:IP far pointers.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-14",
@@ -1765,7 +1884,8 @@
       "IP at 0000:0021h and CS at 0000:0023h"
     ],
     "a": 1,
-    "e": "Each vector in the Interrupt Vector Table (IVT) is 4 bytes at n * 4 in Little-Endian order (Offset first, Segment second). For n = 21h, 21h * 4 = 84h, so IP is at 0084h and CS is at 0086h."
+    "e": "Each vector in the Interrupt Vector Table (IVT) is 4 bytes at n * 4 in Little-Endian order (Offset first, Segment second). For n = 21h, 21h * 4 = 84h, so IP is at 0084h and CS is at 0086h.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-15",
@@ -1782,7 +1902,8 @@
       "CS is pushed first, followed by IP only (FLAGS is not pushed)"
     ],
     "a": 0,
-    "e": "INT n pushes the 16-bit FLAGS register, clears Interrupt Flag (IF) and Trap Flag (TF), pushes Code Segment (CS), pushes Instruction Pointer (IP), and loads CS:IP from the Interrupt Vector Table (IVT)."
+    "e": "INT n pushes the 16-bit FLAGS register, clears Interrupt Flag (IF) and Trap Flag (TF), pushes Code Segment (CS), pushes Instruction Pointer (IP), and loads CS:IP from the Interrupt Vector Table (IVT).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-16",
@@ -1799,7 +1920,8 @@
       "IRET pops IP, CS, and FLAGS in order, restoring IF and TF that INT cleared; RETF would leave FLAGS on the stack"
     ],
     "a": 3,
-    "e": "Because INT pushed three words (FLAGS, CS, IP), an Interrupt Service Routine (ISR) must execute IRET to pop IP, CS, and FLAGS back in reverse order."
+    "e": "Because INT pushed three words (FLAGS, CS, IP), an Interrupt Service Routine (ISR) must execute IRET to pop IP, CS, and FLAGS back in reverse order.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-17",
@@ -1816,7 +1938,8 @@
       "Program Segment Prefix (PSP)"
     ],
     "a": 2,
-    "e": "The handler procedure invoked through an Interrupt Vector Table (IVT) vector is called an Interrupt Service Routine (ISR)."
+    "e": "The handler procedure invoked through an Interrupt Vector Table (IVT) vector is called an Interrupt Service Routine (ISR).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p4-18",
@@ -2040,6 +2163,40 @@
     "e": "Skipping both chaining to oldisr and sending End of Interrupt (EOI) leaves the 8259 Programmable Interrupt Controller (PIC) in-service bit set, blocking timer ticks and lower-priority hardware Interrupt Requests (IRQs)."
   },
   {
+    "id": "cs401-p4-paper-31",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Parameters & Local Variables",
+    "topicOrder": 31,
+    "questionType": "conceptual",
+    "q": "After a near subroutine sets up a base-pointer frame and reserves space with SUB SP, 2, where is its first word-sized local variable?",
+    "o": [
+      "[BP+2]",
+      "[BP-2]",
+      "[BP+4]",
+      "[BP]"
+    ],
+    "a": 1,
+    "e": "The stack grows toward lower addresses. After saving the old base pointer and copying the stack pointer into the base pointer, reserving one word puts that local at [BP-2]."
+  },
+  {
+    "id": "cs401-p4-paper-32",
+    "term": "final",
+    "phase": 4,
+    "topic": "Stack Parameters & Local Variables",
+    "topicOrder": 32,
+    "questionType": "conceptual",
+    "q": "What can a near RET with an immediate operand do after returning to the caller's instruction address?",
+    "o": [
+      "Restore the flags register",
+      "Push the subroutine result onto the stack",
+      "Remove the caller's stack arguments",
+      "Restore every general-purpose register"
+    ],
+    "a": 2,
+    "e": "A near return pops the saved instruction offset. Its optional immediate operand then advances the stack pointer by that many bytes, which a callee can use to discard stack arguments."
+  },
+  {
     "id": "cs401-p5-01",
     "term": "final",
     "phase": 5,
@@ -2054,7 +2211,8 @@
       "320 columns by 200 rows, with 2 bytes per pixel"
     ],
     "a": 0,
-    "e": "Standard Video Graphics Array (VGA) text mode displays 80 columns across 25 rows (2,000 cells). Each cell occupies 2 bytes (even = ASCII code, odd = color attribute), totaling 4,000 bytes."
+    "e": "Standard Video Graphics Array (VGA) text mode displays 80 columns across 25 rows (2,000 cells). Each cell occupies 2 bytes (even = ASCII code, odd = color attribute), totaling 4,000 bytes.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-02",
@@ -2062,7 +2220,7 @@
     "phase": 5,
     "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
     "topicOrder": 2,
-    "questionType": "code",
+    "questionType": "conceptual",
     "q": "In VGA text memory, each screen location corresponds to a 16-bit word. What do the lower (even) byte and higher (odd) byte hold?",
     "o": [
       "Both bytes hold 16-bit Unicode characters",
@@ -2071,7 +2229,8 @@
       "Lower byte holds the ASCII character code; higher byte holds the color/blink attribute"
     ],
     "a": 3,
-    "e": "Because x86 is Little-Endian, writing a 16-bit word places the low byte (American Standard Code for Information Interchange ASCII code) at the even offset and the high byte (foreground/background/blink attribute) at the odd offset."
+    "e": "Because x86 is Little-Endian, writing a 16-bit word places the low byte (American Standard Code for Information Interchange ASCII code) at the even offset and the high byte (foreground/background/blink attribute) at the odd offset.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-03",
@@ -2088,7 +2247,8 @@
       "Blue foreground on a white background"
     ],
     "a": 2,
-    "e": "Attribute byte 0x07 (0000_0111b) has background 000b (black), intensity 0, and foreground 111b (red+green+blue = light gray/white), while 41h is the ASCII code for 'A'."
+    "e": "Attribute byte 0x07 (0000_0111b) has background 000b (black), intensity 0, and foreground 111b (red+green+blue = light gray/white), while 41h is the ASCII code for 'A'.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-04",
@@ -2105,7 +2265,8 @@
       "Second column of the second row"
     ],
     "a": 1,
-    "e": "Using offset = (row * 80 + col) * 2, each row takes 80 * 2 = 160 bytes. Byte offset 160 corresponds to row 1 (second row), column 0 (first column)."
+    "e": "Using offset = (row * 80 + col) * 2, each row takes 80 * 2 = 160 bytes. Byte offset 160 corresponds to row 1 (second row), column 0 (first column).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-05",
@@ -2122,7 +2283,8 @@
       "Bit 0 (foreground Red) and Bit 4 (background Red)"
     ],
     "a": 0,
-    "e": "In the VGA attribute byte [Blink(7) | Bg R(6) G(5) B(4) | Intensity(3) | Fg R(2) G(1) B(0)], Red is bit 2 for foreground and bit 6 for background (while Blue is bit 0 / bit 4)."
+    "e": "In the VGA attribute byte [Blink(7) | Bg R(6) G(5) B(4) | Intensity(3) | Fg R(2) G(1) B(0)], Red is bit 2 for foreground and bit 6 for background (while Blue is bit 0 / bit 4).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-06",
@@ -2139,7 +2301,8 @@
       "String instructions (specifically MOVSB / MOVSW)"
     ],
     "a": 3,
-    "e": "While standard MOV [dst], [src] is illegal, string instructions such as MOVSB and MOVSW copy bytes or words directly from [DS:SI] to [ES:DI]."
+    "e": "While standard MOV [dst], [src] is illegal, string instructions such as MOVSB and MOVSW copy bytes or words directly from [DS:SI] to [ES:DI].",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-07",
@@ -2148,7 +2311,7 @@
     "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
     "topicOrder": 7,
     "questionType": "conceptual",
-    "q": "In x86 string instructions, which register pairs serve as the implied source and implied destination pointers?",
+    "q": "Which default register pairs does MOVSW use for its source and destination?",
     "o": [
       "ES:DI for source and DS:SI for destination",
       "SS:SP for source and ES:BX for destination",
@@ -2156,7 +2319,8 @@
       "CS:IP for source and DS:DX for destination"
     ],
     "a": 2,
-    "e": "String instructions always read from Data Segment + Source Index (DS:SI) and write to Extra Segment + Destination Index (ES:DI)."
+    "e": "MOVSW reads a word from the Data Segment and Source Index (DS:SI) by default and writes it to the Extra Segment and Destination Index (ES:DI).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-08",
@@ -2173,7 +2337,8 @@
       "Source Index (SI)"
     ],
     "a": 1,
-    "e": "STOSB stores AL into [ES:DI] and updates DI (+1 when DF = 0, -1 when DF = 1). Similarly, STOSW updates DI by 2. (LODS updates SI, whereas STOS/SCAS update DI.)"
+    "e": "STOSB stores AL into [ES:DI] and updates DI (+1 when DF = 0, -1 when DF = 1). Similarly, STOSW updates DI by 2. (LODS updates SI, whereas STOS/SCAS update DI.)",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-09",
@@ -2190,7 +2355,8 @@
       "CX is incremented by 1, and CF is cleared"
     ],
     "a": 0,
-    "e": "REP counts items (words for STOSW, bytes for STOSB), decrementing CX by 1 after each iteration until CX = 0 without altering any bits in FLAGS."
+    "e": "REP counts items (words for STOSW, bytes for STOSB), decrementing CX by 1 after each iteration until CX = 0 without altering any bits in FLAGS.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-10",
@@ -2199,15 +2365,16 @@
     "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
     "topicOrder": 10,
     "questionType": "conceptual",
-    "q": "Which mathematical operation is executed internally by SCASB / SCASW and CMPSB / CMPSW to set flags, and how is strlen computed?",
+    "q": "What operation do SCASB / SCASW and CMPSB / CMPSW perform to set comparison flags, and how can REPNE SCASB find a null terminator?",
     "o": [
       "Addition; REPE LODSB finds a null terminator",
       "Bitwise XOR; REP MOVSB finds a null terminator",
       "Multiplication; REP STOSB clears the string",
-      "Subtraction (AL/AX - [ES:DI] for SCAS, [DS:SI] - [ES:DI] for CMPS); REPNE SCASB with AL = 0 finds a null terminator"
+      "Subtraction for flags; REPNE SCASB with AL = 0 scans until the null byte sets ZF"
     ],
     "a": 3,
-    "e": "Both SCAS and CMPS perform subtraction to update FLAGS without overwriting operands. Loading AL = 0, CX = 0xFFFF, and running REPNE SCASB scans ES:DI until the null byte sets ZF = 1."
+    "e": "SCAS and CMPS compare their operands by subtracting without saving the difference. With AL = 0 and CX set to a suitable maximum length, REPNE SCASB scans ES:DI until it finds a null byte or CX reaches zero.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-p5-11",
@@ -2548,5 +2715,197 @@
     ],
     "a": 3,
     "e": "Sun SPARC exemplifies Reduced Instruction Set Computer (RISC) design: only load/store instructions access RAM, instructions have uniform width, and overlapping register windows accelerate subroutine calls."
+  },
+  {
+    "id": "cs401-p5-paper-31",
+    "term": "final",
+    "phase": 5,
+    "topic": "Display Memory & Text-Mode Colour",
+    "topicOrder": 31,
+    "questionType": "conceptual",
+    "q": "Which bit controls the blue component of the foreground in an IBM PC text-mode attribute byte? Number bits from 0 at the right.",
+    "o": [
+      "Bit 4",
+      "Bit 3",
+      "Bit 1",
+      "Bit 0"
+    ],
+    "a": 3,
+    "e": "Bit 0 adds blue to the foreground. Foreground blue, green, and red are bits 0, 1, and 2 respectively.",
+    "midtermEligible": true
+  },
+  {
+    "id": "cs401-p5-paper-32",
+    "term": "final",
+    "phase": 5,
+    "topic": "Display Memory & Text-Mode Colour",
+    "topicOrder": 32,
+    "questionType": "conceptual",
+    "q": "Which attribute-byte bit controls the blue component of the background in IBM PC text mode?",
+    "o": [
+      "Bit 4",
+      "Bit 0",
+      "Bit 5",
+      "Bit 7"
+    ],
+    "a": 0,
+    "e": "Background blue, green, and red are bits 4, 5, and 6 respectively. The blue foreground component uses bit 0.",
+    "midtermEligible": true
+  },
+  {
+    "id": "cs401-p5-paper-33",
+    "term": "final",
+    "phase": 5,
+    "topic": "Display Memory & Text-Mode Colour",
+    "topicOrder": 33,
+    "questionType": "conceptual",
+    "q": "In the handout's text mode with blinking enabled, what do attribute bits 3 and 7 control, respectively?",
+    "o": [
+      "Background intensity and foreground blue",
+      "Foreground intensity and blinking",
+      "Blinking and foreground intensity",
+      "Foreground red and background green"
+    ],
+    "a": 1,
+    "e": "Bit 3 controls foreground intensity. In the handout's blink-enabled configuration, bit 7 makes the character blink.",
+    "midtermEligible": true
+  },
+  {
+    "id": "cs401-p5-paper-34",
+    "term": "final",
+    "phase": 5,
+    "topic": "Display Memory & Text-Mode Colour",
+    "topicOrder": 34,
+    "questionType": "conceptual",
+    "q": "The text-mode attribute 12h has background colour bits 001 and foreground colour bits 010, with intensity and blinking off. What colours appear?",
+    "o": [
+      "Blue on green",
+      "Red on blue",
+      "Green on blue",
+      "Green on black"
+    ],
+    "a": 2,
+    "e": "In each colour field, 001 selects blue and 010 selects green. The field in bits 6–4 is the background and the field in bits 2–0 is the foreground.",
+    "midtermEligible": true
+  },
+  {
+    "id": "cs401-p5-web-35",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 35,
+    "questionType": "conceptual",
+    "q": "Which attribute-byte bit controls the green component of the background in IBM PC colour text mode?",
+    "o": [
+      "Bit 1",
+      "Bit 4",
+      "Bit 5",
+      "Bit 6"
+    ],
+    "a": 2,
+    "e": "The background colour field occupies bits 4, 5, and 6 for blue, green, and red respectively. Bit 5 is background green.",
+    "sourceType": "practice adapted from archived midterm MCQ compilation, checked against VU handout",
+    "sourceUrl": "https://papertayyari.com/cs401/midterm/"
+  },
+  {
+    "id": "cs401-p5-web-36",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 36,
+    "questionType": "conceptual",
+    "q": "If ES points to colour text memory, what does MOV word [ES:DI], 0720h put in one screen cell?",
+    "o": [
+      "The space character with the usual light-grey-on-black attribute",
+      "The characters 0, 7, 2, and 0",
+      "The word-sized value of DI",
+      "A blue character on a red background"
+    ],
+    "a": 0,
+    "e": "The 8088 stores the low byte 20h, the ASCII space, at the lower address and the high byte 07h, the normal text attribute, at the next address. That blanks one cell.",
+    "sourceType": "practice adapted from archived midterm MCQ compilation, checked against VU handout",
+    "sourceUrl": "https://papertayyari.com/cs401/midterm/"
+  },
+  {
+    "id": "cs401-p5-paper-37",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 37,
+    "questionType": "conceptual",
+    "q": "What does LES DI, [BP+4] load from a far pointer stored on the stack?",
+    "o": [
+      "DI from [BP+4] and ES from [BP+6]",
+      "ES from [BP+4] and DI from [BP+6]",
+      "DI from [BP+4] and DS from [BP+6]",
+      "Only DI from [BP+4]"
+    ],
+    "a": 0,
+    "e": "LES loads the offset word at the lower address into DI and the following segment word into ES. The VU handout shows LES DI, [BP+4] loading DI from BP+4 and ES from BP+6.",
+    "sourceType": "original practice from VU handout and archived midterm subjectives",
+    "sourceUrl": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
+  },
+  {
+    "id": "cs401-p5-paper-38",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 38,
+    "questionType": "conceptual",
+    "q": "What is the difference between LDS SI, [BP+4] and LES SI, [BP+4] when the same far pointer is stored in memory?",
+    "o": [
+      "LDS loads DS with the segment; LES loads ES with the segment",
+      "LDS loads ES and LES loads DS",
+      "LDS changes only SI and LES changes only the segment",
+      "Both instructions always load CS"
+    ],
+    "a": 0,
+    "e": "Both instructions load the low-address offset word into the named register. LDS loads the following segment word into DS, while LES loads it into ES.",
+    "sourceType": "original practice from VU handout and archived midterm subjectives",
+    "sourceUrl": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
+  },
+  {
+    "id": "cs401-p5-paper-39",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 39,
+    "questionType": "conceptual",
+    "q": "Why does the handout’s decimal number-printing algorithm push remainders before showing them?",
+    "o": [
+      "Successive division yields digits from right to left, and the stack reverses their order",
+      "Division yields the most significant digit first",
+      "The stack changes each digit into binary",
+      "The screen can only display values popped from the stack"
+    ],
+    "a": 0,
+    "e": "Dividing repeatedly by ten yields the least significant decimal digit first. Pushing each remainder and later popping them reverses that order for left-to-right printing. Adding 30h converts a digit to its ASCII character code.",
+    "sourceType": "original practice from VU handout and archived midterm subjectives",
+    "sourceUrl": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
+  },
+  {
+    "id": "cs401-p5-paper-40",
+    "term": "final",
+    "phase": 5,
+    "midtermEligible": true,
+    "topic": "VGA Text Memory (0xB800), String Instructions & BIOS/DOS Services",
+    "topicOrder": 40,
+    "questionType": "conceptual",
+    "q": "How do MOVSW and CMPSW differ when they use DS:SI and ES:DI?",
+    "o": [
+      "MOVSW copies a word to ES:DI; CMPSW compares words and sets flags",
+      "MOVSW sets comparison flags; CMPSW copies a word",
+      "Both copy a word and leave all flags unchanged",
+      "MOVSW compares bytes; CMPSW copies bytes"
+    ],
+    "a": 0,
+    "e": "MOVSW moves a word from DS:SI to ES:DI. CMPSW compares the source and destination words by subtraction for flags without overwriting either word. Both update the index registers according to the Direction Flag.",
+    "sourceType": "original practice from VU handout and archived midterm subjectives",
+    "sourceUrl": "https://ocw.vu.edu.pk/CourseOverview.aspx?cat=Computer+Science%2FInformation+Technology+&course=CS401"
   }
 ]

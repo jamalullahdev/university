@@ -109,6 +109,90 @@
           "examFocus": {
             "testedRule": "Predict `switch` fall-through output, `do-while` single guaranteed pass, and `while` vs `for` `continue` increments.",
             "commonMistake": "Thinking `switch` can test floating ranges (`case 3.5:`) or breaks automatically between cases without writing `break;`."
+          },
+          "learningGuide": {
+            "topicId": "trace-for-loop-control",
+            "title": "Trace a for loop with continue and break",
+            "aliases": [
+              "for loop",
+              "loop iteration",
+              "continue",
+              "break",
+              "counter and update",
+              "empty loop body",
+              "repetition"
+            ],
+            "source": {
+              "title": "Virtual University CS201 Introduction to Programming handouts",
+              "fileName": "CS201_vu_updated_1jR56zBm.pdf",
+              "sections": [
+                "for Loop",
+                "Break Statement",
+                "continue Statement"
+              ],
+              "pdfPages": [
+                59,
+                60,
+                69,
+                72,
+                73
+              ],
+              "printedPages": [
+                59,
+                60,
+                69,
+                72,
+                73
+              ]
+            },
+            "beginner": {
+              "summary": "A for loop starts a counter, checks it, runs the body, and updates the counter. Continue skips the rest of this turn. Break ends the loop.",
+              "steps": [
+                "Initialize the variable once and test the condition.",
+                "After a normal body run or `continue`, run the update and test again.",
+                "After `break`, go straight to the statement after the loop."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "In a C++ `for (initialization; condition; update)` loop, the initialization runs once. A false condition skips the body on that test. Normal completion of the body and `continue` both run the update before checking the condition again. A `break` in the loop body skips the update and exits that loop.",
+                "Read the statement attached to the header. An extra semicolon immediately after the closing parenthesis is a null statement, so it becomes the whole loop body. A later print runs after the loop. Indentation does not change this rule."
+              ],
+              "example": {
+                "prompt": "What prints from `for (int i = 2; i <= 6; ++i) { if (i == 3) continue; if (i == 6) break; std::cout << i; }`?",
+                "steps": [
+                  "At 2, neither test in the body applies. Print 2 and increment.",
+                  "At 3, continue skips printing. The update still advances the counter to 4.",
+                  "Print 4 and 5. At 6, break exits before either printing or incrementing."
+                ],
+                "answer": "The output is `245` with no spaces."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Initialize once. Test, run the body, update, then test again.",
+                "In a for loop, continue goes to the update. Break exits immediately.",
+                "An extra semicolon after the header attaches an empty body."
+              ]
+            },
+            "practice": {
+              "prompt": "Trace `int i; for (i = 1; i < 4; ++i); std::cout << i;`. How many times does the loop body run, and what prints?",
+              "hint": "Treat the semicolon after the header as a statement. Trace the counter until the test becomes false.",
+              "answer": "The empty body runs three times. It prints `4` once after the loop.",
+              "steps": [
+                "The conditions at 1, 2 and 3 are true, so each runs the empty statement and then increments.",
+                "At 4 the test `i < 4` is false. The next statement outside the loop prints 4."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 245\" role=\"img\" aria-labelledby=\"diagram-title diagram-desc\"><title id=\"diagram-title\">A for loop checks before it runs</title><desc id=\"diagram-desc\">Initialize once, then test the condition. True enters the body; false exits. The body or continue proceeds to the update, which returns to the test. A break exits directly from the body.</desc><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#28517e\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"558\" height=\"243\" rx=\"12\" fill=\"#f2f6fc\" stroke=\"#c4cfdf\"/><text x=\"24\" y=\"32\" font-family=\"system-ui, sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#15263d\" text-anchor=\"start\">Follow the loop control</text><rect x=\"23\" y=\"56\" width=\"127\" height=\"49\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><rect x=\"211\" y=\"56\" width=\"130\" height=\"49\" rx=\"6\" fill=\"#e2edff\" stroke=\"#b2c1d4\"/><rect x=\"405\" y=\"56\" width=\"131\" height=\"49\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><text x=\"86\" y=\"86\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Initialize</text><text x=\"276\" y=\"86\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Test</text><text x=\"470\" y=\"86\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Body</text><rect x=\"211\" y=\"168\" width=\"130\" height=\"49\" rx=\"6\" fill=\"#e3f3ed\" stroke=\"#b2c1d4\"/><rect x=\"405\" y=\"168\" width=\"131\" height=\"49\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><text x=\"276\" y=\"198\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Exit</text><text x=\"470\" y=\"198\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Update</text><path d=\"M150 80 H211\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M341 80 H405\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M276 105 V168\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M470 105 V168\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M405 194 H374 V120 H314 V105\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M423 105 L332 168\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><text x=\"354\" y=\"72\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#15263d\" text-anchor=\"start\">true</text><text x=\"231\" y=\"140\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#15263d\" text-anchor=\"start\">false</text><text x=\"478\" y=\"137\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#15263d\" text-anchor=\"start\">next</text><text x=\"344\" y=\"146\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"400\" fill=\"#15263d\" text-anchor=\"start\">break</text></svg>",
+              "alt": "Initialize once, then test the condition. True enters the body; false exits. The body or continue proceeds to the update, which returns to the test. A break exits directly from the body.",
+              "caption": "Trace the update before testing the next iteration. The false branch and break both exit the loop."
+            },
+            "practiceQuestionIds": [
+              "cs201-p1-q15",
+              "cs201-p1-q16"
+            ]
           }
         }
       ]

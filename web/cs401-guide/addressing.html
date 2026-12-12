@@ -1,0 +1,283 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">PHASE 2 — Addressing Modes, Segment Association &amp; Wraparound (Chapter 2)</h1>
+</header>
+<section class="guide-topic" id="topic-2-1">
+<h2>2.1 Data Declaration (<code>db</code> &amp; <code>dw</code>) &amp; Labels</h2>
+<ul>
+<li><strong><code>db</code> (Define Byte):</strong> Reserves 1 byte per value (<code>num1: db 5, 10, 15</code> reserves 3 bytes).</li>
+<li><strong><code>dw</code> (Define Word):</strong> Reserves 2 bytes (16-bit word, stored Little Endian) per value (<code>arr: dw 10, 20, 30</code> reserves 6 bytes: offsets <code>+0</code>, <code>+2</code>, <code>+4</code>).</li>
+<li><strong>Labels:</strong> A label like <code>num1:</code> is simply a nickname for the <strong>16-bit memory offset</strong> of that byte.</li>
+<li><strong>Crucial Distinction:</strong></li>
+<li><code>mov ax, num1</code> → loads the <strong>ADDRESS (offset)</strong> of <code>num1</code> into <code>AX</code> (Immediate addressing!).</li>
+<li><code>mov ax, [num1]</code> → brackets <code>[...]</code> mean <strong>dereference RAM</strong> — go to memory at <code>num1</code> and load the <strong>VALUE stored there</strong> into <code>AX</code> (Direct addressing!).</li>
+</ul>
+<section class="mcq-box" data-box="7">
+<div class="mcq-head"><h3>Practice MCQs — Step 2.1 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 2.1.1.</strong> In Netwide Assembler (NASM), which directive reserves and initializes an 8-bit (1-byte) variable in memory?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>dq</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>dw</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>db</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>dd</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The db (define byte) directive allocates 8-bit bytes, dw (define word) allocates 16-bit words, and dd (define double word) allocates 32-bit values.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 2.1.2.</strong> In a .COM program where "data: dw 10, 20, 30" sits at offset 0x0120, what is the byte offset of the value 30?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x0126</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x0122</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x0123</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x0124</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Each dw entry occupies 2 bytes: 10 sits at 0x0120–0x0121, 20 sits at 0x0122–0x0123, and 30 begins at 0x0124.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 2.1.3.</strong> What is the difference between MOV BX, num1 and MOV BX, [num1] in Netwide Assembler (NASM)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Both instructions perform the identical operation in NASM</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>MOV BX, [num1] is a syntax error because brackets require a register</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>MOV BX, num1 loads the value at num1, whereas MOV BX, [num1] loads its segment</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>MOV BX, num1 loads the 16-bit offset address of num1, whereas MOV BX, [num1] loads the 16-bit value stored at num1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — In Netwide Assembler (NASM), a bare label evaluates to its numeric offset (Immediate addressing), whereas brackets [num1] dereference memory (Direct addressing).</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-2-2">
+<h2>2.2 All 7 Valid Addressing Modes in 8088 (With Real Traces)</h2>
+<table><thead><tr><th>#</th><th>Addressing Mode</th><th>Example</th><th>How CPU Computes Effective Address (EA)</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Immediate</strong></td><td><code>mov ax, 5</code></td><td>Value <code>5</code> is embedded right inside the instruction itself (no RAM data read).</td></tr>
+<tr><td>2</td><td><strong>Register</strong></td><td><code>mov ax, bx</code></td><td>Operands are both inside CPU registers (fastest, 0 RAM data reads).</td></tr>
+<tr><td>3</td><td><strong>Direct</strong></td><td><code>mov ax, [num1]</code> or <code>[0x0120]</code></td><td>Fixed 16-bit offset given directly in brackets.</td></tr>
+<tr><td>4</td><td><strong>Register Indirect</strong></td><td><code>mov ax, [bx]</code></td><td>Offset is taken from a pointer register (<code>BX</code>, <code>BP</code>, <code>SI</code>, or <code>DI</code>).</td></tr>
+<tr><td>5</td><td><strong>Base + Offset</strong></td><td><code>mov ax, [bx + 4]</code> or <code>[num1 + bx]</code></td><td><code>EA = BX (or BP) + constant</code>. Ideal for accessing array elements (<code>bx</code> = index, <code>num1</code> = array start).</td></tr>
+<tr><td>6</td><td><strong>Index + Offset</strong></td><td><code>mov ax, [si + 2]</code> or <code>[arr + di]</code></td><td><code>EA = SI (or DI) + constant</code>.</td></tr>
+<tr><td>7</td><td><strong>Base + Index (+ Offset)</strong></td><td><code>mov ax, [bx + si]</code> or <code>[bx + si + 4]</code></td><td><code>EA = (BX or BP) + (SI or DI) + optional constant</code>. Ideal for 2D arrays or structs inside arrays!</td></tr>
+</tbody></table>
+<h3>Real Array-Sum Loop Example (Ch. 2.4 — Know How to Trace This!)</h3>
+<pre><code>
+[org 0x0100]
+mov bx, num1          ; BX points to start address of array num1
+mov cx, 4             ; Loop counter = 4 words
+mov ax, 0             ; Accumulator sum = 0
+
+l1:
+    add ax, [bx]      ; Read 16-bit word from RAM at DS:BX and add into AX
+    add bx, 2         ; Move BX by +2 bytes (because each dw element is 2 bytes!)
+    sub cx, 1         ; Decrease counter CX by 1 (sets ZF=1 when CX reaches 0)
+    jnz l1            ; Jump back to l1 if Zero Flag (ZF) is 0 (not zero)
+
+mov [total], ax       ; Store final sum into memory variable total
+mov ax, 0x4c00
+int 0x21
+
+num1:  dw 10, 20, 30, 40
+total: dw 0
+</code></pre>
+<p><em>Why <code>add bx, 2</code> instead of <code>add bx, 1</code>?</em> Because <code>num1</code> is declared with <strong><code>dw</code> (2 bytes per number)</strong>! Adding <code>1</code> would read the high byte of <code>10</code> mixed with the low byte of <code>20</code>!</p>
+<figure class="guide-diagram">
+<a href="/cs401-guide/addressing-modes.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/addressing-modes.svg" alt="Intel 8088 Addressing Modes Matrix: Immediate, Register, Direct, Base+Index+Displacement, Segment Override, and Legal vs Illegal EA Rules." loading="lazy" decoding="async" /></a>
+<figcaption>Intel 8088 Addressing Modes Matrix: Immediate, Register, Direct, Base+Index+Displacement, Segment Override, and Legal vs Illegal EA Rules.</figcaption>
+</figure>
+<section class="mcq-box" data-box="8">
+<div class="mcq-head"><h3>Practice MCQs — Step 2.2 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 2.2.1.</strong> Which set of registers is legally permitted inside square brackets [ ] for indirect or indexed Effective Address (EA) calculation on the 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>BX, BP, SI, and DI</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>IP, SP, SI, and DI</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AX, BX, CX, and DX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CS, DS, SS, and ES</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Only two base registers (BX, BP) and two index registers (SI, DI) can participate in 8088 Effective Address (EA) computation: EA = {BX or BP} + {SI or DI} + Displacement.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 2.2.2.</strong> Which addressing mode is used by the instruction MOV AX, [BX + DI + 12]?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Direct Memory Addressing</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Base + Index + Displacement (Based-Indexed with Offset)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Register Indirect Addressing</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Immediate Addressing</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Combining base register BX, index register DI, and constant displacement 12 inside brackets is Based-Indexed with Displacement addressing, commonly used for 2D arrays or struct fields.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 2.2.3.</strong> How many modes of memory access (addressing mechanisms returning an Effective Address (EA)) does the iAPX88 processor support?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>16 memory addressing modes</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>2 memory addressing modes</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>12 memory addressing modes</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>7 memory addressing modes</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — As taught in CS401, the iAPX88 supports 7 memory-access combinations formed from Direct [disp], Base [BX/BP], Index [SI/DI], and their legal combinations with/without displacement.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-2-3">
+<h2>2.3 Size Mismatch &amp; Illegal Instructions (Exam Trap Goldmine!)</h2>
+<p>Every single one of these is <strong>ILLEGAL</strong> in 8088 Assembly and appears constantly on VU MCQs &amp; debugging questions:</p>
+<ol>
+<li><strong>Memory-to-Memory Transfer:</strong> <code>mov [num1], [num2]</code> or <code>add [a], [b]</code> → <strong>ILLEGAL!</strong> (8088 has only one Address Bus; move through a register: <code>mov ax, [num2]</code> then <code>mov [num1], ax</code>).</li>
+<li><strong>Immediate-to-Segment or Segment-to-Segment:</strong> <code>mov ds, 0xB800</code> or <code>mov es, ds</code> → <strong>ILLEGAL!</strong> (Use <code>mov ax, 0xB800</code> then <code>mov ds, ax</code>, OR <code>push ds</code> then <code>pop es</code>).</li>
+<li><strong>Register Size Mismatch:</strong> <code>mov al, bx</code> (8-bit ← 16-bit) or <code>add ax, cl</code> → <strong>ILLEGAL!</strong> Both operands must match size (8-bit with 8-bit, or 16-bit with 16-bit).</li>
+<li><strong>Size Ambiguity on Memory + Immediate:</strong> <code>mov [bx], 5</code> → <strong>ILLEGAL!</strong> Neither <code>[bx]</code> nor <code>5</code> tells NASM whether to write 1 byte or 2 bytes. Fix: <code>mov byte [bx], 5</code> or <code>mov word [bx], 5</code>.</li>
+<li><strong>Illegal Pointer Registers:</strong> <code>[ax]</code>, <code>[cx]</code>, <code>[dx]</code> → <strong>ILLEGAL!</strong> Only <code>BX</code>, <code>BP</code>, <code>SI</code>, <code>DI</code> can index memory.</li>
+<li><strong>Illegal Combinations:</strong> <code>[bx + bp]</code> (two bases) and <code>[si + di]</code> (two indexes) → <strong>ILLEGAL!</strong> Also subtraction like <code>[bx - si]</code> is <strong>ILLEGAL</strong> (only addition of Base + Index is allowed; constant displacement can be negative like <code>[bp - 2]</code>).</li>
+</ol>
+<section class="mcq-box" data-box="9">
+<div class="mcq-head"><h3>Practice MCQs — Step 2.3 (4 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 2.3.1.</strong> Why does MOV DS, 0x2000 fail to assemble on the Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>DS can only be loaded by PUSH and POP instructions</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>DS is a read-only register during real-mode execution</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x2000 exceeds the maximum 12-bit segment limit</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Segment registers have no hardware datapath for immediate constants and must be loaded via a general-purpose register</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — On the 8088, immediate values cannot be moved directly into any Segment register (CS, DS, SS, ES). You must first load a general-purpose register (MOV AX, 0x2000) and then copy it (MOV DS, AX).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 2.3.2.</strong> Which of the following Netwide Assembler (NASM) instructions is ILLEGAL on the Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>MOV AX, [BX + SI + 4]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>MOV AX, [BP + DI - 2]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>MOV AX, [ES:SI]</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>MOV AX, [BX + BP]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — An Effective Address (EA) may include at most one base register (BX or BP) and one index register (SI or DI). Combining two base registers [BX + BP] is illegal on the 8088.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 2.3.3.</strong> Why does Netwide Assembler (NASM) reject the instruction MOV [BX], 5 with an "operation size not specified" error?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Neither operand specifies whether 5 should be stored as an 8-bit byte or a 16-bit word</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Immediate constants cannot be written to memory</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>BX cannot be used as a memory pointer</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>A segment override is mandatory with [BX]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Because neither [BX] nor the immediate 5 implies operand width, you must add an explicit size specifier: MOV byte [BX], 5 or MOV word [BX], 5.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 2.3.4.</strong> Which instruction fixes the illegal memory-to-memory instruction MOV [var1], [var2]?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>ADD [var1], [var2]</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>MOV byte [var1], [var2]</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>MOV AX, [var2] followed by MOV [var1], AX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>MOV [ES:var1], [DS:var2]</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — General-purpose x86 instructions allow at most one memory operand. Staging the data through a register such as AX transfers the value legally.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-2-4">
+<h2>2.4 Default Segment Associations &amp; Segment Override Prefix (Ch. 2.6)</h2>
+<p>Every memory access MUST use a Segment register even if you don't type one:</p>
+<ul>
+<li><strong><code>CS</code></strong> is <strong>hard-locked</strong> to <strong><code>IP</code></strong> (cannot override).</li>
+<li><strong><code>SS</code></strong> is <strong>hard-locked</strong> to <strong><code>SP</code></strong> (cannot override).</li>
+<li><strong><code>DS</code></strong> is the default segment for <strong><code>BX</code></strong>, <strong><code>SI</code></strong>, <strong><code>DI</code></strong>, and direct addresses <code>[num1]</code>.</li>
+<li><strong><code>SS</code></strong> is the default segment for <strong><code>BP</code></strong> (and <code>[bp + si]</code>, <code>[bp + di]</code>) because <code>BP</code> is designed to access the Stack!</li>
+<li><strong>Segment Override Prefix:</strong> You can override <code>DS</code>/<code>SS</code> for a single instruction by writing the segment inside brackets: <code>mov ax, [es:bx]</code> or <code>mov ax, [cs:si]</code> or <code>mov ax, [ds:bp]</code>.</li>
+</ul>
+<section class="mcq-box" data-box="10">
+<div class="mcq-head"><h3>Practice MCQs — Step 2.4 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 2.4.1.</strong> When BP is used inside memory brackets without a segment override (e.g., MOV AX, [BP + 4]), which segment register is used by default?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Code Segment (CS)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Extra Segment (ES)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Stack Segment (SS)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Data Segment (DS)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — BP and SP default to the Stack Segment (SS) so subroutines can read stack frames directly, whereas BX, SI, DI, and direct offsets default to the Data Segment (DS).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 2.4.2.</strong> Given DS = 1000h, SS = 2000h, BX = 0100h, SI = 0050h, and BP = 0200h, what 20-bit physical address does MOV AX, [BP + SI + 6] access?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>10156h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>20256h</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>10256h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>20156h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Because BP is the base register, the default segment is Stack Segment (SS = 2000h). Effective Address (EA) = 0200h + 0050h + 0006h = 0256h, giving physical address 20000h + 0256h = 20256h.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 2.4.3.</strong> How does the instruction MOV AL, [ES:BX] override default Intel 8088 segment association?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>It forces the Bus Interface Unit (BIU) to use Extra Segment (ES) instead of Data Segment (DS)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>It writes the value of ES into BX before reading AL</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>It accesses two segments simultaneously</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>It forces the CPU to use Stack Segment (SS) instead of Extra Segment (ES)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — BX normally defaults to Data Segment (DS); adding the ES: segment override prefix instructs the Bus Interface Unit (BIU) to compute (ES * 16) + BX instead.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-2-5">
+<h2>2.5 Address Wraparound — Two Critical Types (Ch. 2.7 — Often Tested!)</h2>
+<h3>Simple Idea</h3>
+<p>Think of a car odometer with 4 digits (<code>9999</code>). When you drive 1 more kilometer, it wraps right back around to <code>0000</code> because there is no 5th digit slot! The 8088 has <strong>two</strong> odometers: a <strong>16-bit Offset odometer</strong> inside a segment, and a <strong>20-bit Physical Bus odometer</strong> across all of RAM.</p>
+<h3>University-Level Rules &amp; Examples</h3>
+<ol>
+<li><strong>Type 1 — Segment Wraparound (16-bit Offset Overflow):</strong></li>
+</ol>
+<ul>
+<li>Suppose <code>DS = 0x1000</code>, <code>BX = 0xFF00</code>, and we execute <code>mov ax, [bx + 0x0200]</code>.</li>
+<li>Effective Offset = <code>0xFF00 + 0x0200 = 0x10100</code>.</li>
+<li>Because offset calculation is strictly <strong>16-bit</strong>, the carry (<code>1</code>) is <strong>dropped</strong> → Offset wraps around to <strong><code>0x0100</code></strong> inside the <strong>same segment <code>0x1000</code></strong>!</li>
+<li>Final Physical Address = <code>0x10000 + 0x0100</code> = <strong><code>0x10100</code></strong> (NOT <code>0x20100</code>!).</li>
+</ul>
+<ol>
+<li><strong>Type 2 — Physical Memory Wraparound (20-bit Bus Overflow at 1 MB):</strong></li>
+</ol>
+<ul>
+<li>Suppose <code>DS = 0xFFFF</code> and Offset = <code>0x0020</code>.</li>
+<li>Segment×16 + Offset = <code>0xFFFF0 + 0x0020 = 0x100010</code> (21 bits!).</li>
+<li>Because the 8088 Address Bus has only <strong>20 physical wires</strong>, bit 20 (the leading <code>1</code>) falls off the bus and wraps around to the very bottom of RAM: <strong><code>0x00010</code></strong>!</li>
+</ul>
+<section class="mcq-box" data-box="11">
+<div class="mcq-head"><h3>Practice MCQs — Step 2.5 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 2.5.1.</strong> What physical address results from FFFFh:0025h on an Intel 8088 processor due to 20-bit bus wraparound?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>00015h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>100015h</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>FFFF5h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>00025h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Shifting FFFFh left by 4 bits gives FFFF0h. Adding 0025h produces 100015h, which exceeds 20 bits; the 8088 drops bit 20, wrapping around to physical address 00015h.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 2.5.2.</strong> Given DS = 0x1000 and BX = 0xFF80, what physical address is accessed by MOV AX, [BX + 0x0100] due to Segment Wraparound?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x20080</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x10080</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x10100</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x00080</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — First, effective offset calculation wraps inside 16 bits: 0xFF80 + 0x0100 = 0x10080 -&gt; drops the 17th bit -&gt; offset = 0x0080. Then Physical Address = 0x10000 + 0x0080 = 0x10080 (wraps back to the start of the same segment!).</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 2.5.3.</strong> How does Segment Wraparound differ from Physical Memory Wraparound on the Intel 8088?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Segment Wraparound drops bit 16 during 16-bit Effective Address (EA) math inside a 64 KB segment; Physical Wraparound drops bit 20 when (Segment × 16 + Offset) exceeds 0xFFFFF (1 MB)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Segment Wraparound only occurs in the Code Segment; Physical Wraparound only occurs in the Stack Segment</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>They are identical terms for the same error</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Physical Wraparound crashes the CPU with Interrupt 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Segment Wraparound occurs inside the 16-bit offset register (wrapping around 64 KB), whereas Physical Wraparound occurs on the 20-bit Address Bus (wrapping past 0xFFFFF back to 0x00000).</div>
+</div>
+</section>
+<div class="cheat">
+<h3>Phase 2 Cheat Sheet</h3>
+<p style="margin:5px 0;">&bull; <code>mov ax, label</code> = loads <strong>offset address</strong>; <code>mov ax, [label]</code> = loads <strong>value from RAM</strong>.</p>
+<p style="margin:5px 0;">&bull; <strong>Valid Brackets:</strong> Only <code>BX, BP, SI, DI</code>. Never <code>[ax/cx/dx]</code>, <code>[bx+bp]</code>, <code>[si+di]</code>, or RAM-to-RAM.</p>
+<p style="margin:5px 0;">&bull; <strong>Default Segments:</strong> <code>BX/SI/DI</code> → <code>DS</code>; <code>BP</code> → <code>SS</code>; override with <code>[es:bx]</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>Wraparound:</strong> Offset &gt; <code>0xFFFF</code> drops carry <strong>before</strong> adding Segment (stays in same segment); Physical &gt; <code>0xFFFFF</code> drops 21st bit and wraps to <code>0x00000+</code>.</p>
+</div>
+</section>

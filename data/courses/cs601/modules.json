@@ -120,6 +120,98 @@
           "examFocus": {
             "testedRule": "Remember `10 * log_10(2) ≈ +3 dB` doubles signal power; `-3 dB` halves signal power!",
             "commonMistake": "Plugging `SNR_dB = 30` directly into `log_2(1 + 30)` instead of converting `10^(30/10) = 1000` first!"
+          },
+          "learningGuide": {
+            "topicId": "nyquist-shannon-capacity",
+            "title": "Choose between the Nyquist and Shannon limits",
+            "aliases": [
+              "data rate limits",
+              "noiseless channel",
+              "noisy channel capacity",
+              "linear SNR",
+              "decibels",
+              "channel capacity",
+              "maximum bit rate"
+            ],
+            "source": {
+              "title": "Virtual University CS601 Data Communication — Chapter 3 lecture slides",
+              "fileName": "CS601_vu_updated_11k00zle.pdf",
+              "sections": [
+                "Signal-to-Noise Ratio",
+                "Noiseless Channel — Nyquist Rate",
+                "Noisy Channel — Shannon Capacity",
+                "Using Both Limits and Example 3.39"
+              ],
+              "pdfPages": [
+                162,
+                168,
+                169,
+                170,
+                171,
+                172,
+                173,
+                175,
+                180,
+                181,
+                184,
+                185
+              ],
+              "printedPages": null
+            },
+            "beginner": {
+              "summary": "A channel can carry only so many bits each second. Its bandwidth, the number of signal levels, and the amount of noise can each affect the limit. Start by checking what the question gives you.",
+              "steps": [
+                "If the question specifies an ideal noiseless channel and a fixed number of signal levels, use the Nyquist bit-rate formula.",
+                "For a noisy channel, use Shannon when you know the signal-to-noise ratio or can calculate it. Convert decibels to a linear power ratio first.",
+                "When both limits apply to a proposed rate, check it against both. The smaller limit rules out any higher rate."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "The Nyquist bit-rate limit for an ideal noiseless channel is `R = 2B log₂(L)`. Bandwidth `B` is in hertz, `L` is the number of distinct signal levels, and the result is in bits per second. The model allows at most `2B` symbols per second. With 4 levels, a symbol can represent 2 bits because `log₂(4) = 2`. This is a channel bit-rate limit. For analog sampling, the Nyquist sampling criterion instead uses the highest input frequency to determine a sampling rate.",
+                "The Shannon capacity of the noisy channel model is `C = B log₂(1 + SNR)`. The linear signal-to-noise ratio (SNR) is average signal power divided by average noise power in the same units. If the problem gives decibels (dB), convert the power ratio with `SNR = 10^(SNR_dB / 10)`. For example, 10 dB gives a linear SNR of 10. A linear SNR of 0 gives zero capacity, while an SNR of 0 dB corresponds to equal signal and noise power and gives a capacity of `B` bits per second.",
+                "Keep the model assumptions visible when considering both bounds. The Nyquist calculation is an ideal ceiling for the stated signal levels, while Shannon gives the noise-based ceiling for the channel. A proposed rate above either ceiling is ruled out. A rate below both ceilings still depends on how the link is engineered and how reliably it can distinguish the levels."
+              ],
+              "example": {
+                "prompt": "A 2 kHz link uses 16 signal levels and has a signal-to-noise ratio of 15 dB. Compare the two theoretical ceilings. Does either rule out 14 kb/s?",
+                "steps": [
+                  "Use `B = 2,000 Hz` and `log₂(16) = 4` to get a Nyquist ceiling of `2 × 2,000 × 4 = 16,000 bits/s`.",
+                  "Convert 15 dB to the linear power ratio `10^(15/10) ≈ 31.6228`. Retain extra precision for the next step.",
+                  "Compute Shannon capacity as `2,000 × log₂(1 + 31.6228) ≈ 10,055.6 bits/s`. This is about 10.06 kb/s.",
+                  "Compare 14 kb/s with each ceiling. It is below 16 kb/s but above about 10.06 kb/s."
+                ],
+                "answer": "Shannon is the tighter ceiling. The stated channel cannot support 14 kb/s under this model."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Nyquist uses levels and bandwidth for the ideal noiseless model. Remember `2B log₂(L)`.",
+                "Shannon uses noise and bandwidth for the noisy model. Remember `B log₂(1 + SNR)`.",
+                "Convert a power ratio in dB with `10^(dB/10)`, and convert bandwidth to hertz.",
+                "If both apply, use the smaller ceiling to rule out a proposed rate."
+              ]
+            },
+            "practice": {
+              "prompt": "A. An ideal noiseless channel has 1.5 kHz of bandwidth and 8 signal levels. Find its Nyquist bit rate. B. A separate noisy channel has 3 kHz of bandwidth, a linear signal-to-noise ratio of 7, and 4 signal levels. Compute both ceilings and identify the tighter one.",
+              "hint": "Convert kHz to Hz. In A, use the number of levels. In B, the power ratio is already linear, so use 7 directly in the Shannon formula.",
+              "answer": "A. Nyquist gives 9,000 bits/s. B. Nyquist gives 12,000 bits/s and Shannon gives 9,000 bits/s. Shannon is tighter in B.",
+              "steps": [
+                "A. Each symbol represents `log₂(8) = 3` bits. Multiply by `2 × 1,500` symbols per second to get 9,000 bits/s.",
+                "B. For 4 levels, use `2 × 3,000 × log₂(4) = 12,000 bits/s` for the ideal level ceiling.",
+                "B. Use `3,000 × log₂(1 + 7) = 9,000 bits/s` for the noise ceiling. This is below the ideal level ceiling."
+              ]
+            },
+            "diagram": {
+              "alt": "With bandwidth 2 kHz and 16 signal levels, Nyquist gives 16.00 kilobits per second. At 15 decibels, Shannon gives 10.06 kilobits per second. The proposed 14.00 lies between those ceilings and is above the noise limit.",
+              "caption": "The noise ceiling rules out 14 kb/s even though the ideal level ceiling is higher.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 302\" role=\"img\" aria-labelledby=\"cs601-rate-title cs601-rate-desc\">\n  <title id=\"cs601-rate-title\">Two ceilings for a 2 kHz channel</title>\n  <desc id=\"cs601-rate-desc\">The Nyquist ceiling is 16.00 kilobits per second with 16 levels. The Shannon ceiling is 10.06 kilobits per second at 15 decibels. A proposed rate of 14 kilobits per second passes the first ceiling and exceeds the second.</desc>\n  <rect width=\"760\" height=\"302\" rx=\"14\" fill=\"#f4f7fc\"/>\n  <g font-family=\"system-ui,sans-serif\" fill=\"#142742\">\n    <text x=\"28\" y=\"40\" font-size=\"24\" font-weight=\"700\">What limits this link?</text>\n    <text x=\"28\" y=\"66\" font-size=\"15\">Bandwidth 2 kHz · 16 signal levels · signal-to-noise ratio 15 dB</text>\n    <rect x=\"28\" y=\"99\" width=\"704\" height=\"69\" rx=\"9\" fill=\"#fff\"/>\n    <rect x=\"28\" y=\"176\" width=\"704\" height=\"69\" rx=\"9\" fill=\"#fff\"/>\n    <text x=\"44\" y=\"122\" font-size=\"16\" font-weight=\"650\">Nyquist · ideal level limit</text>\n    <text x=\"44\" y=\"199\" font-size=\"16\" font-weight=\"650\">Shannon · noise limit</text>\n    <rect x=\"224\" y=\"133\" width=\"448\" height=\"12\" rx=\"6\" fill=\"#5373a6\"/>\n    <rect x=\"224\" y=\"210\" width=\"282\" height=\"12\" rx=\"6\" fill=\"#207365\"/>\n    <text x=\"727\" y=\"144\" text-anchor=\"end\" font-size=\"14\" font-weight=\"650\">16.00</text>\n    <text x=\"727\" y=\"221\" text-anchor=\"end\" font-size=\"14\" font-weight=\"650\">10.06</text>\n    <line x1=\"616\" x2=\"616\" y1=\"92\" y2=\"246\" stroke=\"#a64a2e\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n    <text x=\"44\" y=\"278\" font-size=\"15\">Bar endpoints are in kilobits per second.</text>\n    <text x=\"616\" y=\"278\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#8a3822\">Proposed 14.00</text>\n  </g>\n</svg>"
+            },
+            "practiceQuestionIds": [
+              "cs601-p1-q13",
+              "cs601-p1-q14",
+              "cs601-p1-q15",
+              "cs601-p1-q16"
+            ]
           }
         }
       ]
@@ -457,7 +549,7 @@
           "topicOrder": 1,
           "heading": "ARP Resolution, Hamming Distance, Parity, CRC & Checksum",
           "foundationNote": "Simple 1-bit **Parity** instantly fails if two noise flips happen inside the same byte (`1+1 = 0` mod 2!). **Cyclic Redundancy Check (`CRC`)** catches EVERY burst up to generator degree `r` using pure XOR division!",
-          "explanation": "Inside a LAN, hosts encapsulate IP packets inside Ethernet frames needing destination 48-bit MAC addresses via **Address Resolution Protocol (`ARP`)**: sender **broadcasts** an ARP Request (`FF:FF:FF:FF:FF:FF`), and the matching target **unicasts** back its MAC Reply. Across noisy links, **Single-Bit Errors** flip 1 bit while **Burst Errors** alter `2+` bits across span length `B`. Error coding adds redundant check bits analyzed by **Minimum Hamming Distance (`d_min`)**: guaranteeing detection of up to `s` errors requires **`d_min >= s + 1`**, while guaranteeing *correction* of `t` bits requires **`d_min >= 2t + 1`**!\n\nFour classic schemes appear on VU finals: (1) **Simple/2D Parity** (`d_min = 2`, misses even-count flips), (2) **Hamming Code** (`2^r >= m + r + 1`), (3) **Cyclic Redundancy Check (`CRC`)** (append `r = deg(G)` zeros to data, divide modulo-2 XOR by `G(x)`, transmit `Data + Remainder`; receiver rejects if non-zero **Syndrome**), and (4) **Internet Checksum** (`1s Complement` sum + bitwise invert; receiver sums all words checking for `0xFFFF / 0` complement).",
+          "explanation": "Inside a LAN, hosts encapsulate IP packets inside Ethernet frames needing destination 48-bit MAC addresses via **Address Resolution Protocol (`ARP`)**: sender **broadcasts** an ARP Request (`FF:FF:FF:FF:FF:FF`), and the matching target **unicasts** back its MAC Reply. Across noisy links, **Single-Bit Errors** flip 1 bit while **Burst Errors** alter `2+` bits across span length `B`. Error coding adds redundant check bits analyzed by **Minimum Hamming Distance (`d_min`)**: guaranteeing detection of up to `s` errors requires **`d_min >= s + 1`**, while guaranteeing *correction* of `t` bits requires **`d_min >= 2t + 1`**!\n\n**Simple parity** detects odd numbers of bit flips and misses even numbers. **Two-dimensional parity** checks rows and columns and can miss a four-bit pattern at the corners of a rectangle. **Hamming code** needs enough parity positions to satisfy `2^r >= m + r + 1` for single-bit correction. **Cyclic Redundancy Check (CRC)** computes a generator-dependent remainder and detects errors when the received codeword has a nonzero remainder. **Internet checksum** complements the sender's one's-complement sum. The receiver's sum including the checksum should be `0xFFFF`.",
           "termsUsed": [
             {
               "abbr": "ARP",
@@ -474,16 +566,17 @@
             "ARP Request is always **Broadcast** (`FF:FF:FF:FF:FF:FF`); ARP Reply is always **Unicast**.",
             "Hamming Distance bounds: Detect `s` bit errors -> **`d_min >= s + 1`**; Correct `t` bit errors -> **`d_min >= 2t + 1`**.",
             "CRC appends `deg(G) = (len(divisor) - 1)` zeros before modulo-2 XOR division (no carries, no borrows!).",
-            "A CRC generator `G(x)` with `x^0` and `>= 2` terms catches 100% of single, double, odd-count errors, and burst errors `<= r` bits."
+            "A degree-r generator with constant term 1 detects every burst of length at most r. Detecting every odd-weight error requires the factor x + 1. Two-bit guarantees depend on the generator and the maximum frame length."
           ],
           "workedExample": {
             "problem": "Given dataword `110101` and 4-bit CRC divisor `1011` (`deg = 3`), compute the exact transmitted **CRC Codeword**.",
             "steps": [
-              "Divisor `1011` has degree `r = 4 - 1 = 3` -> append `3` zeros to dataword: `110101000`.",
-              "Perform Modulo-2 XOR long division by `1011`:\n  `1101` XOR `1011` = `0110` -> drop `0` -> `1100` XOR `1011` = `0111` -> drop `1` -> `1110` XOR `1011` = `0101` -> drop `0` -> `1010` XOR `1011` = `0001` -> drop `0,0` -> final 3-bit remainder = `010`? Wait carefully trace every drop!\nLet’s trace bit-by-bit cleanly: Dividend = `110101000`:\n  `1101 ^ 1011 = 0110`; bring down bit 4 (`0`) -> `1100`; `1100 ^ 1011 = 0111`; bring down bit 5 (`1`) -> `1111`; `1111 ^ 1011 = 0100`; bring down bit 6 (`0`) -> `1000`; `1000 ^ 1011 = 0011`; bring down bit 7 (`0`), bit 8 (`0`) -> `110` (only 3 bits left < 4!).",
-              "Remainder (3 bits) = **`110`**. Replace the 3 appended zeros -> Codeword = **`110101110`**."
+              "Generator 1011 has degree 3. Append three zeros to the dataword to get 110101000.",
+              "At each step, align 1011 with the leftmost remaining 1 and apply bitwise XOR. The successive bit patterns are 011001000 → 001111000 → 000100000 → 000001100 → 000000111.",
+              "The three-bit remainder is 111. Append it to the dataword to form 110101111.",
+              "Divide 110101111 by the same generator at the receiver. The remainder is 000, so the receiver detects no error."
             ],
-            "answer": "CRC Remainder = `110`; Transmitted Codeword = `110101110`."
+            "answer": "CRC remainder = 111. Transmitted codeword = 110101111."
           },
           "visual": {
             "type": "svg",
@@ -501,7 +594,7 @@
           "topicOrder": 2,
           "heading": "DLC Framing, Flow & Error Control (Stop-Wait, Go-Back-N, Selective Repeat)",
           "foundationNote": "Why does **Go-Back-N ARQ** allow sequence window `2^m - 1`, whereas **Selective Repeat ARQ** shrinks max window strictly to `2^(m-1)`? Half the number line must stay reserved to distinguish brand-new frames from stale retransmissions!",
-          "explanation": "**Data Link Control (DLC)** frames bitstreams cleanly using Character/Byte Framing (**`ESC`** escape byte before `FLAG`/`ESC` inside data) or Bit-Oriented Framing (`HDLC`/`PPP` **`01111110`** flag using **Bit Stuffing**: whenever five consecutive `1`s appear in user payload, insert a `0`!).\n\nReliable **Flow & Error Control (`ARQ`)** spans three sliding-window protocols with `m`-bit sequence numbers (`0 .. 2^m - 1`): (1) **Stop-and-Wait ARQ** (`window = 1`; waits 1 full RTT per frame -> terrible utilization on high-BDP satellite/fiber links!), (2) **Go-Back-N ARQ** (Sender window **`<= 2^m - 1`**, Receiver window = **`1`** strictly in-order—one lost frame forces sender to retransmit that frame AND all subsequent sent frames, supporting cumulative ACKs & Piggybacking), and (3) **Selective Repeat ARQ** (Sender AND Receiver windows **`<= 2^(m-1)`**—receiver buffers out-of-order frames and sends `NAK` only for the specific missing frame!).",
+          "explanation": "**Data Link Control (DLC)** uses framing to keep data distinct from frame delimiters. In octet-stuffed PPP, encode a reserved payload octet as `0x7D` followed by the original octet XOR `0x20`. In bit-stuffed HDLC-like framing, the flag is `01111110`. The sender inserts a `0` after five consecutive `1`s between flags.\n\nReliable **Flow & Error Control (`ARQ`)** spans three sliding-window protocols with `m`-bit sequence numbers (`0 .. 2^m - 1`): (1) **Stop-and-Wait ARQ** (`window = 1`; waits 1 full RTT per frame -> terrible utilization on high-BDP satellite/fiber links!), (2) **Go-Back-N ARQ** (Sender window **`<= 2^m - 1`**, Receiver window = **`1`** strictly in-order—one lost frame forces sender to retransmit that frame AND all subsequent sent frames, supporting cumulative ACKs & Piggybacking), and (3) **Selective Repeat ARQ** (Sender AND Receiver windows **`<= 2^(m-1)`**—receiver buffers out-of-order frames and sends `NAK` only for the specific missing frame!).",
           "termsUsed": [
             {
               "abbr": "DLC",
@@ -521,11 +614,11 @@
             {
               "abbr": "PPP",
               "full": "Point-to-Point Protocol",
-              "plainMeaning": "Byte-oriented WAN link protocol carrying IP packets with LCP/NCP link negotiation."
+              "plainMeaning": "Point-to-point link protocol that can use octet-stuffed or bit-stuffed framing."
             }
           ],
           "keyPoints": [
-            "Bit Stuffing inserts `0` strictly after **5 consecutive `1`s** (`11111` -> `111110`), even if followed by `0`!",
+            "Bit stuffing inserts 0 after five consecutive 1s. Octet-stuffed PPP instead replaces each reserved data byte with 0x7D followed by that byte XOR 0x20, as specified in RFC 1662 section 4.2.",
             "Stop-and-Wait efficiency collapses when `RTT >> Transmission Time` (`U = T_frame / (T_frame + 2*T_prop)`).",
             "Sequence `m` bits limit: Go-Back-N `W_s <= 2^m - 1, W_r = 1`; Selective Repeat `W_s = W_r <= 2^(m-1)`.",
             "Selective Repeat sends `NAK` once for the missing slot and buffers out-of-order frames at the receiver."

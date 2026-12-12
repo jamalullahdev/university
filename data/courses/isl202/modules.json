@@ -86,6 +86,86 @@
           "examFocus": {
             "testedRule": "VU Midterm exams frequently test the four premises of Faith in Allah, Surah Al-Ikhlas (112:1-4), and the Hadith defining Ihsan.",
             "commonMistake": "Students often describe Tawheed only as \"believing God exists,\" overlooking exclusive worship (Uluhiyyah) which distinguishes believers from pre-Islamic Quraysh."
+          },
+          "learningGuide": {
+            "topicId": "four-premises-of-tawheed",
+            "title": "Explain the four premises of Tawheed",
+            "aliases": [
+              "Tawheed",
+              "Tauheed",
+              "Oneness of Allah",
+              "faith in Allah",
+              "exclusive worship",
+              "Surah An-Nas",
+              "Iman"
+            ],
+            "source": {
+              "title": "Virtual University ISL202 Islamic Studies handout",
+              "fileName": "ISL202_vu_updated_1cxf4jSR.pdf",
+              "sections": [
+                "Lecture 1: Faith",
+                "Faith in Allah",
+                "Surah An-Nas (114:1–3)"
+              ],
+              "pdfPages": [
+                3,
+                4
+              ],
+              "printedPages": [
+                1,
+                2
+              ]
+            },
+            "beginner": {
+              "summary": "Tawheed means the oneness of Allah. The handout asks students to understand what this implies about existence, care for creation, authority, and worship.",
+              "steps": [
+                "Start with existence: Allah exists and was not created.",
+                "Distinguish sustaining creation from having ultimate authority over it.",
+                "Complete the account by explaining why worship is directed to Allah alone."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "The first premise affirms Allah's existence without a creator. The second identifies Allah alone as the Lord who creates and sustains the universe. In this lesson, sustaining describes creation's continuing dependence rather than only its beginning.",
+                "The third premise concerns sovereignty: ultimate authority over creation belongs to Allah alone. The fourth concerns worship: Allah alone is to be worshipped without any partner. The handout discusses why acknowledging creation is incomplete if it omits exclusive worship.",
+                "The handout relates the last three ideas to the opening of Surah An-Nas (114:1–3). The terms Rabb, Malik, and Ilah refer respectively to Lord, King, and God. In the lesson's reading, these connect lordship, sovereignty, and exclusive worship."
+              ],
+              "example": {
+                "prompt": "A classmate summarizes Tawheed as belief that Allah created the universe. Improve the summary in two sentences using the handout's four premises.",
+                "steps": [
+                  "Retain the idea of creation and add the first premise about Allah's uncreated existence.",
+                  "State continuing lordship over creation, then name sovereignty as the distinct claim about authority.",
+                  "Conclude with the implication for worship by naming Allah as the only one to be worshipped."
+                ],
+                "answer": "Allah exists without a creator and alone creates and sustains the universe. Ultimate authority belongs to Allah alone, and worship is directed to Him without partner."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Remember the sequence: existence, lordship, sovereignty, exclusive worship.",
+                "Rabb refers to Lord, Malik to King, and Ilah to God.",
+                "An exam explanation should connect the premises. Belief in creation alone leaves the claim about worship unaddressed."
+              ]
+            },
+            "practice": {
+              "prompt": "Match each term to the idea the handout connects to it in Surah An-Nas: Rabb, Malik, and Ilah. Then identify the remaining premise from the four-part list.",
+              "hint": "Think of sustaining creation, ultimate authority, and the one to whom worship is directed.",
+              "steps": [
+                "Rabb is Lord and is associated here with lordship and sustaining creation.",
+                "Malik is King and relates to sovereignty. Ilah is God and relates to exclusive worship.",
+                "These terms illustrate three ideas. The remaining premise is Allah's existence without a creator."
+              ],
+              "answer": "Rabb — Lord; Malik — King; Ilah — God. The remaining premise is Allah's uncreated existence."
+            },
+            "practiceQuestionIds": [
+              "ISL202-P1-Q02",
+              "ISL202-P1-Q04"
+            ],
+            "diagram": {
+              "alt": "Four cards present existence without a creator, lordship and sustaining creation (Rabb), sovereignty (Malik), and worship without partner (Ilah).",
+              "caption": "A text-only concept map of Lesson 1's four premises, with three terms drawn from the handout's reading of Surah An-Nas.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 272\" role=\"img\" aria-labelledby=\"title desc\" font-family=\"system-ui, sans-serif\"><title id=\"title\">Four premises of Tawheed</title><desc id=\"desc\">Four cards present existence without a creator, lordship and sustaining creation (Rabb), sovereignty (Malik), and worship without partner (Ilah).</desc><rect width=\"600\" height=\"272\" rx=\"12\" fill=\"#fff\"/><text x=\"16\" y=\"31\" font-size=\"22\" font-weight=\"700\" fill=\"#183047\">Four premises of Tawheed</text><rect x=\"16\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">1. Existence</text><text x=\"30\" y=\"103\" font-size=\"14\" fill=\"#29445c\">Allah exists without a creator.</text><text x=\"30\" y=\"124\" font-size=\"14\" fill=\"#29445c\">This is the first premise.</text><rect x=\"306\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">2. Lordship</text><text x=\"320\" y=\"103\" font-size=\"14\" fill=\"#29445c\">Allah creates and sustains.</text><text x=\"320\" y=\"124\" font-size=\"14\" fill=\"#29445c\">Rabb means Lord.</text><rect x=\"16\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">3. Sovereignty</text><text x=\"30\" y=\"207\" font-size=\"14\" fill=\"#29445c\">Allah alone has ultimate authority.</text><text x=\"30\" y=\"228\" font-size=\"14\" fill=\"#29445c\">Malik means King.</text><rect x=\"306\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">4. Worship</text><text x=\"320\" y=\"207\" font-size=\"14\" fill=\"#29445c\">Worship Allah without partner.</text><text x=\"320\" y=\"228\" font-size=\"14\" fill=\"#29445c\">Ilah means God.</text></svg>"
+            }
           }
         },
         {

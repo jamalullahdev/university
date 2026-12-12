@@ -9,77 +9,50 @@
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
   <title>Sign In &amp; Student Enrollment — VU PrepHub</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
-  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=14" />
+  <link rel="stylesheet" href="/css/public.css?v=16" />
 </head>
-<body>
+<body class="vp-auth-page">
   <div data-chrome="header"></div>
 
-  <main class="vp-section">
+  <main class="vp-auth-main">
     <div class="vp-container">
-      <div class="vp-section-head">
-        <span class="vp-badge">Student Portal Authentication</span>
-        <h1>Sign In or Enroll in Three Clear Steps</h1>
-        <p>Owner access (Jamalullah830) and paid student accounts unlock your workspace directly; new students verify their email first, pick subjects, and settle safely via JazzCash.</p>
-      </div>
+      <div class="vp-auth-shell">
+        <div class="vp-auth-panel">
+          <div class="vp-auth-switch" role="tablist" aria-label="Account options">
+            <button type="button" class="is-active" data-auth-view="register" role="tab" aria-selected="true" aria-controls="registerPane">Create account</button>
+            <button type="button" data-auth-view="signin" role="tab" aria-selected="false" aria-controls="signinPane">Sign in</button>
+          </div>
 
-      <div class="vp-split-grid">
-        <!-- Left: Owner & Existing Student Sign-In -->
-        <section class="vp-panel vp-glass" aria-labelledby="signinHeading">
-          <span class="vp-badge" style="margin-bottom:10px;">Existing Account</span>
-          <h2 id="signinHeading" style="font-size:1.55rem;margin-bottom:6px;">Sign In to Workspace</h2>
-          <p style="margin:0 0 18px;font-size:0.9rem;color:var(--ink-muted);">Sign in with your verified VU PrepHub student account or owner credentials.</p>
-
-          <form id="loginForm">
-            <div class="vp-field">
-              <label for="loginEmail">Email Address</label>
-              <input class="vp-input" id="loginEmail" type="email" required autocomplete="email" placeholder="you@vu.edu.pk" />
+          <section id="registerPane" role="tabpanel" aria-labelledby="enrollHeading">
+            <h1 id="enrollHeading">Create your account</h1>
+            <form id="enrollForm">
+              <div class="vp-field"><label for="enrollName">Full name</label><input class="vp-input" id="enrollName" type="text" required minlength="2" autocomplete="name" placeholder="Your full name" /></div>
+              <div class="vp-field"><label for="enrollEmail">Email address</label><input class="vp-input" id="enrollEmail" type="email" required autocomplete="email" placeholder="student@vu.edu.pk" /></div>
+              <div class="vp-field"><label for="enrollPassword">Create password</label><input class="vp-input" id="enrollPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" /><small>Use at least 8 characters.</small></div>
+              <button type="submit" class="vp-btn vp-btn-primary vp-auth-submit">Create account <span aria-hidden="true">↗</span></button>
+            </form>
+            <div id="enrollCourseStep" hidden>
+              <p class="vp-step-caption">Choose the courses you need this semester.</p>
+              <div class="vp-chip-grid" id="enrollCourseChips" role="group" aria-label="Choose courses"></div>
+              <p class="vp-selection-summary"><span id="enrollBundleCount">0</span> selected <strong id="enrollBundlePrice">PKR 0</strong></p>
+              <button type="button" class="vp-btn vp-btn-primary vp-auth-submit" id="enrollContinueBtn">Continue to payment <span aria-hidden="true">↗</span></button>
             </div>
-            <div class="vp-field">
-              <label for="loginPassword">Password</label>
-              <input class="vp-input" id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" />
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <button type="submit" class="vp-btn vp-btn-primary">Sign In &amp; Continue &rarr;</button>
-              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="resetPassBtn">Reset Password</button>
-              <button type="button" class="vp-btn vp-btn-ghost vp-btn-sm" id="resendVerifyBtn" hidden>Resend Verification</button>
-            </div>
-          </form>
+            <div class="vp-status-box" id="enrollStatus" role="status" hidden></div>
+          </section>
 
-          <div class="vp-status-box" id="loginStatus" hidden></div>
-        </section>
-
-        <!-- Right: 3-Step Sequential Enrollment Wizard -->
-        <section class="vp-panel vp-glass" aria-labelledby="enrollHeading">
-          <span class="vp-badge vp-badge-emerald" style="margin-bottom:10px;">Step-by-Step Enrollment</span>
-          <h2 id="enrollHeading" style="font-size:1.55rem;margin-bottom:6px;">New Student Registration</h2>
-          <p style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-muted);">Step 1: Create verified account &rarr; Step 2: Select VU courses &rarr; Step 3: Proceed to JazzCash checkout.</p>
-
-          <form id="enrollForm">
-            <div class="vp-field">
-              <label for="enrollName">Full Name</label>
-              <input class="vp-input" id="enrollName" type="text" required minlength="2" placeholder="Your full name" />
-            </div>
-            <div class="vp-field">
-              <label for="enrollEmail">Email Address</label>
-              <input class="vp-input" id="enrollEmail" type="email" required autocomplete="email" placeholder="student@vu.edu.pk" />
-            </div>
-            <div class="vp-field">
-              <label for="enrollPassword">Create Password (min 8 chars)</label>
-              <input class="vp-input" id="enrollPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" />
-            </div>
-
-            <div class="vp-field">
-              <label>Step 2 · Pick Your Semester Courses (<span id="enrollBundleCount">0</span> selected &mdash; <strong id="enrollBundlePrice">PKR 0</strong>)</label>
-              <div class="vp-chip-grid" id="enrollCourseChips"></div>
-            </div>
-
-            <button type="submit" class="vp-btn vp-btn-primary" style="width:100%;">Create Account &amp; Continue to Checkout &rarr;</button>
-          </form>
-
-          <div class="vp-status-box" id="enrollStatus" hidden></div>
-        </section>
+          <section id="signinPane" role="tabpanel" aria-labelledby="signinHeading" hidden>
+            <h1 id="signinHeading">Welcome back</h1>
+            <form id="loginForm">
+              <div class="vp-field"><label for="loginEmail">Email address</label><input class="vp-input" id="loginEmail" type="email" required autocomplete="email" placeholder="you@vu.edu.pk" /></div>
+              <div class="vp-field"><label for="loginPassword">Password</label><input class="vp-input" id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" /></div>
+              <button type="submit" class="vp-btn vp-btn-primary vp-auth-submit">Sign in <span aria-hidden="true">↗</span></button>
+              <div class="vp-auth-utility"><button type="button" class="vp-link-button" id="resetPassBtn">Reset password</button><button type="button" class="vp-link-button" id="resendVerifyBtn" hidden>Resend verification</button></div>
+            </form>
+            <div class="vp-status-box" id="loginStatus" role="status" hidden></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -87,7 +60,7 @@
   <div data-chrome="footer"></div>
 
   <script src="/js/public-catalog.js?v=12"></script>
-  <script type="module" src="/js/public-chrome.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=16"></script>
   <script type="module">
     import {
       signInStudent,
@@ -96,13 +69,26 @@
       resendVerificationEmail,
       previewBundlePKR,
       callBackend,
-      isOwnerEmail
+      isOwnerEmail,
+      subscribeAuth
     } from "/js/firebase-client.js";
 
     const catalog = Array.isArray(window.VU_PUBLIC_CATALOG) ? window.VU_PUBLIC_CATALOG : [];
     const selectedCourses = new Set();
 
     const params = new URLSearchParams(window.location.search || "");
+    function showAuthView(view) {
+      const register = view !== "signin";
+      document.getElementById("registerPane").hidden = !register;
+      document.getElementById("signinPane").hidden = register;
+      document.querySelectorAll("[data-auth-view]").forEach((button) => {
+        const selected = button.dataset.authView === (register ? "register" : "signin");
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+    }
+    document.querySelectorAll("[data-auth-view]").forEach((button) => button.addEventListener("click", () => showAuthView(button.dataset.authView)));
+    showAuthView(params.get("mode") === "signin" ? "signin" : "register");
     const preCourses = (params.get("courses") || "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
     preCourses.forEach((c) => {
       if (catalog.some((x) => x.code === c)) selectedCourses.add(c);
@@ -138,8 +124,29 @@
     }
     updateBundleSummary();
 
+    subscribeAuth((user) => {
+      if (!user || params.get("mode") === "signin") return;
+      showAuthView("register");
+      document.getElementById("enrollForm").hidden = true;
+      document.getElementById("enrollCourseStep").hidden = false;
+      document.getElementById("enrollHeading").textContent = "Choose your courses";
+      document.querySelectorAll(".vp-steps li").forEach((step, index) => step.classList.toggle("is-current", index === 1));
+      const caption = document.querySelector("#enrollCourseStep .vp-step-caption");
+      if (caption) caption.textContent = `Signed in as ${user.email || "your account"}. Choose your semester courses.`;
+    });
+
     const loginStatus = document.getElementById("loginStatus");
     const resendBtn = document.getElementById("resendVerifyBtn");
+    let workspaceDestination = "/workspace";
+    const next = params.get("next");
+    if (next) {
+      try {
+        const target = new URL(next, window.location.origin);
+        if (target.origin === window.location.origin && target.pathname === "/workspace") {
+          workspaceDestination = `${target.pathname}${target.search}`;
+        }
+      } catch (_) {}
+    }
 
     function showBox(el, text, type = "") {
       el.hidden = false;
@@ -162,10 +169,13 @@
         const access = await callBackend("checkStudentAccess", {});
         if (access && access.authorized) {
           showBox(loginStatus, "Verified! Opening your Study Workspace...", "success");
-          window.location.href = "/workspace";
+          window.location.href = workspaceDestination;
+        } else if (access && access.paymentStatus === "under_review") {
+          showBox(loginStatus, "Your enrollment is under payment review. Access is paused until the review is complete.");
         } else {
           showBox(loginStatus, "Signed in! Select subjects in Checkout to activate your semester pass.", "success");
-          window.location.href = "/checkout";
+          const chosen = Array.from(selectedCourses).join(",");
+          window.location.href = chosen ? `/checkout?courses=${encodeURIComponent(chosen)}` : "/checkout";
         }
       } catch (err) {
         showBox(loginStatus, err.message || "Sign-in failed.", "error");
@@ -201,19 +211,25 @@
       const name = document.getElementById("enrollName").value.trim();
       const email = document.getElementById("enrollEmail").value.trim();
       const password = document.getElementById("enrollPassword").value;
-      if (selectedCourses.size === 0) {
-        showBox(enrollStatus, "Select at least 1 VU course in Step 2 before proceeding.", "error");
-        return;
-      }
       try {
-        showBox(enrollStatus, "Creating student account & sending email verification...");
+        showBox(enrollStatus, "Creating your account...");
         await registerStudent({ name, email, password });
-        const list = Array.from(selectedCourses).join(",");
-        showBox(enrollStatus, "Account created! Redirecting to JazzCash Semester Checkout...", "success");
-        window.location.href = `/checkout?courses=${encodeURIComponent(list)}`;
+        document.getElementById("enrollForm").hidden = true;
+        document.getElementById("enrollCourseStep").hidden = false;
+        document.getElementById("enrollHeading").textContent = "Choose your courses";
+        document.querySelectorAll(".vp-steps li").forEach((step, index) => step.classList.toggle("is-current", index === 1));
+        showBox(enrollStatus, "Check your email for the verification link. You can choose courses now.", "success");
       } catch (err) {
         showBox(enrollStatus, err.message || "Registration failed.", "error");
       }
+    });
+
+    document.getElementById("enrollContinueBtn").addEventListener("click", () => {
+      if (!selectedCourses.size) {
+        showBox(enrollStatus, "Choose at least one course to continue.", "error");
+        return;
+      }
+      window.location.href = `/checkout?courses=${encodeURIComponent(Array.from(selectedCourses).join(","))}`;
     });
   </script>
 </body>

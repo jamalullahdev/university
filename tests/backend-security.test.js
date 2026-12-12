@@ -2,7 +2,7 @@
  * VU PrepHub — Backend, Auth Guard, Content/Exam API & Anti-Scam JazzCash Security Test Suite
  *
  * Pins Review Focus #4, #5, #6 and all non-negotiable security invariants:
- *  - Single owner ONLY: ^jamalullah830@ (explicit regression test rejecting jamalullah813@)
+ *  - Exact verified owner email or explicit server-issued admin claim
  *  - Strict entitlement enforcement (verified + paid + unexpired + entitled course)
  *  - Zero pre-submission answer-key leaks (stripExamAnswers on getPhasePractice & getExamSession)
  *  - Strict Midterm vs Final separation & deterministic topic vs random ordering
@@ -16,15 +16,16 @@
  */
 const assert = require("assert");
 const fs = require("fs");
+const { recordUnsettledOrderStatus } = require("../functions/order-status");
 const http = require("http");
 const os = require("os");
 const path = require("path");
 
 const {
-  OWNER_EMAIL_REGEX,
   CANONICAL_COURSES,
   ALLOWED_COURSES,
   isOwnerAuth,
+  resolveUserAccess,
   requireCourseAccess,
   calculateBundlePKR
 } = require("../functions/auth-guard");
@@ -343,11 +344,11 @@ function test(name, fn) {
 }
 
 // === 1. Owner Auth Guard & Regression Tests ===
-test("1. Owner match: jamalullah830@ passes (case-insensitive) & admin claim passes", () => {
-  assert.strictEqual(OWNER_EMAIL_REGEX.toString(), "/^jamalullah830@/i");
-  assert.strictEqual(isOwnerAuth({ uid: "u1", token: { email: "jamalullah830@gmail.com" } }), true);
-  assert.strictEqual(isOwnerAuth({ uid: "u2", token: { email: "JAMALULLAH830@VU.EDU.PK" } }), true);
-  assert.strictEqual(isOwnerAuth({ uid: "u3", token: { email: "  jamalullah830@outlook.com  " } }), true);
+test("1. Only the exact verified owner email or a server-issued admin claim grants owner access", () => {
+  assert.strictEqual(isOwnerAuth({ uid: "u1", token: { email: "jamalullah830@gmail.com", email_verified: true } }), true);
+  assert.strictEqual(isOwnerAuth({ uid: "u2", token: { email: "JAMALULLAH830@GMAIL.COM", email_verified: true } }), true);
+  assert.strictEqual(isOwnerAuth({ uid: "u3", token: { email: "jamalullah830@outlook.com", email_verified: true } }), false);
+  assert.strictEqual(isOwnerAuth({ uid: "u5", token: { email: "jamalullah830@gmail.com", email_verified: false } }), false);
   assert.strictEqual(isOwnerAuth({ uid: "u4", token: { email: "other@vu.edu.pk", admin: true } }), true);
 });
 
@@ -428,7 +429,7 @@ test("3. requireCourseAccess: rejects guest, jamalullah813@, unpaid, unverified,
   // Owner jamalullah830@ requesting ANY valid course (even with no Firestore doc) -> PASS
   const ownerRes = await requireCourseAccess(
     db,
-    { uid: "uid-owner", token: { email: "jamalullah830@gmail.com", email_verified: false } },
+    { uid: "uid-owner", token: { email: "jamalullah830@gmail.com", email_verified: true } },
     "ISL202"
   );
   assert.strictEqual(ownerRes.role, "owner");
@@ -440,7 +441,10 @@ test("3. requireCourseAccess: rejects guest, jamalullah813@, unpaid, unverified,
 test("4. stripExamAnswers removes `a` and `e` on every question without mutating source", () => {
   const pkg = buildCoursePackageFixture("CS401");
   const sample = pkg.mcqs.slice(0, 10).map((m) => ({ ...m, answer: m.a, secretHint: "leak" }));
+  sample[0].o = ["plain", "**`visible value`**", "`alternative`", "Another option with **`*ptr` in code**"];
   const stripped = stripExamAnswers(sample);
+  assert.deepStrictEqual(stripped[0].o, ["plain", "visible value", "alternative", "Another option with *ptr in code"]);
+  assert.strictEqual(sample[0].o[1], "**`visible value`**");
 
   assert.strictEqual(stripped.length, 10);
   for (let i = 0; i < stripped.length; i++) {
@@ -549,6 +553,18 @@ test("7. buildExamSessionPayload strictly separates Midterm vs Final and strips 
     () => buildExamSessionPayload({ courseCode: "CS401", mcqs: pkg.mcqs, term: "final", phaseId: 2 }),
     (err) => err.code === "invalid-argument"
   );
+});
+
+test("CS401 full midterm includes stack and display while retaining the full original bank", () => {
+  const mcqs = require("../data/courses/cs401/mcqs.json");
+  const session = buildExamSessionPayload({ courseCode: "CS401", mcqs, term: "midterm" });
+  assert.strictEqual(session.totalQuestions, mcqs.filter((question) => question.term === "midterm" || question.midtermEligible).length);
+  assert.ok(session.totalQuestions > 100);
+  assert.ok(session.questions.some((question) => /blue component of the foreground/i.test(question.q)));
+  assert.ok(session.questions.some((question) => /local variable/i.test(question.q)));
+  assert.ok(session.questions.every((question) => question.term === "midterm" && !("a" in question) && !("e" in question)));
+  const display = buildExamSessionPayload({ courseCode: "CS401", mcqs, term: "midterm", phaseId: 5 });
+  assert.ok(display.questions.length > 10);
 });
 
 // === 5. Server-Side Exam Grading ===
@@ -749,8 +765,11 @@ test("13. Static audit: Secret Manager, timingSafeEqual, amount check, anti-repl
   assert.ok(jcSrc.includes("crypto.timingSafeEqual"));
 
   // Owner strictly 830, NEVER 813 in rules or backend
-  assert.ok(fsRules.includes("^jamalullah830@.*"));
-  assert.ok(stRules.includes("^jamalullah830@.*"));
+  for (const rules of [fsRules, stRules]) {
+    assert.ok(rules.includes("get('email', '').lower() == 'jamalullah830@gmail.com'"));
+    assert.ok(rules.includes("get('email_verified', false) == true"));
+  }
+  assert.match(fsRules, /affectedKeys\(\)\.hasOnly\(\[/);
   assert.strictEqual(/813/.test(fsRules), false, "firestore.rules must NEVER mention 813");
   assert.strictEqual(/813/.test(stRules), false, "storage.rules must NEVER mention 813");
   assert.strictEqual(/813/.test(indexSrc), false, "functions/index.js must NEVER mention 813");
@@ -851,6 +870,55 @@ test("16. seed-firestore builds exact 8 doc paths and enforces < 900 KB limit pe
   assert.strictEqual(failSize.violations.length, 1);
 });
 
+test("Unsettled status updates preserve a concurrently paid order", async () => {
+  const orderRef = {};
+  let order = { status: "paid", courses: ["CS401"] };
+  let writes = 0;
+  const db = {
+    runTransaction: (compareAndWrite) => compareAndWrite({
+      get: async (ref) => {
+        assert.strictEqual(ref, orderRef);
+        return { exists: Boolean(order), data: () => order };
+      },
+      update: (ref, changes) => {
+        assert.strictEqual(ref, orderRef);
+        writes++;
+        order = { ...order, ...changes };
+      }
+    })
+  };
+  for (const status of ["pending_mpin", "failed"]) {
+    assert.strictEqual((await recordUnsettledOrderStatus(db, orderRef, { status })).status, "paid");
+  }
+  assert.strictEqual(writes, 0);
+  order = { status: "initiated" };
+  assert.strictEqual((await recordUnsettledOrderStatus(db, orderRef, { status: "failed" })).status, "failed");
+  assert.strictEqual(writes, 1);
+  order = null;
+  assert.strictEqual(await recordUnsettledOrderStatus(db, orderRef, { status: "failed" }), null);
+  assert.strictEqual(writes, 1);
+});
+
+test("Malformed non-null enrollment expiry denies dashboard and course access", async () => {
+  const db = createMockDb({ student: {
+    paymentStatus: "paid", entitledCourses: ["CS401"], expiresAt: "invalid-date"
+  } });
+  const auth = { uid: "student", token: { email_verified: true, email: "student@example.com" } };
+  assert.strictEqual((await resolveUserAccess(db, auth)).authorized, false);
+  await assert.rejects(() => requireCourseAccess(db, auth, "CS401"), { code: "permission-denied" });
+});
+
+test("Payment review hold denies both dashboard and direct course access", async () => {
+  const db = createMockDb({ student: {
+    paymentStatus: "paid", entitledCourses: ["CS401"], expiresAt: null, accessHold: true
+  } });
+  const auth = { uid: "student", token: { email_verified: true, email: "student@example.com" } };
+  assert.strictEqual((await resolveUserAccess(db, auth)).authorized, false);
+  await assert.rejects(() => requireCourseAccess(db, auth, "CS401"), { code: "permission-denied" });
+  const rules = fs.readFileSync(path.join(ROOT, "firestore.rules"), "utf8");
+  assert.match(rules, /userData\(\)\.get\('accessHold', false\) != true/);
+});
+
 // === 10. Live Loopback HTTP Integration Test (pipeline/dev-api-server.js) ===
 test("17. dev-api-server loopback HTTP contract matches Cloud Functions across owner, unpaid, fake-owner, guest & paid roles", async () => {
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "vu-devapi-test-"));
@@ -864,6 +932,7 @@ test("17. dev-api-server loopback HTTP contract matches Cloud Functions across o
 
   for (const code of ["CS401", "ISL202"]) {
     const pkg = buildCoursePackageFixture(code);
+    if (code === "CS401") pkg.mcqs = require("../data/courses/cs401/mcqs.json");
     const dir = path.join(dataDir, code.toLowerCase());
     fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(pkg.meta));
     fs.writeFileSync(path.join(dir, "study_plan.json"), JSON.stringify(pkg.study_plan));
@@ -884,6 +953,17 @@ test("17. dev-api-server loopback HTTP contract matches Cloud Functions across o
     const wsHtml = await httpRequest({ port, method: "GET", reqPath: "/workspace" });
     assert.strictEqual(wsHtml.status, 200);
     assert.ok(wsHtml.text.includes("Workspace"));
+
+    const sameOrigin = await httpRequest({
+      port, reqPath: "/api/v1/health", headers: { Origin: `http://127.0.0.1:${port}` }
+    });
+    assert.strictEqual(sameOrigin.status, 200);
+    const otherOrigin = await httpRequest({
+      port, method: "OPTIONS", reqPath: "/api/v1/getCourseOverview", headers: { Origin: "https://example.com" }
+    });
+    assert.strictEqual(otherOrigin.status, 403);
+    const otherHost = await httpRequest({ port, reqPath: "/api/v1/health", headers: { Host: "example.com" } });
+    assert.strictEqual(otherHost.status, 403);
 
     // Path traversal blocked
     const trav = await httpRequest({ port, method: "GET", reqPath: "/../courses/cs401/mcqs.json" });

@@ -8,10 +8,10 @@ service cloud.firestore {
     function isPlatformOwner() {
       return isSignedIn()
         && (
-          request.auth.token.admin == true
+          request.auth.token.get('admin', false) == true
           || (
-            request.auth.token.email != null
-            && request.auth.token.email.lower().matches('^jamalullah830@.*')
+            request.auth.token.get('email_verified', false) == true
+            && request.auth.token.get('email', '').lower() == 'jamalullah830@gmail.com'
           )
         );
     }
@@ -34,6 +34,7 @@ service cloud.firestore {
           isVerified()
           && exists(/databases/$(database)/documents/users/$(request.auth.uid))
           && userData().paymentStatus == 'paid'
+          && userData().get('accessHold', false) != true
           && (userData().expiresAt == null || userData().expiresAt > request.time)
           && userData().entitledCourses is list
           && courseCode in userData().entitledCourses
@@ -51,9 +52,8 @@ service cloud.firestore {
           'email', 'displayName', 'theme', 'progress', 'lastCourse', 'selectedCourses', 'createdAt', 'updatedAt'
         ]);
       allow update: if isOwner(uid)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-          'entitledCourses', 'planTier', 'paymentStatus', 'expiresAt',
-          'activeSessionId', 'role', 'verifiedOrderIds', 'jazzcashTxnHistory'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'theme', 'progress', 'lastCourse', 'selectedCourses', 'updatedAt'
         ]);
       allow delete: if isOwner(uid);
     }
@@ -72,6 +72,21 @@ service cloud.firestore {
     match /paymentAuditLogs/{logId} {
       allow read: if isPlatformOwner();
       allow write: if false;
+    }
+
+    // Owner-phone message candidates. The bridge Function writes these;
+    // neither students nor browsers can submit or edit payment evidence here.
+    match /paymentMessageReceipts/{transactionId} {
+      allow read: if isPlatformOwner();
+      allow write: if false;
+    }
+
+    match /usedQrReceipts/{transactionId} {
+      allow read, write: if false;
+    }
+
+    match /qrPaymentClaims/{transactionId} {
+      allow read, write: if false;
     }
 
     // Protected course content, full-term study modules, and mind maps.

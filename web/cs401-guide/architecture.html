@@ -1,0 +1,665 @@
+<header class="guide-chapter-heading">
+<h1 id="guide-title" tabindex="-1">PHASE 1 — Introduction to Assembly &amp; Intel iAPX88 Architecture (Chapter 1)</h1>
+</header>
+<section class="guide-topic" id="topic-1-1">
+<h2>1.1 Why Assembly Exists &amp; Why Compilers Slow Programs Down</h2>
+<h3>Simple Idea</h3>
+<p>Imagine you speak English and your helper only speaks Japanese, so you hire a translator. Whenever you ask the helper to "bring a glass of water," the translator adds extra polite sentences and double-checks every step because the translator does not know what you really intend. Those extra words waste time.</p>
+<p>A <strong>High-Level Language</strong> (like C++ or Java) is English; the <strong>Central Processing Unit (CPU)</strong> speaks Japanese (binary <code>0</code>s and <code>1</code>s); and the <strong>Compiler</strong> is that translator. <strong>Assembly Language</strong> lets <em>you</em> speak directly to the CPU without a wasteful translator in the middle.</p>
+<h3>University-Level Concept (Exact Syllabus Points)</h3>
+<ul>
+<li>High-level languages are designed to be close to humans, which creates a <strong>semantic distance</strong> from the machine hardware.</li>
+<li>A <strong>Compiler</strong> bridges this distance, but because a compiler is a mechanical program with limited understanding of your overall logic, it plays safe and generates <strong>extra overhead instructions</strong>:</li>
+</ul>
+<ol>
+<li><strong>Generic Stack Frame Setup/Teardown:</strong> Saving and restoring registers on every function call even if the callee never modifies them.</li>
+<li><strong>Unnecessary Memory Traffic:</strong> Reloading variables from slow external <strong>Random Access Memory (RAM)</strong> instead of keeping hot values inside fast CPU registers.</li>
+<li><strong>Generic Safety/Alignment Overhead:</strong> Handling general cases rather than tailoring instructions to exact hardware needs.</li>
+</ol>
+<ul>
+<li><strong>Assembly Language</strong> has a <strong>1-to-1 correspondence</strong> between each human-readable <strong>mnemonic</strong> (like <code>MOV</code>, <code>ADD</code>, <code>JMP</code>) and a single CPU machine instruction. An <strong>Assembler</strong> (such as <strong>NASM — Netwide Assembler</strong>) translates mnemonics directly into exact machine opcodes without inventing hidden logic.</li>
+<li><strong>When Assembly is essential:</strong> Operating System kernels, device drivers, interrupt handlers, embedded systems, and tight performance-critical loops.</li>
+</ul>
+<section class="mcq-box" data-box="1">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.1 (3 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.1.1.</strong> Why does a compiled High-Level Language (HLL) program generally execute slower than well-written Assembly Language?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because compilers have limited context of the whole program and insert extra generic stack-frame, register-saving, and RAM-access overhead instructions</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because High-Level Languages cannot use the Arithmetic Logic Unit (ALU)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because the CPU runs High-Level Language instructions on a slower clock speed</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because compilers do not generate binary machine code</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — High-Level Languages have a large semantic distance from hardware. A compiler plays safe by emitting generic stack-frame setup/teardown and reloading variables from slow external Random Access Memory (RAM) instead of keeping hot values in CPU registers.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.1.2.</strong> What is the exact relationship between an Assembly Language mnemonic (such as MOV or ADD) and a CPU machine instruction?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>One-to-many (one mnemonic produces dozens of machine instructions)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>One-to-one (each assembly instruction translates directly into one machine instruction)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Many-to-one (several assembly lines merge into one machine opcode)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Assembly mnemonics are interpreted line-by-line at runtime without translation</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Assembly Language has a strict 1-to-1 correspondence with machine language. An Assembler (such as Netwide Assembler, NASM) translates each mnemonic directly into its exact binary machine opcode.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.1.3.</strong> Which of the following tasks most strongly requires Assembly Language programming?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Designing a static HTML marketing website</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Writing Operating System (OS) kernels, device drivers, interrupt handlers, and hardware-critical loops</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Creating a spreadsheet budget chart</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Editing a Word document</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Assembly Language is essential wherever direct hardware access, deterministic timing, or minimal memory footprint is required—such as Operating System kernels, device drivers, embedded firmware, and interrupt handlers.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-1-2">
+<h2>1.2 Basic Computer Architecture: Processor, Memory &amp; The Three Buses</h2>
+<h3>Simple Idea</h3>
+<p>Think of a computer as two main parts:</p>
+<ol>
+<li><strong>The Processor (CPU — Central Processing Unit):</strong> The smart boss who knows <em>how</em> to add, subtract, and make decisions, sitting at a tiny desk.</li>
+<li><strong>External Memory (RAM — Random Access Memory):</strong> A huge, dumb warehouse across the room containing millions of numbered lockers (each locker holds <strong>1 Byte = 8 Bits</strong>). Memory cannot think or act on its own—just like an obedient servant or a postman who must be told <em>the exact house address</em> and <em>whether to pick up or drop off a letter</em>.</li>
+</ol>
+<p>To communicate between the CPU and RAM, three bundles of copper wires called <strong>Buses</strong> connect them:</p>
+<ol>
+<li><strong>Address Bus (Unidirectional: CPU → Memory ONLY)</strong></li>
+</ol>
+<ul>
+<li><em>Simple Idea:</em> The CPU shouts the exact locker number down this megaphone so Memory knows <em>which</em> byte to open. Memory never tells the CPU an address, so traffic goes one way only.</li>
+<li><em>University Rule:</em> On the Intel <strong>8088 (iAPX88)</strong>, the Address Bus is <strong>20 bits wide</strong>. That means the CPU can generate <code>2<sup>20</sup> = 1,048,576</code> unique addresses = <strong>1 Megabyte (1 MB)</strong> of memory, numbered from <code>0x00000</code> to <code>0xFFFFF</code>.</li>
+</ul>
+<ol>
+<li><strong>Data Bus (Bidirectional: CPU ↔ Memory)</strong></li>
+</ol>
+<ul>
+<li><em>Simple Idea:</em> The delivery hallway where the actual data travels back and forth. During a <strong>Read</strong>, data flows Memory → CPU. During a <strong>Write</strong>, data flows CPU → Memory.</li>
+<li><em>University Rule:</em> The <strong>8088</strong> has an <strong>8-bit external Data Bus</strong> (transfers 1 byte per bus cycle, even though its internal registers are 16-bit), whereas the <strong>8086</strong> has a <strong>16-bit external Data Bus</strong> (transfers 2 bytes per bus cycle).</li>
+</ul>
+<ol>
+<li><strong>Control Bus (Bidirectional — Classic Exam Subjective Question!)</strong></li>
+</ol>
+<ul>
+<li><em>Simple Idea:</em> First, the CPU sends a signal telling Memory "I want to READ now" or "I want to WRITE now" so both don't talk at the same time (synchronization). <strong>Wait — if Memory is dumb, why is the Control Bus bidirectional?</strong> Imagine you send a servant to fetch a book from the drawing room, and the door is locked. The servant cannot wait silently forever—he must walk back and tell you <em>"the door is locked / device is busy or ready!"</em></li>
+<li><em>University Rule:</em> The Control Bus carries <strong>CPU → Memory/I/O</strong> synchronization lines (<code>MEMR</code> Memory Read, <code>MEMW</code> Memory Write, <code>IOR</code> I/O Read, <code>IOW</code> I/O Write) <strong>AND</strong> <strong>Peripheral/Memory → CPU</strong> feedback lines (such as <code>READY</code> wait-states, <code>INTR</code> Hardware Interrupt Request, and bus error signals). That is why the Control Bus is <strong>bidirectional</strong>.</li>
+</ul>
+<h3>How the CPU Proceeds Step-by-Step (The Instruction Cycle)</h3>
+<p>Every time your computer runs a program, the CPU repeats three hardware steps continuously:</p>
+<ol>
+<li><strong>Fetch:</strong> The CPU looks at its bookmark register (<code>IP</code> paired with <code>CS</code>), puts that address on the <strong>Address Bus</strong>, sends <code>MEMR</code> on the <strong>Control Bus</strong>, receives the instruction bytes over the <strong>Data Bus</strong>, and advances <code>IP</code> to the next instruction.</li>
+<li><strong>Decode:</strong> Internal circuitry examines the binary <strong>opcode</strong> (operation code) to see what operation is requested and where the operands live (inside Registers or in external RAM).</li>
+<li><strong>Execute:</strong> The <strong>Arithmetic and Logic Unit (ALU)</strong> performs the operation. If the operands are already in internal <strong>Registers</strong>, execution finishes immediately inside the CPU. If an operand lives in external <strong>RAM</strong>, the CPU performs another Address/Control/Data bus trip to fetch it or write the result back.</li>
+</ol>
+<section class="mcq-box" data-box="2">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.2 (6 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.2.1.</strong> Which statement accurately describes the internal and external bus widths of the Intel 8088 processor?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>16-bit internal registers, 8-bit external data bus, and 20-bit address bus</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>8-bit internal registers, 16-bit external data bus, and 16-bit address bus</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>16-bit internal registers, 16-bit external data bus, and 24-bit address bus</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>32-bit internal registers, 8-bit external data bus, and 20-bit address bus</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — The Intel 8088 is an iAPX88 16-bit processor internally (16-bit registers and Arithmetic Logic Unit (ALU)) paired with an 8-bit external data bus and a 20-bit address bus capable of accessing 1 MB of memory.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.2.2.</strong> Which system bus is strictly unidirectional, carrying memory and I/O locations from the CPU to RAM and peripherals?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Data Bus</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Address Bus</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Control Bus</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Expansion Bus</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — The Address Bus is unidirectional because only the Bus Interface Unit (BIU) drives target addresses out to memory and I/O devices, whereas the Data Bus is bidirectional.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.2.3.</strong> Why is the Control Bus bidirectional even though Random Access Memory (RAM) is a passive/dumb storage device?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because RAM initiates programs on its own without the CPU</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because the CPU sends Read/Write commands AND memory/peripherals must send back status, READY/wait-state, error, or Hardware Interrupt Request (INTR) signals</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because the Control Bus carries 16-bit data words back to AX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because the Address Bus is missing on the Intel 8088</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Just like a servant who finds a locked door must report back to the boss, peripherals and slower memory chips must send READY, wait-state, or interrupt signals back to the CPU—making the Control Bus bidirectional.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.2.4.</strong> What is the correct order of the three hardware steps in the CPU Instruction Cycle?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Execute -&gt; Fetch -&gt; Decode</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Decode -&gt; Fetch -&gt; Execute</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Fetch -&gt; Decode -&gt; Execute</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Fetch -&gt; Execute -&gt; Store only</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The CPU continuously repeats Fetch (read next instruction at CS:IP from RAM), Decode (identify opcode and operands), and Execute (perform operation in the Arithmetic and Logic Unit).</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.2.5.</strong> Which unit inside the Intel 8088 houses the Arithmetic Logic Unit (ALU) and decodes instructions fetched from the prefetch queue?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Bus Interface Unit (BIU)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Programmable Interrupt Controller (PIC)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Memory Management Unit (MMU)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Execution Unit (EU)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — The Execution Unit (EU) contains the Arithmetic Logic Unit (ALU), general registers, pointer/index registers, and FLAGS, whereas the Bus Interface Unit (BIU) handles bus reads, writes, and 20-bit address generation.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.2.6.</strong> How many total bytes of physical memory can the Intel 8088 address using its 20-bit address bus?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>1,048,576 bytes (1 MB)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>16,777,216 bytes (16 MB)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>4,294,967,296 bytes (4 GB)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>65,536 bytes (64 KB)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — With 20 address lines (A19..A0), the 8088 accesses 2^20 = 1,048,576 bytes (1 MB), spanning physical addresses 00000h through FFFFFh.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-1-3">
+<h2>1.3 Registers &amp; Why the CPU Needs Them</h2>
+<h3>Simple Idea</h3>
+<p>Walking across the room to the RAM warehouse for every single step of a math problem (<code>a + b + c</code>) would be painfully slow—and notice something even more important: <strong>RAM has no calculator inside it!</strong> You cannot tell two lockers in RAM to add themselves together. You <em>must</em> bring numbers onto the CPU's desk first. Those tiny, lightning-fast pockets right inside the CPU are called <strong>Registers</strong>.</p>
+<h3>University-Level: Complete Intel iAPX88 (8088) Register Set (14 Registers, All 16-Bit)</h3>
+<h4>Group A: 4 General-Purpose Registers (Can Split into 8-Bit High <code>H</code> &amp; Low <code>L</code>)</h4>
+<p><strong>Simple Idea:</strong> Imagine 4 scratchpad boxes on the CPU's desk. Each box is <strong>16 bits wide</strong> (2 bytes), and each box has a divider down the middle so you can use either the <strong>whole 16-bit box</strong> (<code>AX</code>), just its <strong>left 8-bit half</strong> (<code>AH</code> = High byte), or just its <strong>right 8-bit half</strong> (<code>AL</code> = Low byte). Because <code>AH</code> and <code>AL</code> are physically part of <code>AX</code>, changing <code>AL</code> immediately changes the right half of <code>AX</code>!</p>
+<ul>
+<li><em>Concrete Example:</em> If <code>mov ax, 0x4E29</code>, then <code>AH = 0x4E</code> and <code>AL = 0x29</code>. If you then run <code>mov al, 0x10</code>, <code>AX</code> instantly becomes <strong><code>0x4E10</code></strong> (<code>AH</code> stays <code>0x4E</code>).</li>
+</ul>
+<p>Even though you can store normal numbers in any of these 4 boxes, the Intel 8088 hardware gives <strong>each one a special built-in superpower</strong>:</p>
+<ul>
+<li><strong><code>AX</code> (Accumulator Register — <code>AH</code>, <code>AL</code>):</strong> Think of <code>AX</code> as the CPU's <strong>main calculator screen</strong>. Whenever you multiply (<code>MUL</code>), divide (<code>DIV</code>), talk to hardware ports (<code>IN</code>/<code>OUT</code>), or load/store string characters (<code>LODS</code>/<code>STOS</code>/<code>SCAS</code>), the CPU <em>automatically</em> uses <code>AX</code> (or <code>AL</code>) without you even naming it. It also produces the shortest, fastest machine code.</li>
+<li><strong><code>BX</code> (Base Register — <code>BH</code>, <code>BL</code>):</strong> Think of <code>BX</code> as the <strong>only general-purpose register allowed to hold a house address (memory offset)</strong>. You can write <code>mov ax, [bx]</code> to fetch the value stored in RAM at the address inside <code>BX</code>, whereas <code>mov ax, [ax]</code>, <code>mov ax, [cx]</code>, and <code>mov ax, [dx]</code> are all <strong>illegal</strong>! By default, <code>[bx]</code> looks inside the <strong>Data Segment (<code>DS</code>)</strong>.</li>
+<li><strong><code>CX</code> (Count Register — <code>CH</code>, <code>CL</code>):</strong> Think of <code>CX</code> as the CPU's <strong>built-in countdown timer</strong>. Put <code>10</code> in <code>CX</code> (<code>mov cx, 10</code>) and use <code>LOOP label</code> or <code>REP MOVSW</code> — every single round, the CPU automatically subtracts <code>1</code> from <code>CX</code> and stops when <code>CX</code> hits <code>0</code>. Its low half <strong><code>CL</code></strong> is also required whenever you shift or rotate by more than 1 bit (<code>mov cl, 4; shl ax, cl</code>).</li>
+<li><strong><code>DX</code> (Data Register — <code>DH</code>, <code>DL</code>):</strong> Think of <code>DX</code> as <strong><code>AX</code>'s overflow partner</strong> for big 32-bit math. When you multiply two 16-bit numbers (<code>mul bx</code>), the 32-bit answer is too big for <code>AX</code> alone, so the CPU puts the upper 16 bits in <code>DX</code> and lower 16 bits in <code>AX</code> (<code>DX:AX</code>). Similarly, <code>div bx</code> divides the 32-bit number <code>DX:AX</code> by <code>BX</code>, placing the Quotient in <code>AX</code> and the Remainder in <code>DX</code>. <code>DX</code> also holds 16-bit I/O port addresses (<code>&gt; 255</code>).</li>
+</ul>
+<table><thead><tr><th>Register</th><th>Full Name</th><th>8-Bit Halves</th><th>Dedicated Hardware Role (Exam Must-Know)</th></tr></thead><tbody>
+<tr><td><strong><code>AX</code></strong></td><td><strong>Accumulator Register</strong></td><td><code>AH</code>, <code>AL</code></td><td>Primary arithmetic register. Implicitly used by <code>MUL</code> (multiply), <code>DIV</code> (divide), <code>IN</code>/<code>OUT</code> (I/O ports), <code>LODS</code>, <code>STOS</code>, <code>SCAS</code>, and shortest machine encodings.</td></tr>
+<tr><td><strong><code>BX</code></strong></td><td><strong>Base Register</strong></td><td><code>BH</code>, <code>BL</code></td><td>The <strong>ONLY</strong> general-purpose register that can hold a memory offset inside brackets (<code>[bx]</code>). Defaults to <code>DS</code>.</td></tr>
+<tr><td><strong><code>CX</code></strong></td><td><strong>Count Register</strong></td><td><code>CH</code>, <code>CL</code></td><td>Automatic counter decremented by <code>LOOP</code> and string repeat prefixes (<code>REP</code>, <code>REPE</code>, <code>REPNE</code>). Also <code>CL</code> holds variable shift/rotate counts (<code>shl ax, cl</code>).</td></tr>
+<tr><td><strong><code>DX</code></strong></td><td><strong>Data Register</strong></td><td><code>DH</code>, <code>DL</code></td><td>Acts as the upper 16 bits in 32-bit <code>DX:AX</code> multiplication/division, and holds 16-bit I/O port numbers (<code>&gt; 255</code>) for <code>IN</code>/<code>OUT</code>.</td></tr>
+</tbody></table>
+<h4>Group B: 5 Pointer &amp; Index Registers (Strictly 16-Bit — Cannot Split into 8-Bit!)</h4>
+<p><strong>Simple Idea:</strong> Unlike <code>AX..DX</code> (which usually hold <em>data</em> like <code>5</code> or <code>'A'</code>), Pointer and Index registers hold <strong>memory offsets</strong> (locations inside a 64 KB segment — like page numbers inside a chapter). Because every offset in 8088 is 16 bits wide (<code>0x0000</code>–<code>0xFFFF</code>), these 5 registers can <strong>never</strong> be split into 8-bit halves.</p>
+<ul>
+<li><strong><code>IP</code> (Instruction Pointer — locked to <code>CS</code>):</strong> The CPU's <strong>automatic bookmark</strong>. It always holds the offset of the <strong>next instruction</strong> to fetch from the Code Segment (<code>CS:IP</code>). You can <em>never</em> write <code>mov ip, 0x0200</code> — only jumps (<code>JMP</code>, <code>JZ</code>), <code>CALL</code>, <code>RET</code>, and <code>INT</code>/<code>IRET</code> change <code>IP</code>.</li>
+<li><strong><code>SP</code> (Stack Pointer — locked to <code>SS</code>):</strong> Always points to the <strong>very top plate</strong> on the Stack (<code>SS:SP</code>). Every time you <code>PUSH</code> a 16-bit word, the CPU automatically subtracts <code>2</code> from <code>SP</code> and stores the word; every <code>POP</code> reads the word and adds <code>2</code> to <code>SP</code>.</li>
+<li><strong><code>BP</code> (Base Pointer — defaults to <code>SS</code>, overridable):</strong> Because <code>SP</code> keeps moving up and down whenever you <code>PUSH</code> or <code>POP</code> inside a function, reading arguments using <code>SP</code> would be a nightmare (and <code>[sp+4]</code> is illegal anyway!). So at the start of a function we copy <code>SP</code> into <code>BP</code> (<code>mov bp, sp</code>). <code>BP</code> stays <strong>frozen like an anchor</strong> so parameters are always cleanly at <code>[bp+4]</code>, <code>[bp+6]</code> and local variables at <code>[bp-2]</code>.</li>
+<li><strong><code>SI</code> (Source Index — defaults to <code>DS</code>, overridable):</strong> Think of <code>SI</code> as your <strong>left finger pointing at the item you are copying FROM</strong> in an array or string (<code>DS:SI</code>).</li>
+<li><strong><code>DI</code> (Destination Index — defaults to <code>DS</code>, or <code>ES</code> in string ops):</strong> Think of <code>DI</code> as your <strong>right finger pointing at the empty slot you are copying TO</strong> (<code>ES:DI</code> in string instructions like <code>MOVSW</code> or <code>STOSW</code>, such as writing to Video Memory <code>0xB800</code>).</li>
+</ul>
+<table><thead><tr><th>Register</th><th>Full Name</th><th>Default Segment</th><th>Locked?</th><th>Hardware Role</th></tr></thead><tbody>
+<tr><td><strong><code>IP</code></strong></td><td><strong>Instruction Pointer</strong></td><td><code>CS</code></td><td><strong>YES (Locked!)</strong></td><td>Always holds the offset of the <strong>next instruction</strong> to fetch. Cannot be modified by <code>MOV</code>; only Jumps, <code>CALL</code>, <code>RET</code>, and <code>INT</code>/<code>IRET</code> change <code>IP</code>.</td></tr>
+<tr><td><strong><code>SP</code></strong></td><td><strong>Stack Pointer</strong></td><td><code>SS</code></td><td><strong>YES (Locked!)</strong></td><td>Always points to the <strong>top of the Stack</strong>. Automatically decremented by 2 on <code>PUSH</code>/<code>CALL</code> and incremented by 2 on <code>POP</code>/<code>RET</code>.</td></tr>
+<tr><td><strong><code>BP</code></strong></td><td><strong>Base Pointer</strong></td><td><code>SS</code></td><td>No (Overridable)</td><td>Anchors the <strong>Stack Frame</strong> inside subroutines so you can read parameters (<code>[bp+4]</code>) and local variables (<code>[bp-2]</code>) cleanly while <code>SP</code> moves.</td></tr>
+<tr><td><strong><code>SI</code></strong></td><td><strong>Source Index</strong></td><td><code>DS</code></td><td>No (Overridable)</td><td>Holds the source memory offset in string operations (<code>DS:SI</code>) and general array indexing.</td></tr>
+<tr><td><strong><code>DI</code></strong></td><td><strong>Destination Index</strong></td><td><code>DS</code> (or <code>ES</code> in strings)</td><td>No (Overridable)</td><td>Holds the destination memory offset in string operations (<code>ES:DI</code>) and general array indexing.</td></tr>
+</tbody></table>
+<h4>Group C: 4 Segment Registers (16-Bit Base Addresses)</h4>
+<p><strong>Simple Idea:</strong> Your 1 MB RAM is divided into 64 KB "chapters" (segments). The 4 Segment Registers tell the CPU <strong>which 4 chapters are currently open on your desk</strong> at the same time:</p>
+<ul>
+<li><strong><code>CS</code> (Code Segment):</strong> Points to the 64 KB chapter holding your program's <strong>executable instructions</strong> (always paired with <code>IP</code>).</li>
+<li><strong><code>DS</code> (Data Segment):</strong> Points to the 64 KB chapter holding your program's <strong>variables and arrays</strong> (default for <code>[bx]</code>, <code>[si]</code>, <code>[di]</code>, and <code>[label]</code>).</li>
+<li><strong><code>SS</code> (Stack Segment):</strong> Points to the 64 KB chapter holding your <strong>Stack</strong> (always paired with <code>SP</code>, and default for <code>[bp]</code>).</li>
+<li><strong><code>ES</code> (Extra Segment):</strong> A <strong>second Data Segment</strong> open at the same time — mandatory as the destination segment for string instructions (<code>ES:DI</code>) and used to point directly at <strong>Video Memory (<code>0xB800</code>)</strong> so you can write characters onto the screen while <code>DS</code> still points to your variables!</li>
+<li><em>(Exam Rule: You can NEVER load a constant directly into a segment register like <code>mov ds, 0xB800</code> — always go through a general register first: <code>mov ax, 0xB800</code> → <code>mov es, ax</code>!)</em></li>
+</ul>
+<h4>Group D: The 16-Bit Flags Register (All 9 Active Flags — Zero Shortcuts!)</h4>
+<p><strong>Simple Idea:</strong> Imagine a car dashboard with 9 tiny indicator lights (<code>0</code> = OFF, <code>1</code> = ON). The Flags Register is <strong>NOT</strong> a single number—each bit is an independent switch:</p>
+<ul>
+<li><strong>6 Status Lights (<code>CF, PF, AF, ZF, SF, OF</code>)</strong> turn ON/OFF automatically after math or logic (<code>ADD</code>, <code>SUB</code>, <code>CMP</code>) to tell the CPU <em>"Was the answer zero? Negative? Did it overflow?"</em> — this is how <code>JZ</code>, <code>JA</code>, and <code>JG</code> decide whether to jump!</li>
+<li><strong>3 Control Switches (<code>TF, IF, DF</code>)</strong> are flipped by <em>you</em> (using instructions like <code>CLD</code>/<code>STD</code>, <code>CLI</code>/<code>STI</code>) to tell the CPU <em>how to behave</em>.</li>
+<li><em>Beginner Trap (<code>CF</code> vs. <code>OF</code>):</em> Suppose <code>AL = 0x7F</code> (<code>+127</code>) and you run <code>ADD AL, 1</code> → <code>AL</code> becomes <code>0x80</code>. As an <strong>unsigned</strong> number (<code>0..255</code>), <code>127 + 1 = 128</code> fits fine, so <strong><code>CF = 0</code></strong>. As a <strong>signed</strong> number (<code>-128..+127</code>), <code>+127 + 1</code> flipped into <code>-128</code> (wrong sign!), so <strong><code>OF = 1</code></strong>! That is why the CPU tracks <strong>both</strong> <code>CF</code> (unsigned overflow) and <code>OF</code> (signed overflow) separately.</li>
+</ul>
+<table><thead><tr><th>Bit</th><th>Abbr</th><th>Full Name</th><th>Type</th><th>Exact Meaning &amp; Exam Importance</th></tr></thead><tbody>
+<tr><td><strong>0</strong></td><td><strong><code>CF</code></strong></td><td><strong>Carry Flag</strong></td><td>Status</td><td><code>1</code> if an <strong>unsigned</strong> addition carries out of the leftmost bit (MSB), or a subtraction needs to borrow. Also catches bits shifted/rotated out (<code>SHL</code>, <code>SHR</code>, <code>RCL</code>).</td></tr>
+<tr><td><strong>2</strong></td><td><strong><code>PF</code></strong></td><td><strong>Parity Flag</strong></td><td>Status</td><td><code>1</code> if the <strong>lowest 8 bits (low byte only!)</strong> of the result contain an <strong>EVEN</strong> number of <code>1</code> bits; <code>0</code> if odd.</td></tr>
+<tr><td><strong>4</strong></td><td><strong><code>AF</code></strong></td><td><strong>Auxiliary Carry Flag</strong></td><td>Status</td><td><code>1</code> if there is a carry/borrow between bit 3 and bit 4 (the lower 4-bit <strong>nibble</strong>). Used for <strong>BCD (Binary Coded Decimal)</strong> arithmetic.</td></tr>
+<tr><td><strong>6</strong></td><td><strong><code>ZF</code></strong></td><td><strong>Zero Flag</strong></td><td>Status</td><td><code>1</code> if the result of the last operation was exactly <strong><code>0</code></strong>; <code>0</code> if non-zero.</td></tr>
+<tr><td><strong>7</strong></td><td><strong><code>SF</code></strong></td><td><strong>Sign Flag</strong></td><td>Status</td><td>Copies the <strong>Most Significant Bit (MSB)</strong> of the result (<code>1</code> = negative, <code>0</code> = positive in 2's-complement signed arithmetic).</td></tr>
+<tr><td><strong>8</strong></td><td><strong><code>TF</code></strong></td><td><strong>Trap Flag</strong></td><td>Control</td><td>When <code>1</code>, puts CPU into <strong>Single-Step Mode</strong> (fires Interrupt <code>1</code> after <em>every</em> instruction—this is how <code>AFD</code> Debugger steps line by line!).</td></tr>
+<tr><td><strong>9</strong></td><td><strong><code>IF</code></strong></td><td><strong>Interrupt Flag</strong></td><td>Control</td><td>When <code>1</code> (<code>STI</code>), CPU responds to external maskable hardware interrupts (keyboard, timer); when <code>0</code> (<code>CLI</code>), CPU ignores them.</td></tr>
+<tr><td><strong>10</strong></td><td><strong><code>DF</code></strong></td><td><strong>Direction Flag</strong></td><td>Control</td><td>Controls string instructions: <code>0</code> (<code>CLD</code> = Clear Direction Flag) auto-<strong>increments</strong> <code>SI</code>/<code>DI</code>; <code>1</code> (<code>STD</code> = Set Direction Flag) auto-<strong>decrements</strong> <code>SI</code>/<code>DI</code>.</td></tr>
+<tr><td><strong>11</strong></td><td><strong><code>OF</code></strong></td><td><strong>Overflow Flag</strong></td><td>Status</td><td><code>1</code> if a <strong>signed</strong> result cannot fit in the destination size (e.g., adding two positive signed numbers produces a negative result, or two negatives produce a positive).</td></tr>
+</tbody></table>
+<figure class="guide-diagram">
+<a href="/cs401-guide/registers.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/registers.svg" alt="Intel 8088 Internal Register Architecture: General-Purpose (byte-splittable), Segment, and Pointer/Index Registers." loading="lazy" decoding="async" /></a>
+<figcaption>Intel 8088 Internal Register Architecture: General-Purpose (byte-splittable), Segment, and Pointer/Index Registers.</figcaption>
+</figure>
+<section class="mcq-box" data-box="3">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.3 (20 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.3.1.</strong> Which group of Intel 8088 registers can be split individually into 8-bit High and Low byte registers?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>SI, DI, BP, and SP</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>IP, SP, AX, and BX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CS, DS, SS, and ES</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AX, BX, CX, and DX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — Only the four general-purpose registers (AX, BX, CX, DX) split into 8-bit halves (AH/AL, BH/BL, CH/CL, DH/DL). Segment, pointer, and index registers are strictly 16-bit.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.3.2.</strong> After executing MOV AX, 0x4E29 followed by MOV AL, 0x10, what value does AX hold?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x5E39</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x1029</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x4E10</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x0010</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — MOV AX, 0x4E29 sets High byte AH = 4Eh and Low byte AL = 29h. Overwriting AL with 0x10 leaves AH unchanged at 4Eh, yielding AX = 0x4E10.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.3.</strong> Which register holds the 16-bit offset of the next instruction to be fetched from the Code Segment (CS)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Instruction Pointer (IP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Base Pointer (BP)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Source Index (SI)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Stack Pointer (SP)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — The Instruction Pointer (IP) pairs with the Code Segment (CS) as CS:IP to address the next instruction byte. Software cannot target IP with MOV; only jumps, calls, returns, and interrupts modify it.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.3.4.</strong> In Netwide Assembler (NASM), which general-purpose register serves as the default loop counter for LOOP and REP string prefixes?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>BX</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CX</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>DX</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — CX is the Counter register: LOOP and REP prefixes automatically decrement CX, while CL holds multi-bit shift and rotate counts.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.5.</strong> How many 16-bit internal registers (excluding the 16-bit FLAGS register) make up the Intel 8088 programmer register file?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>13</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>32</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>8</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>16</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — The 8088 programmer model has 13 16-bit registers: 4 General-Purpose (AX, BX, CX, DX), 4 Segment (CS, DS, SS, ES), 3 Pointers (IP, SP, BP), and 2 Index registers (SI, DI), plus the 16-bit FLAGS register (14 total).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.3.6.</strong> Which three flags in the 8088 FLAGS register are Control Flags NOT updated by mathematical or logical operations?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Carry Flag (CF), Interrupt Flag (IF), and Trap Flag (TF)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Direction Flag (DF), Overflow Flag (OF), and Trap Flag (TF)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Direction Flag (DF), Interrupt Flag (IF), and Trap Flag (TF)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Direction Flag (DF), Interrupt Flag (IF), and Sign Flag (SF)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — The six Status Flags (CF, PF, AF, ZF, SF, OF) reflect Arithmetic Logic Unit (ALU) outcomes, whereas the three Control Flags—Direction Flag (DF), Interrupt Flag (IF), and Trap Flag (TF)—govern string direction, interrupts, and single-step debugging.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.3.7.</strong> When is the Zero Flag (ZF) set to 1 after executing CMP AX, BX or SUB AX, BX?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>When an unsigned borrow occurs out of bit 15</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>When AX equals BX, causing the subtraction result to be zero</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>When the Most Significant Bit (MSB) of the result is 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>When AX is strictly greater than BX</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Both SUB and CMP compute AX - BX. When the two operands are equal, the difference is 0, so the Zero Flag (ZF) is set to 1.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.8.</strong> Given AL = 0x7F and BL = 0x01, what are the values of Carry Flag (CF) and Overflow Flag (OF) after ADD AL, BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = 0, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 0, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = 1, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = 1, OF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — 0x7F (+127) + 0x01 (+1) = 0x80 (128 unsigned, -128 signed). Because 128 fits in an unsigned byte (0..255), Carry Flag (CF) = 0; because adding two positive signed bytes yielded a negative sign bit (0x80), Overflow Flag (OF) = 1.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.3.9.</strong> Given AL = 0x05 and BL = 0x09, what are the values of Carry Flag (CF), Sign Flag (SF), and Zero Flag (ZF) after SUB AL, BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = 0, SF = 1, ZF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 1, SF = 0, ZF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = 0, SF = 0, ZF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = 1, SF = 1, ZF = 0</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — 0x05 - 0x09 wraps in 8 bits to 0xFC (-4 signed). Because 5 &lt; 9 required an unsigned borrow, Carry Flag (CF) = 1; the Most Significant Bit (MSB) of 0xFC is 1 so Sign Flag (SF) = 1; and 0xFC != 0 so Zero Flag (ZF) = 0.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.3.10.</strong> After executing MOV AL, 0xFF followed by ADD AL, 0x01, what are the states of CF, ZF, SF, and OF?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = 1, ZF = 0, SF = 1, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = 1, ZF = 1, SF = 1, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = 1, ZF = 1, SF = 0, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = 0, ZF = 1, SF = 0, OF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — 0xFF + 0x01 = 0x100, leaving AL = 0x00 with carry-out 1. Thus Carry Flag (CF) = 1, Zero Flag (ZF) = 1, Sign Flag (SF) = 0, and signed (-1) + (+1) = 0 is valid so Overflow Flag (OF) = 0.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.3.11.</strong> How does the Parity Flag (PF) evaluate a 16-bit result in register AX?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>It is set to 1 whenever AX is divisible by 2</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>It checks only the low 8 bits (AL) and sets PF = 1 if the number of 1-bits is even</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>It checks all 16 bits of AX and sets PF = 1 if the number of 1-bits is odd</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>It checks only bit 15 of AX to determine signed parity</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — On x86, the Parity Flag (PF) always examines only the least significant byte (low 8 bits) of the result and becomes 1 when that byte has an even number of 1-bits.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.12.</strong> Which flag records a carry or borrow between bit 3 and bit 4 (the lower and upper 4-bit nibbles) for Binary Coded Decimal (BCD) arithmetic?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Auxiliary Carry Flag (AF)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Carry Flag (CF)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Overflow Flag (OF)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Parity Flag (PF)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — The Auxiliary Carry Flag (AF, bit 4 of FLAGS) tracks nibble-to-nibble carry/borrow between bits 3 and 4 so instructions like DAA can adjust Binary Coded Decimal (BCD) digits.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.3.13.</strong> Which statement is TRUE about the INC CX and DEC CX instructions regarding the FLAGS register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>They leave every flag in FLAGS completely unchanged</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>They modify only CF and ZF</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>They update all six Status Flags including CF</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>They update ZF, SF, OF, PF, and AF, but intentionally leave the Carry Flag (CF) unchanged</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — INC and DEC preserve the Carry Flag (CF) so programmers can increment array pointers or decrement loop counters inside multi-precision ADD/ADC loops without destroying the carry chain.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.3.14.</strong> Which flag enables single-step debugging by forcing the CPU to execute Interrupt 1 after every single instruction?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Overflow Flag (OF, bit 11)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Interrupt Flag (IF, bit 9)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Trap Flag (TF, bit 8)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Direction Flag (DF, bit 10)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — When the Trap Flag (TF) at bit 8 of FLAGS is set to 1, the processor automatically raises INT 1 (Single-Step Interrupt) after completing each instruction.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.3.15.</strong> Which instruction pair directly controls the Direction Flag (DF) in the 8088 FLAGS register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CLI (clear DF = 0) and STI (set DF = 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CLD (clear DF = 0) and STD (set DF = 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CLC (clear DF = 0) and STC (set DF = 1)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CMC and SAHF</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — CLD clears Direction Flag (DF = 0) for forward auto-incrementing string operations, while STD sets DF = 1 for backward auto-decrementing operations. CLI/STI control IF, and CLC/STC control CF.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.16.</strong> Suppose CF = 1 and ZF = 0, and the CPU executes MOV AX, 0x0000. What happens to CF and ZF?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Both CF = 1 and ZF = 0 remain completely unchanged</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF becomes 0 and ZF becomes 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Both CF and ZF are cleared to 0</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>ZF becomes 1 because AX received zero</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Data transfer instructions such as MOV, XCHG, PUSH, and POP never modify any Status Flags. Testing a register for zero requires CMP AX, 0, OR AX, AX, or TEST AX, AX.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.3.17.</strong> What are the exact bit positions of Carry Flag (CF), Zero Flag (ZF), Sign Flag (SF), and Overflow Flag (OF) inside the 16-bit FLAGS register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>CF = bit 15, ZF = bit 14, SF = bit 13, OF = bit 12</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>CF = bit 1, ZF = bit 4, SF = bit 8, OF = bit 12</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CF = bit 0, ZF = bit 2, SF = bit 6, OF = bit 10</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>CF = bit 0, ZF = bit 6, SF = bit 7, OF = bit 11</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — In the 16-bit 8088 FLAGS layout: CF=0, PF=2, AF=4, ZF=6, SF=7, TF=8, IF=9, DF=10, and OF=11.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.3.18.</strong> Given AL = 0x80 and BL = 0x80, what happens to AL, CF, ZF, and OF after ADD AL, BL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>AL = 0x00, CF = 1, ZF = 1, OF = 0</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>AL = 0x80, CF = 0, ZF = 0, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>AL = 0x00, CF = 1, ZF = 1, OF = 1</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>AL = 0x00, CF = 0, ZF = 1, OF = 1</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — 0x80 + 0x80 = 0x100, leaving AL = 0x00 (ZF = 1) with unsigned carry-out CF = 1. In signed math, (-128) + (-128) = -256 yielded positive 0, triggering Overflow Flag (OF) = 1.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.3.19.</strong> Which characteristic accurately describes the bits inside the 8088 FLAGS register?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>They can only be read as a whole word by user programs via MOV AX, FLAGS</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>They operate independently as individual 1-bit boolean indicators rather than a single multi-bit integer</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Only one flag bit may be set to 1 at any instant</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>They form a 16-bit signed counter of executed instructions</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Unlike data registers holding 16-bit integers, each active bit in the FLAGS register works independently and individually, and multiple flags (such as CF and ZF) can be 1 simultaneously.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.3.20.</strong> Which instruction sets the Interrupt Flag (IF = 1) so the CPU responds to maskable hardware Interrupt Requests (IRQs)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>STI</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>STC</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>CLI</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>STD</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — STI (Set Interrupt Flag) sets IF = 1 to enable maskable external interrupts arriving through the Interrupt Request (IRQ) lines, whereas CLI clears IF = 0 to mask them.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-1-4">
+<h2>1.4 Four Instruction Groups &amp; Brief Processor History</h2>
+<ul>
+<li><strong>4 Core Instruction Groups (Ch. 1.3):</strong></li>
+</ul>
+<ol>
+<li><strong>Data Movement Instructions:</strong> Copy data without changing it (<code>MOV</code>, <code>PUSH</code>, <code>POP</code>, <code>XCHG</code>, <code>LDS</code>, <code>LES</code>).</li>
+<li><strong>Arithmetic &amp; Logic Instructions:</strong> Modify data and update flags (<code>ADD</code>, <code>SUB</code>, <code>ADC</code>, <code>SBB</code>, <code>INC</code>, <code>DEC</code>, <code>MUL</code>, <code>DIV</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>NOT</code>, <code>SHL</code>, <code>SHR</code>, <code>SAR</code>).</li>
+<li><strong>Program Control Instructions:</strong> Change <code>IP</code> (and <code>CS</code>) execution path (<code>JMP</code>, <code>JE</code>/<code>JNE</code>/<code>JG</code>/<code>JL</code>, <code>LOOP</code>, <code>CALL</code>, <code>RET</code>, <code>INT</code>, <code>IRET</code>).</li>
+<li><strong>Special / Processor Control Instructions:</strong> Modify CPU flags or state (<code>CLD</code>, <code>STD</code>, <code>CLI</code>, <code>STI</code>, <code>NOP</code>, <code>HLT</code>).</li>
+</ol>
+<ul>
+<li><strong>Intel Lineage (Ch. 1.5):</strong> <code>4004</code> (first 4-bit microprocessor) → <code>8008</code> (8-bit) → <code>8080</code> → <code>8085</code> (very popular 8-bit, max <code>64 KB</code> RAM) → <strong><code>8088</code> / <code>8086</code></strong> (16-bit internal, <code>1 MB</code> RAM, used in the iconic IBM PC XT at <code>4.43 MHz</code> / <code>4.77 MHz</code>, backward-compatible ancestor of all modern x86 CPUs).</li>
+</ul>
+<section class="mcq-box" data-box="4">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.4 (4 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.4.1.</strong> Which of the following is NOT one of the four classic instruction groups in Intel 8088 Assembly Language?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Data Movement Instructions (e.g., MOV, PUSH, POP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Arithmetic and Logic Instructions (e.g., ADD, SUB, AND, OR)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Program Control Instructions (e.g., JMP, JZ, CALL, RET)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Database Query Instructions (e.g., SELECT, JOIN)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — The four Intel 8088 instruction groups are: (1) Data Movement, (2) Arithmetic &amp; Logic, (3) Program Control, and (4) Special/Processor Control Instructions (such as CLI, STI, CLD, STD, HLT).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.4.2.</strong> Which processor was the world's first commercial microprocessor (4-bit) created by Intel in 1971?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Intel 8080</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Intel 4004</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Intel 8086</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Intel 80386</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Intel released the 4-bit Intel 4004 in 1971, followed by the 8-bit 8008/8080/8085, and then the 16-bit 8086 (1978) and 8088 (1979, used in the original IBM PC).</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.4.3.</strong> Why did IBM choose the Intel 8088 over the Intel 8086 for the original IBM Personal Computer (PC)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>The 8088 had a 32-bit internal architecture while the 8086 was 8-bit</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>The 8088 ran the exact same 16-bit software as the 8086 but used a cheaper 8-bit external data bus and motherboard chips</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>The 8088 could address 4 GB of RAM</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>The 8086 did not support segmented memory</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Internally the 8088 and 8086 are software-identical 16-bit CPUs, but the 8088's 8-bit external data bus allowed IBM to use inexpensive 8-bit support hardware.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.4.4.</strong> In the instruction MOV AX, 5, what role does the constant 5 play?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Memory offset operand</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Source operand (Immediate addressing)</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Segment selector operand</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Destination operand</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — In Netwide Assembler (NASM) syntax, the first operand (AX) is the destination and the second operand (5) is the source. Because 5 is embedded in the instruction, it uses Immediate addressing.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-1-5">
+<h2>1.5 Our First Program (<code>NASM</code> <code>.com</code> Format &amp; <code>AFD</code>)</h2>
+<pre><code>
+[org 0x0100]          ; Tell NASM this .com program loads at offset 0x0100 (after 256-byte PSP)
+
+mov ax, 5             ; Load immediate value 5 into AX
+mov bx, 10            ; Load immediate value 10 into BX
+add ax, bx            ; AX = AX + BX (AX becomes 15 = 0x000F)
+mov bx, 15            ; Load 15 into BX
+add ax, bx            ; AX = 15 + 15 = 30 (0x001E)
+
+mov ax, 0x4c00        ; DOS service 0x4C = Terminate Program (exit code 0x00 in AL)
+int 0x21              ; Software Interrupt 0x21 calls DOS to exit cleanly
+</code></pre>
+<ul>
+<li><strong>Why <code>[org 0x0100]</code>?</strong> When DOS loads a <code>.com</code> program into a single 64 KB segment (<code>CS = DS = SS = ES</code>), the first <strong>256 bytes</strong> (<code>0x0000</code> to <code>0x00FF</code>) are reserved for the <strong>Program Segment Prefix (PSP)</strong> containing command-line info. Your code begins at offset <code>0x0100</code>, so <code>[org 0x0100]</code> tells NASM to add <code>0x0100</code> to every variable label's address.</li>
+<li><strong>Listing File (<code>.lst</code>):</strong> Assembling with <code>nasm prog.asm -o prog.com -l prog.lst</code> generates a listing showing exact offsets and hexadecimal machine opcodes (<code>B8 05 00</code> for <code>mov ax, 5</code> — notice Little Endian <code>05 00</code>!).</li>
+<li><strong>Little Endian Rule (Intel x86):</strong> Multi-byte numbers store their <strong>Least Significant Byte (LSB)</strong> at the <strong>lower memory address</strong> and <strong>Most Significant Byte (MSB)</strong> at the <strong>higher address</strong> (e.g., <code>0x1234</code> stored at <code>0x0100</code> places <code>34</code> at <code>0x0100</code> and <code>12</code> at <code>0x0101</code>).</li>
+</ul>
+<section class="mcq-box" data-box="5">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.5 (5 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.5.1.</strong> In a DOS .COM executable written in Netwide Assembler (NASM), at what offset must the first instruction begin (using [org 0x0100])?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x0000</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x0010</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x0100</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x1000</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — DOS places the 256-byte Program Segment Prefix (PSP) at offsets 0x0000–0x00FF of the .COM segment, so executable machine code starts at offset 0x0100.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.5.2.</strong> Why does a DOS .COM program start with the directive [org 0x0100]?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>Because the first 256 bytes (0x0000 to 0x00FF) are reserved by DOS for the Program Segment Prefix (PSP)</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>Because the Interrupt Vector Table (IVT) lives at offset 0x0100</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>Because Intel 8088 cannot execute code below 1 KB</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Because Video Memory starts at 0x0100</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — DOS loads a 256-byte Program Segment Prefix (PSP) at offsets 0x0000–0x00FF of the .COM segment, so user code must start at offset 0x0100.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.5.3.</strong> Which two instructions cleanly terminate a DOS .COM program and return control to DOS?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>mov ax, 0x0100 followed by int 0x10</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>mov ax, 0x4c00 followed by int 0x21</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>mov ax, 0x0000 followed by retf</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>mov ds, 0x4c00 followed by hlt</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Loading AH = 0x4C (terminate program service) and AL = 0x00 (exit code 0) via "mov ax, 0x4c00" and calling DOS software interrupt "int 0x21" exits cleanly.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.5.4.</strong> If num1 is declared as "num1: dw 0x4A9C" starting at DS:0200h, what bytes are stored at DS:0200h and DS:0201h on x86?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>[0200h] = 4Ah, [0201h] = 9Ch</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>[0200h] = 9Ch, [0201h] = 4Ah</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>[0200h] = 00h, [0201h] = 4Ah</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>[0200h] = C9h, [0201h] = A4h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — Intel x86 uses Little-Endian byte ordering: the Least Significant Byte (LSB) 9Ch is stored at the lowest address (0200h), and the Most Significant Byte (MSB) 4Ah is stored at 0201h.</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.5.5.</strong> A program declares "val: dd 0x12345678" at DS:0100h and executes MOV AL, [0x0102]. What value is loaded into AL?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>0x56</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>0x78</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>0x34</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>0x12</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — In Little-Endian order, 0x12345678 occupies 0100h=78h, 0101h=56h, 0102h=34h, and 0103h=12h. Reading a single byte from offset 0102h loads 0x34 into AL.</div>
+</div>
+</section>
+
+</section>
+<section class="guide-topic" id="topic-1-6">
+<h2>1.6 Segmented Memory Model &amp; Physical Address Calculation</h2>
+<h3>Simple Idea</h3>
+<p>Suppose a giant city has <strong>1,048,576 houses</strong> (<code>1 MB</code>), but your notebook only has room for 4-digit numbers (up to <code>65,535</code> = <code>64 KB</code>). How can you write down the address of house #<code>200,500</code>?</p>
+<p>You split the city into <strong>Streets (Segments)</strong> that start every <strong>16 houses (1 Paragraph)</strong>, and write <strong><code>Street Number : House Offset</code></strong>.</p>
+<h3>University-Level Rules &amp; Formula</h3>
+<div class="formula">Physical Address (20-bit) = (Segment &times; 16) + Offset</div>
+<ul>
+<li><strong>Hexadecimal Shortcut:</strong> Multiplying by <code>16</code> (<code>0x10</code>) in Hex means <strong>shifting the 16-bit Segment left by 4 bits</strong> (simply <strong>appending one <code>0</code> on the right</strong>), then adding the 16-bit Offset.</li>
+<li><strong>Worked Example 1:</strong> <code>DS = 0x1D20</code>, <code>SI = 0x0400</code></li>
+</ul>
+<p>  <code>0x1D200 + 0x0400 = 0x1D600</code>.</p>
+<ul>
+<li><strong>Worked Example 2 (With Hex Carry):</strong> <code>CS = 0x1FE0</code>, <code>IP = 0x0350</code></li>
+</ul>
+<p>  <code>0x1FE00 + 0x0350</code>:</p>
+<ul>
+<li><code>0 + 0 = 0</code></li>
+<li><code>0 + 5 = 5</code></li>
+<li><code>E (14) + 3 = 17 = 16 + 1</code> → write <code>1</code>, carry <code>1</code></li>
+<li><code>F (15) + 0 + 1 = 16</code> → write <code>0</code>, carry <code>1</code></li>
+<li><code>1 + 1 = 2</code></li>
+</ul>
+<p>  Result = <strong><code>0x20150</code></strong>.</p>
+<ul>
+<li><strong>Overlapping Segments (Huge Exam Concept!):</strong> Because a new Segment can start every <strong>16 bytes (1 Paragraph)</strong> while each Segment spans <strong>65,536 bytes (64 KB)</strong>, segments heavily <strong>overlap</strong>! Two completely different logical <code>Segment:Offset</code> addresses can point to the exact same physical byte in RAM:</li>
+<li><code>0x1000:0x0020</code> → <code>0x10000 + 0x0020 = 0x10020</code></li>
+<li><code>0x1002:0x0000</code> → <code>0x10020 + 0x0000 = 0x10020</code></li>
+<li><code>0x0FFF:0x0030</code> → <code>0x0FFF0 + 0x0030 = 0x10020</code></li>
+<li><em>Question:</em> How many bytes apart are consecutive segment bases? <strong>16 bytes (1 Paragraph)</strong>. Maximum number of logical pairs for one physical address (above <code>0x0FFFF</code>) = <strong>4,096 (<code>0x1000</code>)</strong>!</li>
+</ul>
+<figure class="guide-diagram">
+<a href="/cs401-guide/physical-address.svg" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab"><img src="/cs401-guide/physical-address.svg" alt="Shift the segment, right-align the offset, then add in hexadecimal." loading="lazy" decoding="async" /></a>
+<figcaption>Shift the segment, right-align the offset, then add in hexadecimal.</figcaption>
+</figure>
+<section class="mcq-box" data-box="6">
+<div class="mcq-head"><h3>Practice MCQs — Step 1.6 (5 Exam Questions)</h3><div class="mcq-actions"><button type="button" class="mcq-btn" data-quiz-action="reveal">Reveal All</button><button type="button" class="mcq-btn" data-quiz-action="reset">Reset</button></div></div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.6.1.</strong> Given CS = 2400h and IP = 018Ch on an Intel 8088, what 20-bit physical address is placed on the address bus?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>3CC0h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>24018Ch</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>2418Ch</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>258Ch</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Physical Address = (Segment * 16) + Offset. Shifting CS = 2400h left by 4 bits gives 24000h; adding Offset IP = 018Ch yields 24000h + 018Ch = 2418Ch.</div>
+</div>
+<div class="mcq-item" data-ans="B">
+<div class="mcq-q"><strong>MCQ 1.6.2.</strong> Which Segment:Offset pair accesses the exact same physical memory location as 1234h:0056h?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>1240h:0016h</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>1239h:0006h</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>1235h:0040h</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>1200h:0056h</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: B)</strong> — 1234h:0056h maps to 12340h + 0056h = 12396h. Checking 1239h:0006h gives 12390h + 0006h = 12396h, demonstrating segment aliasing across 16-byte paragraphs.</div>
+</div>
+<div class="mcq-item" data-ans="D">
+<div class="mcq-q"><strong>MCQ 1.6.3.</strong> What is the maximum size of a single segment window in 8088 real mode, and how far apart do consecutive segment bases sit?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>32 KB maximum window; segments start every 4 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>64 KB maximum window; segments cannot overlap</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>1 MB maximum window; segments start every 256 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>64 KB maximum window; segments start every 16 bytes (1 paragraph)</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: D)</strong> — A 16-bit offset spans 0000h to FFFFh (65,536 bytes = 64 KB). Because the segment register is multiplied by 16 (10h), a new segment can begin every 16 bytes (one paragraph).</div>
+</div>
+<div class="mcq-item" data-ans="C">
+<div class="mcq-q"><strong>MCQ 1.6.4.</strong> What is the size of one memory "Paragraph" (the boundary alignment on which every 8088 segment begins)?</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>4 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>8 bytes</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>16 bytes (0x10)</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>64 bytes</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: C)</strong> — Because the segment value is shifted left by 4 bits (multiplied by 16), every new segment starts on a 16-byte boundary called a Paragraph.</div>
+</div>
+<div class="mcq-item" data-ans="A">
+<div class="mcq-q"><strong>MCQ 1.6.5.</strong> Two segments in the Intel 8088 are called "Overlapping Segments" when:</div>
+<div class="mcq-opts">
+<button type="button" class="mcq-opt" data-letter="A"><span class="opt-k">A</span><span>They share some or all of the same physical memory bytes using different Segment:Offset pairs</span></button>
+<button type="button" class="mcq-opt" data-letter="B"><span class="opt-k">B</span><span>They exceed 1 MB of total RAM</span></button>
+<button type="button" class="mcq-opt" data-letter="C"><span class="opt-k">C</span><span>They both use the same segment number only</span></button>
+<button type="button" class="mcq-opt" data-letter="D"><span class="opt-k">D</span><span>Their offsets are larger than 0xFFFF</span></button>
+</div>
+<div class="mcq-exp"><strong>Answer: A)</strong> — Because a new segment can start every 16 bytes while each segment spans 65,536 bytes (64 KB), adjacent segments heavily overlap and multiple Segment:Offset pairs can point to the exact same physical address.</div>
+</div>
+</section>
+<div class="cheat">
+<h3>Phase 1 Cheat Sheet</h3>
+<p style="margin:5px 0;">&bull; <strong>8088 Specs:</strong> <code>20-bit</code> Address Bus (<code>1 MB</code> RAM), <code>8-bit</code> external Data Bus (<code>8086</code> = 16-bit), <code>16-bit</code> internal registers.</p>
+<p style="margin:5px 0;">&bull; <strong>Buses:</strong> Address = Unidirectional (CPU→RAM); Data = Bidirectional; Control = <strong>Bidirectional</strong> (CPU commands + peripheral READY/IRQ feedback).</p>
+<p style="margin:5px 0;">&bull; <strong>Little Endian:</strong> LSB at lower address (<code>0x1234</code> → <code>34</code>, then <code>12</code>).</p>
+<p style="margin:5px 0;">&bull; <strong>All 9 Flags:</strong> Status = <code>CF, PF, AF, ZF, SF, OF</code>; Control = <code>TF, IF, DF</code>.</p>
+<p style="margin:5px 0;">&bull; <strong>Locked Segments:</strong> <code>CS:IP</code> and <code>SS:SP</code> are hardware-locked!</p>
+<p style="margin:5px 0;">&bull; <strong>Physical Address:</strong> <code>(Segment × 16) + Offset</code> (append <code>0</code> to Hex Segment + Offset). New segment every <strong>16 bytes (1 Paragraph)</strong>.</p>
+</div>
+</section>

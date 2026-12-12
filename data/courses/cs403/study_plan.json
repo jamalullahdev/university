@@ -33,7 +33,8 @@
           "Read 1:1, 1:N, M:N cardinality ratios plus mandatory/optional minimum participation notations.",
           "Apply Disjoint/Overlapping and Total/Partial completeness constraints on Supertype/Subtype hierarchies."
         ],
-        "checkpoint": "Complete Phase 1 25-MCQ drill and 6 worked ER modeling solutions."
+        "checkpoint": "Complete Phase 1 25-MCQ drill and 6 worked ER modeling solutions.",
+        "lessonSection": 1
       },
       {
         "week": 4,

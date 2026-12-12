@@ -72,6 +72,85 @@
           "examFocus": {
             "testedRule": "Know the exact difference between Zombie vs Orphan processes and all valid state arrows (never Waiting -> Running directly!).",
             "commonMistake": "Confusing Long-Term Scheduler (Disk -> Ready, seconds) with Short-Term CPU Scheduler (Ready -> Running, milliseconds)."
+          },
+          "learningGuide": {
+            "topicId": "trace-process-states",
+            "title": "Trace the five states of a process",
+            "aliases": [
+              "process lifecycle",
+              "waiting ready running",
+              "ready queue",
+              "process states",
+              "scheduler dispatch",
+              "blocked process",
+              "input output completion"
+            ],
+            "source": {
+              "title": "Virtual University CS604 Operating System lecture notes",
+              "fileName": "CS604_vu_updated_1sgBZYGP.pdf",
+              "sections": [
+                "Process States",
+                "Figure 5.2: Process state diagram"
+              ],
+              "pdfPages": [
+                32,
+                33
+              ],
+              "printedPages": [
+                29,
+                30
+              ]
+            },
+            "beginner": {
+              "summary": "The state says what a process is doing at this moment. A ready process could run if given a processor. A waiting process first needs something else to happen, such as a disk read finishing.",
+              "steps": [
+                "Ask whether it is currently executing instructions. If it is, mark it running.",
+                "If it is unable to continue until an event happens, mark it waiting.",
+                "If it can execute but has not been assigned the processor, mark it ready."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "In the five-state model, a process begins in New during creation, then enters Ready when admitted for execution. The scheduler dispatches a ready process to Running. When it finishes execution, the process enters Terminated.",
+                "A running process can go to Waiting if an input/output request or another event must finish before it can continue. When that event occurs, it enters Ready and becomes eligible for dispatch. Identify the readiness transition and the dispatch transition separately, even when the scheduler selects the process immediately afterward.",
+                "If the scheduler interrupts a running process because its time slice expires and the process has no outstanding wait, it goes back to Ready. A timeout that takes away the processor differs from a disk read that prevents further execution: the former keeps the process eligible, while the latter blocks it."
+              ],
+              "example": {
+                "prompt": "An editor is created and then admitted. It starts executing, asks for disk data, and cannot proceed until the read finishes. When the data arrives, another process still has the processor. The editor is later dispatched and exits. Trace its state changes.",
+                "steps": [
+                  "Creation and admission move the editor from New to Ready. Dispatch moves it from Ready to Running.",
+                  "The disk request makes the editor unable to continue, so it enters Waiting. Completion moves it to Ready even while another process is executing.",
+                  "The scheduler dispatches it from Ready back to Running. Exiting takes it to Terminated."
+                ],
+                "answer": "New → Ready → Running → Waiting → Ready → Running → Terminated."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Ready means eligible to run. Waiting means blocked until an event.",
+                "Event completion goes to Ready. Dispatch goes from Ready to Running.",
+                "Time-slice expiry puts an eligible process back in Ready. Completion of the process goes to Terminated."
+              ]
+            },
+            "practice": {
+              "prompt": "A running process uses up its time slice while computing. Later it gets the processor again, issues a blocking read, and is eventually notified that the read is complete. Give its state after each of these four events.",
+              "hint": "Ask whether the process can execute right now given processor time, or still needs a separate event.",
+              "steps": [
+                "Time slice expired: Running → Ready.",
+                "Dispatched again: Ready → Running.",
+                "Read blocks: Running → Waiting.",
+                "Read completed: Waiting → Ready."
+              ],
+              "answer": "Ready, Running, Waiting, Ready."
+            },
+            "practiceQuestionIds": [
+              "cs604-p1-q04"
+            ],
+            "diagram": {
+              "alt": "The six numbered cards trace admission, dispatch, a blocking read, completion of the read, a second dispatch, and exit. The process moves through New, Ready, Running, Waiting, Ready, Running, and Terminated.",
+              "caption": "A blocking read puts a running process in Waiting. Completion returns it to Ready, and a separate dispatch lets it run again.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 376\" role=\"img\" aria-labelledby=\"title desc\" font-family=\"system-ui, sans-serif\"><title id=\"title\">Follow one process through a blocking read</title><desc id=\"desc\">The six numbered cards trace admission, dispatch, a blocking read, completion of the read, a second dispatch, and exit. The process moves through New, Ready, Running, Waiting, Ready, Running, and Terminated.</desc><rect width=\"600\" height=\"376\" rx=\"12\" fill=\"#fff\"/><text x=\"16\" y=\"31\" font-size=\"22\" font-weight=\"700\" fill=\"#183047\">Follow one process through a blocking read</text><rect x=\"16\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">1. New → Ready</text><text x=\"30\" y=\"103\" font-size=\"14\" fill=\"#29445c\">The system admits the process.</text><text x=\"30\" y=\"124\" font-size=\"14\" fill=\"#29445c\">It can run once selected.</text><rect x=\"306\" y=\"52\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"60\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"77\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">2. Ready → Running</text><text x=\"320\" y=\"103\" font-size=\"14\" fill=\"#29445c\">The scheduler dispatches it.</text><text x=\"320\" y=\"124\" font-size=\"14\" fill=\"#29445c\">Instructions are executing.</text><rect x=\"16\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">3. Running → Waiting</text><text x=\"30\" y=\"207\" font-size=\"14\" fill=\"#29445c\">A read blocks the process.</text><text x=\"30\" y=\"228\" font-size=\"14\" fill=\"#29445c\">The required data has not arrived.</text><rect x=\"306\" y=\"156\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"164\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"181\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">4. Waiting → Ready</text><text x=\"320\" y=\"207\" font-size=\"14\" fill=\"#29445c\">The read completes.</text><text x=\"320\" y=\"228\" font-size=\"14\" fill=\"#29445c\">The scheduler can select it.</text><rect x=\"16\" y=\"260\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf5ff\" stroke=\"#c6d7e5\"/><rect x=\"16\" y=\"268\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#245f9b\"/><text x=\"30\" y=\"285\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">5. Ready → Running</text><text x=\"30\" y=\"311\" font-size=\"14\" fill=\"#29445c\">The scheduler dispatches it.</text><text x=\"30\" y=\"332\" font-size=\"14\" fill=\"#29445c\">It can continue past the read.</text><rect x=\"306\" y=\"260\" width=\"278\" height=\"92\" rx=\"9\" fill=\"#edf8f3\" stroke=\"#c6d7e5\"/><rect x=\"306\" y=\"268\" width=\"4\" height=\"76\" rx=\"2\" fill=\"#276e5b\"/><text x=\"320\" y=\"285\" font-size=\"18\" font-weight=\"700\" fill=\"#183047\">6. Running → Terminated</text><text x=\"320\" y=\"311\" font-size=\"14\" fill=\"#29445c\">The process exits.</text><text x=\"320\" y=\"332\" font-size=\"14\" fill=\"#29445c\">Its execution is finished.</text></svg>"
+            }
           }
         },
         {

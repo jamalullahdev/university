@@ -5,13 +5,14 @@
       {
         "week": 1,
         "title": "Data Communication Review, Packets & Framing",
-        "lectureRange": "Lectures 1–4",
+        "lectureRange": "Lectures 1–4, plus byte stuffing from Lecture 5",
         "phaseId": 1,
         "goals": [
           "Trace how continuous bit streams become discrete frames using SOH/EOT and ESC byte stuffing.",
           "Compare Even/Odd Parity against modulo-2 Cyclic Redundancy Check (CRC) polynomials."
         ],
-        "checkpoint": "Work through 3 byte-stuffing sequences and 1 CRC division verification."
+        "checkpoint": "Work through 3 byte-stuffing sequences and 1 CRC division verification.",
+        "lessonSection": 0
       },
       {
         "week": 2,

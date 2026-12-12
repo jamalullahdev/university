@@ -66,6 +66,80 @@
           "examFocus": {
             "testedRule": "Convert Binary <-> Hex nibbles, list `HDD` Seek + Rotational + Transfer latencies, and compare `ASCII` vs `Unicode/UTF-8`.",
             "commonMistake": "Thinking Optical `CD/DVD` disks use concentric rings like magnetic `HDD`s—optical discs use a single continuous spiral track!"
+          },
+          "learningGuide": {
+            "topicId": "xor-truth-table",
+            "title": "Trace an exclusive OR truth table",
+            "aliases": [
+              "Boolean operations",
+              "exclusive OR",
+              "XOR",
+              "truth table",
+              "logic gates"
+            ],
+            "source": {
+              "title": "Virtual University CS101 Introduction to Computing handouts",
+              "fileName": "CS101_vu_updated_1N_9ZMxb.pdf",
+              "sections": [
+                "Module 12 · Boolean Operations",
+                "12.2 OR Boolean Operation and 12.3 XOR Boolean Operation"
+              ],
+              "pdfPages": [
+                49,
+                50
+              ],
+              "printedPages": [
+                48,
+                49
+              ]
+            },
+            "beginner": {
+              "summary": "Exclusive OR (XOR) answers one question about two bits. Are they different? A yes gives 1 and a no gives 0.",
+              "steps": [
+                "Compare the two bits without adding them.",
+                "Write 1 for a mixed pair such as `01` or `10`.",
+                "Write 0 when the pair matches, including `11`."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "For two Boolean inputs, XOR is true if exactly one input is true. Inclusive OR is true if at least one input is true. The truth tables differ only when both inputs are 1.",
+                "To XOR two bit strings of the same length, line up their positions and evaluate each pair independently. No carry moves between positions because this is a Boolean operation."
+              ],
+              "example": {
+                "prompt": "Calculate `10110 XOR 11001` from left to right.",
+                "steps": [
+                  "Pair the bits by position. The pairs are `11, 01, 10, 10, 01`.",
+                  "The first pair matches, while the other four differ.",
+                  "Write 0 followed by four 1s to obtain `01111`."
+                ],
+                "answer": "The result is `01111`."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "XOR gives 1 when the inputs differ.",
+                "OR gives 1 when either input is 1, including a pair of 1s.",
+                "For equal-length strings, calculate one bit position at a time."
+              ]
+            },
+            "practice": {
+              "prompt": "For `1110` and `1011`, calculate both XOR and inclusive OR. In which positions do the answers differ?",
+              "hint": "Number the four columns from the left. Look for the columns where both input bits are 1.",
+              "answer": "XOR gives `0101` and OR gives `1111`. They differ in columns 1 and 3.",
+              "steps": [
+                "The first and third columns each contain two 1s, so XOR is 0 and OR is 1 there.",
+                "The second and fourth columns each contain one 1, so both operations give 1 there."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 235\" role=\"img\" aria-labelledby=\"diagram-title diagram-desc\"><title id=\"diagram-title\">Exclusive OR and inclusive OR for two bits</title><desc id=\"diagram-desc\">A four-row truth table shows: 00 gives 0 for both gates; 01 and 10 give 1 for both; 11 gives 0 for XOR and 1 for OR.</desc><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#28517e\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"558\" height=\"233\" rx=\"12\" fill=\"#f2f6fc\" stroke=\"#c4cfdf\"/><text x=\"24\" y=\"33\" font-family=\"system-ui, sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#15263d\" text-anchor=\"start\">Compare XOR with OR</text><rect x=\"24\" y=\"53\" width=\"512\" height=\"154\" rx=\"6\" fill=\"#fff\" stroke=\"#b2c1d4\"/><rect x=\"25\" y=\"169\" width=\"510\" height=\"37\" rx=\"0\" fill=\"#e2edff\" stroke=\"#e2edff\"/><text x=\"83\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Input A</text><text x=\"197\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Input B</text><text x=\"327\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">XOR</text><text x=\"467\" y=\"77\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">OR</text><line x1=\"25\" y1=\"85\" x2=\"535\" y2=\"85\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"114\" x2=\"535\" y2=\"114\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"143\" x2=\"535\" y2=\"143\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"171\" x2=\"535\" y2=\"171\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"139\" y1=\"54\" x2=\"139\" y2=\"206\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"255\" y1=\"54\" x2=\"255\" y2=\"206\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><line x1=\"397\" y1=\"54\" x2=\"397\" y2=\"206\" stroke=\"#aabbd1\" stroke-width=\"1.5\"/><text x=\"83\" y=\"107\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"197\" y=\"107\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"327\" y=\"107\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"467\" y=\"107\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"83\" y=\"135\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"197\" y=\"135\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"327\" y=\"135\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"467\" y=\"135\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"83\" y=\"163\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"197\" y=\"163\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"327\" y=\"163\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"467\" y=\"163\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"83\" y=\"191\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"197\" y=\"191\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text><text x=\"327\" y=\"191\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">0</text><text x=\"467\" y=\"191\" font-family=\"system-ui, sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">1</text></svg>",
+              "alt": "A four-row truth table shows: 00 gives 0 for both gates; 01 and 10 give 1 for both; 11 gives 0 for XOR and 1 for OR.",
+              "caption": "The highlighted row is where inclusive OR and exclusive OR disagree."
+            },
+            "practiceQuestionIds": [
+              "cs101-p1-q02"
+            ]
           }
         },
         {

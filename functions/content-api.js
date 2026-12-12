@@ -10,11 +10,12 @@
  *  1. Every paid endpoint enforces `requireCourseAccess(db, req.auth, courseCode)`.
  *  2. Answer keys (`a`) and explanations (`e`) NEVER leave the server before submission
  *     (`stripExamAnswers` removes them on both `getPhasePractice` and `getExamSession`).
- *  3. Strict Midterm (Phases 1-3) vs Final (Phases 4-5) exam separation everywhere.
+ *  3. Term practice follows the exam scope independently of the order of study phases.
  *  4. Server-side grading computes authoritative score, percentage, per-topic breakdown,
  *     and full conceptual review strictly against `questionBanks/{CODE}`.
  */
 const crypto = require("crypto");
+const { plainQuestionOption } = require("./question-options");
 const {
   HttpsError,
   resolveUserAccess,
@@ -50,24 +51,30 @@ function inferTermFromPhase(phase) {
   return Number(phase) <= 3 ? "midterm" : "final";
 }
 
+function isInExamTerm(question, term) {
+  if (!question) return false;
+  const studyTerm = String(question.term || inferTermFromPhase(question.phase)).toLowerCase();
+  return studyTerm === term || (term === "midterm" && question.midtermEligible === true);
+}
+
 /**
  * Strips answer key (`a`), explanation (`e`), and any non-whitelisted fields from MCQs
  * so exam questions sent to clients NEVER contain answers prior to submission.
  */
-function stripExamAnswers(mcqs) {
+function stripExamAnswers(mcqs, examTerm) {
   if (!Array.isArray(mcqs)) return [];
   return mcqs.map((m) => {
     const phase = Number(m && m.phase) || 1;
     const term = m && m.term ? String(m.term).toLowerCase() : inferTermFromPhase(phase);
     return {
       id: String((m && m.id) || ""),
-      term,
+      term: examTerm || term,
       phase,
       topic: String((m && m.topic) || ""),
       topicOrder: Number((m && m.topicOrder) || 0),
       questionType: String((m && m.questionType) || "conceptual"),
       q: String((m && m.q) || ""),
-      o: Array.isArray(m && m.o) ? m.o.map((opt) => String(opt)) : []
+      o: Array.isArray(m && m.o) ? m.o.map(plainQuestionOption) : []
     };
   });
 }
@@ -102,6 +109,25 @@ function orderQuestions(items, mode = "topic", rng = Math.random) {
   return list;
 }
 
+function formatWorkedQuestion(question, examTerm) {
+  const phase = Number(question.phase || 1);
+  return {
+    id: String(question.id || ""),
+    term: examTerm || String(question.term || inferTermFromPhase(phase)).toLowerCase(),
+    phase,
+    topic: String(question.topic || ""),
+    topicOrder: Number(question.topicOrder || 0),
+    questionType: String(question.questionType || "conceptual"),
+    marks: Number(question.marks || 5),
+    q: String(question.q || ""),
+    given: String(question.given || ""),
+    formulaOrRule: String(question.formulaOrRule || ""),
+    steps: Array.isArray(question.steps) ? question.steps.map(String) : [],
+    finalAnswer: String(question.finalAnswer || ""),
+    examTip: String(question.examTip || "")
+  };
+}
+
 /**
  * Selects guided Phase Practice bundle for a single phase (1..5):
  *  - 20 MCQs stripped of answer key (`a`) & explanation (`e`), ordered by "topic" or "random"
@@ -133,28 +159,14 @@ function selectPhasePractice({
     term: inferTermFromPhase(pid),
     order: normalizedOrder,
     mcqs: stripExamAnswers(orderedMcqs.slice(0, mcqLimit)),
-    subjectives: orderedSubjs.slice(0, subjLimit).map((s) => ({
-      id: String(s.id || ""),
-      term: String(s.term || inferTermFromPhase(pid)).toLowerCase(),
-      phase: Number(s.phase || pid),
-      topic: String(s.topic || ""),
-      topicOrder: Number(s.topicOrder || 0),
-      questionType: String(s.questionType || "conceptual"),
-      marks: Number(s.marks || 5),
-      q: String(s.q || ""),
-      given: s.given ? String(s.given) : "",
-      formulaOrRule: String(s.formulaOrRule || ""),
-      steps: Array.isArray(s.steps) ? s.steps.map((st) => String(st)) : [],
-      finalAnswer: String(s.finalAnswer || ""),
-      examTip: String(s.examTip || "")
-    })),
+    subjectives: orderedSubjs.slice(0, subjLimit).map((s) => formatWorkedQuestion(s)),
     totalAvailableMcqs: phaseMcqs.length,
     totalAvailableSubjectives: phaseSubjs.length
   };
 }
 
 /**
- * Builds an exam session strictly filtered to Midterm OR Final (and optional phaseId),
+ * Builds an exam session for one term and optional phase,
  * ordered by "topic" or "random", with all answer keys (`a`, `e`) stripped.
  */
 function buildExamSessionPayload({
@@ -166,14 +178,17 @@ function buildExamSessionPayload({
   count = null,
   rng
 }) {
+  const code = String(courseCode || "").toUpperCase().trim();
   const normalizedTerm = normalizeTerm(term);
   const normalizedOrder = normalizeOrderMode(order);
+  const bank = Array.isArray(mcqs) ? mcqs : [];
 
   let parsedPhaseId = null;
   if (phaseId !== null && phaseId !== undefined && phaseId !== "") {
     parsedPhaseId = normalizePhaseId(phaseId);
     const expectedTerm = inferTermFromPhase(parsedPhaseId);
-    if (expectedTerm !== normalizedTerm) {
+    const hasQuestionsInTerm = bank.some((q) => Number(q?.phase) === parsedPhaseId && isInExamTerm(q, normalizedTerm));
+    if (expectedTerm !== normalizedTerm && !hasQuestionsInTerm) {
       throw new HttpsError(
         "invalid-argument",
         `Phase ${parsedPhaseId} belongs to "${expectedTerm}", not "${normalizedTerm}".`
@@ -181,14 +196,9 @@ function buildExamSessionPayload({
     }
   }
 
-  let filtered = (Array.isArray(mcqs) ? mcqs : []).filter((m) => {
-    const mTerm = m && m.term ? String(m.term).toLowerCase() : inferTermFromPhase(m && m.phase);
-    if (mTerm !== normalizedTerm) return false;
-    if (parsedPhaseId !== null && Number(m && m.phase) !== parsedPhaseId) return false;
-    return true;
-  });
-
-  filtered = orderQuestions(filtered, normalizedOrder, rng);
+  const inScope = bank.filter((q) => isInExamTerm(q, normalizedTerm) &&
+    (parsedPhaseId === null || Number(q.phase) === parsedPhaseId));
+  let filtered = orderQuestions(inScope, normalizedOrder, rng);
 
   if (count !== null && count !== undefined && count !== "") {
     const n = Number(count);
@@ -198,12 +208,12 @@ function buildExamSessionPayload({
     filtered = filtered.slice(0, Math.min(n, filtered.length));
   }
 
-  const questions = stripExamAnswers(filtered);
+  const questions = stripExamAnswers(filtered, normalizedTerm);
   const sessionId = "EXM-" + crypto.randomBytes(8).toString("hex").toUpperCase();
 
   return {
     sessionId,
-    courseCode: String(courseCode || "").toUpperCase().trim(),
+    courseCode: code,
     term: normalizedTerm,
     phaseId: parsedPhaseId,
     order: normalizedOrder,
@@ -332,6 +342,7 @@ function createContentHandlers(db, admin) {
       const access = await resolveUserAccess(db, req.auth);
       return {
         role: access.role,
+        uid: req.auth.uid,
         email: access.email,
         emailVerified: access.emailVerified,
         authorized: access.authorized,
@@ -360,6 +371,7 @@ function createContentHandlers(db, admin) {
         meta: doc.meta || null,
         studyPlan: doc.studyPlan || doc.study_plan || null,
         sources: doc.sources || null,
+        lessons: Array.isArray(doc.lessons) ? doc.lessons : [],
         glossary: Array.isArray(doc.glossary) ? doc.glossary : []
       };
     },
@@ -419,6 +431,15 @@ function createContentHandlers(db, admin) {
         throw new HttpsError("not-found", `Question bank for ${access.courseCode} is not published yet.`);
       }
       const bank = snap.data() || {};
+      if (data.phaseId == null && data.term != null) {
+        const term = normalizeTerm(data.term);
+        const subjectives = (bank.subjectives || []).filter((question) => isInExamTerm(question, term));
+        return {
+          courseCode: access.courseCode,
+          term,
+          subjectives: orderQuestions(subjectives, data.order).map((s) => formatWorkedQuestion(s, term))
+        };
+      }
       const practice = selectPhasePractice({
         mcqs: bank.mcqs || [],
         subjectives: bank.subjectives || [],

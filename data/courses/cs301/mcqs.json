@@ -484,7 +484,7 @@
     "questionType": "numerical",
     "q": "Evaluate the Postfix expression **`12 3 - 2 1 + /`** using an operand Stack:",
     "o": [
-      "**`3`** (`(12 - 3) / (2 + 1) = 9 / 3 = 3`!)",
+      "`3`",
       "`4`",
       "`-3`",
       "`6`"
@@ -773,10 +773,10 @@
     "questionType": "conceptual",
     "q": "After evaluating any syntactically valid Postfix expression, how many elements MUST remain inside the operand Stack?",
     "o": [
-      "`0` elements",
-      "**Strictly `1` element** (the final numeric result!)",
-      "`2` elements",
-      "Equal to operator count"
+      "0 elements",
+      "1 element",
+      "2 elements",
+      "A number equal to the operator count"
     ],
     "a": 1,
     "e": "Each binary operator reduces stack size by 1 (`pop 2, push 1`), leaving strictly the single final answer on top when valid."

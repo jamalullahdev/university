@@ -66,7 +66,8 @@
           "Trace Tunneling (`PreviewKeyDown`) down the Visual Tree vs Bubbling (`KeyDown`) up.",
           "Handle `ManipulationStarting` and `ManipulationDelta` for pan, zoom, and rotate touch gestures."
         ],
-        "checkpoint": "Complete Phase 3 25-MCQ drill and Layout/Routed-Event trace solutions."
+        "checkpoint": "Complete Phase 3 25-MCQ drill and Layout/Routed-Event trace solutions.",
+        "lessonSection": 1
       },
       {
         "week": 7,

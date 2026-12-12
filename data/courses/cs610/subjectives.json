@@ -7,7 +7,7 @@
     "topicOrder": 1,
     "questionType": "numerical",
     "marks": 5,
-    "q": "Explain why Character-Oriented Framing uses Byte Stuffing, and write the exact stuffed output frame for payload bytes: [SOH] [D1] [ESC] [D2] [EOT] [D3] when frame delimiters are SOH and EOT with escape byte ESC.",
+    "q": "Explain why character-oriented framing uses byte stuffing. In a literal-prefix scheme, prefix each reserved payload byte with ESC. With delimiters SOH and EOT, give the exact transmitted frame for [SOH] [D1] [ESC] [D2] [EOT] [D3].",
     "given": "Delimiters: Start of Header (SOH), End of Transmission (EOT), Escape (ESC). Raw payload = [SOH, D1, ESC, D2, EOT, D3].",
     "formulaOrRule": "Frame = [SOH] + Stuffed(Payload) + [EOT]; prefix every SOH, EOT, or ESC inside Payload with one ESC.",
     "steps": [
@@ -17,7 +17,7 @@
       "Step 4 (Add Outer Delimiters): Wrap complete stuffed payload with outer [SOH] ... [EOT] markers."
     ],
     "finalAnswer": "Transmitted Stuffed Frame = [SOH] [ESC SOH] [D1] [ESC ESC] [D2] [ESC EOT] [D3] [EOT]. Receiver strips outer delimiters and removes one ESC before any escaped pair to restore the 6 original payload bytes.",
-    "examTip": "Never leave payload ESC unescaped; doubling ESC -> ESC ESC prevents receiver misinterpretation."
+    "examTip": "Use the scheme stated in the question. In this literal-prefix scheme, an ESC within the payload is sent as ESC ESC."
   },
   {
     "id": "cs610-p1-s02",
@@ -93,7 +93,7 @@
       "Step 2 (End-Around Carry): Wrap carry back to Least Significant Bit (LSB): 1000 + 0001 = 1001.",
       "Step 3 (Complement & Verify): Checksum = NOT(1001) = 0110. Receiver sums 1011 + 1101 + 0110 = 1001 + 0110 = 1111 (NOT = 0000 -> Valid!)."
     ],
-    "finalAnswer": "Sender Checksum = 0110; Receiver sum yields 1111 (complement = 0000), confirming error-free receipt.",
+    "finalAnswer": "The sender's checksum is 0110. The receiver's sum is 1111, so the checksum passes and the receiver detects no error.",
     "examTip": "Never discard the carry-out bit in 1’s-complement sums—wrap it into the rightmost bit."
   },
   {

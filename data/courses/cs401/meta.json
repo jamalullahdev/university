@@ -6,20 +6,37 @@
   "credits": 3,
   "instructor": "Mr. Belal Muhammad Hashmi (B.Sc. Electrical Engineering, UET Lahore)",
   "ocwUrl": "https://ocw.vu.edu.pk/CourseDetails.aspx?cat=Computer+Science%2fInformation+Technology+&course=CS401",
-  "overview": "CS401 builds low-level mastery of computer organization and Intel 8088/iAPX88 assembly language programming using Netwide Assembler (NASM) across 45 official Virtual University lectures. The Midterm curriculum (Lectures 1–22) covers CPU register architecture, 20-bit segmented physical addressing, Little-Endian storage, addressing modes, the 16-bit FLAGS register, signed versus unsigned conditional branching, bitwise masking, shift/rotate instructions, and multi-precision arithmetic. The Final curriculum (Lectures 23–45) develops stack frames and Base Pointer (BP) parameter passing, software and hardware interrupts, the Interrupt Vector Table (IVT), Terminate and Stay Resident (TSR) hooking, Video Graphics Array (VGA) text-mode display memory, string instructions, the 8259 Programmable Interrupt Controller (PIC), BIOS and DOS services, preemptive multitasking with a Process Control Block (PCB), Protected Mode descriptors, and high-level language interfacing.",
+  "overview": "CS401 covers computer organization and Intel 8088 assembly across 45 Virtual University lectures. Lectures 1–22 progress from registers, segmented addressing and branching through bit operations, subroutines, the stack, display memory, string instructions and introductory interrupt handling. Lectures 23–45 cover BIOS and DOS services, hardware interrupts, resident programs, debugging, multitasking, device I/O, protected mode and high-level language interfacing.",
   "midtermLectures": "Lectures 1–22",
   "finalLectures": "Lectures 23–45",
+  "midtermTopics": [
+    "8088 registers, buses and assembly program structure",
+    "Segmented addressing, data declarations and addressing modes",
+    "Flags, comparisons and jumps",
+    "Bit masks, shifts, rotations and multiplication",
+    "Subroutines, the stack, parameters and local variables",
+    "Text-mode display memory, colour attributes and screen locations",
+    "String operations and introductory interrupt handling"
+  ],
+  "finalTopics": [
+    "BIOS, DOS and hardware interrupts",
+    "Ports, interrupt chaining and resident programs",
+    "Timers, parallel ports and debugging",
+    "Multitasking and device services",
+    "Storage and serial communication",
+    "Protected mode, video frame buffers and language interfacing"
+  ],
   "sampleMcq": {
-    "q": "Given DS = 1A40h and BX = 0320h in an Intel 8088 processor, what is the 20-bit physical memory address accessed by MOV AL, [BX]?",
+    "q": "During a near jump on the 8088, what happens to the code segment register (CS)?",
     "o": [
-      "1D600h",
-      "1A720h",
-      "1A72h",
-      "4C400h"
+      "It keeps its current value.",
+      "It receives the destination offset.",
+      "It copies the data segment register.",
+      "It moves to the next segment."
     ],
-    "a": 1,
-    "e": "In 8088 segmented addressing, Physical Address = (Segment * 16) + Offset. Shifting DS = 1A40h left by 4 bits (appending 0h) yields 1A400h. Adding Offset BX = 0320h produces 1A400h + 0320h = 1A720h.",
+    "a": 0,
+    "e": "A near jump changes the instruction offset within the current code segment. A far jump can load a new segment and offset.",
     "term": "midterm",
-    "topic": "Segmented Memory Model & 20-Bit Physical Addressing"
+    "topic": "Near and Far Jumps"
   }
 }

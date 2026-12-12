@@ -33,7 +33,8 @@
           "Convert Infix expressions to Postfix (Reverse Polish) honoring precedence + right-associative `^`.",
           "Evaluate Postfix expressions via operand stack and trace balanced-bracket parsing."
         ],
-        "checkpoint": "Convert `(A + B) * C ^ D - E` to Postfix without parenthesis errors."
+        "checkpoint": "Convert `(A + B) * C ^ D - E` to Postfix without parenthesis errors.",
+        "lessonSection": 0
       },
       {
         "week": 4,

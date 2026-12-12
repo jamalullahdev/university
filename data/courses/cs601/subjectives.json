@@ -354,12 +354,13 @@
     "q": "Using CRC generator polynomial **`G(x) = x^3 + x + 1`** (`1011`), encode dataword **`110010`** into its full transmitted CRC codeword, then prove receiver verification when the codeword arrives cleanly.",
     "formulaOrRule": "Append r = deg(G) = 3 zeros -> XOR divide by 1011 -> replace zeros with remainder -> receiver divides codeword checking Syndrome == 000.",
     "steps": [
-      "Step 1 (Zero-Pad Dividend): `deg(G) = 3` -> append 3 zeros: `110010000` (9 bits).",
-      "Step 2 (Sender Modulo-2 XOR Division by `1011`):\n  `1100 ^ 1011 = 0111`; bring `1` -> `1111`; `1111 ^ 1011 = 0100`; bring `0` -> `1000`; `1000 ^ 1011 = 0011`; bring `0,0` -> `1100`; `1100 ^ 1011 = 0111`; bring last `0` -> `1110`; `1110 ^ 1011 = 0101` -> Wait carefully verify every index of `110010000` (bits 0..8):\n  0..3: `1100 ^ 1011 = 0111`\n  +bit4(`1`): `1111 ^ 1011 = 0100`\n  +bit5(`0`): `1000 ^ 1011 = 0011`\n  +bit6(`0`),+bit7(`0`): `1100 ^ 1011 = 0111`\n  +bit8(`0`): `1110 ^ 1011 = 0101` -> wait `0101` is 4 bits starting with `0` (`101` = 3 bits left)! Remainder = **`101`**!",
-      "Step 3 (Transmitted Codeword & Receiver Check): Replace trailing `000` with `101` -> **`110010101`**. Receiver divides `110010101 / 1011`: steps match identically up to `+bit8(1)`: `1111 ^ 1011 = 0100`? Wait check bit6..8 of `110010101`: `bit5->0011` + bit6(`1`) + bit7(`0`) -> `1101 ^ 1011 = 0110` + bit8(`1`) -> `1101`? Wait recount `110010` vs `110010101` carefully!\nDividend `1 1 0 0 1 0 1 0 1` (indices 0..8):\n0..3 (`1100`) ^ `1011` = `0111`\nbring idx4 (`1`): `1111` ^ `1011` = `0100`\nbring idx5 (`0`): `1000` ^ `1011` = `0011`\nbring idx6 (`1`), idx7 (`0`): `110` (missing 1 bit? Wait `0011` + `1` = `0111`, only 3 bits `111`, bring `0` -> `1110`!) YES! `1110 ^ 1011 = 0101`, bring idx8 (`1`) -> `1011 ^ 1011 = 0000`! Syndrome = **`000`** -> Accepted!"
+      "The degree of the generator 1011 is 3. Append three zeros to 110010 to obtain the padded dividend 110010000.",
+      "At each step, align 1011 with the leftmost remaining 1 and apply bitwise XOR. The successive bit patterns are 011110000 → 001000000 → 000011000 → 000001110 → 000000101.",
+      "The three-bit remainder is 101. Append it to the original dataword to form the transmitted codeword 110010101.",
+      "The receiver repeats the same division on 110010101. It obtains 011110101 → 001000101 → 000011101 → 000001011 → 000000000. The zero syndrome means the receiver detects no error."
     ],
     "finalAnswer": "Remainder = `101`; Codeword = `110010101`; Receiver division leaves Syndrome = `000` (Accepted!).",
-    "examTip": "Always double-check bit positions when leading zeros drop (`0011` + next bit = `011x`, STILL needs one more bit to reach 4 bits starting with `1`)!"
+    "examTip": "Keep leading zeros visible in the intermediate bit patterns so each generator alignment is easy to check."
   },
   {
     "id": "cs601-p4-s03",
@@ -388,13 +389,13 @@
     "marks": 5,
     "questionType": "code",
     "q": "(a) Apply **`HDLC` Bit Stuffing** to raw data `00111111111101111100`, then show how the receiver unstuffs it. (b) Apply **`PPP` Byte Stuffing** (`FLAG=0x7E`, `ESC=0x7D`) to payload `[A, ESC, FLAG, B]`.",
-    "formulaOrRule": "HDLC Bit Stuffing inserts `0` after every five `1`s (`11111 -> 111110`). PPP Byte Stuffing inserts `ESC` before any payload `ESC` or `FLAG`.",
+    "formulaOrRule": "HDLC bit stuffing inserts 0 after every five 1s. Octet-stuffed PPP replaces a reserved byte with 0x7D followed by that byte XOR 0x20.",
     "steps": [
       "Step 1 (Bit Stuffing Trace): Input = `00 11111 11111 0 11111 00` -> insert `[0]` after each run of 5 ones: `0011111[0]11111[0]011111[0]00` = `00111110111110011111000`.",
       "Step 2 (Bit Unstuffing Rule): Receiver deletes every single `0` appearing immediately after five consecutive `1`s, restoring exact `00111111111101111100` (while `01111110` with six `1`s remains uniquely recognized as Flag!).",
-      "Step 3 (PPP Byte Stuffing): Wrap `[A, ESC, FLAG, B]` -> `[A, ESC, ESC, ESC, FLAG, B]`; receiver discards the first `ESC` of every escaped pair."
+      "Step 3 (PPP byte stuffing): 0x7D XOR 0x20 = 0x5D and 0x7E XOR 0x20 = 0x5E. The transmitted payload is [A, 0x7D, 0x5D, 0x7D, 0x5E, B]. The receiver removes each escape and applies XOR 0x20 to its following byte, recovering the original payload."
     ],
-    "finalAnswer": "Bit-stuffed = `00111110111110011111000`; Byte-stuffed = `[A, ESC, ESC, ESC, FLAG, B]`.",
+    "finalAnswer": "Bit-stuffed: 00111110111110011111000. Octet-stuffed: [A, 0x7D, 0x5D, 0x7D, 0x5E, B].",
     "examTip": "Even when user data already has `0` after five `1`s (`111110`), the sender MUST stuff another `0` (`1111100`) so the receiver never eats a genuine data bit!"
   },
   {

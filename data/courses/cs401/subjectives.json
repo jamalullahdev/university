@@ -370,7 +370,8 @@
       "Step 4 (RET): Pops word at SS:00FAh into IP (restoring IP = 0153h) and increments SP by 2 back to 00FCh (where BX remains until popped)."
     ],
     "finalAnswer": "After PUSH BX: SP=00FCh; after CALL: SP=00FAh ([200FAh]=53h, [200FBh]=01h); after RET: IP=0153h, SP=00FCh.",
-    "examTip": "Every PUSH decrements SP BEFORE writing, so SP always points directly to the most recently pushed top word."
+    "examTip": "Every PUSH decrements SP BEFORE writing, so SP always points directly to the most recently pushed top word.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s4-02",
@@ -390,7 +391,8 @@
       "Step 4 (Epilogue & Pascal Cleanup): pop bx / mov sp, bp (frees locals) / pop bp / ret 4 (pops IP and adds 4 bytes to SP to discard arg1 and arg2)."
     ],
     "finalAnswer": "Subroutine uses [BP+6] and [BP+4] for args, [BP-2] for local temp, MOV SP, BP + POP BP to restore frame, and RET 4 for callee cleanup.",
-    "examTip": "Always restore SP with MOV SP, BP before POP BP whenever you allocated locals via SUB SP, n—otherwise POP BP reads the local variable instead of old BP!"
+    "examTip": "Always restore SP with MOV SP, BP before POP BP whenever you allocated locals via SUB SP, n—otherwise POP BP reads the local variable instead of old BP!",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s4-03",
@@ -409,7 +411,8 @@
       "Step 3 (Code Size): In Pascal, the fixed-argument callee cleans the stack once inside the subroutine via RET n, avoiding repeated ADD SP, n instructions at every call site."
     ],
     "finalAnswer": "C pushes right-to-left with caller cleanup (supports variadic functions); Pascal pushes left-to-right with callee RET n cleanup (smaller call-site code).",
-    "examTip": "Because C pushes right-to-left, parameter #1 is always at the fixed offset [BP+4] regardless of how many extra arguments follow."
+    "examTip": "Because C pushes right-to-left, parameter #1 is always at the fixed offset [BP+4] regardless of how many extra arguments follow.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s4-04",
@@ -429,7 +432,8 @@
       "Step 4 (IRET Sequence): IRET pops IP, pops CS, and pops FLAGS in reverse order, restoring the caller's original IF and TF states."
     ],
     "finalAnswer": "INT 16h at 00058h–0005Bh; INT 21h at 00084h–00087h; INT pushes FLAGS/CS/IP and clears IF/TF, while IRET pops IP/CS/FLAGS.",
-    "examTip": "Do not confuse IVT order (Offset at n*4, Segment at n*4+2) with stack push order (FLAGS first, then CS, then IP)."
+    "examTip": "Do not confuse IVT order (Offset at n*4, Segment at n*4+2) with stack push order (FLAGS first, then CS, then IP).",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s4-05",
@@ -488,7 +492,8 @@
       "Step 4 (16-bit Word): Combine attribute in high byte (9Bh) and ASCII 'V' in low byte (56h) -> MOV word [ES:0x08F2], 0x9B56."
     ],
     "finalAnswer": "Offset = 2,290 (0x08F2), Physical = 0xB88F2, Attribute = 0x9B, Instruction = MOV word [ES:0x08F2], 0x9B56.",
-    "examTip": "Remember RGB bit order is Red=bit 2 (or 6), Green=bit 1 (or 5), Blue=bit 0 (or 4)—Blue is the lowest bit of each 3-bit color nibble."
+    "examTip": "Remember RGB bit order is Red=bit 2 (or 6), Green=bit 1 (or 5), Blue=bit 0 (or 4)—Blue is the lowest bit of each 3-bit color nibble.",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s5-02",
@@ -508,7 +513,8 @@
       "Step 4 (Blank Bottom Row with STOSW): After MOVSW, DI sits at row 24 (offset 3,840). Execute mov ax, 0x0720 / mov cx, 80 / rep stosw to clear the last row."
     ],
     "finalAnswer": "Length via CLD + AL=0 + CX=0xFFFF + REPNE SCASB; Scroll via DS:SI=B800:160, ES:DI=B800:0, CX=1920, REP MOVSW, then 80 spaces via REP STOSW.",
-    "examTip": "When scrolling DOWN (copying row 23 -> 24 downward), you MUST use STD (DF=1) starting from the bottom so overlapping rows do not overwrite source data!"
+    "examTip": "When scrolling DOWN (copying row 23 -> 24 downward), you MUST use STD (DF=1) starting from the bottom so overlapping rows do not overwrite source data!",
+    "midtermEligible": true
   },
   {
     "id": "cs401-s5-03",

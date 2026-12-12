@@ -1,0 +1,35 @@
+<header class="guide-intro">
+<div>
+<p class="guide-label">CS401 · Lectures 1–22</p>
+<h1 id="guide-title" tabindex="-1">CS401 Midterm Guide</h1>
+<p class="guide-deck">Computer Architecture and Assembly Language Programming</p>
+<p class="guide-hint">Tap, hover, or focus a dotted term to see its meaning.</p>
+<a href="#architecture" class="guide-primary">Start with architecture <span aria-hidden="true">→</span></a>
+</div>
+<figure class="guide-chip-photo">
+<img src="/cs401-guide/intel-d8088.jpg" alt="Intel D8088 processor in a ceramic package with two rows of pins" width="526" height="336" />
+<figcaption>Intel D8088 · <a href="https://commons.wikimedia.org/wiki/File:Intel_D8088_1.jpg" target="_blank" rel="noopener">Christian Bassow</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
+</figure>
+</header>
+<details class="guide-about"><summary>About this guide</summary>
+<p><strong>Course:</strong> CS401 — Computer Architecture and Assembly Language Programming (Virtual University of Pakistan)</p>
+<p><strong>Source Alignment:</strong> Belal Hashmi Official VU Handouts (<strong>Chapters 1–7 + Chapter 8.1 Interrupts Basics</strong>) + High-Frequency VU Midterm Past Papers</p>
+<p><strong>How Every Topic Is Taught:</strong></p>
+<ol>
+<li><strong>Simple Idea:</strong> Explained in plain everyday English (like explaining to a 10-year-old) so you truly <em>understand</em> what is happening.</li>
+<li><strong>University-Level Depth:</strong> The complete technical mechanism, hardware rules, full abbreviation meanings, real <code>NASM</code> Assembly code traces, and formulas needed to score <strong>full marks</strong> in university exams.</li>
+<li><strong>Practice MCQs Under Every Step:</strong> <strong>141 full 4-option past-paper MCQs</strong> are paired directly underneath each step (<code>1.1</code> through <code>4.4</code>) so you test your understanding immediately while studying.</li>
+<li><strong>Phase Cheat Sheet:</strong> Placed right beneath every phase for rapid exam-morning revision.</li>
+</ol>
+
+</details>
+<section class="guide-overview-plan"><h2>24-Hour Master Study Plan</h2>
+<table><thead><tr><th>Phase</th><th>Time Window</th><th>Chapters Covered</th><th>Mastery Checkpoint (Don't Move On Until You Can Do This)</th></tr></thead><tbody>
+<tr><td><strong>Phase 1</strong></td><td>Hours 1–4</td><td><strong>Ch. 1:</strong> Architecture, 3 Buses, Registers, All 9 Flags, First Program &amp; Segmentation</td><td>Explain why Control Bus is bidirectional; name all 14 registers &amp; 9 flags; solve any Physical Address numerical.</td></tr>
+<tr><td><strong>Phase 2</strong></td><td>Hours 5–8</td><td><strong>Ch. 2:</strong> Data Declarations, Addressing Modes, Size Mismatch, Segment Override &amp; <strong>Address Wraparound</strong> (+ 1 hr break)</td><td>Spot every illegal instruction (<code>[ax]</code>, <code>[bx+bp]</code>, RAM-to-RAM); solve Segment vs. Physical Wraparound.</td></tr>
+<tr><td><strong>Phase 3</strong></td><td>Hours 9–11</td><td><strong>Ch. 3 &amp; Ch. 4:</strong> <code>CMP</code>, All Conditional Jumps, Relative Addressing, Bubble Sort, <strong>Shifts/Rotates</strong>, Extended 32-bit Ops, <strong>Binary Multiplication</strong> &amp; Masking</td><td>Trace <code>SHR</code> vs. <code>SAR</code> vs. <code>RCL</code>; write 32-bit <code>ADD</code>/<code>ADC</code> and <code>AND</code>/<code>OR</code>/<code>XOR</code>/<code>TEST</code> masks; explain Bubble Sort &amp; Multiplication algorithm.</td></tr>
+<tr><td><strong>Phase 4</strong></td><td>Hours 12–15</td><td><strong>Ch. 5, Ch. 6 &amp; Ch. 7:</strong> Decrementing Stack, <code>CALL</code>/<code>RET</code>/<code>RET n</code>, <strong><code>BP</code> Parameters &amp; Local Variables (<code>[bp-2]</code>)</strong>, Display Memory (<code>0xB800</code>), Attribute Byte, <code>printnum</code>, All 5 String Instructions, <strong><code>LES</code>/<code>LDS</code></strong>, &amp; Bonus Ch. 8.1 IVT</td><td>Draw a complete stack frame with params + return <code>IP</code> + old <code>BP</code> + local variable; calculate any screen offset &amp; attribute byte; trace <code>REPNE SCASB</code> &amp; <code>STD</code> scrolling.</td></tr>
+<tr><td><strong>Sleep</strong></td><td>Hours 16–20</td><td><strong>4–5 Hours Deep Sleep</strong></td><td>Essential so your brain consolidates registers, flags, and formulas.</td></tr>
+<tr><td><strong>Phase 5</strong></td><td>Hours 21–24</td><td><strong>Past-Paper Mastery &amp; Timed Mock:</strong> All 20 Subjective/Code Solutions + 35 Exam MCQs + Cheat Sheets</td><td>Score <strong>90%+</strong> without peeking at answers.</td></tr>
+</tbody></table>
+</section>

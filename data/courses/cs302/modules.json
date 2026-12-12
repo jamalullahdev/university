@@ -181,6 +181,88 @@
           "examFocus": {
             "testedRule": "Remember exact BCD correction condition `K + Z8·Z4 + Z8·Z2` and `Full Adder` = 2 Half Adders + 1 OR.",
             "commonMistake": "Forgetting to trigger BCD `+6` correction when `1001 + 1001 = 1_0010` (`Sum = 2` looks < 9, YET `Carry K = 1` makes true sum `18`, requiring `+6` to become `1_1000`!)."
+          },
+          "learningGuide": {
+            "topicId": "build-a-one-bit-full-adder",
+            "title": "Build a full adder from two half adders",
+            "aliases": [
+              "full adder",
+              "half adder",
+              "carry in",
+              "carry out",
+              "binary addition",
+              "sum bit",
+              "logic circuits"
+            ],
+            "source": {
+              "title": "Virtual University CS302 Digital Logic and Design handouts",
+              "fileName": "CS302_vu_updated_1gHwqOUW.pdf",
+              "sections": [
+                "Lesson 14 · Half Adder and Full Adder",
+                "Figures 14.6–14.8 and Table 14.4"
+              ],
+              "pdfPages": [
+                134,
+                135,
+                136,
+                137
+              ],
+              "printedPages": [
+                134,
+                135,
+                136,
+                137
+              ]
+            },
+            "beginner": {
+              "summary": "A full adder adds two input bits and a carry coming from the previous column. It gives one sum bit for this column and one carry for the next column.",
+              "steps": [
+                "Add the two data bits in the first half adder. Save its sum bit and its carry.",
+                "Add the first sum bit and the incoming carry in a second half adder. Its sum is the final sum bit.",
+                "If either half adder produced a carry, send a carry to the next column."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "A half adder has two inputs. Its sum is their exclusive OR (XOR) and its carry is their logical AND. The first half adder computes `P = A XOR B` and `C1 = A AND B`.",
+                "The second half adder computes `Sum = P XOR Cin` and `C2 = P AND Cin`. An OR gate combines the carries as `Cout = C1 OR C2`. The output pair `Cout, Sum` represents the input total as a two-bit binary number."
+              ],
+              "example": {
+                "prompt": "Find `Sum` and `Cout` when `A = 0, B = 1, Cin = 1`.",
+                "steps": [
+                  "The first half adder gives `P = 1` and `C1 = 0`.",
+                  "The second half adder adds `P = 1` and `Cin = 1`. It gives `Sum = 0` and `C2 = 1`.",
+                  "OR the intermediate carry outputs, `0 OR 1 = 1`."
+                ],
+                "answer": "The output pair is `10` in binary, which equals the input total of two."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Half-adder sum uses XOR and carry uses AND.",
+                "Two half adders produce the full-adder sum and two intermediate carries.",
+                "OR the intermediate carries to get the final carry-out."
+              ]
+            },
+            "practice": {
+              "prompt": "Trace a full adder with `A = 1, B = 1, Cin = 1`. Give both intermediate carries and the final two-bit output.",
+              "hint": "The first half adder sees two 1s. Pass only its sum bit to the second half adder.",
+              "answer": "The intermediate carries are 1 and 0. The final result is `11` in binary.",
+              "steps": [
+                "The first half adder gives `P = 0, C1 = 1`.",
+                "The second adds 0 and 1, giving `Sum = 1, C2 = 0`.",
+                "The OR of the carries is 1, so `Cout, Sum = 11`."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 275\" role=\"img\" aria-labelledby=\"diagram-title diagram-desc\"><title id=\"diagram-title\">A full adder joins two half adders</title><desc id=\"diagram-desc\">Half adder one combines A and B into intermediate sum P and carry C1. Half adder two combines P and Cin into Sum and carry C2. An OR gate combines C1 and C2 into Cout.</desc><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#28517e\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"558\" height=\"273\" rx=\"12\" fill=\"#f2f6fc\" stroke=\"#c4cfdf\"/><text x=\"24\" y=\"35\" font-family=\"system-ui, sans-serif\" font-size=\"23\" font-weight=\"700\" fill=\"#15263d\" text-anchor=\"start\">Build a full adder</text><rect x=\"74\" y=\"76\" width=\"122\" height=\"63\" rx=\"6\" fill=\"#e2edff\" stroke=\"#b2c1d4\"/><rect x=\"306\" y=\"76\" width=\"128\" height=\"63\" rx=\"6\" fill=\"#e2edff\" stroke=\"#b2c1d4\"/><rect x=\"305\" y=\"199\" width=\"129\" height=\"51\" rx=\"6\" fill=\"#e3f3ed\" stroke=\"#b2c1d4\"/><text x=\"135\" y=\"112\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Half adder 1</text><text x=\"370\" y=\"112\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">Half adder 2</text><text x=\"369\" y=\"231\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"middle\">OR gate</text><text x=\"27\" y=\"96\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">A</text><text x=\"27\" y=\"126\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">B</text><text x=\"248\" y=\"131\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">Cin</text><text x=\"490\" y=\"99\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">Sum</text><text x=\"489\" y=\"232\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">Cout</text><text x=\"245\" y=\"91\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">P</text><text x=\"218\" y=\"210\" font-family=\"system-ui, sans-serif\" font-size=\"15\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">C1</text><text x=\"380\" y=\"172\" font-family=\"system-ui, sans-serif\" font-size=\"15\" font-weight=\"650\" fill=\"#15263d\" text-anchor=\"start\">C2</text><path d=\"M47 91 H74\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M47 121 H74\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M196 96 H306\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M275 126 H306\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M434 94 H481\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M134 139 V217 H305\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M369 139 V199\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/><path d=\"M434 226 H481\" fill=\"none\" stroke=\"#28517e\" stroke-width=\"2.5\" marker-end=\"url(#arrow)\"/></svg>",
+              "alt": "Half adder one combines A and B into intermediate sum P and carry C1. Half adder two combines P and Cin into Sum and carry C2. An OR gate combines C1 and C2 into Cout.",
+              "caption": "Carry-out is the OR of the two intermediate carries. The second half adder supplies the sum bit."
+            },
+            "practiceQuestionIds": [
+              "cs302-p2-q01",
+              "cs302-p2-q02"
+            ]
           }
         },
         {

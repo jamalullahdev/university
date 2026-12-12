@@ -120,6 +120,79 @@
           "examFocus": {
             "testedRule": "Paying a creditor decreases an Asset (Cash) and decreases a Liability (Creditors), leaving Owner's Equity completely unchanged; wages to install new machinery are Capital Expenditure.",
             "commonMistake": "Confusing a liability payment with an expense—paying off a supplier invoice reduces Liabilities, NOT Owner's Equity."
+          },
+          "learningGuide": {
+            "topicId": "accounting-equation-transactions",
+            "title": "Trace a transaction through the accounting equation",
+            "aliases": [
+              "accounting equation",
+              "assets liabilities equity",
+              "settle creditor",
+              "transaction analysis"
+            ],
+            "source": {
+              "title": "MGT101 Financial Accounting · course handout",
+              "fileName": "MGT101_vu_updated_1t3PP9ql.pdf",
+              "sections": [
+                "Accounting Equation",
+                "Accounting Equation · Worked Example"
+              ],
+              "pdfPages": [
+                37,
+                38,
+                40
+              ],
+              "printedPages": null
+            },
+            "beginner": {
+              "summary": "The accounting equation separates what a business controls from who has a claim on those resources. Each recorded transaction leaves the two sides equal.",
+              "steps": [
+                "Write assets = liabilities + owner’s equity.",
+                "Identify the assets, debts, or equity affected by the transaction.",
+                "Update the balances and check both sides."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "Assets are business resources. Liabilities are obligations to outsiders. Owner’s equity is the residual interest after liabilities are subtracted. Borrowing cash increases cash and liabilities equally. Buying equipment for cash exchanges one asset for another if no other amount is involved.",
+                "A cash payment is classified by what it settles. Paying an existing creditor reduces cash and the payable. Paying a new operating expense reduces cash and equity through profit. The equal totals help check your reasoning, although the wrong classifications can also balance."
+              ],
+              "example": {
+                "prompt": "A business has assets of Rs. 70,000, liabilities of Rs. 20,000, and equity of Rs. 50,000. It pays Rs. 8,000 against an amount already owed to a supplier. What are the new balances?",
+                "steps": [
+                  "Subtract Rs. 8,000 from cash. Total assets become Rs. 62,000.",
+                  "Subtract Rs. 8,000 from the payable. Total liabilities become Rs. 12,000.",
+                  "The payment settles a recorded obligation, so equity stays Rs. 50,000."
+                ],
+                "answer": "Assets of Rs. 62,000 equal liabilities of Rs. 12,000 plus equity of Rs. 50,000."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "For an existing creditor payment, assets decrease and liabilities decrease.",
+                "For a cash loan, assets and liabilities both increase.",
+                "Check the equation and check the classifications independently."
+              ]
+            },
+            "practice": {
+              "prompt": "A business with Rs. 42,000 in assets, Rs. 12,000 in liabilities, and Rs. 30,000 in equity takes out a Rs. 7,000 cash loan. Give the updated equation.",
+              "hint": "The cash received is an asset and the repayment obligation is a liability.",
+              "answer": "Rs. 49,000 assets = Rs. 19,000 liabilities + Rs. 30,000 equity.",
+              "steps": [
+                "Add Rs. 7,000 to assets for the cash received.",
+                "Add Rs. 7,000 to liabilities for the loan.",
+                "Equity stays constant and Rs. 19,000 + Rs. 30,000 equals Rs. 49,000."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 215\"><title>Paying an existing supplier balance</title><desc>From the starting balances, cash and the supplier payable each decrease by 8000 rupees. Equity stays at 50000 rupees.</desc><rect width=\"720\" height=\"215\" rx=\"12\" fill=\"#eff4fa\"/><text x=\"25\" y=\"35\" font-family=\"system-ui\" font-size=\"23\" font-weight=\"700\" fill=\"#18334d\">Paying an existing supplier balance</text><rect x=\"25\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"37\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Assets</text><text x=\"37\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">70,000 → 62,000</text><text x=\"37\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Cash decreases by 8,000</text><rect x=\"252\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"264\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Liabilities</text><text x=\"264\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">20,000 → 12,000</text><text x=\"264\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Payable falls by 8,000</text><rect x=\"479\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"491\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Owner’s equity</text><text x=\"491\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">50,000 → 50,000</text><text x=\"491\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">No new expense</text><line x1=\"25\" y1=\"178\" x2=\"693\" y2=\"178\" stroke=\"#b7c7d8\"/><text x=\"25\" y=\"199\" font-family=\"system-ui\" font-size=\"15\" fill=\"#18334d\">Amounts in rupees. After the payment, 62,000 = 12,000 + 50,000.</text></svg>",
+              "alt": "From the starting balances, cash and the supplier payable each decrease by 8000 rupees. Equity stays at 50000 rupees.",
+              "caption": "Amounts in rupees. After the payment, 62,000 = 12,000 + 50,000."
+            },
+            "practiceQuestionIds": [
+              "mgt101-p1-q10",
+              "mgt101-p1-q13"
+            ]
           }
         },
         {

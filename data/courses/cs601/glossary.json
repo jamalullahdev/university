@@ -240,7 +240,7 @@
   {
     "term": "Cyclic Redundancy Check (CRC)",
     "abbr": "CRC",
-    "definition": "Modulo-2 XOR polynomial remainder check detecting single, double, and burst errors cleanly.",
+    "definition": "An error-detection check that divides by a generator polynomial and uses the remainder. The detectable patterns depend on the generator and frame length.",
     "phase": 4,
     "termScope": "final"
   },
@@ -268,7 +268,7 @@
   {
     "term": "Point-to-Point Protocol (PPP)",
     "abbr": "PPP",
-    "definition": "Byte-oriented direct WAN framing protocol using ESC byte stuffing and LCP authentication.",
+    "definition": "A protocol for carrying packets over a point-to-point link. It supports octet-stuffed and bit-stuffed framing.",
     "phase": 4,
     "termScope": "final"
   },

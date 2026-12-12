@@ -11,7 +11,8 @@
           "Contrast Linear Search O(n) vs Binary Search O(log n) sorted speed.",
           "Build Truth Tables for AND, OR, NOT, XOR and understand 1-bit Flip-Flop storage."
         ],
-        "checkpoint": "Trace Binary Search midpoint probes across a 16-word list."
+        "checkpoint": "Trace Binary Search midpoint probes across a 16-word list.",
+        "lessonSection": 0
       },
       {
         "week": 2,

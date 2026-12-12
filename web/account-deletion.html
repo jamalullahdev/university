@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Permanently delete your VU PrepHub student account and clear all stored data." />
+  <meta name="description" content="Permanently remove your VU PrepHub sign-in account." />
   <link rel="canonical" href="https://vu-prephub.web.app/account-deletion" />
   <link rel="icon" media="(prefers-color-scheme: light)" href="/assets/logo-light.png" />
   <link rel="icon" media="(prefers-color-scheme: dark)" href="/assets/logo-dark.jpg" />
   <title>Account Deletion — VU PrepHub</title>
   <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('vu_theme')||'light');})();</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/css/design-tokens.css?v=12" />
-  <link rel="stylesheet" href="/css/public.css?v=12" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/css/design-tokens.css?v=13" />
+  <link rel="stylesheet" href="/css/public.css?v=16" />
 </head>
 <body>
   <div data-chrome="header"></div>
@@ -20,9 +20,9 @@
       <section class="vp-panel vp-glass" style="max-width:640px;margin:0 auto;">
         <span class="vp-badge vp-badge-amber">Account &amp; Data Control</span>
         <h1 style="font-size:1.9rem;margin:10px 0 8px;">Permanent Account Deletion</h1>
-        <p style="color:var(--ink-muted);margin:0 0 16px;">Deleting your account permanently removes your Firebase Authentication user record and clears local VU PrepHub preferences.</p>
-        <div class="vp-status-box" id="delStatusBox">Checking sign-in status...</div>
-        <div class="vp-status-box" id="delMsg" hidden></div>
+        <p style="color:var(--ink-muted);margin:0 0 16px;">This removes your sign-in account and ends your session. Study preferences saved in your browser, as well as separate study and payment records, require separate removal.</p>
+        <div class="vp-status-box" id="delStatusBox" role="status">Checking sign-in status...</div>
+        <div class="vp-status-box" id="delMsg" role="status" hidden></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
           <button type="button" class="vp-btn vp-btn-primary" id="deleteAccBtn" disabled>Permanently Delete My Account</button>
           <a class="vp-btn vp-btn-ghost" href="/login">Sign In to Verify Account</a>
@@ -31,7 +31,7 @@
     </div>
   </main>
   <div data-chrome="footer"></div>
-  <script type="module" src="/js/public-chrome.js?v=12"></script>
+  <script type="module" src="/js/public-chrome.js?v=16"></script>
   <script type="module">
     import { subscribeAuth, deleteCurrentAccount } from "/js/firebase-client.js";
     const box = document.getElementById("delStatusBox");
@@ -49,13 +49,14 @@
     });
 
     btn.addEventListener("click", async () => {
+      if (!window.confirm("Permanently remove this sign-in account? This action cannot be undone.")) return;
       btn.disabled = true;
       msg.hidden = true;
       try {
         await deleteCurrentAccount();
         msg.hidden = false;
         msg.className = "vp-status-box is-success";
-        msg.textContent = "Your account has been permanently deleted.";
+        msg.textContent = "Your sign-in account has been permanently removed.";
       } catch (err) {
         msg.hidden = false;
         msg.className = "vp-status-box is-error";

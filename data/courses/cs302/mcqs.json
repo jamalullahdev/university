@@ -433,10 +433,10 @@
     "questionType": "conceptual",
     "q": "What minimal gate pair constructs a 1-bit **Half Adder** summing bits `A` and `B` into `Sum` and `Carry`?",
     "o": [
-      "1 `OR` + 1 `NOT`",
-      "1 `XOR` (`Sum = A ^ B`) + 1 `AND` (`Cout = A · B`)",
-      "2 `NAND` + 1 `NOR`",
-      "1 `XNOR` + 1 `OR`"
+      "One OR and one NOT",
+      "One XOR and one AND",
+      "Two NAND and one NOR",
+      "One XNOR and one OR"
     ],
     "a": 1,
     "e": "Half Adder Sum is `A XOR B` (1 when odd inputs are 1) and Carry-Out is `A · B` (1 only when both are 1)."
@@ -450,10 +450,10 @@
     "questionType": "conceptual",
     "q": "How is a 3-input **Full Adder** (`A, B, Cin -> Sum, Cout`) assembled cleanly out of Half Adders?",
     "o": [
-      "1 Half Adder + 1 NOT",
-      "3 Half Adders + 2 XORs",
-      "2 Half Adders + 1 `OR` gate combining both intermediate carries",
-      "2 OR gates only"
+      "One half adder and one NOT gate",
+      "Three half adders and two XOR gates",
+      "Two half adders and one OR gate",
+      "Two OR gates only"
     ],
     "a": 2,
     "e": "First HA adds `A, B`; second HA adds `(A^B), Cin` yielding final `Sum`; final `Cout = C1 + C2` via one `OR` gate."

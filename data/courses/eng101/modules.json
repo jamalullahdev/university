@@ -146,6 +146,80 @@
           "examFocus": {
             "testedRule": "Questions frequently describe a realistic reading task (checking a flight timetable, previewing a textbook chapter, analyzing a contract) and ask which strategy applies, or ask where a topic sentence can appear.",
             "commonMistake": "Confusing Skimming (reading for main idea/gist) with Scanning (hunting one specific number or name), or assuming the topic sentence MUST always be the very first sentence."
+          },
+          "learningGuide": {
+            "topicId": "paragraph-main-idea",
+            "title": "Find the main idea of a paragraph",
+            "aliases": [
+              "main idea",
+              "supporting details",
+              "implied main idea",
+              "topic sentence"
+            ],
+            "source": {
+              "title": "Virtual University ENG101 English Comprehension",
+              "fileName": "ENG101_vu_updated_1UiG73PC.pdf",
+              "sections": [
+                "Lesson 4 · Reading: Topic, Main Idea"
+              ],
+              "pdfPages": [
+                20,
+                21
+              ],
+              "printedPages": [
+                20,
+                21
+              ]
+            },
+            "beginner": {
+              "summary": "The topic tells you what a paragraph is about. The main idea tells you what the writer wants you to understand about that topic.",
+              "steps": [
+                "Name the repeated subject in a few words.",
+                "Say the writer’s point about that subject in a complete sentence.",
+                "Check whether the important details support your sentence."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "A main idea has scope. A narrow answer may explain one sentence while leaving most evidence out. A broad answer claims more than the paragraph establishes. A good answer accounts for the major details without adding unsupported claims.",
+                "When a writer states the main idea, identify the sentence that the other details develop. When no sentence covers the point directly, infer it from the relationship among details. A keyword match is only a clue."
+              ],
+              "example": {
+                "prompt": "The library moved textbook returns next to the exit, added signs on each floor, and marked the return point on its map. Students now spend less time looking for it. What is the main idea?",
+                "steps": [
+                  "Name the topic as textbook returns at the library.",
+                  "Group the move, signs, and map under one purpose: making the return point easier to find.",
+                  "Check the final sentence. Reduced search time supports the same point."
+                ],
+                "answer": "The library made its textbook return point easier for students to find."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Topic = subject. Main idea = subject plus the point about it.",
+                "Reject a choice that fits only one detail or makes an unsupported general claim.",
+                "An implied main idea connects the important details without inventing information."
+              ]
+            },
+            "practice": {
+              "prompt": "A bus service installed larger route signs, placed maps at both entrances to its stations, and made transfer announcements clearer. State the likely main idea in one sentence.",
+              "hint": "Ask what all three changes make easier for passengers.",
+              "answer": "The bus service made navigation easier for passengers.",
+              "steps": [
+                "The topic is navigating the bus service.",
+                "Signs, maps, and announcements provide direction in different ways.",
+                "The claim explains all three details without assuming changes to bus frequency or fares."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 215\"><title>From details to main idea</title><desc>The topic is textbook returns. Location, signs, and the map are evidence. Together they show the return point became easier to find.</desc><rect width=\"720\" height=\"215\" rx=\"12\" fill=\"#eff4fa\"/><text x=\"25\" y=\"35\" font-family=\"system-ui\" font-size=\"23\" font-weight=\"700\" fill=\"#18334d\">From details to main idea</text><rect x=\"25\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"37\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Topic</text><text x=\"37\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Textbook returns</text><text x=\"37\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Name the subject</text><rect x=\"252\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"264\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Evidence</text><text x=\"264\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Location, signs, map</text><text x=\"264\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Find their shared purpose</text><rect x=\"479\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"491\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Main idea</text><text x=\"491\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Easier to find</text><text x=\"491\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">State the writer’s point</text><line x1=\"25\" y1=\"178\" x2=\"693\" y2=\"178\" stroke=\"#b7c7d8\"/><text x=\"25\" y=\"199\" font-family=\"system-ui\" font-size=\"15\" fill=\"#18334d\">A strong main idea covers the major details.</text></svg>",
+              "alt": "The topic is textbook returns. Location, signs, and the map are evidence. Together they show the return point became easier to find.",
+              "caption": "A strong main idea covers the major details."
+            },
+            "practiceQuestionIds": [
+              "ENG101-P1-Q18",
+              "ENG101-P1-Q22"
+            ]
           }
         }
       ]

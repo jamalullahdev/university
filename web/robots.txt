@@ -4,4 +4,33 @@ Disallow: /workspace
 Disallow: /dashboard
 Disallow: /checkout
 Disallow: /courses/
+
+# Voluntary crawler exclusions. Paid lessons remain behind account checks.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
 Sitemap: https://vu-prephub.web.app/sitemap.xml

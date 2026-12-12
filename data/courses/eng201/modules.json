@@ -81,6 +81,80 @@
           "examFocus": {
             "testedRule": "Distinguishing Phantom Readers (real but unnamed future audiences) from Gatekeeper, Primary, and Secondary readers, plus matching Explicit vs. Implicit document purposes.",
             "commonMistake": "Writing the entire report for Secondary technical specialists and burying the cost, risk, and recommendation needed by the Primary executive reader."
+          },
+          "learningGuide": {
+            "topicId": "reader-centered-objective",
+            "title": "Write for the action your reader needs to take",
+            "aliases": [
+              "reader centered writing",
+              "audience analysis",
+              "writing objective",
+              "action request"
+            ],
+            "source": {
+              "title": "Virtual University ENG201 Business and Technical English",
+              "fileName": "ENG201_vu_updated_1UJIQ5kd.pdf",
+              "sections": [
+                "Lesson 3 · Reader-Centered Writing"
+              ],
+              "pdfPages": [
+                20,
+                21
+              ],
+              "printedPages": [
+                19,
+                20
+              ]
+            },
+            "beginner": {
+              "summary": "Before writing, decide what you want the reader to understand or do. The message becomes easier to use when its point follows from that decision.",
+              "steps": [
+                "Identify the person who must use or act on the message.",
+                "Name the result you need and the reader’s next step.",
+                "Supply the detail that makes that step possible."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "A communication objective links a result, a reader, and the effect the message should have. Writers can use it to decide which details deserve the most space. The person who approves a change may need an impact and a deadline, while the person who implements it may need exact instructions.",
+                "Reader-centered writing also accounts for the reader’s initial knowledge and concerns. If a routine request needs a fast decision, make the request easy to find and add the smallest amount of context needed to evaluate it. Some sensitive messages need more context before the request."
+              ],
+              "example": {
+                "prompt": "You need the lab coordinator to confirm a free room for 24 students by Friday. How would you open the email?",
+                "steps": [
+                  "Identify the coordinator as the person who can confirm the booking.",
+                  "State the action and deadline early.",
+                  "Provide group size and the actual time slot so the coordinator can check availability."
+                ],
+                "answer": "Please confirm by Friday whether a room for 24 students is available on Monday from 10 to 11 a.m."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Before drafting, write down the reader, the desired result, and the next action.",
+                "For a straightforward request, make its action and timing easy to find.",
+                "Revise any detail that the reader cannot use to decide or act."
+              ]
+            },
+            "practice": {
+              "prompt": "Rewrite “The project documents have been updated and are available” as a request to a tutor who must approve the revised outline by Wednesday.",
+              "hint": "Use a direct verb and tell the tutor which document needs a decision.",
+              "answer": "Please review and approve the revised project outline by Wednesday.",
+              "steps": [
+                "Identify the tutor’s action as reviewing and approving.",
+                "Name the revised project outline explicitly.",
+                "Keep the deadline in the same sentence."
+              ]
+            },
+            "diagram": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 215\"><title>Plan a reader-centered request</title><desc>The lab coordinator is the reader. The requested action is confirm availability. The message includes Friday, 24 students, and the time slot.</desc><rect width=\"720\" height=\"215\" rx=\"12\" fill=\"#eff4fa\"/><text x=\"25\" y=\"35\" font-family=\"system-ui\" font-size=\"23\" font-weight=\"700\" fill=\"#18334d\">Plan a reader-centered request</text><rect x=\"25\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"37\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Reader</text><text x=\"37\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Lab coordinator</text><text x=\"37\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Can confirm the room</text><rect x=\"252\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"264\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Requested action</text><text x=\"264\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Confirm availability</text><text x=\"264\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Make the ask explicit</text><rect x=\"479\" y=\"64\" width=\"214\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#a6b9ce\"/><text x=\"491\" y=\"94\" fill=\"#1e4f86\" font-family=\"system-ui\" font-size=\"17\" font-weight=\"700\">Details needed</text><text x=\"491\" y=\"118\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Due Friday · 24 students</text><text x=\"491\" y=\"142\" fill=\"#203b55\" font-family=\"system-ui\" font-size=\"14\" font-weight=\"500\">Include the time slot</text><line x1=\"25\" y1=\"178\" x2=\"693\" y2=\"178\" stroke=\"#b7c7d8\"/><text x=\"25\" y=\"199\" font-family=\"system-ui\" font-size=\"15\" fill=\"#18334d\">The reader should be able to act after the first reading.</text></svg>",
+              "alt": "The lab coordinator is the reader. The requested action is confirm availability. The message includes Friday, 24 students, and the time slot.",
+              "caption": "The reader should be able to act after the first reading."
+            },
+            "practiceQuestionIds": [
+              "eng201-p1-q01",
+              "eng201-p1-q22"
+            ]
           }
         },
         {

@@ -5,7 +5,8 @@
 import { subscribeAuth, signOutStudent, getUiSession } from "/js/firebase-client.js";
 
 function initTheme() {
-  const saved = localStorage.getItem("vu_theme") || localStorage.getItem("vu_lp_theme") || "light";
+  let saved = "light";
+  try { saved = localStorage.getItem("vu_theme") || localStorage.getItem("vu_lp_theme") || saved; } catch (_) {}
   document.documentElement.setAttribute("data-theme", saved);
 }
 
@@ -43,28 +44,32 @@ function renderChrome() {
       <header class="vp-topbar">
         <div class="vp-topbar-inner">
           <a class="vp-brand" href="/">
-            <img class="logo-light" src="/assets/logo-light.png" alt="VU PrepHub logo" />
-            <img class="logo-dark" src="/assets/logo-dark.jpg" alt="VU PrepHub logo" />
+            <img class="vp-brand-white-logo" src="/assets/logo-dark.jpg" alt="" />
             <span>VU PrepHub<span class="vp-brand-dot">.</span></span>
           </a>
           <nav class="vp-nav" aria-label="Main navigation">
-            <a class="${active("/catalog")}" href="/catalog">Courses (18)</a>
-            <a class="${active("/pricing")}" href="/pricing">Pricing</a>
-            <a class="${active("/login")}" href="/login" id="navAuthLink">Sign In</a>
+            <a class="${active("/catalog")}" href="/catalog" ${active("/catalog") ? 'aria-current="page"' : ""}>Courses</a>
+            <a class="${active("/study-methods")}" href="/study-methods" ${active("/study-methods") ? 'aria-current="page"' : ""}>Study methods</a>
+            <a class="${active("/glossary-guide")}" href="/glossary-guide" ${active("/glossary-guide") ? 'aria-current="page"' : ""}>Glossary</a>
+            <a class="${active("/pricing")}" href="/pricing" ${active("/pricing") ? 'aria-current="page"' : ""}>Pricing</a>
+            <a class="${active("/login")}" href="/login?mode=signin" id="navAuthLink" ${active("/login") ? 'aria-current="page"' : ""}>Sign In</a>
           </nav>
           <div class="vp-topbar-actions">
             <button type="button" class="vp-icon-btn" data-theme-toggle title="Toggle light or dark theme">&#9790;</button>
             <a class="vp-btn vp-btn-primary vp-btn-sm vp-desktop-cta" id="navCtaBtn" href="/login?mode=enroll">Enroll Now &rarr;</a>
-            <button type="button" class="vp-icon-btn vp-mobile-toggle" id="vpMobileToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+            <button type="button" class="vp-icon-btn vp-mobile-toggle" id="vpMobileToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="vpMobileDrawer">&#9776;</button>
           </div>
         </div>
       </header>
       <nav class="vp-mobile-drawer" id="vpMobileDrawer" aria-label="Mobile navigation">
         <a href="/">Home</a>
-        <a href="/catalog">Courses (18)</a>
+        <a href="/catalog">Courses</a>
+        <a href="/study-methods">Study methods</a>
+        <a href="/glossary-guide">Glossary</a>
+        <a href="/how-it-works">How it works</a>
         <a href="/pricing">Pricing</a>
-        <a href="/login" id="drawerAuthLink">Sign In / Enroll</a>
-        <a href="/checkout">Semester Checkout</a>
+        <a href="/login?mode=signin" id="drawerAuthLink">Sign in</a>
+        <a href="/login">Create account</a>
       </nav>
     `;
   }
@@ -77,6 +82,9 @@ function renderChrome() {
           <div>&copy; ${new Date().getFullYear()} VU PrepHub · Built for Virtual University of Pakistan students.</div>
           <div class="vp-footer-links">
             <a href="/catalog">18 Courses</a>
+            <a href="/study-methods">Study methods</a>
+            <a href="/glossary-guide">Glossary</a>
+            <a href="/how-it-works">How it works</a>
             <a href="/pricing">Pricing</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms</a>
@@ -99,6 +107,12 @@ function renderChrome() {
       const open = drawer.classList.toggle("is-open");
       toggleBtn.setAttribute("aria-expanded", String(open));
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !drawer.classList.contains("is-open")) return;
+      drawer.classList.remove("is-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.focus();
+    });
   }
 
   // Only reveal Workspace link when a genuine authenticated session exists
@@ -110,6 +124,7 @@ function renderChrome() {
       if (authLink) {
         authLink.textContent = "Sign Out";
         authLink.href = "#signout";
+        authLink.removeAttribute("aria-current");
         authLink.onclick = async (e) => {
           e.preventDefault();
           await signOutStudent();
@@ -127,7 +142,8 @@ function renderChrome() {
     } else {
       if (authLink) {
         authLink.textContent = "Sign In";
-        authLink.href = "/login";
+        authLink.href = "/login?mode=signin";
+        if (active("/login")) authLink.setAttribute("aria-current", "page");
         authLink.onclick = null;
       }
       if (ctaBtn) {
@@ -135,8 +151,8 @@ function renderChrome() {
         ctaBtn.href = "/login?mode=enroll";
       }
       if (drawerAuth) {
-        drawerAuth.textContent = "Sign In / Enroll";
-        drawerAuth.href = "/login";
+        drawerAuth.textContent = "Sign in";
+        drawerAuth.href = "/login?mode=signin";
       }
     }
   };

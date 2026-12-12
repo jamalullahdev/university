@@ -120,6 +120,85 @@
           "examFocus": {
             "testedRule": "Distinguish Disjoint vs Overlapping, Total vs Partial, and Composite vs Multi-Valued attributes cleanly.",
             "commonMistake": "Confusing Derived Attributes (dashed oval, NOT stored directly) with Multi-Valued Attributes (double oval, becomes a new child table)."
+          },
+          "learningGuide": {
+            "topicId": "minimum-and-maximum-cardinality",
+            "title": "Read both sides of relationship cardinality",
+            "aliases": [
+              "entity relationship",
+              "ER model",
+              "minimum cardinality",
+              "maximum cardinality",
+              "optional participation",
+              "one to many",
+              "zero or many"
+            ],
+            "source": {
+              "title": "Virtual University CS403 Database Management System Handouts",
+              "fileName": "CS403_vu_updated_1ykT6xsL.pdf",
+              "sections": [
+                "Lecture 10, Cardinality Types and Minimum Cardinality",
+                "Lecture 10, Relationship Cardinality Figures"
+              ],
+              "pdfPages": [
+                91,
+                92,
+                93
+              ],
+              "printedPages": [
+                91,
+                92,
+                93
+              ]
+            },
+            "beginner": {
+              "summary": "A relationship describes which records may be linked. Its minimum tells you if a link is required. Its maximum tells you how many links are allowed.",
+              "steps": [
+                "Pick one record to start from.",
+                "Ask for the least and the most records it may link to on the other side.",
+                "Repeat from the other side. Your two answers describe the complete rule."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "In an Entity-Relationship (ER) model, the pair (minimum, maximum) gives the allowed number of relationship occurrences for a given instance under the stated reading direction. A minimum of zero means optional participation and a minimum of one means at least one link. A maximum of one disallows a second link and N means that many are permitted.",
+                "Work from the business rule in both directions. In this lesson each arrow reads from one named instance toward the type of its partners, and the numbers describe how many partners that instance may have. When reading another diagram, check how its notation locates endpoint labels. A one-to-many label describes the maxima and still leaves the minima to be specified."
+              ],
+              "example": {
+                "prompt": "An office may oversee zero or many inspections. Every inspection is assigned to exactly one office. What are the two ranges?",
+                "steps": [
+                  "Start with one office and count inspection partners. None are required, and many are allowed. The range is (0, N).",
+                  "Start with one inspection and count office partners. It must have one and can have at most one. The range is (1, 1).",
+                  "Check edge cases. An office with no inspections is valid. An inspection with no office or with two offices violates the rule."
+                ],
+                "answer": "One office → (0, N) inspections. One inspection → (1, 1) office."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "The minimum determines whether participation is optional or required.",
+                "The maximum distinguishes at most one from many.",
+                "Read a relationship twice. One direction never determines the other."
+              ]
+            },
+            "practice": {
+              "prompt": "A survey may collect no responses yet or many responses. Each response must belong to exactly one survey. State both ranges and decide whether a response without a survey is valid.",
+              "hint": "Answer from one survey, then from one response.",
+              "steps": [
+                "For one survey, count responses. The range starts at zero and allows many.",
+                "For one response, count surveys. The range starts and ends at one.",
+                "A response without a survey violates the minimum on the response-to-survey reading."
+              ],
+              "answer": "One survey → (0, N) responses. One response → (1, 1) survey. An unassigned response is invalid."
+            },
+            "practiceQuestionIds": [
+              "cs403-p1-q18"
+            ],
+            "diagram": {
+              "alt": "One office may have zero or many inspections. One inspection must have exactly one office. Neither range determines the other.",
+              "caption": "Write explicit directional rules before translating to an endpoint notation.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 365\" role=\"img\" font-family=\"Arial, sans-serif\"><title>Trace the relationship in both directions</title><desc>One office may have zero or many inspections. One inspection must have exactly one office. Neither range determines the other.</desc><rect x=\"1\" y=\"1\" width=\"548\" height=\"363\" rx=\"15\" fill=\"#fbfcff\" stroke=\"#b8c6d9\"/><rect x=\"16\" y=\"15\" width=\"518\" height=\"40\" rx=\"9\" fill=\"#122a4d\"/><text x=\"29\" y=\"41\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">Trace the relationship in both directions</text><rect x=\"26\" y=\"67\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"101\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"94\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">One office → inspections</text><text x=\"76\" y=\"118\" font-size=\"16\" fill=\"#243a58\">(0, N) partners</text><rect x=\"26\" y=\"154\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"188\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"181\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">One inspection → offices</text><text x=\"76\" y=\"205\" font-size=\"16\" fill=\"#243a58\">(1, 1) partner</text><rect x=\"26\" y=\"241\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#e9f5f0\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"275\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Check the zero case</text><text x=\"76\" y=\"292\" font-size=\"16\" fill=\"#243a58\">An office can have zero inspections</text><path d=\"M51 136 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><path d=\"M51 223 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><text x=\"26\" y=\"334\" font-size=\"14\" fill=\"#243a58\">Read each arrow from its named instance</text></svg>"
+            }
           }
         }
       ]

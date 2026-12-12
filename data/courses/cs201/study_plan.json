@@ -22,7 +22,8 @@
           "Trace `switch` `break` omissions (fall-through) and `=` assignment-in-condition traps.",
           "Compare pre-test `while`/`for` vs guaranteed single-pass post-test `do-while` loops."
         ],
-        "checkpoint": "Complete Phase 1 25-MCQ drill and loop output predictions."
+        "checkpoint": "Complete Phase 1 25-MCQ drill and loop output predictions.",
+        "lessonSection": 1
       },
       {
         "week": 3,

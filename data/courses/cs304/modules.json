@@ -66,6 +66,91 @@
           "examFocus": {
             "testedRule": "Distinguish `class` vs `struct` default access and correctly identify `Is-a` vs `Has-a` relationships.",
             "commonMistake": "Using Inheritance (`Is-a`) when an object merely CONTAINS another component (`Car` inherits `Engine`—WRONG! `Car` HAS-A `Engine`)."
+          },
+          "learningGuide": {
+            "topicId": "encapsulation-and-information-hiding",
+            "title": "Protect object state behind a public interface",
+            "aliases": [
+              "encapsulation",
+              "information hiding",
+              "abstraction",
+              "class invariant",
+              "public interface",
+              "private state"
+            ],
+            "source": {
+              "title": "Virtual University CS304 Object Oriented Programming Handouts",
+              "fileName": "CS304_vu_updated_1b_fzOcg.pdf",
+              "sections": [
+                "Lecture 2, Information Hiding, Encapsulation, and Interface",
+                "Lecture 2, Separation of Interface and Implementation",
+                "Lecture 3, Abstraction and Information Hiding"
+              ],
+              "pdfPages": [
+                15,
+                16,
+                17,
+                18,
+                19,
+                23
+              ],
+              "printedPages": [
+                15,
+                16,
+                17,
+                18,
+                19,
+                23
+              ]
+            },
+            "beginner": {
+              "summary": "Think of a temperature controller with buttons to raise or lower its target. The buttons tell you what you can do. The controller keeps its current target inside and decides whether each requested change is allowed.",
+              "steps": [
+                "Choose the operations other code needs to call.",
+                "Keep the current value and its storage inside the object.",
+                "Check each request before changing a value that must stay within a range."
+              ]
+            },
+            "core": {
+              "paragraphs": [
+                "Encapsulation groups an object’s state with the operations that work on it. Information hiding keeps decisions such as the storage format and validation rules behind the public interface. Abstraction lets callers use the essential operations without having to reason about that representation.",
+                "An invariant is a condition that should hold after construction and after each public operation. Private fields help because ordinary client code cannot assign to them directly. The class must still validate public updates and avoid exposing a writable reference to its private state."
+              ],
+              "example": {
+                "prompt": "A controller starts at 20 °C. It exposes setTarget(value), which rejects values outside 16–30 °C, and getTarget(). Trace setTarget(24), setTarget(35), then getTarget().",
+                "steps": [
+                  "24 is in range, so setTarget(24) accepts the request and stores 24.",
+                  "35 is outside the range. setTarget(35) rejects it and leaves the stored target at 24.",
+                  "getTarget() returns 24. A caller can read the value without direct write access to the field."
+                ],
+                "answer": "The final target is 24 °C. Every publicly visible step preserves the allowed range."
+              }
+            },
+            "sprint": {
+              "takeaways": [
+                "Encapsulation groups state and behavior inside the object.",
+                "The public interface describes what callers can do. Information hiding keeps internal choices behind those operations.",
+                "Private fields support invariants when the public operations enforce the rules."
+              ]
+            },
+            "practice": {
+              "prompt": "A wallet begins with 50 units. Its spend(amount) operation accepts a positive amount only when the balance covers it. Trace spend(20), spend(40), and spend(0). Explain how a public balance field weakens the design.",
+              "hint": "Update the balance only when the operation accepts the amount.",
+              "steps": [
+                "The first request is accepted, leaving a balance of 30.",
+                "The next amount exceeds 30 and is rejected. Zero is rejected because the amount must be positive.",
+                "A writable public field would let callers assign a value without passing these checks."
+              ],
+              "answer": "The final balance is 30 units. Keep it private and expose the checked operation."
+            },
+            "practiceQuestionIds": [
+              "cs304-p1-q03"
+            ],
+            "diagram": {
+              "alt": "The caller sends 24 or 35 through setTarget. The controller checks whether the request is within 16 to 30 degrees. It stores 24 and rejects 35, leaving the target at 24 degrees.",
+              "caption": "The public method checks the request before touching the private field.",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 365\" role=\"img\" font-family=\"Arial, sans-serif\"><title>A controlled change to object state</title><desc>The caller sends 24 or 35 through setTarget. The controller checks whether the request is within 16 to 30 degrees. It stores 24 and rejects 35, leaving the target at 24 degrees.</desc><rect x=\"1\" y=\"1\" width=\"548\" height=\"363\" rx=\"15\" fill=\"#fbfcff\" stroke=\"#b8c6d9\"/><rect x=\"16\" y=\"15\" width=\"518\" height=\"40\" rx=\"9\" fill=\"#122a4d\"/><text x=\"29\" y=\"41\" font-size=\"17\" font-weight=\"700\" fill=\"#ffffff\">A controlled change to object state</text><rect x=\"26\" y=\"67\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"101\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"94\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Caller requests a change</text><text x=\"76\" y=\"118\" font-size=\"16\" fill=\"#243a58\">setTarget(24), then setTarget(35)</text><rect x=\"26\" y=\"154\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#eaf1fb\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"188\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"181\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Check the public operation</text><text x=\"76\" y=\"205\" font-size=\"16\" fill=\"#243a58\">Accept values from 16 to 30 °C</text><rect x=\"26\" y=\"241\" width=\"498\" height=\"68\" rx=\"9\" fill=\"#e9f5f0\" stroke=\"#b8c6d9\"/><circle cx=\"51\" cy=\"275\" r=\"10\" fill=\"#234b82\"/><text x=\"76\" y=\"268\" font-size=\"17\" font-weight=\"700\" fill=\"#122a4d\">Update the private target</text><text x=\"76\" y=\"292\" font-size=\"16\" fill=\"#243a58\">Store 24 °C. Reject 35 °C.</text><path d=\"M51 136 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><path d=\"M51 223 v15 m-4 -4 l4 4 4 -4\" fill=\"none\" stroke=\"#234b82\" stroke-width=\"2\"/><text x=\"26\" y=\"334\" font-size=\"14\" fill=\"#243a58\">Rejected request preserves the old value</text></svg>"
+            }
           }
         },
         {

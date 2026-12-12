@@ -14,7 +14,7 @@
       "To compress trailing zeros"
     ],
     "a": 0,
-    "e": "Byte Stuffing inserts an Escape (ESC) prefix before payload occurrences of control characters so the receiver treats them as literal data."
+    "e": "Byte stuffing encodes reserved payload bytes so the receiver can distinguish them from frame delimiters. In the Lecture 5 scheme, an Escape (ESC) byte followed by a substitution code represents the original reserved byte."
   },
   {
     "id": "cs610-p1-q02",
@@ -116,7 +116,7 @@
       "110"
     ],
     "a": 2,
-    "e": "Padded dividend 1101000 divided modulo-2 (XOR without borrows) by 1011 yields intermediate differences 0110 -> 0111 -> 0101 -> final 3-bit remainder 001."
+    "e": "Align generator 1011 with the leftmost 1 at each step. The XOR trace is 1101000 → 0110000 → 0011100 → 0001010 → 0000001, giving the three-bit remainder 001."
   },
   {
     "id": "cs610-p1-q08",

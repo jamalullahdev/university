@@ -11,7 +11,8 @@
           "Distinguish Object-Oriented Programming (OOP) messages and objects from procedural data-function separation.",
           "Differentiate Abstraction, Information Hiding, Generalization (Is-a), and Specialization."
         ],
-        "checkpoint": "Classify real-world domain links into Is-a, Has-a, and Uses-a cleanly."
+        "checkpoint": "Classify real-world domain links into Is-a, Has-a, and Uses-a cleanly.",
+        "lessonSection": 0
       },
       {
         "week": 2,

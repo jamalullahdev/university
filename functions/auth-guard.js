@@ -3,8 +3,7 @@
  * Strictly backend-only (Firebase Cloud Functions & local dev mirror).
  *
  * Security Guarantees:
- *  1. Single owner ONLY: ^jamalullah830@ (case-insensitive) or custom claim admin === true.
- *     NEVER matches jamalullah813@... or any other email prefix.
+ *  1. Owner access requires the configured verified email or a server-issued admin claim.
  *  2. All non-owner accounts MUST have email_verified === true, paymentStatus === "paid",
  *     unexpired expiresAt, and explicit courseCode membership in entitledCourses.
  *  3. Authoritative bundle pricing computed strictly in PKR & paisa (never trusts client amounts).
@@ -24,7 +23,7 @@ try {
   };
 }
 
-const OWNER_EMAIL_REGEX = /^jamalullah830@/i;
+const OWNER_EMAIL = "jamalullah830@gmail.com";
 
 const CANONICAL_COURSES = Object.freeze([
   "CS601", "CS401", "CS501", "CS302", "CS604", "CS610",
@@ -41,9 +40,8 @@ const ALLOWED_COURSES = new Set(CANONICAL_COURSES);
 function isOwnerAuth(auth) {
   if (!auth || !auth.token || typeof auth.token !== "object") return false;
   if (auth.token.admin === true) return true;
-  const email = String(auth.token.email || "").trim().toLowerCase();
-  if (!email) return false;
-  return OWNER_EMAIL_REGEX.test(email);
+  return auth.token.email_verified === true &&
+    String(auth.token.email || "").toLowerCase() === OWNER_EMAIL;
 }
 
 /**
@@ -123,7 +121,7 @@ async function resolveUserAccess(db, auth) {
   }
 
   const expiryMs = parseExpiryMillis(userData.expiresAt);
-  const notExpired = expiryMs === null || expiryMs > Date.now();
+  const notExpired = userData.expiresAt == null || (Number.isFinite(expiryMs) && expiryMs > Date.now());
   const normalizedEntitled = Array.isArray(userData.entitledCourses)
     ? [...new Set(userData.entitledCourses.map((c) => String(c || "").toUpperCase().trim()))].filter((c) => ALLOWED_COURSES.has(c))
     : [];
@@ -131,6 +129,7 @@ async function resolveUserAccess(db, auth) {
   const paid =
     emailVerified &&
     userData.paymentStatus === "paid" &&
+    userData.accessHold !== true &&
     notExpired &&
     normalizedEntitled.length > 0;
 
@@ -140,7 +139,7 @@ async function resolveUserAccess(db, auth) {
     role: paid ? "student_paid" : "student_unpaid",
     email,
     emailVerified,
-    paymentStatus: paid ? "paid" : "unpaid",
+    paymentStatus: userData.accessHold === true ? "under_review" : paid ? "paid" : "unpaid",
     expired: !notExpired,
     entitledCourses: paid ? normalizedEntitled : [],
     progress: (userData && typeof userData.progress === "object" && userData.progress) || {}
@@ -186,9 +185,12 @@ async function requireCourseAccess(db, auth, courseCode) {
   if (userData.paymentStatus !== "paid") {
     throw new HttpsError("permission-denied", "Active paid enrollment required.");
   }
+  if (userData.accessHold === true) {
+    throw new HttpsError("permission-denied", "This enrollment is under payment review.");
+  }
 
   const expiryMs = parseExpiryMillis(userData.expiresAt);
-  if (expiryMs !== null && expiryMs <= Date.now()) {
+  if (userData.expiresAt != null && (!Number.isFinite(expiryMs) || expiryMs <= Date.now())) {
     throw new HttpsError("permission-denied", "Your semester enrollment has expired.");
   }
 
@@ -272,7 +274,6 @@ function calculateBundlePKR(courseCodes) {
 
 module.exports = {
   HttpsError,
-  OWNER_EMAIL_REGEX,
   CANONICAL_COURSES,
   ALLOWED_COURSES,
   isOwnerAuth,

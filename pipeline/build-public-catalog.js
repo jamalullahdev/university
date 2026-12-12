@@ -17,6 +17,7 @@
 const fs = require("fs");
 const path = require("path");
 const { CANONICAL_COURSES } = require("../functions/auth-guard");
+const { plainQuestionOption } = require("../functions/question-options");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_DATA_DIR = path.join(ROOT, "data", "courses");
@@ -44,7 +45,11 @@ const FORBIDDEN_PUBLIC_PATTERNS = [
   { name: "raw stat clutter string", re: /\b\d+\s+(?:MCQs|Subjectives|SVGs)\b|\b\d+\s+Phases\s*[·•]/i }
 ];
 
-function extractTermTopics(termBlock) {
+function extractTermTopics(termBlock, lectureTopics) {
+  if (Array.isArray(lectureTopics)) {
+    const topics = lectureTopics.filter((topic) => typeof topic === "string").map((topic) => topic.trim()).filter(Boolean);
+    if (topics.length) return topics;
+  }
   if (!termBlock || !Array.isArray(termBlock.weeks)) return [];
   return termBlock.weeks
     .slice()
@@ -60,7 +65,7 @@ function sanitizeSampleMcq(raw) {
   }
   return {
     q: String(raw.q).trim(),
-    o: raw.o.map((opt) => String(opt).trim()),
+    o: raw.o.map((opt) => plainQuestionOption(opt).trim()),
     a: Number(raw.a),
     e: String(raw.e || "").trim(),
     term: String(raw.term || "midterm").trim().toLowerCase(),
@@ -78,8 +83,8 @@ function buildPublicEntry(meta, studyPlan) {
   const overview = String((meta && meta.overview) || "").trim();
   const midtermLectures = String((meta && meta.midtermLectures) || "").trim();
   const finalLectures = String((meta && meta.finalLectures) || "").trim();
-  const midtermTopics = extractTermTopics(studyPlan && studyPlan.midterm);
-  const finalTopics = extractTermTopics(studyPlan && studyPlan.final);
+  const midtermTopics = extractTermTopics(studyPlan && studyPlan.midterm, meta?.midtermTopics);
+  const finalTopics = extractTermTopics(studyPlan && studyPlan.final, meta?.finalTopics);
   const sampleMcq = sanitizeSampleMcq(meta && meta.sampleMcq);
 
   if (

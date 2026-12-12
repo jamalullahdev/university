@@ -37,6 +37,7 @@ const {
   calculateBundlePKR
 } = require("../functions/auth-guard");
 const { createContentHandlers } = require("../functions/content-api");
+const { buildLessonOutline } = require("../functions/lesson-outline");
 const { generateTxnRefNo } = require("../functions/jazzcash");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -138,6 +139,7 @@ function createLocalFsDb({ dataDir = DEFAULT_DATA_DIR, usersStore, attemptsLog }
                               code: codeU,
                               meta,
                               studyPlan,
+                              lessons: buildLessonOutline(readJsonSafe(coursePath(codeU, "modules.json"))),
                               sources: sources || null,
                               glossary: Array.isArray(glossary) ? glossary : []
                             });
@@ -387,10 +389,7 @@ function sendJson(res, statusCode, payload) {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Test-Role, X-Test-Courses"
+    "Referrer-Policy": "strict-origin-when-cross-origin"
   });
   res.end(body);
 }
@@ -507,15 +506,18 @@ function createDevApiServer({
   };
 
   const server = http.createServer(async (req, res) => {
+    const host = req.headers.host;
+    const origin = req.headers.origin;
     const parsedUrl = new URL(req.url || "/", "http://127.0.0.1");
     const pathname = parsedUrl.pathname;
-
+    if (!/^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(host || "") ||
+        (origin && origin !== `http://${host}`) ||
+        (pathname.startsWith("/api/v1/") && req.headers["sec-fetch-site"] === "cross-site")) {
+      sendJson(res, 403, { error: { code: "permission-denied", message: "Local same-origin requests only." } });
+      return;
+    }
     if (req.method === "OPTIONS") {
-      res.writeHead(204, {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Test-Role, X-Test-Courses"
-      });
+      res.writeHead(204);
       res.end();
       return;
     }
