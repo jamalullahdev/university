@@ -87,7 +87,8 @@ exports.paymentMessageWebhook = onRequest(
         source: "owner_phone_message",
         receivedAt: admin.firestore.FieldValue.serverTimestamp()
       });
-      res.status(201).json({ accepted: true });
+      const autoUnlocked = await tryAutoMatchQrOrder(receipt.transactionId);
+      res.status(201).json({ accepted: true, autoUnlocked });
     } catch (error) {
       if (error.code === 6 || error.code === "already-exists") {
         res.status(200).json({ accepted: true, duplicate: true });
@@ -97,6 +98,45 @@ exports.paymentMessageWebhook = onRequest(
     }
   }
 );
+
+async function tryAutoMatchQrOrder(transactionId) {
+  const receiptRef = db.collection("paymentMessageReceipts").doc(transactionId);
+  const claimRef = db.collection("qrPaymentClaims").doc(transactionId);
+  const usedRef = db.collection("usedQrReceipts").doc(transactionId);
+  return db.runTransaction(async (tx) => {
+    const [receiptSnap, claimSnap, usedSnap] = await Promise.all([
+      tx.get(receiptRef), tx.get(claimRef), tx.get(usedRef)
+    ]);
+    if (!receiptSnap.exists || !claimSnap.exists || usedSnap.exists) return false;
+    const receipt = receiptSnap.data();
+    const claim = claimSnap.data();
+    if (receipt.status !== "needs_review") return false;
+    const orderRef = db.collection("orders").doc(claim.orderId);
+    const userRef = db.collection("users").doc(claim.uid);
+    const [orderSnap, userSnap] = await Promise.all([tx.get(orderRef), tx.get(userRef)]);
+    if (!orderSnap.exists) return false;
+    const order = orderSnap.data();
+    if (order.status !== "pending" || order.paymentMethod !== "jazzcash_qr") return false;
+    if (Number(receipt.amountPaisa) !== Number(order.amountPaisa)) return false;
+
+    const existing = userSnap.exists ? userSnap.data() : {};
+    const mergedCourses = [...new Set([...(existing.entitledCourses || []), ...(order.courses || [])])];
+    const now = admin.firestore.FieldValue.serverTimestamp();
+    const semesterExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 180 * 24 * 60 * 60 * 1000);
+
+    tx.create(usedRef, { transactionId, orderId: claim.orderId, uid: claim.uid, amountPaisa: receipt.amountPaisa, approvedAt: now });
+    tx.update(receiptRef, { status: "approved", matchedOrderId: claim.orderId, approvedAt: now, autoApproved: true });
+    tx.update(orderRef, { status: "paid", paidAt: now, verifiedBy: "auto_qr_sms_bridge", matchedTransactionId: transactionId });
+    tx.set(userRef, {
+      entitledCourses: mergedCourses,
+      planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
+      paymentStatus: "paid",
+      semesterExpiresAt,
+      updatedAt: now
+    }, { merge: true });
+    return true;
+  });
+}
 
 /** Recent QR receipt candidates for the owner review screen. */
 exports.listPaymentMessageReceipts = onCall({ region: "asia-south1" }, async (req) => {
