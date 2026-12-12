@@ -447,12 +447,51 @@ exports.claimQrPayment = onCall({ region: "asia-south1" }, async (req) => {
         createdAt: admin.firestore.FieldValue.serverTimestamp()
       });
     }
+    const userRef = db.collection("users").doc(req.auth.uid);
+    const userSnap = await tx.get(userRef);
+    const existing = userSnap.exists ? userSnap.data() : {};
+    const mergedCourses = [...new Set([...(existing.entitledCourses || []), ...(order.courses || [])])];
+    const now = admin.firestore.FieldValue.serverTimestamp();
+
+    if (receiptSnap.exists && receiptSnap.data().status === "needs_review" && Number(receiptSnap.data().amountPaisa) === Number(order.amountPaisa)) {
+      const semesterExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 180 * 24 * 60 * 60 * 1000);
+      tx.create(usedRef, { transactionId, orderId, uid: req.auth.uid, amountPaisa: order.amountPaisa, approvedAt: now });
+      tx.update(receiptRef, { status: "approved", matchedOrderId: orderId, approvedAt: now, autoApproved: true });
+      tx.update(orderRef, {
+        claimedQrTransactionId: transactionId,
+        qrMatchStatus: "approved",
+        status: "paid",
+        paidAt: now,
+        verifiedBy: "auto_qr_sms_bridge",
+        matchedTransactionId: transactionId,
+        claimSubmittedAt: now
+      });
+      tx.set(userRef, {
+        entitledCourses: mergedCourses,
+        planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
+        paymentStatus: "paid",
+        expiresAt: semesterExpiresAt,
+        updatedAt: now
+      }, { merge: true });
+      return { status: "paid", autoApproved: true, orderId };
+    }
+
+    const provisionalExpiresAt = admin.firestore.Timestamp.fromMillis(Date.now() + 24 * 60 * 60 * 1000);
     tx.update(orderRef, {
       claimedQrTransactionId: transactionId,
-      qrMatchStatus: receiptSnap.exists ? "receipt_seen" : "awaiting_receipt",
-      claimSubmittedAt: admin.firestore.FieldValue.serverTimestamp()
+      qrMatchStatus: "provisional_access",
+      claimSubmittedAt: now
     });
-    return { status: receiptSnap.exists ? "receipt_seen" : "awaiting_receipt", orderId };
+    if (existing.paymentStatus !== "paid") {
+      tx.set(userRef, {
+        entitledCourses: mergedCourses,
+        planTier: mergedCourses.length >= 4 ? "bundle_4_plus" : "starter_3",
+        paymentStatus: "provisional",
+        expiresAt: provisionalExpiresAt,
+        updatedAt: now
+      }, { merge: true });
+    }
+    return { status: "provisional", provisionalHours: 24, orderId };
   });
 });
 

@@ -126,9 +126,10 @@ async function resolveUserAccess(db, auth) {
     ? [...new Set(userData.entitledCourses.map((c) => String(c || "").toUpperCase().trim()))].filter((c) => ALLOWED_COURSES.has(c))
     : [];
 
+  const hasActiveStatus = userData.paymentStatus === "paid" || userData.paymentStatus === "provisional";
   const paid =
     emailVerified &&
-    userData.paymentStatus === "paid" &&
+    hasActiveStatus &&
     userData.accessHold !== true &&
     notExpired &&
     normalizedEntitled.length > 0;
@@ -139,7 +140,7 @@ async function resolveUserAccess(db, auth) {
     role: paid ? "student_paid" : "student_unpaid",
     email,
     emailVerified,
-    paymentStatus: userData.accessHold === true ? "under_review" : paid ? "paid" : "unpaid",
+    paymentStatus: userData.accessHold === true ? "under_review" : paid ? userData.paymentStatus : "unpaid",
     expired: !notExpired,
     entitledCourses: paid ? normalizedEntitled : [],
     progress: (userData && typeof userData.progress === "object" && userData.progress) || {}
@@ -182,7 +183,7 @@ async function requireCourseAccess(db, auth, courseCode) {
   }
 
   const userData = snap.data() || {};
-  if (userData.paymentStatus !== "paid") {
+  if (userData.paymentStatus !== "paid" && userData.paymentStatus !== "provisional") {
     throw new HttpsError("permission-denied", "Active paid enrollment required.");
   }
   if (userData.accessHold === true) {
